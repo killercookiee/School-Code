@@ -1,0 +1,206 @@
+[
+ {
+  "slide": 1,
+  "key": "photo_setup_labeled.png",
+  "title": "Neuromorphic electronics: VO₂ nanogap memristors",
+  "section": "Motivation"
+ },
+ {
+  "slide": 2,
+  "key": "von_neumann_vs_neuromorphic.png",
+  "title": "Computers move data; brains compute where they store",
+  "section": "Motivation"
+ },
+ {
+  "slide": 3,
+  "key": "synapse_vs_neuron_iv.png",
+  "title": "A neural network needs two devices: one stores, one fires",
+  "section": "Motivation"
+ },
+ {
+  "slide": 4,
+  "key": "three_families.png",
+  "title": "Contents",
+  "section": "Motivation"
+ },
+ {
+  "slide": 5,
+  "key": "vo2_transition.png",
+  "title": "VO₂ turns from an insulator into a metal near 67 °C",
+  "section": "Background"
+ },
+ {
+  "slide": 6,
+  "key": "device_nanogap.png",
+  "title": "In a 30 nm gap the current can heat the VO₂ to its transition",
+  "section": "Background"
+ },
+ {
+  "slide": 7,
+  "key": "circuit_dc.png",
+  "title": "Task 1 · DC set-up: two voltage readings give bias and current",
+  "section": "Task 1"
+ },
+ {
+  "slide": 8,
+  "key": "iv_loop_r5c5.png",
+  "title": "Task 2 · The device switches on at 2.8 V and off at 0.3 V",
+  "section": "Task 2"
+ },
+ {
+  "slide": 9,
+  "key": "iv_five_devices.png",
+  "title": "Task 2 · Only the lowest-resistance device switched below 4 V",
+  "section": "Task 2"
+ },
+ {
+  "slide": 10,
+  "key": "rt_r5c5.png",
+  "title": "Task 3 · The resistance falls about a thousandfold at 61 °C",
+  "section": "Task 3"
+ },
+ {
+  "slide": 11,
+  "key": "timt_in_context.png",
+  "title": "Task 3 · The transition in context, and the activation energy",
+  "section": "Task 3"
+ },
+ {
+  "slide": 12,
+  "key": "thermometer_teff_power.png",
+  "title": "Tasks 2 + 3 · A thermal set would need a hot spot",
+  "section": "Task 3"
+ },
+ {
+  "slide": 13,
+  "key": "mechanism_power_vs_voltage.png",
+  "title": "Tasks 2 + 3 · Below 0.8 *P*_{set} the non-linearity follows the power",
+  "section": "Task 3"
+ },
+ {
+  "slide": 14,
+  "key": "circuit_pulsed.png",
+  "title": "Task 4 · Pulsed set-up: the transmitted pulse gives *R*(*t*)",
+  "section": "Task 4"
+ },
+ {
+  "slide": 15,
+  "key": "pulse_sequence.png",
+  "title": "Task 4 · On a resistor, pulsed and DC agree to 2.5 %",
+  "section": "Task 4"
+ },
+ {
+  "slide": 16,
+  "key": "pulse_r5c5_no_switch.png",
+  "title": "Task 4 · Short pulses need far more power than the DC set",
+  "section": "Task 4"
+ },
+ {
+  "slide": 17,
+  "key": "relax_2p2_recovery.png",
+  "title": "Task 4 · Device 2p2 recovers in 0.1–1 µs; a readout slows it",
+  "section": "Task 4"
+ },
+ {
+  "slide": 18,
+  "key": "table:Quantity|This work (R5C5)|Published 30 nm gap devices",
+  "title": "Tasks 2–4 · R5C5 next to the group's published nanogap devices",
+  "section": "Task 4"
+ },
+ {
+  "slide": 19,
+  "key": "circuit_task5_manual.png",
+  "title": "Task 5 · Our loop predicts an oscillator near 55 kHz (model)",
+  "section": "Task 5"
+ },
+ {
+  "slide": 20,
+  "key": "loadline_design.png",
+  "title": "Task 5 · The oscillator design in numbers",
+  "section": "Task 5"
+ },
+ {
+  "slide": 21,
+  "key": "oscillator_to_computer.png",
+  "title": "Coupled oscillators settle into phases that encode the answer",
+  "section": "Outlook"
+ },
+ {
+  "slide": 22,
+  "key": "neuron_analogy.png",
+  "title": "From our switch to a spiking neuron",
+  "section": "Outlook"
+ },
+ {
+  "slide": 23,
+  "key": "exp_E1_maxcut_mismatch.png",
+  "title": "Simulation: our oscillators could cut a graph, if they matched",
+  "section": "Outlook"
+ },
+ {
+  "slide": 24,
+  "key": "exp_E2_neuron_sim.png",
+  "title": "Simulated: our switch spikes, rate‑codes and classifies",
+  "section": "Outlook"
+ },
+ {
+  "slide": 25,
+  "key": "exp_E3_ising_bridge.png",
+  "title": "Oscillators and annealers share one Ising energy",
+  "section": "Outlook"
+ },
+ {
+  "slide": 26,
+  "key": "exp_E4_pset_vs_stage.png",
+  "title": "Four measurements on this chip would test our open points",
+  "section": "Outlook"
+ },
+ {
+  "slide": 27,
+  "key": "thumb_loop.png",
+  "title": "Summary: a volatile VO₂ switch with strong self-heating",
+  "section": "Summary"
+ },
+ {
+  "slide": 28,
+  "key": "closing",
+  "title": "Thank you",
+  "section": "Summary"
+ },
+ {
+  "slide": 29,
+  "key": "lrs_filament.png",
+  "title": "Backup: in the LRS a metallic filament widens with the current",
+  "section": "Backup"
+ },
+ {
+  "slide": 30,
+  "key": "pulse_power_ladder.png",
+  "title": "Backup: pulse powers, and why R5C5 did not switch",
+  "section": "Backup"
+ },
+ {
+  "slide": 31,
+  "key": "relax_2p2_recovery_wide.png",
+  "title": "Backup: why the recovery slows down at a higher readout",
+  "section": "Backup"
+ },
+ {
+  "slide": 32,
+  "key": "pulse_probe_test.png",
+  "title": "Backup: error budget of the pulsed resistance",
+  "section": "Backup"
+ },
+ {
+  "slide": 33,
+  "key": "vset_vreset_loops.png",
+  "title": "Backup: the set voltage fell and the resistance rose with use",
+  "section": "Backup"
+ },
+ {
+  "slide": 34,
+  "key": "table:Quantity|On the slides|The ± is|Not in it",
+  "title": "Backup: what each ± means, and what it leaves out",
+  "section": "Backup"
+ }
+]

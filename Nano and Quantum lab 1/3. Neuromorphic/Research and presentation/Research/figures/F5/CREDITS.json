@@ -1,0 +1,26 @@
+[
+ {
+  "file": "herrmann_qcnn.png",
+  "source_key": "herrmann2022realizing",
+  "figure": "Fig. 3",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-022-31679-5",
+  "caption": "Direct sampling of the string order parameter vs QCNN circuit with mid-circuit measurement and classical Boolean feedforward"
+ },
+ {
+  "file": "pan_dqnn.png",
+  "source_key": "pan2023deep",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-023-39785-8",
+  "caption": "Layer-by-layer deep QNN, quantum perceptron circuit, backpropagation scheme and 6-transmon chip"
+ },
+ {
+  "file": "F5_qubits_vs_year.png",
+  "source_key": "own",
+  "figure": "own",
+  "licence": "own work",
+  "url": "Table F5:tab:demos numbers",
+  "caption": "Qubits used in QNN/QML experiments by year (log scale)"
+ }
+]

@@ -1,0 +1,101 @@
+
+(2) SMD resistor, DC
+  fit R = 5168.24 +- 0.77 Ohm, I0 = -0.364 uA, rms 0.103 uA; R/RS = 2.38167
+  fit R = 5170.64 +- 0.68 Ohm, I0 = -0.352 uA, rms 0.091 uA; R/RS = 2.38278
+  R = 5169.4 Ohm; R/RS = 2.3822 (needs no RS); amplification of gain mismatch 1.42
+  u: fit 1.2, RS 11.9, gain mismatch (worst case, independent channels) 23.3, TCR 1.3 -> uc = 26.2 Ohm
+  if the handheld meter is good to 0.5 % (u = 0.29 %): u(R) from RS = 15 Ohm
+  if the handheld meter is good to 1.0 % (u = 0.58 %): u(R) from RS = 30 Ohm
+  if RS = 2.000 kOhm (nominal): R = 4764 Ohm; if the SMD = 4.700 kOhm: RS = 1973 Ohm
+  RS measured / nominal = 1.0850; SMD (DC) / nominal = 1.0999; SMD (meter) / nominal = 1.1064
+
+(3) V_set, V_reset (values of Appendix B of the report; re-derived by make_figures.py)
+  V_set: mean 2.785, s 0.091 (rel. u(s) ~ 41 % -> s = 0.091 +- 0.037), SE 0.046, 95 % CI of mean (t, 3 dof) +-0.146; median 2.786
+  V_reset: mean 0.287, s 0.026 (rel. u(s) ~ 41 % -> s = 0.026 +- 0.011), SE 0.013, 95 % CI of mean (t, 3 dof) +-0.041; median 0.298
+  drift of V_set: slope -69 +- 11 mV/loop, p = 0.025 (2 dof); residual s.d. 25 mV; strictly falling: chance 1/24 = 0.042
+  the three cycles alone (same step 0.02 V, same file): slope -62 +- 23 mV/cycle, p = 0.23
+  bias step at the set: [0.047, 0.019, 0.019, 0.019] V; reading the last point before the jump biases V_set low by half a step (mean bias 13 mV); u(step) = [0.0135, 0.0054, 0.0054, 0.0054]
+  myDAQ worst-case gain terms: V_set 6.8 mV, V_reset 5.1 mV (largely common to both channels)
+  V_reset without cycle 2: 0.300 +- 0.003 V
+
+(4)-(6) R(T)
+  Pt1000 readings: distinct steps [1. 2.] Ohm -> resolution 0.26 K
+  T_IMT (1 kOhm): heating 60.74, cooling 58.06; steepest 61.67 / 58.30
+  with IEC 60751 (CVD) instead of the linear formula: 60.39 / 57.52 (shift -0.35 / -0.54 K)
+  bin width 0.25: 60.73 / 58.07
+  bin width 1.0: 60.79 / 58.14
+  bin grid shifted by 0.125 K: 60.74 / 57.88
+  bin grid shifted by 0.25 K: 60.78 / 57.88
+  bin grid shifted by 0.375 K: 60.81 / 58.06
+  linear-formula error at 60 / 58 C: +0.353 / +0.359 K
+  crossing of 3 kOhm: 59.83 / 57.40
+  crossing of 300 Ohm: 61.73 / 58.52
+  DMM: R_PT = 1233.9 Ohm, bound +-12.9 Ohm = +-3.35 K (local slope 3.839 Ohm/K); u = 1.94 K
+  class B tolerance at 60 C: +-0.60 K; u = 0.35 K
+  ramp within +-3 K of T_IMT on heating: +5.06 K/min (+0.084 K/s), 37 points
+  ramp within +-3 K of T_IMT on cooling: -4.68 K/min (-0.078 K/s), 43 points
+  hysteresis 2.68 K -> sensor-device lag tau <= 17 s (if the whole hysteresis were lag); centre shift from unequal rates tau*(rh-rc)/2 <= +0.05 K
+  time per point 1.98 s -> 0.17 K per point at the heating rate
+  metallic: V_bias = 8.11 mV, I = 0.1343 mA, R = 59.4 Ohm (spread 2.4)
+     a V_bias offset of 0.25 mV would change it by 1.9 Ohm (3 %)
+     a V_bias offset of 0.70 mV would change it by 5.2 Ohm (9 %)
+
+(7) pulsed SMD resistor
+  same pad (both 4 V range): readout V2 249.8 mV, eta = 0.9827 +- 0.0015 (stat), step 1.25 mV; pre-pulse eta 0.9930
+  zero CH2 -6.735 mV, CH1 -0.2583 mV (165 points); V2 250.80 mV, V1 4.7814 mV; steps 1.250 / 0.0250 mV; noise 3.59 / 0.084 mV; R = 5041 Ohm
+     eta (0.98 +- 0.01, as quoted)                            52 Ohm
+     CH1 noise, mean of plateau                                7 Ohm
+     CH2 noise, mean of plateau                                5 Ohm
+     CH1 quantisation (averaged, 1 step rect.)                 8 Ohm
+     CH1 zero level (stat. of pre-trigger mean)                7 Ohm
+     CH2 zero level (stat.)                                    6 Ohm
+     zero drift (pre- vs post-sequence baseline)               5 Ohm
+     CH1 gain 10 mV/div vs 500 mV/div (1.5 % each, rect.)     63 Ohm
+     terminators (+-2 %, half absorbed by eta)                30 Ohm
+  combined u = 89 Ohm; without the zero correction R = 5188 Ohm (CH1 zero -0.258 mV = -5.4 % of V1)
+  DC - pulsed = 129 Ohm = 2.5 %; z = 1.40 with these budgets (report: 0.06 kOhm -> z = 2.1)
+  pulsed R / DC ratio-only value with RS = 2000: 1.058
+
+(8)-(9) supervisor's data (device 2p2)
+  5 V shot: half-height of CH2 at 136 ns, plateau (97 %) 156-246 ns
+     t =    106 ns  V_IN =  0.609 V  R =    30.8 kOhm
+     t =    116 ns  V_IN =  0.692 V  R =     8.6 kOhm
+     t =    126 ns  V_IN =  1.912 V  R =    12.3 kOhm
+     t =    136 ns  V_IN =  3.207 V  R =    13.9 kOhm
+     t =    146 ns  V_IN =  4.567 V  R =    15.9 kOhm
+     t =    156 ns  V_IN =  5.022 V  R =    20.5 kOhm
+     t =    166 ns  V_IN =  5.062 V  R =    21.6 kOhm
+     t =    176 ns  V_IN =  5.059 V  R =    22.2 kOhm
+     t =    186 ns  V_IN =  5.079 V  R =    21.8 kOhm
+     t =    196 ns  V_IN =  5.077 V  R =    10.7 kOhm
+     t =    206 ns  V_IN =  5.062 V  R =     9.0 kOhm
+     t =    216 ns  V_IN =  5.059 V  R =     7.7 kOhm
+     t =    226 ns  V_IN =  5.087 V  R =     6.9 kOhm
+     t =    236 ns  V_IN =  5.079 V  R =     6.3 kOhm
+     t =    246 ns  V_IN =  5.102 V  R =     5.9 kOhm
+     t =    256 ns  V_IN =  4.157 V  R =     6.7 kOhm
+     t =    266 ns  V_IN =  2.872 V  R =     7.9 kOhm
+  readout | t50 log,k5 | linear R | k3 | k7 | no avg | interp. edge | t90 (ns)
+   0.60 | 120 | 130 | 120 | 120 | 130 | 119 | 160
+   0.65 | 70 | 70 | 70 | 50 | 60 | 76 | 90
+   0.70 | 120 | 130 | 120 | 120 | 120 | 114 | 160
+   0.75 | 140 | 150 | 140 | 130 | 150 | 131 | 190
+   0.80 | 130 | 140 | 130 | 130 | 130 | 126 | 180
+   0.85 | 130 | 150 | 130 | 130 | 140 | 127 | 190
+   0.90 | 150 | 160 | 150 | 150 | 140 | 144 | 200
+   0.95 | 100 | 110 | 100 | 100 | 90 | 99 | 140
+   1.20 | 180 | 190 | 170 | 180 | 170 | 176 | 260
+   1.45 | 190 | 220 | 190 | 190 | 190 | 184 | 270
+   1.50 | 190 | 220 | 190 | 190 | 190 | 189 | 270
+   1.85 | 450 | 490 | 440 | 450 | 430 | 446 | 570
+   2.00 | 1050 | 1180 | 1020 | 1060 | 1030 | 1044 | 1240
+  t50 (readout <= 1.0 V, n = 8), log, 50 ns avg (report): 120 +- 25 ns
+  t50 (readout <= 1.0 V, n = 8), linear R: 130 +- 29 ns
+  t50 (readout <= 1.0 V, n = 8), 30 ns avg: 120 +- 25 ns
+  t50 (readout <= 1.0 V, n = 8), 70 ns avg: 116 +- 30 ns
+  t50 (readout <= 1.0 V, n = 8), no avg: 120 +- 30 ns
+  t50 (readout <= 1.0 V, n = 8), interp. edge: 117 +- 21 ns
+  trend of t50 with readout level within <= 1.0 V: 67 +- 79 ns/V, p = 0.43
+  2.0 V readout: [[1050.0, 1180.0, 1020.0, 1060.0, 1030.0, 1044.0, 1240.0]]
+
+T budget: {'myDAQ DMM (0.8 % + 3 Ohm)': np.float64(1.9357357779695703), 'binning grid': 0.1, 'Pt1000 class B (assumed)': np.float64(0.34641016151377546), 'definition (1 k vs slope)': np.float64(0.26759343186796686), 'sensor lag (one branch)': np.float64(0.8042762723080331), '2-wire leads': np.float64(0.07505553499465135), '1 Ohm digit': np.float64(0.07505553499465135), 'CVD residual (after corr.)': 0.02, 'combined': np.float64(2.1464403638943024)}

@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- encoding, fonts, language ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+
+% ---------- layout ----------
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{itemsep=0.3em, topsep=0.4em}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small M2 -- Operational amplifiers}
+\fancyhead[R]{\small Electronics Laboratory (BMETE80AP00)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------- maths, units, tables, figures ----------
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator={\,}, group-minimum-digits=5, detect-all, output-decimal-marker={.}, per-mode=symbol}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}   % \FloatBarrier keeps the floats of each exercise together
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{subcaption}
+\usepackage[hidelinks,pdftitle={M2 - Basic connections for operational amplifiers, lab report},pdfauthor={Bozóki Bertalan, Phi Nguyen Ba}]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{figure}{Figure}{Figures}
+\crefname{subfigure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+
+% ---------- handy macros ----------
+\newcommand{\Uin}{U_{\mathrm{in}}}
+\newcommand{\Uout}{U_{\mathrm{out}}}
+\newcommand{\Au}{A_{u}}
+\newcommand{\Rv}{R_{\mathrm{v}}}
+\newcommand{\Rs}{R_{\mathrm{s}}}
+\newcommand{\Rp}{R_{\mathrm{P}}}
+\newcommand{\Cp}{C_{\mathrm{P}}}
+\newcommand{\uA}{\textmu A741}
+\newcommand{\Vpp}[1]{\SI{#1}{\volt_{pp}}}
+\newcommand{\mVpp}[1]{\SI{#1}{\milli\volt_{pp}}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}   % red placeholders to be filled in before submission
+
+\begin{document}
+
+% =====================================================
+%                      TITLE PAGE
+% =====================================================
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  \includegraphics[width=0.45\textwidth]{figures/logo.png}\par\vspace{0.4cm}
+  {\bfseries Budapest University of Technology and Economics\par}
+  {\small Faculty of Natural Sciences\par}
+  \vspace{2.4cm}
+  {\Huge M2 -- Basic connections\\[0.25em] for operational amplifiers\par}\vspace{0.3cm}
+  {\Large Lab report\par}
+  \vspace{1.8cm}
+  Date of measurement: 15/10/2026\par
+  \vspace{1.6cm}
+  \underline{Lab responsible}\par
+  \textbf{Viktor Farkas}\par
+  \vfill
+  \begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}
+    \centering \underline{Student} & \centering \underline{Student}\tabularnewline
+    \centering \textbf{Bozóki Bertalan (K8DD8Z)} & \centering \textbf{Phi Nguyen Ba (S3VYH3)}\tabularnewline
+    \centering \small PhD in Physics 3\textsuperscript{rd} grade & \centering \small BSc in Physics 3\textsuperscript{rd} grade\tabularnewline
+    \centering \small bertalanbozoki@gmail.com & \centering \small nguyenbaphiuni@gmail.com\tabularnewline
+  \end{tabular}
+  \vspace{2cm}
+
+  {\large\bfseries Electronics laboratory\par}
+  \vspace{1cm}
+\end{titlepage}
+
+% =====================================================
+%                      ABSTRACT
+% =====================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+We built five basic operational-amplifier circuits with a \uA{} op-amp on a breadboard, supplied from $\pm\SI{5}{\volt}$.
+The inverting amplifier had a gain of $\Au=-4.459\pm0.002$, which agrees within \SI{0.45}{\percent} with $-\Rv/\Rs=-4.44\pm0.03$ calculated from the measured resistors; its output saturated at \SI{-3.02}{\volt}, i.e.\ for inputs above about \SI{0.68}{\volt}.
+The adder with tied inputs gave the expected $\Uout=-2\Uin$ at \SI{0.1}{\volt} and \SI{0.5}{\volt}, but only \SI{-1.13}{\volt} instead of \SI{-2.0}{\volt} at \SI{1}{\volt} input.
+The voltage follower had a gain of $0.951\pm0.019$, equal to 1 within the accuracy of the oscilloscope, and an upper cut-off frequency of $(1119\pm5)$~kHz, close to the \SI{1}{\mega\hertz} gain--bandwidth product of the \uA.
+The differentiator produced the expected waveforms and phase (\SI{266.3}{\degree}, expected \SI{266.4}{\degree}), but with only about \SI{62}{\percent} of the expected amplitude; without the capacitor $\Cp$ its output rang at about \SI{14}{\kilo\hertz} after every input edge, and $\Cp$ damped this ringing.
+Without $\Rp$ the integrator drifted into saturation ($+$\SI{4.2}{\volt}), as expected. With $\Rp$ the circuit did not integrate at \SI{1}{\kilo\hertz}: it behaved as a first-order low-pass filter with gain $0.100$ and time constant \SI{54}{\micro\second}, which corresponds to a parallel resistance of about \SI{10}{\kilo\ohm} instead of \SI{10}{\mega\ohm}.
+All results are compared with the expected values in \cref{sec:summary}.
+
+\tableofcontents
+\clearpage
+
+% =====================================================
+%                      INTRODUCTION
+% =====================================================
+\section{Introduction}
+An operational amplifier (op-amp) is a differential amplifier with very high gain. In practice it is always used with external feedback, and the properties of the circuit (gain, input resistance, frequency behaviour) are then set almost entirely by the feedback network. With a few resistors and capacitors the same device can amplify, add, buffer, differentiate or integrate signals \cite{guide,sedra}.
+
+The aim of this laboratory exercise was to build the basic op-amp connections with a \uA{} on a breadboard, supplied from $\pm\SI{5}{\volt}$, and to
+\begin{itemize}
+  \item measure the gain and the saturation of an inverting amplifier (Exercise 1),
+  \item check the operation of an adder (Exercise 2),
+  \item prove that the gain of a voltage follower is 1 and determine its upper cut-off frequency (Exercise 3),
+  \item examine a differentiator with sine, square and triangle inputs, with and without the capacitor $\Cp$ (Exercise 4),
+  \item examine an integrator with the same inputs, with and without the resistor $\Rp$ (Exercise 5).
+\end{itemize}
+\Cref{sec:theory} summarises the theory needed, \cref{sec:equipment} lists the instruments and components, \cref{sec:meas} describes the measurements and their evaluation, and \cref{sec:summary} summarises and compares all results with the expected values.
+
+% =====================================================
+%                      THEORY
+% =====================================================
+\section{Theoretical background}\label{sec:theory}
+
+\subsection{Ideal and real operational amplifier}
+The output voltage of an op-amp depends on the difference of its two input voltages \cite{guide}:
+\begin{equation}
+  \Uout = A_u\,(U_1-U_2),
+  \label{eq:opamp}
+\end{equation}
+where $U_1$ is the voltage of the non-inverting ($+$) and $U_2$ that of the inverting ($-$) input. The ideal op-amp has infinite gain, input resistance and bandwidth and zero output resistance. With negative feedback in the linear mode therefore $U_1\approx U_2$ and no current flows into the inputs; if $U_1=0$, the inverting input is a virtual ground \cite{guide,horowitz}. The output can only change between the supply voltages; outside the linear range the op-amp is saturated and its output no longer depends on the inputs \cite{guide}. The typical parameters of the \uA{} that limit our circuits are given in \cref{tab:ua741}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ideal op-amp and typical data of the \uA{} (datasheet values at $\pm\SI{15}{\volt}$ supply and \SI{25}{\celsius} \cite{st741}).}
+  \label{tab:ua741}
+  \small
+  \begin{tabular}{@{}l l l@{}}
+    \toprule
+    Parameter & Ideal & \uA{}, typical (limit)\\
+    \midrule
+    Open-loop voltage gain              & $\infty$ & \SI{200}{\volt\per\milli\volt} (min.\ \SI{50}{\volt\per\milli\volt})\\
+    Gain--bandwidth product (GBP)      & $\infty$ & \SI{1}{\mega\hertz} (min.\ \SI{0.7}{\mega\hertz})\\
+    Slew rate (SR)                      & $\infty$ & \SI{0.5}{\volt\per\micro\second} (min.\ \SI{0.25}{\volt\per\micro\second})\\
+    Output swing ($R_L=\SI{10}{\kilo\ohm}$) & supply voltages & $\pm\SI{14}{\volt}$ (min.\ $\pm\SI{12}{\volt}$), i.e.\ 1--3~V below the supply\\
+    Output short-circuit current       & -- & \SI{25}{\milli\ampere}\\
+    Input offset voltage                & 0 & \SI{1}{\milli\volt} (max.\ \SI{5}{\milli\volt})\\
+    Input bias current                  & 0 & max.\ \SI{100}{\nano\ampere}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Inverting amplifier and saturation}
+In the inverting amplifier (\cref{fig:ex1circ}) the input current $\Uin/\Rs$ flows through $\Rv$ to the output, so the voltage gain and the input resistance are \cite{guide}
+\begin{equation}
+  \Au=\frac{\Uout}{\Uin}=-\frac{\Rv}{\Rs},\qquad R_{\mathrm{in}}=\Rs .
+  \label{eq:inv}
+\end{equation}
+\Cref{eq:inv} holds only until the output reaches its swing limit $U_{\mathrm{sat}}$, so the linear range of the input is $|\Uin|<|U_{\mathrm{sat}}/\Au|$.
+
+\subsection{Adder}
+The currents of the input resistors add up at the virtual ground and flow through $\Rv$ \cite{guide}:
+\begin{equation}
+  \Uout=-\left(\frac{\Rv}{R_1}U_1+\frac{\Rv}{R_2}U_2\right).
+  \label{eq:adder}
+\end{equation}
+With $R_1=R_2=\Rv$ and both inputs tied to the same voltage $\Uin$ this gives $\Uout=-2\Uin$.
+
+\subsection{Voltage follower, bandwidth and slew rate}
+The non-inverting voltage follower (\cref{fig:ex3circ}) is a non-inverting amplifier with $\Rv=0$, so $\Au=1$ \cite{guide}. For an op-amp with a single dominant pole the closed-loop bandwidth equals the GBP divided by the noise gain, which is 1 for the follower; hence its upper cut-off frequency is $f_u\approx\mathrm{GBP}$ \cite{sedra}. A sine wave of peak-to-peak amplitude $U_{pp}$ and frequency $f$ is transmitted without distortion only if its largest slope does not exceed the slew rate \cite{sedra}:
+\begin{equation}
+  \pi f U_{pp}\le \mathrm{SR}.
+  \label{eq:slew}
+\end{equation}
+
+\subsection{Differentiator}
+In the differentiator (\cref{fig:ex4circ}) the capacitor current $C\,\mathrm{d}\Uin/\mathrm{d}t$ flows through $\Rv$ \cite{guide}. Including the capacitor $\Cp$ parallel to $\Rv$, the output and the transfer function are
+\begin{equation}
+  \Uout(t)=-\Rv C\,\frac{\mathrm{d}\Uin(t)}{\mathrm{d}t},\qquad
+  H_D(\mathrm{j}\omega)=-\frac{\mathrm{j}\omega \Rv C}{1+\mathrm{j}\omega \Rv \Cp}.
+  \label{eq:diff}
+\end{equation}
+The expected output for the three input waveforms is given in \cref{tab:wave}. The ideal differentiator is unstable: its noise gain $1+\mathrm{j}\omega\Rv C$ rises with frequency and meets the falling open-loop gain of the op-amp at $f_x\approx\sqrt{\mathrm{GBP}/(2\pi\Rv C)}$ with almost no phase margin, so the circuit rings at $f_x$ and strongly amplifies high-frequency noise \cite{tidiff,franco}. $\Cp$ adds a pole at $f_P=1/(2\pi\Rv\Cp)$, above which the gain no longer rises (it stays at about $1+C/\Cp$). This damps the ringing and filters the noise, and the circuit still differentiates correctly for $f\ll f_P$ \cite{tidiff}.
+
+\subsection{Integrator}
+In the integrator (\cref{fig:ex5circ}) the input current $\Uin/\Rs$ charges $C$ \cite{guide}. Including the resistor $\Rp$ parallel to $C$,
+\begin{equation}
+  \Uout(t)=-\frac{1}{\Rs C}\int_0^t \Uin\,\mathrm{d}t,\qquad
+  H_I(\mathrm{j}\omega)=-\frac{\Rp/\Rs}{1+\mathrm{j}\omega \Rp C}.
+  \label{eq:int}
+\end{equation}
+Without $\Rp$ the DC gain is infinite: the input offset voltage and bias current of the op-amp are integrated as well, and the output drifts into saturation. $\Rp$ provides a DC feedback path that limits the DC gain to $-\Rp/\Rs$; the circuit integrates only above $f_L=1/(2\pi\Rp C)$, i.e.\ if $\Rp C\gg T$ \cite{guide,tiint}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Expected output of the ideal differentiator and integrator (\cref{eq:diff,eq:int}) for inputs of peak-to-peak amplitude $U_{pp}$ and period $T=1/f$, $\omega=2\pi f$. $\varphi$ is the phase of the output relative to the input.}
+  \label{tab:wave}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Input & Differentiator & Integrator\\
+    \midrule
+    sine     & sine, $\omega\Rv C\,U_{pp}$, $\varphi=\SI{270}{\degree}$ (lags by \SI{90}{\degree}) & sine, $U_{pp}/(\omega\Rs C)$, $\varphi=\SI{90}{\degree}$ (leads by \SI{90}{\degree})\\
+    square   & spike at every edge (limited by the output swing) & triangle, $U_{pp}T/(4\Rs C)$ peak-to-peak\\
+    triangle & square wave, $\pm 2\Rv C\,U_{pp}/T$ & parabolic arcs, $U_{pp}T/(8\Rs C)$ peak-to-peak\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+% =====================================================
+%                      EQUIPMENT
+% =====================================================
+\section{Instruments and components}\label{sec:equipment}
+The instruments and components used are listed in \cref{tab:equipment}, photographs of the breadboard and the bench are shown with each exercise (e.g.\ \cref{fig:ex1setup}) and the pin configuration of the \uA{} in \cref{fig:pinout}. All circuits were built on a solderless breadboard. The $\pm\SI{5}{\volt}$ supply (with respect to the virtual ground of the circuit) and, in Exercises 1 and 2, the DC input voltage were taken from the triple power supply; the AC input signals of Exercises 3--5 came from the function generator. The DC voltages (Exercises 1, 2) and the two resistors of Exercise 1 were measured with the multimeter. In Exercises 3--5 the input was displayed on channel 2 and the output on channel 1 of the oscilloscope, and the peak-to-peak voltages, frequencies and phases were read from its automatic measurements. The phase reading is the phase of channel 1 relative to channel 2 between \SI{0}{\degree} and \SI{360}{\degree}; e.g.\ $\varphi=\SI{270}{\degree}$ means that the output lags the input by \SI{90}{\degree}. Except for the two resistors of Exercise 1, the component values are the nominal values given in the guide \cite{guide}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{List of applied instruments and components.}
+  \label{tab:equipment}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l X l c@{}}
+    \toprule
+    Instrument / part & Type & Serial no. & Pieces\\
+    \midrule
+    Oscilloscope & Siglent SDS 1052DL+ (50 MHz, 500 MSa/s, two channels) & \todo{S/N} & 1\\
+    Function generator & HAMEG HM 8030-4 (0.3~Hz -- 3~MHz, \SI{50}{\ohm} output) & \todo{S/N} & 1\\
+    Digital multimeter & HAMEG HM 8011-3 & \todo{S/N} & 1\\
+    Triple power supply & HAMEG HM 8040-2 ($\pm\SI{5}{\volt}$ supply; DC input voltage in Exercises 1, 2) & \todo{S/N} & 1\\
+    Breadboard & Monacor BBS-20 (Best.-Nr.\ 03.1430) & -- & 1\\
+    Operational amplifier & \uA, 8-pin DIP package & -- & 1\\
+    Resistors & \SI{1}{\kilo\ohm} (Exercise 2), \SI{100}{\kilo\ohm} (Exercises 1, 4, 5), \SI{470}{\kilo\ohm} (Exercise 1), \SI{10}{\mega\ohm} (nominal $\Rp$, Exercise 5) & -- & \todo{no.}\\
+    Capacitors & \SI{10}{\nano\farad} ($C$, Exercises 4, 5), \SI{100}{\pico\farad} ($\Cp$, Exercise 4) & -- & \todo{no.}\\
+    Cables & BNC cables with BNC T-adapter, oscilloscope probe, banana cables, crocodile clip, breadboard jumper wires & -- & \todo{no.}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/pinout.png}
+  \caption{Pin configuration of the TL071 and \uA{} (from the laboratory guide \cite{guide}): pin 2 inverting input, pin 3 non-inverting input, pin 6 output, pins 4 and 7 negative and positive supply.}
+  \label{fig:pinout}
+\end{figure}
+
+\FloatBarrier
+% =====================================================
+%                      MEASUREMENTS
+% =====================================================
+\section{Measurements and evaluation}\label{sec:meas}
+
+% ---------------- Exercise 1 ----------------
+\subsection{Exercise 1 -- Inverting amplifier}\label{sec:ex1}
+\paragraph{Circuit and set-up.} The inverting amplifier of \cref{fig:ex1setup} was built with the nominal values $\Rv=\SI{470}{\kilo\ohm}$ and $\Rs=\SI{100}{\kilo\ohm}$. Before inserting them, the resistors were measured with the multimeter: $\Rv=(443\pm2)$~k$\Omega$ and $\Rs=(99.8\pm0.2)$~k$\Omega$. The DC input voltage was increased from about \SI{100}{\milli\volt} in steps of about \SI{100}{\milli\volt} up to \SI{1}{\volt}, and the input and output voltages were measured with the multimeter.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.28\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/circ_inverting.png}
+    \caption{Circuit diagram \cite{guide}.}
+    \label{fig:ex1circ}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.333\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t1_closeup.jpg}
+    \caption{Breadboard.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.255\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t1.jpg}
+    \caption{Bench.}
+  \end{subfigure}
+  \caption{Inverting amplifier (Exercise 1) with $\Rv=\SI{470}{\kilo\ohm}$ and $\Rs=\SI{100}{\kilo\ohm}$ (nominal). On the bench: Siglent SDS 1052DL+ oscilloscope (top), HAMEG HM 8011-3 multimeter and HM 8030-4 function generator, HM 8040-2 triple power supply, and the breadboard in front; the HM 8021-3 frequency counters in the rack were not used.}
+  \label{fig:ex1setup}
+\end{figure}
+
+\paragraph{Results.} The measured values are listed in \cref{tab:ex1} and plotted in \cref{fig:ex1}. Up to \SI{0.6}{\volt} the points lie on a straight line; a linear fit of the first six points gives
+\[
+  \Au=-4.459\pm0.002,\qquad \Uout(\Uin=0)=+\SI{12.9}{\milli\volt}.
+\]
+Above \SI{0.7}{\volt} the output stays at $U_{\mathrm{sat}}=\SI{-3.02}{\volt}$ (mean of the last three points); with the fitted line this level is reached at $\Uin\approx\SI{0.68}{\volt}$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Inverting amplifier: measured DC input and output voltages (reading uncertainty $\pm\SI{0.05}{\milli\volt}$ for $\Uin$ and \SIrange{0.1}{1}{\milli\volt} for $\Uout$) and their ratio.}
+  \label{tab:ex1}
+  \small
+  \begin{tabular}{@{}S[table-format=3.1] S[table-format=-1.4] S[table-format=-1.3]@{}}
+    \toprule
+    {$\Uin$ [mV]} & {$\Uout$ [V]} & {$\Uout/\Uin$}\\
+    \midrule
+    103.5 & -0.4492 & -4.340\\
+    203.1 & -0.8926 & -4.395\\
+    301.6 & -1.3315 & -4.415\\
+    399.6 & -1.7680 & -4.424\\
+    500.4 & -2.219  & -4.434\\
+    599.4 & -2.660  & -4.438\\
+    698.6 & -2.986  & -4.274\\
+    798.9 & -3.019  & -3.779\\
+    901.7 & -3.024  & -3.354\\
+    998.1 & -3.025  & -3.031\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/ex1_transfer.pdf}
+  \caption{Transfer characteristic of the inverting amplifier. The linear fit of the first six points (solid line) coincides with the expected line $\Uout=-(\Rv/\Rs)\Uin=-4.44\,\Uin$ within the line width; the dashed line is the saturation level and the diamond the end of the linear range.}
+  \label{fig:ex1}
+\end{figure}
+
+\textbf{Evaluation.} From the measured resistors \cref{eq:inv} gives $\Au=-\Rv/\Rs=-4.44\pm0.03$. The measured gain agrees with this within \SI{0.45}{\percent}, i.e.\ within the uncertainty of the resistors. (The nominal values would give $-4.70$; the difference comes from $\Rv$ being \SI{6}{\percent} below its nominal value.) The \SI{12.9}{\milli\volt} intercept is the small output offset of the op-amp \cite{st741}, which also makes $\Uout/\Uin$ in \cref{tab:ex1} slightly smaller at small inputs. The output saturates at \SI{-3.02}{\volt}, about \SI{2}{\volt} from the \SI{-5}{\volt} supply, which is consistent with the 1--3~V output headroom of the \uA{} (\cref{tab:ua741}). With the measured gain this limit is reached at $\Uin\approx\SI{0.68}{\volt}$, in agreement with the observed onset of saturation between \SI{0.6}{\volt} and \SI{0.7}{\volt}. The inverting amplifier therefore works as expected.
+
+% ---------------- Exercise 2 ----------------
+\FloatBarrier
+\subsection{Exercise 2 -- Adder}\label{sec:ex2}
+\paragraph{Circuit and set-up.} The adder of \cref{fig:ex2setup} was built with $R_1=R_2=\Rs=\Rv=\SI{1}{\kilo\ohm}$ (nominal). Only two inputs were used and they were tied together, so $U_1=U_2=\Uin$ ($R_3$ was not inserted). The DC input voltage was set to about \SI{0.1}{\volt}, \SI{0.5}{\volt} and \SI{1}{\volt}, and the input and output voltages were measured with the multimeter.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/circ_adder.png}
+    \caption{Circuit diagram \cite{guide}; only $U_1$ and $U_2$ were used, tied together.}
+    \label{fig:ex2circ}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t2_closeup.jpg}
+    \caption{Breadboard with the four \SI{1}{\kilo\ohm} resistors.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t2.jpg}
+    \caption{Bench.}
+  \end{subfigure}
+  \caption{Adder (Exercise 2) with $R_1=R_2=\Rs=\Rv=\SI{1}{\kilo\ohm}$ (nominal).}
+  \label{fig:ex2setup}
+\end{figure}
+
+\paragraph{Results.} The measured values are given in \cref{tab:ex2} and \cref{fig:ex2}. While the input was swept between \SI{0.5}{\volt} and \SI{1}{\volt}, the output stopped following the input at about \SIrange{-1.1}{-1.2}{\volt}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Adder with tied inputs: measured DC voltages and the expected output $\Uout=-2\Uin$ (\cref{eq:adder}).}
+  \label{tab:ex2}
+  \small
+  \begin{tabular}{@{}S[table-format=4.1] S[table-format=-4.1] S[table-format=-4.1] S[table-format=-1.3] S[table-format=-2.1]@{}}
+    \toprule
+    {$\Uin$ [mV]} & {$\Uout$ [mV]} & {$-2\Uin$ [mV]} & {$\Uout/\Uin$} & {Deviation [\%]}\\
+    \midrule
+    99.5   & -196.3  & -199.0  & -1.973 & -1.4\\
+    499.8  & -998.8  & -999.6  & -1.998 & -0.1\\
+    1000.2 & -1125.5 & -2000.5 & -1.125 & -43.7\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ex2_adder.pdf}
+  \caption{Output of the adder versus the common input voltage, with the expected line $\Uout=-2\Uin$ and the output limit found in Exercise 1.}
+  \label{fig:ex2}
+\end{figure}
+
+\textbf{Evaluation.} At \SI{0.1}{\volt} and \SI{0.5}{\volt} the output agrees with $\Uout=-2\Uin$ within \SI{1.4}{\percent} and \SI{0.1}{\percent}, as expected. At \SI{1}{\volt} the output was \SI{-1.13}{\volt} instead of \SI{-2.00}{\volt} (\SI{-44}{\percent}), which is not expected. This limit is far from the \SI{-3.02}{\volt} output limit found in Exercise 1 (\cref{fig:ex2}), so it is not the usual saturation of the op-amp. The difference from Exercise 1 is the current: with \SI{1}{\kilo\ohm} resistors and tied inputs the source has to supply, and the op-amp output has to sink, $\Uin/(R_1\parallel R_2)=\SI{2}{\milli\ampere}$ at \SI{1}{\volt} input, compared with about \SI{7}{\micro\ampere} in Exercise 1. The cause was not identified; since the \uA{} itself can deliver about \SI{25}{\milli\ampere} \cite{st741}, a current limit in the input source or in the supply is possible.
+
+% ---------------- Exercise 3 ----------------
+\FloatBarrier
+\subsection{Exercise 3 -- Voltage follower}\label{sec:ex3}
+\paragraph{Circuit and set-up.} The non-inverting voltage follower of \cref{fig:ex3setup} was built: the output is connected directly to the inverting input. A sinusoidal signal of \SI{1}{\kilo\hertz} and \mVpp{200} was applied from the function generator, and the input and output were displayed on the oscilloscope.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.26\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/circ_follower.png}
+    \caption{Circuit diagram \cite{guide}.}
+    \label{fig:ex3circ}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.296\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t3_closeup.jpg}
+    \caption{Breadboard.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.296\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t3.jpg}
+    \caption{Bench.}
+  \end{subfigure}
+  \caption{Non-inverting voltage follower (Exercise 3).}
+  \label{fig:ex3setup}
+\end{figure}
+
+\paragraph{Results.} At $f=(1002\pm0.5)$~Hz the input was $\Uin=(202\pm2)$~mV$_{pp}$ and the output an undistorted sine wave with $\Uout=(192\pm2)$~mV$_{pp}$:
+\[
+  \Au=\frac{\Uout}{\Uin}=\frac{192}{202}=0.951\pm0.019,\qquad
+  \Delta\Au=\Au\left(\frac{\Delta\Uout}{\Uout}+\frac{\Delta\Uin}{\Uin}\right).
+\]
+For the upper cut-off frequency the frequency was increased at constant input amplitude until the output dropped to $\SI{192}{\milli\volt}/\sqrt2=\mVpp{135.8}$:
+\[
+  f_u=(1119\pm5)~\text{kHz}.
+\]
+
+\textbf{Evaluation.} The expected gain is exactly 1 \cite{guide}. The measured $0.951$ is 2.6 times the reading uncertainty below 1; however, input and output were measured on different channels whose DC gain accuracy is $\pm\SI{3}{\percent}$ each \cite{siglent}, so their ratio is uncertain by up to about \SI{6}{\percent}, and within this the gain is 1, as expected. The cut-off frequency of \SI{1.12}{\mega\hertz} agrees with the expected $f_u\approx\mathrm{GBP}$, typically \SI{1}{\mega\hertz} (at least \SI{0.7}{\mega\hertz}) for the \uA{} \cite{st741,sedra}. At the cut-off the largest slope of the output, $\pi f_u U_{pp}=\SI{0.48}{\volt\per\micro\second}$, is already close to the typical slew rate of \SI{0.5}{\volt\per\micro\second} (\cref{eq:slew}). This is why a small input amplitude is needed: a larger output would be distorted by slew-rate limiting before the \SI{-3}{\decibel} point is reached.
+
+% ---------------- Exercise 4 ----------------
+\FloatBarrier
+\subsection{Exercise 4 -- Differentiator}\label{sec:ex4}
+\paragraph{Circuit and set-up.} The differentiator of \cref{fig:ex4setup} was built with $C=\SI{10}{\nano\farad}$, $\Rv=\SI{100}{\kilo\ohm}$ and $\Cp=\SI{100}{\pico\farad}$ (nominal values). Sine, square and triangle signals of \SI{1}{\kilo\hertz} and \Vpp{1} from the function generator were applied. The input (channel 2, \SI{200}{\milli\volt}/div) and the output (channel 1, 1 or \SI{2}{\volt}/div) were recorded at \SI{250}{\micro\second}/div, first with $\Cp$ and then after removing it.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.30\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/circ_differentiator.png}
+    \caption{Circuit diagram \cite{guide}.}
+    \label{fig:ex4circ}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.296\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t4_closeup.jpg}
+    \caption{Breadboard.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.296\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t4.jpg}
+    \caption{Bench.}
+  \end{subfigure}
+  \caption{Differentiator (Exercise 4) with $C=\SI{10}{\nano\farad}$, $\Rv=\SI{100}{\kilo\ohm}$ and $\Cp=\SI{100}{\pico\farad}$ (nominal).}
+  \label{fig:ex4setup}
+\end{figure}
+
+\paragraph{Results.} The oscilloscope screens are shown in \cref{fig:ex4scope} and the readouts are collected in \cref{tab:ex4}. For the sine input with $\Cp$ our notes also give $\varphi=\SI{265.4}{\degree}\pm\SI{1}{\degree}$. The plateaus of the square-wave output for the triangle input are 1.24 divisions apart (\cref{fig:ex4_cp_tri}), i.e.\ at $\pm\SI{1.24}{\volt}$. Without $\Cp$ the output rings after every input edge with a period of about \SI{72}{\micro\second}, i.e.\ at about \SI{14}{\kilo\hertz} (\cref{fig:ex4_nocp_sq,fig:ex4_nocp_tri}); with $\Cp$ only a short, damped overshoot remains.
+
+\begin{figure}[p]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t4_cp_sine.jpg}
+    \caption{Sine, with $\Cp$ (CH1: \SI{1}{\volt}/div).}
+    \label{fig:ex4_cp_sine}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t4_nocp_sine.jpg}
+    \caption{Sine, without $\Cp$ (CH1: \SI{2}{\volt}/div).}
+    \label{fig:ex4_nocp_sine}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t4_cp_square.jpg}
+    \caption{Square, with $\Cp$ (CH1: \SI{2}{\volt}/div).}
+    \label{fig:ex4_cp_sq}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t4_nocp_square.jpg}
+    \caption{Square, without $\Cp$ (CH1: \SI{2}{\volt}/div).}
+    \label{fig:ex4_nocp_sq}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t4_cp_triangle.jpg}
+    \caption{Triangle, with $\Cp$ (CH1: \SI{2}{\volt}/div).}
+    \label{fig:ex4_cp_tri}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t4_nocp_triangle.jpg}
+    \caption{Triangle, without $\Cp$ (CH1: \SI{2}{\volt}/div).}
+    \label{fig:ex4_nocp_tri}
+  \end{subfigure}
+  \caption{Differentiator, \SI{1}{\kilo\hertz} input. Purple (CH2, \SI{200}{\milli\volt}/div): input; yellow (CH1): output; time base \SI{250}{\micro\second}/div. Left column with $\Cp$, right column without $\Cp$. The readouts at the bottom of each screen are the input (purple) and output peak-to-peak voltages and the phase of the output relative to the input.}
+  \label{fig:ex4scope}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Differentiator: oscilloscope readouts (\cref{fig:ex4scope}) and the values expected from \cref{eq:diff} and \cref{tab:wave} for the nominal components ($\Rv C=\SI{1}{\milli\second}$).}
+  \label{tab:ex4}
+  \small
+  \begin{tabular}{@{}l l c c c l@{}}
+    \toprule
+    Input & $\Cp$ & $U_{\mathrm{in},pp}$ & $U_{\mathrm{out},pp}$ & $\varphi$ & Expected\\
+    \midrule
+    sine     & with    & \SI{1.00}{\volt}  & \SI{3.92}{\volt}                   & \SI{266.3}{\degree} & \Vpp{6.28}, \SI{266.4}{\degree}\\
+    sine     & without & \SI{1.00}{\volt}  & \SI{4.00}{\volt}                   & \SI{273.1}{\degree} & \Vpp{6.29}, \SI{270.0}{\degree}\\
+    square   & with    & \SI{1.06}{\volt}  & \SI{7.52}{\volt}\textsuperscript{a} & --                  & spikes at the edges\\
+    square   & without & \SI{1.03}{\volt}  & \SI{7.44}{\volt}\textsuperscript{a} & --                  & spikes at the edges\\
+    triangle & with    & \SI{0.984}{\volt} & \SI{3.20}{\volt}\textsuperscript{b} & \SI{262.5}{\degree} & square wave $\pm\SI{1.97}{\volt}$, \SI{266.4}{\degree}\\
+    triangle & without & \SI{0.984}{\volt} & \SI{5.92}{\volt}\textsuperscript{c} & \SI{264.3}{\degree} & square wave $\pm\SI{1.97}{\volt}$, \SI{270.0}{\degree}\\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize \textsuperscript{a}\,pulses clipped at the output limit;\quad
+  \textsuperscript{b}\,including the overshoot, plateaus at $\pm\SI{1.24}{\volt}$;\quad
+  \textsuperscript{c}\,dominated by the ringing.\par}
+\end{table}
+
+\textbf{Evaluation.} The circuit differentiates as expected (\cref{tab:wave}): the sine becomes a sine shifted by \SI{-90}{\degree}, the triangle becomes a square wave, and the square wave becomes a pulse at every edge, clipped at the output limit of about $\pm\SI{3.7}{\volt}$. The phase with $\Cp$, \SI{266.3}{\degree}, agrees with the \SI{266.4}{\degree} predicted by \cref{eq:diff}, and without $\Cp$ the reading \SI{273.1}{\degree} is close to the ideal \SI{270}{\degree}. The amplitude, however, is only \SIrange{62}{63}{\percent} of the expected value: \Vpp{3.92} instead of \Vpp{6.28} for the sine and $\pm\SI{1.24}{\volt}$ instead of $\pm\SI{1.97}{\volt}$ for the triangle. Both correspond to an effective time constant $\Rv C\approx\SI{0.62}{\milli\second}$ instead of \SI{1}{\milli\second}. This is not expected; the components were not measured, so the cause could not be identified.
+
+\emph{Role of $\Cp$.} Without $\Cp$ the output rings at about \SI{14}{\kilo\hertz} after every edge, close to the expected $f_x=\sqrt{\mathrm{GBP}/(2\pi\Rv C)}\approx$ \SIrange{13}{16}{\kilo\hertz} (GBP $=\SI{1}{\mega\hertz}$, $\Rv C=\SIrange{1}{0.62}{\milli\second}$) \cite{tidiff,franco}. With $\Cp$ the ringing is damped, because $\Cp$ limits the gain above $f_P=\SI{15.9}{\kilo\hertz}$ and so also suppresses high-frequency noise \cite{tidiff}; at \SI{1}{\kilo\hertz} its effect is negligible (\SI{0.2}{\percent} in amplitude, \SI{-3.6}{\degree} in phase).
+
+% ---------------- Exercise 5 ----------------
+\FloatBarrier
+\subsection{Exercise 5 -- Integrator}\label{sec:ex5}
+\paragraph{Circuit and set-up.} The integrator of \cref{fig:ex5setup} was built with $\Rs=\SI{100}{\kilo\ohm}$, $C=\SI{10}{\nano\farad}$ and $\Rp=\SI{10}{\mega\ohm}$ (nominal values). With the \mVpp{100} input prescribed by the guide the output was too noisy to evaluate, so we used about \mVpp{600} (\SIrange{576}{608}{\milli\volt_{pp}} measured) at \SI{1}{\kilo\hertz}. The input was displayed on channel 2 (\SI{200}{\milli\volt}/div) and the output on channel 1 (\SI{20}{\milli\volt}/div with $\Rp$, \SI{2}{\volt}/div without $\Rp$).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.30\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/circ_integrator.png}
+    \caption{Circuit diagram \cite{guide}.}
+    \label{fig:ex5circ}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.296\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t5_closeup.jpg}
+    \caption{Breadboard.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.296\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/setup_t5.jpg}
+    \caption{Bench.}
+  \end{subfigure}
+  \caption{Integrator (Exercise 5) with $\Rs=\SI{100}{\kilo\ohm}$, $C=\SI{10}{\nano\farad}$ and $\Rp=\SI{10}{\mega\ohm}$ (nominal).}
+  \label{fig:ex5setup}
+\end{figure}
+
+\paragraph{Results.} The oscilloscope screens are shown in \cref{fig:ex5scope} and the readouts in \cref{tab:ex5}. Without $\Rp$ the output was a constant voltage of about \SIrange{4.16}{4.24}{\volt} (scope mean \SI{4.32}{\volt}) for every input waveform and amplitude. With $\Rp$ the outputs were inverted and slightly delayed copies of the input; for the square input the output rose exponentially to a plateau within about \SI{0.2}{\milli\second}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t5_sine.jpg}
+    \caption{Sine, with $\Rp$ (CH1: \SI{20}{\milli\volt}/div).}
+    \label{fig:ex5_sine}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t5_square.jpg}
+    \caption{Square, with $\Rp$ (CH1: \SI{20}{\milli\volt}/div).}
+    \label{fig:ex5_sq}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t5_triangle.jpg}
+    \caption{Triangle, with $\Rp$ (CH1: \SI{20}{\milli\volt}/div).}
+    \label{fig:ex5_tri}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scope_t5_norp.jpg}
+    \caption{Sine, without $\Rp$ (CH1: \SI{2}{\volt}/div).}
+    \label{fig:ex5_norp}
+  \end{subfigure}
+  \caption{Integrator, \SI{1}{\kilo\hertz} input. Purple (CH2, \SI{200}{\milli\volt}/div): input; yellow (CH1): output; time base \SI{250}{\micro\second}/div.}
+  \label{fig:ex5scope}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Integrator: oscilloscope readouts (\cref{fig:ex5scope}) compared with the ideal integrator (\cref{tab:wave}, nominal values, $\Rs C=\SI{1}{\milli\second}$) and with a first-order inverting low-pass filter $H=-A_0/(1+\mathrm{j}\omega\tau)$ with $A_0=0.100$ and $\tau=\SI{54}{\micro\second}$. $A_0$ was taken from the square-wave plateaus and $\tau$ from the sine phase (values marked with $^{*}$); the other model values are predictions.}
+  \label{tab:ex5}
+  \small
+  \begin{tabular}{@{}l c c c l l@{}}
+    \toprule
+    Input & $U_{\mathrm{in},pp}$ & $U_{\mathrm{out},pp}$ & $\varphi$ & Ideal integrator & Low-pass model\\
+    \midrule
+    sine     & \SI{584}{\milli\volt} & \SI{54.4}{\milli\volt} & \SI{161.3}{\degree} & \SI{92.9}{\milli\volt}, \SI{90}{\degree} & \SI{55.3}{\milli\volt}, \SI{161.3}{\degree}$^{*}$\\
+    square   & \SI{608}{\milli\volt} & \SI{60.8}{\milli\volt} & \SI{166.0}{\degree} & triangle, \SI{152}{\milli\volt}, \SI{90}{\degree} & \SI{60.8}{\milli\volt}$^{*}$, \SI{166.6}{\degree}\\
+    triangle & \SI{576}{\milli\volt} & \SI{48.8}{\milli\volt} & \SI{160.0}{\degree} & parabolic, \SI{72.0}{\milli\volt}, \SI{90}{\degree} & \SI{49.0}{\milli\volt}, \SI{160.6}{\degree}\\
+    sine, no $\Rp$ & \SI{576}{\milli\volt} & \multicolumn{2}{c}{constant, $\approx+\SI{4.2}{\volt}$} & saturation & --\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Evaluation.} \emph{Without $\Rp$} the op-amp was saturated, as expected: without a DC feedback path the circuit integrates its own input offset voltage and bias current and runs into saturation \cite{tiint}. This is the role of $\Rp$: it limits the DC gain to $-\Rp/\Rs$, while above $f_L=1/(2\pi\Rp C)=\SI{1.6}{\hertz}$ the circuit still integrates \cite{tiint}.
+
+\emph{With $\Rp$} the circuit did not integrate, which is not expected: instead of the ideal-integrator outputs, the outputs are inverted, smaller copies of the input delayed by only \SIrange{14}{20}{\degree}. All readouts agree within \SI{2}{\percent} and \SI{1}{\degree} with a first-order low-pass filter with $A_0=0.100$ and $\tau=\SI{54}{\micro\second}$ (\cref{tab:ex5}). By \cref{eq:int} this corresponds to $\Rp/\Rs=0.100$ ($\Rp\approx\SI{10}{\kilo\ohm}$ instead of \SI{10}{\mega\ohm}) and $\Rp C\ll T$, so the condition for integration was not met \cite{guide}. The resistor was not measured, so the cause could not be confirmed; this part should be repeated with measured components.
+
+% =====================================================
+%                      SUMMARY
+% =====================================================
+\FloatBarrier
+\section{Summary}\label{sec:summary}
+All five exercises were carried out. The measured results and their comparison with the expected values are collected in \cref{tab:summary}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of the results.}
+  \label{tab:summary}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Exercise & Measured & Expected / comment\\
+    \midrule
+    1 Inverting amplifier, gain & $\Au=-4.459\pm0.002$ & $-\Rv/\Rs=-4.44\pm0.03$ (measured resistors): agrees ($+$\SI{0.45}{\percent})\\
+    1 Saturation & $\Uout=\SI{-3.02}{\volt}$ for $\Uin\gtrsim\SI{0.68}{\volt}$ & 1--3~V below the \SI{-5}{\volt} supply \cite{st741}: as expected\\
+    2 Adder ($U_1=U_2=\Uin$) & $\Uout/\Uin=-1.97$, $-2.00$ at \SI{0.1}{\volt}, \SI{0.5}{\volt}; \SI{-1.13}{\volt} at \SI{1}{\volt} & $-2$: agrees up to \SI{0.5}{\volt}; at \SI{1}{\volt} \SI{-44}{\percent}, not expected (output limited at about \SI{-1.1}{\volt})\\
+    3 Follower, gain & $0.951\pm0.019$ & 1 within the $\pm\SI{3}{\percent}$ channel accuracy \cite{siglent}: as expected\\
+    3 Follower, $f_u$ & $(1119\pm5)$~kHz & $\approx$ GBP $=\SI{1}{\mega\hertz}$ typ.\ (\SI{0.7}{\mega\hertz} min.) \cite{st741}: as expected\\
+    4 Differentiator, shape and phase & sine $\to$ sine, triangle $\to$ square, square $\to$ spikes; $\varphi=\SI{266.3}{\degree}$ ($\SI{273.1}{\degree}$ without $\Cp$) & \SI{266.4}{\degree} (\SI{270}{\degree}): as expected\\
+    4 Differentiator, amplitude & \Vpp{3.92} (sine), $\pm\SI{1.24}{\volt}$ (triangle) & \Vpp{6.28}, $\pm\SI{1.97}{\volt}$: only \SIrange{62}{63}{\percent}, not expected\\
+    4 Role of $\Cp$ & ringing at $\approx\SI{14}{\kilo\hertz}$ without $\Cp$, damped with $\Cp$ & $f_x\approx$ \SIrange{13}{16}{\kilo\hertz}; $\Cp$ stabilises the circuit \cite{tidiff}: as expected\\
+    5 Integrator without $\Rp$ & output saturated at $\approx+\SI{4.2}{\volt}$ & drift into saturation \cite{tiint}: as expected\\
+    5 Integrator with $\Rp$ & first-order low-pass, $A_0=0.100$, $\tau=\SI{54}{\micro\second}$ & integration expected ($\Rp C=\SI{0.1}{\second}$): not as expected; corresponds to $\Rp\approx\SI{10}{\kilo\ohm}$ instead of \SI{10}{\mega\ohm}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The inverting amplifier, the adder at small inputs and the voltage follower behaved as expected: the gains were set by the resistor ratios, and the limits (output swing \SI{-3.02}{\volt}, bandwidth \SI{1.12}{\mega\hertz}) agree with the datasheet of the \uA. The differentiator produced the correct waveforms and phase, and the measurement without $\Cp$ clearly showed why $\Cp$ is needed. The measurement without $\Rp$ showed why the integrator needs $\Rp$.
+
+Three results are not as expected: the output of the adder was limited at about \SI{-1.1}{\volt} at \SI{1}{\volt} input, the differentiator amplitude was only about \SI{62}{\percent} of the nominal value, and the integrator with $\Rp$ acted as a low-pass filter instead of an integrator. The last two point to component values different from the nominal ones, which we did not measure.
+
+\paragraph{Sources of error and limitations.} (1) Except for $\Rv$ and $\Rs$ of Exercise 1, the component values were not measured, so all expected values carry the component tolerances, and the deviations in Exercises 4 and 5 could not be traced back to a specific part. (2) The oscilloscope has a DC gain accuracy of $\pm\SI{3}{\percent}$ per channel and an 8-bit resolution \cite{siglent}; the phase readouts on noisy traces are uncertain by a few degrees. (3) The plateau voltage and the ringing period in Exercise 4 were read from the screen images. (4) The cause of the output limit in Exercise 2 was not identified. (5) In Exercise 5 the input amplitude was increased from the prescribed \mVpp{100} to about \mVpp{600} because of noise.
+
+% =====================================================
+%                      REFERENCES
+% =====================================================
+\begin{thebibliography}{9}
+  \bibitem{guide} Budapest University of Technology and Economics, Electronics Laboratory (BMETE80AP00): \emph{Basic connections for operational amplifiers}, laboratory guide (M2), pp.~1--9.
+  \bibitem{sedra} A.~S.~Sedra, K.~C.~Smith: \emph{Microelectronic Circuits}, 7th ed., Oxford University Press, 2015.
+  \bibitem{horowitz} P.~Horowitz, W.~Hill: \emph{The Art of Electronics}, 3rd ed., Cambridge University Press, 2015.
+  \bibitem{franco} S.~Franco: \emph{Design with Operational Amplifiers and Analog Integrated Circuits}, 4th ed., McGraw-Hill Education, 2015.
+  \bibitem{st741} STMicroelectronics: \emph{UA741 -- General purpose single operational amplifier}, datasheet, 2001 (typical data at $\pm\SI{15}{\volt}$: GBP $=\SI{1}{\mega\hertz}$ (min.\ \SI{0.7}{\mega\hertz}), SR $=\SI{0.5}{\volt\per\micro\second}$, output swing $\pm\SI{14}{\volt}$ (min.\ $\pm\SI{12}{\volt}$) at $R_L=\SI{10}{\kilo\ohm}$, short-circuit current \SI{25}{\milli\ampere}).
+  \bibitem{siglent} SIGLENT Technologies: \emph{SDS1000DL+/CML+ Series Digital Oscilloscope}, datasheet, version 2020.02 (DC gain accuracy $\le\pm\SI{3}{\percent}$ for \SI{5}{\milli\volt}/div to \SI{10}{\volt}/div, 8-bit vertical resolution).
+  \bibitem{tidiff} Texas Instruments: \emph{Differentiator circuit}, Analog Engineer's Circuit, SBOA276C, revised August 2021.
+  \bibitem{tiint} P.~Semig (Texas Instruments): \emph{Integrator circuit}, Analog Engineer's Circuit, SBOA275B, revised September 2024.
+\end{thebibliography}
+
+\end{document}

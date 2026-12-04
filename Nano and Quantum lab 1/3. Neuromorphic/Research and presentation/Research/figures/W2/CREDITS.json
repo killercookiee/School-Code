@@ -1,0 +1,18 @@
+[
+ {
+  "file": "kumar2013_fig2.png",
+  "source_key": "kumar2013local",
+  "figure": "Fig. 2",
+  "licence": "(c) Wiley-VCH, accepted manuscript, private study only",
+  "url": "https://arxiv.org/abs/1510.06694",
+  "caption": "Filament width in a 16 um VO2 device grows with current"
+ },
+ {
+  "file": "schmid2024_fig1ef.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 1e,f",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2403.13530",
+  "caption": "DC I(V) of the group's 30 nm VO2 nanogap: V_bias pinned in the LRS"
+ }
+]

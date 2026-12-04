@@ -1,0 +1,225 @@
+{
+ "id": "G3b",
+ "title": "Sample programs I: coupled oscillators that synchronise, colour a map and cut a graph",
+ "summary": "Original simulations (idealised model, not measurements) of what networks of our VO2 oscillator could compute. Level 1 simulates the planned Task-5 circuit with R5C5 parameters: period 16.5 us (61 kHz, 50-70 kHz for R_HRS 31-52 kOhm; the consolidated value to quote is about 55-60 kHz, 58 kHz, 45-70 kHz over the measured V_set drift, a model prediction, S1) and dlnT/dlnVset = 3.3, so the 3 % Vset spread (s.d. of four loops that fell monotonically by 8 %; not established noise) is a 10 % frequency spread. Capacitive coupling locks two oscillators in anti-phase; locking against a 10 % detuning needs Cc/C >= 10 %, and with 3 % cycle-to-cycle jitter the pair stays frequency-locked for Cc/C >= 5 % but the anti-phase is smeared to 35-65 deg s.d. Resistive coupling between the device nodes gave in-phase only for Rc <= 5 kOhm and anti-phase for 10-50 kOhm, contrary to the measured in-phase preference of Dutta 2021 in their circuit. Level 2 phase-model programs: 4-colouring of the 13-country South America map in 96.5 % of 200 starts (only via circular-ordering read-out), Max-Cut on 3-regular graphs from 99.9 % (N=8) to 6 % (N=64) success with time-to-solution 5e2-5e4 cycles, and a 25-oscillator Hebbian memory recalling 3 patterns perfectly up to 3 flipped pixels (4 for the oscillators).",
+ "key_numbers": [
+  {
+   "quantity": "oscillator period, R5C5 parameters, R_HRS=40k (analytic / simulated)",
+   "value": "16.5 us / 60.5 kHz",
+   "source_key": "own: l1_waveforms.py",
+   "where_in_source": "results/l1_waveforms.json"
+  },
+  {
+   "quantity": "period for R_HRS = 31 / 52 kOhm",
+   "value": "19.4 / 15.0 us",
+   "source_key": "own: l1_waveforms.py",
+   "where_in_source": "results/l1_waveforms.json"
+  },
+  {
+   "quantity": "report formula without HRS current",
+   "value": "11.2 us",
+   "source_key": "own: l1_waveforms.py",
+   "where_in_source": "results/l1_waveforms.json"
+  },
+  {
+   "quantity": "dlnT/dlnVset",
+   "value": "3.3 (3 % Vset -> 10 % frequency)",
+   "source_key": "own: l1_waveforms.py",
+   "where_in_source": "results/l1_waveforms.json"
+  },
+  {
+   "quantity": "capacitive coupling: anti-phase fraction",
+   "value": "8/10 at Cc/C=2 %, 10/10 at >=5 %",
+   "source_key": "own: l1_coupling_type.py",
+   "where_in_source": "results/l1_coupling_type.json"
+  },
+  {
+   "quantity": "resistive coupling: in-phase fraction",
+   "value": "10/10 at 2 kOhm, 5/10 at 5 kOhm, 0/10 at 10-50 kOhm (anti-phase instead)",
+   "source_key": "own: l1_coupling_type.py",
+   "where_in_source": "results/l1_coupling_type.json"
+  },
+  {
+   "quantity": "locking range (detuning) vs Cc/C",
+   "value": "<3.3 % at 1 %, 3.3-6.7 % at 2 %, 6.7-10 % at 5 %, 10-17 % at 10 %, 17-24 % at 20 %",
+   "source_key": "own: l1_mismatch.py",
+   "where_in_source": "results/l1_mismatch.json"
+  },
+  {
+   "quantity": "3 % cycle-to-cycle Vset jitter: slip-free runs and anti-phase s.d. (8 runs each)",
+   "value": "Cc/C=2 %: 4/8, 82+-17 deg; 5 %: 8/8, 65+-20 deg; 10 %: 7/8, 52+-13 deg; 20 %: 8/8, 35+-7 deg",
+   "source_key": "own: l1_mismatch.py",
+   "where_in_source": "results/l1_mismatch.json"
+  },
+  {
+   "quantity": "effective phase coupling K at Cc/C=5 %",
+   "value": "0.08 rad/cycle (+-30 %)",
+   "source_key": "own: l1_waveforms.py",
+   "where_in_source": "results/l1_waveforms.json"
+  },
+  {
+   "quantity": "South America 13-node 4-colouring success (greedy circular read-out)",
+   "value": "96.5 +- 1.3 % of 200",
+   "source_key": "own: l2_coloring.py",
+   "where_in_source": "results/l2_coloring.json"
+  },
+  {
+   "quantity": "Max-Cut success N=8/12/16/20/32/48/64",
+   "value": "0.999/0.82/0.79/0.61/0.32/0.21/0.06",
+   "source_key": "own: l2_maxcut.py",
+   "where_in_source": "results/l2_maxcut.json"
+  },
+  {
+   "quantity": "Max-Cut TTS99 N=8 / N=64",
+   "value": "5e2 / 5e4 cycles: 5 ms / 0.5 s at 100 kHz (a round number; our device would run at about 55-60 kHz), 5 us / 0.5 ms at 100 MHz",
+   "source_key": "own: l2_maxcut.py",
+   "where_in_source": "results/l2_maxcut.json"
+  },
+  {
+   "quantity": "Maher: out-of-phase if Cc >= ~1 % of net capacitance; colouring within 10 cycles; cluster diameter 30.0 deg (South America); Max-Cut best >42 % for 9 nodes within 15 cycles",
+   "value": "see text",
+   "source_key": "maher2024cmos",
+   "where_in_source": "pp. 3-7"
+  },
+  {
+   "quantity": "Dutta: 8-node Mobius ladder success 30 % without, 96 % with >600 anneal cycles; 500-87 MHz SPICE; 1.3e7 solutions/s/W",
+   "value": "see text",
+   "source_key": "dutta2021ising",
+   "where_in_source": "abstract, pp. 6-9"
+  },
+  {
+   "quantity": "Wang-Roychowdhury: best-known cut on 38/54 G-set; K~0.02 for LC with 100k coupling",
+   "value": "see text",
+   "source_key": "wang2019oim",
+   "where_in_source": "Sec. 3.3, Sec. 4"
+  },
+  {
+   "quantity": "energy per cycle of the planned oscillator (simulated waveform)",
+   "value": "0.85 mW from supply, 14 nJ drawn from the supply per cycle (about 6 nJ dissipated in the device; capacitor energy 3.85 nJ) (~60x Maher's projected 13 uW)",
+   "source_key": "own: vo2_circuit.py",
+   "where_in_source": "chapter, ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 oscillators, capacitively coupled, colour maps and solve Max-Cut/3-SAT with SHIL"
+  },
+  {
+   "key": "dutta2021ising",
+   "doi": "10.1038/s41928-021-00616-7",
+   "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "capacitive = antiferro, resistive = ferro coupling measured; annealing with SHIL; TTS and energy benchmarks (preprint read)"
+  },
+  {
+   "key": "parihar2017vertex",
+   "doi": "10.1038/s41598-017-00825-1",
+   "title": "Vertex coloring of graphs via phase dynamics of coupled oscillatory networks",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "capacitively coupled VO2 relaxation oscillators order their phases to approximate a colouring"
+  },
+  {
+   "key": "wang2019oim",
+   "doi": "10.1007/978-3-030-19311-9_19",
+   "title": "OIM: Oscillator-Based Ising Machines for Solving Combinatorial Optimisation Problems",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "phase model with SHIL and its Lyapunov function = Ising Hamiltonian (arXiv 1903.07163 read) (preprint read)"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "group paper: 15 ps set, fJ energies, 100s ps relaxation: the speed limit of the oscillators"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "group paper: switching of these nanogap devices needs combined thermal and electronic model"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/G3b/G3b_two_osc_waveforms.pdf",
+   "caption": "Two simulated R5C5 oscillators: capacitive coupling -> anti-phase, strong resistive -> in-phase",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3b/G3b_coupling_type.pdf",
+   "caption": "Phase relation vs coupling strength for capacitive and resistive coupling (10 random starts)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/G3b/G3b_locking_mismatch.pdf",
+   "caption": "Locking map vs detuning from Vset mismatch; anti-phase width with 3 % jitter",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3b/G3b_map_coloring.pdf",
+   "caption": "South America map 4-coloured by phase oscillators, with phase clock",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3b/G3b_maxcut.pdf",
+   "caption": "Max-Cut success probability and time-to-solution vs graph size",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3b/G3b_memory.pdf",
+   "caption": "25-oscillator associative memory: patterns and recall vs corruption",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "Outlook slide: 'what our oscillator would have done' - 61 kHz in this model (consolidated 55-60 kHz, 45-70 kHz over the V_set drift; not measured), two-oscillator anti-phase waveform",
+  "One slide: map colouring by physics - map + phase clock (simulation, idealised model)",
+  "Honest limits: 3 % Vset spread = 10 % frequency spread; needs Cc/C >= 10 % to lock",
+  "Speed: 100 kHz (round number; ours about 55-60 kHz predicted, C-limited) vs 100 MHz (nanoscale literature devices) time-to-solution"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why does capacitive coupling give anti-phase?",
+   "a": "The firing step (2.5 V drop) is transferred through Cc and delays the neighbour: repulsive coupling, J<0."
+  },
+  {
+   "q": "Would your oscillators lock with a 3 % Vset spread?",
+   "a": "Static 3 % = 10 % detuning; locks only for Cc/C >= ~10 % in the model; 3 % jitter keeps frequency locking for Cc/C >= 5 % but smears the phase to 35-65 deg s.d."
+  },
+  {
+   "q": "What frequency would your Task-5 oscillator have had?",
+   "a": "About 60 kHz in this model (50-70 kHz given R_HRS 31-52 kOhm); consolidated over the chapters about 55-60 kHz (58 kHz), 45-70 kHz over the measured V_set drift; a model prediction, nothing was measured. The report's 11 us (about 90-100 kHz) neglects the HRS current."
+  },
+  {
+   "q": "Is this faster than a computer?",
+   "a": "Not at these sizes; the promise is energy per solution with nanoscale MHz-GHz oscillators (Dutta: 1.3e7 solutions/s/W)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Model: resistive coupling between device nodes gives anti-phase for Rc = 10-50 kOhm, in-phase only for Rc <= 5 kOhm; Dutta 2021 measured in-phase preference at Rc = 40 kOhm in their transistor-loaded circuit; cause not resolved. Dutta's pair measurements ran with second-harmonic injection on (phases restricted to 40/220 deg), which our model lacks; an independent RK4 check without tau_sw reproduced our model result.",
+  "Lab report estimate of 11 us period neglects HRS current; with R_HRS 40 kOhm the period is 16.5 us (61 kHz). Report already says the HRS makes the period longer, so this refines rather than contradicts.",
+  "Lab manual caption of Fig. I.3.4 says 'South Africa' but the map is South America.",
+  "Pure first-harmonic repulsion merges Brazil and Argentina (adjacent) on the manual's 6-node graph in 200/200 runs; Maher 2024 measured this same 6-node graph with separated phases (cluster diameter 30.0 deg), so the sine phase model misses higher harmonics of real pulse coupling.",
+  "Four Vset loops cannot separate random jitter from drift (Vset fell monotonically 2.90 -> 2.67 V, by 8 %; rank test p = 0.08); the group's Pt/Ti devices show about 1 % intrinsic cycle-to-cycle spread (Schmid 2026), so most of our 8 % is likely a change of the device or its temperature, not noise; the 3 % jitter of the model is an assumption.",
+  "K (rad per cycle) from one fit; the +-30 % is a guess, not a measured spread; all cycle and time-to-solution numbers scale with 1/K.",
+  "Model lets the 1 nF capacitor discharge ~9 mA through the device (5x the 1.7 mA measured) and resets instantly, whereas the relaxation measured on the supervisor's device 2p2 is 0.1-1 us (R5C5 not measured; its DC heat path is slower than about 5-12 us, an inference); real Task-5 behaviour untested.",
+  "Memory: oscillator advantage over Hopfield is only 1.7-2.1 s.e. (unpaired) and inputs differ (phase noise), not a like-for-like test."
+ ]
+}

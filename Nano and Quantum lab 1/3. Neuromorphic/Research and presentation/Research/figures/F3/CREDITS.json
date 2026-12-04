@@ -1,0 +1,34 @@
+[
+ {
+  "file": "mohseni_fig1d_landscape.png",
+  "source_key": "mohseni2022ising",
+  "figure": "Fig. 1d",
+  "licence": "CC BY 4.0 (arXiv:2204.00276)",
+  "url": "https://arxiv.org/abs/2204.00276",
+  "caption": "Energy landscape: thermal hopping, quantum tunnelling, CIM minimum gain, attractor dynamics"
+ },
+ {
+  "file": "mohseni_fig4_tts.png",
+  "source_key": "mohseni2022ising",
+  "figure": "Fig. 4",
+  "licence": "CC BY 4.0 (arXiv:2204.00276)",
+  "url": "https://arxiv.org/abs/2204.00276",
+  "caption": "Time-to-solution versus N for CIMs, D-Wave, SA, PT, digital annealers"
+ },
+ {
+  "file": "maher_fig2_onn.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "Mapping a graph onto capacitively coupled VO2 oscillators"
+ },
+ {
+  "file": "F3_power_per_spin.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Power per spin, own plot from cited numbers"
+ }
+]

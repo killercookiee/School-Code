@@ -1,0 +1,43 @@
+04/07/2023 09:23:10 :: Controller: Cryovac TIC500|T-Sensor1: 2.200762E+2|T-Sensor2: 2.175862E+2| :: D04_IV_10k_triang_220K 3075.txt
+06/06/2023 10:53:59 :: Controller: Cryovac TIC500|T-Sensor1: 2.200877E+2|T-Sensor2: 2.154696E+2| :: B13_IV_osc_10nF_40kto48k_MaxCut_Graph9C_680pF_devices1to9_commonSHIL_4V_270pF_10instead11 1641.txt
+11/08/2023 11:59:25 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: C01_IV_osc_10nF_ 40k_GraphColor_Triangle_2d2nF_devices1_5_7_0168 BEST.txt
+04/07/2023 13:43:54 :: Controller: Cryovac TIC500|T-Sensor1: 2.958451E+2|T-Sensor2: 2.956710E+2| :: D04_TR.txt
+06/06/2023 13:59:57 :: Controller: Cryovac TIC500|T-Sensor1: 2.200663E+2|T-Sensor2: 2.155779E+2| :: B14_IV_osc_10nF_40k_MaxCut_couple6GraphPaper_1nF_devices1_4_5_6_7_9_commonSHIL_6V_680pF 4&5&6 1749.txt
+06/06/2023 14:01:30 :: Controller: Cryovac TIC500|T-Sensor1: 2.200590E+2|T-Sensor2: 2.156003E+2| :: B14_IV_osc_10nF_40k_MaxCut_couple6GraphPaper_1nF_devices1_4_5_6_7_9_commonSHIL_6V_680pF 4&6 1750.txt
+19/04/2023 14:08:29 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B09_IV_osc_10dnF_50k_MaxCut7Graph_680pF_devices2_3_5_6_7_8_9_SHIL_6V_470pF 0318.txt
+08/06/2023 14:10:32 :: Controller: Cryovac TIC500|T-Sensor1: 2.200183E+2|T-Sensor2: 2.155076E+2| :: B04_IV_osc_10d27nF_41kto45k_MaxCut_8GraphPaperDutta_1nF_devices2to9_commonSHIL_2V_1d5nF 2121.txt
+08/06/2023 14:13:58 :: Controller: Cryovac TIC500|T-Sensor1: 2.200589E+2|T-Sensor2: 2.155371E+2| :: B04_IV_osc_10d27nF_41kto45k_MaxCut_8GraphPaperDutta_1nF_devices2to9_commonDelayedSHIL_2V_1d5nF 2123.txt
+19/06/2023 14:22:07 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: C01_IV_osc_11d5nF_ 42k_GraphColor_6GraphPaper_1nF_devices1_3_4_5_6_7_2394 SUCCESS.txt
+19/04/2023 14:25:02 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B09_IV_osc_10dnF_50k_MaxCut7Graph_680pF_devices2_3_5_6_7_8_9_SHIL_2V_470pF 0321.txt
+19/04/2023 14:33:15 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B09_IV_osc_10dnF_50k_MaxCut7Graph_680pF_devices2_3_5_6_7_8_9_SHIL_4V_470pF 0325.txt
+19/04/2023 14:34:32 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B09_IV_osc_10dnF_50k_MaxCut7Graph_680pF_devices2_3_5_6_7_8_9_SHIL_8V_470pF 0326.txt
+19/04/2023 14:40:20 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B09_IV_osc_10dnF_50k_MaxCut7Graph_680pF_devices2_3_5_6_7_8_9_SHIL_5V_470pF 0329.txt
+08/06/2023 14:44:50 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B01_IV_osc_11d77nF_40kto50k_uncoupled_1nF_devices1to9_ 2152.txt
+06/04/2023 15:18:56 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B03_IV_osc_10nF_30k_FullyCoupledGraphColor_2d2nF_devices4_6_8_9 0537.txt
+06/06/2023 15:25:12 :: Controller: Cryovac TIC500|T-Sensor1: 2.199988E+2|T-Sensor2: 2.155432E+2| :: B14_IV_osc_10nF_40k_coupledSquare_GraphColor_coupling_680pF_devices_4_5_7_9 1810.txt
+06/04/2023 15:41:19 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B03_IV_osc_10nF_30k_coupledSquareMaxCut_680pF_devices4_6_8_9_SHIL_4V_680pF 0543.txt
+05/04/2023 15:42:23 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: D06_IV_osc_10nF_30k_coupledSquareMaxCut_2d2F_devices5_6_7_8_SHIL_6V_680pF 0470.txt
+06/04/2023 15:43:00 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: B03_IV_osc_10nF_30k_coupledSquareMaxCut_680pF_devices4_6_8_9_SHIL_6V_680pF 0544.txt
+06/06/2023 16:20:57 :: Controller: Cryovac TIC500|T-Sensor1: 2.199921E+2|T-Sensor2: 2.155584E+2| :: B14_IV_osc_device1_5d3nF_40k_OpAmpSHIL_470pF_MaxCut5Graph_680pF_devices_4_5_7_9_6_10nF_40k 1836.txt
+08/06/2023 16:34:19 :: Controller: Cryovac TIC500|T-Sensor1: 2.900000E+2|T-Sensor2: 2.888800E+2| :: C05_IV_osc_10d27nF_40kto47k_MaxCut_Graph9D_1nF_devices1to9_commonDelayedSHIL_2V_1d5nF 2272 BEST2.txt
+09/01/2024 10:55:48 :: Controller: Cryovac TIC500|T-Sensor1: 2.200165E+2|T-Sensor2: 2.152287E+2| :: D10_IV_osc_10nF_40kto41d4k_uncoupled_devices1_4_8_9_ 220K_0649.txt
+09/01/2024 11:05:45 :: Controller: Cryovac TIC500|T-Sensor1: 2.199811E+2|T-Sensor2: 2.152164E+2| :: D10_IV_osc_10nF_40kto41d4k_coupled_680pF_devices1_4_ 220K_0654.txt
+09/01/2024 11:07:54 :: Controller: Cryovac TIC500|T-Sensor1: 2.200134E+2|T-Sensor2: 2.152507E+2| :: D10_IV_osc_10nF_40kto41d4k_coupled_1nF_devices1_4_ 220K_0656.txt
+09/01/2024 11:09:47 :: Controller: Cryovac TIC500|T-Sensor1: 2.200043E+2|T-Sensor2: 2.151960E+2| :: D10_IV_osc_10nF_40kto41d4k_uncoupled_devices1_4_ 220K_0657.txt
+09/01/2024 11:16:29 :: Controller: Cryovac TIC500|T-Sensor1: 2.301160E+2|T-Sensor2: 2.254503E+2| :: D10_IV_osc_10nF_40kto41d4k_uncoupled_devices1_4_ 230K_0659.txt
+09/01/2024 11:17:51 :: Controller: Cryovac TIC500|T-Sensor1: 2.299387E+2|T-Sensor2: 2.253588E+2| :: D10_IV_osc_10nF_40kto41d4k_coupled_680pF_devices1_4_ 230K_0662.txt
+09/01/2024 11:19:05 :: Controller: Cryovac TIC500|T-Sensor1: 2.299495E+2|T-Sensor2: 2.252714E+2| :: D10_IV_osc_10nF_40kto41d4k_coupled_1nF_devices1_4_ 230K_0666.txt
+09/01/2024 11:27:52 :: Controller: Cryovac TIC500|T-Sensor1: 2.399340E+2|T-Sensor2: 2.353319E+2| :: D10_IV_osc_10nF_40kto40d8k_uncoupled_devices1_4_ 240K_0671.txt
+09/01/2024 11:29:04 :: Controller: Cryovac TIC500|T-Sensor1: 2.399603E+2|T-Sensor2: 2.352648E+2| :: D10_IV_osc_10nF_40kto40d8k_coupled_680pF_devices1_4_ 240K_0673.txt
+09/01/2024 11:30:16 :: Controller: Cryovac TIC500|T-Sensor1: 2.400021E+2|T-Sensor2: 2.352519E+2| :: D10_IV_osc_10nF_40kto40d8k_coupled_1nF_devices1_4_ 240K_0674.txt
+09/01/2024 11:41:30 :: Controller: Cryovac TIC500|T-Sensor1: 2.599612E+2|T-Sensor2: 2.552788E+2| :: D10_IV_osc_10nF_40kto40d8k_uncoupled_devices1_4_ 260K_0686.txt
+09/01/2024 11:43:13 :: Controller: Cryovac TIC500|T-Sensor1: 2.600093E+2|T-Sensor2: 2.552552E+2| :: D10_IV_osc_10nF_40kto40d8k_coupled_680pF_devices1_4_ 260K_0690.txt
+09/01/2024 11:44:51 :: Controller: Cryovac TIC500|T-Sensor1: 2.600069E+2|T-Sensor2: 2.553064E+2| :: D10_IV_osc_10nF_40kto40d8k_coupled_1nF_devices1_4_ 260K_0692.txt
+09/01/2024 11:57:09 :: Controller: Cryovac TIC500|T-Sensor1: 2.800020E+2|T-Sensor2: 2.753500E+2| :: D10_IV_osc_10nF_40kto40d8k_uncoupled_devices1_4_ 280K_0708.txt
+09/01/2024 12:01:43 :: Controller: Cryovac TIC500|T-Sensor1: 2.800067E+2|T-Sensor2: 2.753492E+2| :: D10_IV_osc_10nF_40kto40d8k_coupled_680pF_devices1_4_ 280K_0725.txt
+09/01/2024 12:03:00 :: Controller: Cryovac TIC500|T-Sensor1: 2.800078E+2|T-Sensor2: 2.753549E+2| :: D10_IV_osc_10nF_40kto40d8k_coupled_1nF_devices1_4_ 280K_0727.txt
+09/01/2024 13:17:30 :: Controller: Cryovac TIC500|T-Sensor1: 3.000000E+2|T-Sensor2: 2.953164E+2| :: D10_IV_osc_10nF_30k_uncoupled_devices1_4_ 300K_0772.txt
+09/01/2024 13:18:47 :: Controller: Cryovac TIC500|T-Sensor1: 2.999916E+2|T-Sensor2: 2.952817E+2| :: D10_IV_osc_10nF_30k_coupled_680pF_devices1_4_ 300K_0776.txt
+09/01/2024 13:19:54 :: Controller: Cryovac TIC500|T-Sensor1: 3.000077E+2|T-Sensor2: 2.952814E+2| :: D10_IV_osc_10nF_30k_coupled_680pF_devices1_4_ 300K_0779.txt
+09/01/2024 13:21:58 :: Controller: Cryovac TIC500|T-Sensor1: 2.999917E+2|T-Sensor2: 2.952923E+2| :: D10_IV_osc_10nF_30k_coupled_1nF_devices1_4_ 300K_0787.txt
+09/01/2024 13:47:44 :: Controller: Cryovac TIC500|T-Sensor1: 3.200046E+2|T-Sensor2: 3.153935E+2| :: D10_IV_no_osc_10nF_5k_uncoupled_devices1_4_ 320K_0839.txt

@@ -1,0 +1,28 @@
+HRS fit (pooled 3 cycles): R0 = 49.0 kOhm, V1 = 3.30 V, p = 4.98
+   per cycle R0 (kOhm): [49.  48.6 48.1]  V1: [3.22 3.2  3.22]  p: [6.03 5.89 5.07]
+V_set = 2.785 +- 0.091 V (mean, SD of 4 loops)
+R_on (derived) = 90 Ohm
+rheobase: constant 40 kOhm leak: 69.6 uA ; measured leak (fit at V_set): 87.4 uA ; measured I just before set: 92.2 +- 4.2 uA (mean, SD of 4 loops)
+chord resistance at set: 31.9 kOhm ; differential resistance at set (fit): 10.1 kOhm
+upper edge of the firing window (latch-up, I_in > I_hold): 0.67 mA (0.96 mA in one loop)
+C = 1 nF: max rate 207 kHz at I_in = 0.66 mA (measured leak); rate at 2x rheobase: 52.9 kHz
+   I_in = 0.10 mA: t_charge = 46.61 us, t_discharge = 0.350 us, f = 21.2 kHz (const-R model 22.2 kHz)
+   I_in = 0.15 mA: t_charge = 22.75 us, t_discharge = 0.358 us, f = 43.0 kHz (const-R model 42.6 kHz)
+   I_in = 0.20 mA: t_charge = 15.48 us, t_discharge = 0.367 us, f = 62.6 kHz (const-R model 62.0 kHz)
+   I_in = 0.30 mA: t_charge = 9.51 us, t_discharge = 0.388 us, f = 99.8 kHz (const-R model 99.1 kHz)
+   I_in = 0.50 mA: t_charge = 5.39 us, t_discharge = 0.457 us, f = 167.7 kHz (const-R model 166.9 kHz)
+bench R_S = 10.0 kOhm, C = 1 nF, V0 = 4.0 V: t_charge 16.23 us, t_dis 0.404 us -> f = 59.7 kHz (V_set 2.90 V: 45.1 kHz, 2.67 V: 70.4 kHz)
+bench R_S = 10.0 kOhm, C = 1 nF, V0 = 5.0 V: t_charge 8.95 us, t_dis 0.440 us -> f = 105.2 kHz (V_set 2.90 V: 96.0 kHz, 2.67 V: 114.6 kHz)
+bench R_S = 22.0 kOhm, C = 1 nF, V0 = 6.0 V: t_charge 17.07 us, t_dis 0.378 us -> f = 56.9 kHz (V_set 2.90 V: 50.5 kHz, 2.67 V: 63.0 kHz)
+bench R_S = 4.7 kOhm, C = 1 nF, V0 = 3.2 V: t_charge 23.39 us, t_dis 0.556 us -> f = 41.6 kHz (V_set 2.90 V: 0.0 kHz, 2.67 V: 84.0 kHz)
+   R_S = 4.7 kOhm: oscillates for 3.20 V < V0 < 3.44 V
+   R_S = 10.0 kOhm: oscillates for 3.66 V < V0 < 6.99 V
+   R_S = 22.0 kOhm: oscillates for 4.71 V < V0 < 15.03 V
+  saved /Users/killercookie/Main file/School-Code/Nano and Quantum lab 1/3. Neuromorphic/Research and presentation/Research/figures/G3c/G3c_lif_fI.pdf/.png
+C =      1 pF: tau_m = 0.03-0.05 us (chord 49-31 kOhm), E_cap = 3.84e-12 J, E_total(1.5 x rheobase) = 1.09e-11 J, ratio 2.8, ISI 1.48e-07 s
+C =     10 pF: tau_m = 0.31-0.49 us (chord 49-31 kOhm), E_cap = 3.84e-11 J, E_total(1.5 x rheobase) = 6.77e-11 J, ratio 1.8, ISI 4.02e-07 s
+C =    100 pF: tau_m = 3.10-4.90 us (chord 49-31 kOhm), E_cap = 3.84e-10 J, E_total(1.5 x rheobase) = 6.36e-10 J, ratio 1.7, ISI 2.94e-06 s
+C =   1000 pF: tau_m = 31.00-49.00 us (chord 49-31 kOhm), E_cap = 3.84e-09 J, E_total(1.5 x rheobase) = 6.31e-09 J, ratio 1.6, ISI 2.83e-05 s
+C = 1 nF, I_in = 3 x rheobase: E_total = 4.78e-09 J
+leak power at threshold: 0.24 mW
+  saved /Users/killercookie/Main file/School-Code/Nano and Quantum lab 1/3. Neuromorphic/Research and presentation/Research/figures/G3c/G3c_energy.pdf/.png

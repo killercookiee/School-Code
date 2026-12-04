@@ -1,0 +1,286 @@
+% D2 : Memristor-based AI accelerators, state of the art (course reference [3])
+\chapter{Memristor-based AI accelerators: state of the art (course reference 3: Huang et al.\ 2024)}\label{ch:D2}
+
+\begin{takeaways}
+\begin{itemize}
+\item Course reference [3] (Huang et al.\ 2024) was read in full, from the copy that the NSF Public Access Repository serves freely. Its central claim is that \emph{non-volatile} memristive memory lets a crossbar compute a vector--matrix product in place and in one step, by Ohm's and Kirchhoff's laws. Its own benchmark (Table~1, Fig.~4) prints peak efficiencies of 2.2 to 718~TOPS/W for 21 macros and chips (the 718, and the 417.96 of another row, contradict the titles of the cited papers, which give 65.0 and 195.7~TOPS/W; without these two rows the top is 416.5~TOPS/W), and shows that the analogue--digital converters, not the crossbar, take a ``substantial portion'' of area and power in most chips. A co-design ecosystem that spans device, circuit, architecture and algorithm is the ``pressing need'' it names~\cite{huang2024memristor} (Section~\ref{D2:sec:huangbench}).
+\item Measured chips have reached full-system scale. IBM's 14-nm phase-change chip holds 35 million PCM devices in 34 tiles and sustains up to 12.4~TOPS/W. Across five chips it runs a 45-million-weight speech model (RNNT) at a word error rate of 9.258\,\%, against 7.452\,\% in software~\cite{ambrogio2023analog}.
+\item Accuracy close to software is now measured on silicon, not only emulated. NeuRRAM (130-nm RRAM, 48 cores, 3 million cells) reaches 99.0\,\% on MNIST and 85.7\,\% on CIFAR-10~\cite{wan2022compute}. The 64-core IBM PCM chip reaches 92.81\,\% on CIFAR-10 against a software baseline of 93.67\,\%~\cite{legallo202364}.
+\item A 22-nm foundry RRAM macro reaches 15.6--194.4~TOPS/W (8-bit down to binary)~\cite{hung2021four}, but IBM's full PCM chips and single cores with analogue weights stay near 10~TOPS/W~\cite{ambrogio2023analog,legallo202364,khaddamaljameh2022hermes}. (The review also lists a 22-nm RRAM processor at 251~TOPS/W peak, a value not checked here~\cite{huang2024memristor}.) Data converters, routing and digital processing, not the crossbar, set the system figure.
+\item The open gaps are precision and drift, write endurance for training, peripheral overhead, yield and the software stack~\cite{huang2024memristor,jiang2025current}. On precision, a foundry RRAM device has shown 2,048 distinguishable conductance levels~\cite{rao2023thousands}.
+\item Large language models are the 2025 frontier, and so far in simulation only. Hardware-aware training brings Phi-3-mini and Llama-3.2-1B under a measured PCM noise model to 4-bit-weight accuracy~\cite{buchel2025analog}. A gain-cell attention design is estimated to cut attention energy by about four orders of magnitude against GPUs~\cite{leroux2025analog}.
+\item Our \VO\ nanogap devices are \emph{volatile}: the supervisor's data set (device 2p2 of the same chip) shows a relaxation to the HRS with a half-time $t_{50}\approx\SI{0.12}{\micro\second}$. That makes them neuron or oscillator elements, not weight storage for these accelerators. The accelerator literature names our observed problems: one device of five switching, set-voltage drift, resistance change after a thermal cycle.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A neural-network layer computes $\mathbf{y}=W\mathbf{x}$ followed by a nonlinearity. In a digital processor the weight matrix $W$ sits in memory (DRAM, SRAM) and has to be moved to the arithmetic units for every product. When weights are used only once per input, as in inference with batch size one or in the token-by-token generation of a language model, moving data costs more time and energy than computing with it. This is the ``von Neumann bottleneck'' that Huang et al.\ name as the reason digital accelerators struggle with large AI models~\cite{huang2024memristor}. For attention in transformers, Leroux et al.\ make it concrete. In a GPU the whole key--value cache, for example 8~Gb for Mistral~7B at batch size 1, must be moved from high-bandwidth memory into SRAM for every generated token, and ``the energy for data access exceeds the energy required for computations''~\cite{leroux2025analog}.
+
+In-memory computing removes the transfer. Each weight $W_{ij}$ is stored as a conductance $G_{ij}$ at the crossing of row $j$ and column $i$ of a crossbar. Voltages $V_j$ that encode the input are applied to the rows. Ohm's law gives the current through each cell and Kirchhoff's current law sums the currents on each column:
+\begin{equation}
+  I_i=\sum_j G_{ij}V_j , \qquad W_{ij}\propto G^{+}_{ij}-G^{-}_{ij}.
+  \label{D2:eq:mvm}
+\end{equation}
+A whole matrix--vector product with $N\times M$ multiply--accumulate (MAC) operations happens in one read step. Signed weights use a differential pair of devices. NeuRRAM does this with two RRAM cells on adjacent rows~\cite{wan2022compute}. The IBM chips use two or four PCM devices per weight, $W=F(G^{+}-G^{-})+g^{+}-g^{-}$~\cite{ambrogio2023analog}.
+
+The price is analog imprecision. A device conductance is set only to within a programming tolerance, it relaxes and drifts after programming, it is noisy when read, and the wires have resistance. An analog-to-digital converter (ADC) on every column, or a time-domain equivalent, costs area and energy. Huang et al.\ therefore organise the field as a stack of four layers: devices (cells and 2D or 3D crossbars), peripheral circuits (DAC/ADC and programming), architecture (tiles, multicore chips, on-chip networks) and algorithms (hardware-aware training, mapping)~\cite{huang2024memristor}. They stress that progress has to be co-optimised across the layers. NeuRRAM's design is the clearest worked example of this (Fig.~\ref{D2:fig:neurram}a)~\cite{wan2022compute}.
+
+Two figures of merit recur. The first is energy efficiency in TOPS/W (tera-operations per second per watt). Its inverse is the energy per operation, and one MAC counts as two operations:
+\begin{equation}
+  E_{\mathrm{op}}=\frac{1}{\eta}, \qquad \eta=10~\text{TOPS/W}\;\Rightarrow\;E_{\mathrm{op}}=\SI{100}{\femto\joule}.
+  \label{D2:eq:eop}
+\end{equation}
+The second is accuracy relative to a software baseline. MLPerf counts as ``software-equivalent'' (SWeq) an accuracy within 99\,\% of the original model~\cite{ambrogio2023analog}. TOPS/W numbers are comparable only at the same input, weight and output precision and at the same level of the system: macro, chip or full system. Section~\ref{D2:sec:synth} comes back to this.
+
+There are two kinds of accelerator. An \emph{inference} accelerator programs its weights once, using an iterative write--verify loop, and then only reads them. Slow and energetic writing is acceptable there as a one-time cost~\cite{jiang2025current}. A \emph{training} accelerator must update weights millions of times, in small, linear and symmetric steps. Limited endurance and high write energy then become the obstacle~\cite{jiang2025current}. This is why every large-scale chip in this chapter is an inference chip.
+
+\section{Findings by source}
+
+\subsection{The course review and the general overviews}
+
+\source{huang2024memristor}{Huang, Ando, Sebastian, Chang, Yang, Xia 2024, Nat.\ Rev.\ Electr.\ Eng.}
+This is a review. OpenAlex lists it as closed, but the NSF Public Access Repository (record 10560117) serves the full 14-page article freely, and that copy was read in full (abstract, all sections, Table~1, Figs.~1--5 and the annotated references). The review covers four things~\cite{huang2024memristor}:
+(i) memristive cells and crossbars, ``evolving from 2D to 3D structure'';
+(ii) CMOS peripherals that balance the bit precision of inputs, weights and outputs against latency, area and energy;
+(iii) the evolution ``from proof-of-concept demonstrations in single memristive crossbar arrays with discrete components to industry-level AI model implementations on multicore chips with integrated peripherals'';
+(iv) hardware--software co-design (device modelling, hardware-aware training, circuit and system simulation), which it judges to be ``still in its early phase''.
+Its figure titles show what the review is built around:
+\begin{itemize}
+  \item Fig.~2: cell and crossbar designs;
+  \item Fig.~3: in-memory computing schemes and architectures;
+  \item Fig.~4: ``computing performance and hardware resource breakdown of published memristive macros and integrated chips'';
+  \item Fig.~5: the co-design diagram.
+\end{itemize}
+Its annotated references single out several milestones (now checked in the full text). Prezioso et al.\ (2015) trained a $12\times12$ \ce{TiO2} crossbar in hardware. Li et al.\ (2018) ran a $128\times64$ 1T1R crossbar, the largest analogue VMM array at that time. Lin et al.\ (2020) built, ``to our knowledge'', the first 3D memristive crossbar for parallel convolution. Rao et al.\ (2023) reported 2,048 levels, ``the highest to date''. The two IBM PCM chips are also annotated. The abstract stresses ``technology scale-up and commercialization''~\cite{huang2024memristor}.
+Points from the body text that the abstract does not give~\cite{huang2024memristor}:
+\begin{itemize}
+  \item Device classes: redox (RRAM) cells have many states, small size, good endurance and retention but slower switching and higher switching energy; PCM adds state drift and even higher switching energy; magnetic and ferroelectric cells are fast and low-energy but not yet stable enough. Redox and PCM are therefore the ones integrated in macros and chips.
+  \item Precision: up to 2,048 levels (11 bits) in single devices, but chips for edge inference use 16--64 states (4--6 bits), which the authors judge sufficient for software-level accuracy; 8-bit work uses several cells per weight at a cost in area and energy.
+  \item Most integrated macros use \emph{binary} cells with digital row drivers; multibit inputs are applied as binary pulses, either to several subarrays in parallel or as a sequence in time.
+  \item The sneak-path current limits passive (1R) crossbars; the 1T1R cell is ``the leading choice'', and two-terminal selectors still fail on the combined demands of endurance, selectivity, nonlinearity and speed.
+  \item Fully on-chip learning ``remains a major challenge''; a sign-based modified backpropagation gives about 100 times better energy efficiency than write-and-verify off-chip training.
+  \item The outlook asks for low-conductance cells to limit IR drop in large arrays, and notes that a gap remains ``between these advancements and commercially ready edge AI accelerators that can be widely deployed''.
+\end{itemize}
+Its authors include several of the chip designers whose work it reviews (Chang is an author of~\cite{hung2021four}, Sebastian of~\cite{legallo202364,khaddamaljameh2022hermes}), and the competing-interests statement says that Xia and Yang are co-founders and paid consultants of the start-up TetraMem~\cite{huang2024memristor}. It is authoritative, though not neutral.
+
+\source{mannocci2023memory}{Mannocci et al.\ 2023, APL Mach.\ Learn.\ (Perspective)}
+Only the abstract was read: the publisher PDF refused scripted download. The perspective maps the field into memory technologies (CMOS and emerging resistive), circuits (crosspoint arrays, closed-loop arrays, ternary CAM) and algorithms. It makes one point worth remembering: the same crosspoint array can do the forward matrix--vector product of inference and also the outer-product update of backpropagation training~\cite{mannocci2023memory}. It is a good open-access orientation map for the talk.
+
+\source{jiang2025current}{Jiang, Xu, Li, Li 2025, arXiv preprint (``Current opinions'')}
+This is a recent open review. Its frank verdict: memristor accelerators ``have not yet achieved commercial success''; GPUs will dominate general-purpose machine learning, and memristors ``stand a better chance in edge devices'' with a limited energy budget~\cite{jiang2025current}. On the device level it lists:
+\begin{itemize}
+  \item conductance variation: inaccurate programming, short-term fluctuation, long-term drift;
+  \item retention: $\geq10$ years for \ce{TaO_x} filaments;
+  \item the problem of a too-high conductance;
+  \item endurance: redox devices beyond $10^{7}$ and up to $10^{12}$ cycles in the best reports, GST phase-change cells $10^{8}$.
+\end{itemize}
+It notes that device noise, a nuisance for precise computing, is a resource for probabilistic computing~\cite{jiang2025current}. As a preprint it has not been peer reviewed, and its endurance figures are second-hand.
+
+\subsection{The review's own benchmark: Table 1 and Fig.~4 of Huang et al.}\label{D2:sec:huangbench}
+Huang et al.\ compare 21 memristive (18 labelled RRAM, 3 PCM) and 2 digital SRAM in-memory computing macros and chips in their Table~1, and plot the trends in Fig.~4 (reproduced as Fig.~\ref{D2:fig:huang4})~\cite{huang2024memristor}. Table~\ref{D2:tab:huang1} copies the rows that matter for this chapter. Two footnotes of the original decide how to read it: the precision is ``the highest precision achieved'', and the energy efficiency is ``the peak energy efficiency reported''~\cite{huang2024memristor}. A row therefore does not say that the highest efficiency was reached at the highest precision.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Selected rows of Table~1 of Huang et al.~\cite{huang2024memristor}, copied as printed. Precision = input/weight/output bits (highest reported); efficiency = peak reported value. ``NA'' as in the original. The reference column names the primary paper; works not opened for this chapter are given by their first author as listed in the review. $E_{\mathrm{op}}=1/\eta$ is our arithmetic, eq.~\eqref{D2:eq:eop}, at the end of the range that gives the lowest energy. $^{*}$The upper value disagrees with the title of the cited paper in the review's own reference list (Khwa: 20.5--65.0~TOPS/W; Xue: 11.91--195.7~TOPS/W).}
+\label{D2:tab:huang1}
+\begin{tabular}{@{}l l c l r r r@{}}
+\toprule
+Device & Work (review ref.) & Node (nm) & Capacity & Precision & $\eta$ (TOPS/W) & $E_{\mathrm{op}}$ (fJ) \\
+\midrule
+RRAM & Hung 2021~\cite{hung2021four} (29) & 22 & 4\,Mb & 8b/8b/14b & 15.6--194.4 & 5.1 \\
+RRAM & Hung 2023 (47) & 22 & 8\,Mb & 8b/8b/19b & 21.6--416.5 & 2.4 \\
+RRAM & W.-H.\ Huang 2023 (48) & 22 & 4\,Mb & 8b/8b/24b & 51.4--251 & 4.0 \\
+RRAM & Xue 2021 (125) & 22 & 4\,Mb & 8b/8b/14b & 11.91--417.96$^{*}$ & 2.4 \\
+PCM & Khwa 2022 (88) & 40 & 2\,Mb & 8b/8b/19b & 20.5--718$^{*}$ & 1.4 \\
+RRAM & Prabhu 2022, CHIMERA (84) & 40 & 2\,Mb & 8b/8b/8b & 2.2 & 455 \\
+RRAM & NeuRRAM~\cite{wan2022compute} (38) & 130 & 3\,Mb & 8b/analogue/10b & 7--43 & 23 \\
+PCM & Le Gallo 2023~\cite{legallo202364} (30) & 14 & 12\,Mb & 8b/analogue/8b & 2.48--9.76 & 102 \\
+PCM & Ambrogio 2023~\cite{ambrogio2023analog} (31) & 14 & 35\,Mb & 8b/analogue/8b & 12.4 & 81 \\
+SRAM & digital CIM (95) & 4 & 54\,kb & 16b/12b/14b & 32.1--87.4 & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What the table and figure show, with our arithmetic:
+\begin{itemize}
+  \item The peak efficiencies of the memristive entries span 2.2~TOPS/W (CHIMERA, 40~nm RRAM) to 718~TOPS/W (Khwa 2022, 40~nm PCM macro). By eq.~\eqref{D2:eq:eop} that is $1/(2.2\times10^{12})\,\mathrm{J}=\SI{455}{\femto\joule}$ down to $1/(718\times10^{12})\,\mathrm{J}=\SI{1.4}{\femto\joule}$ per operation, a factor of $718/2.2\approx330$~\cite{huang2024memristor}. These end points are the review's numbers as printed, and the top one is doubtful: the review's own reference list titles the Khwa paper ``20.5--65.0~TOPS/W'', and the Xue 2021 row (417.96) likewise exceeds the 195.7~TOPS/W of its title~\cite{huang2024memristor}. Leaving out these two rows, the top is 416.5~TOPS/W (Hung 2023), $\approx\SI{2.4}{\femto\joule}$ per operation and a span of about 190. The safe statement is ``from a few to a few hundred TOPS/W''.
+  \item The large chips with analogue weights sit at the low end: 2.48--9.76~TOPS/W for the 64-core chip and 12.4~TOPS/W for the 35-Mb chip; the high values belong mostly to single macros, in the case we could check (Hung 2021) at their lowest precision~\cite{huang2024memristor,hung2021four}. This is the same macro-versus-chip trap as in Fig.~\ref{D2:fig:tops}. Not every chip is low, though: Fig.~4b plots a 22-nm RRAM processor with SLC/MLC weights (W.-H.\ Huang 2023, about $1.7\times10^{7}$ cells in the plot, 4~Mb in Table~1) at 251~TOPS/W and Yao 2020 at 110.14~TOPS/W, both peak values not checked here~\cite{huang2024memristor}.
+  \item The review lists NeuRRAM at 7--43~TOPS/W (Fig.~4b: 40~TOPS/W). NeuRRAM itself uses the energy--delay product as its figure of merit and gives TOPS/W only in its Extended Data Fig.~12e, as peak values at full array utilisation~\cite{wan2022compute}.
+  \item The efficiency values in Table~1 for the works we opened (Hung 2021 abstract only, Le Gallo, Ambrogio) agree with the primary papers~\cite{hung2021four,legallo202364,ambrogio2023analog}.
+  \item The digital SRAM macro at 4~nm reaches 33.3--49.9~TOPS/mm$^2$, against 0.4--1.55~TOPS/mm$^2$ for the best memristive entry with a density value (the 14-nm PCM chip)~\cite{huang2024memristor}. The review says so in words: memristive devices ``are not yet mature enough to be integrated into advanced CMOS process nodes, resulting in low area efficiency''.
+  \item Fig.~4c,d, read off the radar charts (approximate): the crossbar takes at most about 40\,\% of the area of any macro shown, and in energy the AD/DA axis reaches the highest values for most macros, up to the outer ring for one; only the 28-nm macro has a large crossbar share, about two-thirds~\cite{huang2024memristor}.
+  \item One row needs care: the 22-nm entry of review ref.~129 is labelled RRAM in Table~1, but the title of that paper calls it a ``spintronic'' (MRAM) macro~\cite{huang2024memristor}.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/D2/huang_fig4.png}
+  \caption{The benchmark of course reference [3]. (a) Normalised figure of merit (energy efficiency $\times$ input precision $\times$ weight precision $\times$ output ratio) of memristive macros, 2019--2023. (b) Multicore chips: number of memory cells against year, labelled with peak TOPS/W. The largest chip (35 million cells) is not the most efficient. (c) Area and (d) energy shares of crossbar, digital peripherals and AD/DA conversion for macros at several CMOS nodes: see how far the AD/DA corner reaches. Numbers in brackets are the review's references (30: Le Gallo, 31: Ambrogio, 37: Yao, 38: NeuRRAM).\credit{huang2024memristor}{Fig.~4}{(c) Springer Nature Limited 2024, private study only}}
+  \label{D2:fig:huang4}
+\end{figure}
+
+\paragraph{What to attribute to [3], and what to the primary papers.} Quote from Huang et al.\ the framing and the review's own judgements: the four-layer stack, ``pivotal transition'', the 16--64 states that suffice at the edge, that ADCs take a substantial portion of area and power, the remaining gap to commercially ready accelerators, and the Table~1 ranges \emph{as a compilation}. Quote chip numbers (accuracy, word error rate, number of devices, the exact TOPS/W of one operating mode) from the primary papers, which this chapter opened for NeuRRAM, the IBM chips and HERMES. Values in Table~\ref{D2:tab:huang1} from works not opened here (Hung 2023, W.-H.\ Huang, Xue, Khwa, CHIMERA, the SRAM macro) are the review's numbers, not checked against their sources.
+
+\subsection{Landmark RRAM chips and macros}
+
+\source{yao2020fully}{Yao et al.\ 2020, Nature}
+Abstract only (closed). This work integrated eight 2,048-cell memristor arrays into a five-layer convolutional network that is fully implemented in hardware. A hybrid training scheme compensates for device imperfections. The system reaches more than 96\,\% on MNIST, and the authors claim an energy efficiency ``more than two orders of magnitude greater'' than GPUs~\cite{yao2020fully}. It was the first complete CNN on memristor crossbars. MNIST is an easy benchmark, and the GPU comparison concerns the arrays, not a packaged system.
+
+\source{hung2021four}{Hung et al.\ 2021, Nat.\ Electron.}
+Abstract only (closed). This is a 4-Mb non-volatile compute-in-memory macro on 22-nm \emph{foundry} binary RRAM and CMOS. Latency is \num{5.2}--\SI{15.2}{\nano\second}. Energy efficiency is 194.4~TOPS/W for binary operands and 15.6~TOPS/W for 8-bit input and 8-bit weight dot products~\cite{hung2021four}. Each cell stores one bit, and multibit weights are spread over several cells. The factor of 12 between binary and 8-bit operation is the clearest illustration that ``TOPS/W'' without a precision label means little.
+
+\source{wan2022compute}{Wan et al.\ 2022, Nature (NeuRRAM)}
+Open access (CC~BY), full text read. The chip has 48 compute-in-memory cores, each with a $256\times256$ 1T1R array, about 3 million RRAM devices in total. The cell stack is TiN/\ce{HfO_x}/\ce{TaO_x}/TiN on a 130-nm foundry CMOS process~\cite{wan2022compute}. A ``transposable neurosynaptic array'' interleaves the neuron (ADC) circuits with the array, so data can flow in both directions. This serves CNNs, LSTMs and a restricted Boltzmann machine. Fully measured results, with weights quantised to 4 bits:
+\begin{itemize}
+  \item 99.0\,\% on MNIST;
+  \item 85.7\,\% on CIFAR-10;
+  \item 84.7\,\% on Google speech commands;
+  \item a 70\,\% reduction of image-reconstruction error;
+  \item an energy--delay product (EDP) 1.6 to 2.3 times lower than earlier RRAM chips across bit precisions (the abstract says ``two-times better'' energy efficiency); these are peak values at full array utilisation that exclude intermediate data transfer~\cite{wan2022compute}.
+\end{itemize}
+Three practical lessons:
+\begin{enumerate}
+  \item Software emulation ``often overestimates accuracies''. Seven hardware non-idealities have to be modelled, from wire and driver resistance to conductance relaxation and ADC offsets~\cite{wan2022compute}.
+  \item RRAM conductance relaxes after programming, mostly within the first second, so a tight write--verify window is wasted effort~\cite{wan2022compute}.
+  \item Training with injected noise raises CIFAR-10 accuracy on the noisy weights from 25.34\,\% to 85.99\,\%~\cite{wan2022compute}.
+\end{enumerate}
+The authors project that the EDP improves by at least 535 times when scaling from 130~nm to 7~nm~\cite{wan2022compute}. This is a projection, not a measurement.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/D2/neurram_fig1.png}
+  \caption{NeuRRAM as the worked example of co-design. (a) The design stack from technology (RRAM integrated with CMOS) up to algorithm. (b) The 48-core chip. (d) Normalised energy--delay product versus input bit precision, compared with earlier RRAM chips at 22--180~nm. (e) Classification error measured on the chip (red) against software with 4-bit (blue) and 3-bit (grey) weights. On CIFAR-10 the chip (14.3\,\% error) sits between the two software models.\credit{wan2022compute}{Fig.~1}{CC BY 4.0}}
+  \label{D2:fig:neurram}
+\end{figure}
+
+\source{rao2023thousands}{Rao et al.\ 2023, Nature}
+Abstract only (closed). This work reached 2,048 conductance levels, that is 11 bits, in memristors of fully integrated $256\times256$ arrays made on CMOS in a commercial foundry~\cite{rao2023thousands}. The authors identify the physics that had limited the number of levels and give operating protocols, a ``denoising'' step, that avoid the limit. Their motivation is the edge-deployment model: train in the cloud, then program the downloaded weights directly~\cite{rao2023thousands}. This answers the precision objection at device level. It does not yet show 11-bit computing accuracy at array level, where read noise and IR drop add their own errors.
+
+\subsection{Phase-change memory and MRAM chips}
+
+\source{khaddamaljameh2022hermes}{Khaddam-Aljameh et al.\ 2022, IEEE J.\ Solid-State Circuits (HERMES core)}
+Read from the TU Delft repository copy. This is a single $256\times256$ in-memory compute core: multilevel PCM integrated in the back end of 14-nm CMOS, with 256 current-controlled-oscillator ADCs at a \SI{4}{\micro\metre} pitch. It reaches 1.59~TOPS/mm$^2$ and 10.5~TOPS/W at a \SI{1}{\giga\hertz} clock. MNIST and CIFAR-10 were run on two cores~\cite{khaddamaljameh2022hermes}. The core became the building block of the 64-core chip below.
+
+\source{legallo202364}{Le Gallo et al.\ 2023, Nat.\ Electron.\ (arXiv version read)}
+The chip has 64 HERMES-type $256\times256$ PCM cores with an on-chip network, plus digital units for activations and LSTM cell-state arithmetic. It holds more than 4 million weights. For 8-bit input/output MVMs it reaches a peak throughput of 16.1--63.1~TOPS at 2.48--9.76~TOPS/W, depending on the read mode: four-phase (high precision) or one-phase~\cite{legallo202364}. ResNet-9 on CIFAR-10 reaches 92.81\,\%, less than 1\,\% below the software 93.67\,\%. Character prediction (Penn Treebank) and image captioning are also shown~\cite{legallo202364}. Some data still pass through an FPGA on the test board~\cite{legallo202364}.
+
+\source{ambrogio2023analog}{Ambrogio et al.\ 2023, Nature (IBM analog-AI chip)}
+Open access (CC~BY), full text read. The 14-nm chip has 34 analog tiles, each a $512\times2048$ PCM crossbar, 35 million PCM devices in total (Fig.~\ref{D2:fig:ibm}). Activations travel between tiles as pulse durations over a 2D mesh, which avoids digitising at every layer~\cite{ambrogio2023analog}. A keyword-spotting network reached 86.14\,\% end-to-end, above the SWeq limit of 85.88\,\%. The MLPerf RNNT speech transcriber has more than 45 million weights on more than 140 million PCM devices across five chips. It reached a word error rate of 9.258\,\%: 1.81 percentage points above the software 7.452\,\% and 0.88 points short of SWeq~\cite{ambrogio2023analog}. The best chip (chip 4, the one with the most on-chip weights) sustains 12.4~TOPS/W; the authors estimate 6.7~TOPS/W for the whole analog--digital system~\cite{ambrogio2023analog}. The chip has no explicit digital processing, so for the RNNT the vector--vector products and activation functions run off chip. The full-system efficiency is therefore lower than the chip number.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/D2/ambrogio_fig1.png}
+  \caption{IBM's 14-nm analog-AI chip. (a) Speech-recognition word error rate has fallen as models grew to around a billion parameters. The analog chip's RNNT result is marked ``this work''. (b) Workflow from a trained network to the chip. (c) Micrograph: 34 PCM tiles in a grid; 512 input durations enter, 512 outputs leave. (d) Inputs are sent as pulse-width-modulated durations and pass between tiles without digitisation.\credit{ambrogio2023analog}{Fig.~1a--d}{CC BY 4.0}}
+  \label{D2:fig:ibm}
+\end{figure}
+
+\source{jung2022crossbar}{Jung et al.\ 2022, Nature (Samsung MRAM crossbar)}
+Abstract only (closed). MRAM is endurant and already in commercial production, but its low resistance would make a current-summing crossbar draw a large current. The Samsung team therefore sums \emph{resistances} instead of currents in a $64\times64$ MRAM array with 28-nm CMOS readout~\cite{jung2022crossbar}. A two-layer perceptron classifies MNIST at 93.23\,\% against 95.24\,\% in software. An emulated 8-layer VGG with the measured errors reaches 98.86\,\% (software 99.28\,\%)~\cite{jung2022crossbar}. The result is significant because it is a third memory technology from a major foundry, not because of its size.
+
+\subsection{Large language models and transformers}
+
+\source{buchel2025analog}{B\"uchel et al.\ 2025, NeurIPS 2025 (arXiv 2505.09663, ``Analog foundation models'')}
+Open, full text read. A correction to the seed list: this paper appeared at NeurIPS 2025, not in Nat.\ Comput.\ Sci. Off-the-shelf LLMs do not reach 4-bit-level accuracy under the noise and input/output quantisation of analog in-memory computing~\cite{buchel2025analog}. The IBM/ETH team retrains Phi-3-mini-4k-instruct and Llama-3.2-1B-Instruct with hardware-aware training (AIHWKIT-Lightning) and knowledge distillation, on less than 1\,\% of the pre-training tokens. Under ``hardware-realistic'' weight noise the models then match 4-bit-weight, 8-bit-activation baselines. They also gain up to 4.74\,\% on MATH-500 with test-time compute scaling~\cite{buchel2025analog}. All results are \emph{simulated}. The noise model comes from the 64-core PCM chip~\cite{buchel2025analog,legallo202364}, and no LLM was run on analog silicon.
+
+\source{leroux2025analog}{Leroux et al.\ 2025, Nat.\ Comput.\ Sci.}
+Open access (CC~BY), full text read. Self-attention needs weights (the key and value projections) that are rewritten for every token. That is the opposite of what a non-volatile memristor is good at. The authors therefore use \emph{gain cells}: CMOS charge-storage cells, not memristors, which are written quickly and multiply in analog (Fig.~\ref{D2:fig:leroux})~\cite{leroux2025analog}. Their CMOS gain cell leaks with a (simulated) time constant $\tau=\SI{5}{\milli\second}$, and the stored value decays. They make a virtue of this with sliding-window attention: only the last $M$ tokens are kept~\cite{leroux2025analog}. A charge-to-pulse converter replaces the ADC between the two attention dot products. An initialisation algorithm adapts pre-trained GPT-2 weights to the hardware non-idealities~\cite{leroux2025analog}. In the circuit-level estimate, one attention head needs about \SI{6.1}{\nano\joule} per token and \SI{65}{\nano\second} latency. Against GPUs this is a speed-up of 100 (H100) to 7,000 (Jetson Nano), and an energy reduction of 40,000 to 90,000~\cite{leroux2025analog}. The paper quotes this differently in two places: ``two and four orders of magnitude'' for latency and energy, respectively, in the abstract, but ``five and two orders of magnitude'' for energy and latency, respectively, in the list of contributions. The design is simulated with a layout floorplan; it is not a measured chip.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/D2/leroux_fig1.png}
+  \caption{Analog attention with gain cells. (a) Multi-head attention. (b) Two gain-cell arrays compute $S=QK^{T}$ and $\phi(S)V$. A charge-to-pulse circuit (c) passes the result on without an ADC. (d) The signed multiplier gain cell. (e) Simulated cell current against stored voltage. (f) Leakage of the stored weight over \SI{10}{\milli\second}. This volatility is the same property that makes our \VO\ devices unsuitable as weight memory. Here it is harmless, because attention keeps only a short sliding window.\credit{leroux2025analog}{Fig.~1}{CC BY 4.0}}
+  \label{D2:fig:leroux}
+\end{figure}
+
+\subsection{Industry status}
+
+\source{lanza2025growing}{Lanza et al.\ 2025, Nature (Review, ``The growing memristor industry'')}
+Abstract only (closed). The review describes a fast-growing memristor industry ``raising abundant capital investment, creating new jobs and placing advanced products in the market''. It surveys products already on sale, prototypes at high technology-readiness level, and the obstacles to adoption, with embedded memory and in-memory computing as the main uses (its Fig.~2)~\cite{lanza2025growing}. The company-level picture below was not checked against open sources and is given for orientation only. \unverified{Embedded RRAM and MRAM are offered as non-volatile memory options in foundry processes, for example at TSMC and GlobalFoundries}. \unverified{Weebit~Nano and CrossBar license RRAM IP}. \unverified{Mythic sells analog compute-in-memory chips based on \emph{flash} memory, not memristors}. \unverified{TetraMem and Rain are start-ups working on memristive and analog AI hardware}. What the open literature shows is that foundry-made RRAM (22~nm in~\cite{hung2021four}; commercial foundry in~\cite{rao2023thousands}) and Samsung MRAM~\cite{jung2022crossbar} are already used for compute-in-memory research.
+
+\section{Synthesis}\label{D2:sec:synth}
+
+\paragraph{Where the field stands.} Between 2020 and 2023 the demonstrations grew from single arrays with off-chip converters to multicore chips with on-chip conversion and routing. They grew from MNIST to CIFAR-10, keyword spotting and a 45-million-weight speech transcriber. The memory devices went from home-made to foundry-made (Table~\ref{D2:tab:chips}). This matches the arc that Huang et al.\ describe~\cite{huang2024memristor}. In our sample the largest systems are PCM-based (IBM), and the most efficient macro is RRAM-based~\cite{hung2021four}.
+
+\paragraph{Efficiency: macro versus chip.} Figure~\ref{D2:fig:tops} shows the trap. A macro (array plus converters) at its lowest precision reaches about 200~TOPS/W~\cite{hung2021four}. Complete chips with routing and digital units sustain about 10~TOPS/W at 8-bit I/O~\cite{khaddamaljameh2022hermes,legallo202364,ambrogio2023analog}, and less in their high-precision mode: 2.48~TOPS/W~\cite{legallo202364}. By eq.~\eqref{D2:eq:eop}, 12.4~TOPS/W corresponds to $1/(12.4\times10^{12})\,\mathrm{J}\approx\SI{81}{\femto\joule}$ per operation. NeuRRAM uses EDP as its figure of merit and gives TOPS/W only in an Extended Data figure~\cite{wan2022compute}; Huang et al.\ list it at 7--43~TOPS/W (peak)~\cite{huang2024memristor}, so it is left off this plot. Table~1 of Huang et al.\ shows the same picture over 21 memristive entries: 2.2 to 718~TOPS/W peak as printed (the top value doubtful, see Section~\ref{D2:sec:huangbench}), with the large PCM chips at the low end (Table~\ref{D2:tab:huang1})~\cite{huang2024memristor}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/D2/tops_per_watt.png}
+  \caption{Reported energy efficiency of RRAM and PCM in-memory compute hardware. Where a range is reported, the triangle marks the most favourable mode and the dot the 8-bit or high-precision mode. Hung 2021: binary versus 8-bit-input/8-bit-weight. IBM 64-core: both endpoints are 8-bit I/O, one-phase versus four-phase read. Hung's numbers are for a \emph{macro} and exclude system overheads. The IBM numbers are for complete chips. The spread of ten within one paper is as large as the spread between papers. Data from~\cite{hung2021four,khaddamaljameh2022hermes,legallo202364,ambrogio2023analog}.\owncredit{plot of the values quoted in the cited papers}}
+  \label{D2:fig:tops}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Landmark memristive and analog in-memory computing demonstrations. ``--'' means not reported in the part of the paper we read. Rows marked ``sim.'' are simulations, not measured chips.}
+\label{D2:tab:chips}
+\begin{tabularx}{\linewidth}{@{}l c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l@{}}
+\toprule
+Work & Year & Device, node & Size & Task, accuracy & TOPS/W \\
+\midrule
+Yao~\cite{yao2020fully} & 2020 & RRAM & 8 arrays $\times$ 2,048 cells & 5-layer CNN, MNIST $>$96\,\% & -- ($>$100$\times$ GPU) \\
+Hung~\cite{hung2021four} & 2021 & RRAM, 22\,nm foundry & 4\,Mb macro & dot products, 1--8 bit & 194.4 / 15.6 \\
+HERMES~\cite{khaddamaljameh2022hermes} & 2022 & PCM, 14\,nm & $256\times256$ core & MNIST, CIFAR-10 (2 cores) & 10.5 \\
+Jung~\cite{jung2022crossbar} & 2022 & MRAM, 28\,nm & $64\times64$ & MNIST 93.23\,\% (SW 95.24) & -- \\
+NeuRRAM~\cite{wan2022compute} & 2022 & RRAM, 130\,nm & 48 cores, 3\,M cells & MNIST 99.0, CIFAR-10 85.7, KWS 84.7\,\% & EDP (7--43 in~\cite{huang2024memristor}) \\
+Le Gallo~\cite{legallo202364} & 2023 & PCM, 14\,nm & 64 cores, $>$4\,M weights & CIFAR-10 92.81\,\% (SW 93.67) & 9.76 / 2.48 \\
+Ambrogio~\cite{ambrogio2023analog} & 2023 & PCM, 14\,nm & 34 tiles, 35\,M PCM & KWS 86.14\,\%; RNNT WER 9.258\,\% & 12.4 \\
+Rao~\cite{rao2023thousands} & 2023 & RRAM, foundry & $256\times256$ & 2,048 levels per device & -- \\
+B\"uchel~\cite{buchel2025analog} & 2025 & PCM noise model (sim.) & Phi-3-mini, Llama-3.2-1B & 4-bit-level accuracy & -- \\
+Leroux~\cite{leroux2025analog} & 2025 & CMOS gain cell (sim.) & $64\times64$ sub-tiles & GPT-2-level text & \SI{6.1}{\nano\joule}/token/head \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Remaining gaps, and where the sources agree.} All sources agree on the list~\cite{huang2024memristor,jiang2025current,wan2022compute}:
+\begin{enumerate}
+  \item precision, drift and relaxation;
+  \item ADC/DAC and routing overhead, which dominates the system energy;
+  \item yield and device-to-device variation at scale;
+  \item write energy and endurance, which keep large chips at inference only;
+  \item an immature software and co-design stack.
+\end{enumerate}
+They differ in tone more than in substance. Huang et al.\ speak in their abstract of a ``pivotal transition'' from proof-of-concept demonstrations to commercial products, yet their outlook says that a gap remains to ``commercially ready edge AI accelerators that can be widely deployed''~\cite{huang2024memristor}. Lanza et al.\ describe a growing industry~\cite{lanza2025growing}. Jiang et al.\ write that commercial success has not yet come and point to edge niches~\cite{jiang2025current}. Read in full, Huang et al.\ and Jiang et al.\ agree that edge inference comes first. A second open debate is which device wins. PCM leads in scale (IBM). RRAM leads in macro efficiency and foundry availability. MRAM leads in endurance but needs new circuits because of its low resistance~\cite{jung2022crossbar}. For transformers, the fastest-changing tensors may go to volatile charge cells instead of memristors~\cite{leroux2025analog}.
+
+\begin{caution}
+Do not quote a TOPS/W number without its precision and its level (macro, chip or system). The same 22-nm macro spans 15.6 to 194.4~TOPS/W~\cite{hung2021four}. The LLM results of 2025 are simulations with chip-derived noise models~\cite{buchel2025analog,leroux2025analog}, not measurements of a language model running on memristors.
+\end{caution}
+
+\begin{ourlab}
+\textbf{What kind of element our device is.} Every accelerator in this chapter stores weights in \emph{non-volatile} multilevel devices. Rao et al.\ show 2,048 levels, and a retention of $\geq10$ years at room temperature has been reported for \ce{TaO_x} conduction channels~\cite{rao2023thousands,jiang2025current}. Our \VO\ nanogap is a \emph{volatile} threshold switch. Its LRS exists only while a current holds the channel above \TIMT. After a pulse it relaxes back to the HRS with a half-time $t_{50}=\SI{0.12(3)}{\micro\second}$ (supervisor's data set on device 2p2 of the same chip, not R5C5, readout up to \SI{0.95}{\volt}; the relaxation is not exponential). It cannot store a weight. In the accelerator stack it belongs at the place of the neuron or oscillator (the ADC/activation side), not the synapse. Course references [4] and [5] (other chapters) take it there.
+
+\textbf{Two states, not 16--64.} Huang et al.\ state that edge-inference chips use 16--64 conductance states (4--6 bits) per cell~\cite{huang2024memristor}. Our device has two states (HRS, LRS), and without bias only the HRS survives, so it cannot even store the one bit of the binary cells that most macros use.
+
+\textbf{Energy per event, compared with energy per operation.} Take the supervisor's \SI{5}{\volt} pulse on a device of about \SI{22}{\kilo\ohm}, with the switch occurring after about \SI{30}{\nano\second}. Before switching the dissipated power is $P\approx V^{2}/R=(\SI{5}{\volt})^{2}/\SI{22}{\kilo\ohm}\approx\SI{1.1}{\milli\watt}$. The energy is $E\approx P\,t\approx\SI{1.1}{\milli\watt}\times\SI{30}{\nano\second}\approx\SI{34}{\pico\joule}$. This is a lower estimate, not an upper one: the pulse program sets the generator's load to \SI{50}{\ohm}, so the entered amplitude is the level into \SI{50}{\ohm} and a high-resistance device sees about twice that, here about \SI{10}{\volt} (Chapter~\ref{ch:S1}). Device 2p2 then set at about \SIrange{3.8}{4.5}{\milli\watt}, i.e.\ about \SIrange{0.11}{0.14}{\nano\joule} in the \SI{30}{\nano\second} delay. The IBM chip uses $1/(12.4~\mathrm{TOPS/W})\approx\SI{81}{\femto\joule}$ per operation~\cite{ambrogio2023analog}, and Hung's macro \SI{64}{\femto\joule} at 8 bit~\cite{hung2021four}. So one switching event in our set-up costs at least about $\SI{34}{\pico\joule}/\SI{81}{\femto\joule}\approx 420$ analog operations, and with the doubled amplitude about 1400--1700. In DC our set power was \SI{0.26(2)}{\milli\watt} (mean of four loops; \SI{0.27}{\milli\watt} is the first loop). The 9~V, 333~ns pulse that did \emph{not} switch R5C5 dissipated about $\SI{1.6}{\milli\watt}\times\SI{333}{\nano\second}\approx\SI{0.5}{\nano\joule}$; its power (\SIrange{1.5}{1.6}{\milli\watt}) was below the only pulsed threshold measured on this chip (Chapter~\ref{ch:S1}). The same research group has shown that a nanoscale \VO\ device switches with \SI{20}{\pico\second} pulses below \SI{1.7}{\volt} and energies ``starting from a few femtojoule''~\cite{schmid2024picosecond}. That is the same scale as one MAC in the best chips. Our numbers are about four to five orders of magnitude away; a plausible reason is the larger device and the slow test circuit, but we have not shown this.
+
+\textbf{Why our LRS would be a bad crossbar weight.} Our \RLRS\ is \num{0.13}--\SI{0.45}{\kilo\ohm}. Read at \SI{0.2}{\volt}, one cell would carry $I=V/R$, about \num{0.44}--\SI{1.5}{\milli\ampere}. A column of 256 such cells would carry about \num{0.11}--\SI{0.38}{\ampere}. This is the low-resistance problem that forced Samsung's MRAM design to resistance summation~\cite{jung2022crossbar}, and course reference [3] asks for the opposite of our device: ``low-conductance memory cells to mitigate IR drop for larger crossbar arrays''~\cite{huang2024memristor}. Accelerator weights are usually programmed in the microsiemens range: NeuRRAM's conductance axis is in \si{\micro\siemens}~\cite{wan2022compute}.
+
+\textbf{Our problems are the field's problems.} The accelerator papers list the same failures we saw:
+\begin{itemize}
+  \item yield: only one device in five switched below \SI{4}{\volt};
+  \item cycle-to-cycle variation: \Vset\ fell from 2.90 to \SI{2.67}{\volt} over four loops;
+  \item drift: the room-temperature resistance rose by 32\,\% after one thermal cycle.
+\end{itemize}
+Chips cope with this through write--verify programming, noise-aware training and calibration~\cite{wan2022compute,legallo202364}. Our Task~1 I(V) of the SMD resistor is the read operation of one crossbar cell, eq.~\eqref{D2:eq:mvm} with $N=M=1$.
+
+\textbf{One sentence for the talk:} ``Memristor accelerators already run a 45-million-weight speech model on five chips of phase-change devices, with up to 12~TOPS/W per chip (about 7~TOPS/W estimated for the system). They use \emph{non-volatile} devices as weights, whereas our volatile \VO\ switch is the other half of the brain analogy, the neuron and oscillator, and its switching at about a tenth of a nanojoule in our set-up, femtojoule in the group's nanoscale devices, is what makes that half interesting.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Why is in-memory computing more efficient than a GPU for inference?}{Because data movement, not arithmetic, dominates the energy. In a crossbar the weights never move: Ohm's law multiplies, Kirchhoff's law sums (eq.~\ref{D2:eq:mvm}), and a whole $N\times M$ matrix--vector product happens in one read step~\cite{huang2024memristor,leroux2025analog}. The gain is reduced by the ADCs and routing. That is why complete chips reach about 10~TOPS/W, while macros at low precision reach about 200~TOPS/W~\cite{hung2021four,ambrogio2023analog}.}
+
+\QA{What does your course reference [3] actually conclude, and what limits these accelerators?}{Huang et al.\ review cells and crossbars, CMOS peripherals, multicore chips and co-design. Their benchmark (Table~1) gives peak efficiencies from a few to a few hundred TOPS/W for 21 memristive macros and chips (2.2 to 718 as printed, but the 718 contradicts the cited paper's own title); IBM's large analogue-weight PCM chips sit near 10~TOPS/W, while a smaller RRAM processor is listed at 251~TOPS/W peak. Their Fig.~4 shows that analogue--digital conversion takes a substantial portion of area and power in most chips, so the converters, not the crossbar, limit the system. They also say that 16--64 states per cell suffice for edge inference, that fully on-chip learning is still a major challenge, and that a gap remains to commercially ready accelerators~\cite{huang2024memristor}. Two of the authors co-founded the start-up TetraMem, which the review declares.}
+
+\QA{Could your \VO\ devices be used as synaptic weights in such an accelerator?}{Not as stored weights. They are volatile and relax back to the HRS (half-time about \SI{0.12}{\micro\second}, measured on device 2p2 of the same chip) once the current is removed, and they have two states rather than thousands~\cite{rao2023thousands}. Their place is the neuron or oscillator element. Volatile memory is useful only where weights change every step, as with the gain cells used for transformer attention~\cite{leroux2025analog}.}
+
+\QA{Are these accelerators used for training?}{Large chips are inference-only. Weights are programmed once with write--verify. Training would need many linear, symmetric updates, and endurance and write energy are still limiting~\cite{jiang2025current}. In principle the same crossbar can perform the outer-product update of backpropagation~\cite{mannocci2023memory}.}
+
+\QA{How close to software accuracy are they?}{Within about 1\,\% on CIFAR-10 (92.81\,\% against 93.67\,\%)~\cite{legallo202364}. Within the MLPerf ``software-equivalent'' limit for keyword spotting (86.14\,\%). About 1.8 points of word error rate behind software for a 45-million-weight speech model~\cite{ambrogio2023analog}. Accuracy needs noise-aware training: without it, NeuRRAM's CIFAR-10 accuracy drops to 25\,\%~\cite{wan2022compute}.}
+
+\QA{Do LLMs run on memristor hardware today?}{Not on measured chips. Simulations with a noise model taken from a PCM chip show that hardware-aware trained Phi-3 and Llama-3.2 models reach 4-bit-level accuracy~\cite{buchel2025analog}. The analog attention proposal uses CMOS gain cells and is a circuit-level estimate~\cite{leroux2025analog}.}
+
+\QA{Is there a link to quantum computing?}{Only at the level of the bottleneck. Analog crossbars and quantum processors both compute ``in the physics'' and both fight noise and limited precision with hardware-aware training. A crossbar computes a classical linear map, not unitary evolution, and none of the cited works makes a quantum claim. An honest link is the one the student can name: noise-aware co-design is a shared methodology.}

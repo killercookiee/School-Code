@@ -1,0 +1,449 @@
+% H1: Hopfield networks, Boltzmann machines and energy-based computing (physics and hardware).
+\chapter{Hopfield networks, Boltzmann machines and energy-based computing: the physics behind it and its hardware}\label{ch:H1}
+
+\begin{takeaways}
+\begin{itemize}
+\item The 2024 Nobel Prize in Physics went to Hopfield and Hinton ``for foundational discoveries and inventions
+  that enable machine learning with artificial neural networks''; the committee's own background document
+  presents the Hopfield network as a spin model (local field $h_i=\sum_j w_{ij}s_j$, energy
+  $E=-\sum_{i<j}w_{ij}s_is_j$) and the Boltzmann machine as its thermal version,
+  $P(\mathbf{s})\propto e^{-E/T}$~\cite{nobel2024scientific}.
+\item A Hebbian Hopfield network of $N$ binary neurons works as an associative memory only below a critical
+  load $p/N=\alpha_c\gtrsim0.14$; the stored patterns are true ground states only for
+  $\alpha<0.05$~\cite{amit1985storing}. ``Dense'' associative memories with higher-order energies store many more
+  patterns than neurons~\cite{krotov2016dense}, and their continuous version has a one-step update that is the
+  attention mechanism of transformers~\cite{ramsauer2020hopfield}.
+\item Symmetric couplings ($w_{ij}=w_{ji}$, $w_{ii}=0$) make $E$ a Lyapunov function: every asynchronous
+  update can only lower it. The same holds for coupled oscillators: their phase dynamics minimise
+  $E=-K\sum_{i\neq j}J_{ij}\cos(\varphi_i-\varphi_j)-K_s\sum_i\cos 2\varphi_i$, which equals the Ising energy
+  when a second-harmonic signal pins every phase to $0$ or $\pi$~\cite{wang2019oim}.
+\item Noise is a resource, not a defect, when the task is optimisation: in a memristor Hopfield network
+  (60-node max-cut on a $60\times60$ sub-array) injected noise let the network reach the global
+  optimum in 10 annealing cycles, and the authors forecast $>10^4$ times higher solution throughput per watt
+  than digital or quantum annealers~\cite{cai2020power}. The BME group's simulations put the optimum at a
+  relative conductance noise $\Delta G/G\approx\SI{13.8}{\percent}$ (range 11--16\,\%), where the convergence
+  probability rises from 1.5\,\% (no noise) to 40--50\,\%~\cite{fehervari2024noise}.
+\item Energy-based networks can also be \emph{trained} by their own physics: equilibrium propagation needs only
+  a free and a weakly ``nudged'' relaxation and a local rule~\cite{scellier2017equilibrium}; it trained a
+  D-Wave quantum annealer used as an Ising machine to 88.8\,\% ($\pm1.5$) test accuracy on a reduced MNIST
+  task (784--120--40 network)~\cite{laydevant2024training}, and it has been proposed for resistor
+  networks~\cite{kendall2020training} and coupled phase oscillators~\cite{wang2024training}.
+\item For our \VO{} devices: a resistor between two oscillators is a reciprocal (symmetric) coupling, but the
+  spread of the threshold is the critical parameter; our \Vset{} fell monotonically from 2.90 to
+  \SI{2.67}{\volt} over four loops ($0.09/2.79=\SI{3.2}{\percent}$ standard deviation, mostly drift, so an
+  upper bound on random jitter), which maps to a spread of the oscillator period of order \SI{10}{\percent}
+  (\SIrange{7}{16}{\percent}, own estimate), while simulations show that a $\pm\SI{4}{\percent}$ change of the
+  \VO{} switching voltage already changes the neutral coupling resistor by $-20/{+}40\,\%$~\cite{delacour2021mapping}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+\paragraph{The Hopfield network is an Ising magnet.}
+Take $N$ binary units $s_i=\pm1$ (``spins'' or ``neurons''), couplings $w_{ij}$ and the local field
+$h_i=\sum_{j\neq i}w_{ij}s_j$. The asynchronous rule $s_i\leftarrow\mathrm{sign}(h_i)$ is the update a spin
+makes in the Weiss molecular field, and
+\begin{equation}
+  E(\mathbf{s})=-\frac12\sum_{i\neq j}w_{ij}s_is_j-\sum_i\theta_i s_i \label{H1:eq:E}
+\end{equation}
+is the energy of an Ising spin glass with exchange $w_{ij}$ and fields $\theta_i$. The Nobel committee stresses
+exactly this: the two equations of Hopfield's 1982 model are the Weiss mean field and the energy of a magnetic
+configuration~\cite{nobel2024scientific}. Hopfield's point was that a content-addressable memory emerges as a
+collective property of many simple units and is only weakly sensitive to the details of the units or to
+failures of single devices~\cite{hopfield1982neural}.
+
+\paragraph{Why symmetric coupling gives an energy (Lyapunov) function.}
+Flip one unit, $s_i\to s_i'=s_i+\Delta s_i$. With $w_{ij}=w_{ji}$ and $w_{ii}=0$, the change of
+\eqref{H1:eq:E} is
+\begin{equation}
+  \Delta E=-\Delta s_i\Big(\sum_{j\neq i}w_{ij}s_j+\theta_i\Big)=-\Delta s_i\,(h_i+\theta_i)\le 0,
+\end{equation}
+because the rule only flips $s_i$ when $\Delta s_i$ has the sign of $h_i+\theta_i$. $E$ is bounded below, so the
+dynamics must stop in a local minimum: a fixed point. Without symmetry the two terms $w_{ij}s_is_j$ and
+$w_{ji}s_js_i$ do not combine into one quantity, $\Delta E$ has no sign, and limit cycles or chaos are possible.
+The committee's background summarises this as ``the symmetry of the weights guarantees stable
+dynamics''~\cite{nobel2024scientific}. Hopfield and Tank later used the analog (continuous-time circuit) version
+for optimisation: the problem and its constraints are written into the weights, and the circuit relaxes to
+a good solution ``within an elapsed time of only a few neural time constants''; their example was the
+travelling salesman problem~\cite{hopfield1985neural}.
+
+\paragraph{Memory: Hebb rule and capacity.}
+To store $p$ patterns $\xi^\mu\in\{\pm1\}^N$ one sets $w_{ij}=\frac1N\sum_\mu\xi_i^\mu\xi_j^\mu$ (Hebb rule).
+The field on unit $i$ in pattern $\nu$ is then $h_i=\xi_i^\nu+\frac1N\sum_{\mu\neq\nu}\sum_j\xi_i^\mu\xi_j^\mu\xi_j^\nu$:
+a signal of size 1 plus a crosstalk term with a variance of about $p/N$. When $p/N$ grows the crosstalk wins.
+Spin-glass theory gives the sharp limit $\alpha_c\gtrsim0.14$~\cite{amit1985storing}
+(Fig.~\ref{H1:fig:cap}).
+
+\paragraph{Temperature: the Boltzmann machine.}
+Ackley, Hinton and Sejnowski (1985) made the units stochastic: each state has the Boltzmann probability
+$P(\mathbf{s})\propto e^{-E(\mathbf{s})/T}$ with the energy \eqref{H1:eq:E}, and the weights are learned so that
+the distribution of the visible units matches the data~\cite{nobel2024scientific}. The learning gradient
+needs equilibrium statistics in two ensembles (clamped and free), which made the full machine slow; the
+restricted Boltzmann machine (no visible--visible or hidden--hidden couplings) trained with Hinton's
+contrastive divergence (2002) was the practical version that pre-trained the first deep
+networks~\cite{nobel2024scientific}. For hardware the important message is this: a physical system that
+relaxes to an energy minimum computes a Hopfield network; the same system with the right amount of noise
+samples a Boltzmann distribution.
+
+\paragraph{Oscillators minimise the same energy.}
+For weakly coupled self-sustained oscillators only the phases $\varphi_i$ matter. With sinusoidal coupling of
+strength $KJ_{ij}$ (symmetric) and a common second-harmonic ``SYNC'' signal of strength $K_s$ (sub-harmonic
+injection locking, SHIL), Wang and Roychowdhury showed that the phase dynamics
+$\dot\varphi_i=-K\sum_jJ_{ij}\sin(\varphi_i-\varphi_j)-K_s\sin 2\varphi_i$ always lower
+\begin{equation}
+  E(\boldsymbol\varphi)=-K\sum_{i\neq j}J_{ij}\cos(\varphi_i-\varphi_j)-K_s\sum_i\cos 2\varphi_i .\label{H1:eq:oim}
+\end{equation}
+At $\varphi_i\in\{0,\pi\}$, $\cos(\varphi_i-\varphi_j)=s_is_j$ and the first term is the Ising energy; the
+$K_s$ term forces the phases to these two values. Without SHIL a network of more than two oscillators
+usually settles at continuous phases and the Lyapunov function has nothing to do with the Ising
+problem~\cite{wang2019oim} (Fig.~\ref{H1:fig:oim}). This is the bridge from the lab oscillator to the physics
+prize: a network of \VO{} relaxation oscillators with resistive coupling is a physical Hopfield/Ising network,
+in which the binary ``spin'' is the phase (in phase or anti-phase with a reference).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/H1/own_oim_energy.png}
+\caption{Left: Lyapunov function \eqref{H1:eq:oim} for two antiferromagnetically coupled oscillators
+($J_{12}=-1$, $K=1/2$, $\varphi_1=0$) as a function of $\varphi_2$. Without SHIL ($K_s=0$) there is one
+minimum at $\pi$; the second-harmonic term deepens the wells at $0$ and $\pi$ and makes them the only
+minima, i.e.\ the phase becomes an Ising spin. Right: three mutually antiferromagnetic oscillators (a frustrated
+triangle). Without SHIL the phases settle at $2\pi/3$ and $4\pi/3$ (dotted), a state that is not an Ising
+state; with $K_s=1$ they lock to $\pi$ (solid), a valid Ising ground state (two of three bonds satisfied).
+Gradient flow of the model of~\cite{wang2019oim}.
+\owncredit{numerical integration of the phase model of Wang and Roychowdhury}}
+\label{H1:fig:oim}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{The physics foundations}
+
+\source{nobel2024scientific}{Nobel Committee for Physics 2024, Scientific Background}
+The committee's 12-page background is the citable statement of why this is physics. Besides the equations
+used above, it notes that the capacity was understood ``by using methods from spin glass theory'', that the
+analog model's stationary states are mean-field solutions at an adjustable effective temperature, and that
+Hopfield and Tank's circuit optimises ``without instructions from a central unit'', naming quantum annealing
+as a more recent example of the same idea; Boltzmann-machine learning needed equilibrium simulations of two
+ensembles per step, and the RBM with contrastive divergence made layer-wise pre-training of deep networks
+practical~\cite{nobel2024scientific}.
+\emph{Trust:} an authoritative review, not a research paper; use it for framing and the equations. Note its
+$0/1$ convention; most physics texts use $\pm1$ spins (the two are related by $s=(1+\sigma)/2$).
+
+\source{hopfield1982neural}{Hopfield 1982, PNAS}
+The founding paper: computational properties ``can emerge as collective properties of systems having a large
+number of simple equivalent components'', producing a content-addressable memory that retrieves an entire
+memory from a sufficiently large part of it, with error correction and categorisation, and only weakly
+sensitive to model details or failure of individual devices~\cite{hopfield1982neural}.
+\emph{Trust:} we read the abstract (PubMed Central); the full-text capacity estimate is not quoted here.
+
+\source{amit1985storing}{Amit, Gutfreund and Sompolinsky 1985, Phys.\ Rev.\ Lett.}
+Spin-glass (mean-field) theory of the Hebbian Hopfield model with $p=\alpha N$ patterns: associative memory
+exists for $\alpha<\alpha_c$, $\alpha_c\gtrsim0.14$; at low temperature there are $2p$ stable states, each
+almost fully correlated with one pattern; they become ground states only for $\alpha<0.05$; above
+$\alpha_c$ the model is a spin glass with no retrieval~\cite{amit1985storing}.
+\emph{Trust:} a large-$N$ result for random patterns. The often quoted \unverified{$\alpha_c\approx0.138$}
+is not in the abstract we read, so we quote $\gtrsim0.14$.
+
+\source{hopfield1985neural}{Hopfield and Tank 1985, Biol.\ Cybern.}
+Analog neurons with large connectivity, built as an electronic circuit, solve optimisation problems
+formulated as an energy with constraints; simulations of the travelling salesman problem gave good solutions
+within a few neural time constants. Both the analog nonlinearity and the high connectivity were needed, and
+the authors proposed dedicated microelectronic networks for combinatorial problems~\cite{hopfield1985neural}.
+\emph{Trust:} abstract only; later work showed that the method often returns invalid or poor tours on larger
+instances \unverified{(Wilson and Pawley 1988)}, which is why noise and annealing were added.
+
+\subsection{Modern Hopfield networks}
+
+\source{krotov2016dense}{Krotov and Hopfield 2016, NeurIPS (arXiv)}
+Replace the quadratic energy by $E=-\sum_\mu F(\xi^\mu\cdot\boldsymbol\sigma)$ with $F(x)=x^n$ (or a rectified
+polynomial). For $n=2$ this is the standard model with $K_{\max}\approx0.14N$; for $n>2$ each memory term is
+sharper and ``many more patterns than the number of neurons'' can be stored and retrieved. The model maps onto
+a one-hidden-layer network whose activation function is set by $n$, interpolating between feature-matching and
+prototype regimes~\cite{krotov2016dense}.
+\emph{Trust:} theory plus MNIST experiments; higher-order interactions are hard to build in two-terminal hardware.
+
+\source{ramsauer2020hopfield}{Ramsauer et al.\ 2020, ``Hopfield networks is all you need'' (arXiv)}
+A continuous modern Hopfield network that stores exponentially many patterns (in the dimension of the
+associative space), retrieves a pattern with one update, and whose update rule ``is equivalent to the
+attention mechanism used in transformers''~\cite{ramsauer2020hopfield}.
+\emph{Trust:} a mathematical equivalence; it does not mean transformers are physical Hopfield networks.
+It is the honest answer to ``what has the 1982 model to do with today's AI?''
+
+\subsection{Hardware that relaxes to an energy minimum}
+
+\source{hu2015associative}{Hu et al.\ 2015, Nat.\ Commun.}
+An early memristive Hopfield network: three neurons built from discrete circuitry and nine synapses realised
+with six HfO$_2$ memristors, programmed by voltage pulses (e.g.\ $\pm\SI{2}{\volt}$). Stored patterns were
+retrieved directly or through intermediate states (single- and multi-associative memory), and the network
+was robust to device variation and to variations of the neuron threshold voltage~\cite{hu2015associative}.
+\emph{Trust:} a demonstration of principle at a tiny scale (3 neurons).
+
+\source{cai2020power}{Cai et al.\ 2020, Nat.\ Electron.\ (preprint read)}
+A memristor Hopfield neural network (mem-HNN) for the NP-hard max-cut problem: the weight matrix sits in a
+memristor crossbar (their Fig.~1 shows TaO$_x$ device data), the matrix--vector product is done in one analog step, binary threshold neurons are in the
+periphery. A 60-node max-cut graph was programmed into a $60\times60$ sub-array of a $128\times64$ chip;
+with no noise the network sticks in local minima, with tuned noise it reached the global minimum, and an
+accelerated schedule of only 10 cycles still worked (300 cycles in the typical schedule). Raising the neuron
+threshold over the cycles worked almost as well as lowering the noise. Experimentally grounded simulations
+forecast $>10^4$ times higher solution throughput per power than digital, quantum (D-Wave 2000Q) and
+optical (coherent Ising machine) annealers, at least 10 times shorter time-to-solution and at least
+10\,000 times lower energy-to-solution than CPU/GPU~\cite{cai2020power}.
+\emph{Trust:} in the experiment the noise was added in the control computer, not by the devices; the large
+factors are projections, and the comparison uses rated power for the GPU. Read it as ``noise can be a resource''.
+
+\source{fehervari2024noise}{Feh\'erv\'ari, Balogh, T\"or\"ok and Halbritter 2024, APL Mach.\ Learn.\ (BME)}
+The examiners' own group. Simulated memristive HNNs on max-cut benchmarks ($60\times60$ up to
+$300\times300$) using noise measured on real memristors. With no noise the convergence probability is
+$P_{\mathrm{conv}}=1.5\,\%$; it peaks (stochastic resonance) at $(\Delta G/G)_{\mathrm{dynamic}}\approx13.8\,\%$
+with $P_{\mathrm{conv}}=40$--$50\,\%$, independent of noise colour (white, $1/f$, Lorentzian). Over many problems
+the optimum scatters around 13.2\,\% (spread 2.6\,\%), i.e.\ $\Delta G/G\approx11$--16\,\%. This optimum is at
+the \emph{top} of the experimentally observed relative noise, so in practice the noise must be increased:
+by external noise injection or by a negative self-feedback that makes the network chaotic. A simple
+two-step noise annealing does as well as a continuous schedule; static device-to-device conductance variations
+above $(\Delta G/G)_{\mathrm{static}}\approx0.025$ already cause a sharp drop of the convergence
+probability~\cite{fehervari2024noise}.
+\emph{Trust:} simulation with measured noise models; the noise is on the synaptic conductance, not on the
+neuron threshold.
+
+\begin{caution}
+Do not equate our \SI{3}{\percent} spread of \Vset{} with the \SI{13.8}{\percent} optimum of
+Feh\'erv\'ari et al. Theirs is the relative temporal fluctuation of a \emph{synapse} conductance in a
+filamentary memristor~\cite{fehervari2024noise}; ours is the cycle-to-cycle spread of the switching
+threshold of a volatile \emph{neuron} device. No source we found maps one quantity onto the other.
+\end{caution}
+
+\subsection{Oscillator associative memories and Ising machines}
+
+\source{hoppensteadt1999oscillatory}{Hoppensteadt and Izhikevich 1999, Phys.\ Rev.\ Lett.}
+Proposes a neurocomputer of oscillators with different frequencies, all coupled homogeneously through a common
+medium; an external input imposes a ``dynamic connectivity''. Using Kuramoto's phase model they show
+oscillatory associative memory and note that lasers or Josephson junctions could implement
+it~\cite{hoppensteadt1999oscillatory}.
+\emph{Trust:} theory; the origin of phase-encoded associative memory.
+
+\source{wang2019oim}{Wang and Roychowdhury 2019, oscillator-based Ising machines (OIM)}
+Proves that coupled oscillators under SHIL have the global Lyapunov function \eqref{H1:eq:oim}, equal to the
+Ising energy at phases $0/\pi$ (for $K=1/2$ exactly), and that without SHIL the phases are analog and rounding
+them gives poor solutions. Adding noise and ramping the SYNC strength gives good max-cut solutions; CMOS
+prototypes were built. A spread of natural frequencies adds a linear term to the Lyapunov function, and the
+authors call the scheme ``inherently resistant to variability''~\cite{wang2019oim}.
+\emph{Trust:} rigorous for weak coupling and phase-reduced oscillators; relaxation oscillators with strong
+coupling (like ours) are outside the phase-model assumptions.
+
+\source{dutta2021ising}{Dutta et al.\ 2021, Nat.\ Electron.}
+A continuous-time Ising solver from electrically coupled, injection-locked \emph{stochastic} phase-transition
+nano-oscillators (\VO{} two-terminal devices of \SI{100}{\nano\metre} length in series with a transistor): increasing the injection-locking strength works like annealing; in experimentally
+calibrated simulations a 100-node dense max-cut reached $1.3\times10^7$ solutions/s/W, reported as 5 times
+better than the memristor Hopfield network of Cai et al.~\cite{dutta2021ising}.
+\emph{Trust:} we read the preprint; the efficiency is from simulation; it uses the intrinsic stochasticity of the \VO{} switching.
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat.\ Commun.\ (course reference 5)}
+Up to nine crossbar \VO{} oscillators on silicon, capacitively coupled, to solve graph colouring, max-cut and Max-3SAT;
+SHIL binarises the phases; graphs with high connection density ($\eta>0.4$) converge more easily, and the
+network stabilises within 25 oscillation cycles~\cite{maher2024cmos}.
+\emph{Trust:} the hardware demonstration closest to our devices, but small; the coupling is capacitive, not resistive.
+
+\source{delacour2021mapping}{Delacour and Todri-Sanial 2021, Front.\ Neurosci.}
+How to turn Hebbian weights $W_{ij}\in[-1,1]$ into coupling resistors $R_{ij}$ between \VO{} relaxation
+oscillators; a 60-oscillator fully connected network then performs pattern recognition as a Hopfield network
+(simulation). Variability study: varying \VO{} parameters by $\pm20\,\%$ one at a time, the switching voltage
+$V_H$ (IMT point) is the most sensitive; $-4\,\%$ and $+4\,\%$ in $V_H$ change the neutral coupling resistance
+$R_0$ ($W=0$) by $-20\,\%$ and $+40\,\%$ and almost double the oscillation period; larger positive $V_H$
+variations stop the oscillation (the load line crosses the insulating branch). Resistively coupled oscillators
+need a very asymmetric waveform ($\tau_d/\tau_c$ large) to lock in anti-phase~\cite{delacour2021mapping}.
+\emph{Trust:} circuit simulation with a \VO{} compact model; the variability numbers are the most directly
+useful for our devices.
+
+\subsection{Learning by relaxation: equilibrium propagation and physical learning}
+
+\source{scellier2017equilibrium}{Scellier and Bengio 2017, Front.\ Comput.\ Neurosci.}
+Equilibrium propagation (EP) for energy-based models with symmetric weights. Total energy $F=E+\beta C$ ($C$:
+cost of the outputs, $\beta$: nudging strength). Phase 1 (free, $\beta=0$): clamp inputs, relax, read the
+outputs. Phase 2 (nudged, small $\beta>0$): push outputs slightly toward the target and relax again; the error
+spreads backward through the physics. The weight change is the difference of local correlations in the two
+equilibria, divided by $\beta$; in the limit $\beta\to0$ it is the gradient of the cost. ``The only local
+difference between the two phases is whether synaptic changes are allowed or not''. MNIST: 0.00\,\% training
+error, 2--3\,\% test error with 1--3 hidden layers of 500 units~\cite{scellier2017equilibrium}.
+\emph{Trust:} software simulation; it is the algorithm that makes ``physics does the gradient'' concrete.
+
+\source{kendall2020training}{Kendall et al.\ 2020 (arXiv)}
+Nonlinear resistive networks (memristor conductances as weights, diodes as activations) have an energy
+function, the total pseudo-power, as a consequence of Kirchhoff's laws; so EP applies, and the update for each
+conductance depends only on the voltage drop across that resistor. SPICE simulations: 100 hidden neurons,
+10 epochs, 3.43\,\% MNIST test error, better than an equal-size software network~\cite{kendall2020training}.
+\emph{Trust:} simulation; the claimed orders-of-magnitude energy advantage is a projection.
+
+\source{laydevant2024training}{Laydevant, Markovi\'c and Grollier 2024, Nat.\ Commun.}
+EP on a real Ising machine: the D-Wave quantum annealer (2000--5000 spins, 4--6 bit couplings) is used to find
+the equilibria of the free and nudge phases; the spins are binary neurons, $J_{ij}$ the synapses, $h_i$ the
+biases (Fig.~\ref{H1:fig:lay}). A 784--120--40 network (40 outputs, 4 per digit) embedded on about 5000 locally
+connected spins (about six physical spins per neuron) reached 98.8\,\% ($\pm0.8$) training and 88.8\,\%
+($\pm1.5$) test accuracy on MNIST/100 (1000 training, 100 test images), equal to or better than simulated
+equivalents; simulations predict 97\,\% ($\pm1$) with 10\,000 training images~\cite{laydevant2024training}.
+\emph{Trust:} the learning rule is classical; the quantum annealer is used as a sampler/relaxer. It is the
+honest link between quantum hardware and Hopfield-type learning, not a quantum speed-up.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/H1/laydevant_fig1.png}
+\caption{Equilibrium propagation on an Ising machine. Top: free phase (inputs as bias fields
+$h_{\mathrm{input}}$, the network relaxes and the output spins give the inferred class) and nudge phase
+(outputs weakly coupled, strength $\beta$, to the target); the coupling update $\Delta J_{ij}$ uses only the
+two measured equilibria $\{\sigma_i^{*,0}\}$, $\{\sigma_i^{*,\beta}\}$. Bottom left: the annealing schedule on
+the D-Wave chip, \SI{20}{\micro\second} free phase then reverse annealing for the nudge phase. Bottom right:
+with binary neurons a small nudge may not flip a spin, so the update can vanish ($\Delta W=0$).
+\credit{laydevant2024training}{Fig.~1a--c}{CC BY 4.0}}
+\label{H1:fig:lay}
+\end{figure}
+
+\source{wang2024training}{Wang, Wanjura and Marquardt 2024, Neuromorph.\ Comput.\ Eng.\ (arXiv)}
+EP applied to coupled phase oscillators (XY/Kuramoto model), a platform with many physical realisations
+(laser arrays, mechanical limit cycles, superfluids, exciton-polaritons). The multistability of the Kuramoto
+energy landscape is the main difficulty, and the paper shows how to handle it; it names coupled phase
+oscillators a general-purpose neuromorphic platform~\cite{wang2024training}.
+\emph{Trust:} simulation only; directly relevant to a \VO{} oscillator network that should learn its own couplings.
+
+\source{dillavou2022demonstration}{Dillavou et al.\ 2022, Phys.\ Rev.\ Applied}
+The first laboratory demonstration of physics-driven contrastive learning: a network of variable resistors
+with local circuitry compares the response of two identical twin networks under two sets of boundary
+conditions and adjusts each resistor itself, with no central processor. It learned allostery, regression and
+classification tasks, performs them ``by the physical imperative to minimize power dissipation'', and is
+robust to damage. The authors project that a laboratory network of only 500 edges would outpace its in-silico
+simulation~\cite{dillavou2022demonstration}.
+\emph{Trust:} the 500 edges is a projection, not the size of the network they built.
+
+\section{Synthesis}
+
+All the sources share one idea: if a system has an energy (Lyapunov) function whose minima encode the answer,
+then physics does the computation by relaxing. Symmetry of the couplings is what guarantees such a function
+for Hopfield networks~\cite{nobel2024scientific}; second-harmonic injection makes oscillator phases binary so
+that their Lyapunov function becomes the Ising energy~\cite{wang2019oim}; Kirchhoff's laws give one to resistor
+networks~\cite{kendall2020training}; a review calls the wider field ``physical learning''~\cite{stern2023learning}. Three uses follow: (i) associative memory (relax to the nearest stored
+pattern; capacity $\approx0.14N$ for the Hebb rule~\cite{amit1985storing}); (ii) optimisation (relax to the
+global minimum, which needs noise or annealing~\cite{cai2020power,fehervari2024noise}); (iii) learning (relax
+twice and update locally~\cite{scellier2017equilibrium,laydevant2024training}). Noise is harmful for (i) and
+useful for (ii) and for sampling (Boltzmann machine). Fig.~\ref{H1:fig:cap} shows the first point.
+
+\begin{table}[H]
+\centering\small
+\caption{Hardware that computes by relaxing to an energy minimum (numbers as given by the sources).}
+\label{H1:tab:hw}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Source & Physical system & Size & Key number \\
+\midrule
+\cite{hu2015associative} & HfO$_2$ memristor HNN & 3 neurons, 6 memristors & associative recall, robust to variation (expt.) \\
+\cite{cai2020power} & memristor crossbar HNN & 60 nodes ($60\times60$) & global optimum in 10 cycles (expt.); $>10^4\times$ throughput/W (proj.) \\
+\cite{fehervari2024noise} & memristor HNN (sim.) & 60--300 nodes & optimum $\Delta G/G\approx13.8\,\%$, $P_{\mathrm{conv}}$ 1.5\,\%$\to$40--50\,\% \\
+\cite{dutta2021ising} & \VO{} oscillators & 100 nodes (sim.) & $1.3\times10^7$ solutions/s/W \\
+\cite{maher2024cmos} & \VO{} crossbar oscillators & up to 9 & stable within 25 cycles (expt.) \\
+\cite{delacour2021mapping} & \VO{} oscillators (sim.) & 60 & $\pm4\,\%$ in $V_H$ $\to$ $-20/{+}40\,\%$ in $R_0$ \\
+\cite{laydevant2024training} & D-Wave annealer + EP & $\approx5000$ spins & 88.8\,\% test (MNIST/100) \\
+\cite{kendall2020training} & resistor network + EP (SPICE) & 100 hidden & 3.43\,\% test error (MNIST) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/H1/own_hopfield_capacity.png}
+\caption{Associative recall in a Hebbian Hopfield network ($N=300$, cue with 10\,\% flipped bits, three runs per
+point). Without noise recall is perfect up to $\alpha\approx0.12$ and collapses near the theoretical
+$\alpha_c\approx0.14$~\cite{amit1985storing} (finite-size effects smear the edge). Gaussian noise on the local
+field ($\sigma=0.3$ of the signal) lowers the usable load: for memory, noise costs capacity, whereas for
+optimisation a similar amount helps to escape local minima~\cite{fehervari2024noise}.
+\owncredit{simulation, Python/numpy}}
+\label{H1:fig:cap}
+\end{figure}
+
+\paragraph{Open debates.}
+(1) The size of the advantage: the $10^4$ factor of Cai et al.\ and the $5\times$ of Dutta et al.\ are both
+simulation-based projections and depend on how power is counted~\cite{cai2020power,dutta2021ising}.
+(2) Where the noise should come from: the BME simulations find that real device noise is at or below the
+optimum and propose to add noise~\cite{fehervari2024noise}, while Cai et al.\ show a threshold schedule can
+replace a noise schedule~\cite{cai2020power}. (3) Variability: Wang and Roychowdhury find frequency spread
+tolerable~\cite{wang2019oim}, Delacour and Todri-Sanial find \VO{} relaxation oscillators very sensitive to the
+switching voltage~\cite{delacour2021mapping}; the difference is partly the model (weak-coupling phase model
+versus a circuit simulation with strong resistive coupling). (4) Thermodynamic computing proposals go one
+step further and use thermal fluctuations of analog circuits to sample probability distributions directly
+\unverified{(e.g.\ proposals of ``stochastic processing units'' since 2023)}; we did not check a primary source.
+
+\begin{ourlab}
+\textbf{A network of our oscillators is a physical Hopfield/Ising network.} The relaxation oscillator of the
+manual (\RS{}, $C$ in parallel with the \VO{} device) is the neuron; a resistor $R_{ij}$ between two
+oscillator nodes is the synapse; the binary state is the phase relative to a reference. Delacour and
+Todri-Sanial map Hebbian weights to exactly such resistors~\cite{delacour2021mapping} (simulation). Maher et al.\ ran
+up to nine \VO{} oscillators in hardware, but coupled them by \emph{capacitors}, which they call the preferred
+coupling for such problems~\cite{maher2024cmos}; resistive coupling of \VO{} oscillators, as in our devices, has not
+been demonstrated there.
+
+\textbf{Coupling symmetry.} A resistor is reciprocal: the current it injects into node $i$ from $j$ has the
+same conductance as from $i$ into $j$, so the coupling is symmetric by construction, as the Lyapunov argument
+requires. What breaks the symmetry in practice is the oscillators themselves: if two devices have different
+\Vset{}, they have different periods and waveforms, so the same $R_{ij}$ acts as different effective weights
+on the two sides (our reasoning, consistent with the strong $V_H$ sensitivity of $R_0$
+in~\cite{delacour2021mapping}).
+
+\textbf{Our built-in noise, estimated.} R5C5 gave $\Vset=\SI{2.79\pm0.09}{\volt}$ over four loops, but the
+four values fell monotonically (2.90, 2.80, 2.78, \SI{2.67}{\volt}): the \SI{3.2}{\percent} standard deviation
+is mostly drift, and four loops cannot separate drift from random jitter (rank test $p=0.08$; the group's Pt/Ti devices show an intrinsic cycle-to-cycle spread of only about \SI{1}{\percent}, Schmid 2026, so most of our \SI{8}{\percent} fall is a change of the device or its temperature, not noise; Chapter~\ref{ch:S1}). Take $0.09/2.79=\SI{3.2}{\percent}$
+as an \emph{upper bound} on the cycle-to-cycle threshold noise. For the manual's oscillator
+($V_0=\SI{4}{\volt}$, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $\Vreset=\SI{0.29}{\volt}$) the charging time is
+\[
+t_c\approx\RS C\ln\frac{V_0-\Vreset}{V_0-\Vset}=\SI{10}{\micro\second}\times\ln\frac{3.71}{1.21}
+=\SI{10}{\micro\second}\times1.12\approx\SI{11}{\micro\second},
+\]
+and its sensitivity to the threshold is
+\[
+\frac{\delta t_c}{t_c}=\frac{\delta\Vset}{(V_0-\Vset)\ln\frac{V_0-\Vreset}{V_0-\Vset}}
+=\frac{0.09}{1.21\times1.12}\approx\SI{6.6}{\percent}.
+\]
+So an ideal capacitor charging towards $V_0$ gives $\approx\SI{7}{\percent}$ jitter of the period (own estimate; the
+discharge time is neglected). The \SI{11}{\micro\second} is the report's charging time; with the current through the high resistance state included (next sentences) the predicted period is about \SI{17}{\micro\second}, i.e.\ about \SI{58}{\kilo\hertz} (55--\SI{60}{\kilo\hertz}, 45--\SI{70}{\kilo\hertz} over the measured \Vset{} drift; a model prediction, nothing was measured; Chapter~\ref{ch:S1}). This is a lower figure, not a bound: the device in its high-resistance state
+($R_\mathrm{HRS}=52$ down to \SI{31}{\kilo\ohm}) sits in parallel with \RS{}, so the capacitor charges only towards
+$V_0R_\mathrm{HRS}/(R_\mathrm{HRS}+\RS)=\SI{3.35}{\volt}$ (\SI{3.02}{\volt}), the margin to \Vset{} shrinks to
+\SI{0.56}{\volt} (\SI{0.23}{\volt}) and the same arithmetic gives $0.09/(0.56\times1.69)\approx\SI{9}{\percent}$
+($0.09/(0.23\times2.46)\approx\SI{16}{\percent}$). So the period jitter is of order \SI{10}{\percent} for the same
+threshold spread. Such random phase noise would act as a built-in source of randomness. It is not the same quantity
+as the synaptic conductance noise that Cai et al.\ and Feh\'erv\'ari et al.\ add on purpose to escape local
+minima~\cite{cai2020power,fehervari2024noise}; for an associative memory it lowers the usable load
+(Fig.~\ref{H1:fig:cap}). The device-to-device spread is the harder problem: four of five devices did not
+switch below \SI{4}{\volt}, and the $-8\,\%$ drift of \Vset{} over four loops is twice the size of the $-4\,\%$ (or $+4\,\%$) change in $V_H$ that
+already shifts $R_0$ by $-20/{+}40\,\%$ in simulation~\cite{delacour2021mapping}. A working network would therefore
+need devices selected or calibrated to a few percent, a supply margin ($\RS=\SI{10}{\kilo\ohm}$ versus the
+\SI{4.3}{\kilo\ohm} oscillation threshold of R5C5) and a SHIL signal to binarise the phases~\cite{wang2019oim}.
+
+\textbf{One sentence for the talk:} ``Couple our \VO{} oscillators with resistors and you have a physical
+version of the Hopfield network that won the 2024 Physics Nobel: it relaxes to a minimum of an Ising energy;
+the spread of our switching threshold is a built-in source of randomness, but it sits in the neuron, not in the
+synapse, and over our four loops it was mostly drift.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Why does a Hopfield network always converge, and what condition is needed?}{Symmetric weights and no
+self-coupling make $E=-\frac12\sum w_{ij}s_is_j$ a Lyapunov function: each asynchronous update gives
+$\Delta E=-\Delta s_i h_i\le0$, and $E$ is bounded, so the state ends in a fixed point~\cite{nobel2024scientific}.
+With asymmetric weights $\Delta E$ has no definite sign and no such guarantee exists.}
+
+\QA{How many patterns can it store?}{For random patterns and the Hebb rule about $0.14N$; above that the
+crosstalk between memories destroys recall~\cite{amit1985storing}. Dense associative memories with higher-order
+energies store many more~\cite{krotov2016dense}.}
+
+\QA{What is the difference between a Hopfield network and a Boltzmann machine?}{Same energy, but the Boltzmann
+machine is stochastic: states are visited with probability $\propto e^{-E/T}$, and it has hidden units; it
+learns a probability distribution (generative), the Hopfield net stores individual patterns~\cite{nobel2024scientific}.}
+
+\QA{How do oscillators compute the Ising energy if their phase is continuous?}{Their phase dynamics minimise
+$-\sum J_{ij}\cos(\varphi_i-\varphi_j)$; a second-harmonic injection adds $-K_s\sum\cos2\varphi_i$, which pins
+the phases to $0$ or $\pi$, where the function equals the Ising energy~\cite{wang2019oim}. Fig.~\ref{H1:fig:oim}.}
+
+\QA{Is noise good or bad?}{For memory recall it is bad (lower capacity); for optimisation it helps the network
+escape local minima. Simulations of the BME group find an optimum around $\Delta G/G\approx14\,\%$ of synaptic
+conductance noise~\cite{fehervari2024noise}; in hardware Cai et al.\ reached the global max-cut optimum only
+with noise~\cite{cai2020power}.}
+
+\QA{Does quantum hardware help here?}{A quantum annealer can serve as the Ising machine that finds the equilibria;
+Laydevant et al.\ trained one with the classical equilibrium-propagation rule to 88.8\,\% on a reduced MNIST
+task~\cite{laydevant2024training}. No quantum speed-up was claimed; Cai et al.\ forecast that memristor
+annealers beat the D-Wave 2000Q in throughput per watt~\cite{cai2020power}.}

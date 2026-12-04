@@ -1,0 +1,513 @@
+% B2 : What sets and shifts the transition temperature and its hysteresis
+\chapter{What sets and shifts the transition temperature and its hysteresis}\label{ch:B2}
+
+\begin{takeaways}
+\begin{itemize}
+\item The reference value is disputed. The usually quoted bulk value is \SIrange{340}{341}{\kelvin}
+  (\SIrange{66.9}{67.9}{\celsius}) \cite{muraoka2002metal,cao2009strain,pouget2021basic}; the group quotes
+  \SI{68 \pm 6}{\celsius} \cite{posa2021rational}. Two direct measurements on stress-free single-crystal nanobeams
+  give lower values: \SI{65.0 \pm 0.1}{\celsius} (M1--M2--R triple point) \cite{park2013measurement} and
+  \SI{65.7 \pm 0.2}{\celsius} (Euler-buckling intercept) \cite{wei2009new}, two methods but one research group.
+  The midpoint of our loop (\SI{59.4}{\celsius}) is \SIrange{5.6}{6.3}{\celsius} below the nanobeam values and
+  \SI{8.5}{\celsius} below \SI{341}{\kelvin}.
+\item The group's own air-oxidised vanadium films switch at \SIrange{55}{57}{\celsius} (heating) and
+  \SIrange{43}{45}{\celsius} (cooling), i.e.\ \SI{10}{\celsius} below other oxidised films and far below bulk
+  \cite{posa2021rational}. A \SI{30}{\nano\meter} nanogap device on such a film gave \SI{66.22}{\celsius} /
+  about \SI{59.0}{\celsius} \cite{posa2023interplay}. Our \SI{60.7}{} / \SI{58.1}{\celsius} lies between the two,
+  \emph{if} our chip carries the same film: its deposition route and date are not documented
+  (ask the supervisor; the manual's Fig.~I.3.1b gives only the stack, Pt/Ti on \SI{50}{\nano\meter} \VO{} on \ce{SiO2}).
+\item Epitaxial strain moves $T_{\mathrm{IMT}}$ by tens of kelvin: \SI{300}{\kelvin} on \ce{TiO2}(001) and
+  \SI{369}{\kelvin} on \ce{TiO2}(110) against \SI{341}{\kelvin} for a crystal \cite{muraoka2002metal}, and
+  \SIrange{285}{345}{\kelvin} continuously with a \ce{RuO2} buffer \cite{aetukuri2013control}. Uniaxial c-axis
+  stress shifts it by about \SI{1.2}{\kelvin\per\kilo\bar} (\SI{12}{\kelvin\per\giga\pascal}) \cite{cao2009strain}.
+\item Doping and stoichiometry: W lowers $T_{\mathrm{IMT}}$ by about \SI{24}{\celsius} per at.\% in polycrystalline
+  films \cite{shao2018recent}; Ge raises it to about \SI{95}{\celsius} \cite{krammer2017elevated}; oxygen vacancies
+  from a low-pressure anneal of oxidised V lowered it by \SI{8}{\celsius} \cite{chu2022fabrication}, and
+  field-induced vacancies can suppress the transition entirely \cite{jeong2013suppression}.
+\item A narrow loop means many nucleation sites, not small isolated grains: continuous small-grain films with
+  imperfect stoichiometry gave a \SI{4}{\celsius} loop with the IMT below \SI{60}{\celsius}, whereas dewetted,
+  defect-poor particles gave \SIrange{48}{56}{\celsius} \cite{kepic2026controlled}; isolated nanoparticles in
+  silica reach \SI{50}{\kelvin} \cite{lopez2002size}.
+\item Our own estimates (Section ``Connection''): self-heating by the \SI{0.3}{\volt} readout lowers the apparent
+  $T_{\mathrm{IMT}}$ by about \SI{1}{\celsius}; the two-wire PT-1000 lead error errs to the \emph{warm} side
+  (\SI{0.26}{\celsius} per ohm of lead). A static offset is \emph{not} excluded: a sensor beside the chip that
+  shows only \SI{86}{\percent} of the true rise above room temperature would explain the whole gap to
+  \SI{65}{\celsius}. If the sensor is right, the most plausible cause is the film itself (oxidation state and
+  grains), sampled by the few grains that bridge the gap.
+\item Device spread is large: in Task~2 four devices of \SIrange{83}{91}{\kilo\ohm} did not switch up to
+  \SI{4}{\volt} drive, where they dissipated only \SIrange{0.17}{0.20}{\milli\watt}, i.e.\ \SIrange{67}{76}{\percent}
+  of the \SI{0.26}{\milli\watt} that set R5C5, but their resistance fell by only \SIrange{3}{7}{\percent} against
+  \SI{41}{\percent} for R5C5, so they heated far less (our data, Fig.~\ref{B2:fig:iv}).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The insulator--metal transition (IMT) of \VO{} is a first-order transition between a monoclinic (M1) insulator
+with dimerised, tilted V--V chains and a rutile (R) metal. Two quantities describe it in an $R(T)$ measurement:
+the transition temperature on heating, $T_{\mathrm{h}}$, and on cooling, $T_{\mathrm{c}}$, with the hysteresis
+width $\Delta T = T_{\mathrm{h}} - T_{\mathrm{c}}$. The equilibrium temperature $T_0$, at which the free energies of
+the two phases are equal, lies inside the loop; the loop exists because a new phase must first nucleate, and
+nucleation of a first-order phase needs a finite overheating or undercooling. Where nucleation sites are plentiful
+(defects, grain boundaries, twin walls) the loop is narrow; where they are rare (small, clean, isolated particles)
+the loop is wide \cite{lopez2002size,kepic2026controlled}.
+
+$T_0$ itself moves with everything that changes the relative free energy of the two phases.
+\begin{itemize}
+\item \textbf{Stress.} The rutile c-axis (the V-chain axis) is shorter in R than in M1 (\SI{5.700}{} against
+  \SI{5.755}{\angstrom} \cite{park2013measurement}). By the Clausius--Clapeyron relation for uniaxial stress
+  $\sigma$ along that axis,
+  \begin{equation}
+    \frac{\mathrm{d}T_{\mathrm{IMT}}}{\mathrm{d}\sigma} = \frac{\varepsilon_0\,T_{\mathrm{IMT}}}{\Delta H},
+    \label{B2:eq:cc}
+  \end{equation}
+  where $\varepsilon_0$ is the transformation strain and $\Delta H$ the latent heat per volume \cite{cao2009strain}.
+  Compressing the c-axis favours the (shorter) metal and lowers $T_{\mathrm{IMT}}$.
+\item \textbf{Electron count.} Donors such as \ce{W^{6+}}, \ce{Mo^{6+}}, \ce{Nb^{5+}} and oxygen vacancies add
+  electrons to the V $3d$ band and stabilise the metal; acceptor-like \ce{Cr^{3+}}, \ce{Ga^{3+}}, \ce{Al^{3+}}
+  stabilise the insulator \cite{shao2018recent}.
+\item \textbf{Microstructure.} Grain size, grain boundaries and film thickness change both the nucleation
+  statistics (loop width) and the local stress and stoichiometry (loop position).
+\end{itemize}
+For our measurement this matters twice. First, the examiners will ask why our device switched at
+\SI{60.7}{\celsius} and not \SI{68}{\celsius}. Second, the DC set voltage and the oscillator design depend on
+how far the device must be heated: a lower $T_{\mathrm{IMT}}$ means a smaller set power.
+
+\section{Findings by source}
+
+\subsection{The reference point: bulk and strain-free \VO{}}
+
+\source{park2013measurement}{Park et al.\ 2013, Nature}
+Single-crystal \VO{} nanobeams suspended across a slot in a silicon chip, strained uniaxially in a nanomechanical
+apparatus and imaged optically while temperature and stress were varied. The triple point of the R, M1 and M2
+phases coincides with the zero-stress transition temperature, which they determine to be
+\SI{65.0 \pm 0.1}{\celsius}. The paper notes that films and bulk samples contain multiple phases and domains under
+non-uniform strain, plus oxygen vacancies and hydrogen, which hide the intrinsic behaviour. Trust: high; this is
+the cleanest equilibrium value available, and it is \SI{3}{\celsius} below the value usually quoted.
+
+\source{wei2009new}{Wei et al.\ 2009, Nat.\ Nanotechnol.}
+The second, independent \emph{method} (but the same research group as Park et al.: D.~H.~Cobden is an author
+of both). Single-crystal nanobeams grown by vapour transport on oxidised Si, contacted, and suspended between the
+contacts by etching the \ce{SiO2} away. Clamped sections buckle on cooling when the axial compression exceeds the
+Euler load; the buckling temperature $T_\mathrm{b}$ of sections of length $L$ obeys
+$\beta(T_\mathrm{b}-T_\mathrm{c}) = (\pi^2/3)H^2/L^2$ ($\beta$ the slope of the strain along the phase boundary), so a plot of $T_\mathrm{b}$ against $1/L^2$ has the
+zero-stress transition $T_\mathrm{c}$ as its intercept. For one nanobeam of thickness $H = \SI{180 \pm 5}{\nano\meter}$
+they find $T_\mathrm{c} = \SI{65.7 \pm 0.2}{\celsius}$, a value that, as they stress, does not depend on the
+hysteresis; in the same paper they quote \SI{68}{\celsius} as the bulk transition and see the metal supercool by
+\SI{50}{\celsius}. Trust: high for the method; one nanobeam, arXiv version read (p.~3). Park's and Wei's values
+differ by \SI{0.7}{\celsius}, about three times their combined error ($\sqrt{0.1^2+0.2^2} = 0.22$), but agree at
+the \SI{1}{\celsius} level that matters for us.
+
+\source{pouget2021basic}{Pouget 2021, C.\ R.\ Physique (critical review, open access)}
+A review of the physics of the transition. It takes $T_\mathrm{MI} = \SI{340}{\kelvin}$ (\SI{66.9}{\celsius}) as
+the bulk value (abstract, p.~1) and reports the stress--temperature phase diagram of nanobeams with its R--M1--M2
+triple point ``at \SI{338}{\kelvin} ($\approx T_\mathrm{MI}$) for unstrained \VO{}'' (p.~18), taken from Park et
+al. Note the ``$\approx$'': the review treats the \SI{2}{\kelvin} difference to its own \SI{340}{\kelvin} as negligible, not as a conflict.
+It is corroboration of how the field reads Park's value, not a new measurement; it also notes that a micro-Raman
+study contradicts part of that phase diagram (a stable T phase near room temperature).
+
+\source{muraoka2002metal}{Muraoka and Hiroi 2002, Appl.\ Phys.\ Lett.}
+Epitaxial \VO{} films on rutile \ce{TiO2}. On \ce{TiO2}(001), where the c-axis is compressed, $T_{\mathrm{MI}}$
+fell from \SI{341}{\kelvin} (single crystal) to \SI{300}{\kelvin}; on \ce{TiO2}(110), where the c-axis is
+expanded, it rose to \SI{369}{\kelvin}. Their rule: a shorter c-axis gives a lower $T_{\mathrm{MI}}$. Trust:
+high, widely reproduced; read from the abstract only.
+
+\subsection{Strain}
+
+\source{aetukuri2013control}{Aetukuri et al.\ 2013, Nat.\ Phys.}
+\VO{}(001) films on \ce{TiO2}(001) with a \ce{RuO2} buffer layer of variable thickness, which tunes the epitaxial
+strain. $T_{\mathrm{MIT}}$ (mean of heating and cooling) varies continuously from about \SI{285}{} to about
+\SI{345}{\kelvin} as the rutile axial ratio $c_\mathrm{R}/a_\mathrm{R}$ grows (their Fig.~1f). Polarisation-dependent X-ray absorption shows that $T_{\mathrm{MIT}}$ follows the orbital occupancy of
+the \emph{metallic} state ($d_\parallel$ against $\pi^*$). Trust: high.
+
+\source{cao2009strain}{Cao et al.\ 2009, Nat.\ Nanotechnol.}
+Single-crystal \VO{} micro- and nanobeams, bent or clamped to tune uniaxial strain. They quote
+$\mathrm{d}T_\mathrm{C}/\mathrm{d}\sigma \approx \SI{1.2}{\kelvin\per\kilo\bar}$ for c-axis stress
+(Eq.~\ref{B2:eq:cc}), note that $T_\mathrm{C}$ is far less sensitive to hydrostatic pressure because the volume
+change is small, and stabilise coexisting metal and insulator domains at room temperature with about
+\SI{1.9}{\percent} uniaxial compressive strain. In their introduction they state $T_{\mathrm{C}0} = \SI{341}{\kelvin}$
+for strain-free \VO{}, as the accepted value rather than a measurement of their own.
+Trust: high (arXiv version read).
+
+\subsection{Doping and stoichiometry}
+
+\source{shao2018recent}{Shao et al.\ 2018, NPG Asia Mater.\ (review)}
+Review of mechanism and modulation. W, Mo and Nb lower the transition, W most effectively: about
+\SI{18.4}{\celsius} per at.\% in single-crystal nanobelts, about \SI{24}{\celsius} per at.\% in polycrystalline films
+and \SIrange{25}{26}{\celsius} per at.\% in powders; W also strains the lattice, which may contribute.
+\ce{Cr^{3+}}, \ce{Ga^{3+}} and \ce{Al^{3+}} raise the transition. The review also summarises electrolyte gating,
+where the effect is due to oxygen vacancies (next source). Trust: good as a compilation; the numbers come from the
+primary papers it cites.
+
+\source{krammer2017elevated}{Krammer et al.\ 2017, J.\ Appl.\ Phys.}
+Reactively sputtered \ce{Ge_xV_{1-x}O_{2+y}} films on Si(100), composition from RBS, phase-pure monoclinic by XRD.
+Ge raises the semiconductor--metal transition to about \SI{95}{\celsius}, while the hysteresis width and the
+resistivity contrast decrease with doping (abstract; no widths given there). Trust: good; full text not read.
+
+\source{jeong2013suppression}{Jeong et al.\ 2013, Science}
+Ionic-liquid gating of epitaxial \VO{} films suppresses the transition and keeps the film metallic below
+\SI{5}{\kelvin}, even after the liquid is removed. The effect is not electrostatic doping but field-driven
+formation of oxygen vacancies, with oxygen moving from the film into the liquid. Trust: high; abstract read. It
+shows the extreme end of the vacancy effect: enough vacancies remove the insulator.
+
+\source{chu2022fabrication}{Chu et al.\ 2022, Materials (CC BY)}
+V metal sputtered on float glass (\SIrange{30}{60}{\nano\meter}), oxidised in a tube furnace at
+\SI{400}{\celsius} for \SI{1}{\hour} in low-pressure air (\SIrange{50}{1500}{\pascal}): the same kind of process
+as the group's films. For a \SI{45}{\nano\meter} V layer, annealing at \SI{200}{\pascal} gave a transition
+\SI{8}{\celsius} lower than at \SI{450}{\pascal}; XPS showed the \ce{V^{3+}}:\ce{V^{4+}} ratio rising from 0.86 to
+0.98, read as more oxygen vacancies.
+The same low-pressure step on a \SI{0.5}{\percent} W-doped film raised $T_\mathrm{c}$ by \SI{10}{\celsius} (\SI{300}{\pascal} against \SI{450}{\pascal}), so the vacancy effect is not universal.
+Trust: medium (optical $T_\mathrm{c}$, \SI{5}{\celsius} temperature steps); relevant because of the process.
+
+\subsection{Films made by oxidising vanadium: the group's own process}
+
+\source{posa2021rational}{P\'osa et al.\ 2021, Nanomaterials (CC BY)}
+The group's recipe: \SI{104 \pm 4}{\nano\meter} V evaporated on \ce{SiO2}/Si, oxidised in air at
+\SI{400}{\celsius}; VO$_2$-rich films for \SIrange{3.0}{3.5}{\hour}. $R(T)$ was measured between gold contacts,
+Peltier heating, PT1000 on the wafer surface (the ramp rate of the $R(T)$ runs is not stated; the \SI{7}{\celsius\per\minute} of the paper belongs to the ellipsometry run). $T_\mathrm{c}$ (minimum of
+$\mathrm{d}\log R/\mathrm{d}T$) was \SI{56}{\celsius} on heating and \SI{43}{\celsius} on cooling; four films
+oxidised seven months apart gave \SIrange{55}{57}{\celsius} and \SIrange{43}{45}{\celsius}, contrast 44--68. The
+authors attribute the low $T_\mathrm{c}$ to non-stoichiometry, stress from the \ce{SiO2} substrate or small
+grains, and note it is \SI{10}{\celsius} below other air-oxidised films, perhaps because of the lower anneal
+temperature. Hysteresis \SIrange{10}{13}{\celsius}, ``typical for polycrystalline thin films''; grains
+\SIrange{100}{200}{\nano\meter} laterally. Overall phase transition temperature from electrical and ellipsometric
+data: \SI{49 \pm 7}{\celsius}. Trust: high for this process; it is the most directly relevant source.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/B2/posa2021_fig1.png}
+\caption{The group's air-oxidised V films. (a) $R(T)$ of a film oxidised at \SI{400}{\celsius} for \SI{3}{\hour}:
+a broad loop centred well below \SI{68}{\celsius} (transition \SI{56}{\celsius} heating, \SI{43}{\celsius}
+cooling). (b, c) The narrow oxidation window: below \SI{400}{\celsius} the layer stays under-oxidised and metallic,
+above it over-oxidised and insulating. Small changes of oxidation state move the result.
+\credit{posa2021rational}{Fig.~1}{CC BY 4.0}}
+\label{B2:fig:posa2021}
+\end{figure}
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.\ (CC BY)}
+Nanogap devices of the same group (Au/Ti electrodes, \SI{30}{\nano\meter} gap, V-shaped tip) on V oxidised at
+\SI{400}{\celsius} for \SI{4.5}{\hour} at \SI{0.1}{\milli\bar}. TEM/EELS: a \SIrange{30}{50}{\nano\meter} \VO{}
+layer on top of about \SI{180}{\nano\meter} \ce{V2O5}, the \ce{V2O5} bottom layer is polycrystalline with lateral grains of order
+\SI{200}{\nano\meter} (grain size of the \VO{} top layer not given). $R(T)$ of one device: sharp drop at $T_\mathrm{c} = \SI{66.22}{\celsius}$, back
+\SI{7.2}{\celsius} lower on cooling (about \SI{59.0}{\celsius}), contrast above 600 between \SI{30}{} and
+\SI{100}{\celsius}, activation gap \SI{565}{\milli\electronvolt}; ``discrete jumps'' in $R(T)$ are attributed to only
+a few \VO{} grains carrying the current. After many switching cycles the transition ``slightly shifted to a lower
+value and became more abrupt'' (Fig.~2e). Set current about \SI{40}{\micro\ampere} at all temperatures,
+$V_\mathrm{set} = \SI{1.71}{\volt}$ at room temperature. Trust: high; same device type as ours, but with Au
+electrodes where the manual's Fig.~I.3.1b shows Pt on Ti for our devices; the group's later nanogaps on the same kind of oxidised film
+(\SI{40}{\nano\meter} \VO{} on \SI{180}{\nano\meter} \ce{V2O5}) do use \SI{10}{\nano\meter} Ti / \SI{50}{\nano\meter} Pt
+contacts \cite{schmid2026voltage} (how our chip's film was made is unconfirmed, see the ourlab box).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/B2/posa2023_fig1.png}
+\caption{The group's nanogap device. (a) Process: V on \ce{SiO2}/Si, thermal oxidation to a \VO{} top layer on
+\ce{V2O5}, then electrodes. (b, c) SEM of the gap; note the grain size compared with the \SI{30}{\nano\meter}
+gap. (d) EELS of the two layers. (e) $R(T)$ with a sharp step at \SI{66.2}{\celsius} on heating and about
+\SI{59}{\celsius} on cooling: compare with our \SI{60.7}{} / \SI{58.1}{\celsius}. (f) Unipolar threshold switching.
+\credit{posa2023interplay}{Fig.~1}{CC BY 4.0}}
+\label{B2:fig:posa2023}
+\end{figure}
+
+\subsection{Grain size, defects and the width of the hysteresis}
+
+\source{lopez2002size}{Lopez et al.\ 2002, Phys.\ Rev.\ B}
+\VO{} precipitates made by implanting V and O into \ce{SiO2} and annealing at \SI{1000}{\celsius}. ``The \VO{}
+first-order transition exhibits a hysteresis that is on the order of 1--10 K wide in most cases'', but these
+embedded particles reached widths up to \SI{50}{\kelvin}; shorter anneals gave smaller particles and wider loops.
+A heterogeneous-nucleation model explains it: a particle of \SI{62}{\nano\meter} radius has on average one
+nucleation site and transforms near \SI{345}{\kelvin} on heating and \SI{305}{\kelvin} on cooling. Trust: high.
+
+\source{kepic2026controlled}{Kepi\v{c} et al.\ 2026, ACS Appl.\ Nano Mater.\ (CC BY)}
+\SI{30}{\nano\meter} amorphous \VO{} films on fused silica (text; the Fig.~1b caption says \SI{50}{\nano\meter}), annealed \SI{10}{\minute} in oxygen at
+\SIrange{500}{750}{\celsius}, hysteresis from optical transmission at \SI{1550}{\nano\meter}. The film annealed at
+\SI{500}{\celsius} showed a ``very narrow and gradual hysteresis with only \SI{4}{\celsius} width'' and the IMT
+below \SI{60}{\celsius}, attributed to many small grains and to a stoichiometry reduced towards \ce{V2O3} (XPS).
+At \SI{550}{} and \SI{600}{\celsius} the loops widened to \SI{10}{} and \SI{13}{\celsius} (larger grains, fewer
+defects); dewetted particles gave \SI{50}{\celsius}, and nanocylinders \SIrange{48}{56}{\celsius}. Their reading:
+in continuous films, oxygen vacancies at grain boundaries seed the new phase, so more defects give a narrower loop.
+Trust: good (2026, optical rather than electrical).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/B2/kepic2026_fig1.png}
+\caption{How defects set the loop width. (b) AFM after annealing at \SIrange{500}{750}{\celsius}; (c) optical
+hysteresis loops; (d) loop width against annealing temperature: \SI{4}{\celsius} for the fine-grained,
+under-oxidised film, about \SI{50}{\celsius} once the film breaks into isolated particles. A narrow loop such as ours
+points to a defect-rich film. \credit{kepic2026controlled}{Fig.~1}{CC BY 4.0}}
+\label{B2:fig:kepic}
+\end{figure}
+
+\section{Synthesis}
+
+Table~\ref{B2:tab:compare} puts the numbers side by side. Four points follow.
+
+\textbf{(1) Our value is normal for the group's published film type, \emph{if} our chip carries that film.} The
+closest documented comparison is
+not single-crystal \VO{} but air-oxidised vanadium on \ce{SiO2}/Si, the process of the group's published devices
+(whether chip \file{VO2_Sp_150804_chip4} was made the same way is not documented in the manual or the report:
+ask the supervisor). Such films switch between about \SI{43}{} and \SI{57}{\celsius}
+\cite{posa2021rational}, a nanogap device on such a film at \SI{66.2}{} / \SI{59.0}{\celsius}
+\cite{posa2023interplay}. Our \SI{60.7}{} / \SI{58.1}{\celsius} lies inside this spread. Compared branch by
+branch with the published device, our heating branch is \SI{5.5}{\celsius} lower, our cooling branch only
+\SI{0.9}{\celsius} lower: the loop centre moved by about \SI{3}{\celsius} (\SI{62.6}{} to \SI{59.4}{\celsius}), and
+the rest is a narrower loop. Against the \emph{reference}, the comparison depends on which reference one takes:
+\SI{5.6}{\celsius} below Park's \SI{65.0}{\celsius} \cite{park2013measurement}, \SI{6.3}{\celsius} below Wei's
+\SI{65.7}{\celsius} \cite{wei2009new}, \SI{8.5}{\celsius} below the conventional \SI{341}{\kelvin}
+\cite{muraoka2002metal,cao2009strain}. The two nanobeam values come from one group; the conventional value is the one
+quoted in reviews (\SI{340}{\kelvin} in both \cite{shao2018recent,pouget2021basic}). We treat the difference as an open disagreement, not as
+settled: an examiner who says ``\SI{68}{\celsius}'' is quoting the textbook, not making an error.
+
+\textbf{(2) Strain and doping can do it, but there is no evidence for them here.} Moving the centre by
+\SI{5.6}{\celsius} (to Park's \SI{65.0}{\celsius}) or \SI{8.6}{\celsius} (to \SI{68}{\celsius}) by stress alone
+needs about \SI{0.5}{} to \SI{0.7}{\giga\pascal} of c-axis compression at \SI{12}{\kelvin\per\giga\pascal}
+\cite{cao2009strain}; epitaxy can do far more (\SIrange{285}{345}{\kelvin} \cite{aetukuri2013control}).
+A polycrystalline film on amorphous \ce{SiO2} has no epitaxial lock, so such stress would have to come from thermal
+mismatch or the volume change on oxidation; the group lists stress as one possible cause but did not measure it
+\cite{posa2021rational}. By doping, \SI{8.6}{\celsius} corresponds to about \SI{0.36}{} at.\% W-equivalent
+(\SI{8.6}{} / \SI{24}{\celsius} per at.\%) \cite{shao2018recent}; the V source was \SI{99.5}{\percent} pure
+\cite{posa2021rational}, so the impurity level is of the same order, but the impurities are unknown.
+
+\textbf{(3) Stoichiometry and grains explain both the shift and the narrow loop.} Oxygen vacancies lower the
+transition (by \SI{8}{\celsius} in an oxidation process like the group's \cite{chu2022fabrication}; completely
+in the limit \cite{jeong2013suppression}), and the group's EELS only shows that the top layer ``rather'' contains \VO{} on \ce{V2O5}, without a stoichiometry measurement
+\cite{posa2023interplay}. A defect-rich, fine-grained film also gives a narrow loop \cite{kepic2026controlled}.
+This is the opposite of the familiar ``smaller is wider'' rule, which holds for \emph{isolated} particles
+\cite{lopez2002size}: in a continuous film, grain boundaries are nucleation sites.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Transition temperatures and loop widths. $T_\mathrm{h}$ / $T_\mathrm{c}$: heating / cooling.}
+\label{B2:tab:compare}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l l l l@{}}
+\toprule
+Sample & $T_\mathrm{h}$ (\si{\celsius}) & $T_\mathrm{c}$ (\si{\celsius}) & $\Delta T$ (\si{\celsius}) & Source \\
+\midrule
+Our R5C5 nanogap (film recipe unconfirmed) & 60.7 & 58.1 & 2.7 & lab report \\
+Nanogap device, same group, Au electrodes & 66.22 & $\approx 59.0$ & 7.2 & \cite{posa2023interplay} \\
+Air-oxidised V film, \SI{400}{\celsius}, \SI{3}{\hour} & 55--57 & 43--45 & 10--13 & \cite{posa2021rational} \\
+Single-crystal nanobeam, zero stress (triple point) & \multicolumn{2}{c}{$65.0 \pm 0.1$} & -- & \cite{park2013measurement} \\
+Suspended single-crystal nanobeam, buckling intercept (same group) & \multicolumn{2}{c}{$65.7 \pm 0.2$} & -- & \cite{wei2009new} \\
+Bulk, review value & \multicolumn{2}{c}{66.9 (\SI{340}{\kelvin})} & -- & \cite{pouget2021basic} \\
+Single crystal & \multicolumn{2}{c}{67.9 (\SI{341}{\kelvin})} & -- & \cite{muraoka2002metal,cao2009strain} \\
+Epitaxial on \ce{TiO2}(001), c compressed & \multicolumn{2}{c}{26.9 (\SI{300}{\kelvin})} & -- & \cite{muraoka2002metal} \\
+Epitaxial on \ce{TiO2}(110), c expanded & \multicolumn{2}{c}{95.9 (\SI{369}{\kelvin})} & -- & \cite{muraoka2002metal} \\
+Epitaxial, \ce{RuO2} buffer, variable strain & \multicolumn{2}{c}{12 to 72} & -- & \cite{aetukuri2013control} \\
+Sputtered film, W doped & \multicolumn{2}{c}{$-24$ per at.\% W} & -- & \cite{shao2018recent} \\
+Sputtered film, Ge doped & \multicolumn{2}{c}{$\approx 95$} & decreases & \cite{krammer2017elevated} \\
+Oxidised V, vacancies (low-pressure anneal) & \multicolumn{2}{c}{$-8$ (shift)} & -- & \cite{chu2022fabrication} \\
+Fine-grained film, annealed \SI{500}{\celsius} & $< 60$ & -- & 4 & \cite{kepic2026controlled} \\
+Dewetted particles / nanocylinders & -- & -- & 48--56 & \cite{kepic2026controlled} \\
+\VO{} nanoparticles in \ce{SiO2} (one 62 nm particle, model: 345 / 305 K; widths up to 50 K seen) & $\approx 72$ & $\approx 32$ & up to 50 & \cite{lopez2002size} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/B2/own_rt_vs_literature.png}
+\caption{(a) Our $R(T)$ of device R5C5 (offset-corrected raw data, \SI{0.3}{\volt} drive) with the reference
+temperatures marked: the steep part of our heating branch lies \SIrange{5}{6}{\celsius} below the group's
+published device, the cooling branch almost on it. Note also that the insulating branch after cooling lies above the
+heating branch (the \SI{32}{\percent} rise of the room-temperature resistance), and that heating stopped at
+\SI{63.6}{\celsius}. (b) Loops and single values from Table~\ref{B2:tab:compare}.
+\owncredit{lab data of 12 Nov 2026, values from the cited sources}}
+\label{B2:fig:own}
+\end{figure}
+
+\textbf{(4) One device is one sample of the film.} Figure~\ref{B2:fig:iv} puts the five Task~2 devices of the same
+chip on one plot. Four (R1C1, R1C2, R1C3, R3C2) have low-voltage resistances of \SIrange{82.8}{91.2}{\kilo\ohm}
+(slope of $I(V)$ for $V_\mathrm{drive} \le \SI{1}{\volt}$) and did not switch; R5C5 had \SI{52.3}{\kilo\ohm}
+(slope up to \SI{0.5}{\volt}) and switched. At the top of the sweep ($V_\mathrm{drive} = \SI{4}{\volt}$) the four
+carried \SIrange{44.2}{50.8}{\micro\ampere} at $V_\mathrm{bias}$ = \SIrange{3.89}{3.91}{\volt}, i.e.\
+$P = V_\mathrm{bias} I$ = \SIrange{0.173}{0.198}{\milli\watt} (for R1C1: $3.891 \times 50.8 = \SI{198}{\micro\watt}$),
+which is $0.173/0.26 = \SI{67}{\percent}$ to $0.198/0.26 = \SI{76}{\percent}$ of the four-loop set power of R5C5
+(\SI{0.26 \pm 0.02}{\milli\watt}, from the DC re-analysis, Chapter~\ref{ch:G2a}); R5C5's own first loop peaked at \SI{0.274}{\milli\watt} before the
+set. With R5C5's thermal resistance ($\le \SI{133}{\kelvin\per\milli\watt}$, Estimate~2: the hot-spot value a purely thermal set would need, not the measured mean heating of \SI{60 \pm 6}{\kelvin\per\milli\watt}) \SI{0.198}{\milli\watt}
+would heat a gap by at most $0.198 \times 133 = \SI{26}{\kelvin}$, to about \SI{51}{\celsius}, short of
+$T_\mathrm{IMT}$. This is consistent with a power (thermal) threshold that the higher-resistance devices never
+reached within the \SI{4}{\volt} limit, but it does not prove it: the thermal resistance and $T_\mathrm{IMT}$ of the
+other four devices were not measured. Their own curves argue that they were further from the set than the
+power ratio suggests: at \SI{4}{\volt} drive their resistance had fallen by only \SIrange{3}{7}{\percent}
+(R1C1: \SI{82.8}{} to \SI{76.6}{\kilo\ohm}), whereas R5C5's had fallen by \SI{41}{\percent} (\SI{52.3}{} to
+\SI{30.7}{\kilo\ohm}) at a similar power. With the same temperature coefficient this means far weaker heating
+(the DC re-analysis, Chapter~\ref{ch:G2a}, estimates \SIrange{1.2}{2.8}{\kelvin} and a need of \SIrange{1.3}{2.7}{\milli\watt});
+a temperature-independent series (contact) resistance would look the same, so the \SI{26}{\kelvin} above is a
+loose upper bound. The chapter on fabrication and variability (Chapter~\ref{ch:B5}) discusses device-to-device
+spread.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/B2/own_task2_iv_overlay.png}
+\caption{Task~2: $I(V_\mathrm{bias})$ of the five devices of chip \file{VO2_Sp_150804_chip4}, sweeps
+$0 \to \SI{4}{\volt} \to 0$ of the drive (\SI{50}{\milli\volt} steps, $R_\mathrm{S} = \SI{2.17}{\kilo\ohm}$), on a
+linear (a) and a logarithmic (b) current scale. The four high-resistance devices lie on top of each other and
+never switch; only R5C5 (first of its four loops shown) jumps to the LRS at $V_\mathrm{bias} \approx \SI{2.9}{\volt}$
+and stays at $V_\mathrm{bias} \approx{}$ \SIrange{0.23}{0.30}{\volt} while the current varies. Dotted lines join the
+points across a jump. The dotted line after the reset (at \SI{0.30}{\volt} in this loop) ends at $V_\mathrm{bias} \approx
+\SI{1.6}{\volt}$: that is the return along the $R_\mathrm{S}$ load line once the current collapses, not a second
+event; the short vertical segment there is the first point after the reset settling back onto the HRS. The small
+steps on R5C5's up-sweep near \SI{1.9}{\volt} (current up) and \SI{2.4}{\volt} (current down) are in the raw data.
+\owncredit{raw data of 5 Nov 2026 (task\_2\_switch\_sweep\_*.txt), current offset \SI{-0.33}{\micro\ampere}
+removed as in the report's evaluation script}}
+\label{B2:fig:iv}
+\end{figure}
+
+\textbf{Open debates.} Whether the transition is set by lattice (Peierls) or correlation (Mott) physics is still
+argued; strain studies show it follows the orbital occupancy of the metal \cite{aetukuri2013control} and that the
+M2 phase takes part near $T_\mathrm{C}$ \cite{park2013measurement}. On loop width the sources seem to disagree
+(small grains: narrower in films \cite{kepic2026controlled}, wider in isolated particles \cite{lopez2002size}),
+but the disagreement disappears once one counts nucleation sites rather than size. The reference temperature
+itself is open: \SIrange{65.0}{65.7}{\celsius} from stress-free nanobeams of one group
+\cite{park2013measurement,wei2009new} against the conventional \SIrange{340}{341}{\kelvin}
+\cite{cao2009strain,pouget2021basic}; we found no third, independent zero-stress measurement.
+
+\begin{ourlab}
+\textbf{What the numbers say.} We measured $T_\mathrm{h} = \SI{60.7}{\celsius}$, $T_\mathrm{c} =
+\SI{58.1}{\celsius}$ (crossing of \SI{1}{\kilo\ohm}), $\Delta T = \SI{2.7}{\celsius}$, midpoint
+\SI{59.4}{\celsius}. Definitions differ: we use the \SI{1}{\kilo\ohm} crossing, the group the sudden drop
+\cite{posa2023interplay} or the minimum of $\mathrm{d}\log R/\mathrm{d}T$ \cite{posa2021rational}; the report
+finds such choices differ by up to \SI{1}{\celsius}. The midpoint is \SI{8.5}{\celsius} below the crystal value
+\SI{341}{\kelvin} \cite{muraoka2002metal,cao2009strain}, \SI{5.6}{\celsius} below the zero-stress triple point
+\SI{65.0}{\celsius} \cite{park2013measurement} and \SI{6.3}{\celsius} below the buckling value \SI{65.7}{\celsius}
+\cite{wei2009new} (which reference is right is itself disputed, Synthesis~(1)); against the published device
+\cite{posa2023interplay} the heating branch is \SI{5.5}{\celsius} and the cooling branch \SI{0.9}{\celsius} low.
+\emph{Caveat that stays with these numbers:} the PT-1000 sits beside the chip, was read in two-wire mode, was
+checked only at room temperature, and the run was single and twice as fast as recommended; a static offset of the
+sensor against the gap is \emph{not} excluded (Estimate~1). With the full uncertainty budget of Chapter~\ref{ch:X2}
+the absolute value is uncertain by about \SI{\pm 2}{\kelvin} (thermometer chain): quote \SI{61 \pm 1}{\celsius} /
+\SI{58 \pm 1}{\celsius} for the reproducibility and say that the absolute scale has about \SI{2}{\kelvin} more; a
+static gradient between sensor and chip is not part of that budget.
+
+\textbf{Ask the supervisor first.} The comparison with the group's films assumes that our chip carries their film.
+Nothing we have says so. Two questions settle it: (a) \emph{deposition route}: was the vanadium evaporated and
+air-oxidised as in the published devices \cite{posa2021rational,posa2023interplay}, or was \VO{} sputtered (the
+``Sp'' in \file{VO2_Sp_150804_chip4} \emph{may} mean that; this is our guess from the name, not a fact)?
+(b) \emph{date}: if ``150804'' is a date (4 August 2015, again a guess), the film has aged for years, and the
+\SI{32}{\percent} resistance rise after one thermal cycle suggests it is still changing. The \emph{electrode
+metals} are known: the manual's Fig.~I.3.1b draws Pt (\SI{60}{\nano\meter}) on Ti (\SI{5}{\nano\meter}) over
+\SI{50}{\nano\meter} \VO{} on \ce{SiO2}, but gives no film recipe; the group's published nanogaps used Ti/Au \cite{posa2023interplay} and, more recently, Ti/Pt
+\cite{schmid2026voltage}, so Pt/Ti alone does not tell which film generation our chip belongs to.
+Our conclusion is conditional on the answers. If the film is the group's air-oxidised V, our \SI{60.7}{} /
+\SI{58.1}{\celsius} is within its published spread and needs no special explanation. If it was sputtered, the
+group's oxidised-film data are not the right comparison, and the shift must be argued from stoichiometry, grain size
+and stress of a sputtered film (Table~\ref{B2:tab:compare}) without a same-process reference.
+
+\textbf{Estimate 1: two-wire PT-1000.} $T = (R_\mathrm{PT} - \SI{1000}{\ohm})/(\SI{3.851}{\ohm\per\celsius})$.
+Lead and contact resistance $R_\ell$ \emph{adds} to $R_\mathrm{PT}$, so the reading is too warm by
+$R_\ell/3.851$: \SI{0.26}{\celsius} per ohm. It would make the true transition even lower. To read
+\SI{8.6}{\celsius} too \emph{low} the meter would need $-\SI{33}{\ohm}$. At the start the sensor read
+\SI{1096.0}{\ohm} = \SI{24.9}{\celsius}, a normal room temperature, so the lead error is of order
+\SI{1}{\celsius}. That check is made at ambient only. It does not exclude a \emph{static gradient} at high
+temperature: a sensor beside the chip that is coupled to the stage more weakly than the chip (or the chip better)
+under-reads the rise above room temperature. Our midpoint rose $59.4 - 24.9 = \SI{34.5}{\kelvin}$ by the sensor;
+if the true transition is at \SI{65.0}{\celsius} the gap rose $65.0 - 24.9 = \SI{40.1}{\kelvin}$, so a sensor that
+shows $34.5/40.1 = \SI{86}{\percent}$ of the true rise explains the whole gap to Park's value; for \SI{68}{\celsius}
+it would show $34.5/43.1 = \SI{80}{\percent}$. A \SIrange{14}{20}{\percent} under-reading on a Peltier stage with a
+separate sensor is not implausible, so this cause stays open until check (iv) below.
+
+\textbf{Estimate 2: self-heating by the readout.} With \SI{0.3}{\volt} across device plus
+$R_\mathrm{S} = \SI{2.17}{\kilo\ohm}$, the device power is largest when $R = R_\mathrm{S}$:
+$P_\mathrm{max} = V^2/(4R_\mathrm{S}) = 0.09/8680 = \SI{10.4}{\micro\watt}$; from the data,
+\SI{8.9}{\micro\watt} at the \SI{1}{\kilo\ohm} crossing on heating and \SI{8.7}{\micro\watt} on cooling. Task~2
+gives the thermal resistance of the gap: \SI{0.27}{\milli\watt} (first loop; four-loop mean \SI{0.26}{\milli\watt}) heats it from about \SI{25}{\celsius} to the
+transition, so $R_\mathrm{th} \le (60.7-24.9)/0.27 \approx \SI{133}{\kelvin\per\milli\watt}$ (the hot-spot value that a purely thermal set would need, 130 to \SI{144}{\kelvin\per\milli\watt} depending on the assumed room temperature, Chapter~\ref{ch:S1}; an upper bound if the
+set is partly field-assisted; with the gap at only about \SI{44}{\celsius} mean temperature at the set point it is about
+$(44-24.9)/0.27\approx\SI{71}{\kelvin\per\milli\watt}$, a rough mean value; the measured mean heating of the current path is \SI{60 \pm 6}{\kelvin\per\milli\watt}, Chapter~\ref{ch:G2a}). Hence $\Delta T_\mathrm{self} \approx \SI{8.9}{\micro\watt} \times
+(71\text{ to }133)\,\si{\kelvin\per\milli\watt}$, i.e.\ \SI{0.6}{} to \SI{1.2}{\kelvin} on \emph{both} branches. It lowers the
+apparent centre by about \SI{1}{\celsius} and leaves the width almost unchanged. The report's statement that
+self-heating is small should be made quantitative: about \SI{1}{\celsius}.
+
+\textbf{Estimate 3: sensor lag.} Near the transition the stage moved at \SI{6.0}{\celsius\per\minute} on heating
+and \SI{3.5}{\celsius\per\minute} on cooling (fits to our data, window-dependent: cooling \SIrange{2}{4.7}{\celsius\per\minute}; the group's ellipsometry run used
+\SI{7}{\celsius\per\minute} \cite{posa2021rational}, but their $R(T)$ ramp rate is \unverified{not stated}). A lag
+$\tau$ between sensor and device changes the width by $\pm\tau(6.0+3.5)/60 = \pm0.16\tau$~\si{\celsius} ($\tau$ in
+seconds) and the centre by only $\pm\tau(6.0-3.5)/120 = \pm0.02\tau$~\si{\celsius}. If the device lags the sensor
+the true loop is narrower than \SI{2.7}{\celsius}; if the sensor lags, wider (a sensor that lags the chip narrows the measured loop). A centre shift of \SIrange{5.6}{8.5}{\kelvin} (the gap to the crystal values) would
+need $\tau \approx$ 270 to \SI{410}{\second}: impossible. Steady gradients (needles sinking heat, chip on top of the stage)
+make the device \emph{colder} than the sensor, which again would raise, not lower, the apparent $T_\mathrm{IMT}$,
+unless the sensor itself is poorly coupled to the stage.
+
+\textbf{Ranked causes of the low transition.}
+\begin{enumerate}
+\item \emph{Film chemistry and grains, whichever process made the film} (most plausible if the sensor is right;
+  the strength of the argument depends on the supervisor's answer above): air-oxidised V, the
+  process of the group's published devices, is under- or over-oxidised in places, small grained and vacancy rich;
+  such films switch at \SIrange{43}{57}{\celsius} \cite{posa2021rational}, vacancies lower
+  it by $\sim\SI{8}{\celsius}$ \cite{chu2022fabrication}, and a defect-rich film gives a narrow loop
+  \cite{kepic2026controlled}. It is the only cause that explains both a low centre and a narrow loop.
+\item \emph{Which grains bridge the gap}: a \SI{30}{\nano\meter} gap is bridged by one or a few grains (the group saw discrete jumps in $R(T)$ from only a few grains \cite{posa2023interplay}; lateral grain sizes of \SIrange{100}{200}{\nano\meter} are reported for their oxidised films \cite{posa2021rational}), so the device reports their local
+  $T_\mathrm{IMT}$, not a film average; device-to-device spread of several degrees is expected, and Task~2 shows
+  how different neighbouring devices are (one of five switched, Fig.~\ref{B2:fig:iv}). Earlier switching
+  (Task~2) may have moved it further down, as the group saw after cycling \cite{posa2023interplay}.
+\item \emph{Self-heating} (certain, about \SI{1}{\celsius}) plus a small lag effect on the centre.
+\item \emph{Residual stress} from thermal mismatch or oxidation (\SIrange{0.5}{0.7}{\giga\pascal} needed;
+  unmeasured).
+\item \emph{Unintended dopants} (\SI{0.36}{} at.\% W-equivalent needed; not excluded, no evidence).
+\item \emph{Thermometer}: the two-wire error and a chip colder than the stage have the wrong sign, but a static
+  offset of a weakly coupled sensor (\SIrange{14}{20}{\percent} of the rise) has the right sign and is not excluded.
+\end{enumerate}
+
+\textbf{What would separate them.} (i) $R(T)$ at two ramp rates (lag scales with rate, material does not);
+(ii) a run at \SI{0.1}{\volt} drive (self-heating falls ninefold); (iii) $R(T)$ of two or three devices and of the
+manual's reference chip in the same holder (device spread against a holder offset); (iv) the PT-1000 checked in
+four-wire mode and against a reference thermometer at one fixed temperature; (v) $R(T)$ before and after a set of
+electrical switching cycles; (vi) Raman (M1/M2 peaks, strain) or XPS (\ce{V^{3+}}/\ce{V^{4+}}/\ce{V^{5+}}) on the
+film.
+
+\textbf{One sentence for the talk.} ``Our device switched at \SI{60.7}{\celsius} on heating and
+\SI{58.1}{\celsius} on cooling, by a sensor beside the chip; this is five to eight degrees below the bulk
+references, but if our chip carries the group's oxidised film it is within the range of their published films, where
+stoichiometry and fine grains lower the transition and narrow the loop; readout heating accounts for about one
+degree, and a static sensor offset is not yet excluded.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Why is your transition at \SI{60}{\celsius} and not \SI{68}{\celsius}?}{The reference is itself
+disputed: \SI{341}{\kelvin} is the conventional value \cite{muraoka2002metal,pouget2021basic}, while stress-free
+nanobeams give \SI{65.0}{\celsius} and \SI{65.7}{\celsius} by two methods of one group
+\cite{park2013measurement,wei2009new}. Thin films differ: the group's air-oxidised V films switch at
+\SIrange{43}{57}{\celsius} \cite{posa2021rational} because of stoichiometry, grains and possibly stress; if our chip
+carries that film (to be confirmed), our value is normal. The nanogap samples only a few grains, self-heating by the
+readout lowers the apparent value by about \SI{1}{\celsius}, and a static offset of the sensor beside the chip is
+not excluded.}
+
+\QA{Could your thermometer be wrong?}{Two-wire lead resistance makes the PT-1000 read warmer
+(\SI{0.26}{\celsius\per\ohm}), and a chip on a heated stage with needles on it is colder than the stage, so both
+would make our value an overestimate. But the sensor sits beside the chip and was checked only at room temperature
+(\SI{24.9}{\celsius}); if it is coupled to the stage more weakly than the chip, it under-reads the rise, and
+under-reading by \SI{14}{\percent} would explain the whole gap to \SI{65}{\celsius}. A lag mainly changes the loop
+width, by about \SI{0.16}{\celsius} per second of lag. A four-wire check against a reference thermometer at
+\SI{60}{\celsius} would decide it.}
+
+\QA{Is your chip made like the devices in the group's papers?}{We do not know, and we would ask. The published
+nanogap devices are V films air-oxidised to \VO{} on \ce{V2O5}, with Ti/Au \cite{posa2023interplay} or Ti/Pt
+\cite{schmid2026voltage} electrodes (the group's V is evaporated \cite{posa2021rational});
+the manual's Fig.~I.3.1b shows Pt/Ti on \VO{} over \ce{SiO2} for our devices but not how the film was made, and the chip name \file{VO2_Sp_150804_chip4} may point to sputtering and a 2015 date
+(our reading of the name only). Our comparison with the group's films holds only if the film is the same.}
+
+\QA{Your hysteresis is only \SI{2.7}{\celsius}; the group's device had \SI{7.2}{\celsius}. Why?}{The width is
+set by nucleation. Fine-grained, defect-rich continuous films have many nucleation sites and a narrow loop
+(\SI{4}{\celsius} in \cite{kepic2026controlled}); isolated clean particles have few and a wide loop (up to
+\SI{50}{\kelvin} \cite{lopez2002size}). A sensor--device lag can also change our width by about
+\SI{1.6}{\celsius} for \SI{10}{\second} of lag (a sensor that lags the chip narrows the measured loop), so our width is uncertain by that much.}
+
+\QA{How does strain change $T_\mathrm{IMT}$, and how much would you need?}{Compressing the rutile c-axis
+favours the metal: \SI{300}{\kelvin} on \ce{TiO2}(001) against \SI{369}{\kelvin} on \ce{TiO2}(110)
+\cite{muraoka2002metal}; the uniaxial coefficient is about \SI{12}{\kelvin\per\giga\pascal} \cite{cao2009strain},
+so \SI{0.5}{}--\SI{0.7}{\giga\pascal} for our shift; unlikely without epitaxy, but not measured.}
+
+\QA{How would you bring $T_\mathrm{IMT}$ down to room temperature on purpose?}{W doping, about
+\SI{24}{\celsius} per at.\% in films \cite{shao2018recent}, or epitaxial strain on \ce{TiO2}(001) \cite{muraoka2002metal}. Ge, Cr
+or Al raise it \cite{krammer2017elevated,shao2018recent}. For neuromorphic devices a lower $T_\mathrm{IMT}$ lowers
+the set power but shrinks the operating margin above room temperature.}
+
+\QA{Did the thermal cycle change your device?}{Its room-temperature resistance rose by \SI{32}{\percent}
+(\SI{54.3}{} to \SI{71.5}{\kilo\ohm}), and Fig.~\ref{B2:fig:own}a shows the cooling insulating branch above the
+heating one. The group saw a small downward shift of $T_\mathrm{c}$ after electrical cycling
+\cite{posa2023interplay}. Later pulsed readings (60 to \SI{67}{\kilo\ohm}) suggest that about half of the rise was still
+there 70 to 80 minutes later (likely, not proven: the pulsed method is less exact at \SI{60}{\kilo\ohm}). The cause is
+not identified; the rise scaled with the film resistance, which points to the film path (oxygen content or grain
+contacts in the gap) rather than an added contact resistance, but we cannot prove it with one run (Chapter~\ref{ch:S1}).}

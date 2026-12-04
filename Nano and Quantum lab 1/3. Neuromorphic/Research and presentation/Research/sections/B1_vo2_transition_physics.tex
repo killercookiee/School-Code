@@ -1,0 +1,174 @@
+% B1 : The insulator-metal transition of VO2: the physics
+\chapter{The insulator-metal transition of VO$_2$: the physics}\label{ch:B1}
+
+\begin{takeaways}
+\begin{itemize}
+\item Bulk \VO{} undergoes a first-order metal-insulator transition (MIT) at $T_{\mathrm{MI}}=\SI{340}{\kelvin}$ (\SI{\approx 67}{\celsius}) from a tetragonal rutile (R) metal to a monoclinic (M1) insulator built of tilted V--V pairs (\SI{2.62}{\angstrom} inside a pair, \SI{3.18}{\angstrom} between pairs, against a uniform \SI{2.85}{\angstrom} in R)~\cite{pouget2021basic}. The transition was first reported by Morin in 1959~\cite{morin1959oxides,shao2018recent}.
+\item The insulator has a charge gap of about \SI{0.6}{}--\SI{0.7}{\electronvolt} (\SI{0.68}{\electronvolt} between the filled V--V bonding band and the empty $\pi^*$ band~\cite{pouget2021basic}, \SI{\approx 0.6}{\electronvolt} optical~\cite{shao2018recent}, \SI{\approx 0.5}{\electronvolt} in the optical conductivity of films~\cite{qazilbash2007mott}). Its size and origin (Peierls band gap or Mott--Hubbard gap) are the heart of a 50-year debate.
+\item The most widely used description is ``both'': cluster DMFT with $U=\SI{4}{\electronvolt}$ needs correlations \emph{and} the dimerisation to open a \SI{\approx 0.6}{\electronvolt} gap (``correlation-assisted Peierls'')~\cite{biermann2005dynamical}; Pouget's 2021 review concludes that a pure Peierls mechanism is not sufficient~\cite{pouget2021basic}.
+\item The latent heat is $\Delta H = \SI{5.0 \pm 0.8}{\kilo\joule\per\mole}$~\cite{liu2018recent}, an entropy gain of about $1.5\,\kB$ per \VO{}~\cite{pouget2021basic}; its dominant part is attributed to anharmonic phonons~\cite{budai2014metallization}, a point still disputed~\cite{pouget2021basic}.
+\item In films the transition is percolative: metallic puddles nucleate at \SI{342.4}{\kelvin}, connect, and the film is fully metallic only at \SI{360}{\kelvin}~\cite{qazilbash2007mott}. Polycrystalline films and nanogap devices therefore show about three orders of magnitude of resistance change (ratios 600--1300) with \SIrange{6}{7}{\kelvin} of hysteresis~\cite{peterseim2016optical,posa2023interplay}; high-quality single-crystalline films reach 3--5 orders~\cite{shao2018recent}.
+\item Our R5C5 insulating branch is thermally activated with $E_a=\SI{0.25}{\electronvolt}$ (fit \SIrange{30}{50}{\celsius}) or \SI{0.29}{\electronvolt} (two points, 33 and \SI{55}{\celsius}); a thin-film literature value is $\Delta E=\SI{256 \pm 4}{\milli\electronvolt}$~\cite{peterseim2016optical}, and the same group's nanogap device gives a ``gap'' of \SI{565}{\milli\electronvolt}, i.e.\ $2E_a$~\cite{posa2023interplay}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+Our devices switch because a nanometre-sized volume of \VO{} between two electrodes is driven from the insulating to the metallic phase, by Joule heat, by the electric field, or by both. To understand the set voltage, the reset voltage, the relaxation time and the drift we measured, one first needs the physics of the bulk transition: what changes, by how much, at what temperature, and with what energy cost.
+
+\paragraph{The structural change.}
+Above $T_{\mathrm{MI}}$ the vanadium ions sit in the centres of edge-sharing \ce{VO6} octahedra that form chains along the rutile $c_R$ axis, all V--V distances along a chain equal to \SI{2.85}{\angstrom}~\cite{pouget2021basic}. Below $T_{\mathrm{MI}}$ each V shifts by about \SI{0.23}{\angstrom}: the chain pairs up (dimerises) into V--V pairs \SI{2.62}{\angstrom} long separated by \SI{3.18}{\angstrom}, and the pairs tilt away from $c_R$ (Fig.~\ref{B1:fig:M1})~\cite{pouget2021basic}. The unit cell doubles and the symmetry drops from $P4_2/mnm$ to $P2_1/c$. Two further insulating phases exist: M2, in which only half of the chains pair while the other half form zig-zag chains of unpaired V$^{4+}$ with antiferromagnetic spin-1/2 correlations, and a triclinic T phase between M1 and M2. M2 and T appear with small Cr or Al doping and under modest uniaxial stress; in pure, unstressed \VO{} M1, M2 and R meet near a triple point at \SI{338}{\kelvin}~\cite{pouget2021basic}.
+
+\paragraph{The electronic change: Peierls or Mott?}
+The V$^{4+}$ ion has one $3d$ electron ($d^1$). In the rutile metal the $t_{2g}$ levels form a half-filled $d_\parallel$ band (orbitals pointing along $c_R$) overlapping with $\pi^*$ bands. Goodenough's 1971 picture (as summarised in~\cite{pouget2021basic}) is a one-electron one: the dimerisation splits $d_\parallel$ into a filled bonding and an empty antibonding band, while the tilt pushes $\pi^*$ up, leaving a gap. This is a \emph{Peierls} insulator: a lattice distortion that doubles the period opens a gap at the Fermi level of a half-filled 1D band. The \emph{Mott--Hubbard} picture instead says that the on-site Coulomb energy $U$ of two electrons on one V exceeds the band width $W$, so the electrons localise even without the distortion. In a Hubbard model the condition is roughly
+\begin{equation}
+U \gtrsim W ,
+\end{equation}
+and the dimerisation narrows the relevant band so that $U/W$ crosses this line~\cite{zylbersztejn1975metal}. The debate lasted because both a lattice doubling and strong correlations are present, and because band theory (LDA) gives the right structure but fails to open the gap~\cite{wentzcovitch1994vo,biermann2005dynamical}.
+
+\paragraph{Thermodynamics.}
+The transition is first order: a latent heat, a jump in the order parameter (the V displacement), phase coexistence and hysteresis. With $\Delta H=\SI{5.0}{\kilo\joule\per\mole}$~\cite{liu2018recent} the entropy of transition is
+\begin{equation}
+\Delta S = \frac{\Delta H}{T_{\mathrm{MI}}} = \frac{\SI{5.0e3}{\joule\per\mole}}{\SI{340}{\kelvin}} = \SI{14.7}{\joule\per\mole\per\kelvin} \approx 1.8\,R,
+\end{equation}
+i.e.\ $\approx1.8\,\kB$ per formula unit within the \SI{16}{\percent} error of $\Delta H$, compatible with the $1.5\,\kB$ quoted by Pouget~\cite{pouget2021basic}. The metal wins at high temperature because its free energy $F=E-TS$ has the larger $S$; the insulator wins at low $T$ because of its lower energy.
+
+\paragraph{Conduction in the insulating state.}
+Below $T_{\mathrm{MI}}$ the resistance falls with temperature as for a semiconductor. For an intrinsic semiconductor with gap $E_g$ the carrier density goes as $n\propto\exp(-E_g/2\kB T)$, so
+\begin{equation}
+R(T) = R_0 \exp\!\left(\frac{E_a}{\kB T}\right), \qquad E_a=\frac{E_g}{2}\ \text{(intrinsic)},\qquad
+E_a = \kB\,\frac{\ln(R_1/R_2)}{1/T_1-1/T_2}.
+\label{B1:eq:arrh}
+\end{equation}
+Papers differ in which quantity they quote: some give $E_a$ directly~\cite{peterseim2016optical}, others give a ``band gap'' $E_g=2E_a$~\cite{posa2023interplay}. This factor of two must be checked every time numbers are compared. Defect levels (oxygen vacancies are donors~\cite{liu2018recent}), grain boundaries and hopping~\cite{zylbersztejn1975metal} can lower the apparent $E_a$ below $E_g/2$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.34\linewidth]{figures/B1/pouget2021_fig2_M1.png}
+\caption{The M1 structure of insulating \VO{}. See the tilted V--V pairs (red bars) along $a_{M1}$ (the former rutile $c_R$ axis) and the off-centre V in the distorted octahedra (two V--O distances). In the rutile metal all V sit in the octahedron centres and are equally spaced along $c_R$.\credit{pouget2021basic}{Fig. 2, adapted by Pouget from a Wiley-VCH figure}{(c) Wiley-VCH, reproduced with permission in the source; private study only}}
+\label{B1:fig:M1}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Reviews: the established facts}
+
+\source{pouget2021basic}{Pouget 2021, C. R. Physique (critical review, CC BY)}
+A 50-page review by one of the authors of the original M2/Cr-doping work. Facts used here: $T_{\mathrm{MI}}=\SI{340}{\kelvin}$, first order, R ($P4_2/mnm$) to M1 ($P2_1/c$); V--V \SI{2.85}{\angstrom} in R, \SI{2.62}{\angstrom}/\SI{3.18}{\angstrom} in M1; V shift \SI{0.23}{\angstrom}; charge gap $\sim\SI{0.7}{\electronvolt}$, with the gap between the filled bonding $d_\parallel$ band and the empty $\pi^*$ band $\delta E\approx\SI{0.68}{\electronvolt}$ (the dimer charge excitation $\Delta_\rho\sim\SI{2.5}{\electronvolt}$ is much larger); singlet--triplet excitation of a dimer \SI{\sim 0.24}{\electronvolt}; transition entropy $1.5\,\kB$ per \VO{}. Phase diagram: electron doping (Nb, Mo, W) and reduction (oxygen deficiency) lower $T_{\mathrm{MI}}$; hole doping (Cr, Al, Fe, Ga) and oxidation stabilise M2/T; in strained films $T_{\mathrm{MI}}$ decreases with the $c_R/a_R$ ratio (Fig.~\ref{B1:fig:phd}); pressure raises $T_{\mathrm{MI}}$ to \SI{370}{\kelvin} at \SI{18}{\giga\pascal}. On the mechanism: ``electron--electron interactions play a decisive role'' and Goodenough's non-interacting Peierls picture ``is not sufficient''; the author's own view stresses a change of electronic dimension (3D metal to 1D insulator) and order--disorder V fluctuations above $T_{\mathrm{MI}}$. On entropy, the phonon share (\SI{68}{\percent} in one study) and the electronic share (\SI{65}{\percent} in another) add up to more than \SI{100}{\percent}, so the split is unsettled. \emph{Trust:} high for the collected numbers; the interpretation in Sections~6--7 (pre-transitional fluctuations in the metal; structural contributions, transition entropy and the mechanism of the MIT) contains the author's own (partly unpublished) analysis.
+
+\source{shao2018recent}{Shao et al.\ 2018, NPG Asia Mater.\ (review, CC BY)}
+A materials review of mechanism and ``modulation'' (doping, field, strain, light). Numbers: high-quality single-crystalline films change resistance by 3--5 orders of magnitude, with thermal hysteresis; the M1 gap is \SI{\approx 0.6}{\electronvolt} (optical, IR) or \SI{\approx 0.7}{\electronvolt} (band picture); total thermal conductivity stays near \SI{6}{\watt\per\metre\per\kelvin} across the MIT. \emph{Trust:} good as an overview, but some historical statements (for example a 1949 Mott prediction for \VO{}) are not sourced in a checkable way; use the primary papers for anything important.
+
+\source{liu2018recent}{Liu et al.\ 2018, Materials Today (review, accepted manuscript)}
+Physics and applications review from the Berkeley group. Numbers: $T_c\approx\SI{340}{\kelvin}$; latent heat $\Delta H=\SI{1200 \pm 200}{cal\per\mole}=\SI{5.0 \pm 0.8}{\kilo\joule\per\mole}$ from the slope of the stress--temperature phase boundary (Clapeyron); M2 resistivity about three times that of M1. Key statements for devices: oxygen deficiency makes the insulator more conductive (vacancies are donors) and lowers $T_c$; oxygen excess raises it more slowly; ion irradiation narrows the hysteresis of single crystals (defects act as nucleation sites against super-heating and super-cooling), while in clamped films the hysteresis stays but the resistance ratio and sharpness degrade; larger grains give a larger resistance ratio and a narrower transition. \emph{Trust:} high; a review from an active group.
+
+\subsection{The Peierls versus Mott debate}
+
+\source{zylbersztejn1975metal}{Zylbersztejn and Mott 1975, Phys.\ Rev.\ B (abstract read)}
+Argued from the electrical and magnetic properties of Cr- and Nb-doped \VO{} that the Hubbard intra-atomic energy is essential for the insulating phase. Carriers in Nb-doped \VO{} carry a spin cloud and have an enhanced mass $m\simeq 60\,m_0$; semiconducting \VO{} is a borderline case for band transport, and at high doping Anderson localisation with hopping can occur. Metallic \VO{} is described mainly by band theory. The distortion lifts a band degeneracy so that $U$ becomes comparable to the band width, giving the transition. \emph{Trust:} historically central; the interpretation predates modern numerics.
+
+\source{wentzcovitch1994vo}{Wentzcovitch, Schulz and Allen 1994, Phys.\ Rev.\ Lett.\ (abstract read)}
+Local-density-approximation (LDA) band theory with full structural optimisation reproduces the monoclinic distorted ground state well and gives an ``almost open'' gap; the authors suggest \VO{} may be more band-like than correlated. \emph{Trust:} the structure prediction is robust; the missing gap is the weakness that later DMFT work fixed.
+
+\source{biermann2005dynamical}{Biermann et al.\ 2005, Phys.\ Rev.\ Lett.\ (arXiv full text)}
+Cluster dynamical mean-field theory (DMFT) on top of LDA, with $U=\SI{4}{\electronvolt}$ and $J=\SI{0.68}{\electronvolt}$. LDA alone fails to open the gap; LDA+cluster-DMFT opens a gap of \SI{\approx 0.6}{\electronvolt} in M1, in reasonable agreement with experiment, and gives a correlated metal in R (lower Hubbard band near \SI{-1.5}{\electronvolt}, upper Hubbard band near \SI{+2.5}{}--\SI{3}{\electronvolt}). Conclusion: \VO{} is ``not a conventional Mott insulator'', but strong correlations form dynamical V--V singlets that are needed to trigger the Peierls gap. \emph{Trust:} the most-cited theory paper of the modern view (about 700 citations in Crossref).
+
+\source{qazilbash2007mott}{Qazilbash et al.\ 2007, Science (arXiv full text)}
+Far-field infrared ellipsometry and reflectance plus scattering-type near-field infrared microscopy (\SI{\approx 20}{\nano\metre} resolution) on a \VO{} film. The insulator ($T\le\SI{341}{\kelvin}$) has a gap of about \SI{4000}{\per\centi\metre} (\SI{\approx 0.5}{\electronvolt}) in $\sigma_1(\omega)$. Nano-scale metallic ``puddles'' appear at \SI{342.4}{\kelvin}, grow and connect; no insulating islands remain at \SI{360}{\kelvin} (Fig.~\ref{B1:fig:puddles}). The puddles are a strongly correlated metal with a divergent optical effective mass and a pseudogap, and the gap fills in rather than shrinks, a fingerprint of a Mott transition. The divergence of $\epsilon_1$ signals percolation. \emph{Trust:} high (about 1500 citations in Crossref); the structure of the puddles was not measured, which leaves room for the later monoclinic-metal papers.
+
+\subsection{Lattice, entropy and non-equilibrium routes}
+
+\source{budai2014metallization}{Budai et al.\ 2014, Nature (abstract read)}
+Inelastic neutron and X-ray scattering of phonon dispersions plus ab initio calculations. The entropy that drives the MIT is ``dominated by strongly anharmonic phonons rather than electronic contributions''; softer bonding in the rutile phase gives it a large vibrational entropy, and a balance between this entropy and the orbital-driven lower energy of the insulator describes the thermodynamics. \emph{Trust:} strong data, but the electronic share is disputed by Seebeck-based estimates~\cite{pouget2021basic}.
+
+\source{morrison2014photoinduced}{Morrison et al.\ 2014, Science (arXiv full text)}
+Ultrafast electron diffraction and mid-IR transmission on a \SI{70}{\nano\metre} polycrystalline film, \SI{800}{\nano\metre}, \SI{35}{\femto\second} pump. Above about \SI{2}{\milli\joule\per\centi\metre\squared} a metal-like mid-IR response appears while the monoclinic lattice distortion stays; the non-thermal melting of the distortion needs about \SI{9}{\milli\joule\per\centi\metre\squared} (fast component \SI{310 \pm 160}{\femto\second}, measured at \SI{20}{\milli\joule\per\centi\metre\squared}). So the electronic and structural transitions can be separated. \emph{Trust:} a single study; \unverified{later work has disputed a separate threshold for the monoclinic metal}.
+
+\source{wall2018ultrafast}{Wall et al.\ 2018, Science (abstract read)}
+Femtosecond X-ray total scattering shows that after photoexcitation the V dimers disorder: the system explores a large volume of phase space (\unverified{within about one phonon period}), instead of moving coherently along one reaction coordinate between two unit cells. \emph{Trust:} high; it changes the picture of the ultrafast pathway, not the equilibrium thermodynamics.
+
+\source{lee2018isostructural}{Lee et al.\ 2018, Science (abstract read)}
+In epitaxial \VO{} heterostructures an interface interaction suppresses the electronic correlations without changing the crystal structure. This stabilises a non-equilibrium metallic phase and gives an isostructural, purely electronic metal--insulator transition. Relevance for devices: the lattice change limits speed and endurance, and here it is removed. \emph{Trust:} high-impact single study; sample details were not read.
+
+\subsection{Thin films and the devices of the examiners' group}
+
+\source{peterseim2016optical}{Peterseim et al.\ 2016, J.\ Appl.\ Phys.\ (arXiv full text)}
+About \SI{200}{\nano\metre} sputtered \VO{} films on sapphire and on SiO$_2$/Si (grains \SI{89 \pm 56}{\nano\metre} and \SI{129 \pm 67}{\nano\metre}). On sapphire $\rho$ falls from \SI{3.4}{\ohm\centi\metre} to \SI{2.6e-3}{\ohm\centi\metre} (more than three orders); hysteresis from \SI{336}{\kelvin} (cooling) to \SI{342}{\kelvin} (heating). Insulating side: $\rho\propto\exp(\Delta E/\kB T)$ with $\Delta E=\SI{256 \pm 4}{\milli\electronvolt}$, ``in excellent agreement with previous studies''; with mobility \SI{0.1}{\centi\metre\squared\per\volt\per\second} the carrier density is large (\SI{5e23}{\per\centi\metre\cubed} as printed by the authors, which exceeds the number density of V atoms, roughly \SI{3e22}{\per\centi\metre\cubed} by our estimate, so it should not be taken literally), and both electrons and holes contribute. The authors compare $\Delta E$ with an optical gap of about \SI{0.68}{\electronvolt} and explain the difference by indirect transitions and two carrier types, so $2\Delta E$ is not guaranteed to equal the optical gap. \emph{Trust:} good; one film, one method. This is the convention $E_a=\Delta E$ of Eq.~\eqref{B1:eq:arrh}.
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.\ (CC BY, the examiners' group)}
+A sister device of the same group (in their case thermally oxidised V, \SI{\approx 30}{\nano\metre} nanogap), with Ti/Au electrodes where our chip has Pt (\SI{60}{\nano\metre}) on Ti (\SI{5}{\nano\metre}) (manual, Fig.~I.3.1b; how our \SI{50}{\nano\metre} \VO{} film was made is not stated there, Chapter~\ref{ch:S1}): \SI{100}{\nano\metre} V on SiO$_2$/Si, thermally oxidised. TEM and EELS show a grainy \ce{V2O5} bottom layer (\SI{180 \pm 10}{\nano\metre}) under a \VO{} top layer \SIrange{30}{50}{\nano\metre} thick; Ti/Au electrodes with a \SI{\approx 30}{\nano\metre} gap. R(T) (Fig.~\ref{B1:fig:posa}): semiconducting below $T_c$ with a fitted ``band gap'' $E_{\mathrm{gap}}=\SI{565}{\milli\electronvolt}$; sharp drop at $T_c=\SI{66.22}{\celsius}$ on heating; return \SI{7.2}{\celsius} lower on cooling; ratio between \SI{30}{\celsius} and \SI{100}{\celsius} above 600. Discrete jumps in R(T) are attributed to only a few grains taking part in the transport. Fields before switching exceed \SI{0.5}{\mega\volt\per\centi\metre}; the low-bias R(V) is non-linear and is fitted by Zener-type conduction ($\alpha\approx 0.9$--$1.07$); the set power extrapolates to zero at \SI{\approx 80}{\celsius}, not at $T_c$, so neither a purely thermal nor a purely field model works, while a combined finite-element model does. After the electrical study the transition temperature shifted slightly lower. \emph{Trust:} high, and directly comparable with our chip. From the slope of their inset (about 0.85 in $\ln R$ over \SI{0.29e-3}{\per\kelvin}) $E_a\approx\SI{0.26}{\electronvolt}$ (reading precision about 10\,\%), so their \SI{565}{\milli\electronvolt} is roughly $E_g=2E_a$ (our reading of the inset; the convention is not written in the text).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figures/B1/posa2023_fig1e_RT.png}
+\caption{R(T) of a \VO{} nanogap device of the same concept as ours (a sister device: thermally oxidised V in their case, \SI{\approx 30}{\nano\metre} gap; Ti/Au instead of our Pt/Ti electrodes). See the step at \SI{66}{\celsius} on heating, the \SI{7}{\celsius} hysteresis, the small discrete steps (few grains), and the Arrhenius inset of the insulating branch.\credit{posa2023interplay}{Fig. 1e}{CC BY 4.0}}
+\label{B1:fig:posa}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.32\linewidth]{figures/B1/qazilbash2007_fig2_puddles.png}
+\caption{Near-field infrared amplitude over the same \SI{4}{\micro\metre} $\times$ \SI{4}{\micro\metre} area of a \VO{} film on heating (blue insulating, green/red metallic). Metallic puddles nucleate at \SI{342.4}{\kelvin} and percolate within about \SI{1}{\kelvin}. A device whose gap is smaller than a puddle (our \SI{30}{\nano\metre}) sees one or a few such domains, hence steps instead of a smooth curve.\credit{qazilbash2007mott}{Fig. 2 (arXiv:0801.1171)}{(c) AAAS, private study only}}
+\label{B1:fig:puddles}
+\end{figure}
+
+\section{Synthesis}
+\paragraph{What is agreed.} The M1 insulator is a dimerised, tilted structure with a gap of \SIrange{0.5}{0.7}{\electronvolt}; band theory alone does not open this gap; correlations alone (a plain Mott insulator) do not explain the non-magnetic singlet state; the accepted description is a correlation-assisted Peierls (or ``Mott--Peierls'') insulator~\cite{biermann2005dynamical,pouget2021basic}. The transition is first order with latent heat and hysteresis, and in films it proceeds by nucleation and percolation of metallic domains~\cite{qazilbash2007mott}.
+
+\paragraph{What is still open.} (i) Which part of the entropy drives the transition: phonons~\cite{budai2014metallization} or electrons (Seebeck estimate)~\cite{pouget2021basic}. (ii) Whether the electronic and structural transitions can be separated: monoclinic metals have been reported under photoexcitation~\cite{morrison2014photoinduced} and at interfaces~\cite{lee2018isostructural}, but \unverified{the photoinduced one is disputed}. (iii) Whether the ultrafast path is coherent or disordered: total scattering says disordered~\cite{wall2018ultrafast}.
+
+\paragraph{Bulk versus film versus nanogap.} Table~\ref{B1:tab:cmp} collects numbers that can be compared. The film values scatter more than the bulk ones because of grain size, stoichiometry and substrate strain~\cite{liu2018recent,pouget2021basic}. Our device falls inside the film spread for $E_a$ and the resistance ratio, but its transition temperature is lower and its hysteresis narrower than the published device of the same type.
+
+\begin{table}[H]
+\centering\small
+\caption{Transition and insulating-state numbers for \VO{} (heating values; ``ratio'' = $R_{\mathrm{ins}}/R_{\mathrm{met}}$).}
+\label{B1:tab:cmp}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xccccc}
+\toprule
+Sample & $T_{\mathrm{IMT}}$ & hyst. & ratio & $E_a$ (eV) & ref. \\
+\midrule
+bulk, reviews & \SI{340}{\kelvin} & -- & 3--5 orders (best films) & -- & \cite{pouget2021basic,shao2018recent} \\
+film on sapphire, \SI{200}{\nano\metre} & \SI{342}{\kelvin} & \SI{6}{\kelvin} & $1.3\times10^3$ & $0.256(4)$ & \cite{peterseim2016optical} \\
+film, near-field IR & \SIrange{342.4}{360}{\kelvin} & -- & -- & gap 0.5 (opt.) & \cite{qazilbash2007mott} \\
+nanogap, oxidised V, Ti/Au & \SI{66.2}{\celsius} & \SI{7.2}{\celsius} & $>600$ & $\approx0.26$ & \cite{posa2023interplay} \\
+\textbf{our R5C5} (Pt/Ti, \SI{30}{\nano\metre} gap; film process not stated) & \SI{60.7}{\celsius} & \SI{2.7}{\celsius} & $\approx 900$ & 0.25--0.29 & lab \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\linewidth]{figures/B1/pouget2021_fig6_phasediagram.png}
+\caption{Schematic phase diagram of \VO{}. See that electron doping and reduction (oxygen deficiency, $y<0$) lower the M1--R line (left), while hole doping, oxidation and uniaxial stress bring in the M2 and T phases (right). Our \SI{\approx 7}{\kelvin} lower transition is consistent with a slightly reduced or strained film; the diagram does not tell which.\credit{pouget2021basic}{Fig. 6}{CC BY 4.0}}
+\label{B1:fig:phd}
+\end{figure}
+
+\begin{ourlab}
+\textbf{Activation energy of the insulating branch.} With Eq.~\eqref{B1:eq:arrh} and the two points of the report, $R_1=\SI{41.8}{\kilo\ohm}$ at $T_1=\SI{306.15}{\kelvin}$ and $R_2=\SI{19.9}{\kilo\ohm}$ at $T_2=\SI{328.15}{\kelvin}$:
+\[
+E_a=\kB\frac{\ln(41.8/19.9)}{1/306.15-1/328.15}
+=\SI{8.617e-5}{\electronvolt\per\kelvin}\times\frac{0.742}{\SI{2.19e-4}{\per\kelvin}}
+=\SI{0.292}{\electronvolt}.
+\]
+A least-squares fit of $\ln R$ against $1/T$ on the whole heating branch (\num{135} points, \SIrange{30}{50}{\celsius}, offset-corrected current as in the report) gives $E_a=\SI{0.252 \pm 0.001}{\electronvolt}$ (statistical error only); the cooling branch over the same range gives \SI{0.265}{\electronvolt} (Fig.~\ref{B1:fig:arr}). The apparent $E_a$ grows when the window is pushed towards the transition (\SI{0.244}{} for \SIrange{28}{45}{\celsius}, \SI{0.275}{\electronvolt} for \SIrange{35}{55}{\celsius}): the curve bends down above about \SI{52}{\celsius} because metallic regions already appear, as in the near-field images~\cite{qazilbash2007mott}. The two-point value is therefore biased upwards by the \SI{55}{\celsius} point. The honest result is $E_a$ = \SIrange{0.25}{0.29}{\electronvolt}, i.e.\ $2E_a$ = \SIrange{0.50}{0.58}{\electronvolt}.
+
+\textbf{What it means.} This agrees with $\Delta E=\SI{256 \pm 4}{\milli\electronvolt}$ for a sputtered film~\cite{peterseim2016optical} and with $E_g=\SI{565}{\milli\electronvolt}$ ($E_a\approx\SI{0.26}{\electronvolt}$ from our reading of their inset) for the published nanogap device~\cite{posa2023interplay}; $2E_a$ is close to the optical gap of \SIrange{0.5}{0.6}{\electronvolt}~\cite{qazilbash2007mott,shao2018recent}. So the insulating state conducts like a thermally activated semiconductor whose $2E_a$ is of the order of the M1 gap (an indication, not a proof of intrinsic conduction: Peterseim et al.\ find $2\Delta E<$ the optical gap); there is no sign of a much smaller, defect-dominated activation energy. When quoting the number, say which convention ($E_a$ or $E_g=2E_a$).
+
+\textbf{The transition.} The resistance ratio $\SI{54}{\kilo\ohm}/\SI{60}{\ohm}\approx 900$ (three orders) is typical for films~\cite{peterseim2016optical,posa2023interplay}, below the 3--5 orders of the best single-crystalline films~\cite{shao2018recent}. Our $T_{\mathrm{IMT}}=\SI{60.7}{\celsius}$ (heating) and \SI{58.1}{\celsius} (cooling), centre \SI{59.4}{\celsius}, is about \SI{7}{\kelvin} below bulk \SI{340}{\kelvin} (\SI{66.9}{\celsius}~\cite{pouget2021basic}) and \SI{5.5}{\kelvin} below the heating transition of the published device (\SI{66.2}{\celsius})~\cite{posa2023interplay}. With the full thermometer budget of Chapter~\ref{ch:X2} the absolute scale is uncertain by about $\pm$\SI{2}{\kelvin}, so quote \SI{61+-1}{\celsius} / \SI{58+-1}{\celsius} for the reproducibility and say that the absolute scale has about \SI{2}{\kelvin} more; against the reference range of \SIrange{65}{68}{\celsius} for crystals the loop centre is \SIrange{5.6}{8.5}{\kelvin} low, and about \SI{3}{\kelvin} below the centre of the group's published device (\SI{66.2}{} / \SI{59.0}{\celsius}), while the group's own films span \SIrange{43}{66}{\celsius} (Chapter~\ref{ch:S1}). (The report's ``\SI{9}{\celsius} low'' compares the loop centre with the \SI{68}{\celsius} that P\'osa et al.\ quote in their introduction~\cite{posa2023interplay}; the reviews give \SI{340}{\kelvin}.) Two instrumental effects must be separated. (a) A dynamic lag of the PT-1000 behind the chip shifts the heating and cooling transitions in opposite directions and narrows the measured loop (about \SI{0.17}{\kelvin} per second of lag at our ramp rates; Chapter~\ref{ch:S1}); our heating and cooling rates were nearly equal (\SI{5.3}{} and \SI{4.8}{\celsius\per\minute} between 35 and \SI{60}{\celsius}), so a lag hardly moves the centre and cannot move it by \SI{7}{\kelvin}. (b) A static offset between the sensor beside the chip and the film is not covered by this argument. With the chip cooled by the needles and the air, the sensor most plausibly reads warmer than the film, which would make the true $T_{\mathrm{IMT}}$ even lower; this is reasoning, not a measurement. Literature causes that do lower the transition of a film: oxygen deficiency~\cite{liu2018recent,pouget2021basic}, substrate strain with a reduced $c_R/a_R$~\cite{pouget2021basic}, and a slight shift after electrical operation, seen by the same group~\cite{posa2023interplay}. Our hysteresis (\SI{2.7}{\celsius}) is narrower than theirs (\SI{7.2}{\celsius}) and stays unexplained: in single crystals defects narrow the loop by acting as nucleation sites, but in clamped films the loop width is not significantly changed by defects~\cite{liu2018recent}, and a sensor lag that trails the chip narrows the measured loop (about \SI{0.17}{\kelvin} per second of lag), so it may contribute to our narrow loop but was not measured (Chapter~\ref{ch:S1}). The rise of $R(\SI{25}{\celsius})$ by \SI{32}{\percent} after one cycle (the cooling branch in Fig.~\ref{B1:fig:arr} lies above the heating branch) shows that the film changed, not only its temperature.
+
+\textbf{One sentence for the talk:} ``Below the transition our device behaves as a semiconductor with an activation energy of about \SI{0.25}{}--\SI{0.29}{\electronvolt}, half the \SI{0.6}{\electronvolt} gap of monoclinic \VO{} and the same as published films; the transition itself, three orders of magnitude at \SI{60}{\celsius}, is about \SI{7}{\kelvin} low (\SIrange{5.6}{8.5}{\kelvin} below the \SIrange{65}{68}{\celsius} of crystals, with about \SI{2}{\kelvin} more uncertainty in the absolute scale), which the literature links to oxygen deficiency or strain in the film.''
+\end{ourlab}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{figures/B1/B1_arrhenius_r5c5.png}
+\caption{Arrhenius plot of the R5C5 R(T) run (task 3, \SI{0.3}{\volt} drive). The straight heating branch from \SIrange{30}{50}{\celsius} gives $E_a=\SI{0.25}{\electronvolt}$; the two report points (diamonds) give \SI{0.29}{\electronvolt} because the \SI{55}{\celsius} point already lies on the bend before the transition. Note the cooling branch lying above the heating branch at low $T$ (resistance increase after the cycle).\owncredit{data of task 3, script \file{Research/analysis/B1_arrhenius.py}}}
+\label{B1:fig:arr}
+\end{figure}
+
+\section{Likely questions}
+\QA{Is the transition in \VO{} a Mott or a Peierls transition?}{Neither alone. The lattice doubles by V--V pairing (Peierls ingredient), but band theory without correlations does not open the gap; cluster DMFT with $U\approx\SI{4}{\electronvolt}$ opens a \SI{0.6}{\electronvolt} gap only together with the dimerisation. The usual name is correlation-assisted Peierls or Mott--Peierls~\cite{biermann2005dynamical,pouget2021basic}.}
+\QA{Why is your transition at \SI{60}{\celsius} and not at \SI{68}{\celsius}?}{The bulk value is \SI{340}{\kelvin}, i.e.\ \SI{67}{\celsius}~\cite{pouget2021basic}. In films it moves with oxygen stoichiometry (oxygen deficiency lowers it), strain and grain size~\cite{liu2018recent,pouget2021basic}. A sensor that lags the chip narrows the measured loop (about \SI{0.17}{\kelvin} per second of lag at our ramp rates) and hardly moves its centre (our heating and cooling rates were nearly equal); a static offset of the sensor beside the chip cannot be excluded, but it would most likely make the true transition even lower. One run cannot separate the causes.}
+\QA{Why does the film's R(T) look smooth while a nanodevice shows steps?}{The film transforms by nucleation and percolation of metallic domains that are tens to hundreds of nanometres in size~\cite{qazilbash2007mott}; averaged over many grains the resistance changes smoothly. A \SI{30}{\nano\metre} gap samples one or a few grains, so each grain flipping is a step~\cite{posa2023interplay}.}
+\QA{What does your activation energy tell you?}{$E_a$ = \SIrange{0.25}{0.29}{\electronvolt}, so $2E_a\approx\SI{0.5}{}$--$\SI{0.58}{\electronvolt}$, close to the optical gap of M1; the conduction is thermally activated with an activation energy of the order of half the gap (not proof of intrinsic conduction), as in published films (\SI{256}{\milli\electronvolt})~\cite{peterseim2016optical} and in the group's devices (\SI{565}{\milli\electronvolt} quoted as $E_g$)~\cite{posa2023interplay}.}
+\QA{Why is there a hysteresis, and what sets its width?}{The transition is first order: a nucleus of the new phase costs interface and strain energy, so the system super-heats and super-cools. In single crystals defects provide nucleation sites and narrow the loop; in clamped films the width is little affected by defects, while grain structure and substrate matter~\cite{liu2018recent}. Our \SI{2.7}{\celsius} against the group's \SI{7.2}{\celsius}~\cite{posa2023interplay} is not explained; it would be worth repeating with a slow ramp.}
+\QA{How much energy does the transition need per volume, and why does that matter for switching?}{The latent heat is $\SI{5.0}{\kilo\joule\per\mole}$~\cite{liu2018recent} on top of the heat needed to warm the volume from room temperature to $T_{\mathrm{IMT}}$. A smaller switched volume (a nanogap) therefore needs less energy and switches faster, which is why the group works with \SI{30}{\nano\metre} gaps.}

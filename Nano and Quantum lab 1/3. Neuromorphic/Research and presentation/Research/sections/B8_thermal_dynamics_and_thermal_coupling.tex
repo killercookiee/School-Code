@@ -1,0 +1,273 @@
+% B8 : Heat in VO2 devices: thermal time constants, scaling, and thermal neuristors
+\chapter{Heat in \VO{} devices: thermal time constants, scaling, and thermal neuristors}\label{ch:B8}
+
+\begin{takeaways}
+\begin{itemize}
+\item The thermal constants of \VO{} are modest and known to within a factor of about two (the heat capacity to about 20\%): volumetric heat capacity $c_V\approx\SI{3.0}{\mega\joule\per\cubic\metre\per\kelvin}$ (\SI{690}{\joule\per\kilogram\per\kelvin} times \SI{4340}{\kilogram\per\cubic\metre}) \cite{schmid2026voltage,qiu2024reconfigurable}, thermal conductivity 2--\SI{6}{\watt\per\metre\per\kelvin} \cite{posa2023interplay,schmid2026voltage,lee2017anomalously}, latent heat \SI{5.0(8)}{\kilo\joule\per\mole} \cite{liu2018recent}, i.e.\ about \SI{2.6e8}{\joule\per\cubic\metre}: twice the heat needed to warm the same volume by \SI{40}{\kelvin}.
+\item In metallic \VO{} the electrons carry almost no heat: the Wiedemann--Franz law fails by an order of magnitude ($L_{\mathrm{eff}}=0.11L_0$, $\kappa_e=\SI{0.72}{\watt\per\metre\per\kelvin}$), so the thermal conductivity hardly changes across the transition in single crystals ($\Delta\kappa\approx\SI{0.2}{\watt\per\metre\per\kelvin}$) \cite{lee2017anomalously}; in thin films it rises by up to 60\% \cite{oh2010thermal}.
+\item A hot spot of radius $r$ has a thermal resistance $\Rth\propto1/(\kappa r)$, a heat capacity $\Cth\propto r^3$ and a time constant $\tau\propto r^2/D$. Reported times follow this: \SI{600}{\pico\second} recovery in 30\,nm gaps \cite{schmid2024picosecond}, 27\,ns spikes for a nanotube-defined gap \cite{bohaichuk2019fast}, \SI{0.24}{\micro\second} fitted for $100\times\SI{500}{\nano\metre}$ neuristors \cite{qiu2024reconfigurable,zhang2024collective}, and \SI{0.24}{\milli\second} tails for micrometre devices \cite{bohaichuk2019fast}.
+\item Fitted lumped $\Cth$ values describe much more than the \VO{} bridge: for a $100\times500\times\SI{100}{\nano\metre}$ device the fit gives \SI{49.6}{\pico\joule\per\kelvin}, 3000 times the \SI{15.2}{\femto\joule\per\kelvin} of the \VO{} itself \cite{qiu2024reconfigurable}.
+\item R5C5 has two thermal resistances that must not be mixed (Table~\ref{B8:tab:rth}): the \emph{measured} mean of the current path, \SI{60(6)}{\kelvin\per\milli\watt} (device as its own thermometer; DC re-analysis, Chapter~\ref{ch:G2a}), and the value the hottest point needs for a thermal set, $(\TIMT-T_{\mathrm{amb}})/P_{\mathrm{set}}=\SI{135(9)}{\kelvin\per\milli\watt}$ (a definition; 144 with an assumed $T_0=\SI{22}{\celsius}$). The gap between them is itself the evidence for a hot spot with about 1.9 times the mean rise (2.6 in a two-temperature fit; inferred, not imaged). Both are four to ten times below the \SI{550}{\kelvin\per\milli\watt} of the group's 30\,nm devices \cite{posa2023interplay}: R5C5 heats a micrometre-scale region (hemisphere formula: hot core radius 0.3--\SI{1.2}{\micro\metre}, current path 0.8--\SI{2.7}{\micro\metre}), whose time constant is of the order of 0.1 to \SI{1}{\micro\second} but not determined (own estimate, Section~\ref{B8:rth}). The thermal time of R5C5 was not measured; its weak response to the \SI{333}{\nano\second} pulse and the DC calibration put its DC heat path above about 5 to \SI{12}{\micro\second} (Chapter~\ref{ch:S1}).
+\item Heat is also a signal: Mott devices \SI{500}{\nano\metre} apart warm each other by \SI{0.1}{\kelvin} at \SI{45}{\micro\watt} \cite{qiu2023stochastic}, which suffices to synchronise spiking oscillators \cite{qiu2023stochastic}, to build excitatory and inhibitory ``thermal neuristors'' and cascade them \cite{qiu2024reconfigurable}, and to give arrays long-range order \cite{zhang2024collective}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}\label{B8:why}
+
+Two of the open points of our report are thermal. A \SI{333}{\nano\second} pulse of about \SI{9}{\volt} did not switch a device that sets at \SI{2.8}{\volt} in DC, and the return to the insulating state after a set took 0.1 to \SI{1}{\micro\second} (on the supervisor's device 2p2 of the same chip; the relaxation of R5C5 was not measured). Both questions reduce to one: how much material is heated, and how fast can heat enter and leave it?
+
+\paragraph{The lumped model.} Treat the switching region as one body of heat capacity $\Cth$ at temperature $T$, coupled to the surroundings at $T_0$ by a thermal resistance $\Rth$ (Newton's law of cooling, the model used by Bohaichuk et al.\ \cite{bohaichuk2023intrinsic}, Qiu et al.\ \cite{qiu2024reconfigurable} and Zhang et al.\ \cite{zhang2024collective}):
+\begin{equation}
+\Cth\frac{dT}{dt}=\frac{V^2}{R(T)}-\frac{T-T_0}{\Rth}.
+\label{B8:eq:lumped}
+\end{equation}
+At constant power $P$ the temperature approaches $T_0+P\Rth$ with the time constant $\tau=\Rth\Cth$. The device sets when $T$ reaches the transition temperature $\TIMT$, so the DC set power is $P_{\mathrm{th}}=(\TIMT-T_0)/\Rth$, and a step of power $P>P_{\mathrm{th}}$ sets after
+\begin{equation}
+t_d=\tau\ln\frac{P}{P-P_{\mathrm{th}}}
+\label{B8:eq:td}
+\end{equation}
+(the same form as Sood et al.'s analytic incubation time \cite{sood2021universal}). After the drive is removed the region cools with the same $\tau$. If a readout keeps dissipating $P_r$, the region settles at $T_0+P_r\Rth$; when this lies above the temperature where the metal reverts, $T_{\mathrm{MIT}}$ (the cooling branch of the hysteresis loop), the device stays metallic: this ``trapping'' of the metallic state by excess heat is what Qiu et al.\ use as an inhibitory neuron \cite{qiu2024reconfigurable}.
+
+\paragraph{Scaling with size.} For a hemispherical hot region of radius $r$ embedded in a half-space of conductivity $\kappa$, the steady heat flow $P=2\pi\kappa r\,\Delta T$ gives the spreading resistance $\Rth=1/(2\pi\kappa r)$; for a flat disc of radius $r$ on a half-space the corresponding result is $1/(4\kappa r)$ (standard conduction results, used here as own estimates; Sood et al.\ use the analogous cylindrical form $\ln(r_2/r_1)/(2\pi L_z\kappa)$ for a film \cite{sood2021universal}). The heat capacity grows as the volume, $\Cth=c_V\cdot\tfrac{2}{3}\pi r^3$, so
+\begin{equation}
+\tau=\Rth\Cth=\frac{c_V r^2}{3\kappa}=\frac{r^2}{3D},\qquad D=\frac{\kappa}{c_V}.
+\label{B8:eq:tau}
+\end{equation}
+Halving the size halves the power needed and quarters the time. With $D\approx\SI{1e-6}{\square\metre\per\second}$, $\tau$ is about \SI{0.2}{\nano\second} at $r=\SI{25}{\nano\metre}$ and \SI{30}{\micro\second} at $r=\SI{10}{\micro\metre}$. At the nanoscale one more resistance enters: an interface of boundary resistance $R_b$ (in \si{\square\metre\kelvin\per\watt}) is worth a layer of thickness $L_K=R_b\kappa$ of the material (the Kapitza length). With $R_b\approx$ (0.6--1.2)$\times\SI{e-8}{\square\metre\kelvin\per\watt}$ for \VO/Ti \cite{posa2023interplay} and $\kappa=\SI{3.5}{\watt\per\metre\per\kelvin}$, $L_K\approx20$--\SI{40}{\nano\metre}: as large as our gap. In a 30\,nm device the interfaces to the electrodes therefore matter as much as the bulk.
+
+\paragraph{Latent heat.} A first-order transition absorbs latent heat. With \SI{5.0}{\kilo\joule\per\mole} \cite{liu2018recent}, $M=\SI{82.94}{\gram\per\mole}$ and $\rho=\SI{4340}{\kilogram\per\cubic\metre}$ \cite{schmid2026voltage}, the latent heat is $\SI{5000}{}/\SI{0.08294}{}\approx\SI{60}{\kilo\joule\per\kilogram}$, or $\SI{60e3}{}\times4340\approx\SI{2.6e8}{\joule\per\cubic\metre}$. Warming by \SI{40}{\kelvin} costs $c_V\Delta T=\SI{3.0e6}{}\times40=\SI{1.2e8}{\joule\per\cubic\metre}$. The phase change thus costs about twice the sensible heat, but only in the volume that actually transforms.
+
+\section{Findings by source}\label{B8:findings}
+
+\subsection{Material constants}
+
+\source{lee2017anomalously}{Lee et al.\ 2017, Science}
+Single-crystal \VO{} nanobeams on suspended micro-thermometer platforms; thermal and electrical conductivity measured on the same beam from 240 to \SI{340}{\kelvin}. The total thermal conductivity changes by only $\Delta\kappa_{\mathrm{tot}}\approx\SI{0.2}{\watt\per\metre\per\kelvin}$ across the transition, in more than five beams, although the electrical conductivity jumps from \SI{4.6e3}{} to \SI{8.0e5}{\siemens\per\metre}, for which the Wiedemann--Franz law predicts an electronic part of \SI{6.9}{\watt\per\metre\per\kelvin}. The phonon conductivity computed for the beam (\SI{6.15}{\watt\per\metre\per\kelvin}) is close to the measured insulating value, \SI{5.8}{\watt\per\metre\per\kelvin}. The extracted electronic part in the metal is $\kappa_e=\SI{0.72}{\watt\per\metre\per\kelvin}$, an effective Lorenz number of $0.11L_0$. The authors give the uncertainty of $\kappa_e$ as about 80\%, with $L_{\mathrm{eff}}/L_0<0.2$ as upper bound. \emph{Trust:} high for crystals (full text read); thin polycrystalline films differ, see Oh et al.\ below.
+
+\source{oh2010thermal}{Oh, Ko, Ramanathan, Cahill 2010, Appl.\ Phys.\ Lett.}
+Time-domain thermoreflectance on 90--\SI{440}{\nano\metre} \VO{} films. The thermal conductivity rises by up to 60\% in the metallic phase, which the authors assign to the electrons; in thick films the 10\,MHz thermal waves see a peak of ``dynamic'' heat capacity at the transition that reaches about 30\% of the bulk latent heat for a \SI{1.6}{\kelvin} temperature swing. \emph{Trust:} abstract only (paywalled). The 60\% rise conflicts with the nanobeam result above; film microstructure and the measurement frequency are the likely reasons. For device models the step matters little: the models below use 3.5 to \SI{6}{\watt\per\metre\per\kelvin}.
+
+\source{schmid2026voltage}{Schmid et al.\ 2026, ACS Appl.\ Mater.\ Interfaces (noise in nanoscale \VO; the group behind our chip)}
+Their resistor-network simulation of the same kind of nanogap device lists $c_S=\SI{690}{\joule\per\kilogram\per\kelvin}$ (literature 600--800), $\rho=\SI{4340}{\kilogram\per\cubic\metre}$, $\kappa_{\mathrm{HRS}}=\SI{2.18}{\watt\per\metre\per\kelvin}$ (literature 2.2--5.5), $\kappa_{\mathrm{LRS}}=\SI{3.67}{\watt\per\metre\per\kelvin}$ (literature 2.5--6) and a substrate conductivity of \SI{2.13}{\watt\per\metre\per\kelvin} (literature 0.5--4), partly fitted to DC data (their Table~1 of the supplement). $c_S\rho=\SI{3.0}{\mega\joule\per\cubic\metre\per\kelvin}$ agrees with \SI{3.07}{\mega\joule\per\cubic\metre\per\kelvin} at \SI{336}{\kelvin} quoted by Qiu et al.\ \cite{qiu2024reconfigurable}, \SI{3}{\joule\per\cubic\centi\metre\per\kelvin} used by Carapezzi et al.\ \cite{carapezzi2023how}, and is 15\% below the \SI{3.6}{\mega\joule\per\cubic\metre\per\kelvin} used by Sood et al.\ \cite{sood2021universal}.
+
+\source{liu2018recent}{Liu et al.\ 2018, Materials Today (review)}
+From the slope of the phase boundaries (Clausius--Clapeyron) the review quotes a latent heat $\Delta H=1200\pm\SI{200}{cal\per\mole}$ $=\SI{5.0(8)}{\kilo\joule\per\mole}$ for the insulator--rutile transition. This is the latent heat used in this chapter; the value of about \SI{51}{\joule\per\gram} sometimes quoted from older calorimetry could not be opened and is not used.
+
+\source{rocco2022exponential}{Rocco et al.\ 2022, Phys.\ Rev.\ Applied}
+Lists the substrate conductivities that set the heat sinking: SiO$_2$ $\approx\SI{1}{\watt\per\metre\per\kelvin}$, TiO$_2$ $\approx5$, Al$_2$O$_3$ $\approx25$, Si $\approx100$, diamond $\approx2000$. Their resistor-network model predicts that switching is nearly deterministic on SiO$_2$ and stochastic on good conductors. Our film sits on SiO$_2$ (the manual's schematic, Fig.~I.3.1b; a silicon wafer below is likely but not shown), a poor heat sink at the top and probably a good one below.
+
+\subsection{Thermal models and measured thermal times of devices}
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.}
+V-shaped Au/Ti electrode facing a flat one across $\approx\SI{30}{\nano\metre}$, on thermally oxidised V (VO$_2$ over V$_2$O$_5$, $\approx\SI{220}{\nano\metre}$ in total) on SiO$_2$/Si. The set current stays at $\approx\SI{40}{\micro\ampere}$ while the set power falls from $\approx\SI{65}{\micro\watt}$ at $T_0=\SI{30}{\celsius}$ to $\approx\SI{35}{\micro\watt}$ at \SI{56}{\celsius} (Fig.~\ref{B8:fig:posa}); it does not extrapolate to zero at $T_c$, which pure Joule heating cannot explain. Steady-state COMSOL model of a $3\times5\times\SI{0.28}{\micro\metre\cubed}$ region with $\kappa_{\VO}=\SI{3.5}{\watt\per\metre\per\kelvin}$ below and \SI{6}{\watt\per\metre\per\kelvin} above $T_c$, $\kappa_{\mathrm{V_2O_5}}=\SI{1.75}{\watt\per\metre\per\kelvin}$, Au 311 and Ti \SI{21.9}{\watt\per\metre\per\kelvin}; the \VO/Ti boundary resistance is the one fit parameter of the thermal part. The combined field-plus-heat model needs a temperature-independent $R_b\approx\SI{0.6e-8}{\square\metre\kelvin\per\watt}$, comparable with the measured literature value of about \SI{1.2e-8}{\square\metre\kelvin\per\watt}; the pure thermal model needs an implausibly temperature-dependent $R_b$ up to $\approx\SI{3.7e-8}{\square\metre\kelvin\per\watt}$. A device-level number follows from their data: $\Rth\approx(\SI{66}{\celsius}-\SI{30}{\celsius})/\SI{65}{\micro\watt}\approx\SI{550}{\kelvin\per\milli\watt}$ (own arithmetic; an upper bound, because the field lowers the power needed). \emph{Trust:} high, full text; steady state only, so no time constants.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/B8/posa2023_fig5_rth_pset.png}
+\caption{Thermal parameters of a 30\,nm \VO{} nanogap from the group that made our chip. (a) The \VO/Ti boundary resistance needed to reproduce the set voltage: the combined field-and-heat model (turquoise) gives a constant $\approx\SI{0.6e-8}{\square\metre\kelvin\per\watt}$, the pure thermal model (red) an unphysical temperature dependence. (b) The set current stays near \SI{40}{\micro\ampere}. (c) The set power falls from \SI{65}{\micro\watt} but does not reach zero at $T_c$. Compare with our \SI{270}{\micro\watt}.\credit{posa2023interplay}{Fig.~5}{CC BY 4.0}}
+\label{B8:fig:posa}
+\end{figure}
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano}
+40\,nm \VO{} with a $\approx\SI{30}{\nano\metre}$ gap in a coplanar waveguide. The set is ignited after $\approx\SI{5}{\femto\joule}$, of which $\approx\SI{4}{\femto\joule}$ is capacitive charging, so about \SI{1}{\femto\joule} of Joule heat; a pump--probe measurement shows the high resistance state restored within \SI{600}{\pico\second} of a \SI{20}{\pico\second} set pulse. Their model is a 2D network of $10\times\SI{10}{\nano\metre\squared}$, 40\,nm thick cells, each with heat capacity, conductance to neighbours and to the substrate, and a boundary resistance to Au (their Eq.~3). The authors state that at these sizes ``the thermal conduction limited metal-to-insulator transition can take place at timescales of 100's of picoseconds''. \emph{Trust:} high (arXiv full text).
+
+\source{pickett2012sub}{Pickett and Williams 2012, Nanotechnology}
+NbO$_2$ crosspoint devices of $110\times\SI{110}{\nano\metre\squared}$ switch on in \SI{700}{\pico\second} and off in \SI{2.3}{\nano\second}, with energies of order \SI{100}{\femto\joule}; a thermal model was used to project time and energy to the 10\,nm scale. A different Mott material, but the same thermally driven threshold switching (abstract only).
+
+\source{bohaichuk2019fast}{Bohaichuk et al.\ 2019, Nano Lett.}
+A metallic carbon nanotube on \VO{} with a sub-100\,nm cut in it defines a tiny heated region. A plain \VO{} device ($L=\SI{5}{\micro\metre}$, $W=\SI{4}{\micro\metre}$) spiked with a 28.5\,ns FWHM spike (\SI{17}{\nano\second} decay) followed by a longer transient (\SI{0.24}{\milli\second} decay constant, lasting \SI{0.68}{\milli\second}), at \SI{0.3}{\kilo\hertz}; the nanotube device spiked with a single \SI{27}{\nano\second} decay at $\approx\SI{0.5}{\mega\hertz}$. The pulse energy fell from 100 to \SI{1.3}{\pico\joule}. A lumped model reproduced both by changing only $\Cth$, by about three orders of magnitude. \emph{Lesson:} in large devices the fast spike and the slow thermal tail are different processes; the tail is the heat leaving the large film.
+
+\source{bohaichuk2023intrinsic}{Bohaichuk et al.\ 2023, Phys.\ Rev.\ Applied}
+Follow-up on nanotube-gap devices. A $3.5\times\SI{2.7}{\micro\metre}$ device without the nanotube oscillated at $\approx\SI{0.4}{\kilo\hertz}$: a \SI{70}{\nano\second} spike and a \SI{0.44}{\milli\second} decay. The SPICE model uses $\Rth=\SI{2.5e8}{\kelvin\per\watt}$ (\SI{250}{\kelvin\per\micro\watt}) and $\Cth$ from \SI{1e-14}{} to \SI{5e-17}{\joule\per\kelvin}, i.e.\ $\tau$ from \SI{2.5}{\micro\second} down to \SI{12.5}{\nano\second}; FEM uses $R_b=\SI{1e-8}{\square\metre\kelvin\per\watt}$ for most interfaces and $\kappa_{\VO}=\SI{3}{\watt\per\metre\per\kelvin}$. Main point: shrinking $\Cth$ alone by 1000 hardly changed the frequency; a speed-up needed a bifurcation of the electrothermal dynamics (with the nanotube as a parallel heater). Size is necessary but not sufficient.
+
+\source{delvalle2020caloritronics}{del Valle et al.\ 2020, Sci.\ Rep.}
+A \VO{} gap of \SI{50}{\nano\metre} between Ti/Au electrodes, with a Ti/Au nanowire heater on top, separated by \SI{70}{\nano\metre} of Al$_2$O$_3$. A \SI{30}{\nano\second} current pulse through the heater fires the gap; the warm-up times are 10--\SI{100}{\nano\second}, set by ``its specific heat and thermal resistance to the substrate''. Trains of shorter pulses are integrated thermally: leaky integrate-and-fire with temperature as the membrane potential. \emph{Trust:} full text, CC BY.
+
+\source{delvalle2019subthreshold}{del Valle et al.\ 2019, Nature}
+Mott nanodevices keep a memory of earlier switching long after their resistance has recovered: \unverified{they can be re-triggered with subthreshold voltages for up to several milliseconds} (abstract not readable; paywalled). Whether this memory is residual heat in a large region or metastable metallic domains is discussed in the chapter on switching dynamics.
+
+\source{sood2021universal}{Sood et al.\ 2021, Science}
+Micrometre channels ($20\times20$ and $40\times\SI{20}{\micro\metre}$) on SiN membranes, studied with ultrafast electron diffraction. The supplement derives the incubation time of a uniformly heated film with heat-transfer coefficient $h$ and, with $h=\SI{6000}{\watt\per\square\metre\per\kelvin}$, $\Delta T=\SI{45}{\kelvin}$ and $C_v=\SI{3.6}{\mega\joule\per\cubic\metre\per\kelvin}$, obtains $t_{\mathrm{inc}}\sim\SI{20}{\micro\second}$ at \SI{5}{\volt}, consistent with experiment: incubation in large devices is thermal.
+
+\source{pofelski2026switching}{Pofelski et al.\ 2026, Nat.\ Commun.}
+Pulsed transmission electron microscopy of \VO{} devices driven at MHz--GHz. A structural phase front moves at \SI{4.54}{\nano\metre\per\nano\second}; phonon-mediated structural recovery limits reversible switching at GHz frequencies, and the reversible range spans kHz to GHz depending on device design. The authors note that the rutile phase must shed its heat through a ``relatively low thermal conductivity of \SI{6}{\watt\per\metre\per\kelvin}''. \emph{Trust:} full text, CC BY.
+
+\subsection{Thermal memory and thermal coupling: neurons that talk through heat}
+
+\source{qiu2023stochastic}{Qiu et al.\ 2023, PNAS}
+\VO{} (100\,nm on Al$_2$O$_3$) patterned into $500\times\SI{500}{\nano\metre\squared}$ devices separated by \SI{500}{\nano\metre}. Powering one device with \SI{45}{\micro\watt} lowers the resistance of the nearest neighbour by $\approx0.5\%$, a temperature rise of $\approx\SI{0.1}{\kelvin}$; $\approx\SI{0.06}{\kelvin}$ at \SI{1500}{\nano\metre} and $\approx\SI{0.03}{\kelvin}$ at \SI{2500}{\nano\metre}. Despite these small numbers the coupling synchronises neighbouring spiking oscillators in 1:1 and 2:1 modes, and the change between them goes through a stochastic synchronisation regime. \emph{Trust:} full text (CC BY-NC-ND).
+
+\source{qiu2024reconfigurable}{Qiu, Zhang, Di Ventra, Schuller 2024, Adv.\ Mater.}
+$100\times\SI{500}{\nano\metre\squared}$, 100\,nm thick \VO{} devices \SI{500}{\nano\metre} apart, electrically isolated by etching but thermally coupled through the sapphire. In a load-resistor circuit a device spikes in a window of bias; at higher bias (\SI{15.8}{\volt}) excess heat keeps it metallic and it stops spiking, an inhibitory neuron in one device. Neighbours excite or inhibit each other through heat alone, and information is cascaded across layers. The lumped fit of their supplement gives $C=\SI{145}{\pico\farad}$, thermal conductance $S_{\mathrm{th}}=\SI{0.206}{\milli\watt\per\kelvin}$ ($\Rth=\SI{4.9}{\kelvin\per\milli\watt}$) and $\Cth=\SI{49.6}{\pico\joule\per\kelvin}$, so $\tau=\Cth/S_{\mathrm{th}}=\SI{0.24}{\micro\second}$ (own division). The \VO{} itself would have only \SI{15.2}{\femto\joule\per\kelvin}; the authors conclude that the fitted values describe the device with its electrodes and substrate. \emph{Trust:} arXiv full text; the fitted values are phenomenological.
+
+\source{zhang2024collective}{Zhang et al.\ 2024, Nat.\ Commun.}
+Simulates 2D arrays (up to $64\times64$) of such thermal neuristors with nearest-neighbour heat conduction, $\Cth\,dT_i/dt=V_i^2/R_i-S_e(T_i-T_0)+S_c\nabla^2T_i+\sigma\eta_i$, with experimentally fitted $\Cth=\SI{49.6}{\pico\joule\per\kelvin}$, $S_e=\SI{0.201}{\milli\watt\per\kelvin}$ and $S_c=\SI{4.11}{\micro\watt\per\kelvin}$ (their Table~1; $\tau=\Cth/S_e=\SI{0.25}{\micro\second}$). Varying the coupling and the input voltage gives phases with long-range order that does not come from criticality; the array works as a reservoir computer on MNIST. Fig.~\ref{B8:fig:zhang} shows the device and its spiking window. \emph{Trust:} simulation on experimentally anchored parameters, CC BY.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/B8/zhang2024_fig1_neuristor.png}
+\caption{Thermal neuristor. (a) A \VO{} bridge with a load resistor and a parasitic capacitance forms a relaxation oscillator; each current spike is also a heat spike that reaches the neighbour through the substrate. (b) Hysteretic $R(T)$ of the film. (c) Spiking only inside a bias window: at \SI{9}{\volt} too little heat to switch, at \SI{17}{\volt} so much that the device stays metallic. The upper limit is the same holding-power condition that slows our reset at a high readout.\credit{zhang2024collective}{Fig.~1}{CC BY 4.0}}
+\label{B8:fig:zhang}
+\end{figure}
+
+\section{Synthesis}\label{B8:synthesis}
+
+\paragraph{Constants.} Table~\ref{B8:tab:const} collects the numbers used. The disagreements are small for device estimates: $c_V$ varies by 20\%, $\kappa$ of the film by a factor of two, the boundary resistance by a factor of two. The one real physics disagreement is whether $\kappa$ rises at the transition (films, \cite{oh2010thermal}) or not (crystals, \cite{lee2017anomalously}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Thermal constants used in this chapter.}
+\label{B8:tab:const}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Value & Source & Remark \\
+\midrule
+$c_V$ of \VO & \SIrange{3.0}{3.6}{\mega\joule\per\cubic\metre\per\kelvin} & \cite{schmid2026voltage,qiu2024reconfigurable,carapezzi2023how,sood2021universal} & 690\,J/kgK $\times$ 4340\,kg/m$^3$ \\
+$\kappa$ of \VO, insulating & 2.2--\SI{5.8}{\watt\per\metre\per\kelvin} & \cite{schmid2026voltage,posa2023interplay,lee2017anomalously} & 5.8 for crystals \\
+$\kappa$ of \VO, metallic & 3.7--\SI{6}{\watt\per\metre\per\kelvin} & \cite{schmid2026voltage,posa2023interplay,pofelski2026switching} & $+0.2$ (crystal) to $+60\%$ (film) \\
+$\kappa_e$ of metallic \VO & \SI{0.72}{\watt\per\metre\per\kelvin} & \cite{lee2017anomalously} & $L=0.11L_0$ \\
+Latent heat & \SI{5.0(8)}{\kilo\joule\per\mole} $\approx\SI{2.6e8}{\joule\per\cubic\metre}$ & \cite{liu2018recent} & conversion ours \\
+$\kappa$ of SiO$_2$ / Si & $\approx1$ / $\approx\SI{100}{\watt\per\metre\per\kelvin}$ & \cite{rocco2022exponential} & \\
+\VO/metal boundary $R_b$ & (0.6--1.2)$\times\SI{e-8}{\square\metre\kelvin\per\watt}$ & \cite{posa2023interplay,bohaichuk2023intrinsic} & $L_K\approx20$--40\,nm \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Thermal times scale with size.} Table~\ref{B8:tab:tau} and Fig.~\ref{B8:fig:scaling}b put the reported times against device size. Over five decades of time they follow the $r^2/D$ trend within about an order of magnitude, with two systematic deviations. (i) Micrometre devices show two times: a fast spike (17--\SI{70}{\nano\second}) when only a filament switches, and a slow tail (\SI{0.24}{}--\SI{0.44}{\milli\second}) when the whole film cools \cite{bohaichuk2019fast,bohaichuk2023intrinsic}. (ii) Lumped fits give $\Cth$ thousands of times the \VO{} volume \cite{qiu2024reconfigurable}: the electrodes and the substrate under them are part of the thermal body. A single ``thermal time constant of the device'' therefore exists only as a fit parameter; the physics is diffusion with a spectrum of times.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Reported thermal times against device size. ``Recovery'' is the return to the insulating state; ``decay'' the falling edge of a spike.}
+\label{B8:tab:tau}
+\begin{tabular}{@{}p{3.6cm}p{3.9cm}p{4.2cm}l@{}}
+\toprule
+Device & Size & Time & Source \\
+\midrule
+\VO{} nanogap, CPW & 30\,nm gap, 40\,nm film & recovery $<\SI{600}{\pico\second}$ & \cite{schmid2024picosecond} \\
+NbO$_2$ crosspoint & $110\times110$\,nm$^2$ & on \SI{0.7}{\nano\second}, off \SI{2.3}{\nano\second} & \cite{pickett2012sub} \\
+\VO{} gap + heater & 50\,nm gap & warm-up 10--\SI{100}{\nano\second} & \cite{delvalle2020caloritronics} \\
+\VO{} + nanotube gap & $<100$\,nm gap & decay \SI{27}{\nano\second} & \cite{bohaichuk2019fast} \\
+\VO{} neuristor (fit) & $100\times500\times100$\,nm$^3$ & $\Cth/S_{\mathrm{th}}=\SI{0.24}{\micro\second}$ & \cite{qiu2024reconfigurable,zhang2024collective} \\
+\VO{} planar & $3.5\times2.7$\,\si{\micro\metre\squared} & spike \SI{70}{\nano\second}, tail \SI{0.44}{\milli\second} & \cite{bohaichuk2023intrinsic} \\
+\VO{} planar & $5\times4$\,\si{\micro\metre\squared} & decay \SI{17}{\nano\second}, tail \SI{0.24}{\milli\second} & \cite{bohaichuk2019fast} \\
+\VO{} on membrane & $20\times20$\,\si{\micro\metre\squared} & incubation $\sim\SI{20}{\micro\second}$ (5\,V) & \cite{sood2021universal} \\
+\textbf{Our chip, device 2p2} (supervisor's data) & 30\,nm gap, 50\,nm film & delay 30\,ns; $t_{50}=\SI{0.12}{}$--\SI{1.05}{\micro\second} & lab data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/B8/b8_scaling.png}
+\caption{(a) Spreading thermal resistance of a hot region of radius $r$ (hemisphere $1/(2\pi\kappa r)$, blue; disc $1/(4\kappa r)$, orange) for $\kappa=1$ and \SI{3.5}{\watt\per\metre\per\kelvin}. A 30\,nm hot spot (grey band) has \numrange{2000}{20000}\,K/mW; P\'osa's devices behave as \SI{550}{\kelvin\per\milli\watt} (green) and our R5C5 as \SI{144}{\kelvin\per\milli\watt} (red: the hot-spot value with $T_0=\SI{22}{\celsius}$; \SI{135}{\kelvin\per\milli\watt} with the measured ambient), which corresponds to $r\approx0.3$--\SI{1.7}{\micro\metre} (hemisphere to disc formula); the measured mean of the current path, \SI{60}{\kelvin\per\milli\watt} (not drawn), corresponds to $r\approx0.8$--\SI{4}{\micro\metre} (Table~\ref{B8:tab:rthsize}). (b) Diffusion time $r^2/D$ with $c_V=\SI{3.0}{\mega\joule\per\cubic\metre\per\kelvin}$, against reported times (squares, Table~\ref{B8:tab:tau}; sizes are half-widths, read approximately). The relaxation $t_{50}$ of device 2p2 (red band; that of R5C5 was not measured) sits where a sub-micrometre heated region would put it.\owncredit{lines from Eq.~\eqref{B8:eq:tau}; data points from the cited papers}}
+\label{B8:fig:scaling}
+\end{figure}
+
+\paragraph{Energy.} Heating a $30\times100\times\SI{50}{\nano\metre}$ box ($V=\SI{1.5e-22}{\cubic\metre}$) by \SI{40}{\kelvin} costs $c_V V\Delta T=\SI{3.0e6}{}\times\SI{1.5e-22}{}\times40=\SI{18}{\femto\joule}$, and transforming it another $\SI{2.6e8}{}\times\SI{1.5e-22}{}=\SI{39}{\femto\joule}$. Schmid et al.\ measured only $\approx\SI{1}{\femto\joule}$ of Joule heat at ignition \cite{schmid2024picosecond}. The two agree only if the set starts in a nucleus much smaller than the gap box, about a $10\times10\times\SI{40}{\nano\metre\cubed}$ cell (\SI{4e-24}{\cubic\metre}: \SI{0.5}{\femto\joule} sensible plus \SI{1}{\femto\joule} latent), as their 10\,nm-cell model assumes, or if the field lowers the needed temperature \cite{posa2023interplay}. Either way, the nanogap itself needs femtojoules and microwatts; any larger number is heat spent elsewhere.
+
+\paragraph{Open debates.} (1) How much of the set is thermal: P\'osa et al.\ need both field and heat \cite{posa2023interplay}. (2) Whether the long thermal memory \cite{delvalle2019subthreshold} is heat or metastable metal. (3) Whether a narrower hysteresis loop speeds the reset; no source we opened tests this directly (our argument below).
+
+\subsection{Which thermal resistance does R5C5 have? Reconciling the chapters}\label{B8:rth}
+
+Five chapters of this file give values of $\Rth$ for the same device, from 53 to \SI{184}{\kelvin\per\milli\watt}. They are not in conflict: they measure different things (Table~\ref{B8:tab:rth}). Three meanings occur.
+(i) \emph{Mean heating of the current path.} The device resistance is read on the measured $R(T)$ curve as an effective temperature, $T_{\mathrm{eff}}=T_{\mathrm{amb}}+\Rth P$, as P\'osa et al.\ do for their nanogap \cite{posa2023interplay}. A resistance is a resistance-weighted mean over the current path, so this $\Rth$ says nothing about the hottest point; Kumar et al., who imaged micrometre \VO{} devices in the infrared, warn that spatially averaged temperature measurements ``could grossly underestimate the switching temperature'' \cite{kumar2013local}. Any field-driven drop of $R$ is read as heat, so it is an upper bound on the mean.
+(ii) \emph{The hot-spot value needed for a thermal set}, $(\TIMT-T_{\mathrm{amb}})/P_{\mathrm{set}}$: a definition, not a measurement; it is what the hottest point must have if the set is purely thermal.
+(iii) \emph{Runaway onset}: the power at which a model with a given $\Rth$ loses its steady state, to be compared with the measured set.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Thermal resistances of R5C5 in this file. $T_{\mathrm{amb}}=\SI{25.9(5)}{\celsius}$ is the intercept of the thermometer fit (DC re-analysis, Chapter~\ref{ch:G2a}); 22 and \SI{27}{\celsius} are assumed ambients. Per-loop values recomputed in \file{analysis/B8/b8_rth_reconcile.py} from Ch.~\ref{ch:G2a}'s raw-data results. Ch.: chapter number; \ref{ch:G2a} = DC re-analysis, \ref{ch:G3a} = oscillator simulation, \ref{ch:B3} = switching mechanism, \ref{ch:B5} = reliability.}
+\label{B8:tab:rth}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.2cm}}
+\toprule
+$\Rth$ (K/mW) & How it is obtained & What it means & Ch. \\
+\midrule
+\textbf{60(6)} & slope of $T_{\mathrm{eff}}$ against $P$ on the HRS branch below $0.8P_{\mathrm{set}}$, four loops (56--61 per loop) & (i) measured mean of the current path; upper bound & \ref{ch:G2a} \\
+$\approx53$ & same idea, $E_a=\SI{0.29}{\electronvolt}$ calibration, fit 0.05--\SI{0.2}{\milli\watt} & (i) mean & \ref{ch:B3} \\
+$\approx56$ & chord: $\ln(52/31)/\SI{0.034}{\per\kelvin}=\SI{15}{\kelvin}$ over \SI{0.27}{\milli\watt} & (i) mean up to the set, upper bound & \ref{ch:B5} \\
+60 in a one-temperature model & uniform device carried to instability & (iii) runaway at \SI{3.15}{\volt}, \SI{437}{\micro\watt}: 13\% above $\Vset$, so uniform heating sets too late & \ref{ch:G2a} \\
+83 (78--91) & one-node model tuned to reproduce $\Vset$ & fit parameter; matches $\Vset$ only with twice the measured set current (\SI{0.17}{} vs \SI{0.09}{\milli\ampere}); not a device property & \ref{ch:G3a} \\
+\textbf{135(9)} & $(\SI{60.7}{\celsius}-T_{\mathrm{amb}})/P_{\mathrm{set}}$ per loop: 127, 134, 133, 148 & (ii) hot-spot value for a thermal set, with measured ambient & \ref{ch:G2a}, here \\
+129 / 143--144 & same definition, $T_0=27$ / \SI{22}{\celsius} assumed, $P_{\mathrm{set}}=0.26$--\SI{0.27}{\milli\watt} & (ii), superseded by 135 & \ref{ch:B3} / here, \ref{ch:G3a} \\
+157 (135--170) & two-temperature fit, hot part 17\% of the path & (ii) fitted; fixed only by the pre-set upturn & \ref{ch:G2a} \\
+184 & $(T_{\mathrm{MIT}}-\SI{22}{\celsius})/P_{\mathrm{reset}}$ & holding value of the switched filament (LRS); 160 with \SI{25.9}{\celsius} and \SI{0.201}{\milli\watt}; a model parameter, not a measurement & \ref{ch:G3a} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The gap is the evidence.} The mean path heats by \SI{60}{\kelvin\per\milli\watt}; a thermal set needs \SI{135}{\kelvin\per\milli\watt} at the hottest point. At the set the mean rise is $44.3-25.9=\SI{18.4}{\kelvin}$, the required rise $60.7-25.9=\SI{34.8}{\kelvin}$: a factor 1.9 (2.6 from the two-temperature fit; the ratio of the two slopes, $135/60$, is 2.25). A purely thermal set therefore needs a hot spot with about twice (1.9 times) the mean rise (DC re-analysis, Chapter~\ref{ch:G2a}); it was not imaged, so this stays an inference. The reset gives an independent check: the power that holds a region at $T_{\mathrm{MIT}}=\SI{58.1}{\celsius}$ is $32.2/60=\SI{537}{\micro\watt}$ with the mean value and $32.2/135=\SI{239}{\micro\watt}$ with the hot-spot value, and the filament actually collapses at 190--\SI{201}{\micro\watt}. The reset is governed by a hot region, not by the mean path (own arithmetic).
+
+\textbf{Size and time for each value.} Table~\ref{B8:tab:rthsize} redoes the spreading-resistance estimate of Eq.~\eqref{B8:eq:tau} for the values that mean something physical. Since $r\propto1/\Rth$, the hot-spot value gives the radius of the hot core and the mean value the extent of the warm current path, about $135/60\approx2.3$ times larger (in the hemisphere picture the rise falls as $r^{-1}$ outside the core; an illustration, not a second result). The time constant scales as $\tau\propto1/(\kappa^3\Rth^2)$, so for one value it changes by a factor of about 40 between $\kappa=3.5$ and 1 (more than two decades across Table~\ref{B8:tab:rthsize}) and is \emph{not determined} by our data. The $t_{50}=\SI{0.12}{\micro\second}$ of device 2p2 lies inside the hot-spot range for $\kappa\approx2$--3.5 (0.03--\SI{0.17}{\micro\second}), but also next to the mean value at $\kappa=3.5$ (\SI{0.16}{\micro\second}; 0.16--\SI{7}{\micro\second} over the $\kappa$ range): the comparison does not single out one of the two values.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Hot-region radius $r$ and time constant $\tau=r^2/3D$ ($c_V=\SI{3.0}{\mega\joule\per\cubic\metre\per\kelvin}$) for the R5C5 values of Table~\ref{B8:tab:rth}, for $\kappa=3.5$ / 2 / \SI{1}{\watt\per\metre\per\kelvin}. Hemisphere $r=1/(2\pi\kappa\Rth)$; the disc formula $1/(4\kappa\Rth)$ gives radii 1.57 times larger and times 2.5 times longer. Own estimate (\file{analysis/B8/b8_rth_reconcile.py}).}
+\label{B8:tab:rthsize}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+$\Rth$ (K/mW) & meaning & $r$ (\si{\micro\metre}) & $\tau$ (\si{\micro\second}) & use \\
+\midrule
+60 & mean of current path (measured) & 0.76 / 1.33 / 2.65 & 0.16 / 0.88 / 7.0 & extent of the warm region \\
+83 & uniform-model fit & 0.55 / 0.96 / 1.92 & 0.09 / 0.46 / 3.7 & none (fit artefact) \\
+135 & hot spot, measured ambient & 0.34 / 0.59 / 1.18 & 0.03 / 0.17 / 1.4 & size of the hot core \\
+144 & hot spot, $T_0=\SI{22}{\celsius}$ & 0.32 / 0.55 / 1.11 & 0.03 / 0.15 / 1.2 & as 135 (used in the box) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{What the talk should use.} Quote \SI{60(6)}{\kelvin\per\milli\watt} as the thermal resistance of R5C5: it is the only measured one. Quote \SI{135}{\kelvin\per\milli\watt} as what a thermal set would require of the hottest point, and the factor of two between them as the evidence for a hot spot. Do not quote the model fit parameters 83 and \SI{184}{\kelvin\per\milli\watt} as properties of the device, and give 144 only as the hot-spot value for an assumed \SI{22}{\celsius} ambient (that quantity is about 130 to \SI{144}{\kelvin\per\milli\watt}, depending on the assumed room temperature). The estimates in the box below use 144 (with $T_0=\SI{22}{\celsius}$); with the measured ambient every radius is 7\% larger and every $\tau$ 14\% longer, which changes no conclusion.
+
+\begin{ourlab}
+\label{B8:ourlab}
+\textbf{1. The thermal resistance of R5C5.} DC set at $P_{\mathrm{set}}=\SI{2.79}{\volt}\times\SI{0.09}{\milli\ampere}\approx\SI{0.25}{}$--\SI{0.27}{\milli\watt} (lab table: 0.27, the first loop; \SI{0.26(2)}{\milli\watt} over the four loops). With $T_0\approx\SI{22}{\celsius}$ and $\TIMT=\SI{60.7}{\celsius}$: $\Delta T=\SI{38.7}{\kelvin}$,
+\[
+\Rth=\frac{\SI{38.7}{\kelvin}}{\SI{0.27}{\milli\watt}}\approx\SI{144}{\kelvin\per\milli\watt}=\SI{1.4e5}{\kelvin\per\watt}.
+\]
+(The chapter on switching dynamics uses $\SI{0.25}{\milli\watt}$ and gets \SI{1.5e5}{\kelvin\per\watt}; same number.) With the ambient measured by the thermometer fit, $T_{\mathrm{amb}}=\SI{25.9}{\celsius}$, and the four-loop $P_{\mathrm{set}}=\SI{0.258}{\milli\watt}$, the same definition gives $34.8/0.258=\SI{135}{\kelvin\per\milli\watt}$ ($135\pm9$ over the loops). This is the value the \emph{hottest point} needs; the measured mean of the current path is only \SI{60(6)}{\kelvin\per\milli\watt} (DC re-analysis, Chapter~\ref{ch:G2a}; Section~\ref{B8:rth}). The estimates below keep 144. As in P\'osa's devices, field assistance would mean that less than $\Delta T$ of heating is needed, so the true $\Rth$ is smaller than $\Delta T/P$ and $\Delta T/P$ is an upper bound \cite{posa2023interplay}.
+
+\textbf{2. What a 30\,nm hot spot alone would need.} A hemisphere of $r=15$--\SI{25}{\nano\metre} in a medium of $\kappa=\SI{2}{\watt\per\metre\per\kelvin}$ (between \VO{} and SiO$_2$, Table~\ref{B8:tab:const}): $\Rth=1/(2\pi\cdot2\cdot\SI{25e-9}{})=\SI{3.2e6}{\kelvin\per\watt}$ (\SI{5.3e6}{} at 15\,nm). Power for \SI{38.7}{\kelvin}: $38.7/\SI{3.2e6}{}=\SI{12}{\micro\watt}$ (\SI{7}{\micro\watt} at 15\,nm). The interface adds a comparable resistance: $R_b/A=\SI{0.6e-8}{}/(\SI{30e-9}{}\times\SI{50e-9}{})=\SI{4e6}{\kelvin\per\watt}$. $\Cth$ of the gap box is \SI{0.45}{\femto\joule\per\kelvin}, so $\tau\approx\SI{3.2e6}{}\times\SI{0.45e-15}{}\approx\SI{1.4}{\nano\second}$ ($r^2/D=(\SI{25e-9}{})^2/\SI{1.2e-6}{}=\SI{0.5}{\nano\second}$). Energy to set: tens of femtojoule at most. This is the device Schmid et al.\ measured \cite{schmid2024picosecond}.
+
+\textbf{3. What region our \SI{144}{\kelvin\per\milli\watt} implies.} We dissipate 20--40 times the power a 30\,nm spot needs. Solving $\Rth=1/(2\pi\kappa r)$ for $r$:
+\[
+r=\frac{1}{2\pi\kappa\Rth}=\frac{1}{2\pi\times2\times\SI{1.44e5}{}}=\SI{0.55}{\micro\metre}
+\]
+(0.32 to \SI{1.1}{\micro\metre} for $\kappa=3.5$ to 1; 0.5 to \SI{1.7}{\micro\metre} with the disc formula). That is the size of the triangular electrode tip and of the electrodes near it (manual Fig.~I.3.1b, scale bar 500\,nm). Its time constant, with $D=\kappa/c_V=\SI{2}{}/\SI{3.0e6}{}=\SI{0.67e-6}{\square\metre\per\second}$:
+\[
+\tau=\frac{r^2}{3D}=\frac{(\SI{0.55e-6}{})^2}{3\times\SI{0.67e-6}{}}\approx\SI{0.15}{\micro\second},\qquad \frac{r^2}{D}\approx\SI{0.46}{\micro\second},
+\]
+spanning about \SI{0.03}{\micro\second} to a few \si{\micro\second} over the $\kappa$ range. This is the hot core; the measured mean value, \SI{60}{\kelvin\per\milli\watt}, puts the warm current path at $r\approx\SI{1.3}{\micro\metre}$ for $\kappa=2$ (0.8--\SI{2.7}{\micro\metre}) with $\tau$ from 0.2 to \SI{7}{\micro\second} (Table~\ref{B8:tab:rthsize}). The time constant of R5C5 is therefore not determined to better than a decade. The hot-core value is of the same order as the lumped $\tau\approx\SI{0.24}{\micro\second}$ fitted by Qiu et al.\ for devices of similar size \cite{qiu2024reconfigurable} (a coincidence of the time only: their fit has $\Rth=\SI{4.9}{\kelvin\per\milli\watt}$, thirty times lower than ours, on a sapphire substrate, and a $\Cth$ of \SI{49.6}{\pico\joule\per\kelvin}) and the relaxation $t_{50}=\SI{0.12}{\micro\second}$ of device 2p2 (that of R5C5 was not measured; its DC heat path is slower than about 5 to \SI{12}{\micro\second}, Chapter~\ref{ch:S1}). So either the heat is produced over a sub-micrometre region (current spreading into the film beside the gap, the series resistance of a thin film near the tip), or a filament forms after the whole region has warmed. Our R(T) argument agrees: at the set point the HRS is 31\kOhm, which on the R(T) curve means only about \SI{44}{\celsius} on average (\SI{44.3(8)}{\celsius} in the DC re-analysis (Chapter~\ref{ch:G2a}), if the $R(T)$ curve of 12 November applies unscaled to the loops of 5 November; the report said 45--\SI{50}{\celsius}), i.e.\ a large, moderately warm region around a smaller hot core.
+
+\textbf{4. The 9\,V, 333\,ns pulse} (an early estimate with the report's numbers; the settled reading is at the end of this item). $P=(\SI{9}{\volt})^2/\SI{51}{\kilo\ohm}=\SI{1.6}{\milli\watt}=5.9\,P_{\mathrm{set}}$. Eq.~\eqref{B8:eq:td}: $t_d=\tau\ln(5.9/4.9)=0.19\,\tau$. For $\tau=\SI{0.15}{}$--\SI{0.46}{\micro\second}, $t_d=29$--\SI{87}{\nano\second}, well inside the pulse. Only $\tau>\SI{333}{\nano\second}/0.19\approx\SI{1.8}{\micro\second}$ ($r\gtrsim\SI{1.3}{\micro\metre}$ with $\kappa=1$) would explain a missing set, at the edge of our range; with the measured mean value (\SI{60}{\kelvin\per\milli\watt}, Table~\ref{B8:tab:rthsize}) the range reaches \SI{7}{\micro\second} (hemisphere, $\kappa=1$) and \SI{17}{\micro\second} (disc), just touching the lower bounds $\tau>\SI{12}{\micro\second}$ and $\gtrsim\SI{15}{\micro\second}$ that the DC re-analysis (Chapter~\ref{ch:G2a}) and the oscillator simulation (Chapter~\ref{ch:G3a}) derive from the missing heating. Only that extreme corner could hide the heating: the readout sees the mean rise, $1.6\times60=\SI{96}{\kelvin}$ in steady state, and only with $\tau\gtrsim\SI{12}{\micro\second}$ does its average over the pulse stay below the resolution of about \SI{1.3}{\kelvin} (Chapter~\ref{ch:G2a}); both Chapter~\ref{ch:G2a} and Chapter~\ref{ch:G3a} judge such a slow region implausible next to $t_{50}=\SI{0.12}{\micro\second}$ of device 2p2 on the same chip. Inside the rest of our range we would have seen heating: even with $\tau=\SI{2}{\micro\second}$ the mean rise after \SI{333}{\nano\second} is $96(1-e^{-0.17})\approx\SI{15}{\kelvin}$, which with $\mathrm{d}\ln R/\mathrm{d}T=\SI{0.034}{\per\kelvin}$ (our R(T): 41.8\kOhm{} at \SI{33}{\celsius}, 19.9\kOhm{} at \SI{55}{\celsius}) would have lowered $R$ by about 40\%, four times the 10\% detection limit of Chapter~\ref{ch:G3a} (own arithmetic). A thermal time constant in the plausible range cannot hide this. The first version of the chapter on switching dynamics reached the same conclusion with $c_V=\SI{3.6}{\mega\joule\per\cubic\metre\per\kelvin}$: that the voltage most likely did not reach the gap. This is superseded (Chapter~\ref{ch:S1}): the argument rested on the report's ``no change''. The pulse did reach the device, \SI{9.0(1)}{\volt} and about 1.5 to \SI{1.6}{\milli\watt}, and its resistance during the pulse was 12 to \SI{20}{\percent} lower than in the longer low-voltage readings. That pulse was below the only pulsed threshold measured on this chip (device 2p2: no set at 2.3 to \SI{2.9}{\milli\watt}, set at 3.8 to \SI{4.5}{\milli\watt}), so the DC set power is the wrong yardstick; the small heating puts the DC heat path of R5C5 above about 5 to \SI{12}{\micro\second}, and $t_{50}=\SI{0.12}{\micro\second}$ is a property of device 2p2, not of R5C5.
+
+\textbf{5. The supervisor's 30\,ns delay.} A delay of \SI{30}{\nano\second} is $0.2\,\tau$ for $\tau=\SI{0.15}{\micro\second}$, which by Eq.~\eqref{B8:eq:td} needs $P\approx5.5\,P_{\mathrm{th}}$; with $\tau$ in the tens of ns it needs only $P\approx1.5$--$2\,P_{\mathrm{th}}$. Both fit a region of a few hundred nm. The set itself ($\le\SI{10}{\nano\second}$) is faster than $\tau$ because once the core turns metallic the current concentrates there.
+
+\textbf{6. Reset and the readout.} The metal reverts when the hot region cools below $T_{\mathrm{MIT}}=\SI{58.1}{\celsius}$. A readout $P_r$ keeps it at $T_0+P_r\Rth$, so reset requires
+\[
+P_r<\frac{T_{\mathrm{MIT}}-T_0}{\Rth}=\frac{\SI{36.1}{\kelvin}}{\SI{144}{\kelvin\per\milli\watt}}=\SI{0.25}{\milli\watt}.
+\]
+In DC R5C5 reset at $\SI{0.29}{\volt}\times\SI{0.67}{\milli\ampere}=\SI{0.19}{\milli\watt}$, just below this bound. With the measured mean value the bound would be $32.2/60=\SI{0.54}{\milli\watt}$, almost three times the measured reset power: the reset is set by the hot region, not by the mean path (Section~\ref{B8:rth}). The lumped model predicts $P_{\mathrm{reset}}/P_{\mathrm{set}}=36.1/38.7=0.93$; we measured $0.19/0.27=0.72$: the local hysteresis of the filament is wider than the \SI{2.7}{\celsius} film loop, or the metallic filament has a larger $\Rth$ than the insulating region (both own interpretations). For the pulsed data, a readout on the $\approx\SI{6}{\kilo\ohm}$ LRS dissipates $V_r^2/R$; as the readout approaches the holding bound, the net cooling power $(T-T_0)/\Rth-P_r$ near $T_{\mathrm{MIT}}$ goes to zero and the return slows dramatically, then speeds up as $R$ rises and $V_r^2/R$ falls. This is the slow-then-fast, non-exponential shape and the stretch of $t_{50}$ from 0.12 to \SI{1.05}{\micro\second} at a 2\,V readout. Caveat: this is a qualitative argument. The 2\,V is an entered level into \SI{50}{\ohm}, so the device sees about twice that, \SI{4}{\volt}, and a $\approx\SI{6}{\kilo\ohm}$ state dissipates about $16/6000\approx\SI{2.7}{\milli\watt}$ (even 2\,V across it would give $4/6000=\SI{0.67}{\milli\watt}$), far above the \SI{0.25}{\milli\watt} bound of R5C5, so device 2p2 must have its own heat path; a holding level above which it never relaxes is not shown by the data (Chapter~\ref{ch:S1}). In the extreme the device never resets: the inhibitory mode of Qiu et al.\ \cite{qiu2024reconfigurable} and the upper edge of the spiking window in Fig.~\ref{B8:fig:zhang}. A narrow loop (\SI{2.7}{\celsius} for our film) means the region only has to cool a few kelvin below the set temperature, which favours a fast reset (own argument).
+
+\textbf{How others would measure it.} A short, weak probe pulse at variable delay instead of a continuous readout \cite{schmid2024picosecond}; a neighbouring device as a thermometer \cite{qiu2023stochastic}; set power versus base temperature to separate heat from field \cite{posa2023interplay}.
+
+\textbf{One sentence for the talk.} ``The nanogap itself would switch with microwatts and femtojoules and cool in a nanosecond; our device needs about \SI{0.26}{\milli\watt}. Used as its own thermometer it warms by \SI{60}{\kelvin\per\milli\watt} on average, while a thermal set needs \SI{135}{\kelvin\per\milli\watt} at the hottest point; so it heats a micrometre-scale region with a hotter core about a micrometre across. Its thermal time was not measured; that a \SI{333}{\nano\second} pulse barely warmed it says the DC heat path is slow, above about five microseconds. The fast relaxation of 0.1 to \SI{1}{\micro\second} we evaluated belongs to the supervisor's device 2p2, where a higher readout stretches it by keeping the conducting region warm.''
+\end{ourlab}
+
+\section{Likely questions}\label{B8:questions}
+
+\QA{How does the thermal time constant scale with device size?}{For a hot region of size $r$, $\Rth\propto1/(\kappa r)$ and $\Cth\propto c_V r^3$, so $\tau\propto r^2/D$ with $D=\kappa/c_V\approx\SI{1e-6}{\square\metre\per\second}$. Reported times run from \SI{600}{\pico\second} in 30\,nm gaps \cite{schmid2024picosecond} to \SI{0.24}{\milli\second} tails in micrometre devices \cite{bohaichuk2019fast}.}
+
+\QA{Why does the thermal conductivity barely change at the transition although the electrical conductivity jumps by 100?}{In metallic \VO{} the electronic thermal conductivity is about ten times below the Wiedemann--Franz value ($\kappa_e=\SI{0.72}{\watt\per\metre\per\kelvin}$, $L=0.11L_0$), a sign of a strongly correlated electron fluid without quasiparticles; phonons dominate in both phases \cite{lee2017anomalously}. Thin films show up to 60\% increase \cite{oh2010thermal}.}
+
+\QA{How much energy does one set cost, and how does that compare with your device?}{About \SI{1}{\femto\joule} of Joule heat at ignition in the group's 30\,nm devices \cite{schmid2024picosecond}; heating and transforming the whole gap box would cost about \SI{60}{\femto\joule} (own estimate with \cite{liu2018recent,schmid2026voltage}). Our DC set at \SI{0.27}{\milli\watt} during a slow ramp is not an energy per event; in pulsed mode with $\tau\approx\SI{0.15}{\micro\second}$ (the hot-core estimate; the thermal time of R5C5 was not measured) it would be $P\tau\approx\SI{40}{\pico\joule}$, the heating of a sub-micrometre region.}
+
+\QA{Your file gives 60, 83, 135 and \SI{144}{\kelvin\per\milli\watt} for the same device. Which is the thermal resistance?}{\SI{60(6)}{\kelvin\per\milli\watt} is the measured one: the slope of the effective temperature, read from $R(T)$, against the power on the HRS branch; it is a resistance-weighted mean over the current path (DC re-analysis, Chapter~\ref{ch:G2a}). \SI{135}{\kelvin\per\milli\watt} is $(\TIMT-T_{\mathrm{amb}})/P_{\mathrm{set}}$, what the hottest point must have if the set is thermal; 144 is the same with an assumed \SI{22}{\celsius} ambient. 83 is a fit parameter of a uniform model, not a device property. The factor of about two between the mean and the required value is the evidence for a hot spot; averaged temperatures underestimate the switching temperature \cite{kumar2013local}. The reset confirms it: the mean value would predict a holding power of \SI{0.54}{\milli\watt}, the hot-spot value \SI{0.24}{\milli\watt}; measured \SIrange{0.19}{0.20}{\milli\watt}.}
+
+\QA{What is the role of latent heat?}{About \SI{5}{\kilo\joule\per\mole} \cite{liu2018recent}, twice the sensible heat for a \SI{40}{\kelvin} rise per unit volume. It is absorbed on heating and released on cooling, so it slows both the set and the reset of the transforming volume.}
+
+\QA{How can neurons communicate through heat, and how far does it reach?}{Each spike dissipates heat that diffuses through the substrate and lowers the neighbour's threshold (excitation) or holds it metallic (inhibition) \cite{qiu2024reconfigurable}. At \SI{500}{\nano\metre} the rise is only $\approx\SI{0.1}{\kelvin}$ per \SI{45}{\micro\watt}, falling to \SI{0.03}{\kelvin} at \SI{2.5}{\micro\metre}, yet enough to synchronise oscillators \cite{qiu2023stochastic}; in arrays it gives long-range order without criticality \cite{zhang2024collective}. The flip side is thermal crosstalk in dense arrays.}
+
+\QA{Why does a higher readout voltage slow the relaxation?}{The readout keeps heating the metallic region with $V_r^2/R$; reset requires $P_r\Rth<T_{\mathrm{MIT}}-T_0$, about \SI{0.25}{\milli\watt} for our device. Near this bound the net cooling vanishes and the return slows; above it the device stays metallic, the inhibitory mode of thermal neuristors \cite{qiu2024reconfigurable}.}

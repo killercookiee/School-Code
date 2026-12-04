@@ -1,0 +1,448 @@
+\chapter{From this lab to neural networks on quantum hardware: a reading path and project ideas}\label{ch:S5}
+
+\begin{takeaways}
+\begin{itemize}
+\item What this lab teaches for quantum hardware is method, not device physics. A \VO{} neuron computes because it
+  is hot and dissipative ($\TIMT\approx\SI{334}{\kelvin}$, $\kB T\approx\SI{29}{\milli\electronvolt}$); a
+  \SI{6}{\giga\hertz} superconducting circuit computes because it is cold and nearly lossless
+  ($hf\approx\SI{25}{\micro\electronvolt}$, so it needs $T\ll\SI{0.29}{\kelvin}$; estimate of Chapter~\ref{ch:F1}
+  from the parameters of \cite{senanian2024microwave}). The expectation of ``fundamentally different hardware'' is correct.
+\item Eight ideas of this study file reappear on quantum hardware; a ninth, the material itself, does not
+  (Table~\ref{S5:tab:carry}). The most direct is
+  the phase bit: von Neumann's 1954 patent stores a bit in the phase $0$ or $\pi$ of a pumped oscillator
+  \cite{vonneumann1957nonlinear}, the \VO{} Ising machine of the course imposes the same two phases on nine
+  oscillators \cite{maher2024cmos}, and a Kerr parametric oscillator at \SI{6}{\giga\hertz} with
+  $K/2\pi=\SI{6.7}{\mega\hertz}$ and $\bar n\approx2.6$ photons holds the two phases in superposition as a cat qubit
+  \cite{grimm2020stabilization}.
+\item The two fields meet in five places today (Section~\ref{S5:sec:meet}), and in none of them is a quantum computational
+  advantage established. An analog quantum reservoir classified microwave signals of about 0.3 photons per round with more
+  than \SI{97}{\percent} accuracy, and its authors state that the device ``is small enough to be easily simulated
+  classically'' \cite{senanian2024microwave}. Five cat qubits in a distance-5 repetition code reach a logical error
+  of 1.65(3)\,\% per cycle \cite{putterman2025hardware}.
+\item For Ising problems no quantum advantage is accepted: across machines the time to solution grows roughly as
+  $e^{c\sqrt N}$ and the best performers on dense problems were classical digital solvers \cite{mohseni2022ising}.
+  The most practical meeting has classical neural networks serve qubits: AlphaQubit decodes with a logical
+  error of $(2.748\pm0.015)\times10^{-2}$ per round at distance 5 but is slower than the \SI{1}{\micro\second} per
+  round that transmons need \cite{bausch2024learning,battistel2023real}; on an FPGA a neural network
+  takes only \SI{48}{\nano\second} of a \SI{451}{\nano\second} feedback loop \cite{reuer2023realizing}.
+\item On classical data no quantum neural network in the sources read beats a well-tuned classical model: at 156
+  qubits a quantum kernel reached \SI{80}{\percent} against \SI{83}{\percent} classically
+  \cite{agliardi2025mitigating}. The rigorous, measured advantage is for quantum data (40 qubits, 1300 gates)
+  \cite{huang2022quantum}. Trainable circuits meet barren plateaus \cite{mcclean2018barren}, and the known cures
+  often make the model classically simulable \cite{cerezo2025does}.
+\item The chapter ends with a reading path of 12 entries (15 papers, all of them as PDF in \file{Research/papers})
+  and five project ideas, four of which need only a laptop. Section~\ref{S5:sec:sceptic} lists the claims that do
+  not survive scrutiny yet.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The student's own research aim is to realise neural networks on quantum computers, with the working assumption:
+``I think it would use fundamentally different hardware from memristors, but this is an important foundation to get
+acquainted with.'' This chapter tests that sentence against what Chapters~\ref{ch:F1} to~\ref{ch:F6},
+\ref{ch:H1}, \ref{ch:E3} and~\ref{ch:E4} established and what their checkers corrected. It is a synthesis: it adds
+no literature of its own, except one paper opened as a spot check for a project reference \cite{govia2021quantum}.
+
+Two conditions explain why the hardware differs. A quantum oscillator needs $hf\gg\kB T$, so that it is not
+filled with thermal photons, and a nonlinearity per photon larger than its loss rate, so that single quanta matter
+(Chapter~\ref{ch:F6}) \cite{goto2016bifurcation,grimm2020stabilization}. Our device violates both on purpose: its
+state variable is essentially the temperature of a nanoscale gap, and one cycle of the planned oscillator moves at least
+\SI{3.85}{\nano\joule} (the energy stored in the \SI{1}{\nano\farad} capacitor), about $10^{12}\,\kB T$ (own estimate of Chapter~\ref{ch:F6}). The quantum neurons and the quantum memristor
+discussed in Chapter~\ref{ch:F1} take their nonlinearity from measurement and their memory from a classical loop \cite{schuld2014quest,tacchino2019artificial,spagnolo2022experimental}. What remains common is
+the way of thinking, and that is what the sections below sort out.
+
+Read every statement here at the strength the topic chapter gives it. ``Own estimate'' means arithmetic on the
+numbers of our lab, not a measurement. Where a source was read only as an abstract, or is a preprint, the text says so.
+
+\section{What carries over from this lab, and what does not}\label{S5:sec:carry}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{6.25cm}>{\raggedright\arraybackslash}p{6.25cm}@{}}
+\caption{Ideas of this study file seen from quantum hardware. First column: the idea, the chapters that develop it
+and its key reference.}\label{S5:tab:carry}\\
+\toprule
+Idea (chapters; key reference) & What carries over & What does not \\
+\midrule
+\endfirsthead
+\toprule
+Idea (chapters; key reference) & What carries over & What does not \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Physical dynamics instead of gates} (Ch.~\ref{ch:E4}, \ref{ch:F1}; \cite{markovic2020quantum}) &
+The analog route of quantum neuromorphic computing uses annealers, reservoirs and oscillators the way neuromorphic
+hardware uses device physics, and trains only a readout \cite{markovic2020quantum,kornjaca2024large}. &
+Every number that leaves a quantum device is a statistical estimate: about $10^4$ shots for an expectation value
+to $\pm0.01$ (estimate of Chapter~\ref{ch:F5}); 32\,768 samples per point in \cite{herrmann2022realizing}. Our
+pulsed read-out gives one analog value per pulse. \\
+\addlinespace
+\textbf{Threshold, nonlinearity, dissipation} (Ch.~\ref{ch:A3}, \ref{ch:F1}, \ref{ch:F5}; \cite{schuld2014quest}) &
+The list of what a neuron needs. It tells where to look in a quantum model: the Born rule
+\cite{tacchino2019artificial}, mid-circuit measurement with classical feed-forward \cite{herrmann2022realizing},
+engineered dissipation \cite{spagnolo2022experimental}. &
+The mechanism. \VO{} gets all three from Joule heating to $\TIMT$. Unitary evolution is linear and
+norm preserving \cite{schuld2014quest}; the memory of the one measured ``quantum memristor'' (Chapter~\ref{ch:F1}) is a
+classical feedback integrator \cite{spagnolo2022experimental}. \\
+\addlinespace
+\textbf{The Ising formulation} (Ch.~\ref{ch:C5}, \ref{ch:F3}, \ref{ch:H1}; \cite{mohseni2022ising}) &
+Everything on the problem side: one cost function \cite{lucas2014ising}, one benchmark (success probability, time
+to solution) for \VO{} oscillators, optical machines, annealers and QAOA \cite{mohseni2022ising}. &
+The search mechanism: classical phase dynamics plus noise \cite{wang2019oim} against superposition and tunnelling
+\cite{king2023quantum}. Neither side has an accepted advantage \cite{mohseni2022ising}. \\
+\addlinespace
+\textbf{Phase-encoded bits} (Ch.~\ref{ch:F6}, \ref{ch:C4}; \cite{vonneumann1957nonlinear,grimm2020stabilization}) &
+The symmetry argument: a pump at $2f$ leaves exactly two phases, $0$ and $\pi$ (pitchfork bifurcation). It holds
+for the parametron \cite{goto1959parametron}, for \VO{} oscillators under second-harmonic injection
+\cite{maher2024cmos} and for the Kerr parametric oscillator \cite{goto2016bifurcation}. &
+Superposition of the two phases. It needs a Kerr shift above the loss rate and $hf\gg\kB T$
+\cite{grimm2020stabilization}. A relaxation oscillator has a continuous phase; its two phases are imposed from
+outside \cite{wang2019oim}. \\
+\addlinespace
+\textbf{Reservoirs} (Ch.~\ref{ch:E4}, \ref{ch:F1}, \ref{ch:F5}; \cite{appeltant2011information,senanian2024microwave}) &
+Fixed dynamics with a trained linear readout, and the rule that the sampling step must match the device memory
+($\theta\approx0.2\,T$) \cite{appeltant2011information}. No quantum gate is trained, so there is no barren
+plateau (Chapter~\ref{ch:F1}). &
+The origin of the fading memory: thermal relaxation here ($t_{50}=\SI{0.12}{\micro\second}$, device 2p2),
+measurement back-action there \cite{senanian2024microwave}. Features cost shots: about 2000 shots, i.e.\
+\SI{10}{\milli\second} of signal, for one decision in \cite{senanian2024microwave}. \\
+\addlinespace
+\textbf{Noise as a resource} (Ch.~\ref{ch:E3}, \ref{ch:H1}; \cite{fehervari2024noise}) &
+The question ``how much noise is best''. In simulated memristive Hopfield networks the convergence rises from
+\SI{1.5}{\percent} to 40--\SI{50}{\percent} at a relative noise of \SI{13.8}{\percent} \cite{fehervari2024noise}.
+For quantum reservoirs ``decoherence to some degree is even beneficial'' \cite{markovic2020quantum}; dissipation
+of photon pairs stabilises cat qubits \cite{reglade2024quantum,putterman2025hardware}. &
+The tolerance. For trainable circuits hardware noise is itself a cause of barren plateaus
+\cite{larocca2025barren}. A p-bit is a classical fluctuating bit without coherence \cite{camsari2017stochastic}. \\
+\addlinespace
+\textbf{Hardware-aware training} (Ch.~\ref{ch:E4}, \ref{ch:H1}; \cite{wright2022deep,laydevant2024training}) &
+Train with the real device in the loop. Physics-aware training reached \SI{93}{\percent} where training in
+simulation alone gave about \SI{40}{\percent} \cite{wright2022deep}. Equilibrium propagation trained a D-Wave
+annealer to \SI{88.8}{\percent} on a 100-image MNIST test \cite{laydevant2024training}. A 156-qubit kernel reached
+\SI{80}{\percent} with mitigation and \SI{37}{\percent} without \cite{agliardi2025mitigating}. &
+Gradients measured on a quantum device are shot-noise limited and can vanish exponentially with size
+\cite{mcclean2018barren}. In \cite{laydevant2024training} the learning rule is classical and the annealer only
+relaxes the network; no speed-up is claimed (Chapter~\ref{ch:H1}). \\
+\addlinespace
+\textbf{Fast, small signals on matched lines} (Ch.~\ref{ch:G1}, \ref{ch:B4}; \cite{csontos2023picosecond,schmid2024picosecond}) &
+The craft: a matched line, a calibrated throughput ($\eta=0.98\pm0.01$ for us), a noise floor that decides what
+is resolved ($R\lesssim\SI{20}{\kilo\ohm}$ in \cite{csontos2023picosecond}). Qubit read-out is the same kind of
+measurement: a microwave field scatters off a resonator, is amplified and digitised into two quadrature traces
+\cite{reuer2023realizing}, after \SI{60}{\decibel} of attenuation on the way down \cite{senanian2024microwave}. &
+The quantity. We read a resistance in one shot from $V_\mathrm{trans}/V_\mathrm{in}=2Z_0/(2Z_0+R)$; a qubit
+read-out is a projective measurement repeated for statistics. \unverified{The qubit lines are \SI{50}{\ohm}
+coaxial lines as well} (not stated in a source opened here). \\
+\addlinespace
+\textbf{The material} (Ch.~\ref{ch:F4}, \ref{ch:F2}; \cite{weber2012vanadium}) &
+Correlated-electron physics: the gap of about \SI{0.6}{\electronvolt} needs the V--V dimer and $U=\SI{4}{\electronvolt}$
+together \cite{weber2012vanadium}. A superconducting nanowire neuron is the same relaxation-oscillator circuit
+with $\tau_1\sim\SI{100}{\pico\second}$ and $\tau_2\sim\SI{1}{\nano\second}$ \cite{toomey2019design}. &
+``Quantum material'' is not quantum computing: the device state is a classical resistance (Chapter~\ref{ch:F4}).
+\VO{} is no cryogenic element: switching it from \SI{4}{\kelvin} would cost 2--\SI{4}{\milli\watt} per device (own
+order-of-magnitude estimate of Chapter~\ref{ch:F2}), above the roughly \SI{1}{\milli\watt} budget of a cryogenic
+dc source \cite{mouny2023memristor}. \\
+\end{longtable}}
+
+\noindent In one sentence: the middle column of the table is mathematics and laboratory practice, the right column is
+physics. A student who can derive an oscillation condition from a load line, map a graph to an Ising energy,
+choose a sampling step from a relaxation time and calibrate a transmission measurement has skills that the
+quantum side uses daily. The device itself stays behind.
+
+\section{Five places where the two fields actually meet today}\label{S5:sec:meet}
+
+\subsection{Quantum reservoir computing on analog hardware}
+
+\textbf{Key references.} The proposal, numerical only: seven qubits reported as comparable to a 500-node recurrent
+network \cite{fujii2017harnessing} (abstract read). The experiments: \cite{senanian2024microwave} and
+\cite{kornjaca2024large} (Chapters~\ref{ch:F1}, \ref{ch:F5}).
+
+\textbf{Shown experimentally.} Senanian et al.\ used a \SI{6}{\giga\hertz} cavity (\SI{2}{\kilo\hertz}
+linewidth) coupled to a transmon at \SI{10}{\milli\kelvin}. The signal displaces the cavity continuously; repeated
+qubit measurements both make the dynamics non-unitary and give the features; only a linear layer is trained. A
+spiral classification reached more than \SI{97}{\percent} with $10^3$ shots at about 0.3 photons per
+\SI{1}{\micro\second} round, against \SI{67}{\percent} for a linear classifier on the raw input; six noise sources
+were told apart with \SI{93}{\percent} after about 2000 shots \cite{senanian2024microwave}. Kornja\v{c}a et al.\ ran
+a gradient-free reservoir on a neutral-atom analog machine with up to 108 qubits; on natural data sets it is
+competitive with classical methods, and a kernel advantage appears only on synthetic data built for it
+\cite{kornjaca2024large} (a preprint when checked).
+
+\textbf{Open.} Computational advantage: Senanian et al.\ exclude the claim themselves and argue for an advantage in
+sensing plus processing of weak microwave signals, which is a proposal \cite{senanian2024microwave}. Whether features
+from a hundred atoms carry anything a classical kernel cannot reproduce on natural data is not shown
+(Chapter~\ref{ch:F5}). On our side the comparison is just as sober: Chapter~\ref{ch:E4} found \VO{} reservoirs only in
+simulation \cite{zhang2024collective}, and its own toy model stayed above the linear bar.
+
+\subsection{Kerr parametric oscillators and cat qubits}
+
+\textbf{Key references.} The proposal \cite{goto2016bifurcation}; the first Kerr-cat qubit
+\cite{grimm2020stabilization}; cat qubits in an error-correcting code \cite{putterman2025hardware}
+(Chapter~\ref{ch:F6}).
+
+\textbf{Shown experimentally.} A superconducting resonator pumped near twice its frequency settles, with only a few
+photons, into a phase of $0$ or $\pi$ and briefly into a superposition of both \cite{wang2019quantum}: a quantum
+parametron. Grimm et al.\ measured a lifetime of the two phase states of \SI{105}{\micro\second}, a lifetime of
+their superposition of about \SI{2.6}{\micro\second} and a \SI{24}{\nano\second} gate
+\cite{grimm2020stabilization}. With two-photon dissipation instead of a Kerr term, R\'eglade et al.\ held the
+classical phase bit for more than \SI{10}{\second} while the superposition lived for more than
+\SI{490}{\nano\second} \cite{reglade2024quantum}. Putterman et al.\ concatenated five such cat qubits with a
+repetition code: 1.75(2)\,\% logical error per cycle at distance 3, 1.65(3)\,\% at distance 5
+\cite{putterman2025hardware}.
+
+\textbf{Open.} The network. Goto's Ising machine of coupled Kerr oscillators \cite{goto2016bifurcation} was not
+found as an experiment in Chapter~\ref{ch:F6}; a 2026 preprint reports that a weak injected signal can shorten the
+phase lifetime of a Kerr oscillator by an order of magnitude \cite{kano2026change} (abstract level; \unverified{that
+the signal stands in for a neighbouring oscillator}). The idea has so far paid off
+classically: simulated bifurcation, the classical equations of such a network on an FPGA, found good approximate
+solutions of a 2000-node Max-cut in \SI{0.5}{\milli\second} \cite{goto2019combinatorial}. Careful with words: ``bit flip'' means the jump
+between the two phases in \cite{reglade2024quantum,putterman2025hardware} and the opposite error in
+\cite{grimm2020stabilization}; compare phase lifetime with superposition lifetime, never the names.
+
+\subsection{Ising machines: annealers, optical machines, oscillator networks}
+
+\textbf{Key references.} The review with a common benchmark \cite{mohseni2022ising}; the one experiment that ran
+the same instances on two machines \cite{hamerly2019experimental}; the course reference \cite{maher2024cmos}
+(Chapters~\ref{ch:F3}, \ref{ch:C5}).
+
+\textbf{Shown experimentally.} Connectivity decides. On dense problems above 50 spins the all-to-all coherent
+Ising machine beat the sparsely connected D-Wave 2000Q by several orders of magnitude in time to solution (success
+probability $\propto e^{-\alpha N}$ against $e^{-\alpha N^2}$), while D-Wave did slightly better on degree-3 graphs
+\cite{hamerly2019experimental}. A D-Wave processor follows coherent quantum dynamics on 5374 spins at
+\SI{12}{\milli\kelvin} \cite{king2023quantum}, which is a physics result, not a win in time to solution. Nine
+\VO{} oscillators solved Max-cut at about \SI{2}{\kilo\hertz} with \SI{180}{\micro\watt} per oscillator and a
+measured time to solution of \SI{11.5}{\milli\second}, on small graphs that are mostly planar
+\cite{maher2024cmos}.
+
+\textbf{Open.} Advantage and scale. A test on random spin glasses found no speed-up \cite{rnnow2014defining};
+the 2025 claims are each contested (Section~\ref{S5:sec:sceptic}). Oscillator networks must grow beyond tens of
+spins although couplers grow as $N^2$ and devices vary \cite{maher2024cmos}. Every physical machine, quantum or
+not, must beat digital solvers such as simulated bifurcation \cite{goto2019combinatorial}.
+
+\subsection{Superconducting neurons and cryogenic memristive electronics next to qubits}
+
+\textbf{Key references.} The review \cite{schneider2022supermind}; the measured nanowire neuron
+\cite{toomey2020superconducting}; memristors in the cryostat \cite{mouny2023memristor,mouny2024towards}
+(Chapter~\ref{ch:F2}).
+
+\textbf{Shown experimentally.} A two-nanowire NbN neuron at \SI{4.2}{\kelvin} fires with an interspike interval
+of \SI{50.4}{\nano\second} (s.d.\ \SI{6.46}{\nano\second}); its pulse energy of about \SI{10}{\atto\joule} is the
+authors' stated value, not a measurement \cite{toomey2020superconducting}. Single superconducting synapses were
+demonstrated with about \SI{33}{\atto\joule} per event before cooling, an energy the authors compute as $\tfrac12LI^2$
+\cite{khan2022superconducting}. \ce{TiO2} memristors were
+programmed to several levels at \SI{4.2}{\kelvin} \cite{mouny2023memristor}, and a neural decoder chip designed for
+memristor crossbars ran at \SI{1.2}{\kelvin} with \SI{13.4}{\milli\watt} \cite{mouny2024towards}.
+
+\textbf{Open.} Almost everything at system level. No large superconducting network exists, and the energies of
+Josephson neurons ($10^{-19}$ to $10^{-17}\,\si{\joule}$ per spike) are estimates; cooling multiplies every figure
+by 400 to 1000 \cite{schneider2022supermind,toomey2019design}. The memristor dc source (\SI{1}{\volt} range,
+\SI{100}{\micro\volt} resolution) is simulated \cite{mouny2023memristor}, and the decoder chip was tested cold with
+fixed resistors in place of memristors \cite{mouny2024towards}. The review itself names microwave signal sensing
+and quantum state read-out as the applications ``more within reach'' \cite{schneider2022supermind}.
+
+\subsection{Neural-network decoders and controllers, and their low-latency hardware}
+
+\textbf{Key references.} The review of real-time decoding \cite{battistel2023real}; the most accurate neural decoder
+\cite{bausch2024learning}; neural feedback on an FPGA \cite{reuer2023realizing} (Chapters~\ref{ch:F2},
+\ref{ch:F5}).
+
+\textbf{Shown experimentally.} On Sycamore surface-code data AlphaQubit reached a logical error per round of
+$(2.901\pm0.023)\times10^{-2}$ at distance 3 and $(2.748\pm0.015)\times10^{-2}$ at distance 5, below the
+tensor-network decoder ($3.028\times10^{-2}$ and $2.915\times10^{-2}$) \cite{bausch2024learning}. A
+reinforcement-learning agent on an FPGA resets a transmon by feedback; the network costs \SI{48}{\nano\second}, the
+whole loop \SI{451}{\nano\second}, dominated by the converters \cite{reuer2023realizing}. The idea of a neural
+decoder goes back to a Boltzmann machine for the toric code \cite{torlai2017neural}, the model of
+Chapter~\ref{ch:H1}.
+
+\textbf{Open.} Speed and power. The decoder must keep up with about \SI{1}{\micro\second} per round for transmons
+and about \SI{1}{\milli\second} for spin qubits; AlphaQubit does not reach the first \cite{battistel2023real,bausch2024learning}.
+Published cryogenic designs need \SI{99}{\micro\watt} to \SI{20}{\milli\watt} per distance-9 logical qubit
+\cite{battistel2023real}. This is where low-power neural hardware, memristive or superconducting, has a concrete job,
+and the millisecond budget of spin qubits is the forgiving place to start (Chapter~\ref{ch:F2}). Note the
+direction: here the neural network is classical and the quantum device is what it serves.
+
+\section{A reading path}\label{S5:sec:path}
+
+Twelve entries in order: four reviews or perspectives, then the experiments. Every key is in
+\file{Research/references.bib}, and all 15 papers are in \file{Research/papers} as \file{<key>.pdf} (several as the
+arXiv version).
+
+\begin{enumerate}
+\item \cite{markovic2020quantum} Markovi\'c and Grollier 2020, perspective. The map: digital circuits against analog
+  dynamics, and the warning that encoding classical data costs the advantage.
+\item \cite{mohseni2022ising} Mohseni, McMahon and Byrnes 2022, review. All Ising machines on one time-to-solution
+  axis; the best training in reading a benchmark.
+\item \cite{battistel2023real} Battistel et al.\ 2023, review. Why error correction needs fast classical hardware,
+  with the latency and power numbers.
+\item \cite{cerezo2025does} Cerezo et al.\ 2025, perspective (with the review \cite{larocca2025barren} as the long
+  version). Read it before any quantum-neural-network paper: trainable or useful?
+\item \cite{senanian2024microwave} Senanian et al.\ 2024. The analog quantum reservoir; a model of honest claims.
+\item \cite{kornjaca2024large} Kornja\v{c}a et al.\ 2024 (preprint). The same idea at 108 qubits; read where the
+  advantage is and is not claimed.
+\item \cite{goto2016bifurcation} Goto 2016, then \cite{grimm2020stabilization} Grimm et al.\ 2020. The parametron
+  made quantum, first on paper, then on a chip.
+\item \cite{putterman2025hardware} Putterman et al.\ 2025. What cat qubits are for: error correction with biased
+  noise.
+\item \cite{hamerly2019experimental} Hamerly et al.\ 2019. Annealer against optical machine on the same instances;
+  connectivity decides.
+\item \cite{laydevant2024training} Laydevant, Markovi\'c and Grollier 2024. A classical learning rule (equilibrium
+  propagation) run on quantum hardware; the closest bridge from Chapter~\ref{ch:H1}.
+\item \cite{huang2022quantum} Huang et al.\ 2022. The one rigorous advantage that was measured, and why it concerns
+  quantum data.
+\item \cite{bausch2024learning} Bausch et al.\ 2024, with \cite{reuer2023realizing} Reuer et al.\ 2023. Neural
+  networks that serve qubits, in accuracy and in latency.
+\end{enumerate}
+
+\section{Project ideas a physics-engineering student could start}\label{S5:sec:projects}
+
+\paragraph{P1. Kerr-oscillator reservoir against a classical oscillator reservoir (laptop).}
+\emph{Question:} does a driven, lossy Kerr oscillator with a few photons give better features than its classical
+counterpart on the same task once shot noise is counted? \emph{Minimal simulation:} the model of Govia et al.,
+$\hat H(t)=K\hat a^\dagger\hat a\,\hat a^\dagger\hat a+\alpha u(t)(\hat a+\hat a^\dagger)$ with photon loss at
+rate $\kappa$ in a Lindblad equation and a truncated Fock space; features are quadrature expectation values
+sampled in time; ridge regression for the readout. Run the classical amplitude equation on the same input, and a
+\VO-like relaxation node from Chapter~\ref{ch:E4}. Use their sine-phase task, then NARMA-10, where a linear shift
+register reaches an error of 0.4 and anything better needs a nonlinear reservoir \cite{appeltant2011information}.
+\emph{Read first:} \cite{govia2021quantum} (numerical; first pages of the arXiv version read here; the PDF is in
+\file{Research/papers}), then
+\cite{senanian2024microwave}. \emph{Risk:} Govia et al.\ attribute their quantum improvement to ``the
+nonlinearity of quantum measurement'', so the gain may vanish when the classical reservoir gets a nonlinear
+readout; and a system small enough for a laptop cannot show a computational advantage by construction.
+
+\paragraph{P2. Oscillator Ising machine, simulated annealing and a small QAOA on the same Max-cut instances (laptop).}
+\emph{Question:} what do success probability and time to solution look like when three methods get the same graphs
+and the same accounting? \emph{Minimal simulation:} extend the coupled-oscillator program of Chapter~\ref{ch:G3b}
+(phases under second-harmonic injection \cite{wang2019oim}); add simulated annealing and a state-vector QAOA with
+1 to 3 layers \cite{farhi2014quantum} for $N\le20$; report $T_\mathrm{sol}=\tau\ln0.01/\ln(1-p_\mathrm{suc})$
+\cite{mohseni2022ising}; then add a threshold spread like our \Vset{} drift (\SI{2.90}{\volt} to
+\SI{2.67}{\volt}). \emph{Read first:} \cite{mohseni2022ising}. \emph{Risk:} at this size every method finds the
+optimum, and small instances cannot fix an asymptotic scaling, which is the objection raised against a published
+advantage claim \cite{pawowski2025toward} (preprint, abstract read). The project trains fair benchmarking; it cannot rank the hardware.
+
+\paragraph{P3. Equilibrium propagation on a simulated oscillator network (laptop).}
+\emph{Question:} can a network of phase oscillators learn its own couplings by relaxing twice, free and nudged, and
+how much threshold spread does it tolerate? \emph{Minimal simulation:} phase model with second-harmonic injection,
+update of each coupling from the two equilibria \cite{scellier2017equilibrium}; a small task first (XOR), then the
+100-image MNIST test of \cite{laydevant2024training} for comparison. \emph{Read first:}
+\cite{scellier2017equilibrium}, then \cite{wang2024training} (simulation; abstract level in Chapter~\ref{ch:H1}).
+\emph{Risk:} the many stable states of the oscillator energy are the known difficulty \cite{wang2024training};
+with binary phases a small nudge may change nothing \cite{laydevant2024training}; and strongly coupled relaxation
+oscillators lie outside the phase model (Chapter~\ref{ch:H1}).
+
+\paragraph{P4. Phase-slip statistics of an injection-locked \VO{} oscillator (bench, in the host group).}
+\emph{Question:} how long does a \VO{} phase bit hold $0$ or $\pi$ as a function of injection amplitude? This is
+the classical counterpart of the phase lifetime of a cat qubit \cite{grimm2020stabilization}. \emph{Minimal
+experiment:} the Task~5 circuit (Chapters~\ref{ch:W1}, \ref{ch:G3a}), a $2f$ signal on the second generator
+channel, the oscillator phase against the reference on the oscilloscope, a histogram of the two phases and a count
+of slips. \emph{Read first:} \cite{maher2024cmos}. \emph{Risk:} yield and drift. One of our five devices switched
+below \SI{4}{\volt}, and Maher et al.\ cooled their oscillators to \SI{220}{\kelvin} to cope with device spread
+(Chapter~\ref{ch:C5}; see the box below). The link to
+cat qubits is one of architecture only.
+
+\paragraph{P5. The smallest neural decoder inside a latency budget (laptop, later FPGA).}
+\emph{Question:} what is the smallest network that decodes a distance-3 or distance-5 code, and does it beat a
+matching decoder at equal latency? \emph{Minimal simulation:} syndromes from a simple noise model, a small
+recurrent network, weights quantised to 4 bits (the resolution, ``up to'' 4 bits, reported for memristors at \SI{4.2}{\kelvin}
+\cite{mouny2023analog}, abstract read), operations counted against the \SI{1}{\micro\second} and
+\SI{1}{\milli\second} budgets \cite{battistel2023real}. \emph{Read first:} \cite{battistel2023real}, then
+\cite{torlai2017neural}. \emph{Risk:} conventional decoders are strong and fast baselines, and a decoder trained on
+simulated noise does not transfer by itself: AlphaQubit was trained on synthetic data and then on experimental
+data \cite{bausch2024learning}.
+
+\section{What to be sceptical about}\label{S5:sec:sceptic}
+
+\begin{enumerate}
+\item \textbf{``A quantum neural network beats classical learning.''} Not on classical data in the experiments
+  read. The scores that are higher (\SI{87}{\percent} against \SI{80}{\percent} at 10 qubits) are against one
+  classical benchmark and called comparable by the authors \cite{agliardi2025mitigating}; kernel advantages are
+  shown on data built to have them \cite{huang2021power,kornjaca2024large}. This is an absence in the sources of
+  Chapter~\ref{ch:F5}, not a proof for all literature.
+\item \textbf{``It is trainable and it scales.''} For deep random circuits the gradient variance falls
+  exponentially with the number of qubits \cite{mcclean2018barren}. The structures that provably remove this
+  confine the computation to small subspaces that can often be simulated classically \cite{cerezo2025does}. That
+  paper is a perspective with stated caveats, not a theorem. A 2025 preprint claims models that are both trainable
+  and hard to simulate \cite{huang2025generative} (abstract read only).
+\item \textbf{``Exponential speed-up for machine learning.''} Check the fine print: fast data loading, sparse and
+  well-conditioned matrices, and an output that is a quantum state \cite{aaronson2015read}. With the same data
+  access a classical algorithm matched the leading candidate up to a polynomial factor \cite{tang2019quantum}
+  (abstract read).
+\item \textbf{``Quantum advantage in optimisation.''} The $10^8$ speed-up of a D-Wave machine was on crafted
+  problems against single-core simulated annealing \cite{denchev2016what}; the Rydberg speed-up is against simulated
+  annealing only \cite{ebadi2022quantum} (abstract read). The 2025 scaling advantage for approximate optimisation
+  \cite{munozbauza2025scaling} is contested by a preprint using simulated bifurcation \cite{pawowski2025toward}, and
+  the beyond-classical simulation claim \cite{king2025beyond} by tensor-network work
+  \cite{tindall2026dynamics}, to which the original authors replied \cite{king2025comment}. Both disputes are open.
+\item \textbf{Weak baselines on our side too.} Coherent Ising machines are compared with simulated annealing
+  \cite{inagaki2016coherent}, and simulated bifurcation then reports itself ten times faster than the optical
+  machine \cite{goto2019combinatorial}; both are the authors' own benchmarks. The $1.3\times10^7$ solutions per
+  second per watt of \VO{} oscillators come from simulation \cite{dutta2021ising}, the factor above $10^4$ of
+  memristor Hopfield networks is a projection \cite{cai2020power}, and the \SI{13}{\micro\watt} and
+  \SI{1}{\micro\second} of scaled \VO{} machines are projections as well \cite{maher2024cmos}.
+\item \textbf{Energy comparisons across a cryostat.} A signal of 0.3 photons is not the energy cost of a quantum
+  node, and attojoule spikes exclude refrigeration (Chapters~\ref{ch:F1}, \ref{ch:F2}). Per-spin power ignores time
+  to solution and success probability (Chapter~\ref{ch:F3}).
+\item \textbf{Words.} ``Quantum memristor'': classical feedback memory \cite{spagnolo2022experimental}. ``Quantum
+  material'': a correlated solid used as a classical switch (Chapter~\ref{ch:F4}). ``Operating at the quantum
+  limit'' for optical Ising machines (a title, \cite{yamamoto2017coherent}): whether quantum effects help them is open
+  \cite{mohseni2022ising}. ``Largest quantum machine-learning experiment'': 108 atoms and 156 qubits (the latter ``on IBM
+  hardware'') both carry the label and count different things \cite{kornjaca2024large,agliardi2025mitigating}.
+\end{enumerate}
+
+\noindent Five questions settle most papers in this area. Is the baseline the best classical method with the same
+data access? Is the claim a scaling or a constant factor \cite{rnnow2014defining}? Is the number measured, simulated
+or projected? Are the data classical or quantum? Does the cost include the whole system: cryostat, shots,
+embedding and read-out \cite{abbas2024challenges}?
+
+\begin{caution}
+\textbf{Where the topic chapters differ, settled from the sources.}
+(1) Chapter~\ref{ch:F1} calls the \VO{} Ising machine of Maher et al.\ a room-temperature machine. The paper's
+Fig.~1d caption says \SI{220}{\kelvin} \cite{maher2024cmos} (checked in the PDF), and Chapter~\ref{ch:C5} found
+\SI{220}{\kelvin} in the data-file headers of the headline Max-cut run. Only Dutta et al.\ state room-temperature
+operation \cite{dutta2021ising}. Use the wording of Chapters~\ref{ch:F3} and~\ref{ch:C5}.
+(2) The ``\SI{25}{\kilo\watt}'' of a D-Wave system is quoted by Dutta et al.; the current data sheet gives
+\SI{12.5}{\kilo\watt} average electrical power \cite{dwave2026system} (Chapter~\ref{ch:F3}).
+(3) Chapter~\ref{ch:F6} takes the numbers of the squeezed Kerr oscillator from a preprint version and marks one as
+unverified; this chapter does not use them.
+(4) Preprints when checked: \cite{kornjaca2024large,huang2025generative,kano2026change,pawowski2025toward}.
+\end{caution}
+
+\begin{ourlab}
+\textbf{What our own numbers say about the student's sentence.} The device we measured sets at
+$\Vset=\SI{2.79}{\volt}$ by heating a \SI{30}{\nano\metre} gap towards $\TIMT=\SI{60.7}{\celsius}$ (on average it
+reaches only about \SI{44}{\celsius} before the set, so the trigger is a hotter local spot, inferred and not imaged,
+or field assisted; our data cannot decide; Chapters~\ref{ch:G2a} and \ref{ch:S1}), and a device of the same chip
+(2p2, recorded by the supervisor) forgets in $t_{50}=\SI{0.12}{\micro\second}$. Each of these is a classical,
+dissipative quantity. A Kerr cat state holds about $75\,\kB T$ at \SI{10}{\milli\kelvin}; one cycle of our planned
+oscillator moves about $10^{12}\,\kB T$ (the \SI{3.85}{\nano\joule} stored in the capacitor; own estimates of Chapter~\ref{ch:F6}, parameters from \cite{grimm2020stabilization}). So the
+hardware is different in kind. What we practised is not: a threshold element in a load-line circuit, an
+oscillation condition, a relaxation time that fixes a clock, a calibrated transmission measurement
+($\eta=0.98\pm0.01$), and a result that did not come out as expected and had to be explained.
+
+\textbf{One sentence for the talk:} ``A quantum neural network will not be built from \VO{}, because our neuron
+works by heating and a qubit works by not heating; what this lab gives for that goal is the habit of computing
+with device dynamics, the Ising and phase-bit language shared with annealers and cat qubits, and the measurement
+craft.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{You are interested in quantum neural networks. What does a \VO{} memristor have to do with them?}{As a device,
+nothing: its nonlinearity is a thermally driven transition, and a quantum network must take its nonlinearity from
+measurement or engineered dissipation, since unitary evolution is linear
+\cite{schuld2014quest,tacchino2019artificial,spagnolo2022experimental}. As a way of computing, a lot: reservoirs with a trained
+readout exist on both sides \cite{appeltant2011information,senanian2024microwave}, the Ising formulation is shared
+by \VO{} oscillators and quantum annealers \cite{maher2024cmos,mohseni2022ising}, and the phase bit of oscillator
+computing has a quantum version in the cat qubit \cite{grimm2020stabilization}.}
+
+\QA{Where do neuromorphic and quantum hardware meet in practice today?}{In the classical electronics around the
+qubits. Neural networks decode error syndromes and control qubits \cite{bausch2024learning,reuer2023realizing};
+the decoder must answer within about \SI{1}{\micro\second} per round for transmons \cite{battistel2023real}, which
+asks for low-latency, low-power hardware near the cryostat. Superconducting spiking circuits and memristors at
+\SI{4}{\kelvin} are candidates, but so far only single devices and one small chip with fixed resistors are measured
+\cite{toomey2020superconducting,mouny2024towards}.}
+
+\QA{Is there a quantum advantage in machine learning or optimisation that you would build on?}{For learning from
+quantum data there is a rigorous and measured one \cite{huang2022quantum}. For classical data and for optimisation
+there is none that is accepted: the largest kernel experiment matches classical accuracy
+\cite{agliardi2025mitigating}, trainable circuits face barren plateaus \cite{mcclean2018barren}, and the review
+of Ising machines finds no unqualified quantum speed-up \cite{mohseni2022ising}. I would start from fixed-dynamics schemes
+and from neural networks that serve quantum hardware.}

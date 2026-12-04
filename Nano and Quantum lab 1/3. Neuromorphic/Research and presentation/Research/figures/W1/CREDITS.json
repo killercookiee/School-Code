@@ -1,0 +1,34 @@
+[
+ {
+  "file": "pollner_fig2bc.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 2b,c",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1002/aelm.202500433",
+  "caption": "Conventional (b) and in-line (c) VO2 oscillator arrangements with the 50-ohm scope"
+ },
+ {
+  "file": "circuit_task5_manual.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Task-5 circuit after manual Fig. III.5.1"
+ },
+ {
+  "file": "task5_predicted_trace_wide.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Predicted CH1 trace, own model"
+ },
+ {
+  "file": "task5_predicted_trace.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Predicted CH1 trace with leak zoom, own model (slide version)"
+ }
+]

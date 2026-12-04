@@ -1,0 +1,34 @@
+[
+ {
+  "file": "yi_fig1.png",
+  "source_key": "yi2018biological",
+  "figure": "Fig. 1c-e",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-018-07052-w",
+  "caption": "Two-memristor neuron circuit, VO2 nano-crossbar, force-V and force-I I-V"
+ },
+ {
+  "file": "yi_fig2.png",
+  "source_key": "yi2018biological",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-018-07052-w",
+  "caption": "Action potential: experiment vs SPICE, Na and K channel analogy"
+ },
+ {
+  "file": "yi_fig6.png",
+  "source_key": "yi2018biological",
+  "figure": "Fig. 6a-c, e-g",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-018-07052-w",
+  "caption": "Noise-induced skipping and JISI return maps"
+ },
+ {
+  "file": "own_pa_neuron.png",
+  "source_key": "own",
+  "figure": "own simulation",
+  "licence": "own work",
+  "url": "simulations/C2_pa_neuron.py",
+  "caption": "R5C5 two-state model in a Pearson-Anson oscillator (RS 10 kOhm, C 1 nF, V0 4 V)"
+ }
+]

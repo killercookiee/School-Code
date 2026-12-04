@@ -1,0 +1,85 @@
+% neuromorphic_research.tex : written by _workstation/tools/assemble.py (chapter order: PARTS in that script).
+% Build:  /Users/killercookie/neuro_venv/bin/python _workstation/tools/assemble.py
+% or by hand, from the Research folder:  pdflatex neuromorphic_research ; bibtex neuromorphic_research ; pdflatex x2
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\nouppercase{\leftmark}}\fancyhead[R]{\small\texttt{[\thischapterid]}\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\setcounter{tocdepth}{0}  % chapters only: every chapter has the same four sections
+\title{\textbf{Neuromorphic electronics with \VO{} memristors}\\[6pt]\large Background research for the oral presentation:\\ the field, the physics of our devices, our data re-examined, and where it leads}
+\author{Study file for measurement 3 (Neuromorphic Electronics), measurement pair 11\\ Nanotechnology and Quantum Applications special laboratory 1, BME}
+\date{Compiled \today}
+\begin{document}
+\maketitle
+\input{frontmatter}
+\tableofcontents
+\input{chapter_ids}
+\part{Orientation}
+\renewcommand{\thischapterid}{S0}\input{sections/S0_the_story_in_brief}
+\renewcommand{\thischapterid}{A1}\input{sections/A1_why_neuromorphic}
+\renewcommand{\thischapterid}{H2}\input{sections/H2_history_and_timeline}
+\renewcommand{\thischapterid}{A2}\input{sections/A2_memristor_concept}
+\renewcommand{\thischapterid}{A3}\input{sections/A3_neurons_and_models}
+\part{Vanadium dioxide: the material and the device}
+\renewcommand{\thischapterid}{B1}\input{sections/B1_vo2_transition_physics}
+\renewcommand{\thischapterid}{B2}\input{sections/B2_vo2_transition_temperature}
+\renewcommand{\thischapterid}{B3}\input{sections/B3_vo2_switching_mechanism}
+\renewcommand{\thischapterid}{B4}\input{sections/B4_vo2_switching_dynamics}
+\renewcommand{\thischapterid}{B8}\input{sections/B8_thermal_dynamics_and_thermal_coupling}
+\renewcommand{\thischapterid}{B5}\input{sections/B5_vo2_devices_fabrication_reliability}
+\renewcommand{\thischapterid}{B7}\input{sections/B7_other_threshold_switches}
+\renewcommand{\thischapterid}{E5}\input{sections/E5_vo2_other_applications}
+\renewcommand{\thischapterid}{B6}\input{sections/B6_the_supervising_group}
+\renewcommand{\thischapterid}{X1}\input{sections/X1_group_papers_digest_devices}
+\renewcommand{\thischapterid}{X1b}\input{sections/X1b_group_papers_digest_circuits}
+\part{Our measurement in the light of the literature}
+\renewcommand{\thischapterid}{S1}\input{sections/S1_open_points_answered}
+\renewcommand{\thischapterid}{G1}\input{sections/G1_measurement_methods}
+\renewcommand{\thischapterid}{X2}\input{sections/X2_uncertainty_budgets}
+\renewcommand{\thischapterid}{G2a}\input{sections/G2a_analysis_dc_thermal}
+\renewcommand{\thischapterid}{G2b}\input{sections/G2b_analysis_pulsed_dynamics}
+\renewcommand{\thischapterid}{R5}\input{sections/R5_manual_and_report_fact_check}
+\renewcommand{\thischapterid}{W1}\input{sections/W1_task5_bench_oscillator}
+\renewcommand{\thischapterid}{W2}\input{sections/W2_filament_holding_voltage}
+\renewcommand{\thischapterid}{W3}\input{sections/W3_rt_hysteresis_and_cycling}
+\renewcommand{\thischapterid}{W4}\input{sections/W4_noise_spectroscopy_method}
+\part{From one device to computing: neurons, oscillators, networks}
+\renewcommand{\thischapterid}{C1}\input{sections/C1_vo2_relaxation_oscillator}
+\renewcommand{\thischapterid}{G3a}\input{sections/G3a_simulation_oscillator}
+\renewcommand{\thischapterid}{C2}\input{sections/C2_vo2_neurons}
+\renewcommand{\thischapterid}{G3c}\input{sections/G3c_simulation_neurons}
+\renewcommand{\thischapterid}{C3}\input{sections/C3_neuronal_devices_review}
+\renewcommand{\thischapterid}{C4}\input{sections/C4_coupled_oscillators_onn}
+\renewcommand{\thischapterid}{C5}\input{sections/C5_ising_machines}
+\renewcommand{\thischapterid}{G3b}\input{sections/G3b_simulation_coupled_oscillators}
+\renewcommand{\thischapterid}{H1}\input{sections/H1_hopfield_boltzmann_energy_based}
+\renewcommand{\thischapterid}{E1}\input{sections/E1_applications_oscillator_computing}
+\renewcommand{\thischapterid}{E2}\input{sections/E2_sensing_and_edge}
+\renewcommand{\thischapterid}{E3}\input{sections/E3_stochasticity_probabilistic}
+\renewcommand{\thischapterid}{E4}\input{sections/E4_physical_reservoir_computing}
+\part{Memristive neural-network hardware}
+\renewcommand{\thischapterid}{D1}\input{sections/D1_memristor_neural_networks}
+\renewcommand{\thischapterid}{D2}\input{sections/D2_memristor_accelerators}
+\renewcommand{\thischapterid}{D3}\input{sections/D3_nonvolatile_memristors}
+\renewcommand{\thischapterid}{D4}\input{sections/D4_spiking_networks_and_learning}
+\renewcommand{\thischapterid}{D5}\input{sections/D5_neuromorphic_chips_industry}
+\part{Connections to quantum computing}
+\renewcommand{\thischapterid}{F1}\input{sections/F1_quantum_neuromorphic}
+\renewcommand{\thischapterid}{F2}\input{sections/F2_superconducting_cryogenic_neuromorphic}
+\renewcommand{\thischapterid}{F3}\input{sections/F3_ising_quantum_vs_classical}
+\renewcommand{\thischapterid}{F4}\input{sections/F4_quantum_materials_for_computing}
+\renewcommand{\thischapterid}{F5}\input{sections/F5_quantum_neural_networks_on_hardware}
+\renewcommand{\thischapterid}{F6}\input{sections/F6_parametron_to_kerr_oscillators}
+\renewcommand{\thischapterid}{S5}\input{sections/S5_from_this_lab_to_quantum_neural_networks}
+\part{For the talk}
+\renewcommand{\thischapterid}{S2}\input{sections/S2_question_bank}
+\renewcommand{\thischapterid}{S6}\input{sections/S6_mock_examination}
+\renewcommand{\thischapterid}{S3}\input{sections/S3_numbers_glossary_formulas}
+\renewcommand{\thischapterid}{S4}\input{sections/S4_reading_plan}
+
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{part}{References}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

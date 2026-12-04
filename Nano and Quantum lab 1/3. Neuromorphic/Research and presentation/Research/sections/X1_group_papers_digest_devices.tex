@@ -1,0 +1,310 @@
+% X1 : digest of the examiners' own VO2 device papers (films, switching mechanism, speed)
+\chapter{The examiners' own VO$_2$ papers, figure by figure (I): films, switching mechanism and speed}\label{ch:X1}
+
+\begin{takeaways}
+\begin{itemize}
+\item \textbf{The film is made by oxidising evaporated vanadium.} About \SI{100}{\nano\metre} of V is oxidised at \SI{400}{\celsius}. In air at \SI{1}{atm} the process window is \SIrange{3.0}{3.5}{\hour}, and the transition temperature is low, $49\pm\SI{7}{\celsius}$ (abstract; Fig.~1, p.~4)~\cite{posa2021rational}. The device films were made at \SI{0.1}{\milli\bar} for \SI{4.5}{\hour}. They give a top VO$_2$ layer of \SIrange{30}{50}{\nano\metre} over \SI{180(10)}{\nano\metre} of V$_2$O$_5$ (pp.~B--C, Methods 4.1)~\cite{posa2023interplay}.
+\item \textbf{The set is neither purely thermal nor purely electronic.} On the published nanogap device (gap $\approx\SI{30}{\nano\metre}$) $V_\mathrm{set}$ falls linearly from \SI{1.71}{\volt} as the base temperature rises. $I_\mathrm{set}$ stays near \SI{40}{\micro\ampere}. $P_\mathrm{set}$ extrapolates to zero at $\approx\SI{80}{\celsius}$, not at $T_c=\SI{66.22}{\celsius}$ (Fig.~2, pp.~C--D). Only a combined Joule-heating and Zener-type field model ($\alpha=0.9$--$1.07$) fits $R(V)$ (Fig.~4)~\cite{posa2023interplay}.
+\item \textbf{$V_\mathrm{set}$ depends on the gap and on the film batch.} Across gaps of \SIrange{15}{75}{\nano\metre} and several VO$_2$ substrates, $V_\mathrm{set}$ spans about \SIrange{1.7}{4.8}{\volt}. At gaps of \SIrange{20}{40}{\nano\metre} alone it spans about \SIrange{1.7}{3.5}{\volt} (Fig.~6a, p.~H, read from the plot)~\cite{posa2023interplay}. Our \SI{2.79}{\volt} lies inside this spread.
+\item \textbf{The intrinsic switching is very fast.} A \SI{20}{\pico\second} pulse of at most \SI{1.7}{\volt} sets the device after an incubation time as short as \SI{15}{\pico\second}. Ignition takes $\approx\SI{5}{\femto\joule}$, of which $\approx\SI{1}{\femto\joule}$ is Joule heat. The HRS ($\approx\SI{30}{\kilo\ohm}$) recovers within \SI{600}{\pico\second} (Figs.~3 and 5)~\cite{schmid2024picosecond}. These numbers need a \SI{60}{\giga\hertz} detection chain. Our oscilloscope takes one point per \SI{10}{\nano\second}.
+\item \textbf{Noise is a precursor of switching.} The relative current noise $\Delta I/I$ rises as $V_\mathrm{set}$ (HRS) or $V_\mathrm{reset}$ (LRS) is approached: by a factor of about 4 in the HRS ($3.24$ above its zero-bias value) and about 26 in the LRS (the paper calls both ``an order of magnitude''; p.~2). In the 80-cycle ESI series the cycle-to-cycle spread is \SI{0.7}{\percent} for $V_\mathrm{set}$ and \SI{1.6}{\percent} for $V_\mathrm{reset}$ (relative standard deviation; the main text gives \SI{1}{\percent} and \SI{2}{\percent}, p.~7). Transition noise sets a lower bound on this spread~\cite{schmid2026voltage}. Most of our \SI{8}{\percent} downward drift of $V_\mathrm{set}$ over four loops is therefore a change of the device or its temperature, not noise (four values alone cannot separate drift from scatter, rank test $p=0.08$; Chapter~\ref{ch:S1}).
+\item \textbf{The holding and reset voltage is similar in every device with numbers.} It is about \SIrange{0.25}{0.3}{\volt}: \SI{250}{\milli\volt} in~\cite{schmid2024picosecond} (p.~3), \SI{325}{\milli\volt} in the 2026 fit (ESI p.~5)~\cite{schmid2026voltage}, and \SI{0.29}{\volt} for our R5C5. \unverified{A plausible reading is that it is the voltage that keeps a hot metallic channel at $T_c$, so it hardly depends on the gap; the papers do not state this.}
+\end{itemize}
+\end{takeaways}
+
+\begin{table}[H]
+\centering\small
+\caption{Which paper answers which question about our device. The open points are those of the lab report (Lab context).}\label{X1:tab:map}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X}
+\toprule
+Question about R5C5 / 2p2 & Where the answer is \\
+\midrule
+1. Why is $T_\mathrm{IMT}\approx\SI{60}{\celsius}$ and not \SI{68}{\celsius}? & \cite{posa2021rational} p.~3: non-stoichiometry or V$^{3+}$, stress from the SiO$_2$ substrate, small grains and a low anneal temperature; their films switch at \SIrange{43}{57}{\celsius}. \cite{posa2023interplay} Fig.~1e: \SI{66.22}{\celsius} on a device film. \cite{schmid2026voltage} Fig.~2a: $T_c\approx\SI{338}{\kelvin}$ with steps spread over $\approx\SI{15}{\kelvin}$. \\
+2. Why do four of five devices not switch below \SI{4}{\volt}? & \cite{posa2023interplay} Fig.~6a: $V_\mathrm{set}$ grows with the gap and scatters strongly between substrates. The largest gaps in the plot (about \SIrange{70}{75}{\nano\metre}) need about \SIrange{4.5}{4.8}{\volt} (read from the plot); some \SIrange{50}{60}{\nano\metre} devices switch near \SI{2}{\volt}, so the gap is not the only parameter. \\
+3. Is the DC set thermal or field-assisted? & \cite{posa2023interplay} Figs.~2--5: combined model; the $P_\mathrm{set}(T_0)$ offset; Zener $R(V)$ at low bias. \cite{schmid2026voltage} Fig.~3: stochastic cell switching near $T_c$ in a hot spot focused by the V-shaped electrode. \\
+4. Why did a \SI{9}{\volt}, \SI{333}{\nano\second} pulse not switch R5C5? & \cite{schmid2024picosecond} Figs.~2--3: for \SI{20}{\pico\second} pulses switching is a threshold in voltage ($V_\mathrm{in}\approx\SI{1}{\volt}$), and the pulse must actually reach the device (series resistance, capacitance, matching). Pulses of \SIrange{100}{1000}{\nano\second} are not tested in these papers. For R5C5 the \SI{9.0}{\volt} did reach the device (\SIrange{1.5}{1.6}{\milli\watt}), below the only pulsed threshold measured on this chip (2p2: set at \SIrange{3.8}{4.5}{\milli\watt}; Chapter~\ref{ch:S1}). \\
+5. Why is the relaxation slow and non-exponential? & \cite{schmid2024picosecond} Fig.~5: recovery within \SI{600}{\pico\second} in a \SI{40}{\nano\metre} film on sapphire. \cite{schmid2026voltage} Fig.~4: the size of the metallic volume follows the readout voltage within \si{\micro\second}. \\
+6. The oscillator & Not treated in these four papers. See the companion chapter on the later group papers. \\
+7. Drift of $V_\mathrm{set}$ and of $R$ & \cite{posa2023interplay} Fig.~2e: $T_c$ shifts lower after electrical cycling. \cite{schmid2026voltage} ESI~S5: the intrinsic spread is only \SI{0.7}{\percent}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Why this matters}
+The four papers describe the devices of the chip we measured, or close relatives of them. The examiners wrote them. Every number we quote about ``the published device'' should therefore come from a definite figure.
+
+The physics they share fits in three equations. A planar VO$_2$ gap with electrodes \SI{30}{\nano\metre} apart is driven through a series resistor, so the device sees
+\begin{equation}
+V_\mathrm{bias}=V_\mathrm{drive}-I\,R_\mathrm{S}\label{X1:eq:vbias}
+\end{equation}
+(\cite{posa2023interplay} p.~C; the same relation is used in our lab). In the insulating state the resistance depends on the local temperature $T$ and the local field $E$:
+\begin{equation}
+R(T,E)=R(T_0,0)\exp\!\left[\frac{E_g}{2\kB T}-\frac{E_g}{2\kB T_0}-\frac{E}{E_c}\right],\label{X1:eq:RTE}
+\end{equation}
+where $E_g$ is the activation gap and $E_c$ a characteristic field (\cite{schmid2026voltage} Eq.~4, p.~8; the same form, written with resistivities, is Eq.~2 of~\cite{posa2023interplay}). Joule heat $P=I^2R$ raises $T$ through the thermal resistance to the surroundings. The cell switches to the metal when $T$ approaches $T_c$. In the pulsed experiments the device sits in a \SI{50}{\ohm} line, and its resistance follows from the transmitted wave:
+\begin{equation}
+\frac{V_\mathrm{trans}}{V_\mathrm{in}}=\frac{2Z_0}{Z_\mathrm{MEM}+2Z_0},\qquad Z_0=\SI{50}{\ohm}\label{X1:eq:trans}
+\end{equation}
+(\cite{schmid2024picosecond} Eq.~1, p.~3). This is the formula of our Task~4, apart from the probe throughput $\eta$.
+
+\begin{caution}
+\textbf{Gap convention.} Eq.~\eqref{X1:eq:RTE} uses $E_g/2\kB T$. The ``band gap'' $E_g=\SI{565}{\milli\electronvolt}$ of~\cite{posa2023interplay} (Fig.~1e inset) and $E_{g,\mathrm{HRS}}=\SI{460}{\milli\electronvolt}$ of~\cite{schmid2026voltage} (ESI Table~1) are therefore twice an Arrhenius activation energy. Our insulating branch gives $E_a=\SI{0.24}{\electronvolt}$, that is $E_g=2E_a\approx\SI{0.48}{\electronvolt}$. This lies between the two published values and does not disagree with them.
+\end{caution}
+
+%=====================================================================
+\section{P\'osa et al.\ 2021: the film recipe}\label{X1:sec:p21}
+\source{posa2021rational}{P\'osa, Moln\'ar, Kalas, Baji, Czig\'any, Petrik, Volk 2021, Nanomaterials 11, 212}
+
+\paragraph{Summary.} \emph{Question:} can VO$_2$ be made by simply oxidising a vanadium film in air, with a usable process window? \emph{Sample:} \SI{104(4)}{\nano\metre} of e-beam evaporated V on (100) Si covered by \SI{1.3}{\micro\metre} of SiO$_2$. It was annealed in a tube furnace in air at \SIrange{350}{500}{\celsius} for \SIrange{1}{4}{\hour} (p.~2). \emph{Method:} $R(T)$ between Au contacts on a Peltier stage with a Pt1000 sensor (the same idea as our set-up), plus SEM, TEM with diffraction, and in situ ellipsometry. \emph{Answer:} \SI{400}{\celsius} is the optimum. At that temperature a \SIrange{3.0}{3.5}{\hour} window gives VO$_2$-rich films with resistance contrast $R_{30}/R_{100}=44$--68 and $T_c=49\pm\SI{7}{\celsius}$, well below \SI{68}{\celsius} (abstract, p.~4).
+
+\paragraph{Stack and geometry versus our chip.} This paper has no device. The film is thicker than the device films: about \SI{200}{\nano\metre} of oxide (TEM, p.~5). It is layered, and the ellipsometry model puts V$_2$O$_5$ \emph{on top} of VO$_2$ (p.~7, two layers of about \SI{100}{\nano\metre} each). The manual shows only ``\SI{50}{\nano\metre} VO$_2$ on SiO$_2$'' (manual p.~4, Fig.~I.3.1b). The 2023 device film used a different atmosphere (\SI{0.1}{\milli\bar}, \SI{4.5}{\hour}), and its EELS puts VO$_2$ on top of V$_2$O$_5$ (Section~\ref{X1:sec:p23}). The two layer orders contradict each other. The two recipes differ, so both may be right for their own film.
+
+\paragraph{Figure by figure.}
+\begin{itemize}
+\item \textbf{Fig.~1} (p.~4; reproduced as Fig.~\ref{X1:fig:p21}). (a) $\log R$ (\si{\ohm}) against $T$ (\si{\celsius}) for a film oxidised at \SI{400}{\celsius} for \SI{3.0}{\hour}. $R$ falls from about \SI{70}{\kilo\ohm} at \SI{30}{\celsius} to about \SI{1}{\kilo\ohm} at \SI{100}{\celsius}, a contrast of 68. $T_c$ is taken from the minimum of $\mathrm{d}\log R/\mathrm{d}T$: \SI{56}{\celsius} on heating and \SI{43}{\celsius} on cooling. The hysteresis is \SIrange{10}{13}{\celsius} (p.~3). (b) $R_l$ (\SI{30}{\celsius}) and $R_h$ (\SI{100}{\celsius}) against anneal temperature and time. Below \SI{400}{\celsius} the film is metallic ($<\SI{100}{\ohm}$); above it, insulating ($>\si{\mega\ohm}$). (c) Map of the combinations tried: green marks optimal stoichiometry, at \SI{400}{\celsius} and \SIrange{3.0}{3.5}{\hour}. Four films made seven months apart gave $T_c=\SIrange{55}{57}{\celsius}$ on heating and \SIrange{43}{45}{\celsius} on cooling (p.~4).
+\item \textbf{Figs.~2--3} (pp.~5--6). SEM and TEM: anisotropic grains of \SIrange{100}{200}{\nano\metre} (smaller than \SI{50}{\nano\metre} near the substrate); thickness expansion $2.06\pm0.18$ against the ideal 2.18 for V$\to$VO$_2$; diffraction consistent with VO$_2$.
+\item \textbf{Fig.~4} (p.~7). Ellipsometric angle $\Psi$ at \SI{1540}{\nano\metre} against $T$. The optical $T_c$ is \SI{61}{\celsius} on heating and \SI{50}{\celsius} on cooling, a few degrees above the electrical value. The authors attribute the difference to where the temperature is measured. Optical constants of VO$_2$: $(n,k)=(2.62,0.47)$ below and $(2.16,3.04)$ above the transition.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.56\linewidth]{figures/X1/posa2021_fig1.png}
+\caption{Process window of the thermal oxidation. (a) $R(T)$ of the optimal film: a two-decade drop with \SIrange{10}{13}{\celsius} hysteresis and $T_c=\SI{56}{\celsius}/\SI{43}{\celsius}$ (heating/cooling). (b, c) Films are metallic below \SI{400}{\celsius} and insulating above it. Only \SI{400}{\celsius} for \SIrange{3.0}{3.5}{\hour} gives switching films. \credit{posa2021rational}{Fig.~1, p.~4}{CC BY 4.0, declared in the PDF}}\label{X1:fig:p21}
+\end{figure}
+
+\paragraph{Equations and model.} (i) Ellipsometry: $\rho=r_p/r_s=\tan\Psi\,e^{i\Delta}$, where $r_{p,s}$ are the complex reflection coefficients for p- and s-polarised light. The optical model is Si / SiO$_2$ / two VO$_x$ layers, with Gaussian oscillators and a Drude term above $T_c$ (pp.~6--7). (ii) Oxidation kinetics: the rate is Arrhenius-like with activation energy \SIrange{128}{177}{\kilo\joule\per\mole}, which explains why a few degrees matter more than half an hour (p.~5). (iii) Diffusion-controlled oxidation (Deal--Grove): the optimal time scales as $t_a\propto d^2$ with the V thickness $d$, above about \SI{60}{\nano\metre} (p.~7). (iv) Volume expansion: the ideal factor 2.18 follows from the molar masses and densities of V and VO$_2$.
+
+\paragraph{Limitations stated by the authors.} The film is not homogeneous. It is layered, with V$^{5+}$ at the top and V$^{3+}$ near the substrate. Oxygen vacancies (V$^{3+}$) probably lower $T_c$, but this was not measured directly (p.~7). The optical $T_c$ is offset because of where the temperature is measured. $T_c$ is still too high for smart windows; W doping is suggested.
+
+\begin{ourlab}
+\footnotesize
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Quantity & 2021 film (no device) & Our R5C5 & What causes the difference \\
+\midrule
+$T_\mathrm{IMT}$ heat / cool & \SI{56}{}/\SI{43}{\celsius} (min.\ of $\mathrm{d}\log R/\mathrm{d}T$) & \SI{60.7}{}/\SI{58.1}{\celsius} ($R=\SI{1}{\kilo\ohm}$ crossing) & different definitions; different film recipe (1 atm air vs \SI{0.1}{\milli\bar}) \\
+Hysteresis & \SIrange{10}{13}{\celsius} & \SI{2.7}{\celsius} & our ramp was 2$\times$ faster and the sensor sat beside the chip; a nanogap probes a few grains only \\
+Resistance ratio & 44--68 (30/\SI{100}{\celsius}) & $\approx 900$ (\SI{54}{\kilo\ohm}/\SI{60}{\ohm}) & a film measured between wide contacts averages over many grains and layers \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+Our $T_\mathrm{IMT}$ of about \SI{60}{\celsius} is not an anomaly. This group's own oxidised films switch between \SI{43}{\celsius} and \SI{66}{\celsius} depending on recipe and definition~\cite{posa2021rational,posa2023interplay}. For the talk: ``Thermally oxidised VO$_2$ films are known to switch below \SI{68}{\celsius}. P\'osa 2021 lists non-stoichiometry, substrate stress and grain size as the causes.''
+\end{ourlab}
+
+\paragraph{Questions an author might ask.}
+\QA{Why oxidise metallic vanadium instead of sputtering VO$_2$ directly?}{Because the recipe has a wide time window at \SI{400}{\celsius} (\SIrange{3.0}{3.5}{\hour}). It tolerates vanadium that has aged in air for seven months, and it stays below the $>\SI{500}{\celsius}$ anneals of most other methods, which suits CMOS back-end processing (pp.~2, 4).}
+\QA{How would you tell from $R(T)$ alone whether a film is under- or over-oxidised?}{An under-oxidised film is metallic ($<\SI{100}{\ohm}$, no transition). An over-oxidised film is insulating ($>\si{\mega\ohm}$). A contrast $R_{30}/R_{100}>10$ marks VO$_2$ content (Fig.~1b--c, p.~5).}
+\QA{Our device has $T_\mathrm{IMT}=\SI{60.7}{\celsius}$. Is that a sensor error?}{Only in part: the sensor sat beside the chip and the ramp was fast, but a lagging sensor narrows the measured loop (about \SI{0.17}{\kelvin} per second of lag) and hardly moves its centre; the thermometer chain leaves about $\pm\SI{2}{\kelvin}$ on the absolute scale (\SI{61(1)}{}/\SI{58(1)}{\celsius} for the reproducibility; Chapter~\ref{ch:S1}). And a $T_c$ in the \SIrange{50}{60}{\celsius} range is typical for these films, and the paper attributes it to V$^{3+}$/oxygen vacancies, substrate stress and small grains (pp.~3, 7). A slower ramp with the sensor on the chip would separate the two effects.}
+
+%=====================================================================
+\clearpage
+\section{P\'osa et al.\ 2023: thermal and electronic effects in the nanogap}\label{X1:sec:p23}
+\source{posa2023interplay}{P\'osa, Hornung, T\"or\"ok, Schmid, Arjmandabasi, Moln\'ar, Baji, Dra\v{z}i\'c, Halbritter, Volk 2023, ACS Appl.\ Nano Mater.\ 6, 9137}
+
+\paragraph{Summary.} \emph{Question:} in a nanogap with one switching spot, is the set driven by Joule heating, by the electric field, or by both? \emph{Sample:} a V-shaped (triangular) Au electrode facing a rectangular one with a gap of $\approx\SI{30}{\nano\metre}$, on thermally oxidised V. \emph{Method:} $I(V)$ with triangular drive (\SI{0.2}{\second} sweeps repeated every \SI{1}{\second}, $R_\mathrm{S}=\SI{380}{\ohm}$) at base temperatures of \SIrange{30.41}{66.02}{\celsius}. They also measured $R(T)$ and analysed the shape of $R(V)$. Steady-state COMSOL simulations of the real geometry complete the study. \emph{Answer:} neither a purely thermal nor a purely electronic model works. Joule heating combined with a Zener-type field dependence of the resistivity reproduces every $R(V)$ curve with a temperature-independent thermal boundary resistance (abstract; pp.~D--G).
+
+\paragraph{Stack and geometry versus our chip.} Si with \SI{1}{\micro\metre} SiO$_2$. \SI{100(4)}{\nano\metre} V oxidised at \SI{400}{\celsius} for \SI{4.5}{\hour} in \SI{0.1}{\milli\bar} air, giving $\approx\SI{220}{\nano\metre}$ of oxide. EELS identifies a top VO$_2$ layer of $t_{\mathrm{VO}_2}=$ \SIrange{30}{50}{\nano\metre} over $t_{\mathrm{V}_2\mathrm{O}_5}=\SI{180(10)}{\nano\metre}$ (p.~C, Methods 4.1). The authors call the VO$_2$ assignment of the EELS ``less definite''; the electrical data support it. Electrodes: \SI{10}{\nano\metre} Ti and \SI{50}{\nano\metre} Au by e-beam lithography (Methods 4.2). The nominal gap is \SI{30}{\nano\metre}; changing the dose gave real gaps of \SIrange{15}{75}{\nano\metre}. \textbf{Compared with the manual:} the manual draws Pt (\SI{60}{\nano\metre}) on Ti (\SI{5}{\nano\metre}) over \SI{50}{\nano\metre} VO$_2$ on SiO$_2$, with no V$_2$O$_5$ (manual p.~4). The gap ($\approx\SI{30}{\nano\metre}$) and the V-shaped electrode agree (manual SEM, Fig.~I.3.1b). The manual's $R(T)$ figure is \emph{taken from this paper} (manual Fig.~I.3.1a, ``Ref.~4''), so it is not data from our chip.
+
+\paragraph{Figure by figure.}
+\begin{itemize}
+\item \textbf{Fig.~1} (p.~B; Fig.~\ref{X1:fig:p23a}). (a) Process steps. (b, c) SEM before and after cycling, showing no visible damage. (d) EELS spectra (intensity against energy loss, \SIrange{510}{550}{\electronvolt}). The V L$_3$ peak is at \SI{516.9}{\electronvolt} on top (VO$_2$ reference \SI{516.8}{}) and \SI{517.4}{\electronvolt} below (V$_2$O$_5$ reference \SI{517.5}{}). (e) $R$ (log, \si{\ohm}) against $T$: a sharp step at $T_c=\SI{66.22}{\celsius}$ and a return \SI{7.2}{\celsius} lower. The ratio between \SI{30}{\celsius} and \SI{100}{\celsius} exceeds 600. $R\approx\SI{7e4}{\ohm}$ at \SI{30}{\celsius} (read from the plot). The inset Arrhenius fit gives $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$. Discrete steps show that only a few grains carry the current. (f) Unipolar $I(V_\mathrm{drive})$: set at \SI{1.71}{\volt}, the same at negative polarity, and 10$^4$--10$^5$ cycles without degradation (p.~C).
+\item \textbf{Fig.~2} (p.~C; Fig.~\ref{X1:fig:p23b}). (a) $\log I$ against $V_\mathrm{drive}$ at eight base temperatures. Switching occurs at lower voltage when the stage is hotter. (b) $V_\mathrm{set}(T_0)$ falls linearly from about \SI{1.7}{\volt} at \SI{30}{\celsius}. (c) $I_\mathrm{set}\approx\SI{40}{\micro\ampere}$, nearly constant. (d) $P_\mathrm{set}$ falls linearly from about \SI{66}{\micro\watt} at \SI{30}{\celsius} (read from the plot), but the line reaches zero near \SI{80}{\celsius}, not at $T_c$. Negative polarity gives slightly lower values, which the authors attribute to the Thomson effect. Each point averages ten cycles. (e) $R(T)$ before and after the study: the semiconducting branch is unchanged, while $T_c$ shifts lower and the step becomes sharper. The right axis converts to resistivity, $\rho\sim\SI{1}{\ohm\centi\metre}$ at \SI{30}{\celsius}.
+\item \textbf{Fig.~3} (p.~D). (a) $R(V)$ at several $T_0$, with a finite slope already at zero bias. (b) The characteristic voltage $V_c(T_0)$ is moderate below \SI{60}{\celsius} and drops near $T_c$. The right axis gives $E_c=V_c/\SI{99.5}{\nano\metre}$. The inset (\SI{56.06}{\celsius}) gives $\alpha$ from the slope of $\ln(-\ln R/R_0)$ against $\ln V$.
+\item \textbf{Fig.~4} (p.~E). (a) Thermal model: VO$_2$ / V$_2$O$_5$ / electrodes, with a VO$_2$/Ti boundary conductance $h_\mathrm{th}$. (b) Simulated temperature map at $V_\mathrm{bias}=\SI{1.5}{\volt}$ and $T_0=\SI{35.75}{\celsius}$: one hot spot at the electrode tip. (c) The pure-thermal model misses the low-bias slope. The pure-field model misses the high-bias bend. (d) The combined model fits all curves between \SI{30.41}{\celsius} and \SI{56.06}{\celsius}.
+\item \textbf{Fig.~5} (p.~F). Fitted $R_\mathrm{th}=1/h_\mathrm{th}$ against $T_0$. In the pure-thermal model it depends strongly on temperature, in a way that conflicts with literature values. In the combined model it is nearly constant. Both models give a flat $I_\mathrm{set}$, and the combined one also reproduces $P_\mathrm{set}$.
+\item \textbf{Fig.~6} (p.~H, Methods). (a) $V_\mathrm{set}$ against gap $d$ (\SIrange{15}{75}{\nano\metre}), coloured by substrate, each point the mean of 50 cycles. $V_\mathrm{set}$ rises with $d$ and scatters strongly between substrates: about \SIrange{1.7}{4.8}{\volt} overall, and about \SIrange{1.7}{3.5}{\volt} for $d=\SIrange{20}{40}{\nano\metre}$ (read from the plot). (b, c) Gaps of \SI{40}{\nano\metre} and \SI{74}{\nano\metre}: Ohmic ($\alpha\approx0$) below \SI{100}{\milli\volt}, $\alpha=1$ above, and Joule bending above \SI{400}{\milli\volt}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.60\linewidth]{figures/X1/posa2023_fig1.png}
+\caption{The published nanogap device. (a) Process: V on SiO$_2$/Si, then oxidation to VO$_2$ over V$_2$O$_5$, then Ti/Au electrodes. (b, c) The V-shaped electrode and the $\approx\SI{30}{\nano\metre}$ gap, before and after cycling. (d) EELS of the two oxide layers. (e) $R(T)$ with $T_c=\SI{66.22}{\celsius}$ and \SI{7.2}{\celsius} hysteresis; the inset gives $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$. (f) Unipolar volatile $I(V_\mathrm{drive})$, set at \SI{1.71}{\volt}, $R_\mathrm{S}=\SI{380}{\ohm}$. Panel (e) is the curve the lab manual reproduces. \credit{posa2023interplay}{Fig.~1, p.~B}{CC BY 4.0 per the publisher; the PDF copy reads ``(c) The Authors, published by ACS''}}\label{X1:fig:p23a}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.60\linewidth]{figures/X1/posa2023_fig2.png}
+\caption{The temperature test of the mechanism. As the stage warms, $V_\mathrm{set}$ (b) and $P_\mathrm{set}$ (d) fall linearly while $I_\mathrm{set}\approx\SI{40}{\micro\ampere}$ stays constant (c). A purely thermal trigger would make $P_\mathrm{set}\to0$ at $T_c=\SI{66}{\celsius}$. The fit reaches zero at $\approx\SI{80}{\celsius}$. The authors read this as a sign of either strongly temperature-dependent thermal parameters or a non-linear (field) conduction; the $R(V)$ analysis of Fig.~3 then favours the field term. (e) $R(T)$ before and after the electrical study. \credit{posa2023interplay}{Fig.~2, p.~C}{CC BY 4.0 per the publisher}}\label{X1:fig:p23b}
+\end{figure}
+
+\paragraph{Equations and model.} The voltage-dependent resistance of the HRS is written as
+\begin{equation}
+R(V_\mathrm{bias},T)=R_0(T)\exp\!\left[-\left(V_\mathrm{bias}/V_c\right)^{\alpha}\right]\label{X1:eq:alpha}
+\end{equation}
+(Eq.~1, p.~D, form reconstructed from the text: $\alpha$ is the slope of $\ln(-\ln R/R_0)$ against $\ln V$). Here $R_0(T)$ is the low-bias $R(T)$ and $V_c$ a characteristic voltage. The exponent identifies the conduction mechanism: $\alpha=0.5$ Poole--Frenkel, $\alpha=1$ Zener tunnelling, $\alpha=2$ phonon-assisted tunnelling (p.~E). Note that the Methods text names Poole--Frenkel as $\alpha=2$ and phonon-assisted tunnelling as $\alpha=0.5$, the reverse of the main text (the Fig.~6 caption lists only the $\alpha$ values), an internal inconsistency of the paper. The fit over \SIrange{0.05}{0.4}{\volt} gives $\alpha=0.9$--$1.07$ at all temperatures, i.e.\ Zener. In the simulation the local resistivity is $\rho(E,T)=\rho_0(T)\exp[-E/E_c]$ (Eq.~2), with $E_c=V_c/d_\mathrm{eff}$ and $d_\mathrm{eff}=\SI{99.5}{\nano\metre}$, three times the real gap because the field is concentrated at the tip (p.~G). The two adjustable parameters are $E_c$ and the boundary resistance $R_\mathrm{th}=1/h_\mathrm{th}$; their numerical values appear only in Figs.~3b and 5a. Fixed inputs (Methods 4.4): $\kappa_{\mathrm{VO}_2}=\SI{3.5}{}$ ($T<T_c$) and \SI{6}{\watt\per\metre\per\kelvin} ($T>T_c$), $\kappa_{\mathrm{V}_2\mathrm{O}_5}=\SI{1.75}{\watt\per\metre\per\kelvin}$, $\sigma_{\mathrm{V}_2\mathrm{O}_5}=\SI{0.04}{\siemens\per\metre}$, $\kappa_\mathrm{Au}=311$ and $\kappa_\mathrm{Ti}=\SI{21.9}{\watt\per\metre\per\kelvin}$. The simulated block is $3\times5\times\SI{0.28}{\micro\metre\cubed}$ with a tip radius of \SI{50}{\nano\metre} and a \SI{5}{\nano\metre} mesh. Removing the SiO$_2$ heat sink entirely changes the peak $\Delta T$ by only $\approx\SI{7}{\percent}$.
+
+\paragraph{Limitations stated by the authors.} The model uses a temperature-independent $E_c$, so it underestimates the steep current rise just before the switch. Phase coexistence inside the hysteresis window is not modelled. Points above \SI{60}{\celsius} lie inside the hysteresis. The Zener result ``could not be generalized'' to films made by other methods (p.~H). The EELS assignment of VO$_2$ is less definite than that of V$_2$O$_5$.
+
+\begin{ourlab}
+\footnotesize
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Quantity & P\'osa 2023 device & Our R5C5 (DC) & Likely cause of the difference \\
+\midrule
+$R_\mathrm{HRS}$ (room $T$) & $\approx\SI{70}{\kilo\ohm}$ (Fig.~1e, read) & \SI{52}{}--\SI{54}{\kilo\ohm} & film batch, gap \\
+$V_\mathrm{set}$ & \SI{1.71}{\volt} at \SI{30}{\celsius} & \SI{2.79(9)}{\volt} & larger effective gap or other substrate (Fig.~6a spread) \\
+$I_\mathrm{set}$ & $\approx\SI{40}{\micro\ampere}$ & \SI{90}{\micro\ampere} & larger heated volume or better heat sinking \\
+$P_\mathrm{set}$ & $\approx\SI{66}{\micro\watt}$ (read) & \SI{0.26(2)}{\milli\watt} (four loops; \SI{0.27}{} in the first) & as above \\
+$R$ at set & $1.71/40\,\si{\micro\ampere}\approx\SI{43}{\kilo\ohm}$ & \SI{31}{\kilo\ohm} & both $\approx\SI{40}{\percent}$ below the zero-bias value \\
+$R_\mathrm{th,eff}=(T_c-T_0)/P_\mathrm{set}$ & $(66.2-30.4)/0.066\approx\SI{540}{\kelvin\per\milli\watt}$ & $\approx\SI{140}{\kelvin\per\milli\watt}$ (what a purely thermal set would need, \SIrange{130}{144}{\kelvin\per\milli\watt}: an inferred hot spot, not the measured mean \SI{60(6)}{\kelvin\per\milli\watt}) & ours is $\approx4\times$ smaller: a larger or better-cooled hot region \\
+$T_\mathrm{IMT}$ heat / cool & \SI{66.22}{} / $\approx\SI{59}{\celsius}$ & \SI{60.7}{} / \SI{58.1}{\celsius} & definition (step vs \SI{1}{\kilo\ohm}); film; sensor \\
+Hysteresis & \SI{7.2}{\celsius} & \SI{2.7}{\celsius} & fast ramp; sensor off-chip \\
+Ratio & $>600$ (30/\SI{100}{\celsius}) & $\approx900$ & comparable \\
+$E_g$ ($=2E_a$) & \SI{565}{\milli\electronvolt} & $\approx\SI{480}{\milli\electronvolt}$ & comparable \\
+Drift & $T_c$ lower after cycling (Fig.~2e) & $V_\mathrm{set}$ $-\SI{8}{\percent}$, $R_{RT}$ $+\SI{32}{\percent}$ & ours drifts more; cause not identified (the $R$ rise scaled with the film resistance, which points to the film path) \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\textbf{Thermal or field-assisted?} Our own analysis of the HRS (R5C5 as its own thermometer, mean heating of the current path $\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$, a non-linearity that follows power rather than voltage) shows that the bending of the HRS branch is Joule heating. Whether the trigger itself is a local hot spot or field-assisted, our data (one device, one stage temperature) cannot decide; a field term is bounded only weakly ($V_c>\SI{15}{\volt}$, Chapter~\ref{ch:S1}). This does \emph{not} contradict the paper. Their field signature is a finite $R(V)$ slope below \SI{0.4}{\volt}. With our two-wire set-up, a 16-bit myDAQ and $\RS=\SI{2.17}{\kilo\ohm}$, a few-percent change of $R$ in that window is hard to resolve. Their set-up used a current amplifier. The safe sentence for the talk: ``The heating explains most of our curve. The group showed, on a cleaner device, that a Zener-type field term is also present and is needed to explain the offset of $P_\mathrm{set}(T)$.'' The four devices that did not switch below \SI{4}{\volt} are consistent with Fig.~6a, where several devices need \SIrange{3.5}{4.8}{\volt}.
+\end{ourlab}
+
+\paragraph{Questions an author might ask.}
+\QA{How would you decide, with our set-up, whether the set is thermal?}{Repeat the $I(V)$ at several Peltier temperatures, as in Fig.~2. If $P_\mathrm{set}(T_0)$ extrapolates to zero at $T_c$, heating alone suffices. If it extrapolates higher (as their \SI{80}{\celsius}), a field contribution is present.}
+\QA{Why is the effective gap of the field fit \SI{99.5}{\nano\metre} and not \SI{30}{\nano\metre}?}{The field is strongly non-uniform. It approaches $E_c$ only near the tip of the triangular electrode and is much weaker in the middle of the gap and to the sides, so the average field is lower (p.~G).}
+\QA{Why does $I_\mathrm{set}$ stay constant while $V_\mathrm{set}$ falls?}{Near switching the HRS resistance itself falls with temperature. The required power falls in proportion to $V_\mathrm{set}$ at an almost fixed current. Both models reproduce this (Fig.~5b), so a constant $I_\mathrm{set}$ alone does not decide the mechanism.}
+
+%=====================================================================
+\section{Schmid et al.\ 2024: picosecond, femtojoule switching}\label{X1:sec:s24}
+\source{schmid2024picosecond}{Schmid, P\'osa, T\"or\"ok, S\'anta, Pollner, Moln\'ar, Horst, Volk, Leuthold, Halbritter, Csontos 2024, ACS Nano 18, 21966}
+Read from arXiv:2403.13530v1. Page and figure numbers below are those of the preprint. The key numbers were checked against the published CC BY version (Europe PMC full text): 15~ps, $\approx$5~fJ, $\approx$4~fJ, 600~ps, $\le$1.7~V, 30~k$\Omega$, 550/250~mV, 2~fF and 60~GHz all agree.
+
+\paragraph{Summary.} \emph{Question:} how fast, and at what energy, can a nanoscale VO$_2$ memristor be set and reset electrically? \emph{Sample:} the V-shaped \SI{30}{\nano\metre} gap built into a coplanar waveguide (CPW) on sapphire. \emph{Method:} pulses of \SI{20}{\pico\second} FWHM with \SI{20}{\pico\second} rise from a 100~GSa/s DAC with a \SI{65}{\giga\hertz} amplifier. The transmitted wave is recorded on a 256~GSa/s, \SI{113}{\giga\hertz} oscilloscope, giving $\approx\SI{60}{\giga\hertz}$ effective detection bandwidth. A 2D electro-thermal resistor network supports the analysis. \emph{Answer:} set within \SI{20}{\pico\second}, with incubation down to \SI{15}{\pico\second}. The energy is a few femtojoule. The LRS can be tuned between $10^2$ and $10^4$~\si{\ohm}. The HRS is restored within \SI{600}{\pico\second} (abstract; pp.~4--8).
+
+\paragraph{Stack and geometry versus our chip.} \SI{100}{\nano\metre} V on a \SI{480}{\micro\metre} Al$_2$O$_3$ wafer, oxidised at \SI{400}{\celsius} and \SI{0.1}{\milli\bar} for \SI{4.5}{\hour}. The result is \SI{40}{\nano\metre} VO$_2$ over \SI{180}{\nano\metre} V$_2$O$_5$ (Methods p.~8). The Methods give \SI{10}{\nano\metre} Ti and \SI{50}{\nano\metre} Au leads, but the labels of Fig.~1a read Au \SI{60}{\nano\metre} / Ti \SI{5}{\nano\metre}, an inconsistency inside the paper. The gap is $\approx\SI{30}{\nano\metre}$. The ground electrodes are \SI{4}{\micro\metre} apart. The VO$_2$ was etched away between signal and ground, leaving $\sim\SI{10}{\mega\ohm}$ parasitic resistance. \textbf{Compared with our chip:} the manual describes \SI{150}{\micro\metre} pads at \SI{500}{\micro\metre} pitch contacted by needles, not a CPW (manual pp.~8, 11), and Pt rather than Au electrodes on SiO$_2$ rather than sapphire.
+
+\paragraph{Figure by figure.}
+\begin{itemize}
+\item \textbf{Fig.~1} (p.~2). Cross-section, top view, CPW layout and DC circuit. (e, f) $I$ (mA) and $R$ (\si{\ohm}) against $V_\mathrm{drive}$ and $V_\mathrm{bias}$ at \SI{1}{\hertz}, $R_\mathrm{S}=\SI{380}{\ohm}$: $R_\mathrm{HRS}\approx\SI{30}{\kilo\ohm}$, LRS $10^2$--$10^3$~\si{\ohm}, set at about \SI{550}{\milli\volt} and reset at about \SI{250}{\milli\volt} (bias; p.~3).
+\item \textbf{Fig.~2} (p.~3). (a) $V_\mathrm{in}$ (V) and $V_\mathrm{trans}$ (mV) against time (ps): \SI{1}{\nano\second} readout, a \SI{1.3}{\volt}, \SI{20}{\pico\second} set pulse, then readout. $V_\mathrm{trans}$ stays high afterwards, so the device has switched. The inset shows no capacitive spike on the \SI{20}{\pico\second} edge, consistent with $C_\mathrm{MEM}\approx\SI{2}{\femto\farad}$ (LTspice). (b) $R_\mathrm{MEM}(t)$ from Eq.~\eqref{X1:eq:trans}. (c, d) Set-up and equivalent circuit $R_\mathrm{S}+R_\mathrm{MEM}\parallel C_\mathrm{MEM}$.
+\item \textbf{Fig.~3} (p.~5; Fig.~\ref{X1:fig:s24a}). (a) Pulse scheme: readout of \SI{0.25}{\volt} and \SI{1}{\nano\second} placed \SI{100}{\nano\second} \emph{before} the set pulse, so that it cannot precondition the switch. (b, c) Three amplitudes. All switch when $V_\mathrm{in}$ crosses $\approx\SI{1}{\volt}$, a voltage threshold. (d) $t_\mathrm{inc}$ (10\,\% of the rise to $R=\SI{15}{\kilo\ohm}$) falls from about \SI{27}{\pico\second} to \SI{15}{\pico\second} as $V_\mathrm{in}^\mathrm{max}$ rises from 1.0 to \SI{1.7}{\volt}. $R_\mathrm{LRS}$ falls by a decade for a \SI{60}{\percent} larger amplitude. (e) The cumulative energy reaches $\approx\SI{5}{\femto\joule}$ at $t_\mathrm{inc}$ for all three pulses. (f) $R_\mathrm{LRS}$ against total energy (about \SIrange{5}{150}{\femto\joule}).
+\item \textbf{Fig.~4} (p.~6). 2D network of $10\times\SI{10}{\nano\metre}$ cells, \SI{40}{\nano\metre} thick, $W\times L=51\times33$ cells, a gap of 2 cells. Simulated $t_\mathrm{inc}=$ \SIrange{20}{40}{\pico\second} against a measured \SIrange{15}{30}{\pico\second}, with the same trend with voltage.
+\item \textbf{Fig.~5} (p.~7; Fig.~\ref{X1:fig:s24b}). Pump--probe: a \SI{1.2}{\volt}, \SI{20}{\pico\second} set pulse, then a \SI{0.2}{\volt}, \SI{20}{\pico\second} probe after $t_\mathrm{delay}=$ \SIrange{72}{617}{\pico\second}. $R$ rises from $\approx\SI{1}{\kilo\ohm}$ back to $R_\mathrm{HRS}\approx\SI{30}{\kilo\ohm}$ within \SI{600}{\pico\second}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.55\linewidth}\centering\includegraphics[width=\linewidth]{figures/X1/schmid2024_fig3.png}\caption{}\label{X1:fig:s24a}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.27\linewidth}\centering\includegraphics[width=\linewidth]{figures/X1/schmid2024_fig5.png}\caption{}\label{X1:fig:s24b}\end{subfigure}
+\caption{(a) Set switching with \SI{20}{\pico\second} pulses. (b, c) Each pulse switches when $V_\mathrm{in}$ passes $\approx\SI{1}{\volt}$ (green dashed line). (d) Incubation time down to \SI{15}{\pico\second}, with $R_\mathrm{LRS}$ tunable over a decade. (e) Switching ignites after $\approx\SI{5}{\femto\joule}$. (f) $R_\mathrm{LRS}$ against energy. \credit{schmid2024picosecond}{Fig.~3 (arXiv v1, p.~5)}{arXiv v1, no licence printed in the PDF; published version CC BY 4.0} (b) Recovery of the HRS measured by pump--probe. A \SI{1.2}{\volt}, \SI{20}{\pico\second} set pulse is followed by a \SI{0.2}{\volt}, \SI{20}{\pico\second} probe at increasing delay. (c) $R$ returns to $\approx\SI{30}{\kilo\ohm}$ within \SI{600}{\pico\second}. The supervisor's device 2p2 needed $t_{50}=\SI{0.12}{\micro\second}$. \credit{schmid2024picosecond}{Fig.~5 (arXiv v1, p.~7)}{arXiv v1, no licence printed in the PDF; published version CC BY 4.0}}\label{X1:fig:s24}
+\end{figure}
+
+\paragraph{Equations and model.} Eq.~1 is Eq.~\eqref{X1:eq:trans}. On the line, the device voltage is $2V_\mathrm{refl}$ and the current is $V_\mathrm{trans}/Z_0$. The energy is $\int 2V_\mathrm{refl}\,(V_\mathrm{trans}/Z_0)\,\mathrm{d}t$. Of the $\approx\SI{5}{\femto\joule}$ at ignition, $CU^2/2\approx\SI{4}{\femto\joule}$ is capacitive charging ($C=\SI{2}{\femto\farad}$, $U\approx\SI{2}{\volt}$), which leaves $\approx\SI{1}{\femto\joule}$ of Joule heat (p.~6). The network (Methods, p.~9) uses an insulating-cell resistance $R_I=R_0\,e^{E_g/2\kB T}e^{-E/E_c}$. \emph{Note: the preprint prints both exponents with the opposite sign, which would make $R$ rise with $T$. This is a typesetting slip; the 2026 paper prints the physical form, Eq.~\eqref{X1:eq:RTE}.} Heat balance:
+\begin{equation}
+\frac{\mathrm{d}T_{ij}}{\mathrm{d}t}=\frac{P_{ij}}{C_{ij}}-\frac{\kappa_{ij}}{C_{ij}}\sum_{kl\in\mathrm{NN}}(T_{ij}-T_{kl})-\frac{\kappa_\mathrm{subs}}{C_{ij}}(T_{ij}-T_0),
+\end{equation}
+with $P_{ij}=I_{ij}^2R_I$. The transition rates are $P_\mathrm{IM}=\nu e^{-E_\mathrm{IM}/\kB T}$ and $P_\mathrm{MI}=\nu e^{-E_\mathrm{MI}/\kB T}$, with barriers $E_\mathrm{IM}=\epsilon_\mathrm{IM}(T_{c,\mathrm{heat}}-T)$ and $E_\mathrm{MI}=\epsilon_\mathrm{MI}(T-T_{c,\mathrm{cool}})$ that vanish at the two transition temperatures. The attempt rate is $\nu=1$, $T_0=\SI{300}{\kelvin}$ and the time step is \SI{0.1}{\pico\second}. $R_0$ and $E_c$ come from the low-bias $R(V)$, and the thermal parameters from the high-bias $R(V)$. No numerical values are printed in the preprint.
+
+\paragraph{Limitations stated by the authors.} Inside the \SI{20}{\pico\second} pulse, $R(t)$ is limited by the $\approx\SI{60}{\giga\hertz}$ bandwidth and by the capacitive part of $Z_\mathrm{MEM}$ (p.~4). Amplitudes were kept $\le\SI{1.7}{\volt}$ to avoid destroying the device, so single-digit picosecond times are ``conceivable'' but not shown. Rise times of \SI{20}{\pico\second} or less at volt levels are at the limit of current electronics. The network model is ``crude''.
+
+\begin{ourlab}
+\footnotesize
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Quantity & Schmid 2024 & Ours / supervisor 2p2 & Likely cause of the difference \\
+\midrule
+$R_\mathrm{HRS}$ & $\approx\SI{30}{\kilo\ohm}$ & R5C5 \SI{51}{\kilo\ohm}; 2p2 \SI{22}{}--\SI{33}{\kilo\ohm} & film, gap \\
+DC $V_\mathrm{set}$ / $V_\mathrm{reset}$ & \SI{0.55}{} / \SI{0.25}{\volt} & \SI{2.79}{} / \SI{0.29}{\volt} & set: gap or film; reset: nearly universal holding voltage \\
+Pulse that sets & \SI{1.0}{}--\SI{1.7}{\volt}, \SI{20}{\pico\second} & 2p2: \SI{5}{\volt} (entered), \SI{133}{\nano\second}; R5C5: none at $\approx\SI{9}{\volt}$, \SI{333}{\nano\second} & \SI{9.0(1)}{\volt} reached R5C5, but only \SIrange{1.5}{1.6}{\milli\watt}, below the pulsed threshold of 2p2 (\SIrange{3.8}{4.5}{\milli\watt}; Chapter~\ref{ch:S1}) \\
+Delay / incubation & \SIrange{15}{30}{\pico\second} & 2p2: \SI{30}{\nano\second} & \unverified{close to threshold the delay probably grows steeply; their pulse is far above their threshold} \\
+Set time & within \SI{20}{\pico\second} (bandwidth limited) & 2p2: $\le\SI{10}{\nano\second}$ (one sample) & our bound is set by the \SI{10}{\nano\second} sampling, not by the device \\
+Recovery & $<\SI{600}{\pico\second}$ & 2p2: $t_{50}=\SI{0.12}{\micro\second}$ (\SI{1.05}{\micro\second} at \SI{2}{\volt} readout) & larger heated volume; SiO$_2$ instead of sapphire; our readout keeps heating \\
+Energy & $\approx\SI{5}{\femto\joule}$ to ignite & DC: $P_\mathrm{set}\times\tau_\mathrm{th}\approx\SI{0.26}{\milli\watt}\times\SI{0.12}{\micro\second}\approx\SI{30}{\pico\joule}$ with the $t_{50}$ of 2p2; R5C5's own heat path is slower ($>\SIrange{5}{12}{\micro\second}$, not measured), which gives $>\SI{1}{\nano\joule}$ & $\gtrsim5000\times$; heated volume $\propto$ gap and film geometry \\
+Detection & $\approx\SI{60}{\giga\hertz}$ & \SI{10}{\nano\second} per point & three orders of magnitude in time resolution \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\textbf{The 9~V pulse.} The DC calibration predicts heating. With $\Rth=\SI{60}{\kelvin\per\milli\watt}$ (the measured mean heating of the current path, from the R5C5 HRS) and \SI{1.5}{}--\SI{1.6}{\milli\watt}, the steady-state rise would be $\approx\SI{90}{}$--\SI{100}{\kelvin}. The pulse did reach the device: the program sets the generator's load to \SI{50}{\ohm} (\texttt{awg\_load\_ohm=50}), so \SI{4.5}{\volt} entered is \SI{9.0(1)}{\volt} on R5C5 (hard bounds \SIrange{5.1}{10.1}{\volt}), about \SIrange{1.5}{1.6}{\milli\watt}. That is below the only pulsed threshold measured on this chip (device 2p2: no set at \SIrange{2.3}{2.9}{\milli\watt}, set at \SIrange{3.8}{4.5}{\milli\watt}). The thermal time of R5C5 was not measured; the \SI{0.12}{\micro\second} relaxation belongs to 2p2, and the DC heat path of R5C5 is slow, more than about \SIrange{5}{12}{\micro\second} (inference, Chapter~\ref{ch:S1}), so only a few kelvin of that rise were reached in \SI{333}{\nano\second}. The device did not switch, but its resistance during the pulse was \SIrange{12}{20}{\percent} lower than in the longer low-voltage readings (Chapter~\ref{ch:S1}). Schmid 2024 makes the same point in reverse: their switching is a voltage threshold (Fig.~3b). For their \SI{20}{\pico\second} pulses the length hardly matters once the threshold is reached; this was not tested for pulses of hundreds of nanoseconds. The supervisor's 2p2 at \SI{5}{\volt} behaves as expected: a delay of about \SI{30}{\nano\second}, then a drop.
+\end{ourlab}
+
+\paragraph{Questions an author might ask.}
+\QA{Your oscilloscope shows the set of 2p2 within one \SI{10}{\nano\second} sample. Is that the switching time?}{No. It is an upper bound set by our sampling. With \SI{60}{\giga\hertz} detection the same kind of device switches within \SI{20}{\pico\second} once the threshold is crossed. What we can measure is the \SI{30}{\nano\second} delay, which reflects how long the hot spot takes to reach $T_c$ at \SI{5}{\volt}.}
+\QA{How do you know the fast response is resistive and not capacitive?}{The transmitted signal shows no spike on the \SI{20}{\pico\second} edge of the readout step, which bounds $C_\mathrm{MEM}$ at $\approx\SI{2}{\femto\farad}$ (LTspice fit, Fig.~2a inset). At \SI{1}{\giga\hertz} a \SI{2}{\femto\farad} capacitor has $|Z|=1/(2\pi fC)\approx\SI{80}{\kilo\ohm}$, above $R_\mathrm{HRS}$. At the \SI{60}{\giga\hertz} detection bandwidth it is only $\approx\SI{1.3}{\kilo\ohm}$, which is why the paper says the capacitive part limits $R(t)$ inside the \SI{20}{\pico\second} pulse.}
+\QA{Why is the relaxation of 2p2 two hundred times slower than \SI{600}{\pico\second}?}{The thermal time scales with the heated volume and with the heat path. A longer, higher-power programming pulse (\SI{133}{\nano\second}, mW) heats a larger region, and the readout of up to \SI{2}{\volt} (entered; the supervisor's shots on 2p2) keeps heating it. SiO$_2$ conducts heat worse than sapphire. Our \SI{10}{\nano\second} sampling could not resolve a sub-nanosecond component anyway.}
+
+%=====================================================================
+\section{Schmid et al.\ 2026: noise before the switch}\label{X1:sec:s26}
+\source{schmid2026voltage}{Schmid, Balogh, S\'anta, T\"or\"ok, Sin\'oros-Szab\'o, Moln\'ar, Volk, P\'osa, Halbritter 2026, ACS Appl.\ Mater.\ Interfaces 18, 64202}
+Identified as ``Voltage-driven transition from steady-state fluctuations to phase-transition noise in nanoscale VO$_2$ devices'', ACS AMI 18(46), 64202--64212 (2026), doi 10.1021/acsami.6c11498 (Crossref). The file read here is arXiv:2606.01872v1 (1 June 2026) with its ESI. Pages and figures refer to the preprint, and the published text may differ.
+
+\paragraph{Summary.} \emph{Question:} how does the current noise of a nanogap VO$_2$ device change across a full switching cycle, and what does it reveal about the transition? \emph{Sample:} the V-shaped nanogap with \emph{Pt} contacts and a gap of \SIrange{30}{40}{\nano\metre}. \emph{Method:} a stepwise voltage ramp (\SI{2}{\second} plateaus, \SIrange{20}{25}{\milli\volt} steps). The current PSD $S_I(f)$ on each plateau is integrated over \SI{100}{\hertz}--\SI{50}{\kilo\hertz} to give $\Delta I/I$. They add $R(T)$, fast pulsed readout of the LRS, and a 2D resistor network with phase-transition stochasticity. \emph{Answer:} far from the thresholds the relative noise is constant ($\sim10^{-4}$), which is intrinsic resistance fluctuation. Near $V_\mathrm{set}$ and $V_\mathrm{reset}$ it grows by an order of magnitude because cells flicker between the phases near percolation. This noise is consistent with the cycle-to-cycle threshold spread and sets a lower bound on it.
+
+\paragraph{Stack and geometry versus our chip.} \SI{40}{\nano\metre} VO$_2$ over \SI{180}{\nano\metre} V$_2$O$_5$ from oxidation at \SI{400}{\celsius} for \SI{4.5}{\hour}. Contacts are \SI{10}{\nano\metre} Ti and \SI{50}{\nano\metre} Pt (Methods p.~7). The gap is $\approx\SI{40}{\nano\metre}$ in Fig.~1a. The substrate is not stated. \textbf{This is the only one of the four papers with Pt contacts, as the manual draws them} (manual: Pt \SI{60}{\nano\metre}/Ti \SI{5}{\nano\metre}). The statement that ``the published devices are Au/Ti'' is therefore true only for the 2023 and 2024 papers.
+
+\paragraph{Figure by figure.}
+\begin{itemize}
+\item \textbf{Fig.~1} (p.~3; Fig.~\ref{X1:fig:s26}). (a) SEM of the Pt nanogap. (b) $I$ and $R$ against $V_\mathrm{drive}$ and $V_\mathrm{bias}$ with $R_\mathrm{S}=\SI{380}{\ohm}$. Set at $V_\mathrm{drive}\approx\SI{1.2}{\volt}$ and reset at $\approx\SI{0.2}{\volt}$ (p.~2). The LRS is about $10^2$~\si{\ohm}. (c) The stepwise protocol and spectra: $S_I\propto1/f$ in both states. (d) $R$ and $\Delta I/I$ over a full cycle ($R_\mathrm{S}=\SI{440}{\ohm}$). In the HRS, $R$ changes by only 37\,\% up to $V_\mathrm{set}$, while $\Delta I/I$ rises by 3.24 times its zero-bias value (a factor $\approx4.2$). In the LRS the noise changes by 25$\times$ and $R$ by 14$\times$ between \SI{1.5}{\volt} and $V_\mathrm{reset}$ (p.~2).
+\item \textbf{Fig.~2} (p.~4). (a) $R(T)$ at \SI{10}{\milli\volt}: $T_c\approx\SI{338}{\kelvin}$, with steps spread over $\approx\SI{15}{\kelvin}$ and a linear decrease of $\log R$ below. (b) $R$ and $\Delta I/I$ against $V$ at several base temperatures. Below \SI{1}{\volt}, $\Delta I/I$ does not depend on $T$ although $R$ changes by a factor of two, so $\Delta R/R$ is constant (Eq.~1). The noise rises near $V_\mathrm{set}$ at every temperature.
+\item \textbf{Fig.~3} (p.~5). Network of $5\times5\times\SI{40}{\nano\metre}$ cells over \SI{1}{\micro\metre\squared}. Near $V_\mathrm{set}$ the hot spot at the electrode tip contains flickering cells. (d) Current focuses towards the centre as the voltage rises. (e) Intrinsic noise plus transition noise reproduces the data. Scaling exponents: $\Delta I/I\propto R^{-0.82}$ for intrinsic noise and $R^{-12}$ for transition noise.
+\item \textbf{Fig.~4} (p.~6). LRS read \SI{3}{\nano\second} after a voltage step. $I(V)$ is linear, so the metallic state has no intrinsic non-linearity. Read after \SI{2}{\micro\second}, the order-of-magnitude non-linearity of DC returns. The DC non-linearity of the LRS is the metallic volume growing or shrinking with Joule heat. A \SI{100}{\micro\second} wait at \SI{50}{\milli\volt} ensures full return to the HRS.
+\item \textbf{Fig.~5} (p.~6). LRS network: metallic core with a flickering rim. Exponents $\approx0.59$ (intrinsic) and $\approx1.65$ (transition), the latter close to 1.5 for 2D percolation.
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.40\linewidth]{figures/X1/schmid2026_fig1.png}
+\caption{A Pt-contact nanogap (a), its volatile $I(V)$ and $R(V)$ with set at $\approx\SI{1.2}{\volt}$ and reset at $\approx\SI{0.2}{\volt}$ (b), and the stepwise noise protocol with $1/f$ spectra (c). (d) The relative noise $\Delta I/I$ (black: HRS, grey: LRS) is flat far from the thresholds and rises just before set (about $4\times$, from $\approx2\times10^{-4}$ to $\approx7\times10^{-4}$) and before reset (about $25\times$), a precursor of switching. \credit{schmid2026voltage}{Fig.~1 (arXiv:2606.01872v1, p.~3)}{arXiv v1, no licence printed in the PDF; published version CC BY per OpenAlex}}\label{X1:fig:s26}
+\end{figure}
+
+\paragraph{Equations and model.} (1) $\Delta R(T)/R(T)=\mathrm{const}$ (steady-state fluctuations, $S_I=S_GV^2$ gives a voltage-independent $\Delta I/I$). (2) Intrinsic cell noise $R(T,E,x)=R(T,E)(1+x\mathcal{N})$, where $\mathcal{N}$ is standard normal and $x$ the fluctuation strength. (3) RF impedance $Z=2Z_0V_\mathrm{in}/V_\mathrm{trans}-2Z_0$; this is our Task~4 formula with $\eta=1$. (4) Cell resistance: Eq.~\eqref{X1:eq:RTE}. (5) Heat balance per cell with substrate conductance $G_s$ and neighbour conductance $G_{ij}$. (6, 7) $P_\mathrm{IMT}=\exp(-E_\mathrm{IMT}/\kB T)$, with $E_\mathrm{IMT}=\varepsilon_\mathrm{IMT}(T_\mathrm{IMT}-T)$, and the MIT analogue. Fitted values (ESI Table~1, p.~5): $E_{g,\mathrm{HRS}}=\SI{460}{\milli\electronvolt}$, $E_{c,\mathrm{HRS}}=\SI{1.5}{\mega\volt\per\centi\metre}$, $E_{g,\mathrm{LRS}}=\SI{80}{\milli\electronvolt}$ (pseudo-gap), $\kappa_\mathrm{HRS}=2.18$, $\kappa_\mathrm{LRS}=3.67$, $\kappa_\mathrm{substrate}=\SI{2.13}{\watt\per\metre\per\kelvin}$. Also $c_s=\SI{690}{\joule\per\kilo\gram\per\kelvin}$, $\rho=\SI{4340}{\kilo\gram\per\metre\cubed}$, $R_\mathrm{HRS}(T_0)=\SI{118}{\kilo\ohm}$, $R_\mathrm{LRS}(T_0)=\SI{349}{\ohm}$, $\varepsilon_\mathrm{IMT}=4.2$ and $\varepsilon_\mathrm{MIT}=\SI{3.2}{\milli\electronvolt\per\kelvin}$, $T_\mathrm{IMT}=\SI{357}{\kelvin}$, $T_\mathrm{MIT}=\SI{313}{\kelvin}$, $T_0=\SI{298}{\kelvin}$ and $T_c=\SI{338}{\kelvin}$. The thermal parameters were tuned so that $T_c$ is reached at $V_\mathrm{set}=\SI{1.2}{\volt}$ and $V_\mathrm{reset}=\SI{325}{\milli\volt}$. (The Methods print $I=V_\mathrm{trans}\cdot Z_0$; it should read $V_\mathrm{trans}/Z_0$.)
+
+\paragraph{Limitations stated by the authors.} The simulated hysteresis depends strongly on the sweep rate, so the dynamical parameters were fitted to the noise rather than to $R(T)$ (ESI p.~6). The two noise sources fail separately at moderate voltage and only their sum fits. The bound on the threshold spread holds only ``where other processes (e.g.\ structural rearrangements) do not influence the threshold values''. A repeatable small resistance jump at \SIrange{825}{850}{\milli\volt} was excluded as a local inhomogeneity.
+
+\begin{ourlab}
+\footnotesize
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Quantity & Schmid 2026 & Our R5C5 & Comment \\
+\midrule
+Contacts & Pt/Ti \SI{50}{}/\SI{10}{\nano\metre}, gap \SIrange{30}{40}{\nano\metre} & Pt/Ti \SI{60}{}/\SI{5}{\nano\metre}, $\approx\SI{30}{\nano\metre}$ (manual) & closest published stack \\
+$V_\mathrm{set}$ / $V_\mathrm{reset}$ & \SI{1.2}{\volt} (drive) / \SI{0.2}{}--\SI{0.325}{\volt} & \SI{2.79}{} / \SI{0.29}{\volt} (bias) & set differs by $2.3\times$; reset agrees \\
+HRS drop up to set & 37\,\% & $52\to\SI{31}{\kilo\ohm}$: 40\,\% & same Joule self-heating \\
+$T_c$, transition width & \SI{338}{\kelvin} (\SI{65}{\celsius}), steps over $\approx\SI{15}{\kelvin}$ & \SI{60.7}{\celsius}, most within $\approx\SI{4}{\celsius}$ & film; our faster ramp \\
+Threshold spread & $\sigma/V_\mathrm{set}=\SI{0.7}{\percent}$ (ESI), \SI{1}{\percent} (main) & $2.90\to\SI{2.67}{\volt}$ monotonic, $-8\,\%$ & most of ours is a change of the device or its temperature, not noise \\
+$E_g$ & \SI{460}{\milli\electronvolt} & $2E_a\approx\SI{480}{\milli\electronvolt}$ & agree within 5\,\% \\
+LRS & linear at \SI{3}{\nano\second}; DC non-linearity from volume & constant $V\approx\SI{0.23}{\volt}$ above \SI{1.2}{\milli\ampere} & both say: a metallic channel that widens with current \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+For the talk: ``The constant voltage in our LRS is what the group sees: a metallic channel whose width follows the current. Its fast $I(V)$ is linear (Schmid 2026, Fig.~4).'' Our four loops were not stepwise, so we have no noise data. But an \SI{8}{\percent} monotonic fall of $V_\mathrm{set}$ is ten times the \SI{0.7}{\percent} intrinsic spread, so most of it must come from a change of the device or its temperature (four values alone cannot separate drift from scatter, rank test $p=0.08$).
+\end{ourlab}
+
+\paragraph{Questions an author might ask.}
+\QA{Why must the voltage be stepped, not ramped, for noise?}{On a ramp the current changes because the voltage changes. Only on a constant plateau is $I(t)-\langle I\rangle$ a true fluctuation (p.~2).}
+\QA{Why is the HRS noise of VO$_2$ ($\sim10^{-4}$) lower than that of a filamentary memristor of the same resistance?}{In a broken filament of \SIrange{20}{30}{\kilo\ohm}, transport goes through a tiny barrier-like region and few fluctuators dominate. In VO$_2$ the conduction is bulk-like over a large region, so fluctuations average out (Hooge-type volume scaling, p.~7).}
+\QA{What sets the lower limit of the threshold variability?}{Transition noise near $V_\mathrm{set}$: relative peak-to-peak fluctuations of $\approx\SI{2}{\percent}$ ($\Delta I/I\approx\num{8e-4}$) match a \SI{1}{\percent} spread of $V_\mathrm{set}$ (p.~7). Anything larger, such as our drift, points to structural change.}
+
+%=====================================================================
+\section{Synthesis}
+The four papers form one line of work. The first makes the film, the second explains the DC switch, the third measures its speed limit, and the fourth measures its stochasticity. Table~\ref{X1:tab:syn} collects the device numbers.
+
+\begin{table}[H]
+\centering\small
+\caption{Device numbers across the papers and our measurement. ``read'' marks values read from a plot.}\label{X1:tab:syn}
+\footnotesize
+\begin{tabularx}{\linewidth}{lXXXX}
+\toprule
+ & P\'osa 2023 & Schmid 2024 & Schmid 2026 & R5C5 / 2p2 (ours) \\
+\midrule
+Contacts & Au/Ti 50/10 & Au/Ti (50/10 or 60/5) & Pt/Ti 50/10 & Pt/Ti 60/5 (manual) \\
+VO$_2$ / under-layer & 30--50 / V$_2$O$_5$ 180 nm & 40 / V$_2$O$_5$ 180 nm & 40 / V$_2$O$_5$ 180 nm & 50 nm on SiO$_2$ (manual) \\
+Substrate & SiO$_2$/Si & sapphire & not stated & SiO$_2$ (manual) \\
+$R_\mathrm{HRS}$ & $\approx$70 k$\Omega$ (read) & $\approx$30 k$\Omega$ & $\approx$3$\times$10$^4$ $\Omega$ (read) & 52 k$\Omega$ / 22--33 k$\Omega$ \\
+$V_\mathrm{set}$ (bias) & 1.71 V & 0.55 V & 1.2 V (drive) & 2.79 V \\
+$V_\mathrm{reset}$ & -- & 0.25 V & 0.2--0.33 V & 0.29 V \\
+$I_\mathrm{set}$, $P_\mathrm{set}$ & 40 $\mu$A, 66 $\mu$W & -- & -- & 90 $\mu$A, 0.26(2) mW (0.27 first loop) \\
+$T_c$ (heat/cool) & 66.2 / 59 $^\circ$C & -- & 65 $^\circ$C & 60.7 / 58.1 $^\circ$C \\
+Set time / delay & -- & $\le$20 ps / 15--30 ps & -- & $\le$10 ns / 30 ns (2p2) \\
+Recovery & -- & $<$600 ps & 100 $\mu$s wait used & $t_{50}=0.12\,\mu$s (2p2) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+What they say together. (i) The switch is a hot spot at the tip of the V-shaped electrode, reaching $T_c$ by Joule heating with a field-assisted conductivity~\cite{posa2023interplay}. The same stochastic network model explains its speed~\cite{schmid2024picosecond} and its noise~\cite{schmid2026voltage}. (ii) The reset or holding voltage of about \SIrange{0.2}{0.3}{\volt} is nearly the same in every device. The set voltage varies by a factor of five between devices and batches. (iii) The films switch at \SIrange{43}{66}{\celsius}, not at the bulk \SI{68}{\celsius}~\cite{posa2021rational,posa2023interplay}.
+
+Open points and disagreements. The layer order differs between 2021 (V$_2$O$_5$ on top, from ellipsometry) and 2023 (VO$_2$ on top, from EELS), with different recipes. The electrode thicknesses differ inside Schmid 2024 between its figure and its Methods. The lab manual shows Pt/Ti on VO$_2$/SiO$_2$ without V$_2$O$_5$. The stack itself is documented (manual Fig.~I.3.1b: Pt \SI{60}{\nano\metre} on Ti \SI{5}{\nano\metre}, gap about \SI{30}{\nano\metre}, VO$_2$ \SI{50}{\nano\metre} on SiO$_2$), but how the film was made, and so whether chip VO2\_Sp\_150804\_chip4 has a V$_2$O$_5$ under-layer, is not stated. This is a fair question to ask the examiners rather than to guess.
+
+\section{Likely questions}
+\QA{Which published device is closest to the one you measured?}{By contacts, Schmid 2026 (Pt/Ti, gap \SIrange{30}{40}{\nano\metre}). By mechanism and DC analysis, P\'osa 2023, whose $R(T)$ the manual reproduces. Our $V_\mathrm{set}=\SI{2.79}{\volt}$ lies within the \SIrange{1.7}{3.5}{\volt} spread of their \SIrange{20}{40}{\nano\metre} gaps (Fig.~6a).}
+\QA{Your DC set needs \SI{0.26}{\milli\watt}; the group reports femtojoules. Which is right?}{Both. Femtojoules is the energy to ignite a nanoscale spot with a \SI{20}{\pico\second} pulse far above threshold. Our \SI{0.26(2)}{\milli\watt} (four loops; \SI{0.27}{\milli\watt} is the first) is a steady power at a slow ramp; over the \SI{0.12}{\micro\second} relaxation of device 2p2 it amounts to tens of picojoules, and over the slower DC heat path of R5C5 (more than about \SIrange{5}{12}{\micro\second}, not measured; Chapter~\ref{ch:S1}) to more than a nanojoule, set by a larger heated volume.}
+\QA{Is your $T_\mathrm{IMT}$ of \SI{60.7}{\celsius} wrong?}{Probably not by much. Films made by this exact oxidation route switch at \SIrange{43}{66}{\celsius} depending on recipe and on how $T_c$ is defined. The thermometer chain leaves about $\pm\SI{2}{\kelvin}$ on the absolute scale; a lagging sensor narrows the loop rather than moving its centre (Chapter~\ref{ch:S1}).}

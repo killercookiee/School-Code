@@ -1,0 +1,56 @@
+{
+ "south_america_13": {
+  "n_nodes": 13,
+  "n_edges": 25,
+  "chromatic_number": 4,
+  "greedy_colours_histogram": {
+   "4": 193,
+   "5": 7
+  },
+  "greedy_success": 0.965,
+  "greedy_success_68ci": [
+   0.949518925106601,
+   0.9758542092217573
+  ],
+  "clusters_valid_fraction": 0.885,
+  "clusters_valid_and_chi": 0.0,
+  "cluster_count_histogram": {
+   "4": 7,
+   "5": 97,
+   "6": 43,
+   "7": 53
+  },
+  "runs_with_merged_neighbours": 0.025,
+  "h4_direct_readout_success": 0.22,
+  "h4_68ci": [
+   0.1921411649829073,
+   0.25064490466883405
+  ],
+  "median_cluster_diameter_deg": 46.03024403574377
+ },
+ "manual_6": {
+  "n_nodes": 6,
+  "n_edges": 11,
+  "chromatic_number": 4,
+  "greedy_colours_histogram": {
+   "4": 200
+  },
+  "greedy_success": 1.0,
+  "greedy_success_68ci": [
+   0.9950248756218906,
+   1.0
+  ],
+  "clusters_valid_fraction": 0.0,
+  "clusters_valid_and_chi": 0.0,
+  "cluster_count_histogram": {
+   "3": 200
+  },
+  "runs_with_merged_neighbours": 1.0,
+  "h4_direct_readout_success": 0.01,
+  "h4_68ci": [
+   0.005008365908921356,
+   0.019867255981625913
+  ],
+  "median_cluster_diameter_deg": null
+ }
+}

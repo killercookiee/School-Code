@@ -1,0 +1,194 @@
+% Chapter W1 : Task 5 on the bench, the oscillator circuit exactly as the lab manual prescribes it
+\chapter{Task 5 on the bench: the VO$_2$ oscillator as the manual specifies it}\label{ch:W1}
+
+\begin{takeaways}
+\begin{itemize}
+\item The manual's Task~5 circuit (Fig.~III.5.1) is \emph{not} the textbook circuit with a scope on the device node. The AWG drives \RS{} and $C$ in the BNC box. The device sits between the $C$ node and a \SI{50}{\ohm} shunt on the CH1 T-piece, so CH1 reads $\SI{50}{\ohm}\times I_\mathrm{dev}$, the \emph{device} current only; the capacitor current never passes the shunt~\cite{bme2026neuromorphic}. Pollner et al.\ use the same idea, a matched \SI{50}{\ohm} scope in line, because a high-impedance scope on a \SI{0.25}{\metre} cable limits the frequency~\cite{pollner2026vo}.
+\item The program sets the AWG load to \SI{50}{\ohm} (\texttt{awg\_load\_ohm=50} in every saved file). The entered amplitude is the voltage into \SI{50}{\ohm}: on CH2, \SI{0.40}{\volt} entered read \SI{0.398}{\volt} and \SI{5.0}{\volt} read \SI{5.05}{\volt} (own check of the Task~4 and supervisor files). Into \SI{10}{\kilo\ohm} the circuit therefore sees an EMF $E=2V_\mathrm{e}$, the ``$2V_0$'' of Pollner et al.~\cite{pollner2026vo,siglent2017sdg1000x}. The report's design point $V_0=\SI{4}{\volt}$ means entering \SI{2.0}{\volt}.
+\item Predicted CH1 trace (G3c device model of R5C5, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$ plus an assumed \SI{0.1}{\nano\farad} of cable): spikes every \SI{18.6}{\micro\second} (\SI{54}{\kilo\hertz}; \SI{59}{\kilo\hertz} without the cable). The consolidated, cable-free estimate of this file is about 55 to \SI{60}{\kilo\hertz} (\SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift, a model prediction (Chapter~\ref{ch:C1}); our lower value comes from the assumed cable capacitance. Between spikes CH1 shows only the leak through the insulating device, a ramp from \SI{0.3}{} to \SI{4.4}{\milli\volt} (\SI{87}{\micro\ampere}). The spikes peak at \SIrange{0.4}{0.9}{\volt} (\SIrange{8}{18}{\milli\ampere}, depending on the unmeasured LRS at mA currents), with a width (FWHM) of \SIrange{110}{280}{\nano\second} (own model).
+\item The oscillation window, for entered amplitude $V_\mathrm{e}=E/2$, is $E\approx$ \SIrange{3.7}{7.0}{\volt} ($V_\mathrm{e}\approx$ \SIrange{1.85}{3.5}{\volt}). Entering \SI{4}{\volt} ($E=\SI{8}{\volt}$) gives one spike and then a flat \SI{38}{\milli\volt} (device stuck in the LRS) if $I_\mathrm{hold}=\SI{0.67}{\milli\ampere}$, but a \SI{190}{\kilo\hertz} oscillation if $I_\mathrm{hold}=\SI{0.96}{\milli\ampere}$ (loop~2). \SI{4}{\volt} EMF is only \SI{0.1}{}--\SI{0.3}{\volt} above onset, so a start at $V_\mathrm{e}=$ \SIrange{2.25}{2.5}{\volt} (\SIrange{72}{95}{\kilo\hertz}) is safer (own model).
+\item Energy per spike at the design point: the capacitor swing stores $C(\Vset^2-\Vreset^2)/2=\SI{3.9}{\nano\joule}$ at \SI{1}{\nano\farad}. The model puts \SI{3.1}{\nano\joule} of each discharge into the device (spike only; over a whole period, with the leak heating during charging, the device dissipates about \SI{6}{\nano\joule}, Chapter~\ref{ch:C1}) and \SI{1.3}{\nano\joule} into the shunt, and draws \SI{15}{\nano\joule} per period (\SI{0.8}{\milli\watt}) from the AWG. Each spike carries $Q\approx\SI{2.9}{\nano\coulomb}$; this charge can be read from the CH1 area and gives $\Vset-\Vreset=Q/C$ on the bench.
+\item Burst budget: the SDG1062X holds 16\,k points per arbitrary waveform~\cite{siglent2017sdg1000x}. At \SI{30}{\mega S\per\second} that is at most \SI{546}{\micro\second}, about 29 periods at \SI{54}{\kilo\hertz}, close to the \num{\approx50} periods per run that Pollner et al.\ allow~\cite{pollner2026vo}. Each saved scope record so far holds 760 points; over a \SI{100}{\micro\second} window that is one point per \SI{132}{\nano\second}, longer than the spike. Expect $f$ to be accurate but the spike heights to be under-sampled.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}\label{W1:why}
+
+The examiners designed Task~5 and will ask how it would have been run. The other chapters of this file (Chapters~\ref{ch:C1}, \ref{ch:G3a}, \ref{ch:G3b}, \ref{ch:G3c}) model the oscillator as in the manual's introductory Fig.~I.3.3c: a DC source $V_0$, \RS, $C$ parallel to the device, and the voltage \Vbias{} read on the node. The measurement section prescribes something else (Fig.~\ref{W1:fig:circuit})~\cite{bme2026neuromorphic}:
+\begin{itemize}
+\item \textbf{Source.} AWG CH1 (\SI{50}{\ohm} output). The relaxation program's \emph{pre-pulse} is used as the burst: amplitude $V_0$, length $N$ samples at the effective \SI{30}{\mega S\per\second}, so $V_0$ lasts $N/\SI{30}{\mega\hertz}$. The programming pulse (1 sample) and the after-pulse are set to \SI{0}{\volt}. The pre-pulse must not be \SI{0}{\volt}, because CH2 triggers on its edge. Every press of Measure sends exactly one burst (manual trigger).
+\item \textbf{Circuit.} \RS{} and $C$ (initially \SI{1}{\nano\farad}) sit in the BNC box. Short black SMA cables, not the long semirigid ones, join the box to the probes. The device is followed by a \SI{50}{\ohm} shunt to ground, which is the \SI{50}{\ohm} on the T-piece of the high-impedance OSC CH1.
+\item \textbf{Read-out.} CH1 is the voltage across the shunt, i.e.\ a current. The program's resistance graph is invalid here. The frequency comes from the times of several consecutive peaks, read with the cursor. AWG CH2 goes to OSC CH2 as the trigger reference, as in Task~4.
+\item \textbf{Safety.} The instructor approves the circuit and settings before any drive; the burst limits the number of oscillations ``to avoid sample degradation''. The tasks are: find oscillations by changing $V_0$, then measure $f(V_0)$ and $f(C)$.
+\end{itemize}
+
+\paragraph{Which current CH1 sees.} Let node $A$ join \RS, $C$ and the device, and node $B$ join the device and the shunt $R_\mathrm{sh}=\SI{50}{\ohm}$. Kirchhoff at $A$:
+\begin{equation}
+\frac{E(t)-V_A}{\RS+R_G}=C_\mathrm{tot}\frac{\mathrm{d}V_A}{\mathrm{d}t}+I_\mathrm{dev},\qquad
+V_\mathrm{CH1}=R_\mathrm{sh}I_\mathrm{dev},\qquad V_A=V_\mathrm{dev}+R_\mathrm{sh}I_\mathrm{dev},
+\label{W1:eq:node}
+\end{equation}
+with $R_G=\SI{50}{\ohm}$ the AWG output resistance~\cite{siglent2017sdg1000x} and $C_\mathrm{tot}=C+C_P$ ($C_P$: the cable from the box to the probe). The capacitor current goes from $A$ to ground through $C$ and never reaches CH1. While the device is insulating, CH1 shows only the HRS leak $I_\mathrm{dev}=V_\mathrm{dev}/\RHRS$. The charging current of $C$, about $(E-V_A)/\RS\approx\SI{0.1}{}$--\SI{0.4}{\milli\ampere}, is invisible. A ``\SI{20}{\milli\volt} charging plateau'' would appear only in Pollner's in-line arrangement, where $C$ is parallel to the device \emph{between} the line ends and the scope sees $I_\mathrm{dev}+I_C$ (Fig.~\ref{W1:fig:pollner}c)~\cite{pollner2026vo}. When the device sets, $C_\mathrm{tot}$ discharges through device and shunt in series, with time constant $\tau_\mathrm{dis}=(r_\mathrm{LRS}+R_\mathrm{sh})C_\mathrm{tot}$. That discharge is the spike on CH1.
+
+\paragraph{What the 50-ohm shunt changes.} In the HRS ($\approx\SI{30}{}$--\SI{52}{\kilo\ohm}) the shunt is negligible: it adds $\SI{50}{\ohm}\times\SI{0.09}{\milli\ampere}=\SI{4.5}{\milli\volt}$ to the set threshold seen at $A$. Against the LRS (measured chord resistance \SIrange{0.13}{0.45}{\kilo\ohm}) it adds 11--38\,\%. It therefore limits the peak current, $I_\mathrm{pk}\approx(\Vset-V_H)/(r_\mathrm{on}+R_\mathrm{sh})$, and lengthens the spike, but it moves the reset only from \SI{0.29}{} to \SI{0.32}{\volt} at $A$.
+
+\paragraph{The amplitude.} The AWG is a \SI{50}{\ohm} Th\'evenin source. Its data sheet gives each amplitude limit twice, for a high-impedance (``HiZ'') load and for a \SI{50}{\ohm} load, the latter half the former (\SI{20}{\volt} peak-to-peak into HiZ)~\cite{siglent2017sdg1000x}. With the load set to \SI{50}{\ohm}, the displayed amplitude is what a matched load receives, so the EMF is twice that. A \SI{10}{\kilo\ohm} circuit is practically an open end, and its input sees $E\,(\RS)/(\RS+R_G)\approx 2V_\mathrm{e}$. Pollner et al.\ state this for their oscillators: a step of $V_0$ ``practically results in a $2V_0$ DC voltage in the coaxial line due to the large reflection from the series resistor''~\cite{pollner2026vo}.
+
+\section{Findings by source}\label{W1:findings}
+
+\subsection{The manual and our own instrument files}
+
+\source{bme2026neuromorphic}{Lab manual 2026, Task 5 and Secs. II.8--II.10}
+What it prescribes: see Sec.~\ref{W1:why}, read from pages 24--25 and Fig.~III.5.1 (\SI{50}{\ohm} output AWG, \RS, $C$ to ground, device, \SI{50}{\ohm} to ground, OSC HighZ across it). Sec.~II.8 adds that the SDG1062X runs at \SI{150}{\mega S\per\second} but the program uses an effective \SI{30}{\mega S\per\second}, and that ``every press of the Measure button \ldots{} sends exactly one pulse sequence, which protects the samples from degradation''. Sec.~II.9 says the 50-ohm inputs are made with T-connectors and BNC \SI{50}{\ohm} resistors on the high-impedance scope inputs. The introduction (Fig.~I.3.3d) shows a typical waveform with \Vbias{} between about \SI{0.7}{} and \SI{1.4}{\volt}, a current spike of about \SI{1}{\milli\ampere}, and roughly three periods in \SI{0.4}{\milli\second} (read from the figure; source and values not stated). Trust: primary for what the course wanted. The manual does not give the burst length, the scope window, or what the entered amplitude means.
+
+\paragraph{Our instrument files (own check).} All saved Task~4 files and the supervisor's files carry \texttt{awg\_load\_ohm=50}, \texttt{awg\_sample\_rate\_Hz=30000000} and \texttt{scope\_number\_of\_points=760} (at \SI{10}{\nano\second} per point, a \SI{7.6}{\micro\second} record). Entered versus measured CH2 (into \SI{50}{\ohm}): \SI{0.40}{}$\to$\SI{0.398}{\volt}, \SI{0.25}{}$\to$\SI{0.240}{}--\SI{0.244}{\volt}, \SI{3.0}{}$\to$\SI{3.016}{\volt}, \SI{5.0}{}$\to$\SI{5.05}{\volt} (\SI{8}{\volt} range, not clipped). The \SI{4.5}{\volt} R5C5 file is clipped on CH2 (4\,\% of points) and cannot be used for this check. The smallest CH1 step is \SI{25}{\micro\volt} on the \SI{80}{\milli\volt} range and \SI{1.25}{\milli\volt} on the \SI{4}{\volt} range.
+
+\subsection{Instruments}
+
+\source{siglent2017sdg1000x}{Siglent 2017, SDG1000X data sheet}
+\SI{150}{\mega S\per\second}, 14 bit, arbitrary waveform length 16\,k points. Output impedance \SI{50}{\ohm} (49.5--50.5). Amplitude up to \SI{20}{\volt} peak-to-peak into HiZ ($\le\SI{10}{\mega\hertz}$); ``divided by 2 when applied to a \SI{50}{\ohm} load''. DC range $\pm\SI{10}{\volt}$ (HiZ), $\pm\SI{5}{\volt}$ (\SI{50}{\ohm}). Output current up to \SI{200}{\milli\ampere}. Burst modes N-cycle (1 to $10^6$), infinite, gated. Arbitrary-waveform jitter \SI{6.7}{\nano\second} peak to peak. Consequences: the 16\,k limit caps one burst at \SI{546}{\micro\second} at \SI{30}{\mega S\per\second}. Under the program's \SI{50}{\ohm} setting the largest entered pulse is \SI{5}{\volt}, which is still above the window's upper edge ($E=\SI{10}{\volt}$). Trust: manufacturer's specification. How the program reaches 30 MSa/s from the 150 MSa/s DAC is not documented, so the 16 k cap may hold at either rate.
+
+\source{owon2023xds3000}{OWON 2023, XDS3000 specifications}
+XDS3102A: \SI{100}{\mega\hertz} bandwidth, \SI{500}{\mega S\per\second} dual channel, record length 40\,M. The input is \SI{1}{\mega\ohm} parallel to \SI{15}{\pico\farad}, with no internal \SI{50}{\ohm} on this model; hence the external T-piece. Sensitivity 1\,mV/div to 10\,V/div; maximum input \SI{300}{\volt} rms at \SI{1}{\mega\ohm}. The 40 M record would hold a whole burst at \SI{10}{\nano\second}. The program, however, has so far downloaded 760 points per record. Whether it downloads more at long time bases is not known (not stated in the manual).
+
+\subsection{How the group itself drives and reads oscillators}
+
+\source{pollner2026vo}{Pollner et al. 2026, Adv. Electron. Mater. (arXiv 2506.01139)}
+Devices of the examiners' group: \SIrange{30}{60}{\nano\metre} gap, V-shaped Au/Ti electrode, \SI{50}{\nano\metre} VO$_2$ on Al$_2$O$_3$. Self-oscillation for $\RS>\SI{4500}{\ohm}$. The conventional circuit (Fig.~1a) gives \SI{406}{\kilo\hertz} (Fig.~1c). An AWG steps the drive from zero to a DC level, and the drive is applied ``for a finite time, typically achieving $\approx50$ periods of oscillations per measurement'', ``in order to avoid sample degradation'' (Methods: Agilent 33210A AWG, R\&S RTO1024 scope, \SI{1}{\giga\hertz}, \SI{10}{G S\per\second}). Two statements bear directly on Task~5. (i) A high-impedance scope on a \SI{0.25}{\metre} cable severely limits the frequency through reflections (simulated, their Fig.~2a), while ``an impedance-matched \SI{50}{\ohm} input of the oscilloscope would result in shunting of the oscillator circuit, which would completely disable the oscillating operation''. That holds for a scope on the \emph{node} (their Fig.~2b), not for the manual's in-line shunt. (ii) In the in-line scheme (Fig.~2c) ``the impedance-matched oscilloscope measures the current signal transmitted through the oscillator circuit ($I=V_\mathrm{OSC}/\SI{50}{\ohm}$)''; ``as a price, we cannot measure the voltage drop on the VO$_2$ element''. The $V_0\to2V_0$ remark is quoted above. Their simulation parameters ($\RS=\SI{22}{\kilo\ohm}$, $R_\mathrm{OFF}=\SI{28}{\kilo\ohm}$, $R_\mathrm{ON}=\SI{180}{\ohm}$, $V_0=\SI{5}{\volt}$, $\Vset=\SI{2.4}{\volt}$, $\Vreset=\SI{0.45}{\volt}$) are close to R5C5. Trust: high. This is the group's own practice, from which Task~5 is evidently adapted. Note one topology difference: in their Fig.~2c the capacitor bridges the device, so their scope sees $I_\mathrm{dev}+I_C$; in the manual $C$ goes to ground.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/W1/pollner_fig2bc.png}
+\caption{The group's two arrangements. (b) Conventional: \RS, $C$ and device to ground; the scope on the node either sees reflections on its cable (HighZ) or shunts the node (\SI{50}{\ohm}). (c) In-line: the matched \SI{50}{\ohm} scope reads the current that leaves the device. Here $C$ bridges the device, unlike in the manual's Fig.~III.5.1, where $C$ goes to ground and CH1 sees the device current only.\credit{pollner2026vo}{Fig.~2b,c}{CC BY 4.0}}
+\label{W1:fig:pollner}
+\end{figure}
+
+\source{posa2023interplay}{P\'osa et al. 2023, ACS Appl. Nano Mater.}
+Nanogap VO$_2$ devices of the same group, DC switching with a series resistor (\SI{380}{\ohm}). Set at \SI{1.71}{\volt} with an almost constant set current of about \SI{40}{\micro\ampere}. \Vset{} falls linearly with the base temperature. The same characteristic appears in both polarities (checked in G3a/G3c). Relevance: the burst is unipolar, which is fine for a symmetric switch. \Vset{} drift with temperature is the main source of frequency drift on the bench.
+
+\source{schmid2024picosecond}{Schmid et al. 2024, ACS Nano}
+Set by \SI{20}{\pico\second} pulses of at most \SI{1.7}{\volt}, \SI{15}{\pico\second} incubation, a few fJ; the HRS returns within about \SI{600}{\pico\second}. Their amplitudes are incident amplitudes in a \SI{50}{\ohm} line. Across a high-resistance device the voltage is up to about twice that, the same factor of two as above (Chapter~\ref{ch:G3c} check). Relevance: the device itself is far faster than anything in Task~5, so the bench frequency is set by $\RS C$ and the leak, not by the switching.
+
+\subsection{How others read their oscillators}
+
+\source{yi2018biological}{Yi et al. 2018, Nat. Commun. (Supplementary Fig. 3)}
+Pearson--Anson VO$_2$ oscillator with a load resistor $R_L=\SI{10}{\kilo\ohm}$ and $V_\mathrm{dc}=\SI{3}{\volt}$ (crossbar wire resistance \SI{370}{\ohm}). The output voltage is a sawtooth. ``The current flowing through the VO$_2$ device X1 (monitored by an oscilloscope channel with \SI{50}{\ohm} input resistance to ground)'' shows the Mott transitions as surges. Rise and fall times are shorter than the \SI{2}{\nano\second} sample interval. In the neuron circuits the current through $R_{L1}$ was instead read with two \SI{10}{\mega\ohm} probes. Relevance: the same read-out as the manual's (device in series with a \SI{50}{\ohm} scope input), at almost the same \RS.
+
+\source{bohaichuk2019fast}{Bohaichuk et al. 2019, Nano Lett.}
+VO$_2$ and CNT--VO$_2$ oscillators under DC drive (Keithley 4200). The oscillations are read with an Agilent or Tektronix scope ``with \SI{50}{\ohm} input impedance \ldots{} in series with the device, at the bottom electrode side''. The pulse energy they quote (\SI{\approx93}{\femto\joule}, FWHM \SI{\approx14}{\nano\second}, \SI{300}{\nano\metre} device) is the energy ``delivered by the pulse (to a \SI{50}{\ohm} oscilloscope load)''. Their scope resolves about \SI{0.6}{\milli\volt} steps with a few mV of noise. Relevance: the same topology again. Their ``energy per spike'' is the shunt energy, which in our model is \SI{1.3}{\nano\joule} of the \SI{4.4}{\nano\joule} discharged. Quote such numbers with their definition.
+
+\source{maher2024cmos}{Maher et al. 2024, Nat. Commun.}
+Single VO$_2$ crossbar oscillator, $\RS=\SI{50}{\kilo\ohm}$, $C_L=\SI{11.27}{\nano\farad}$ (off chip), $V_{DD}=\SI{5}{\volt}$, measured at \SI{220}{\kelvin}. Networks of up to nine capacitively coupled oscillators reach stable states within 15 to 25 oscillation cycles. We did not find their read-out instrument in the main text. Relevance: a lab-scale benchmark of the same circuit, at kHz frequencies set by a nF capacitor, as in Task~5.
+
+\section{Synthesis: the predicted bench result}\label{W1:synthesis}
+
+\paragraph{Model and assumptions.} The scripts are in the folder \file{simulations/W1/} (simulation, plots, printed output). The circuit is Eq.~\eqref{W1:eq:node} with $E=2V_\mathrm{e}$ during the burst and $R_G=R_\mathrm{sh}=\SI{50}{\ohm}$. The device is the G3c quasi-static model of R5C5, imported unchanged:
+\begin{itemize}
+\item HRS current: a fit to the measured insulating branch.
+\item Set at $V_\mathrm{dev}=\Vset=\SI{2.785}{\volt}$.
+\item LRS: a voltage clamp $V_\mathrm{dev}=V_H+r_\mathrm{on}I$ with $V_H=\SI{0.23}{\volt}$ and $r_\mathrm{on}=\SI{90}{\ohm}$.
+\item Reset when $I<I_\mathrm{hold}=\SI{0.67}{\milli\ampere}$.
+\item Dead time \SI{0.12}{\micro\second} ($t_{50}$ of the supervisor's device 2p2; R5C5's own thermal time was not measured, and its DC heat path is slower than about 5 to \SI{12}{\micro\second}; a slow reset would give about \SI{27}{\kilo\hertz}, Chapters~\ref{ch:C1} and~\ref{ch:S1}).
+\end{itemize}
+Variant: an ohmic LRS of \SI{300}{\ohm}, as in Chapter~\ref{ch:C1}.
+
+Assumed, and not measured:
+\begin{itemize}
+\item the cable capacitance $C_P=\SI{0.1}{\nano\farad}$;
+\item the LRS behaviour at 8--\SI{18}{\milli\ampere} (the myDAQ stopped at \SI{2}{\milli\ampere});
+\item that the DC threshold holds on the \si{\micro\second} scale (Task~4 showed it does not for \SI{333}{\nano\second} pulses, but here the node ramps for \SI{18}{\micro\second});
+\item no thermal memory and no noise. The model has no jitter.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/W1/circuit_task5_manual.png}
+\caption{The Task-5 circuit element by element as in the manual's Fig.~III.5.1 (solid). Grey dashed: what the manual states only in the text (AWG CH2 to OSC CH2 as the trigger reference) and what the figure leaves out (the cable capacitance $C_P$ on node $A$). The \SI{50}{\ohm} ``shunt'' is the termination on the T-piece of the high-impedance CH1 input. The arrows show that the capacitor current $I_C$ returns to ground through $C$, so CH1 measures the device current alone.\owncredit{\file{simulations/W1/circuit_task5_manual.svg}, after~\cite{bme2026neuromorphic}}}
+\label{W1:fig:circuit}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/W1/task5_predicted_trace_wide.png}
+\caption{Predicted CH1 trace for $V_\mathrm{e}=\SI{2.0}{\volt}$ entered ($E=\SI{4}{\volt}$), $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}+C_P$, burst \num{15000} samples (\SI{500}{\micro\second}), sampled at \SI{10}{\nano\second} like the scope. Left: the whole burst, 26 spikes; the heights vary only because a \SI{10}{\nano\second} grid samples a \SI{110}{\nano\second} spike. Right: one spike. It rises in one sample, decays with $(r_\mathrm{on}+\SI{50}{\ohm})C_\mathrm{tot}\approx\SI{150}{\nano\second}$, and drops from \SI{34}{\milli\volt} to the leak when the device resets ($I_\mathrm{hold}\times\SI{50}{\ohm}$). The slide version (\file{task5_predicted_trace.png}) adds the zoom on the \SIrange{0.3}{4.4}{\milli\volt} leak ramp between spikes.\owncredit{\file{simulations/W1/w1_plot_trace.py}}}
+\label{W1:fig:trace}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Predicted Task-5 numbers ($\RS=\SI{10}{\kilo\ohm}$; own model, see assumptions above).}
+\label{W1:tab:pred}
+\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.33\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Quantity & Value & Note \\
+\midrule
+Frequency, $E=\SI{4}{\volt}$ ($V_\mathrm{e}=\SI{2.0}{\volt}$), \SI{1.1}{\nano\farad} & \SI{54}{\kilo\hertz} ($T=\SI{18.6}{\micro\second}$) & \SI{59}{\kilo\hertz} with $C_P=0$ (G3c: 60) \\
+Over the \Vset{} drift 2.67--\SI{2.90}{\volt} & 64--\SI{40}{\kilo\hertz} & \SI{2.90}{\volt} end fragile (Chapter~\ref{ch:G3c} check); cable-free consolidated: \SI{58}{\kilo\hertz}, 45--70 (Chapter~\ref{ch:C1}) \\
+$f$ vs $E$ & 41 (3.8 V), 72 (4.4), 95 (5.0), 127 (6.0) kHz & window $E\approx3.7$--\SI{7.0}{\volt} \\
+$f$ vs $C$ ($E=\SI{4}{\volt}$) & 104 / 54 / \SI{26}{\kilo\hertz} at 0.47 / 1 / \SI{2.2}{\nano\farad} & $f(C+C_P)=$ const. \\
+First spike after the burst edge & \SI{18.9}{\micro\second} & charging from \SI{0}{\volt} \\
+CH1 between spikes & \SIrange{0.3}{4.4}{\milli\volt} & HRS leak, 7--\SI{87}{\micro\ampere} \\
+CH1 spike peak & \SI{0.9}{\volt} (\SI{18}{\milli\ampere}); \SI{0.4}{\volt} (\SI{8}{\milli\ampere}) & clamp LRS; ohmic \SI{300}{\ohm} LRS \\
+Spike FWHM; time in LRS & \SI{110}{\nano\second}; \SI{0.62}{\micro\second} (3.3\,\%) & ohmic: \SI{280}{\nano\second}; 6.3\,\% \\
+Charge per spike $Q$ & \SI{2.9}{\nano\coulomb} & CH1 area $=\SI{50}{\ohm}\,Q=\SI{0.15}{\micro\volt\second}$ \\
+Energy per spike: device / shunt & 3.1 / \SI{1.3}{\nano\joule} & ohmic: 3.9 / \SI{0.65}{\nano\joule}; device per period $\approx\SI{6}{\nano\joule}$ \\
+From the AWG per period & \SI{15}{\nano\joule} (\SI{0.82}{\milli\watt}) & mostly lost in \RS \\
+Entered \SI{4}{\volt} ($E=\SI{8}{\volt}$) & one spike, then CH1 $=\SI{38}{\milli\volt}$ & with $I_\mathrm{hold}=\SI{0.96}{\milli\ampere}$: \SI{190}{\kilo\hertz} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Hand checks.}
+\begin{itemize}
+\item \textbf{Window.} The lower edge is $E>\Vset+(\RS+R_G)I_\mathrm{set}=2.79+10.05\times0.092=\SI{3.71}{\volt}$ (\SI{3.84}{\volt} with loop~1's \SI{2.90}{\volt}). The upper edge is $E<\Vreset+R_\mathrm{sh}I_\mathrm{hold}+(\RS+R_G)I_\mathrm{hold}=0.32+10.05\times0.67=\SI{7.05}{\volt}$. These match the report's 3.7--\SI{7.0}{\volt}; the \SI{50}{\ohm} terms move the edges by $<\SI{0.05}{\volt}$.
+\item \textbf{Spike.} The peak is $(2.79-0.23)/(90+50)=\SI{18.3}{\milli\ampere}$, and the decay time is $\tau=\SI{140}{\ohm}\times\SI{1.1}{\nano\farad}=\SI{154}{\nano\second}$.
+\item \textbf{Charge.} $Q\approx C_\mathrm{tot}\Delta V_A=\SI{1.1}{\nano\farad}\times(2.79-0.32)=\SI{2.7}{\nano\coulomb}$. The model's \SI{2.9}{\nano\coulomb} also contains the source current during the spike.
+\item \textbf{Capacitor energy.} $\tfrac12\SI{1}{\nano\farad}(2.79^2-0.29^2)=\SI{3.85}{\nano\joule}$, and \SI{4.2}{\nano\joule} with $C_P$ and the node voltages.
+\item \textbf{Burst.} One period is $18.6\times30=559$ samples; \num{16384} samples are \SI{546}{\micro\second}, i.e.\ 29 periods.
+\end{itemize}
+
+\paragraph{Reading $f$, duty cycle and energy on the bench.} With $N$ spikes timed to one sample $\delta t$, the mean period has an error of about $\sqrt2\,\delta t/(N-1)$. At \SI{132}{\nano\second} per point and $N=25$ that is \SI{8}{\nano\second} on \SI{18.6}{\micro\second}, i.e.\ 0.04\,\%. The jitter is a standard deviation, and its estimate from $N-1$ intervals has a relative error of $1/\sqrt{2(N-2)}\approx14\,\%$ for $N=29$. A clean jitter figure therefore needs either several bursts or one long burst. Do not include the first interval: it charges from \SI{0}{\volt} and differs from the rest. The duty cycle (time in the LRS, 3--6\,\%) and the spike shape need a short window at \SI{10}{\nano\second} per point around one spike. At \SI{132}{\nano\second} per point the peak is caught or missed by chance. A clipped spike is harmless for timing. The energy per spike cannot be read directly, because the device voltage is not measured (Pollner's ``price''). It can be bounded from CH1: the shunt energy is $\int V_\mathrm{CH1}^2/\SI{50}{\ohm}\,\mathrm{d}t$, and the charge $Q=\int V_\mathrm{CH1}\,\mathrm{d}t/\SI{50}{\ohm}$ gives the swing $Q/C_\mathrm{tot}$ and hence $\tfrac12C_\mathrm{tot}(V_\mathrm{max}^2-V_\mathrm{min}^2)$.
+
+\paragraph{Why the manual limits the number of oscillations.} The manual says only ``to avoid sample degradation''~\cite{bme2026neuromorphic}, and Pollner et al.\ give the same reason for their \num{\approx50} periods~\cite{pollner2026vo}. Our inference, which no source states: each spike pushes \SIrange{8}{18}{\milli\ampere}, 5 to 27 times the largest DC current the device has seen (0.67--\SI{1.7}{\milli\ampere}). It also dumps about \SI{3}{\nano\joule} into the filament during each spike (about \SI{6}{\nano\joule} per period with the leak heating) every \SI{19}{\micro\second}, and \Vset{} already drifted by \SI{0.23}{\volt} over four gentle DC loops. A continuous drive would mean \num{5.4e4} such events per second.
+
+\paragraph{Open points.} The LRS at tens of mA and the program's record length at long time bases are unknown. The sources agree on the read-out (a \SI{50}{\ohm} scope in series with the device: Yi, Bohaichuk, Pollner) and disagree only on where $C$ sits. The 2-fold amplitude factor is consistent across the instrument data, our files and Pollner.
+
+\begin{ourlab}
+\textbf{What we did and what it means.} Task~5 was not measured. The report's design ($\RS=\SI{10}{\kilo\ohm}>\SI{4.3}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0\approx\SI{4}{\volt}$) is right in principle. On the bench, though, it would have needed $V_\mathrm{e}=\SI{2.0}{\volt}$ entered in the program, because the program refers amplitudes to \SI{50}{\ohm} (own check of our CH2 data). Entering \SI{4}{\volt} would most likely have produced one spike and then a device held in the LRS at about \SI{0.76}{\milli\ampere} (CH1 \SI{38}{\milli\volt}), or an oscillation near \SI{190}{\kilo\hertz} if the holding current was nearer its loop-2 value. The same factor two explains Task~4: the \SI{4.5}{\volt} entered pulse put about \SI{9}{\volt} on R5C5.
+
+\textbf{What it would have shown, in five sentences} (to say aloud):
+\begin{enumerate}
+\item ``In the manual's circuit the scope reads the current through the device on a \SI{50}{\ohm} shunt, not the capacitor voltage, so the trace is a train of narrow current spikes on an almost flat baseline.''
+\item ``With \SI{10}{\kilo\ohm} and \SI{1}{\nano\farad}, entering \SI{2}{\volt}, which is \SI{4}{\volt} at the circuit, our device model predicts a spike every \SI{18.6}{\micro\second}, about \SI{55}{\kilo\hertz} with the cable, and about 55 to \SI{60}{\kilo\hertz} without it, \SIrange{45}{70}{\kilo\hertz} over the set-voltage drift we measured; this is a model prediction, nothing was measured.''
+\item ``Each spike is the capacitor discharging through the metallic device: about \SI{3}{\nano\coulomb}, a peak of roughly \SIrange{8}{18}{\milli\ampere}, which is \SIrange{0.4}{0.9}{\volt} on CH1, and about \SI{100}{\nano\second} wide.''
+\item ``Between the spikes CH1 shows only the few-microampere leak of the insulating device, a ramp of up to \SI{4}{\milli\volt}; this is why the frequency is lower than the simple $R_SC$ estimate of the report.''
+\item ``The frequency should scale as $1/(C+C_P)$ and rise with the drive, up to about \SI{150}{\kilo\hertz} near \SI{7}{\volt}, where the device would stay metallic; a burst of at most about 30 periods protects the device, as the group does in its own work.''
+\end{enumerate}
+
+\textbf{Bench checklist} (what to do and what to defend):
+\begin{enumerate}
+\item Connect the BNC cables only after \emph{Init AWG}. Keep AWG CH2 to OSC CH2 (trigger) from Task~4.
+\item Box: $\RS=\SI{10}{\kilo\ohm}$ (rule $\RS>(\Vset-\Vreset)/(I_\mathrm{reset}-I_\mathrm{set})=\SI{4.3}{\kilo\ohm}$, with margin; \SI{4.7}{\kilo\ohm} leaves a window of only \SI{0.3}{\volt}, smaller than the \Vset{} drift). Use $C=\SI{1}{\nano\farad}$ and the short black SMA cables.
+\item Re-measure the DC $I(V)$ first, because \Vset{} changed after Task~3. Recompute the window $E\in[\Vset+\RS I_\mathrm{set},\ \Vreset+\RS I_\mathrm{hold}]$.
+\item Burst: pre-pulse $V_\mathrm{e}=E/2$. Start at $V_\mathrm{e}=$ \SIrange{2.25}{2.5}{\volt} ($E=4.5$--\SI{5}{\volt}, mid-window, \SIrange{72}{95}{\kilo\hertz}). Use a length of \numrange{6000}{15000} samples (0.2--\SI{0.5}{\milli\second}, 10--25 periods). Set the pulse and after-pulse to \SI{0}{\volt}. Get instructor approval before Measure.
+\item Scope: a CH1 range of about \SI{2}{\volt} to see the spikes (step \SI{0.6}{\milli\volt}, so the leak ramp is still visible). A window of at least 5 periods, about \SI{100}{\micro\second}. Then a short window around one spike for its shape.
+\item Read $f$ from the first and last of $N$ peak times (skip the first interval). Duty cycle = spike width$/T$. Charge = area$/\SI{50}{\ohm}$, which should be about $C\,(\Vset-\Vreset)$.
+\item No oscillation: if CH1 is flat at a few mV, $E$ is too low (below \Vset), so raise $V_\mathrm{e}$ by \SI{0.25}{\volt}. If there is one spike and then a flat tens of mV, the device is stuck in the LRS, so lower $V_\mathrm{e}$.
+\item Then measure $f(V_\mathrm{e})$ and $f(C)$ for 0.47, 1 and \SI{2.2}{\nano\farad}. A plot of $1/f$ against $C$ is a line whose intercept on the $C$ axis gives $-C_P$, the cable capacitance.
+\end{enumerate}
+\end{ourlab}
+
+\section{Likely questions}\label{W1:questions}
+
+\QA{What does CH1 measure in Task 5?}{The voltage across the \SI{50}{\ohm} termination in series with the device, so the device current times \SI{50}{\ohm}. The capacitor sits between the $\RS$/device node and ground, so its charging current is not seen. Between spikes CH1 shows the HRS leak (a few mV); each set gives a discharge spike of tenths of a volt~\cite{bme2026neuromorphic}.}
+
+\QA{Why not put the scope on the device node as in the introduction?}{A high-impedance input on a coaxial cable reflects the fast edges and, according to the group's own simulations, severely limits the frequency with \SI{0.25}{\metre} of cable (simulation, no number given in the text). A \SI{50}{\ohm} input on the node would shunt the node and stop the oscillation. In line, the \SI{50}{\ohm} input terminates the cable and reads the current; the price is that the device voltage is not measured~\cite{pollner2026vo}.}
+
+\QA{You planned $V_0=\SI{4}{\volt}$. What would you type into the program?}{\SI{2}{\volt}. The program sets the generator's load to \SI{50}{\ohm}, so the entered value is the voltage into a matched load; into \SI{10}{\kilo\ohm} the circuit sees almost the open-circuit EMF, twice that. Our CH2 reference data confirm it (5.0 entered, \SI{5.05}{\volt} on \SI{50}{\ohm}), and Pollner et al.\ note the $2V_0$~\cite{pollner2026vo,siglent2017sdg1000x}.}
+
+\QA{Does the \SI{50}{\ohm} shunt spoil the oscillator?}{Hardly. It is negligible against the \SI{30}{}--\SI{50}{\kilo\ohm} HRS and adds 11--38\,\% to the LRS. That limits the discharge peak (to about \SI{18}{\milli\ampere} in our model) and lengthens the spike to about \SI{150}{\nano\second} decay. It moves the window edges by less than \SI{0.05}{\volt}, and $f$ by much less than the \Vset{} drift does.}
+
+\QA{How many periods do you need, and why only a burst?}{Five to ten periods give $f$ to well below 1\,\%; 25--30 periods give the jitter to about 14\,\%. The generator's 16\,k-point memory allows at most \SI{546}{\micro\second}, about 29 periods. The burst protects the device: each spike carries several mA, about 10 times its DC currents, and a few nJ. The group uses about 50 periods per run for the same reason~\cite{pollner2026vo,siglent2017sdg1000x}.}
+
+\QA{Your report says 100 kHz, the model says 54 kHz. Which is it?}{The report's formula treats the insulating device as an open circuit; it says so itself. The measured leak (31--\SI{52}{\kilo\ohm}) makes the node charge toward about \SI{3}{\volt} through about \SI{7.5}{\kilo\ohm}, so the period is longer: 54--\SI{59}{\kilo\hertz}, depending on the cable capacitance. The file's consolidated, cable-free value is about 55 to \SI{60}{\kilo\hertz} (\SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the \Vset{} drift, a prediction, not a measurement (Chapter~\ref{ch:C1}). \SI{100}{\kilo\hertz} needs $E\approx\SI{5.2}{\volt}$ or $C\approx\SI{0.5}{\nano\farad}$ (own model, consistent with Chapters~\ref{ch:C1}, \ref{ch:G3a} and \ref{ch:G3c}).}

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "G3a_dc_loop.pdf",
+  "source_key": "own",
+  "figure": "run_dc.py",
+  "licence": "own work",
+  "url": null,
+  "caption": "R(T) fit, measured vs simulated DC loop (variants A, B1, B2), HRS resistance before set"
+ },
+ {
+  "file": "G3a_waveforms.pdf",
+  "source_key": "own",
+  "figure": "run_osc.py",
+  "licence": "own work",
+  "url": null,
+  "caption": "Predicted Task 5 waveforms, RS 10 kOhm, C 1 nF, V0 4 V, tau_th 0.1 and 10 us"
+ },
+ {
+  "file": "G3a_freq_map.pdf",
+  "source_key": "own",
+  "figure": "run_map.py",
+  "licence": "own work",
+  "url": null,
+  "caption": "Oscillation window in (V0, RS) and f vs V0 at 10 kOhm"
+ },
+ {
+  "file": "G3a_freq_vs_C.pdf",
+  "source_key": "own",
+  "figure": "run_osc.py",
+  "licence": "own work",
+  "url": null,
+  "caption": "f vs C with analytic line; f vs stage temperature"
+ }
+]

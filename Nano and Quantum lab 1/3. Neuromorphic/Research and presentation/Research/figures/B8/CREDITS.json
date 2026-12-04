@@ -1,0 +1,26 @@
+[
+ {
+  "file": "posa2023_fig5_rth_pset.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 5",
+  "licence": "CC BY 4.0",
+  "url": "http://real.mtak.hu/166174/1/2023_Posa_VO2-nanogap-interplay_ACS-N.pdf",
+  "caption": "Fitted VO2/Ti boundary resistance, Iset and Pset vs base temperature for a 30 nm VO2 nanogap"
+ },
+ {
+  "file": "zhang2024_fig1_neuristor.png",
+  "source_key": "zhang2024collective",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/s41467-024-51254-4.pdf",
+  "caption": "Thermal neuristor: VO2 relaxation oscillator coupled to neighbours through substrate heat"
+ },
+ {
+  "file": "b8_scaling.png",
+  "source_key": "posa2023interplay",
+  "figure": "own plot (Eq. tau = r^2/(3D); points read from the cited papers and lab data)",
+  "licence": "own plot of published numbers and own measurement",
+  "url": "https://doi.org/10.1021/acsanm.3c00150",
+  "caption": "Spreading thermal resistance vs radius and diffusion time vs reported thermal times"
+ }
+]

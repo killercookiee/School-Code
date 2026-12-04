@@ -1,0 +1,26 @@
+[
+ {
+  "file": "zhou2015_fig3_mott_mechanisms.png",
+  "source_key": "youzhou2015mott",
+  "figure": "Fig. 3",
+  "licence": "(c) IEEE 2015, private study only",
+  "url": "https://zenodo.org/records/895565",
+  "caption": "Mott insulator: U versus hopping t / bandwidth W; bandwidth- and filling-controlled metallisation"
+ },
+ {
+  "file": "koethe2006_fig1_pes.png",
+  "source_key": "koethe2006transfer",
+  "figure": "Fig. 1",
+  "licence": "(c) APS 2006, private study only",
+  "url": "https://jensen.thphys.uni-heidelberg.de/~haverkort/_media/publications/physrevlett_097_116402.pdf",
+  "caption": "Bulk-sensitive valence-band photoemission of VO2 single crystals below and above T_MIT, with cluster-DMFT"
+ },
+ {
+  "file": "own_energy_scales.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Energy ladder of the VO2 transition (log scale): U, gap, Ea of R5C5, kB T_IMT"
+ }
+]

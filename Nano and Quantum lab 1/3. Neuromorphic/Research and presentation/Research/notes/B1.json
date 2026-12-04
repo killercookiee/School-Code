@@ -1,0 +1,271 @@
+{
+ "id": "B1",
+ "title": "The insulator-metal transition of VO2: the physics",
+ "summary": "Bulk VO2 switches at 340 K by a first-order transition from a rutile metal to a monoclinic M1 insulator of tilted V-V pairs (2.62/3.18 A versus 2.85 A), with a charge gap of 0.5-0.7 eV and a latent heat of 5.0+-0.8 kJ/mol. The mechanism is neither a pure Peierls nor a pure Mott transition: cluster DMFT (U = 4 eV) opens the ~0.6 eV gap only with correlations and dimerisation together (correlation-assisted Peierls), and the 2021 Pouget review concludes that the non-interacting Peierls picture is insufficient. Open questions remain on the phonon versus electron share of the entropy and on monoclinic metallic states (photoinduced, interface-induced). In films the transition is percolative (metallic puddles nucleate at 342.4 K, complete at 360 K), giving 2-4 orders of resistance change with a few kelvin hysteresis, while a 30 nm nanogap sees only a few grains and shows steps. Our R5C5 insulating branch has Ea = 0.25 eV (fit 30-50 C) to 0.29 eV (two points), matching 256 meV for films and the 565 meV (=2Ea) gap of the group's own nanogap device; our T_IMT is ~7 K low (loop centre 5.6-8.5 K below the 65-68 C of crystals, about 3 K below the group's published nanogap device; absolute scale uncertain by about +-2 K), consistent with oxygen deficiency or strain.",
+ "key_numbers": [
+  {
+   "quantity": "bulk T_MI",
+   "value": "340 K",
+   "source_key": "pouget2021basic",
+   "where_in_source": "abstract, Sec. 1"
+  },
+  {
+   "quantity": "V-V distances R / M1",
+   "value": "2.85 A uniform / 2.62 A pairs, 3.18 A between",
+   "source_key": "pouget2021basic",
+   "where_in_source": "Sec. 2.1-2.2, pp. 42-45"
+  },
+  {
+   "quantity": "charge gap M1",
+   "value": "~0.7 eV; lowest charge excitation 0.68 eV",
+   "source_key": "pouget2021basic",
+   "where_in_source": "p. 41, p. 78"
+  },
+  {
+   "quantity": "optical gap films",
+   "value": "~4000 cm^-1 (~0.5 eV)",
+   "source_key": "qazilbash2007mott",
+   "where_in_source": "arXiv p. 3"
+  },
+  {
+   "quantity": "puddle onset / completion",
+   "value": "342.4 K / 360 K",
+   "source_key": "qazilbash2007mott",
+   "where_in_source": "Fig. 2 and text p. 4-5"
+  },
+  {
+   "quantity": "DMFT gap with U=4 eV, J=0.68 eV",
+   "value": "~0.6 eV",
+   "source_key": "biermann2005dynamical",
+   "where_in_source": "arXiv p. 3"
+  },
+  {
+   "quantity": "latent heat",
+   "value": "5.0+-0.8 kJ/mol (1200+-200 cal/mol)",
+   "source_key": "liu2018recent",
+   "where_in_source": "Sec. on phase diagram, Eq. (1)"
+  },
+  {
+   "quantity": "transition entropy",
+   "value": "1.5 kB per VO2",
+   "source_key": "pouget2021basic",
+   "where_in_source": "Sec. 7.3"
+  },
+  {
+   "quantity": "film activation energy",
+   "value": "256+-4 meV (rho ~ exp(dE/kT)); rho 3.4 -> 2.6e-3 Ohm cm; hysteresis 336-342 K",
+   "source_key": "peterseim2016optical",
+   "where_in_source": "arXiv p. 1-2, Fig. 1"
+  },
+  {
+   "quantity": "nanogap device R(T)",
+   "value": "Tc 66.22 C heating, hysteresis 7.2 C, ratio >600, Egap 565 meV",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p. B-C, Fig. 1e"
+  },
+  {
+   "quantity": "single-crystalline film resistance change",
+   "value": "3-5 orders",
+   "source_key": "shao2018recent",
+   "where_in_source": "p. 584"
+  },
+  {
+   "quantity": "our Ea (own analysis)",
+   "value": "0.292 eV two-point; 0.252+-0.001 eV fit 30-50 C",
+   "source_key": "own",
+   "where_in_source": "Research/analysis/B1_arrhenius.py"
+  }
+ ],
+ "sources": [
+  {
+   "key": "pouget2021basic",
+   "doi": "10.5802/crphys.74",
+   "title": "Basic aspects of the metal-insulator transition in vanadium dioxide VO2: a critical review",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The reference review: structures, phase diagram, gap, entropy, mechanism."
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2 phase change memory devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Examiners' devices: R(T), 565 meV, Tc 66.2 C, hysteresis 7.2 C."
+  },
+  {
+   "key": "qazilbash2007mott",
+   "doi": "10.1126/science.1150124",
+   "title": "Mott transition in VO2 revealed by infrared spectroscopy and nano-imaging",
+   "year": 2007,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Metallic puddles, percolation, divergent mass."
+  },
+  {
+   "key": "biermann2005dynamical",
+   "doi": "10.1103/PhysRevLett.94.026404",
+   "title": "Dynamical singlets and correlation-assisted Peierls transition in VO2",
+   "year": 2005,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Cluster DMFT: correlation-assisted Peierls, 0.6 eV gap."
+  },
+  {
+   "key": "peterseim2016optical",
+   "doi": "10.1063/1.4961406",
+   "title": "Optical properties of VO2 films at the phase transition",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Film activation energy 256 meV, hysteresis 6 K."
+  },
+  {
+   "key": "liu2018recent",
+   "doi": "10.1016/j.mattod.2018.03.029",
+   "title": "Recent progresses on physics and applications of vanadium dioxide",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Latent heat, stoichiometry and grain-size effects on Tc and hysteresis."
+  },
+  {
+   "key": "shao2018recent",
+   "doi": "10.1038/s41427-018-0061-2",
+   "title": "Recent progress in the phase-transition mechanism and modulation of vanadium dioxide materials",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Overview: 3-5 orders, 0.6 eV optical gap."
+  },
+  {
+   "key": "zylbersztejn1975metal",
+   "doi": "10.1103/PhysRevB.11.4383",
+   "title": "Metal-insulator transition in vanadium dioxide",
+   "year": 1975,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Mott side: Hubbard U essential; m ~ 60 m0 carriers (abstract)."
+  },
+  {
+   "key": "wentzcovitch1994vo",
+   "doi": "10.1103/PhysRevLett.72.3389",
+   "title": "VO2: Peierls or Mott-Hubbard? A view from band theory",
+   "year": 1994,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "LDA gets the structure, almost opens the gap (abstract)."
+  },
+  {
+   "key": "budai2014metallization",
+   "doi": "10.1038/nature13865",
+   "title": "Metallization of vanadium dioxide driven by large phonon entropy",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Anharmonic phonons dominate the transition entropy (abstract)."
+  },
+  {
+   "key": "morrison2014photoinduced",
+   "doi": "10.1126/science.1253779",
+   "title": "A photoinduced metal-like phase of monoclinic VO2 revealed by ultrafast electron diffraction",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Monoclinic metal after fs pumping; thresholds ~2 and ~9 mJ/cm2; contested."
+  },
+  {
+   "key": "wall2018ultrafast",
+   "doi": "10.1126/science.aau3873",
+   "title": "Ultrafast disordering of vanadium dimers in photoexcited VO2",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Photoinduced transition is disorder-driven (abstract)."
+  },
+  {
+   "key": "lee2018isostructural",
+   "doi": "10.1126/science.aam9189",
+   "title": "Isostructural metal-insulator transition in VO2",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Purely electronic MIT at an interface (abstract)."
+  },
+  {
+   "key": "morin1959oxides",
+   "doi": "10.1103/PhysRevLett.3.34",
+   "title": "Oxides which show a metal-to-insulator transition at the Neel temperature",
+   "year": 1959,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Discovery paper; text not accessible, cited only for priority."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B1/pouget2021_fig2_M1.png",
+   "caption": "M1 structure with tilted V-V pairs (private study only) -- redraw for slides (licence)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/B1/posa2023_fig1e_RT.png",
+   "caption": "R(T) of the group's nanogap device, CC BY",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B1/qazilbash2007_fig2_puddles.png",
+   "caption": "Near-field images of percolating metallic puddles (private study only) -- redraw for slides (licence)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/B1/pouget2021_fig6_phasediagram.png",
+   "caption": "Schematic phase diagram: doping, stoichiometry, strain shift T_MI, CC BY",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/B1/B1_arrhenius_r5c5.png",
+   "caption": "Own Arrhenius plot of R5C5: Ea 0.25 eV fit, 0.29 eV two points",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide: R (rutile metal, uniform V chains) vs M1 (tilted V-V pairs), gap 0.6-0.7 eV, 340 K, first order.",
+  "Peierls vs Mott in one line each, then 'correlation-assisted Peierls' (Biermann 2005, U = 4 eV).",
+  "Our R(T) next to Posa 2023 R(T): 60.7 C vs 66.2 C, hysteresis 2.7 vs 7.2 C, ratio ~900 vs >600.",
+  "Arrhenius inset: Ea = 0.25-0.29 eV, 2Ea ~ optical gap; matches 256 meV films and 565 meV (=2Ea) of the group.",
+  "Percolation picture (Qazilbash puddles) explains steps in a 30 nm gap."
+ ],
+ "exam_questions": [
+  {
+   "q": "Mott or Peierls?",
+   "a": "Both: correlation-assisted Peierls; LDA cannot open the gap, cluster DMFT with dimerisation gives 0.6 eV."
+  },
+  {
+   "q": "Why 60 C and not 68 C?",
+   "a": "Bulk is 340 K = 67 C; oxygen deficiency and strain lower it in films; a sensor that lags the chip narrows the measured loop (about 0.17 K per second of lag) and hardly moves its centre, so it cannot shift it by 7 K; against the 65-68 C of crystals the loop centre is 5.6-8.5 K low (absolute scale uncertain by about +-2 K: quote 61 +- 1 / 58 +- 1 C)."
+  },
+  {
+   "q": "What is your activation energy and what does it mean?",
+   "a": "0.25-0.29 eV; 2Ea ~ 0.5-0.58 eV ~ optical gap, near-intrinsic conduction; agrees with 256 meV films and 565 meV (=2Ea) nanogap."
+  },
+  {
+   "q": "Why steps instead of a smooth R(T) in nanodevices?",
+   "a": "Percolation of domains; a 30 nm gap samples one or a few grains."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Morin 1959 numbers not obtained (paywalled); the '68 C' of the manual vs 340 K = 66.85 C in reviews.",
+  "Posa et al. quote 'band gap' 565 meV without stating the Arrhenius convention; from the inset slope it is 2Ea (our reading).",
+  "Entropy split: phonon 68% (Budai-type) vs electronic 65% (Seebeck) sum to >100%; unsettled.",
+  "Morrison 2014 monoclinic metal contested by later work (not read).",
+  "Shao 2018 contains unsourced historical claims (1949 Mott prediction).",
+  "Our fit window changes Ea from 0.244 to 0.275 eV: premonitory metallic regions bias windows near the transition.",
+  "Our hysteresis 2.7 C vs 7.2 C (Posa) unexplained; Liu: defects narrow hysteresis in crystals, not in clamped films.",
+  "Sensor beside chip: dynamic lag excluded for the centre shift (rates 5.3/4.8 C/min), static offset not excluded.",
+  "Posa 2023 devices use Ti/Au electrodes (thermally oxidised V in their case), ours Pt (60 nm) on Ti (5 nm) per the manual's Fig. I.3.1b: sister devices, not identical; how our film was made is not stated in the manual.",
+  "Delbono et al. arXiv:2610.26367 (2026, latent heat as thermal inertia) read as abstract but not cited: arXiv metadata service failed."
+ ]
+}

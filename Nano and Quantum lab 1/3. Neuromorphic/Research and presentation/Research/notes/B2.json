@@ -1,0 +1,352 @@
+{
+ "id": "B2",
+ "title": "What sets and shifts the transition temperature and its hysteresis",
+ "summary": "The reference itself is disputed: the conventional bulk value is 340-341 K (66.9-67.9 C; Cao 2009, Pouget 2021), while two direct measurements on stress-free single-crystal nanobeams, by two methods of one group, give 65.0 +- 0.1 C (Park 2013, triple point) and 65.7 +- 0.2 C (Wei 2009, Euler-buckling intercept); our loop midpoint of 59.4 C is 5.6-6.3 C below the nanobeam values and 8.5 C below 341 K; with the full budget of X2 quote 61 +- 1 C / 58 +- 1 C for reproducibility, the absolute scale has about 2 K more. The group's own air-oxidised vanadium films switch at 55-57 C (heating) and 43-45 C (cooling), and a 30 nm nanogap device on such a film gave 66.22 / about 59.0 C, so our 60.7 / 58.1 C is normal for that film type only if our chip carries it: the deposition route and date of chip VO2_Sp_150804_chip4 are undocumented and must be asked of the supervisor (its stack, Pt 60 nm / Ti 5 nm on 50 nm VO2 on SiO2, is in the manual's Fig. I.3.1b). Strain (12 K/GPa along c, 300-369 K on TiO2) and doping (about -24 C per at.% W, Ge up to about 95 C) move T_IMT by tens of kelvin, oxygen vacancies (-8 C in a similar oxidation process) and fine, defect-rich grains lower T_IMT and narrow the loop (4 C in Kepic 2026), whereas isolated clean particles give wide loops (up to 50 K). Our own estimates: readout self-heating lowers the apparent T_IMT by about 1 C, the two-wire lead error reads warm, but a static offset of the sensor beside the chip is not excluded (a sensor showing 86 % of the true rise above 24.9 C explains the whole gap to 65 C). Task 2 raw data show the device spread: four devices of 83-91 kOhm never switched up to 4 V drive, where they dissipated only 0.173-0.198 mW, 67-76 % of the 0.26 mW that set R5C5, consistent with (not proof of) a power threshold.",
+ "key_numbers": [
+  {
+   "quantity": "equilibrium (zero-stress) transition temperature of single-crystal VO2, = M1-M2-R triple point",
+   "value": "65.0 +- 0.1 C",
+   "source_key": "park2013measurement",
+   "where_in_source": "abstract (arXiv 1308.4741 p.1)"
+  },
+  {
+   "quantity": "bulk VO2 transition temperature quoted by the group",
+   "value": "68 +- 6 C",
+   "source_key": "posa2021rational",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "air-oxidised V film T_c heating / cooling (four films)",
+   "value": "55-57 C / 43-45 C; hysteresis 10-13 C; contrast 44-68",
+   "source_key": "posa2021rational",
+   "where_in_source": "Sec. 3.1, Fig. 1a, p.3-4"
+  },
+  {
+   "quantity": "group's film recipe",
+   "value": "104 nm V on SiO2/Si, air oxidation 400 C, 3.0-3.5 h; PT1000 on wafer (R(T) ramp rate not stated; 7 C/min is the ellipsometry run)",
+   "source_key": "posa2021rational",
+   "where_in_source": "Sec. 2, p.2-3"
+  },
+  {
+   "quantity": "nanogap device T_c heating / cooling",
+   "value": "66.22 C / 7.2 C lower (about 59.0 C); contrast > 600 (30-100 C)",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.3, Fig. 1e"
+  },
+  {
+   "quantity": "nanogap device film",
+   "value": "100 nm V, 400 C 4.5 h at 0.1 mbar air; 30-50 nm VO2 on ~180 nm V2O5; V2O5 bottom layer grains ~200 nm; Au/Ti electrodes, 30 nm gap",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.2-3 and Methods 4.1"
+  },
+  {
+   "quantity": "T_MI of epitaxial films on TiO2(001) / (110) vs crystal",
+   "value": "300 K / 369 K vs 341 K",
+   "source_key": "muraoka2002metal",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "strain-tuned T_MIT range with RuO2 buffer",
+   "value": "about 285 to 345 K",
+   "source_key": "aetukuri2013control",
+   "where_in_source": "abstract, Fig. 1f"
+  },
+  {
+   "quantity": "uniaxial c-axis Clausius-Clapeyron coefficient",
+   "value": "about 1.2 K/kbar (12 K/GPa)",
+   "source_key": "cao2009strain",
+   "where_in_source": "Eq. 1 and text, arXiv p.3"
+  },
+  {
+   "quantity": "W doping effect",
+   "value": "-18.4 C/at.% nanobelts, about -24 C/at.% polycrystalline films, -25 to -26 C/at.% powders",
+   "source_key": "shao2018recent",
+   "where_in_source": "Doping section, near Fig. 9"
+  },
+  {
+   "quantity": "Ge doping",
+   "value": "T_IMT raised to about 95 C, hysteresis and contrast decrease",
+   "source_key": "krammer2017elevated",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "oxygen vacancies from low-pressure anneal of oxidised V",
+   "value": "T_c 8 C lower (200 vs 450 Pa); V3+:V4+ 0.86 -> 0.98",
+   "source_key": "chu2022fabrication",
+   "where_in_source": "abstract and discussion"
+  },
+  {
+   "quantity": "hysteresis width vs annealing (30 nm films)",
+   "value": "4 C at 500 C anneal (IMT < 60 C), 10 / 13 C at 550 / 600 C, ~50 C after dewetting",
+   "source_key": "kepic2026controlled",
+   "where_in_source": "p.5, Fig. 1d"
+  },
+  {
+   "quantity": "hysteresis of embedded VO2 nanoparticles",
+   "value": "up to 50 K (1-10 K in most VO2 samples)",
+   "source_key": "lopez2002size",
+   "where_in_source": "p.1-2, Fig. 6"
+  },
+  {
+   "quantity": "own estimate: readout self-heating at 1 kOhm crossing",
+   "value": "P = 8.9 uW; R_th 71-133 K/mW (133 = hot-spot value a purely thermal set would need, first-loop 0.27 mW; measured mean heating 60 +- 6 K/mW, G2a); dT = 0.6-1.2 K",
+   "source_key": "own",
+   "where_in_source": "chapter B2, ourlab box"
+  },
+  {
+   "quantity": "own estimate: two-wire PT-1000 error",
+   "value": "+0.26 C per ohm of lead (reads warm)",
+   "source_key": "own",
+   "where_in_source": "chapter B2, ourlab box"
+  },
+  {
+   "quantity": "own: ramp rate near transition",
+   "value": "6.0 C/min heating, 3.5 C/min cooling",
+   "source_key": "own",
+   "where_in_source": "fit to task_3_r5c5_RT.txt, 50-65 C"
+  },
+  {
+   "quantity": "zero-stress T_c of a suspended single-crystal nanobeam (Euler-buckling intercept, one beam, H = 180 nm; same group as Park 2013)",
+   "value": "65.7 +- 0.2 C",
+   "source_key": "wei2009new",
+   "where_in_source": "arXiv 0904.0596 p.3, Eq. 3, Fig. 1f"
+  },
+  {
+   "quantity": "bulk T_MI quoted by review; triple point of unstrained VO2 (from Park 2013)",
+   "value": "340 K (66.9 C); 338 K",
+   "source_key": "pouget2021basic",
+   "where_in_source": "abstract p.1; Sec. 3.2.1 p.18"
+  },
+  {
+   "quantity": "Park vs Wei difference",
+   "value": "0.7 C, about 3x combined error sqrt(0.1^2+0.2^2)=0.22 C",
+   "source_key": "park2013measurement; wei2009new",
+   "where_in_source": "computed"
+  },
+  {
+   "quantity": "static sensor under-reading needed to explain gap (midpoint rise 59.4-24.9=34.5 K)",
+   "value": "34.5/40.1 = 86 % of true rise for 65.0 C; 34.5/43.1 = 80 % for 68 C",
+   "source_key": "own",
+   "where_in_source": "computed from lab R(T), 12 Nov 2026"
+  },
+  {
+   "quantity": "Task 2 low-V resistance (I(V) slope, V_drive <= 1 V; 0.5 V for R5C5)",
+   "value": "R1C1 82.8, R1C2 86.7, R1C3 87.2, R3C2 91.2, R5C5 52.3 kOhm",
+   "source_key": "own",
+   "where_in_source": "task_2_switch_sweep_*.txt, figures/B2/iv_overlay.py"
+  },
+  {
+   "quantity": "power of non-switching devices at V_drive = 4 V",
+   "value": "0.173-0.198 mW (V_bias 3.89-3.91 V, I 44.2-50.8 uA) = 67-76 % of R5C5 set power 0.26 mW",
+   "source_key": "own",
+   "where_in_source": "task_2_switch_sweep_*.txt, figures/B2/iv_overlay.py"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2021rational",
+   "doi": "10.3390/nano11010212",
+   "title": "A Rational Fabrication Method for Low Switching-Temperature VO2",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The group's air-oxidised V films: T_c 56/43 C, hysteresis 10-13 C, recipe 400 C 3 h."
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Nanogap device R(T) 66.22 / ~59.0 C; few grains in the gap; T_c shifts lower after cycling."
+  },
+  {
+   "key": "park2013measurement",
+   "doi": "10.1038/nature12425",
+   "title": "Measurement of a solid-state triple point at the metal-insulator transition in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Zero-stress equilibrium T_c = 65.0 +- 0.1 C = triple point."
+  },
+  {
+   "key": "muraoka2002metal",
+   "doi": "10.1063/1.1446215",
+   "title": "Metal-insulator transition of VO2 thin films grown on TiO2 (001) and (110) substrates",
+   "year": 2002,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "c-axis rule: 300 K on TiO2(001), 369 K on (110), 341 K crystal."
+  },
+  {
+   "key": "aetukuri2013control",
+   "doi": "10.1038/nphys2733",
+   "title": "Control of the metal-insulator transition in vanadium dioxide by modifying orbital occupancy",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Strain tunes T_MIT 285-345 K; set by metallic-state orbital occupancy."
+  },
+  {
+   "key": "cao2009strain",
+   "doi": "10.1038/nnano.2009.266",
+   "title": "Strain engineering and one-dimensional organization of metal-insulator domains in single-crystal vanadium dioxide beams",
+   "year": 2009,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "dT_c/dsigma ~ 1.2 K/kbar along c; ~1.9% compression gives M-I coexistence at RT."
+  },
+  {
+   "key": "shao2018recent",
+   "doi": "10.1038/s41427-018-0061-2",
+   "title": "Recent progress in the phase-transition mechanism and modulation of vanadium dioxide materials",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Review: W ~-24 C/at.% in films; Cr, Ga, Al raise T_c; gating via vacancies."
+  },
+  {
+   "key": "krammer2017elevated",
+   "doi": "10.1063/1.4995965",
+   "title": "Elevated transition temperature in Ge doped VO2 thin films",
+   "year": 2017,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Ge doping raises T_IMT to ~95 C, narrows hysteresis."
+  },
+  {
+   "key": "jeong2013suppression",
+   "doi": "10.1126/science.1230512",
+   "title": "Suppression of Metal-Insulator Transition in VO2 by Electric Field-Induced Oxygen Vacancy Formation",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Field-induced oxygen vacancies keep VO2 metallic below 5 K."
+  },
+  {
+   "key": "chu2022fabrication",
+   "doi": "10.3390/ma15092990",
+   "title": "Fabrication and Optical Characterization of VO2-Based Thin Films Deposited on Practical Float Glass by Magnetron Sputtering and Professional Annealing",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Oxidised V at 400 C: low-pressure anneal adds oxygen vacancies (XPS), T_c 8 C lower."
+  },
+  {
+   "key": "kepic2026controlled",
+   "doi": "10.1021/acsanm.6c01791",
+   "title": "Controlled dewetting and phase transition hysteresis of VO2 nanostructures",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Defect-rich fine-grained film: 4 C loop, IMT < 60 C; isolated particles 50 C."
+  },
+  {
+   "key": "lopez2002size",
+   "doi": "10.1103/PhysRevB.65.224113",
+   "title": "Size effects in the structural phase transition of VO2 nanoparticles",
+   "year": 2002,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Isolated particles: hysteresis up to 50 K, heterogeneous nucleation statistics."
+  },
+  {
+   "key": "wei2009new",
+   "doi": "10.1038/nnano.2009.141",
+   "title": "New aspects of the metal-insulator transition in single-domain vanadium dioxide nanobeams",
+   "year": 2009,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Suspended nanobeams; buckling-temperature intercept gives zero-stress Tc = 65.7 +- 0.2 C (second method, same group as Park 2013)"
+  },
+  {
+   "key": "pouget2021basic",
+   "doi": "10.5802/crphys.74",
+   "title": "Basic aspects of the metal-insulator transition in vanadium dioxide VO2: a critical review",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Review: T_MI = 340 K; adopts Park's triple point at 338 K for unstrained VO2"
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Same group, nanogaps on oxidised V (40 nm VO2 on 180 nm V2O5) with 10 nm Ti / 50 nm Pt contacts: the group has published Pt/Ti nanogaps too."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B2/own_rt_vs_literature.png",
+   "caption": "Our R(T) with reference temperatures (68, 65.0, Posa 2023 66.2/59.0) and a comparison of loops and single values from the literature.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B2/posa2023_fig1.png",
+   "caption": "The group's nanogap device: process, SEM, EELS, R(T) 66.2/59 C, unipolar I(V). CC BY 4.0.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B2/posa2021_fig1.png",
+   "caption": "Air-oxidised V film R(T) (56/43 C) and the narrow oxidation window. CC BY 4.0.",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/B2/kepic2026_fig1.png",
+   "caption": "Hysteresis width vs annealing: 4 C for fine-grained film, ~50 C for dewetted particles. CC BY 4.0.",
+   "slide_worthy": true
+  },
+  {
+   "file": "own_task2_iv_overlay.png",
+   "caption": "Task 2 I(V) of the five devices, linear and log: only R5C5 switches; the four 83-91 kOhm devices reach only 0.17-0.20 mW at 4 V",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'Why 60 C and not 68 C?': our R(T) with vertical lines at 68, 65.0 and the group's 66.2/59.0; three bullets (film chemistry, few grains in gap, ~1 C self-heating; thermometer errors have the wrong sign).",
+  "Backup slide with the comparison table: strain (300-369 K), W (-24 C/at.%), vacancies (-8 C), Ge (95 C), oxidised-V films (43-57 C).",
+  "Backup slide on the narrow loop: nucleation sites; Kepic 2026 Fig. 1d (4 C vs 50 C) vs Lopez 2002 particles."
+ ],
+ "exam_questions": [
+  {
+   "q": "Why is your T_IMT 60 C rather than 68 C?",
+   "a": "Crystals switch at 341 K, the stress-free equilibrium is 65.0 C. The group's published air-oxidised V films switch at 43-57 C (stoichiometry, grains, maybe stress); the gap samples few grains; readout self-heating ~1 C."
+  },
+  {
+   "q": "Could the two-wire PT-1000 explain it?",
+   "a": "No: lead resistance makes it read warm by 0.26 C per ohm; a 8.6 C low reading would need -33 ohm."
+  },
+  {
+   "q": "Why is your hysteresis so narrow?",
+   "a": "Many nucleation sites in a fine-grained, defect-rich film (4 C loops reported); isolated clean particles give up to 50 K. Lag uncertainty ~0.16 C per second of lag (a sensor that lags the chip narrows the measured loop)."
+  },
+  {
+   "q": "How much strain or W would explain the shift?",
+   "a": "About 0.5-0.7 GPa c-axis compression (12 K/GPa) or about 0.36 at.% W-equivalent (24 C/at.%)."
+  },
+  {
+   "q": "What measurement would decide?",
+   "a": "Two ramp rates, lower drive voltage, several devices plus reference chip in the same holder, 4-wire PT-1000 check, Raman/XPS of the film."
+  },
+  {
+   "q": "Is your chip made like the devices in the group's papers?",
+   "a": "Unknown; published devices are evaporated, air-oxidised V with Ti/Au; the manual's Fig. I.3.1b shows Pt/Ti on VO2 over SiO2 but no film recipe, and the chip name may indicate sputtering in 2015. The comparison holds only if the film is the same; ask the supervisor."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Reference value: crystals 341 K = 67.9 C (Muraoka, Cao), group quotes 68 +- 6 C, but Park 2013 measures 65.0 +- 0.1 C zero-stress equilibrium; stated as a disagreement, not resolved.",
+  "Grain size and loop width: smaller grains give narrower loops in continuous films (Kepic 2026) but wider loops for isolated particles (Lopez 2002); resolved by counting nucleation sites.",
+  "The exact film recipe of chip VO2_Sp_150804_chip4 (thermal oxidation vs sputtering) is not published; its Pt/Ti electrodes are in the manual's Fig. I.3.1b, while Posa 2023 devices use Au/Ti. Ask the supervisor.",
+  "Self-heating estimate relies on R_th from the Task 2 set power, which assumes a thermal set; if field-assisted, R_th is lower (0.6 instead of 1.2 K).",
+  "The lab report's statement that self-heating is negligible (10 uW) is too strong: ~1 C.",
+  "Chu 2022 W-doping Tc values (by-area W target) looked inconsistent in the fetched text and were not used.",
+  "Reference T_IMT: 65.0-65.7 C from stress-free nanobeams (Park 2013, Wei 2009; both Cobden group) vs the conventional 340-341 K (Cao 2009 intro, Pouget 2021); no third independent zero-stress measurement found.",
+  "Chip identity: deposition route (the 'Sp' in VO2_Sp_150804 may mean sputtered), date (150804 may be 4 Aug 2015) undocumented (the stack itself, Pt/Ti on 50 nm VO2 on SiO2, is in the manual's Fig. I.3.1b; Ti/Au in Posa 2023): ask the supervisor; the 'our value is normal' conclusion is conditional on it.",
+  "A static offset of the PT-1000 beside the chip is not excluded (checked at room temperature only).",
+  "Verifier: the four non-switching Task 2 devices lost only 3-7 % of their resistance at 4 V drive against 41 % for R5C5 at similar power, so the 67-76 % power ratio overstates how close they came to switching (G2a: 1.2-2.8 K heating)."
+ ]
+}

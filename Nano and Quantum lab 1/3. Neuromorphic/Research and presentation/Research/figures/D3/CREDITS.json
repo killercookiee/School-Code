@@ -1,0 +1,18 @@
+[
+ {
+  "file": "csontos_fig2_ps_pulses.png",
+  "source_key": "csontos2023picosecond",
+  "figure": "Fig. 2 (arXiv:2209.06732 version)",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2209.06732",
+  "caption": "Ta2O5 memristor set/reset with 20-500 ps pulses, read by transmission"
+ },
+ {
+  "file": "torok_fig1_ta2o5_filament.png",
+  "source_key": "torok2023quantum",
+  "figure": "Fig. 1 (arXiv:2302.03214 version)",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2302.03214",
+  "caption": "Ta2O5 STM point-contact RS device, I(V) and multilevel conductance in G0 units"
+ }
+]

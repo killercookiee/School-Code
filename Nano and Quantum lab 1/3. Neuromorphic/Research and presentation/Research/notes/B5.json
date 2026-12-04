@@ -1,0 +1,292 @@
+{
+ "id": "B5",
+ "title": "Making VO2 devices: fabrication, variability, endurance and ageing",
+ "summary": "VO2 is an intermediate vanadium oxide between the Magneli (V_nO_2n-1, below VO2) and Wadsley (V_nO_2n+1, above VO2) phases with V2O5 as the stable end point, so every growth route has a narrow window; the group's route (air oxidation of evaporated V near 400 C for 3.0-3.5 h) yields a 30-50 nm VO2 skin on ~180 nm V2O5 with 100-200 nm grains. Planar and crossbar VO2 devices need no electroforming (Yi 2018: 98-100 % yield, 7-13 % device-to-device CV), while forming is used only when the starting film is not VO2. Cycle-to-cycle threshold scatter grows when the grains are comparable to the device (Bidoul 2024: CV 0.21 % with 32 nm grains vs 1.75-1.91 % and bimodal with 210 nm grains); a 30 nm gap on 100-200 nm grains is the extreme one-grain case (if our film follows the group's route: the manual gives Pt 60 nm on Ti 5 nm electrodes, ~30 nm gap, 50 nm VO2 on SiO2, but not how the film was made). Endurance claims range from 1e4-1e5 (group, DC, test-limited) through 2.66e7 (Yi), 1.6e7 voltage-mode failure vs >2.6e8 current-mode (Crunteanu 2010) to >1e9 and >1e10 (abstracts); failure comes from heat accumulation, thermal-cycling microstructure changes (Mani 2007) and humid oxidation to V2O5 (Chang 2019). For our chip: the +32 % resistance rise after heating (54.3 -> 71.5 kOhm) was probably still about half there 70-80 min later (long pulsed readouts 60-67 kOhm after the needles were re-landed; the 51 kOhm short pre-pulse sits on an edge overshoot; likely, not proven), bulk air oxidation in minutes at 64 C is negligible by Arrhenius, and the rise scaled with the film resistance, which points to the film path rather than an added contact resistance; the cause is not identified; the falling V_set at constant I_set looks like conditioning; the four silent devices heated 4-10x less per mW than R5C5, so they are not just slightly under-driven.",
+ "key_numbers": [
+  {
+   "quantity": "Oxidation window of evaporated V in air",
+   "value": "400 C, 3.0-3.5 h; resistance ratio 44-68; Tc 55-57 C heating / 43-45 C cooling",
+   "source_key": "posa2021rational",
+   "where_in_source": "abstract, Sec. 3.1, Fig. 1"
+  },
+  {
+   "quantity": "Device film stack of the group",
+   "value": "100 nm V oxidised 400 C 4.5 h at 0.1 mbar air -> 180+-10 nm V2O5 (grains ~200 nm) under 30-50 nm VO2",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Sec. 2, Methods 4.1, Fig. 1"
+  },
+  {
+   "quantity": "Group nanogap endurance",
+   "value": "1e4-1e5 cycles, no SEM-visible damage",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p. C"
+  },
+  {
+   "quantity": "Cycle-to-cycle variation, Ti/Pt 40 nm-gap VO2 devices",
+   "value": "V_set 1 %, V_reset 2 %; oscillator frequency shift ~3 % in endurance run",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "Discussion before Conclusions; Methods"
+  },
+  {
+   "quantity": "Yield and device-to-device CV, electroforming-free crossbars",
+   "value": "98-100 % of 576 devices; CV 7-13 %; V_th 0.4-1.3 V; >2.66e7 pulsed cycles",
+   "source_key": "yi2018biological",
+   "where_in_source": "main text p. 2 and Methods"
+  },
+  {
+   "quantity": "Cycle-to-cycle CV vs grain size (L=600 nm)",
+   "value": "0.21 % (32 nm grains) vs 1.75 % and 1.91 % bimodal (210 nm grains); drift ~0.001 %/cycle",
+   "source_key": "bidoul2024tuning",
+   "where_in_source": "Fig. 3, Fig. 4, p. 6203-6204"
+  },
+  {
+   "quantity": "Lifetime voltage vs current activation",
+   "value": "~1.6e7 cycles then failure (discolouration, exfoliation) vs >2.6e8 without failure",
+   "source_key": "crunteanu2010voltage",
+   "where_in_source": "abstract, Figs. 4-5"
+  },
+  {
+   "quantity": "Endurance planar 100 nm devices",
+   "value": ">1e10 cycles",
+   "source_key": "radu2015switching",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Electroformed single-crystal VO2 switch",
+   "value": ">1e9 cycles, 23 ns, on/off 143",
+   "source_key": "zhou2019high",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Device-to-device V_IMT spread with HfO2 interlayer",
+   "value": "<7 % (text also says up to 10 %); granular CMOS devices only ~1.5 orders of magnitude ratio",
+   "source_key": "maher2024highly",
+   "where_in_source": "p. 28 (Fig. 7 text)"
+  },
+  {
+   "quantity": "c-axis length change at the transition",
+   "value": "5.755 -> 5.700 A (0.96 %)",
+   "source_key": "park2013measurement",
+   "where_in_source": "p. 2"
+  },
+  {
+   "quantity": "Bare VO2 film lifetime at 60 C / 90 % RH",
+   "value": "transition lost after 15 days; HfO2 on surface and edges >100 days",
+   "source_key": "chang2019mitigating",
+   "where_in_source": "p. 4-5, Fig. 3"
+  },
+  {
+   "quantity": "Resistance noise from domain reshuffling",
+   "value": "R0 = 5020 +- 30 Ohm over 150 loops; domains ~100 nm",
+   "source_key": "cheng2021inherent",
+   "where_in_source": "p. 2, Fig. 1E"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2021rational",
+   "doi": "10.3390/nano11010212",
+   "title": "A Rational Fabrication Method for Low Switching-Temperature VO2",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The group's air-oxidation route: narrow T window, broad time window, 100-200 nm grains."
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The nanogap devices: VO2 skin on V2O5, 30 nm gap, V_set vs gap, 1e4-1e5 cycles."
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Ti/Pt 40 nm gap devices like ours; V_set scatter 1 %."
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Electroforming-free crossbars, yield 98-100 %, CV 7-13 %, >2.66e7 cycles."
+  },
+  {
+   "key": "bidoul2024tuning",
+   "doi": "10.1021/acs.nanolett.4c00184",
+   "title": "Tuning the Intrinsic Stochasticity of Resistive Switching in VO2 Microresistors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Grain size vs channel length sets the cycle-to-cycle threshold spread."
+  },
+  {
+   "key": "cheng2021inherent",
+   "doi": "10.1073/pnas.2105895118",
+   "title": "Inherent stochasticity during insulator-metal transition in VO2",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Operando TEM: random domain orientations after each switch cause stochasticity."
+  },
+  {
+   "key": "crunteanu2010voltage",
+   "doi": "10.1088/1468-6996/11/6/065002",
+   "title": "Voltage- and current-activated metal-insulator transition in VO2-based electrical switches: a lifetime operation analysis",
+   "year": 2010,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "1.6e7 cycles voltage mode (heat damage) vs >2.6e8 current mode; read on PMC HTML."
+  },
+  {
+   "key": "radu2015switching",
+   "doi": "10.1088/0957-4484/26/16/165202",
+   "title": "Switching mechanism in two-terminal vanadium dioxide devices",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Joule-heating switching, >1e10 cycles (abstract only)."
+  },
+  {
+   "key": "zhou2019high",
+   "doi": "10.1039/c9nr08364b",
+   "title": "A high performance electroformed single-crystallite VO2 threshold switch",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Electroforming grows a single-crystal channel; >1e9 cycles (abstract only)."
+  },
+  {
+   "key": "maher2024highly",
+   "doi": "arXiv:2403.02822",
+   "title": "Highly Reproducible and CMOS-compatible VO2-based Oscillators for Brain-inspired Computing",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "ALD + anneal on HfO2 interlayer: device spread <7 % (text also says up to 10 %)."
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "BEOL crossbar oscillators, <3.5 % amplitude variation."
+  },
+  {
+   "key": "mani2007observation",
+   "doi": "10.1063/1.2767189",
+   "title": "Observation of a uniform temperature dependence in the electrical resistance across the structural phase transition in thin film vanadium oxide (VO2)",
+   "year": 2007,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Room-temperature R rises and hysteresis widens after thermal cycling."
+  },
+  {
+   "key": "park2013measurement",
+   "doi": "10.1038/nature12425",
+   "title": "Measurement of a solid-state triple point at the metal-insulator transition in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "c-axis lattice change ~1 % causes domains and cracking."
+  },
+  {
+   "key": "chang2019mitigating",
+   "doi": "10.1016/j.matt.2019.04.004",
+   "title": "Mitigating Deterioration of Vanadium Dioxide Thermochromic Films by Interfacial Encapsulation",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Humid oxidation to V2O5; bare film dead in 15 days at 60 C/90 % RH."
+  },
+  {
+   "key": "pergament2016vanadium",
+   "doi": "arXiv:1601.06246",
+   "title": "Vanadium Dioxide: Metal-Insulator Transition, Electrical Switching and Oscillations",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "Forming needed only for non-VO2 films; critical-temperature model."
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "Ti/Au 30 nm gap devices: R_HRS ~30 kOhm, V_set ~0.55 V (used only for comparison)."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B5/posa2023_fig1.png",
+   "caption": "Group's fabrication: oxidised V -> VO2 on V2O5, 30 nm Ti/Au gap, EELS, R(T), I(V) (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B5/bidoul2024_fig3.png",
+   "caption": "Cycle-to-cycle threshold spread small vs large grains (private study only)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B5/mani2007_fig3.png",
+   "caption": "Base resistance rises after thermal cycling (arXiv, private study only)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/B5/own_endurance_vset.png",
+   "caption": "Own: reported endurance and our V_set drift vs literature scatter bands",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'One grain per device': 30 nm gap vs 100-200 nm grains (Posa 2021/2023) + Bidoul CV 0.21 % vs ~2 % -> explains 1/5 switching and V_set spread.",
+  "Drift slide: our V_set 2.90->2.67 V at constant I_set (0.094 mA), P_set -15 %, compared to 1 % scatter of the same device type (Schmid 2026).",
+  "Ageing slide: +32 % after one thermal cycle, but back to 51 kOhm an hour later after re-landing the needles; Arrhenius rules out oxidation; so reversible relaxation or contact, not damage.",
+  "Endurance bar chart (own figure a) as a backup slide for 'how long do these live?'."
+ ],
+ "exam_questions": [
+  {
+   "q": "Do VO2 devices need electroforming?",
+   "a": "No; planar/crossbar devices switch in the first sweep (Yi 2018, Posa 2023). Forming only when the film is not VO2; Yi found forming from V2O5 damaging."
+  },
+  {
+   "q": "Why did only one of five devices switch?",
+   "a": "Each 30 nm gap holds about a few grains; V_set depends on gap and film; the silent devices heated 4-10x less per mW (from their small R drop), so they needed far more than 4 V or were damaged/contaminated."
+  },
+  {
+   "q": "Why did V_set decrease from loop to loop?",
+   "a": "I_set stayed ~0.094 mA, so P_set fell 15 %: possibly conditioning of the active grain (lower local T_IMT or higher R_th), a guess; 2.90, 2.80, 2.78, 2.67 V (mean 2.79, s.d. 0.09 V) fall monotonically by 8 %, and four values cannot separate trend from scatter (rank test p = 0.08), but against the group's ~1 % intrinsic spread (Schmid 2026) most of the 8 % is a change of the device or its temperature, not noise."
+  },
+  {
+   "q": "How many cycles can VO2 devices survive?",
+   "a": "1e4 to >1e10 reported; current-limited drive lasts much longer than voltage drive (Crunteanu 2010)."
+  },
+  {
+   "q": "Could the needles explain the +32 % rise?",
+   "a": "Probably not: the metallic state read 59 Ohm at the top of the cycle, and the rise scaled with the VO2 resistance at every temperature, pointing to the film path rather than an added contact resistance; after re-landing the needles the long readouts 70-80 min later gave 60-67 kOhm, so about half of the rise was probably still there (51 kOhm was the short pre-pulse on an edge overshoot). Cause not identified."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Seed claim that Yi 2018 forms V2O5 into VO2 is wrong: Yi tried it, found voids/poor yield, and used electroforming-free sputtered VO2.",
+  "Seed claim of '3 orders of magnitude on Si at low thermal budget' (Maher 2024) not found; the companion preprint reports ~1.5 orders for granular CMOS devices and an anneal above 420 C.",
+  "Maher 2024 preprint calls the group's 2021 films 'magnetron sputtered'; Posa 2021 used evaporated V and air oxidation.",
+  "Device electrode metals differ between the group's papers (Ti/Au in Posa 2023 and Schmid 2024, Ti/Pt in Schmid 2026); no paper describes our chip VO2_Sp_150804 (the name hints at sputtering and an age of years, unverified).",
+  "Radu 2015 and Zhou 2019 read only as abstracts (closed access); Crunteanu 2010 read through PMC HTML, PDF download was blocked.",
+  "Ko and Ramanathan endurance seed could not be verified and was dropped.",
+  "Arrhenius estimate uses Ea of V metal oxidation (Posa 2021 citing literature); applying it to VO2 -> V2O5 is an extrapolation.",
+  "Cooling vs heating at 33 C differ by x1.50 while the DC check gives x1.32: the R(T) branches mix the real change with sensor lag, so the mechanism (multiplicative vs additive) could not be decided.",
+  "Own-data check: 71.5 kOhm after the R(T) run (13:42) but 51 kOhm in the pulsed readout at 14:54 after the needles were re-landed, so the +32 % was reversible; the lab report does not mention this."
+ ]
+}

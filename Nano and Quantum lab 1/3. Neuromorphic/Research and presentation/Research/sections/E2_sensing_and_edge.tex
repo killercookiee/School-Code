@@ -1,0 +1,440 @@
+% E2 : Spiking sensors and edge intelligence with volatile memristors
+\chapter{Spiking sensors and edge intelligence with volatile memristors}\label{ch:E2}
+
+\begin{takeaways}
+\begin{itemize}
+\item A \VO{} relaxation oscillator is already a sensor: anything that changes its supply voltage, series
+  resistance, parallel capacitance or its own temperature changes the spike rate. Epitaxial \VO{} neurons
+  encoded pressure (\SIrange{104.8}{253.5}{\kilo\hertz} for \SIrange{0}{0.98}{\newton}), light
+  (\SIrange{111.2}{282.69}{\kilo\hertz} for \SIrange{0}{1275}{\lux}) and temperature
+  (\SI{2.8}{\kilo\hertz\per\celsius} through an external thermistor) at about \SI{2.9}{\nano\joule} per spike
+  \cite{yuan2022calibratable}.
+\item The examiners' own group (BME and HUN-REN EK) uses a \VO{} nanogap oscillator (same planar nanogap geometry as ours, but an epitaxial film on sapphire) as an
+  auditory front end: a piezo-MEMS cantilever (\SIrange{200}{700}{\hertz} resonances, $Q>200$) drives the
+  oscillator, whose rate rises linearly from about \SI{100}{\hertz} to \SI{800}{\hertz} for
+  \SIrange{26}{60}{\nano\meter} of vibration; the estimated system power is about \SI{640}{\micro\watt} for
+  16 channels against \SIrange{10}{100}{\milli\watt} for a conventional cochlear implant
+  \cite{torok2026memristor}.
+\item The intrinsic temperature coefficient of a \VO{} oscillator depends strongly on the operating point:
+  \SI{1.7}{\percent\per\kelvin} for an epitaxial device at \si{\kilo\hertz}--\si{\mega\hertz} rates
+  ($576\to\SI{656}{\kilo\hertz}$ from 283 to \SI{291}{\kelvin}) \cite{yuan2022calibratable}, but only
+  \SI{0.27}{\percent\per\kelvin} for a nanogap oscillator at $\approx$\SI{470}{\hertz}
+  (467 to \SI{481}{\hertz} from 26 to \SI{37}{\celsius}) \cite{torok2026memristor}.
+\item In nanogap \VO{} devices of the BME/HUN-REN type, \Vset{} falls linearly with the base temperature
+  while the set current stays near \SI{40}{\micro\ampere}, so the set power falls linearly too
+  \cite{posa2023interplay}. Our device should behave similarly; with our numbers this gives
+  roughly \SIrange{-54}{-74}{\milli\volt\per\kelvin} and an oscillator coefficient of a few
+  \si{\percent\per\kelvin} (estimate in the box at the end).
+\item Mott neurons reproduce receptor behaviour beyond rate coding: NbO$_x$ afferent nerves stop firing under
+  excessive input (protective inhibition) and run $>10^{12}$ cycles \cite{zhang2020artificial}; diffusive
+  memristors show the threshold, relaxation and sensitisation of a nociceptor \cite{yoon2018artificial}.
+\item The bar to clear at the edge is set by digital neuromorphic chips: a single-keyword (``aloha'') detection network on the
+  SynSense Xylo Audio 2 draws \SI{291}{\micro\watt} of dynamic power and \SI{6.6}{\micro\joule} per inference
+  at \SI{95}{\percent} accuracy (vendor-authored measurement) \cite{bos2024micro}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A sensor in a conventional system produces an analogue voltage that is amplified, digitised by an
+analogue-to-digital converter (ADC), stored and only then processed. When the number of sensor nodes grows
+(Zhou and Chai quote forecasts of 75 billion nodes by 2025 \cite{zhou2020near}), most of the energy goes into
+moving redundant raw data between sensing and computing units. Zhou and Chai call the alternatives
+\emph{near-sensor computing}, where a processing unit sits next to the sensor, and \emph{in-sensor
+computing}, where the sensor itself does part of the processing \cite{zhou2020near}. Biology does the
+second: a receptor turns the stimulus directly into a train of spikes, whose rate (or timing) carries the
+stimulus intensity.
+
+A volatile threshold switch such as our \VO{} nanogap gives the same function with two passive parts.
+Connect the device in parallel with a capacitor $C$ and feed it from a voltage $V_0$ through a series
+resistor \RS{}. In the high-resistance state the capacitor charges with the Th\'evenin time constant and
+towards the Th\'evenin voltage
+\begin{equation}
+  \tau_{\mathrm H}=C\,\frac{\RS R_{\mathrm H}}{\RS+R_{\mathrm H}},\qquad
+  V_\infty=V_0\,\frac{R_{\mathrm H}}{\RS+R_{\mathrm H}},
+\end{equation}
+until the device voltage reaches \Vset{}; the device then switches to the low-resistance state $R_{\mathrm L}$,
+discharges $C$ down to \Vreset{} and switches back. The period is the sum of the two phases,
+\begin{equation}\label{E2:eq:period}
+  T_{\mathrm{osc}} = \tau_{\mathrm H}\ln\frac{V_\infty-\Vreset}{V_\infty-\Vset}
+  + \tau_{\mathrm L}\ln\frac{\Vset-V_{\infty,\mathrm L}}{\Vreset-V_{\infty,\mathrm L}},
+\end{equation}
+with $\tau_{\mathrm L}$ and $V_{\infty,\mathrm L}$ defined as above with $R_{\mathrm L}$. Oscillation needs
+$V_\infty>\Vset$ (the load line must not cross the insulating branch) and $V_{\infty,\mathrm L}<\Vreset$
+(it must not cross the metallic branch) \cite{torok2026memristor}. Every quantity in
+Eq.~\eqref{E2:eq:period} is a possible \emph{input channel} for a stimulus:
+\begin{itemize}
+\item $V_0$: a sensor that produces a voltage (piezoelectric cantilever, photodiode, electrode) drives the
+  oscillator directly \cite{zhang2020artificial,torok2026memristor};
+\item \RS{}: a resistive sensor (thermistor, photoresistor, pressure-sensitive aerogel, bend sensor) in
+  series sets the charging current \cite{yuan2022calibratable};
+\item $C$: a capacitive sensor in parallel sets the charging time \cite{yang2024high};
+\item \Vset{}, \Vreset{}, $R_{\mathrm H}$: the \VO{} itself responds to its ambient temperature, because the
+  switching is triggered largely by self-heating towards \TIMT{} \cite{posa2023interplay}.
+\end{itemize}
+The output is a quasi-digital pulse train: its frequency can be counted without an ADC, and it can feed a
+spiking neural network (SNN) directly. The cost is that every one of these channels is also a source of
+cross-sensitivity: a pressure neuron is also a thermometer, and device-to-device spread in \Vset{} looks like
+a stimulus. Much of the literature below is about controlling exactly that.
+
+\section{Findings by source}
+
+\subsection{\VO{} sensory neurons}
+
+\source{yuan2022calibratable}{Yuan et al.\ 2022, Nat.\ Commun.}
+Sample: \SI{20}{\nano\meter} epitaxial \VO{} grown by pulsed-laser deposition on c-plane sapphire, planar
+Au/Ti electrodes with a \SI{400}{\nano\meter} channel. Threshold switching at
+\Vset{}~$\approx\pm\SI{1.35}{\volt}$ and hold voltage $\approx\pm\SI{0.85}{\volt}$; over 1000 cycles the
+cycle-to-cycle coefficient of variation of the thresholds is \SIrange{0.5}{0.73}{\percent}, the
+device-to-device one \SIrange{5.12}{7.16}{\percent}. Switching is faster than \SI{200}{\nano\second} (on) and
+\SI{75}{\nano\second} (off). The neuron is the $R$--$C$--\VO{} oscillator above with two extra resistors: a
+series \emph{calibration} resistor that shifts each neuron's $f(R_L)$ curve onto a common one, and a
+\emph{scaling} resistor that adapts the circuit to sensors of different resistance. Results:
+pressure (graphene-aerogel sensor) \SIrange{104.8}{253.5}{\kilo\hertz} for \SIrange{0}{0.98}{\newton};
+illuminance \SIrange{111.2}{282.69}{\kilo\hertz} for \SIrange{0}{1275}{\lux}; temperature sensitivity
+\SI{2.8}{\kilo\hertz\per\celsius}; signal-to-noise ratios 33.66, 31.90 and \SI{29.92}{\decibel}; about
+\SI{2.9}{\nano\joule} per spike, which the authors call high and attribute to the low device resistance and
+high threshold. A 784-input SNN trained on pressure images reaches \SI{90.33}{\percent} on MNIST, but this
+network is simulated; five curvature neurons on the fingers distinguish 8 hand gestures in experiment.
+Important for us: the device itself is temperature sensitive. On a temperature-controlled stage, with
+$R_L=\SI{4}{\kilo\ohm}$ and \SI{5}{\volt}, the firing rate rose from \SI{576.13}{\kilo\hertz} to
+\SI{656.02}{\kilo\hertz} between 283 and \SI{291}{\kelvin}, because both \Vset{} and \Vreset{} fall as the
+temperature rises. That is $+\SI{1.7}{\percent\per\kelvin}$, i.e.\ about \SI{10}{\kilo\hertz\per\kelvin}.
+Trust: strong (open data in the supplement, many devices); the temperature row of the sensor demonstration
+measures the external thermistor rather than the \VO{}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{figures/E2/yuan2022_fig4.png}
+\caption{One oscillator, three senses. Left column: the same \VO{} neuron with a pressure sensor (a), a
+photoresistor (d) or a thermistor on a hot plate (g) as the scaling resistor. Middle: the spike rate versus
+stimulus; it rises monotonically but not linearly for pressure and light (b, e) and almost linearly for
+temperature over \SIrange{30}{100}{\celsius} (h). Right: the spike trains during a \SI{50}{\micro\second}
+input pulse. Note that the rates are hundreds of \si{\kilo\hertz}, far above biological rates.
+\credit{yuan2022calibratable}{Fig.~4a--i}{CC BY 4.0}}
+\label{E2:fig:yuan}
+\end{figure}
+
+\source{yang2024high}{Yang et al.\ 2024, Nat.\ Commun.}
+Same Peking University group and material (epitaxial \VO{} on sapphire, transition near \SI{340}{\kelvin}).
+Here the stimulus enters through a \emph{sensing capacitor}: each oscillator's natural frequency follows its
+capacitance, and capacitive coupling between oscillators locks them to a common frequency while the
+stimulus pattern is encoded in their \emph{phase differences}. Single oscillators reach up to
+\SI{2.6}{\mega\hertz}; three coupled oscillators give eight distinguishable synchronisation modes; the network
+locks within about \SI{20}{\micro\second}; for the ``rock'' gesture the network synchronised at
+\SI{45}{\kilo\hertz}. The decision stage after the oscillators is software. The authors report an
+energy--delay product of \SI{3.07}{\pico\joule\second}, about 1000 times below a CMOS reference. Trust: the
+hardware part is a small network (2--3 oscillators); the CMOS comparison is to a cited design, not a
+measurement in the same work. Link to the course: this is the coupled-oscillator idea of the lab manual
+applied to sensing.
+
+\source{yuan2023neuromorphic}{Yuan et al.\ 2023, Nat.\ Commun.}
+Same epitaxial \VO{} (\SI{20}{\nano\meter} on c-sapphire). \VO{} devices are used for leaky
+integrate-and-fire (LIF) and adaptive LIF neurons and for an \emph{asynchronous delta (level-crossing)
+encoder} that emits an UP or DOWN spike whenever an ECG or EEG signal changes by more than a fixed step, so
+the spike rate follows the signal's activity rather than a clock. With a small long short-term memory SNN
+the system reaches \SI{95.83}{\percent} accuracy on arrhythmia classification (MIT-BIH data) and
+\SI{99.79}{\percent} accuracy on epileptic-seizure detection, but on that strongly imbalanced test set
+(31 seizure clips) the seizure sensitivity is \SI{90.32}{\percent}. Trust: the encoder and neurons are measured; the
+classification networks are \unverified{trained and evaluated in simulation built on measured neuron
+characteristics}, as is usual in this literature. Relevance: bio-signal monitoring is one of the main
+always-on edge tasks.
+
+\subsection{Other volatile devices as receptors}
+
+\source{zhang2020artificial}{Zhang et al.\ 2020, Nat.\ Commun.}
+NbO$_x$ Mott memristor in a 3D structure with a poly-Si bottom electrode, chosen for its low thermal
+conductivity: the threshold current is only about \SI{2}{\micro\ampere}; TEM shows an
+$\approx$\SI{8}{\nano\meter} crystalline NbO$_2$ region formed during electroforming. With a
+\SI{75}{\kilo\ohm} series resistor and the device's parasitic capacitance the ``artificial spiking afferent
+nerve'' starts firing above about \SI{2}{\volt} input, and the rate rises with the input voltage. Above about
+\SIrange{5.9}{6.2}{\volt} the oscillation stops (the load line crosses the metallic branch), which the authors
+map onto the protective inhibition of a real afferent nerve. Endurance: running for about
+\SI{e6}{\second} at sub-\si{\micro\second} periods gives $>10^{12}$ switching cycles. A piezoelectric
+pressure sensor drives the nerve without any power supply. Trust: high for the device data; the
+``inhibition'' is a circuit effect (loss of the oscillation condition), not an adaptive mechanism.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/E2/zhang2020_fig1.png}
+\caption{The receptor analogy in one picture. (a) A biological afferent nerve: the spike rate grows with the
+stimulus and drops under a harmful stimulus. (b) The artificial version: a sensor voltage feeds a resistor
+plus NbO$_x$ threshold switch (with its parasitic capacitance, dashed); the rate first rises with the input
+voltage, then falls when the circuit leaves the oscillating window. The same window exists for our \VO{}
+oscillator (the condition $V_{\infty,\mathrm L}<\Vreset$).
+\credit{zhang2020artificial}{Fig.~1}{CC BY 4.0}}
+\label{E2:fig:zhang}
+\end{figure}
+
+\source{yoon2018artificial}{Yoon et al.\ 2018, Nat.\ Commun.}
+A diffusive memristor (Pt/SiO$_x$:Ag/Ag/Pt, $2.5\times\SI{2.5}{\micro\meter}$ junction), in which Ag atoms form a
+filament under bias and diffuse away when the bias is removed. A single device shows the four features of a
+nociceptor: a threshold, relaxation (recovery after the stimulus), no adaptation to repeated noxious stimuli,
+and sensitisation: after ``injury'' pulses of 2 and \SI{3}{\volt} (\SI{1}{\milli\second}) the threshold shifts
+down and the output current up, mimicking allodynia and hyperalgesia. Trust: good device study; the mechanism
+is ionic, not a Mott transition, so it is a different physics route to the same function.
+
+\source{kim2018bioinspired}{Kim et al.\ 2018, Science}
+(Abstract only; the paper is not open.) A flexible organic artificial afferent nerve: pressure-sensor
+clusters, organic ring oscillators that turn pressure into pulse trains, and a synaptic transistor that
+integrates them. The system detects movement, combines simultaneous inputs and distinguishes Braille
+characters, and was connected to motor nerves to form a hybrid reflex arc that actuates muscles (a cockroach
+leg, according to the description in \cite{zhang2020artificial}). It is the reference point for
+``afferent nerve'' papers: transistor ring oscillators did what one memristor does in the later work.
+
+\subsection{The BME / HUN-REN line: \VO{} nanogap oscillators for hearing}
+
+\source{torok2026memristor}{T\"or\"ok et al.\ 2026, Biomed.\ Signal Process.\ Control}
+This is the most relevant source for the talk: the authors include the group that built the lab exercise.
+Devices: \SI{50}{\nano\meter} \VO{} on sapphire (pulsed-laser deposition following the recipe of
+co-authors at the US Naval Research Laboratory), Ti/Au planar electrodes with a V-shaped tip facing a flat electrode and
+\SIrange{30}{60}{\nano\meter} gaps, no electroforming; typically $\RLRS\lesssim\SI{1}{\kilo\ohm}$ and
+$\RHRS\approx\SI{30}{\kilo\ohm}$. Switching is attributed to the combined effect of the high field in the
+$\approx$\SI{30}{\nano\meter} active region and Joule heating. Oscillator: $R=\SI{15}{\kilo\ohm}$,
+$C=\SI{611}{\nano\farad}$, i.e.\ millisecond time scales, where the ps--ns switching is effectively
+instantaneous. Sensing: 16 spiral piezoelectric (ScAlN) MEMS cantilevers with resonances spanning
+\SIrange{200}{700}{\hertz} and $Q>200$ act as a mechanical filter bank (no FFT); the amplified and rectified
+cantilever voltage ($V^{\mathrm{DC}}_{\mathrm{MEMS}}=\SI{3.6}{\volt}$ in the example) drives the oscillator.
+At a \SI{637}{\hertz} resonance the spike rate grows linearly from about \SI{100}{\hertz} to
+\SI{800}{\hertz} for \SIrange{26}{60}{\nano\meter} displacement amplitude, which the authors relate to
+\SIrange{82}{92}{\decibel} sound pressure level at the umbo. Temperature: the same oscillator at
+\SI{26}{\celsius} and \SI{37}{\celsius} ($V_{\mathrm{in}}=\SI{3}{\volt}$) fires at \SI{467}{\hertz} and
+\SI{481}{\hertz}, only \SI{3}{\percent} apart; the period shortens because \RHRS{} falls, while the
+relaxation tails get slightly longer. An added \SI{2.2}{\milli\henry} inductor turns the unipolar current
+spikes into the bipolar (charge-balanced) pulses needed for nerve stimulation. Power estimate: the bipolar
+output averages \SIrange{0.14}{1.4}{\micro\watt}; the amplifier, estimated at $\approx$\SI{40}{\micro\watt}
+per channel, dominates, giving $\approx$\SI{640}{\micro\watt} for 16 channels against
+\SIrange{10}{100}{\milli\watt} for a conventional FFT-based implant. Trust: a single-channel proof of
+concept; the system power is an estimate, not a measurement, and the input of the oscillator is still a
+conditioned DC level from conventional electronics. Not our film: our chip has \SI{50}{\nano\metre} \VO{} (deposition route not stated in the manual)
+with Pt/Ti electrodes on SiO$_2$ (manual Fig.~I.3.1b; a silicon wafer below is likely but not shown; SiO$_2$/Si in the group's oxidised-V devices of 2023~\cite{posa2023interplay}); sapphire conducts heat far better than SiO$_2$, so \Rth{} and the
+operating point differ, and the \SI{0.27}{\percent\per\kelvin} does not transfer directly to our device.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/E2/torok2026_fig7.png}
+\caption{Vibration in, spikes out.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/E2/torok2026_fig8.png}
+\caption{Same oscillator at 26 and \SI{37}{\celsius}.}
+\end{subfigure}
+\caption{A \VO{} nanogap oscillator (epitaxial film on sapphire, same nanogap geometry as our chip), used as an auditory receptor. Left: a
+\SI{40}{\nano\meter}, \SI{638}{\hertz} vibration (a) gives a cantilever voltage (b) that, rectified, drives the
+oscillator to fire current spikes (c); the rate grows linearly with the vibration amplitude (d). Right: the
+temperature dependence of the same kind of oscillator is weak in this regime, \SI{3}{\percent} for
+\SI{11}{\kelvin}. \credit{torok2026memristor}{Figs.~7 and 8}{CC BY 4.0}}
+\label{E2:fig:torok}
+\end{figure}
+
+\source{zeffer2024pt2210}{Zeffer et al.\ 2024, Eurosensors XXXVI (2-page poster paper)}
+The system-level companion of the work above: replace the mel spectrogram of a keyword-spotting pipeline
+(speech2spikes) by the 16-cantilever array (\SIrange{200}{700}{\hertz}) and its spike encoding by \VO{}
+oscillators, and feed an SNN with 256 LIF neurons per layer, tested on the Google Speech Commands data.
+Honest numbers: the reference software pipeline with 20 bins reached only \SI{70}{\percent} in their hands
+(the published value is \SI{88}{\percent}); the 16-bin, \SIrange{200}{700}{\hertz} version reached
+\SI{40}{\percent}; the version with emulated oscillators was still in training. Trust: work in progress; it
+shows that restricting the input to 16 low-frequency channels costs a lot of accuracy, a point an examiner may
+raise.
+
+\subsection{Context: in-sensor computing and the edge budget}
+
+\source{zhou2020near}{Zhou and Chai 2020, Nat.\ Electron.\ (accepted manuscript)}
+Perspective that defines near-sensor and in-sensor computing, splits sensory processing into low-level
+(filtering, feature extraction) and high-level (recognition) tasks, and argues that moving part of the
+computation into the sensor saves data movement, latency and energy; it quotes forecasts of 75 billion
+sensor nodes by 2025 and 125 billion by 2030. No device numbers; useful as the vocabulary for the talk.
+
+\source{gallego2022event}{Gallego et al.\ 2022 (online 2020), IEEE TPAMI}
+Survey of event cameras, the most mature spiking sensor: pixels report brightness changes asynchronously,
+with microsecond resolution and \SI{140}{\decibel} dynamic range against about \SI{60}{\decibel} for frame
+cameras (abstract). Change-driven sensing already works in plain CMOS.
+
+\source{banbury2021mlperf}{Banbury et al.\ 2021, MLPerf Tiny (arXiv)}
+The benchmark suite for sub-milliwatt machine learning on microcontrollers (``TinyML''); its keyword-spotting
+task (Speech Commands v2, 52.5\,kB DS-CNN, \SI{90}{\percent} target) is the yardstick for any spiking audio
+front end.
+
+\source{bos2024micro}{Bos and Muir 2024, arXiv (SynSense)}
+Detection of the single keyword ``aloha'' against other speech (the ``Aloha'' benchmark) on the Xylo Audio 2 digital SNN chip: \SI{95}{\percent} quantised
+accuracy, idle power \SIrange{216}{217}{\micro\watt}, active \SIrange{468}{514}{\micro\watt}, dynamic
+\SIrange{251}{298}{\micro\watt} and \SIrange{2.4}{7.3}{\micro\joule} dynamic energy per inference over the
+model sizes (headline \SI{291}{\micro\watt}, \SI{6.6}{\micro\joule}); the paper reports the lowest power
+among the compared Loihi, Movidius, Jetson, CPU and GPU implementations of the same task. Trust: the authors
+work for the chip's vendor; the numbers are measured on a development kit, not independently reproduced.
+
+\section{Synthesis}
+
+The sources agree on a simple picture: a volatile threshold switch plus $R$ and $C$ is a compact
+voltage-, resistance- or capacitance-to-frequency converter, and therefore an artificial receptor. Where
+they differ is in what limits it.
+
+\begin{table}[H]
+\centering\small
+\caption{Spiking sensors built from threshold switches. ``Entry'' is where the stimulus enters
+Eq.~\eqref{E2:eq:period}.}
+\label{E2:tab:sensors}
+\begin{tabularx}{\linewidth}{@{}l l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+Stimulus & Device & Entry & Output / range & Source\\
+\midrule
+Pressure & epi-\VO{} & \RS{} (aerogel) & \SIrange{104.8}{253.5}{\kilo\hertz}, \SIrange{0}{0.98}{\newton}; \SI{47.67}{\kilo\hertz\per\kilo\pascal} & \cite{yuan2022calibratable}\\
+Light & epi-\VO{} & \RS{} (photoresistor) & \SIrange{111.2}{282.69}{\kilo\hertz}, \SIrange{0}{1275}{\lux}; \SI{0.13}{\kilo\hertz\per\lux} & \cite{yuan2022calibratable}\\
+Temperature & epi-\VO{} & \RS{} (thermistor) & \SI{2.8}{\kilo\hertz\per\celsius}, \SIrange{30}{100}{\celsius} & \cite{yuan2022calibratable}\\
+Temperature & epi-\VO{} itself & \Vset, \Vreset{} & \SIrange{576}{656}{\kilo\hertz} for 283--\SI{291}{\kelvin}: \SI{1.7}{\percent\per\kelvin} & \cite{yuan2022calibratable}\\
+Temperature & \VO{} nanogap itself & \RHRS{} & \SIrange{467}{481}{\hertz} for 26--\SI{37}{\celsius}: \SI{0.27}{\percent\per\kelvin} & \cite{torok2026memristor}\\
+Vibration & \VO{} nanogap & $V_0$ (piezo-MEMS) & \SIrange{100}{800}{\hertz} for \SIrange{26}{60}{\nano\meter}, linear & \cite{torok2026memristor}\\
+Touch, gesture & epi-\VO{}, coupled & $C$ (sensing capacitor) & phase pattern of locked oscillators, up to \SI{2.6}{\mega\hertz} & \cite{yang2024high}\\
+Pressure & NbO$_x$ & $V_0$ (piezo) & rate rises above \SI{2}{\volt}, stops above $\approx$\SI{6}{\volt} & \cite{zhang2020artificial}\\
+ECG/EEG & epi-\VO{} & $V_0$ (delta encoder) & UP/DOWN events per threshold crossing & \cite{yuan2023neuromorphic}\\
+Noxious pulse & Ag diffusive & $V_0$ & threshold, relaxation, sensitisation & \cite{yoon2018artificial}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three points stand out.
+\begin{enumerate}
+\item \emph{The temperature coefficient is a property of the operating point, not of the material.} The same
+material gives \SI{1.7}{\percent\per\kelvin} in one circuit and \SI{0.27}{\percent\per\kelvin} in another. The
+coefficient is large when the charging margin $V_\infty-\Vset$ is small, because then a small change of \Vset{}
+changes the logarithm in Eq.~\eqref{E2:eq:period} a lot; it is small when the circuit runs far from the edge
+and the period is dominated by $RC$. A designer chooses: a thermometer near the edge, an audio encoder far
+from it.
+\item \emph{Variability is the central obstacle.} Yuan et al.\ needed a calibration resistor per neuron to bring
+\SIrange{5}{7}{\percent} device-to-device spread under control \cite{yuan2022calibratable}; the NbO$_x$ cut-off
+voltage moved with the hold voltage of the moment \cite{zhang2020artificial}. Since a stimulus and a drift of
+\Vset{} have the same effect on the rate, each spiking sensor needs either calibration or a differential (two
+devices) read-out.
+\item \emph{The comparison must be at the system level.} A \VO{} spike costs nanojoules
+(\SI{2.9}{\nano\joule} in \cite{yuan2022calibratable}); a whole single-keyword detection on a digital SNN
+chip costs microjoules at a few hundred microwatts \cite{bos2024micro}. In the cochlear-implant study the
+oscillators are negligible and the analogue amplifier dominates the \SI{640}{\micro\watt} budget
+\cite{torok2026memristor}. The gain of memristive receptors is in area and in removing the ADC and FFT, not
+in the spike energy alone.
+\end{enumerate}
+Open debate: whether the rate code is the right one. Rates of hundreds of \si{\kilo\hertz} (epitaxial
+devices) carry information fast but are far from biology; the BME/HUN-REN design deliberately slows the
+oscillator to \SIrange{100}{1000}{\hertz} with a large $C$ to match the auditory nerve. Phase coding in
+coupled oscillators \cite{yang2024high} and event (delta) coding \cite{yuan2023neuromorphic,gallego2022event}
+use fewer spikes per bit.
+
+\begin{ourlab}
+\textbf{Why our \Vset{} must depend on the room temperature.} On the purely thermal reading, the device sets
+when its hot spot reaches \TIMT{}, i.e.\ $P_{\mathrm{set}}\approx(\TIMT-T_0)/\Rth$. With
+$P_{\mathrm{set}}\approx\SI{0.27}{\milli\watt}$ (first loop; \SI{0.26(2)}{\milli\watt} over four loops), $\TIMT=\SI{60.7}{\celsius}$ and an assumed room temperature
+$T_0=\SI{23}{\celsius}$ (not recorded; \SIrange{22}{25}{\celsius} is likely),
+$\Rth\approx\SI{37.7}{\kelvin}/\SI{0.27}{\milli\watt}\approx\SI{1.4e5}{\kelvin\per\watt}$. This is the thermal resistance a purely
+thermal set would need at the set power (about 130 to \SI{144}{\kelvin\per\milli\watt} depending on $T_0$), not a measurement: the
+measured mean heating of the current path is only \SI{60(6)}{\kelvin\per\milli\watt}, so the thermal reading needs a local hot spot
+about 1.9 times hotter than the mean (inferred, not imaged; Chapter~\ref{ch:S1}).
+P\'osa et al.\ measured exactly this dependence on the same kind of device: \Vset{} falls linearly with the base
+temperature while $I_{\mathrm{set}}$ stays near \SI{40}{\micro\ampere} \cite{posa2023interplay}; read from their
+Fig.~2b, \Vset{} goes from about \SI{1.7}{\volt} at \SI{30}{\celsius} to about \SI{0.65}{\volt} at
+\SI{62}{\celsius}, roughly \SI{-33}{\milli\volt\per\kelvin}, and the line extrapolates to zero near
+\SI{80}{\celsius}, above their $T_c=\SI{66}{\celsius}$ (a sign that the field also helps).
+Transferring the rule ``$\Vset\propto T^*-T_0$'' to R5C5:
+\begin{align*}
+\frac{d\Vset}{dT_0}=-\frac{\Vset}{T^*-T_0}
+ &=-\frac{\SI{2.79}{\volt}}{\SI{37.7}{\kelvin}}\approx\SI{-74}{\milli\volt\per\kelvin} && (T^*=\TIMT),\\
+ &=-\frac{\SI{2.79}{\volt}}{\SI{52}{\kelvin}}\approx\SI{-54}{\milli\volt\per\kelvin} && (T^*=\SI{75}{\celsius}).
+\end{align*}
+
+The \SI{-54}{\milli\volt\per\kelvin} value (\SI{-1.9}{\percent\per\kelvin}) matches the relative slope of
+P\'osa's data ($\approx -1/(80-30)$, i.e.\ about \SI{-2}{\percent\per\kelvin}) and is the number to quote;
+\SI{-74}{\milli\volt\per\kelvin} is the pure-thermal bound.
+
+\textbf{The oscillator that we did not build.} With $V_0=\SI{4}{\volt}$, $\RS=\SI{10}{\kilo\ohm}$,
+$C=\SI{1}{\nano\farad}$, \Vset{}~=~\SI{2.79}{\volt}, \Vreset{}~=~\SI{0.29}{\volt}, $R_{\mathrm L}=\SI{0.3}{\kilo\ohm}$
+and an effective $R_{\mathrm H}$ between \SI{31}{\kilo\ohm} (at set) and \SI{52}{\kilo\ohm} (cold),
+$V_\infty={}$\SIrange{3.02}{3.35}{\volt}, only \SIrange{0.23}{0.56}{\volt} above \Vset{}. For
+$R_{\mathrm H}=\SI{40}{\kilo\ohm}$: $\tau_{\mathrm H}=\SI{8}{\micro\second}$, $V_\infty=\SI{3.2}{\volt}$,
+$t_{\mathrm H}=8\ln(2.91/0.41)\approx\SI{15.7}{\micro\second}$; $\tau_{\mathrm L}\approx\SI{0.29}{\micro\second}$,
+$t_{\mathrm L}\approx\SI{0.8}{\micro\second}$; $f\approx\SI{61}{\kilo\hertz}$ (\SIrange{52}{67}{\kilo\hertz} over the
+$R_{\mathrm H}$ range), in line with the settled value of Chapter~\ref{ch:S1}: about 55 to \SI{60}{\kilo\hertz}
+(consolidated \SI{58}{\kilo\hertz}), 45 to \SI{70}{\kilo\hertz} over the measured \Vset{} drift, a model prediction (nothing was
+measured). The report's ``order of \SI{100}{\kilo\hertz}'' (\SI{11}{\micro\second}) is too high because it neglects the current
+through the HRS, which this estimate includes. Energy moved through $C$
+per spike (the capacitor energy): $\tfrac12 C(\Vset^2-\Vreset^2)=\SI{3.9}{\nano\joule}$; about \SI{6}{\nano\joule} per period is
+dissipated in the device and 14 to \SI{15}{\nano\joule} drawn from the supply (Chapter~\ref{ch:S1}). The capacitor energy is the same order as the
+\SI{2.9}{\nano\joule} of Yuan et al.\ \cite{yuan2022calibratable}.
+
+\textbf{Temperature coefficient (Fig.~\ref{E2:fig:own}).} Two terms compete. (A) \Vset{} and \Vreset{} fall with
+$T_0$ (linear rule above, \Vreset{} scaled the same way with the cooling \TIMT{}): this widens the margin
+$V_\infty-\Vset$ and raises $f$, by \SIrange{6.3}{8.6}{\percent\per\kelvin} alone. (B) $R_{\mathrm H}$ falls by
+$\ln(41.8/19.9)/\SI{22}{\kelvin}=\SI{3.4}{\percent\per\kelvin}$ (our insulating branch), which lowers
+$V_\infty$ and $f$, by \SI{-1.6}{\percent\per\kelvin} alone. Together:
+$\boxed{+4.7\ \text{to}\ +7\ \si{\percent\per\kelvin}\approx +3\ \text{to}\ +4\ \si{\kilo\hertz\per\kelvin}}$ at
+\SI{23}{\celsius}. Raising $V_0$ to \SI{5}{\volt} (larger margin) gives \SI{102}{\kilo\hertz} and
+\SI{2.8}{\percent\per\kelvin}. The model also predicts that the oscillation \emph{stops} below
+roughly \SIrange{12}{16}{\celsius} (the lower value for $T^*=\SI{75}{\celsius}$), when \Vset{} rises above $V_\infty$.
+
+\textbf{What kind of sensor that makes.} A temperature-to-frequency converter with a warm-receptor
+characteristic (rate rises with $T$) and a cold cut-off, sensitive because our design point sits close to the
+edge of the oscillating window: about 3--25 times the coefficients measured by Yuan et al.\
+(\SI{1.7}{\percent\per\kelvin}) and T\"or\"ok et al.\ (\SI{0.27}{\percent\per\kelvin}). It would be a poor
+thermometer, though: the \SI{-0.23}{\volt} drift of \Vset{} over our four loops (\SI{2.90}{\volt} to
+\SI{2.67}{\volt}) is equivalent to $0.23/(0.054\ \text{to}\ 0.074)\approx$ \SIrange{3}{4}{\kelvin}, and the 32\,\% rise of
+$R_{\mathrm{HRS}}$ after one thermal cycle would shift $f$ further. For sensing one would put a calibrated
+thermistor in series (as Yuan et al.\ did) and keep the \VO{} far from the edge.
+
+\textbf{How others would measure it.} Sweep the stage temperature (we had the Peltier stage) and record
+\Vset{}, $I_{\mathrm{set}}$, $P_{\mathrm{set}}$ over ten cycles per point, as P\'osa et al.\ did; with the sensor
+beside the chip, wait for equilibrium at each point.
+
+\textbf{One sentence for the talk.} ``Because our device heats itself up to the set (whether a hot spot reaching the
+transition or a field-assisted trigger finally sets it, our data cannot decide), its set
+voltage and any oscillator built from it depend on the room temperature: from our numbers about
+$-50$ to \SI{-75}{\milli\volt\per\kelvin} in \Vset{} and a few per cent per kelvin in frequency, which
+is the same physics the BME--EK group uses to make spiking sensors, and the reason every such sensor needs
+calibration.''
+
+Caveat: the linear rule is empirical and the model is purely thermal plus a fixed $R_{\mathrm L}$; open
+point~3 of our report (\SI{31}{\kilo\ohm} at set corresponds to a mean temperature of only \SI{44.3(8)}{\celsius} on our
+$R(T)$, 16 to \SI{23}{\kelvin} below \TIMT{}) shows that the mean is far from \TIMT{}: either a small hot region (inferred, not
+imaged) reaches it or the field assists the trigger (Chapter~\ref{ch:S1}). Treat the numbers as an order-of-magnitude estimate
+(script \file{analysis/E2/E2_osc_tempco.py}).
+\end{ourlab}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/E2/E2_osc_tempco.png}
+\caption{Model frequency of an oscillator built from device R5C5 ($\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$,
+$V_0=\SI{4}{\volt}$) against the ambient temperature. Dashed: only \Vset{} and \Vreset{} follow $T_0$; dotted:
+only $R_{\mathrm{HRS}}$ follows $T_0$; solid: both, for two choices of the temperature $T^*$ where \Vset{}
+would extrapolate to zero; green: $V_0=\SI{5}{\volt}$. The steep rise and the cut-off at low $T_0$ come from the
+small margin $V_\infty-\Vset$. \owncredit{Th\'evenin relaxation-oscillator model with the lab numbers of R5C5,
+assumed $T_0=\SI{23}{\celsius}$}}
+\label{E2:fig:own}
+\end{figure}
+
+\section{Likely questions}
+
+\QA{How would you use your device as a sensor?}{Put it in a relaxation oscillator; any stimulus that changes
+the supply voltage, the series resistance, the parallel capacitance or the device temperature changes the
+spike rate. Yuan et al.\ did this for pressure, light and temperature \cite{yuan2022calibratable}; the
+BME--EK group does it for vibration with a piezo-MEMS cantilever \cite{torok2026memristor}.}
+
+\QA{Your set voltage dropped from 2.90 to 2.67~V over four loops. Could that be the room temperature?}{Only
+if the device had warmed by about \SIrange{3}{4}{\kelvin}, which is unlikely within minutes. More likely the
+device was still changing (as its resistance did after the thermal cycle). For a sensor this drift is the
+real limit, which is why Yuan et al.\ calibrate every neuron.}
+
+\QA{Why is a spiking output an advantage for an edge sensor?}{The frequency is counted, so no ADC is needed;
+spikes can enter an SNN directly; and with event (delta) coding nothing is sent while the signal does not
+change \cite{yuan2023neuromorphic,gallego2022event}. The benefit must be shown at the system level: a
+digital SNN chip already detects a single keyword at about \SI{0.3}{\milli\watt} \cite{bos2024micro}.}
+
+\QA{Is the temperature sensitivity of a \VO{} neuron a bug or a feature?}{Both. It is a built-in
+thermoreceptor, but it is also a cross-sensitivity of every other sensor built on the same device. Its size
+depends on the operating point: \SI{1.7}{\percent\per\kelvin} in one circuit
+\cite{yuan2022calibratable}, \SI{0.27}{\percent\per\kelvin} in another \cite{torok2026memristor}.}
+
+\QA{Why did the cochlear-implant study slow the oscillator down to hundreds of hertz?}{To match the firing
+rates of the auditory nerve (around \SI{1}{\kilo\hertz}) so the spikes can stimulate it; they used
+$C=\SI{611}{\nano\farad}$ and $R=\SI{15}{\kilo\ohm}$, and an inductor to make the pulses bipolar
+\cite{torok2026memristor}.}
+
+\QA{What limits the accuracy of a cantilever-plus-oscillator keyword spotter?}{The input: 16 channels between
+200 and \SI{700}{\hertz} throw away most of the speech spectrum; in the group's poster this cut the accuracy of
+the software pipeline to \SI{40}{\percent} \cite{zeffer2024pt2210}.}

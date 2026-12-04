@@ -1,0 +1,290 @@
+{
+ "id": "E4",
+ "title": "Reservoir and physical computing with dynamic devices",
+ "summary": "Reservoir computing trains only a linear readout on top of a fixed nonlinear dynamical system; a physical reservoir needs high dimensionality, nonlinearity, fading memory and separation (Tanaka 2019). Appeltant 2011 showed that one nonlinear node with delayed feedback, time-multiplexed into N=400 virtual nodes spaced by theta ~ 0.2 T, matches network reservoirs (TI-46 WER 0.2 %, NARMA-10 NRMSE 0.15 in simulation), and Torrejon 2017 reproduced this with one spin-torque nano-oscillator (theta = 100 ns, about 1/5 of its relaxation, up to 99.6 % on spoken digits). Volatile oxide memristor reservoirs work in hardware (Zhong 2021: t0 ~ 400 us, WER 0.4 %; Zhong 2022: fully analog, ECG 96.6 %), but VO2 reservoirs are so far only simulated (Zhang 2024: tau_th ~ 241 ns, MNIST 96 %), while the host group just moved a Ta2O5 reservoir from 1 ms to 1 us pulses (Molnar 2026 preprint). Our VO2 nanogaps have both ingredients (R5C5 switches at 2.79 V; fading memory t50 = 0.12-1.05 us tunable by the readout voltage, measured by the supervisor on device 2p2 of the same chip; R5C5's own thermal time was not measured), which gives theta ~ 24 ns (about one 33 ns AWG sample) and an input rate of ~0.6-0.8 MHz with 50 virtual nodes. A toy simulation of such a node reproduces the theta/T optimum (NARMA-10 error lowest at theta/T ~ 0.3-0.5, i.e. 1-2 AWG samples), but its best NRMSE (0.48) is above Appeltant's 0.4 linear-shift-register bar, so it illustrates timing only, not useful nonlinear processing.",
+ "key_numbers": [
+  {
+   "quantity": "optimal virtual-node spacing in a single-node delay reservoir",
+   "value": "theta ~ 0.2 T (T = node time constant)",
+   "source_key": "appeltant2011information",
+   "where_in_source": "Results (Fig. 4/6) and Methods"
+  },
+  {
+   "quantity": "TI-46 spoken digit word error rate, single Mackey-Glass node, N=400, T=10 ms",
+   "value": "0.2 % (experiment), 0.14 % (simulation)",
+   "source_key": "appeltant2011information",
+   "where_in_source": "Results, spoken digit recognition"
+  },
+  {
+   "quantity": "NARMA-10 NRMSE single node (sim) vs linear shift register",
+   "value": "0.15 vs 0.4",
+   "source_key": "appeltant2011information",
+   "where_in_source": "Results, NARMA task"
+  },
+  {
+   "quantity": "spin-torque oscillator reservoir: virtual-node spacing, N, best spoken digit rate",
+   "value": "theta = 100 ns (~1/5 of relaxation), N = 400, up to 99.6 %",
+   "source_key": "torrejon2017neuromorphic",
+   "where_in_source": "main text p. 4-6, Fig. 2 (arXiv 1701.07715)"
+  },
+  {
+   "quantity": "TiOx/TaOy dynamic memristor relaxation and results",
+   "value": "t0 ~ 400 us; WER 0.4 %; Henon NRMSE 0.046; waveform NRMSE 0.14",
+   "source_key": "zhong2021dynamic",
+   "where_in_source": "abstract and Results"
+  },
+  {
+   "quantity": "fully analog memristor RC accuracy",
+   "value": "ECG 96.6 % (software 98.2 %), gestures 97.9 %, >99.9 % power saving vs digital (estimate)",
+   "source_key": "zhong2022memristor",
+   "where_in_source": "abstract and Results (Research Square preprint)"
+  },
+  {
+   "quantity": "WOx reservoir time constant and digit accuracy",
+   "value": "~50 ms; 88.1 %",
+   "source_key": "du2017reservoir",
+   "where_in_source": "Results"
+  },
+  {
+   "quantity": "VO2 thermal neuristor time scales and simulated reservoir accuracy",
+   "value": "tau_met ~ 187 ns, tau_th ~ 241 ns, tau_ins ~ 7.57 us; MNIST 96 % (simulation)",
+   "source_key": "zhang2024collective",
+   "where_in_source": "Results (time scales), reservoir computing section"
+  },
+  {
+   "quantity": "Ta2O5 reservoir speed-up",
+   "value": "1 ms -> 1 us pulses with +0.2 V amplitude, accuracy kept; NARMA2 NMSE ~3e-3",
+   "source_key": "molnar2026high",
+   "where_in_source": "Results, Fig. 4 and NARMA2 comparison"
+  },
+  {
+   "quantity": "physical neural networks MNIST accuracy (mechanical, electronic, optical)",
+   "value": "87 %, 93 %, 97 %; in-silico-only training of SHG vowels ~40 % vs PAT 93 %",
+   "source_key": "wright2022deep",
+   "where_in_source": "Fig. 3, Fig. 4"
+  },
+  {
+   "quantity": "optoelectronic delay reservoir speed",
+   "value": "~1e6 words/s, ~17 GHz virtual-node rate",
+   "source_key": "tanaka2019recent",
+   "where_in_source": "photonic RC section (Larger et al. 2017)"
+  },
+  {
+   "quantity": "our proposed VO2 delay reservoir clock (own estimate)",
+   "value": "theta ~ 24 ns (t50 = 0.12 us, device 2p2); N=50 -> tau ~ 1.2-1.65 us, 0.6-0.8 MHz input rate; 2 V readout -> theta ~ 210 ns, ~95 kHz",
+   "source_key": "own",
+   "where_in_source": "chapter ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "tanaka2019recent",
+   "doi": "10.1016/j.neunet.2019.03.005",
+   "title": "Recent advances in physical reservoir computing: A review",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Standard review; requirements and benchmarks of physical RC."
+  },
+  {
+   "key": "appeltant2011information",
+   "doi": "10.1038/ncomms1476",
+   "title": "Information processing using a single dynamical node as complex system",
+   "year": 2011,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Single nonlinear node + delay = reservoir; theta ~ 0.2 T rule."
+  },
+  {
+   "key": "torrejon2017neuromorphic",
+   "doi": "10.1038/nature23011",
+   "title": "Neuromorphic computing with nanoscale spintronic oscillators",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "One nano-oscillator, 400 virtual neurons, 99.6 % spoken digits; closest analogue to one VO2 nanogap."
+  },
+  {
+   "key": "zhong2021dynamic",
+   "doi": "10.1038/s41467-020-20692-1",
+   "title": "Dynamic memristor-based reservoir computing for high-efficiency temporal signal processing",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Volatile oxide memristor reservoir with virtual nodes; t0 ~ 400 us."
+  },
+  {
+   "key": "zhong2022memristor",
+   "doi": "10.1038/s41928-022-00838-3",
+   "title": "A memristor-based analogue reservoir computing system for real-time and power-efficient signal processing",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Fully analog memristor RC (preprint read); ECG 96.6 %."
+  },
+  {
+   "key": "du2017reservoir",
+   "doi": "10.1038/s41467-017-02337-y",
+   "title": "Reservoir computing using dynamic memristors for temporal information processing",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "First memristor RC; tau ~ 50 ms; time-scale matching rule."
+  },
+  {
+   "key": "zhang2024collective",
+   "doi": "10.1038/s41467-024-51254-4",
+   "title": "Collective dynamics and long-range order in thermal neuristor networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 thermal neuristor reservoir (simulated arrays), tau_th ~ 241 ns, no criticality needed."
+  },
+  {
+   "key": "molnar2026neural",
+   "doi": "10.1002/aelm.202500353",
+   "title": "Neural Information Processing and Time-Series Prediction with Only Two Dynamical Memristors",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Host group: Ta2O5 + VO2 circuits; two-memristor time-series prediction."
+  },
+  {
+   "key": "molnar2026high",
+   "doi": "arXiv:2608.04856",
+   "title": "High-speed time-series prediction using compact memristor circuits with adjustable dynamics",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Host group preprint: Ta2O5 reservoir from kHz to MHz by +0.2 V drive."
+  },
+  {
+   "key": "wright2022deep",
+   "doi": "10.1038/s41586-021-04223-6",
+   "title": "Deep physical neural networks trained with backpropagation",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Physics-aware training of mechanical, electronic, optical systems."
+  },
+  {
+   "key": "jaeger2023toward",
+   "doi": "10.1038/s41467-023-40533-1",
+   "title": "Toward a formal theory for computing machines made out of whatever physics offers",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Perspective: fluent computing, theory for physical computing."
+  },
+  {
+   "key": "kaspar2021rise",
+   "doi": "10.1038/s41586-021-03453-y",
+   "title": "The rise of intelligent matter",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Review of intelligent matter (abstract only)."
+  },
+  {
+   "key": "maass2002real",
+   "doi": "10.1162/089976602760407955",
+   "title": "Real-Time Computing Without Stable States",
+   "year": 2002,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Liquid state machine (metadata only)."
+  },
+  {
+   "key": "jaeger2004harnessing",
+   "doi": "10.1126/science.1091277",
+   "title": "Harnessing Nonlinearity: Predicting Chaotic Systems and Saving Energy in Wireless Communication",
+   "year": 2004,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "ESN in Science (metadata only)."
+  },
+  {
+   "key": "moon2019temporal",
+   "doi": "10.1038/s41928-019-0313-3",
+   "title": "Temporal data classification and forecasting using a memristor-based reservoir computing system",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "WOx RC, spoken digits and forecasting (paywalled, not opened)."
+  },
+  {
+   "key": "liang2024physical",
+   "doi": "10.1038/s41928-024-01133-z",
+   "title": "Physical reservoir computing with emerging electronics",
+   "year": 2024,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Nat. Electron. review (paywalled, not opened); seed said Nat. Commun., wrong."
+  },
+  {
+   "key": "velichko2020reservoir",
+   "doi": "10.1088/1757-899X/862/5/052062",
+   "title": "Reservoir Computing using High Order Synchronization of Coupled Oscillators",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Two thermally coupled VO2 relaxation oscillators as a model reservoir solving XOR (simulation)."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/E4/appeltant_fig1.png",
+   "caption": "Classical reservoir vs single nonlinear node with delayed feedback; virtual nodes and masking (Appeltant 2011 Fig. 1, CC BY-NC-SA 3.0)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/E4/wright_fig1.png",
+   "caption": "Physical neural networks: mechanics, optics, electronics as trainable layers (Wright 2022 Fig. 1, CC BY 4.0)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/E4/toy_delay_reservoir.png",
+   "caption": "Own toy model: NARMA-10 NRMSE vs theta/T for a VO2-like delay node with T = 0.12 us; minimum near 1-2 AWG samples; best NRMSE 0.48 is above the published 0.4 linear bar (timing illustration only)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Reservoir computing in one picture (Appeltant Fig. 1b): one nonlinear device + time multiplexing = network; only the readout is trained.",
+  "Two ingredients checklist: nonlinearity (our V_set = 2.79 V switch, 3.4 %/K HRS slope) and fading memory (t50 = 0.12-1.05 us, device 2p2 of the same chip) -> our nanogap is a reservoir node.",
+  "Time-scale ladder: WOx 50 ms, TiOx/TaOy 400 us, Ta2O5 1 ms->1 us, spin-torque few 100 ns, VO2 neuristor 241 ns (sim), our chip (device 2p2) 0.12 us.",
+  "Our clock: theta ~ 0.2 T = 24 ns ~ one AWG sample; 50 virtual nodes -> ~0.7 MHz input rate; readout voltage tunes it 9x.",
+  "Honest caveat slide: no hardware VO2 reservoir yet; toy NARMA-10 only."
+ ],
+ "exam_questions": [
+  {
+   "q": "What is reservoir computing and why is it hardware-friendly?",
+   "a": "Fixed nonlinear dynamics with fading memory, only a linear readout trained by least squares; device spread is tolerated."
+  },
+  {
+   "q": "How can one device be a network?",
+   "a": "Time multiplexing with a random mask; virtual nodes spaced by theta ~ 0.2 T are coupled by the device's inertia (Appeltant 2011, Torrejon 2017)."
+  },
+  {
+   "q": "What would your device's clock be?",
+   "a": "theta ~ 24 ns from t50 = 0.12 us (device 2p2 of our chip; R5C5 not measured), ~0.6-0.8 MHz input rate with 50 virtual nodes; ~95 kHz at 2 V readout."
+  },
+  {
+   "q": "Non-exponential, readout-dependent relaxation: problem?",
+   "a": "No, nonlinearity is required and the readout absorbs it; drift is the real problem since the readout is trained once."
+  },
+  {
+   "q": "Is the edge of chaos required?",
+   "a": "Common heuristic (Tanaka 2019), but VO2 neuristor reservoir works best without long-range order (Zhang 2024)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Seed said Liang et al. 2024 is in Nat. Commun.; it is Nature Electronics 7, 193 (2024), paywalled, not opened.",
+  "Zhong 2022 numbers come from the CC BY Research Square preprint; the published Nat. Electron. version is paywalled. Power saving (>99.9 %) is an estimate.",
+  "No hardware VO2 reservoir computer was found; VO2 RC results are simulations (Zhang 2024) or VO2 used as a spiking element (Molnar 2025/26).",
+  "Ganguly, Shukla, Ghosh propose VO2 spiking neurons for a liquid state machine (NSF PAR copy read) but it is a simulation and no DOI was established, so it is not cited.",
+  "Appeltant's delay loop, mask and readout were digital: the 'single node' hardware is a hybrid.",
+  "Molnar 2026 (arXiv:2608.04856) is a preprint, not refereed.",
+  "Toy simulation best NRMSE 0.48 (own linear baseline 0.58) is above Appeltant's 0.4 shift-register bar; it is a sigmoid, exponential-relaxation toy, not a VO2 device model.",
+  "Search for hardware VO2 reservoirs: OpenAlex was rate-limited (429); web searches and an arXiv query found only simulations (Zhang 2024, Velichko 2020) and VO2-as-neuron circuits; the cited title 'A Mott Insulator-Based Oscillator Circuit for Reservoir Computing' could not be checked (search budget exhausted)."
+ ]
+}

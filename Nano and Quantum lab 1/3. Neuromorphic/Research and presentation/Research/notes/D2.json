@@ -1,0 +1,338 @@
+{
+ "id": "D2",
+ "title": "Memristor-based AI accelerators: state of the art (course reference 3: Huang et al. 2024)",
+ "summary": "Course reference [3] (Huang et al. 2024, Nat. Rev. Electr. Eng.) was read in full from the free NSF Public Access Repository copy (par.nsf.gov/biblio/10560117); its Table 1 prints peak efficiencies of 2.2-718 TOPS/W for 21 memristive macros and chips (the 718 and 417.96 rows contradict the titles of the cited papers, 65.0 and 195.7 TOPS/W; without them the top is 416.5), and its Fig. 4 shows that AD/DA conversion takes a substantial share of area and energy, so converters, not crossbars, limit systems. Memristive crossbars compute matrix-vector products in place (Ohm + Kirchhoff) with non-volatile multilevel weights, and the field moved 2020-2023 from single arrays to multicore chips with on-chip conversion: IBM's 14 nm PCM chip (35 M devices, 12.4 TOPS/W, RNNT WER 9.258 % vs 7.452 % SW), NeuRRAM (130 nm RRAM, 48 cores, CIFAR-10 85.7 %), IBM 64-core PCM (CIFAR-10 92.81 % vs 93.67 %). Macros reach 15.6-194.4 TOPS/W (8-bit to binary, 22 nm foundry RRAM) but IBM's large analogue-weight PCM chips stay near 10 TOPS/W because converters and routing dominate. LLM/transformer work in 2025 is simulation only: hardware-aware trained Phi-3/Llama-3.2 reach 4-bit-level accuracy under a PCM noise model, and a CMOS gain-cell attention design estimates 4-5 orders lower attention energy than GPUs. Our VO2 nanogap is volatile (t50 about 0.12 us on device 2p2 of the same chip, supervisor's data), so it is a neuron/oscillator element, not an accelerator weight; our yield, drift and V_set variation mirror the gaps the field lists.",
+ "key_numbers": [
+  {
+   "quantity": "Peak energy efficiency range of memristive macros/chips in Huang Table 1",
+   "value": "2.2 TOPS/W (CHIMERA, 40 nm RRAM) to 718 TOPS/W (Khwa 2022, 40 nm PCM macro); 455 fJ to 1.4 fJ per op (1/eta), factor ~330; AS PRINTED: the review's own reference title for Khwa 2022 gives 20.5-65.0 TOPS/W (and Xue 2021 417.96 vs title 195.7); without these two rows the top is 416.5 TOPS/W (2.4 fJ, factor ~190)",
+   "source_key": "huang2024memristor",
+   "where_in_source": "Table 1 (p. 294), footnote c: peak values"
+  },
+  {
+   "quantity": "Multicore chip efficiencies plotted by Huang",
+   "value": "12.4 TOPS/W (Ambrogio, 35 M cells), 9.76 (Le Gallo), 40 (NeuRRAM; Table 1: 7-43), 251 (W.-H. Huang 2023), 110.14 (Yao 2020)",
+   "source_key": "huang2024memristor",
+   "where_in_source": "Fig. 4b; Table 1"
+  },
+  {
+   "quantity": "Conductance states used in edge-inference chips",
+   "value": "16-64 states (4-6 bit) suffice; single devices up to 2,048 levels (11 bit)",
+   "source_key": "huang2024memristor",
+   "where_in_source": "Memory cells as synaptic weights, p. 289"
+  },
+  {
+   "quantity": "Compute density, digital SRAM CIM (4 nm) vs best memristive entry (14 nm PCM)",
+   "value": "33.3-49.9 vs 0.4-1.55 TOPS/mm2",
+   "source_key": "huang2024memristor",
+   "where_in_source": "Table 1"
+  },
+  {
+   "quantity": "Energy gain of sign-based modified backpropagation on chip vs write-and-verify off-chip training",
+   "value": "about 100x",
+   "source_key": "huang2024memristor",
+   "where_in_source": "Learning for computing cores, p. 295"
+  },
+  {
+   "quantity": "IBM analog-AI chip energy efficiency (sustained, best chip)",
+   "value": "12.4 TOPS/W",
+   "source_key": "ambrogio2023analog",
+   "where_in_source": "abstract; Power section, Fig. 6a"
+  },
+  {
+   "quantity": "IBM analog-AI chip size",
+   "value": "35 million PCM devices, 34 tiles of 512x2048, 14 nm",
+   "source_key": "ambrogio2023analog",
+   "where_in_source": "abstract; Chip architecture"
+  },
+  {
+   "quantity": "RNNT word error rate on 5 chips vs software",
+   "value": "9.258 % vs 7.452 % (SWeq threshold 0.88 points away)",
+   "source_key": "ambrogio2023analog",
+   "where_in_source": "Fig. 5b text, p. 773"
+  },
+  {
+   "quantity": "Keyword spotting accuracy end-to-end on chip",
+   "value": "86.14 % (SWeq limit 85.88 %)",
+   "source_key": "ambrogio2023analog",
+   "where_in_source": "KWS section p. 771"
+  },
+  {
+   "quantity": "NeuRRAM accuracies",
+   "value": "MNIST 99.0 %, CIFAR-10 85.7 %, speech commands 84.7 %, 4-bit weights",
+   "source_key": "wan2022compute",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "NeuRRAM scale",
+   "value": "48 cores x 256x256 1T1R, 3 M RRAM, 130 nm",
+   "source_key": "wan2022compute",
+   "where_in_source": "p. 2, Fig. 1"
+  },
+  {
+   "quantity": "Noise-injection training effect on CIFAR-10",
+   "value": "25.34 % -> 85.99 %",
+   "source_key": "wan2022compute",
+   "where_in_source": "Fig. 5a text"
+  },
+  {
+   "quantity": "64-core PCM chip efficiency and throughput",
+   "value": "2.48-9.76 TOPS/W, 16.1-63.1 TOPS (8-bit I/O)",
+   "source_key": "legallo202364",
+   "where_in_source": "abstract and conclusion (arXiv 2212.02872)"
+  },
+  {
+   "quantity": "64-core PCM chip CIFAR-10",
+   "value": "92.81 % vs SW 93.67 %",
+   "source_key": "legallo202364",
+   "where_in_source": "ResNet-9 results, Fig. 3c"
+  },
+  {
+   "quantity": "4 Mb 22 nm RRAM macro",
+   "value": "15.6 (8b/8b) to 194.4 (binary) TOPS/W, 5.2-15.2 ns",
+   "source_key": "hung2021four",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "HERMES core",
+   "value": "10.5 TOPS/W, 1.59 TOPS/mm2, 256x256 PCM, 14 nm, 1 GHz",
+   "source_key": "khaddamaljameh2022hermes",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Conductance levels per memristor (foundry)",
+   "value": "2,048 in 256x256 arrays on CMOS",
+   "source_key": "rao2023thousands",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "MRAM crossbar MNIST",
+   "value": "93.23 % (SW 95.24 %), 64x64, 28 nm",
+   "source_key": "jung2022crossbar",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Gain-cell attention energy/latency",
+   "value": "6.1 nJ per token per head, 65 ns; 40,000-90,000x less energy than GPUs",
+   "source_key": "leroux2025analog",
+   "where_in_source": "Results, energy section and Fig. 5"
+  },
+  {
+   "quantity": "Gain-cell retention",
+   "value": "tau = 5 ms",
+   "source_key": "leroux2025analog",
+   "where_in_source": "p. 815"
+  },
+  {
+   "quantity": "VO2 nanoscale switching (same group)",
+   "value": "20 ps, <1.7 V, few fJ",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "abstract"
+  }
+ ],
+ "sources": [
+  {
+   "key": "huang2024memristor",
+   "doi": "10.1038/s44287-024-00037-6",
+   "title": "Memristor-based hardware accelerators for artificial intelligence",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Course ref [3]; full text read via NSF PAR public copy (record 10560117); Table 1 benchmark, Fig. 4 area/energy breakdown, outlook"
+  },
+  {
+   "key": "ambrogio2023analog",
+   "doi": "10.1038/s41586-023-06337-5",
+   "title": "An analog-AI chip for energy-efficient speech recognition and transcription",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "IBM 14 nm PCM, 35 M devices, 12.4 TOPS/W, RNNT near SWeq"
+  },
+  {
+   "key": "wan2022compute",
+   "doi": "10.1038/s41586-022-04992-8",
+   "title": "A compute-in-memory chip based on resistive random-access memory",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "NeuRRAM: full-stack co-design, measured accuracy on many tasks"
+  },
+  {
+   "key": "legallo202364",
+   "doi": "10.1038/s41928-023-01010-1",
+   "title": "A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "64-core PCM, 9.76 TOPS/W, CIFAR-10 92.81 %"
+  },
+  {
+   "key": "hung2021four",
+   "doi": "10.1038/s41928-021-00676-9",
+   "title": "A four-megabit compute-in-memory macro with eight-bit precision based on CMOS and resistive random-access memory for AI edge devices",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "22 nm foundry RRAM macro 15.6-194.4 TOPS/W"
+  },
+  {
+   "key": "khaddamaljameh2022hermes",
+   "doi": "10.1109/JSSC.2022.3140414",
+   "title": "HERMES-Core: 1.59 TOPS/mm2 PCM on 14-nm CMOS in-memory compute core",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "single PCM core, 10.5 TOPS/W (TU Delft repository copy)"
+  },
+  {
+   "key": "rao2023thousands",
+   "doi": "10.1038/s41586-023-05759-5",
+   "title": "Thousands of conductance levels in memristors integrated on CMOS",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "2,048 levels in foundry RRAM"
+  },
+  {
+   "key": "jung2022crossbar",
+   "doi": "10.1038/s41586-021-04196-6",
+   "title": "A crossbar array of magnetoresistive memory devices for in-memory computing",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Samsung MRAM, resistance summation"
+  },
+  {
+   "key": "yao2020fully",
+   "doi": "10.1038/s41586-020-1942-4",
+   "title": "Fully hardware-implemented memristor convolutional neural network",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "first full memristor CNN, MNIST >96 %"
+  },
+  {
+   "key": "buchel2025analog",
+   "doi": "arXiv:2505.09663",
+   "title": "Analog Foundation Models",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "LLMs (Phi-3, Llama-3.2) 4-bit-level under PCM noise model (simulated), NeurIPS 2025"
+  },
+  {
+   "key": "leroux2025analog",
+   "doi": "10.1038/s43588-025-00854-1",
+   "title": "Analog in-memory computing attention mechanism for fast and energy-efficient large language models",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "gain-cell attention, simulated, GPT-2 level"
+  },
+  {
+   "key": "jiang2025current",
+   "doi": "arXiv:2501.12644",
+   "title": "Current Opinions on Memristor-Accelerated Machine Learning Hardware",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "remaining challenges, not yet commercial success"
+  },
+  {
+   "key": "mannocci2023memory",
+   "doi": "10.1063/5.0136403",
+   "title": "In-memory computing with emerging memory devices: Status and outlook",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "orientation map; abstract only (PDF blocked by Cloudflare)"
+  },
+  {
+   "key": "lanza2025growing",
+   "doi": "10.1038/s41586-025-08733-5",
+   "title": "The growing memristor industry",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "industry status review, abstract only"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "same-group VO2, 20 ps fJ switching (used for lab link)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/D2/neurram_fig1.png",
+   "caption": "NeuRRAM co-design stack, chip, EDP and measured accuracy (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D2/ambrogio_fig1.png",
+   "caption": "IBM 14 nm analog-AI PCM chip, 34 tiles, duration-based routing (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D2/leroux_fig1.png",
+   "caption": "Gain-cell analog attention building blocks (CC BY)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/D2/tops_per_watt.png",
+   "caption": "Own plot: reported TOPS/W of RRAM/PCM macros and chips 2021-2023",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D2/huang_fig4.png",
+   "caption": "Huang 2024 Fig. 4: FoM of macros, capacity/TOPS/W of multicore chips, area and energy breakdown (AD/DA dominant); (c) Springer Nature, private study only",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'where memristors are used today': crossbar eq I=sum G V + IBM chip photo + 12.4 TOPS/W, 35 M devices",
+  "Synapse vs neuron slide: accelerators need non-volatile weights (2,048 levels); our VO2 is volatile (t50 0.12 us on device 2p2) -> neuron/oscillator",
+  "Energy slide: supervisor's 5 V (entered) pulse on device 2p2: ~0.11-0.14 nJ per switch (device sees ~10 V, 3.8-4.5 mW, since the program sets a 50-ohm load; 34 pJ was a lower estimate from the entered amplitude) vs ~81 fJ per analog op; same group's nanoscale VO2: few fJ",
+  "Our failures = field's gaps: yield (1/5), V_set drift 2.90->2.67 V, +32 % R after thermal cycle"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why is in-memory computing more efficient than a GPU?",
+   "a": "Weights do not move; Ohm and Kirchhoff do the MAC in one step; ADC/routing overhead reduces macro ~200 TOPS/W to ~10 TOPS/W at chip level."
+  },
+  {
+   "q": "Can VO2 devices be the weights?",
+   "a": "No: volatile (device 2p2 of the same chip relaxes in ~0.1 us), two states; they are neuron/oscillator elements."
+  },
+  {
+   "q": "Are these chips used for training?",
+   "a": "No, inference only; endurance and write energy limit training."
+  },
+  {
+   "q": "How close to software accuracy?",
+   "a": "CIFAR-10 92.81 vs 93.67 %; KWS 86.14 % within SWeq; RNNT WER 9.258 vs 7.452 %."
+  },
+  {
+   "q": "Do LLMs run on memristors?",
+   "a": "Only in simulation (Buchel 2025 with PCM noise model; Leroux 2025 gain cells)."
+  },
+  {
+   "q": "What does course reference [3] conclude, and what limits these accelerators?",
+   "a": "Peak efficiencies from a few to a few hundred TOPS/W over 21 memristive macros/chips (Table 1 prints 2.2-718, but the 718 contradicts the cited title, 65.0); IBM's large PCM chips near 10 TOPS/W, a smaller RRAM processor listed at 251; AD/DA conversion takes a substantial portion of area and power (Fig. 4c,d); 16-64 states suffice at the edge; on-chip learning still a major challenge; gap remains to commercial accelerators. Two authors co-founded TetraMem (declared)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Huang 2024 (course ref 3): resolved, full text read via NSF PAR public copy. Its Table 1 rows for works not opened here (Hung 2023, W.-H. Huang 2023, Xue 2021, Khwa 2022, CHIMERA, SRAM macros) are the review's compilation, unchecked. Table 1 labels ref. 129 (Chiu 2023, a spintronic macro by its title) as RRAM. Abstract says 'pivotal transition' to commercial products, outlook says a gap remains to commercially ready accelerators. Q. Xia and J. J. Yang declare they co-founded TetraMem.",
+  "Leroux 2025 quotes its gain differently: abstract 'two and four orders' (latency, energy), contribution list 'five and two', body x40,000-90,000 energy depending on GPU; simulated design, not silicon, and gain cells are CMOS not memristors.",
+  "Seed said Buchel et al. Nat. Comput. Sci. 2025 'analog foundation models': it is NeurIPS 2025 (arXiv 2505.09663); the Nat. Comput. Sci. Buchel paper is a different one (MoE / 3D AIMC), not read.",
+  "Industry status (TSMC/GF eRRAM/MRAM, Weebit, CrossBar, Mythic, TetraMem, Rain) not verified from open sources; marked unverified in the chapter. Lanza 2025 industry review is closed (abstract only).",
+  "TOPS/W values mix macro (Hung) and chip level (IBM) and different precisions; NeuRRAM uses EDP as figure of merit (TOPS/W only in Extended Data Fig. 12e); Huang lists it at 7-43 TOPS/W peak (Fig. 4b: 40).",
+  "Our 34 pJ per-switch estimate assumes the full 5 V across ~22 kOhm for ~30 ns; it is an upper bound (line and probe drop ignored).",
+  "Huang 2024 Table 1: Khwa 2022 row 20.5-718 TOPS/W vs the cited title 20.5-65.0; Xue 2021 row 11.91-417.96 vs title 11.91-195.7 (verifier, 25 Nov). Fig. 4b plots W.-H. Huang 2023 (~1.7e7 cells) at 251 TOPS/W, so 'chips near 10 TOPS/W' holds only for IBM's analogue-weight PCM chips."
+ ]
+}

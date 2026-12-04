@@ -1,0 +1,282 @@
+{
+ "thumb_loop.png": {
+  "title": "Summary: a volatile VO₂ switch with strong self-heating",
+  "sections": [
+   [
+    "Label explanation",
+    "- Tile 1: first loop of R5C5; orange dot set, blue dot reset (labels: four-loop means, rounded).\n- Tile 2: R(T), orange heating, blue cooling; dot at the 1 kΩ crossing; 'divided by 1000' marks the fall.\n- Tile 3: T_eff against power, green line 60 K/mW, dotted line the transition, black dot the set.\n- Tile 4: 2p2, readout 0.6 V (blue) and 2.0 V (orange) entered, dots at t50."
+   ],
+   [
+    "Explanation",
+    "The order follows the talk: what the device does (Task 2), why (Task 3 and the thermometer), how fast (Task 4, supervisor's data), and what is only predicted (Task 5 and the outlook).\nStress: threshold plus self-reset is what a firing neuron needs; heating is real, but the mean temperature at the set is 16 to 23 K below T_IMT; the fast numbers belong to 2p2, not R5C5."
+   ],
+   [
+    "Measured, model or inferred",
+    "Tiles 1, 2: measured, own. Tile 3: derived from own data; hot spot inferred. Tile 4: Zsigmond Pollner's data, our evaluation. 55 kHz: model. Matched devices: simulation."
+   ],
+   [
+    "Questions that may come",
+    "Q: What is your main result?\nA: R5C5 is a volatile threshold switch whose HRS heats by 60 K/mW, yet its mean temperature at the set is only about 44 °C: a thermal set needs a hot spot about twice the mean rise, or a field helps.\nQ: What would you do next?\nA: Loops at three or four stage temperatures with R(T) in one session: a thermal set power must go to zero at T_IMT. Then Task 5 at 2.25 to 2.5 V entered."
+   ],
+   [
+    "Where to read more",
+    "S0, S1, _settled.md rows 1, 7, 8, 18; backups 29 to 34."
+   ]
+  ]
+ },
+ "closing": {
+  "title": "Thank you",
+  "sections": [
+   [
+    "Explanation",
+    "Left: who did what. Mariana Uribe Unigarro and I took all measurements together. Zsigmond Pollner developed the set-up, guided us and gave the data set of 22 Oct 2026 (device 2p2): every set time, delay and relaxation in the talk comes from it, with our evaluation. András Halbritter and Tímea Török are named in the lab manual for concept, description, sample preparation and testing. The samples are from the Nanosensors Laboratory, HUN-REN Centre for Energy Research.\nRight: [1] to [5] are the course references; [6] Pósa 2023 (thermal and field effects in these nanogap devices), [7] Schmid 2024 (picosecond, femtojoule switching), [8] Pollner 2026 (VO2 oscillators, up to 167 MHz, slower reset with a readout offset). [8] was read in its arXiv version. Other sources stand on the slide where they are used.\nWhat to stress: say clearly which data are his. That is honest, and it invites his questions on 2p2 to backups 30 and 31."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why did you use the supervisor's data at all?\nA: Our devices did not switch under pulses, so we could not measure a set time or a relaxation on them. The supervisor gave us his data of device 2p2 from the same chip and set-up; the evaluation is ours.\nQ: Why is [8] on the list?\nA: It is the group's oscillator paper: the source of R_S > 4.5 kΩ, of short bursts, and of the slower reset under a readout offset, the same trend as backup 31. Its devices are sister devices, not our chip."
+   ],
+   [
+    "Where to read more",
+    "X1 and X1b (the group's papers), B6 (the group), S4 (reading plan)."
+   ]
+  ]
+ },
+ "lrs_filament.png": {
+  "title": "Backup: in the LRS a metallic filament widens with the current",
+  "sections": [
+   [
+    "Set-up",
+    "Task 2 DC loops of R5C5, 5 Nov 2026: myDAQ, device in series with R_S = 2.170 kΩ, V_bias = V_AI0 − V_AI1, I = V_AI1/R_S, 150 ms per point, two-wire. Only the 378 LRS points of the four loops (first point after the set to last before the reset). In the LRS the device takes only about 0.23 V, so R_S fixes the current, I ≈ (V_drive − 0.23 V)/2.17 kΩ: a current-controlled scan."
+   ],
+   [
+    "Label explanation",
+    "- Orange circles: the LRS points. Left: bias (mV) against current (mA).\n- Dotted line, plateau 231 mV (s.d. of points 1.2 mV): mean of the 223 points above 1.2 mA; 1.2 mV is the scatter of single points.\n- Black dot, reset 0.671 ± 0.003 mA, 300 ± 2 mV: last LRS point, mean ± s.d. of three loops.\n- Right: power V_bias·I (µW). Orange band: set power (last HRS point), four loops, for comparison.\n- Green dash-dot line, 0.24 ± 0.02 mW: power that holds a hot spot at the cooling transition.\n- Green dashed line, 0.54 ± 0.05 mW: power that would hold the whole heated zone there.\n- Black dot, reset (3 of 4 loops) 0.201 ± 0.001 mW."
+   ],
+   [
+    "Graph explanation",
+    "Each point is one DC step, P = V_bias·I. Read the down-sweep from right to left: flat voltage at high current; below 1.2 mA it rises to 0.30 V; at 0.67 mA the device jumps to the HRS (not drawn). A resistor would give a straight line through the origin; a flat line means R = V/I falls as 1/I, 452 Ω to 133 Ω."
+   ],
+   [
+    "Explanation",
+    "Constant voltage: a metallic strip of conductance G stays metallic by its own power V²G. If its heat loss grows with its width, loss = b·G, so V²G = b·G and V = sqrt(b): the voltage is fixed, the width follows the current. Slope −2.4 ± 0.7 Ω, practically zero.\nReset: as the current falls the filament narrows until it cannot stay at the transition and collapses. Hold a region at 58.1 °C from 25.9 °C: ΔT = 32.2 K. With the mean heating, 32.2/60 K/mW = 0.54 mW. With the hot-spot value fixed at the set, theta = (60.7 − 25.9)/0.258 mW = 135 K/mW, so 32.2/135 = 0.24 mW. Measured 0.201 mW: within 20 % of the hot spot, 2.7 times below the whole zone. Nothing was fitted to the reset."
+   ],
+   [
+    "Where the numbers come from",
+    "- 231 mV: 230.6 mV; up- and down-sweep agree within 1.4 mV.\n- Reset: three loops. The fourth (loop 3 on backup 33, cycle 2 in the report) reset early at 0.96 mA, 0.248 V, 0.239 mW; the next point showed about 13 Ω for one sample, cause unknown.\n- ± of 0.24: set-power scatter and ±1 °C on each transition; ± of 0.54: R_th ± 6 K/mW."
+   ],
+   [
+    "Measured, model or inferred",
+    "Plateau and reset point: measured, own data. Filament that widens: inferred; filaments were imaged only in larger devices (Kumar 2013). Holding powers: simple heat balance with our numbers (model). Hot spot: inferred."
+   ],
+   [
+    "Limits and assumptions",
+    "Two-wire: the metallic circuit read about 60 Ω, so up to 0.1 V of the plateau and 27 µW of the reset power may be in the leads; 231 mV is an upper bound. Same heat path assumed for filament and gap. No image."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why is the voltage constant in the LRS?\nA: The filament adjusts its width. If its heat loss is proportional to its width, the balance V²G = bG fixes V and leaves G free to follow the current.\nQ: How much survives the 60 Ω of leads?\nA: The true device voltage lies between 0.13 and 0.23 V at 1.7 mA and may even fall with current. The conclusion survives: the conductance grows at least in proportion to the current.\nQ: Is V_reset a device constant?\nA: No. The filament collapses at a fixed power, 0.201 mW; the voltage belongs to that point and depends on R_S.\nQ: Is the reset a load-line tangency?\nA: No. The branch slope there is about −300 Ω, far from −2170 Ω, so the operating point was still stable; the filament collapses at a minimum size."
+   ],
+   [
+    "Where to read more",
+    "G2a Step 4, W2, S6 (questions on backup 21), backup 33."
+   ]
+  ]
+ },
+ "pulse_power_ladder.png": {
+  "title": "Backup: pulse powers, and why R5C5 did not switch",
+  "sections": [
+   [
+    "Set-up",
+    "Task 4, 12 Nov 2026: Siglent SDG1062X (30 MSa/s, one sample 33 ns) sends pre-pulse, programming pulse and after-pulse through the device into scope CH1, 50 Ω terminated (OWON XDS3102A, 10 ns per point); a second output goes to CH2 as reference. R(t) = 2Z_0(η V_in/V_trans − 1). R5C5: 4.5 V entered, 333 ns, one shot. 2p2: supervisor's files, 22 Oct, 133 ns, 4 V and 5 V entered (15 shots at 5 V). DC bar: Task 2 loops."
+   ],
+   [
+    "Label explanation",
+    "- Orange bar, R5C5 DC sweep (0.15 s per point): P_set = V_set·I_set, 0.26 ± 0.02 mW, error bar s.d. of four loops; sets.\n- Grey bar, R5C5, 333 ns, ≈ 9 V (one shot): 1.5 to 1.6 mW, no switch.\n- Grey bar, 2p2, 133 ns, ≈ 8 V (4 V entered): 2.3 to 2.9 mW, no switch.\n- Orange bar, 2p2, 133 ns, ≈ 10 V (5 V entered): 3.8 to 4.7 mW, sets after 37 ns.\n- Dark part of a bar: up to the low end; light part: range between evaluations (low end: edge transient removed; high end: not).\n- Bracket, ≈ 6 × DC set power: 1.58/0.26. Log x axis: P = V²/R.\n- 37 ± 5 ns: on the flat top, 15 shots; 78 ± 3 ns: from 10 % of the edge (group's definition)."
+   ],
+   [
+    "Graph explanation",
+    "The program sets the generator load to 50 Ω, so an entered amplitude V_e is what a 50 Ω load gets: the source is 2V_e behind 50 Ω. The device in series with the 50 Ω scope input sees 2V_e·R/(R + 100 Ω). R5C5: 2 × 4.5 × 51 000/51 100 = 8.98 V; 8.98²/51 kΩ = 1.58 mW (high end); with 54.5 kΩ after removing the edge transient, 1.5 mW. 2p2: (8 V)²/22 kΩ = 2.9 mW, 2.3 mW corrected; (10.1 V)²/21.0 kΩ = 4.7 mW, /26.9 kΩ = 3.8 mW."
+   ],
+   [
+    "Explanation",
+    "Compare power, not voltage. A DC point lasts 150 ms, so the surroundings warm too. Per mW, DC lowered R about 20 times more: x = ln(R_0/R) = ln(52.3/30.7) = 0.53 at 0.27 mW, about 2 per mW; pulse x = 0.13 at 1.49 mW, 0.09 per mW. If that slow part had one time constant, x = 2.9(1 − e^(−333 ns/τ)) ≤ 0.19 gives τ > 5 µs. Energy is not the criterion: 2p2 absorbed about 220 pJ up to its set, the 8 V pulse about 300 pJ without a set."
+   ],
+   [
+    "Where the numbers come from",
+    "- 12 to 20 %: 54.5 against 62.1 kΩ = 12 ± 3 %; raw, 52.4 against 62 to 67 kΩ. The report said no change: it compared with the 9-point pre-pulse, which sits on the edge overshoot and reads 15 % low.\n- 9.0 ± 0.1 V: not measured in that shot (CH2 clipped at 2.56 V); from the pre-pulse ratio; the channels bound it to 5.1 to 10.1 V.\n- 10 to 16 V: four scalings from 2p2: same voltage 10.1, same relative drop 10.9, same power 13.0, one-node runaway 16 V.\n- 10 V limit: 20 V peak to peak open circuit, so about 10 V on a high resistance (5 V entered)."
+   ],
+   [
+    "Measured, model or inferred",
+    "Bars: from measured traces (R5C5 ours, 2p2 Zsigmond Pollner's). 9 V: inferred. Factor 20, 5 to 12 µs, 10 to 16 V: our estimates."
+   ],
+   [
+    "Limits and assumptions",
+    "Two devices; 2p2 has no DC loop. R5C5: one shot; its DC data predate the thermal cycle."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why did 9 V for 333 ns not switch a device that sets at 2.8 V?\nA: It got 1.5 to 1.6 mW, below the 2.3 to 2.9 mW that left 2p2 unswitched. The DC set at 0.26 mW uses a slow heat path a 333 ns pulse cannot reach.\nQ: Are you sure 9 V reached the device?\nA: Not measured in that shot. The 50 Ω load setting gives 9.0 V; unclipped shots confirm the rule, 2.0 V entered read 2.01 V on 50 Ω.\nQ: What would you try instead?\nA: Longer pulses at the same 9 V, tens to hundreds of µs; the generator memory allows about 0.5 ms.\nQ: Did R5C5 respond at all?\nA: Yes, R fell by 12 to 20 % during the pulse; it stayed below threshold."
+   ],
+   [
+    "Where to read more",
+    "G2b Step 4, S1 open point 4, _settled.md rows 2 to 5, X2, backups 31 and 32."
+   ]
+  ]
+ },
+ "relax_2p2_recovery_wide.png": {
+  "title": "Backup: why the recovery slows down at a higher readout",
+  "sections": [
+   [
+    "Set-up",
+    "Supervisor's files, 22 Oct 2026, device 2p2, same set-up. Each shot: pre-pulse, a 5 V entered, 133 ns pulse (about 10 V on the device) that sets it, then a readout of 0.6 to 2.0 V entered for about 2 µs; 13 shots, one per level; η = 0.96 (file headers). Our devices did not switch under pulses, so we had no relaxation of our own."
+   ],
+   [
+    "Label explanation",
+    "- Grey band, pulse: the programming pulse (smeared by the average; t = 0 is its end).\n- Log y: resistance of 2p2.\n- Lines blue to orange: readout (entered) 0.6, 0.9, 1.2, 1.5, 1.85, 2.0 V, six of the 13 shots.\n- Dots: t50 = 0.12 µs (0.6 V) and 1.05 µs (2.0 V).\n- Right, black circles, solid line: t50; amber squares, dashed: t90; log y.\n- Blue band and line: mean ± s.d. of the 8 shots up to 0.95 V, 0.12 ± 0.03 µs.\n- Source line: entered levels, 2.0 V ≈ 4 V on the device."
+   ],
+   [
+    "Graph explanation",
+    "Both channels are averaged over 5 samples (50 ns) before R = 2Z_0(η V_in/V_trans − 1). R_min: lowest R in the first 400 ns; R_end: median of the last 0.4 µs. Half-way in log R is sqrt(R_min·R_end): 2.0 V, sqrt(7.4 × 30.7) ≈ 15 kΩ. t50 is when R first passes it; t90 likewise. At 0.6 V R is back in about 0.2 µs. At 2.0 V it creeps from 7 to 16 kΩ in 1.1 µs, then jumps to 30 kΩ within about 100 ns. Simple cooling would be fastest at the start; here the start is slow and the end fast."
+   ],
+   [
+    "Explanation",
+    "The readout keeps heating. At almost fixed voltage it gives V²/R. While the region is conducting, R is low and the heating high; as it shrinks, R rises, the power falls and cooling wins faster: a runaway towards the HRS. At 2.0 V entered: about 4 V on 7 to 10 kΩ, 1.6 to 2.2 mW, close to the 2.3 to 2.9 mW pulse that did not set 2p2, so a second, weaker programming pulse; 1.05 µs measures heating against cooling. Up to 0.95 V entered the readout still puts 0.2 to 0.5 mW in, so 0.12 µs is an upper bound; the group's pump-probe with a short weak probe gives under 600 ps. The DC holding voltage (0.23 V) does not apply: after 133 ns 2p2 is at about 7 kΩ, not a complete filament."
+   ],
+   [
+    "Where the numbers come from",
+    "- 0.12 ± 0.03 µs: mean ± s.d. of 8 levels, one shot each; error of the mean ±0.01 µs, plus ±0.015 µs from where t = 0 is placed.\n- 1.05 µs: one shot; variants 1.02 to 1.18 µs, so about 1.0 ± 0.2 µs. t90 at 2.0 V: 1.24 µs. R after recovery 33 ± 1 kΩ.\n- The 50 ns average moves t50 by at most 5 ns."
+   ],
+   [
+    "Measured, model or inferred",
+    "R(t), t50, t90: measured by Zsigmond Pollner, evaluated by us. Readout heating as the cause: our reading, supported by Pollner 2026. Holding level: not shown."
+   ],
+   [
+    "Limits and assumptions",
+    "Levels above 0.95 V: one shot each. 1/t50 = (1 − V²/V_h²)/t_0 with t_0 ≈ 100 ns gives V_h ≈ 2.1 V entered, but a law without a holding level fits almost as well (chi-squared 12.2 against 10.6). No DC loop or R(T) of 2p2."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why not exponential?\nA: The heating by the readout falls as R rises, so the cooling speeds up: slow start, fast end.\nQ: Is t50 a property of the device?\nA: Of device and readout together; both values are upper bounds for the device's own recovery.\nQ: Does it stay on above some readout level?\nA: Not shown. An extrapolation reaches zero rate near 2.1 V entered, but that law is an assumption.\nQ: Is 0.12 µs the thermal time of R5C5?\nA: No. It belongs to 2p2; the thermal time of R5C5 was not measured, its DC heat path is slower than about 5 to 12 µs.\nQ: How would you measure it cleanly?\nA: Pump-probe with a short weak probe, as in the group's 2024 paper."
+   ],
+   [
+    "Where to read more",
+    "G2b Step 3, X2 (8), S6 (supervisor, readout question), _settled.md rows 5, 6; backup 30."
+   ]
+  ]
+ },
+ "pulse_probe_test.png": {
+  "title": "Backup: error budget of the pulsed resistance",
+  "sections": [
+   [
+    "Set-up",
+    "Reference: an SMD resistor marked 4701 (4.7 kΩ). DC (Task 1): two sweeps with the myDAQ and R_S, slope of I against V_bias. Multimeter: handheld meter through the needles. Pulsed (Task 4, 12 Nov): one needle on each pad, pulse sequence, CH1 first on the 4 V range, then on 80 mV. Throughput test (figure): both needles on one pad, so R = 0 and CH1/CH2 = η."
+   ],
+   [
+    "Label explanation",
+    "- Step (mV): smallest digitisation step of CH1 on that range.\n- Noise (mV): scatter of CH1 on the readout level.\n- V_trans (mV): mean transmitted level on the readout.\n- R (kΩ): result with its uncertainty.\n- Note under the table: sigma_R formula (sigma = standard uncertainty), sigma_trans and sigma_in one digitisation step, sigma_η of η; Z_0 = 50 Ω.\n- Figure, green filled circles, solid: reference CH2; black open squares, dashed: CH1 through both needles.\n- CH1 arrives 7 ns later: a delay set in the generator (report).\n- η = V_CH1/V_CH2 = 0.98 ± 0.01.\n- Takeaway 1.4 sigma: the gap in units of the combined standard uncertainty."
+   ],
+   [
+    "Graph explanation",
+    "Pre-pulse at 0.4 V, short pulse to about 1.8 V, readout at about 0.25 V. Zero levels (mean before the trigger) are subtracted. η = mean CH1/mean CH2 on the readout, 0.25 to 2.05 µs, 180 points: 0.983 ± 0.0015 statistically, 0.993 on the pre-pulse; ±0.01 covers this level dependence. A contact resistance r would give η = 100/(100 + r), so r ≤ 2Z_0(1/η − 1) = 1.8 Ω."
+   ],
+   [
+    "Explanation",
+    "Worked example, 80 mV range: R = 100 Ω × (0.98 × 251/4.78 − 1) ≈ 5.04 kΩ. Formula: 5.14 kΩ × sqrt((0.025/4.78)² + (1.25/251)² + (0.01/0.98)²) = 5.14 kΩ × 0.0125 ≈ 0.06 kΩ (the report). On the 4 V range the signal is only about 4 steps high: ±1.1 kΩ.\nMissing term: η was taken at 500 mV/div, the resistor at 10 mV/div; each range has 1.5 % gain accuracy, the ratio is uncertain by 1.2 %: 63 Ω. With η 52 Ω, terminators 30 Ω (assumed) and small terms below 10 Ω: 89 Ω. DC: 5.17 ± 0.03 kΩ (R_S reading 12 Ω, input gain mismatch up to 23 Ω). Gap 129 Ω: 129/sqrt(89² + 26²) = 1.4.\nAbove nominal: pulsed +7 %, DC +10 %, meter +11 %. DC and the meter share the handheld meter (R_S was read with it); a common 3 % scale error would reconcile all three (hypothesis). Contacts at most 2 Ω; a TCR of 100 ppm/K would need 1000 K. So the resistor itself seems about 7 % high."
+   ],
+   [
+    "Where the numbers come from",
+    "- Without the zero correction (CH1 zero −0.258 mV, 5.4 % of the signal): 5.19 kΩ, an agreement with DC by coincidence.\n- ±40 % (slide 15): half the 16 to 84 % spread of single points on the 4 V range.\n- HRS: 0.25 V × 100/51 100 × 0.98 ≈ 0.48 mV transmitted; the zero level then dominates, about 10 %."
+   ],
+   [
+    "Measured, model or inferred",
+    "Table values: measured, own. Gain 1.5 %: data sheet. Terminator tolerance: assumed. 3 % meter error: hypothesis. Resistor 7 % high: inferred."
+   ],
+   [
+    "Limits and assumptions",
+    "Checked statically and at 5 kΩ only; no 50 kΩ reference through the same needles. η taken on another range than the data."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why does a 4.7 kΩ resistor read 5.17?\nA: Not the contacts: η allows at most 2 Ω. The pulsed value, independent of R_S and the meter, is still 7 % high, so the part itself is off; a 3 % meter error may explain the rest.\nQ: The report said 2 sigma, now 1.4. Why?\nA: The report's formula left out the scope gain on two ranges. With it the budget is ±0.09 kΩ.\nQ: How good is the method at 50 kΩ?\nA: About 10 %: only 0.4 to 0.8 mV are transmitted and the zero level dominates.\nQ: How would you fix it?\nA: η on the range used for the data, a four-wire calibrated reading, and a 50 kΩ reference through the same needles."
+   ],
+   [
+    "Where to read more",
+    "X2 sections 2 and 7, G1, S6 (errors instructor, first question); backups 30, 34."
+   ]
+  ]
+ },
+ "vset_vreset_loops.png": {
+  "title": "Backup: the set voltage fell and the resistance rose with use",
+  "sections": [
+   [
+    "Set-up",
+    "Four DC loops of R5C5 on 5 Nov: loop 1 from the first file (drive steps 0.05 V), loops 2 to 4 from the three-cycle file (0.02 V); 150 ms and 20 samples per point; Peltier off, room temperature not recorded. On 12 Nov: R(T) run up to 63.6 °C, a 0.3 V DC check before and after; the pulsed session 70 to 80 min later, needles landed again."
+   ],
+   [
+    "Label explanation",
+    "- Top, orange dots: V_set, bias at the last point before the jump; thin line joins the loops in order.\n- Orange dashed line and band: mean ± s.d., 2.79 ± 0.09 V.\n- falls: 2.90 → 2.67 V (p = 0.08): rank test.\n- Bottom, blue dots: V_reset, last LRS point; dashed line and band 0.29 ± 0.03 V.\n- x: loops 1 to 4 of R5C5. Loop 3 is cycle 2 of the report table.\n- Cards: values as in the text below."
+   ],
+   [
+    "Graph explanation",
+    "V_set per loop: 2.896, 2.797, 2.775, 2.673 V. V_reset: 0.302, 0.300, 0.248, 0.297 V. Pure scatter would put the four dots in a random order inside the band. They fall in strict order. V_reset is flat except loop 3, the early reset at 0.96 mA."
+   ],
+   [
+    "Explanation",
+    "Rank test: four values fall in strict order by chance once in 24; we saw the direction afterwards, so two-sided p = 2/24 = 0.08. A straight line: −69 ± 11 mV per loop, scatter around it 0.025 V, 0.9 %. The group's Pt/Ti devices show about 1 % from cycle to cycle, so our 8 % is about ten times that: the device or its temperature changed.\nStage warming: the device as its own thermometer gives an ambient of 26.1, 25.4, 25.7, 26.5 °C. With about −60 mV/K (model) the net +0.4 K explains −24 mV of −223 mV, a tenth; the two warming steps, +1.1 K, explain −66 to −77 mV, at most a third. The first fall, −0.1 V, came while the device was 0.7 K cooler.\nResistance: 54.3 → 71.5 kΩ after the cycle. From 32 to 50 °C the cooling branch lies a nearly constant factor 1.4 to 1.55 above the heating branch; an added 17 kΩ in series would give a factor growing from 1.4 to 1.65. So the change scales with the film: film path, not contact. Pulsed session: 62 kΩ (+14 %) and 67 kΩ (+23 %), about half of +32 %."
+   ],
+   [
+    "Where the numbers come from",
+    "- ±0.09 V: s.d. of four loops, itself uncertain by about 40 %.\n- 54.3 ± 0.3 and 71.5 ± 0.5 kΩ: fits of the 0.3 V checks; the ± includes R_S.\n- 62 kΩ: 62.1 ± 1.5, four long low-voltage readings; 67 ± 1 kΩ: after-pulse; 51 kΩ: 9-point pre-pulse on the edge overshoot, 15 % low."
+   ],
+   [
+    "Measured, model or inferred",
+    "V_set, V_reset, 54.3 and 71.5 kΩ: measured, own. −60 mV/K: model. Film, not contact: inferred, medium confidence. Half still there: likely, not proven."
+   ],
+   [
+    "Limits and assumptions",
+    "Four loops, one cycle. Whether R5C5 still switched in DC after the cycle was NOT tested (no DC loop on 12 Nov); do not say it did. What is known: on cooling it still made the full transition. Noise before the set: not measured; a point averages 20 samples and the card is too coarse."
+   ],
+   [
+    "Questions that may come",
+    "Q: Drift or scatter?\nA: Four values cannot decide, p = 0.08. But the fall is about ten times the group's 1 % spread, so it is not noise.\nQ: Is it the stage warming?\nA: At most a third; the first step has no thermal counterpart.\nQ: Ageing or damage?\nA: Cause not identified. It still made the full transition on cooling, and the change scaled with the film resistance.\nQ: How many loops would you need?\nA: At least tens, better 50 on one needle landing with the stage temperature logged.\nQ: Why does V_set fall while R rises?\nA: Different days: V_set fell on 5 Nov at nearly constant set current, R rose on 12 Nov after the cycle."
+   ],
+   [
+    "Where to read more",
+    "S1 open point 7, W3, X2 (3), G2a, S6 (backup 26 questions)."
+   ]
+  ]
+ },
+ "table:Quantity|On the slides|The ± is|Not in it": {
+  "title": "Backup: what each ± means, and what it leaves out",
+  "sections": [
+   [
+    "Label explanation",
+    "- Quantity: the result. On the slides: as quoted.\n- The ± is: what the ± measures (scatter or systematic).\n- Not in it: the larger term the ± leaves out.\n- p = 0.08: rank test of the fall. T_IMT: transition temperature; T_eff: resistance-weighted mean temperature from the device as its own thermometer; R_th: mean heating per mW; η: probe throughput; 2p2: supervisor's device."
+   ],
+   [
+    "Explanation",
+    "Most ± values are Type A: the scatter of repeated readings. The systematic terms come from data sheets, calibration and definitions, and are larger. A standard deviation of four values is itself uncertain by about 1/sqrt(2(n − 1)) ≈ 40 %.\nHot spot, as a condition: if the set is thermal, the hottest point needs (60.7 − 25.9)/(44.3 − 25.9) = 34.8/18.4 ≈ 1.9 times the mean rise. A field-assisted trigger would not need it. The factor depends on the unrecorded room temperature of 5 Nov (130 to 144 K/mW)."
+   ],
+   [
+    "Where the numbers come from",
+    "- V_set 2.79 ± 0.09 V: s.d. of 2.90, 2.80, 2.78, 2.67 V; mostly the fall; error of the mean 0.05 V (meaningless with a trend).\n- T_IMT 60.7/58.1 °C at the 1 kΩ crossing, one run. ±1 °C: digit 0.26 K and the definition (steepest slope 61.7/58.3 °C). Thermometer chain: myDAQ DMM ±(0.8 % + 3 Ω) on the PT-1000 = ±3.35 K bound, standard 1.9 K; total about ±2.1 K; linear formula reads 0.35 K high.\n- T_eff 44.3 ± 0.8 °C: s.d. of four loops with the R(T) of 12 Nov unscaled; other calibrations give 38 to 44 °C, so 16 to 23 K below 60.7 °C.\n- R_th 60 ± 6 K/mW: loops 2.5, fit range 3.9, calibration map 0.4, 5 % for the R(T) slope (3.0), added in quadrature, about 5.5 → 6. A constant offset between sensor and chip cancels.\n- 5.04 ± 0.09 kΩ: scope gain 63 Ω, η 52 Ω, terminators 30 Ω (backup 32).\n- 37 ± 5 ns: s.d. of 15 shots from the start of the flat top; 78 ± 3 ns from 10 % of the edge; the edge itself takes about 30 ns. The first halving falls within 1 to 3 samples of 10 ns: set ≤ 30 ns.\n- Pulse powers: ranges (backup 30)."
+   ],
+   [
+    "Measured, model or inferred",
+    "Values: measured or derived from own data, except the delay (Zsigmond Pollner's data, our evaluation). Systematic sizes: data sheets (myDAQ, OWON), one assumption (terminators)."
+   ],
+   [
+    "Limits and assumptions",
+    "No calibration of the PT-1000; one R(T) run a week after the loops, the device changed during it; sensor beside the chip, gradient not known; the delay depends on the edge definition at the 20 ns level."
+   ],
+   [
+    "Questions that may come",
+    "Q: What is the real uncertainty of the 44 °C?\nA: +1 statistical, about −6 systematic: 38 to 44 °C. In every reading it stays 16 to 23 K below T_IMT.\nQ: Does the set need a hot spot at all?\nA: Only if it is thermal; then about 1.9 times the mean rise. A field-assisted trigger would not need it; our data cannot decide.\nQ: Why 61 ± 1 if the chain is ±2 K?\nA: ±1 is the reproducibility of the evaluation; the absolute scale has about 2 K more, from the DMM accuracy.\nQ: What would you measure next?\nA: R(T) and loops in one session at 3 or 4 stage temperatures; 50 loops; PT-1000 against a calibrated thermometer; a non-clipping reference and an amplitude series; then Task 5."
+   ],
+   [
+    "Where to read more",
+    "X2 (all sections), G2a Step 2, S6 (errors instructor), _settled.md rows 7, 8, 12, 15."
+   ]
+  ]
+ }
+}

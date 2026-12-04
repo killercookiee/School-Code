@@ -1,0 +1,11 @@
+{
+  "id": "S2",
+  "title": "Question bank for the discussion",
+  "summary": "Synthesis chapter that merges the several hundred QA items and exam_questions of the topic chapters and notes (including the new chapters W1-W4, X1, X1b, X2 and the repaired C1, B3, B4, B8, G1, A3, C5, B2, D2) into 151 questions with model answers, organised in 12 sections. It opens with the fifteen questions most likely from the group, reworked for the supervisor of the measurement (Zsigmond Pollner, first author of the group's 2026 oscillator paper, who recorded the device-2p2 relaxation data): Task 5 circuit and expected trace, oscillation condition and the 58 +- 4 kHz (45-70 kHz) estimate, comparison with his RS-C and in-line oscillators, relaxation versus readout offset, non-exponential relaxation, the 9.0 V actually delivered, why R5C5 did not switch, thermal versus field against Posa 2023, the constant LRS voltage, the R(T) loop and the +32 %, T_IMT and its 2 K uncertainty, the X2 budget, and noise; each has at most five sentences, its number and the chapters to read. A caution box states the values to use (aligned with notes/_settled.md) without the history of earlier drafts, and a table gives the definitions and uncertainty meanings of our numbers. The chapter closes with three honest ways to answer an unknown question.",
+  "problems": [
+    "Bibliography overfull line from the unchanged koomey2025electricity entry (shared by A1, R5, S0, S2, S4); check_chapter.sh still prints CHAPTER OK.",
+    "Numbers that remain soft after the checks and are flagged in the text: whether a relaxation holding level exists, 223 pJ (corrected) vs about 310 pJ (raw) before the 2p2 set, the slow DC heat path of R5C5 (> 5-12 us, inference), the origin of the parasitic RC current, the hot-spot size, and every own-model number of the Task 5 circuit (spike height, energy per spike).",
+    "Lag sensitivity quoted as 0.16 K per second of lag (W3, checked: 0.162 K/s); _settled.md says about 0.17 K/s.",
+    "S5 has no checker's report, so it was not used."
+  ]
+}

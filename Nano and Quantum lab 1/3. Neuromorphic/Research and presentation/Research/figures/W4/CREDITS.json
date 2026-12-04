@@ -1,0 +1,34 @@
+[
+ {
+  "file": "kumar2025_fig2.png",
+  "source_key": "kumar2025noise",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2411.06605",
+  "caption": "NbO2: current traces (Gaussian vs telegraph), PSDs, S_I/I^2 at 1 Hz vs bias"
+ },
+ {
+  "file": "schmid2026_fig1.png",
+  "source_key": "schmid2026voltage",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0 (published version)",
+  "url": "https://doi.org/10.1021/acsami.6c11498",
+  "caption": "Schmid 2026 Fig. 1"
+ },
+ {
+  "file": "schmid2026_fig2.png",
+  "source_key": "schmid2026voltage",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0 (published version)",
+  "url": "https://doi.org/10.1021/acsami.6c11498",
+  "caption": "Schmid 2026 Fig. 2"
+ },
+ {
+  "file": "W4_own_noise_floor.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own analysis of own measurement (task-2 data, R5C5)",
+  "url": "",
+  "caption": "R5C5 myDAQ noise floor versus published levels; loop-1 two-level event"
+ }
+]

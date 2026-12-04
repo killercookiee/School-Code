@@ -1,0 +1,26 @@
+[
+ {
+  "file": "maher2024_fig1_vo2_oscillator.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "VO2 crossbar relaxation oscillator: load line, measured I-V, SEM, waveform"
+ },
+ {
+  "file": "maher2024_fig3_graph_coloring.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 3",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "Graph colouring of four maps with 3-6 capacitively coupled VO2 oscillators, incl. South America"
+ },
+ {
+  "file": "maher2024_fig4_shil_maxcut.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 4",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "Max-cut mapping with second-harmonic injection locking"
+ }
+]

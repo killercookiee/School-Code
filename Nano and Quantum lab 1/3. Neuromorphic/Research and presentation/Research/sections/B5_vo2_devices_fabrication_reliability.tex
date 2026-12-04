@@ -1,0 +1,366 @@
+% B5 : Making VO2 devices: fabrication, variability, endurance and ageing
+\chapter{Making VO$_2$ devices: fabrication, variability, endurance and ageing}\label{ch:B5}
+
+\begin{takeaways}
+\begin{itemize}
+\item \VO{} is an intermediate oxide: between \ce{V2O3} and \ce{V2O5} lie the Wadsley ($\mathrm{V}_n\mathrm{O}_{2n+1}$) and
+  Magn\'eli ($\mathrm{V}_n\mathrm{O}_{2n-1}$) phases, and \ce{V2O5} is the stable end point in oxygen
+  \cite{posa2021rational,maher2024highly}. The group's route (air oxidation of evaporated V) works only near
+  \SI{400}{\celsius}; there, \SIrange{3.0}{3.5}{\hour} gives \VO{}-rich films with grains of \SIrange{100}{200}{\nano\meter}
+  and a resistance ratio of 44--68 \cite{posa2021rational}. The group's published device films are a \SIrange{30}{50}{\nano\meter} \VO{} skin on
+  about \SI{180}{\nano\meter} of \ce{V2O5} \cite{posa2023interplay,schmid2026voltage}. For our chip the manual's Figure~I.3.1b gives Pt (\SI{60}{\nano\meter}) on Ti (\SI{5}{\nano\meter}) electrodes, a gap of about \SI{30}{\nano\meter} and \SI{50}{\nano\meter} \VO{} on \ce{SiO2}; how that film was made is not stated (Chapter~\ref{ch:S1}).
+\item Planar \VO{} devices need no electroforming. Yi et al.\ abandoned forming \VO{} from \ce{V2O5} (voids, electrode damage,
+  poor yield) and made electroforming-free crossbars with 98--100\,\% yield over 576 devices and a device-to-device
+  threshold spread (coefficient of variation, CV) of 7--13\,\% \cite{yi2018biological}.
+\item Cycle-to-cycle spread grows when the grain size approaches the device size: CV$(V_{\mathrm{IMT}})$ = 0.21\,\% with
+  \SI{32}{\nano\meter} grains against 1.75--1.91\,\% (and two separate threshold modes) with \SI{210}{\nano\meter} grains in identical
+  \SI{600}{\nano\meter} channels \cite{bidoul2024tuning}. In a \SI{30}{\nano\meter} gap on \SIrange{100}{200}{\nano\meter} grains,
+  each device probably probes only a few grains or grain boundaries (P\'osa et al.\ infer ``only a few \VO{} grains'' from steps in $R(T)$
+  \cite{posa2023interplay}; our inference, not a measurement).
+\item Reported endurance spans five decades: \numrange{e4}{e5} DC cycles for the group's \SI{30}{\nano\meter} devices
+  \cite{posa2023interplay}, $>\num{2.66e7}$ pulses (Yi) \cite{yi2018biological}, \num{1.6e7} cycles in voltage mode against
+  $>\num{2.6e8}$ in current mode (Crunteanu) \cite{crunteanu2010voltage}, $>\num{e9}$ \cite{zhou2019high} and $>\num{e10}$
+  \cite{radu2015switching}. The drive mode matters as much as the material: voltage drive ended in film
+  discolouration and exfoliation from heat accumulation \cite{crunteanu2010voltage}.
+\item Thermal cycling alone raises the room-temperature resistance of polycrystalline \VO{} films and widens the hysteresis
+  \cite{mani2007observation}; the \SI{\approx 1}{\percent} c-axis length change at the transition
+  (\SI{5.755}{} to \SI{5.700}{\angstrom}) causes domains and cracking \cite{park2013measurement}. Unprotected \VO{} oxidises
+  towards \ce{V2O5} in humid heat: a bare film lost its transition within 15 days at \SI{60}{\celsius} and 90\,\% RH \cite{chang2019mitigating}.
+\item Our reading (box at the end): the \SI{32}{\percent} rise (\SI{54.3}{} to \SI{71.5}{\kilo\ohm}) was probably only \emph{partly} reversible. About 70 to \SI{80}{\minute} later, after
+  the needles had been lifted and set down again, the long low-voltage readouts of the pulsed set-up gave 60 to \SI{67}{\kilo\ohm}: about half of the rise was still there (likely, not proven: the pulsed method is less exact at \SI{60}{\kilo\ohm}; the \SI{51}{\kilo\ohm} of the short pre-pulse sits on an edge overshoot, Chapter~\ref{ch:S1}). Bulk air oxidation in
+  minutes at \SI{64}{\celsius} is negligible by an Arrhenius estimate ($\sim$\numrange{e-14}{e-10} of the rate at
+  \SI{400}{\celsius}, with the $E_a$ of \cite{posa2021rational}). The cause is not identified; the rise scaled with the film resistance at every temperature, which points to the film path rather than an added contact resistance.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+Our five devices did not behave alike. One switched at \SI{2.8}{\volt}; four did not switch at \SI{4}{\volt}. The one that switched
+needed less voltage in each loop, and one heating cycle raised its resistance by a third. The examiners made these devices, and
+they will ask whether such behaviour is normal. This chapter collects what the literature says about how \VO{} devices are made,
+how much they scatter, how long they live and how they age.
+
+\paragraph{A narrow chemical window.} Vanadium has the oxidation states $+2$ to $+5$. Between \ce{V2O3} ($+3$) and \VO{} ($+4$) lie the
+Magn\'eli phases $\mathrm{V}_n\mathrm{O}_{2n-1}$ ($3\le n\le 9$); between \VO{} and \ce{V2O5} ($+5$) lie the Wadsley phases
+$\mathrm{V}_n\mathrm{O}_{2n+1}$ such as \ce{V6O13} and \ce{V3O7} \cite{maher2024highly}. (P\'osa et al.\ \cite{posa2021rational} assign the two
+names the other way round; the formulas fix the order, and Maher et al.\ use the standard assignment above.) In oxygen at high temperature \ce{V2O5} is the thermodynamic end point, so
+\VO{} is only an intermediate on the way there \cite{posa2021rational}. Every growth method (reactive sputtering, pulsed laser
+deposition, sol--gel, atomic layer deposition (ALD) with an anneal, oxidation of a metal film) therefore has
+a narrow process window, and a film usually contains some neighbouring phases and grain boundaries with a different stoichiometry
+\cite{posa2021rational,maher2024highly}. A few per cent of extra oxygen or a few degrees of extra anneal changes the result.
+
+\paragraph{Why a device scatters more than a film.} A film is an average over many grains. A two-terminal nanodevice is not:
+its switching starts in the hottest spot and runs along one percolation path \cite{bidoul2024tuning}. In the thermal picture the
+device switches when Joule heating brings the hot spot to $T_{\mathrm{IMT}}$,
+\begin{equation}
+  T_0 + \Rth\,P_{\mathrm{set}} = T_{\mathrm{IMT}}, \qquad P_{\mathrm{set}} = \frac{\Vset^2}{\RHRS(\Vset)}
+  \;\Rightarrow\; \Vset^2 \approx \frac{\RHRS\,(T_{\mathrm{IMT}}-T_0)}{\Rth},
+  \label{B5:eq:thermal}
+\end{equation}
+where $T_0$ is the stage temperature and \Rth{} the thermal resistance from the hot spot to the surroundings. This is the
+``critical temperature'' model, $V_{\mathrm{th}}^2 \propto (T_{\mathrm{IMT}}-T_0)$ \cite{pergament2016vanadium}. Every factor in
+Eq.~\eqref{B5:eq:thermal} depends on which grains bridge the gap: \RHRS{} (grain boundaries, oxygen content), \Rth{} (gap size,
+substrate, the \ce{V2O5} underlayer) and the local $T_{\mathrm{IMT}}$ (strain, stoichiometry; see the chapter on the transition
+temperature). When only one or two grains sit in the gap, nothing averages out.
+
+\paragraph{Why devices age.} The structural part of the transition (monoclinic M1 to rutile R) shortens the rutile c-axis by
+about 1\,\% \cite{park2013measurement}. In a clamped film every transition strains grain boundaries and interfaces, which produces
+domains and, in the end, cracks \cite{park2013measurement,mani2007observation}. Hot \VO{} in air or moisture can also oxidise
+further towards \ce{V2O5} \cite{chang2019mitigating}. Both processes raise the resistance and can shift the threshold.
+
+\section{Findings by source}
+
+\subsection{Film growth and the group's route}
+
+\source{posa2021rational}{P\'osa et al.\ 2021, Nanomaterials}
+Evaporated V films (\SI{104 \pm 4}{\nano\meter}) on oxidised Si were annealed in atmospheric air. The process window in temperature
+is narrow: at a fixed \SI{3.0}{\hour}, films are metallic below \SI{400}{\celsius} ($<\SI{100}{\ohm}$) and insulating above it.
+At \SI{400}{\celsius} the window in time is broad, \SIrange{3.0}{3.5}{\hour}. Four films made over seven months all switched, with
+resistance ratios $R_{30^\circ\mathrm{C}}/R_{100^\circ\mathrm{C}}$ of 44--68 and transitions at \SIrange{55}{57}{\celsius} (heating)
+and \SIrange{43}{45}{\celsius} (cooling); the abstract gives $T_\mathrm{c} = \SI{49 \pm 7}{\celsius}$. The films are polycrystalline
+with lateral grains that ``can exceed \SIrange{100}{200}{\nano\meter}''. The thickness grew by a factor of \num{2.06 \pm 0.18}
+(theory for V$\to$\VO{}: 2.18). The authors quote an Arrhenius activation energy of \SIrange{128}{177}{\kilo\joule\per\mole} for V
+oxidation from the literature. Trust: a careful process paper with film-level data; no device statistics.
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.}
+The nanogap devices of the group (Fig.~\ref{B5:fig:posa}). \SI{100}{\nano\meter} V on \SI{1}{\micro\meter} \ce{SiO2}/Si,
+oxidised at \SI{400}{\celsius} for \SI{4.5}{\hour} in \SI{0.1}{\milli\bar} air. Cross-section TEM with EELS shows two layers:
+\SI{180 \pm 10}{\nano\meter} \ce{V2O5} (grains of order \SI{200}{\nano\meter}) under a \SIrange{30}{50}{\nano\meter} \VO{} top layer.
+Ti/Au electrodes (\SI{10}{}/\SI{50}{\nano\meter}) by electron-beam lithography with a V-shaped tip, gap $\approx\SI{30}{\nano\meter}$;
+the gap was tuned to \SIrange{15}{75}{\nano\meter} through the exposure dose. Results: $T_\mathrm{c} = \SI{66.22}{\celsius}$ with a
+\SI{7.2}{\celsius} loop, ratio above 600 between \SI{30}{} and \SI{100}{\celsius}; discrete steps in $R(T)$ that the authors
+attribute to ``only a few \VO{} grains'' in the transport. $\Vset = \SI{1.71}{\volt}$ with $\RS = \SI{380}{\ohm}$; \numrange{e4}{e5}
+cycles with stable parameters and no visible damage in SEM. Device-to-device: $\Vset$ rises with the gap, and the spread between
+different \VO{} films is larger than the trend with the gap (their Fig.~6; each point an average of 50 cycles). ``Stable electrical
+switching could be induced in all cases.'' After the electrical study the $T_\mathrm{c}$ shifted slightly lower and the transition
+became more abrupt, while the semiconducting branch was unchanged (their Fig.~2e). With rising stage temperature \Vset{} fell
+linearly while $I_{\mathrm{set}}$ stayed nearly constant. Trust: high; the same device type and the same lab as ours.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/B5/posa2023_fig1.png}
+\caption{How the group's devices are made. (a) Evaporated V is oxidised into a \VO{} skin on \ce{V2O5}, then Ti/Au electrodes are
+written with a \SI{30}{\nano\meter} gap. (b,c) SEM before and after switching: grains of the film are comparable to or larger than
+the gap. (d) EELS of the two layers. (e) $R(T)$ with discrete steps (few grains). (f) Unipolar volatile switching at
+\SI{1.7}{\volt}. Our chip has Pt/Ti electrodes, a \SI{2.17}{\kilo\ohm} series resistor and switches at \SI{2.8}{\volt}.
+\credit{posa2023interplay}{Fig.~1}{CC BY 4.0}}
+\label{B5:fig:posa}
+\end{figure}
+
+\source{schmid2026voltage}{Schmid et al.\ 2026, ACS Appl.\ Mater.\ Interfaces}
+Same film route (\SI{400}{\celsius}, \SI{4.5}{\hour}; \SI{40}{\nano\meter} \VO{} on \SI{180}{\nano\meter} \ce{V2O5}), but
+Ti/Pt contacts (\SI{10}{}/\SI{50}{\nano\meter}) with a \SI{\approx 40}{\nano\meter} gap, i.e.\ the electrode metal of our chip.
+$\Vset \approx \SI{1.2}{\volt}$ with \SI{380}{\ohm}. Over repeated switching \Vset{} varies by 1\,\% and \Vreset{} by 2\,\%
+(relative), and an endurance run of an oscillator built from such a device shifted its frequency by about 3\,\%. The authors argue
+that the transition noise near threshold (2--4\,\% peak to peak) sets the lower bound of this variance. Trust: high; the closest
+published match to our devices.
+
+\source{maher2024highly}{Maher et al.\ 2024, arXiv preprint (IBM Zurich)}
+ALD vanadium oxide on Si, then an anneal above \SI{420}{\celsius} (sample temperature) to reach \VO{}. On thick \ce{SiO2},
+$200\times200\times\SI{60}{\nano\meter}$ crossbar devices from the same film differ strongly in $R(T)$ (steps from grains of different
+morphology). A \SI{10}{\nano\meter} \ce{HfO2} interlayer on thin \ce{SiO2} ($\le\SI{10}{\nano\meter}$) gave smooth films
+(\SI{2.4}{\nano\meter} RMS) and devices whose threshold voltages are said to differ by less than 7\,\% (another passage of the same paper says up to 10\,\% from device to device); seven oscillators ran at similar frequencies (about \SI{5}{\kilo\hertz}). The authors blame an amorphous vanadium oxide layer at a thick \ce{SiO2} interface for the variability. The
+insulator/metal ratio of such granular CMOS devices is only about 1.5 orders of magnitude. Note: they describe the group's 2021
+film work as ``magnetron sputtering'', but that paper used evaporation and air oxidation \cite{posa2021rational}. Trust: preprint,
+detailed methods but the two variability figures differ inside the paper; companion of \cite{maher2024cmos}, where crossbar devices of $100\times50\times\SI{60}{\nano\meter}$ oscillate with
+less than 3.5\,\% cycle-to-cycle amplitude variation.
+
+\subsection{Device geometry and electroforming}
+
+\source{yi2018biological}{Yi et al.\ 2018, Nat.\ Commun.}
+Vertical Pt/\VO{}/Pt crossbars (\SIrange{50}{600}{\nano\meter} wide) with \SI{100}{\nano\meter} reactively sputtered polycrystalline
+\VO{} on \ce{SiN_x}/Si. Forming \VO{} electrically from \ce{V2O5} (as done for \NbO{} from \ce{Nb2O5}) ``produced void in the oxide
+film and electrode damage, likely due to \ce{O2} gas released'', with poor yield and large variations, so they dropped it. The
+as-deposited devices switch in the first sweep. Yield 98--100\,\% for 576 devices on a 3-inch wafer; device-to-device CV of the
+threshold 7--13\,\% for \SIrange{50}{600}{\nano\meter} devices; thresholds \SIrange{0.4}{1.3}{\volt}; $>\num{2.66e7}$ pulsed cycles
+``without discernible change'', limited by the instrument. Trust: high, large statistics.
+
+\source{zhou2019high}{Zhou et al.\ 2019, Nanoscale (abstract only)}
+The opposite route: a mixed \VO{}/\ce{V2O5}/\ce{V3O7} film is electroformed so that a single-crystal monoclinic \VO{} channel grows
+in it. The $(\bar{2}11)$-oriented channel gives \SI{23}{\nano\second} switching, $>\num{e9}$ cycles, an on/off ratio of 143 and ``low
+sample-to-sample variance'', better than polycrystalline \VO{}. Trust: abstract only (closed access); numbers not checked in the text.
+
+\source{pergament2016vanadium}{Pergament et al.\ 2016, review (arXiv)}
+Where the as-prepared material is not pure \VO{} (anodic oxides, \ce{V2O5} gels, vanadate glasses) a preliminary electroforming
+creates a \VO{}-containing channel; the threshold then follows the critical-temperature model and goes to zero at
+$T_{\mathrm{IMT}}$. Trust: review; useful for the history and the thermal model.
+
+\subsection{Variability: cycle to cycle and device to device}
+
+\source{bidoul2024tuning}{Bidoul, Roisin and Flandre 2024, Nano Lett.}
+Two \SI{135}{\nano\meter} sputtered films annealed at \SI{500}{} or \SI{650}{\celsius} gave grains of \SI{32 \pm 8}{} and
+\SI{210 \pm 77}{\nano\meter}. Identical planar channels ($L = \SI{600}{\nano\meter}$, $W = \SI{70}{\micro\meter}$), 300 cycles each
+(Fig.~\ref{B5:fig:bidoul}). Small grains: one Gaussian, $V_{\mathrm{IMT}} = \SI{0.934}{\volt}$, $\sigma = \SI{2}{\milli\volt}$,
+CV 0.21\,\%. Large grains: two modes at \SI{2.042}{} and \SI{2.195}{\volt}, CV 1.75\,\% and 1.91\,\%, i.e.\ an 18-fold larger
+$\sigma$ and 8-fold larger CV. Longer channels merge the modes and lower the CV (\SI{2400}{\nano\meter}: CV 1.10\,\% with large grains,
+0.09\,\% with small grains). The modes are distinct percolation paths. A slow drift of about 0.001\,\% per cycle was removed before
+fitting. The small-grain film had a much lower insulating resistance, a lower $T_{\mathrm{IMT}}$ and a wider hysteresis, which the
+authors attribute to oxygen vacancies at the denser grain boundaries ($\mathrm{VO}_{2-\delta}$); so its threshold was lower
+(\SI{0.93}{} against \SI{2.0}{\volt}) at a higher current.
+Trust: high; author version from the university repository.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/B5/bidoul2024_fig3.png}
+\caption{Grain size against channel length decides the scatter. Same channel (\SI{600}{\nano\meter} $\times$ \SI{70}{\micro\meter}),
+300 cycles. Top: \SI{32}{\nano\meter} grains, CV 0.21\,\%. Bottom: \SI{210}{\nano\meter} grains, two threshold modes with CV of
+about 2\,\% each. Our \SI{30}{\nano\meter} gap on \SIrange{100}{200}{\nano\meter} grains (if our film has the grains of the group's route; the manual does not state how it was made) is far into the ``large grain'' regime.
+\credit{bidoul2024tuning}{Fig.~3}{(c) American Chemical Society, author version, private study only}}
+\label{B5:fig:bidoul}
+\end{figure}
+
+\source{cheng2021inherent}{Cheng et al.\ 2021, PNAS}
+Epitaxial \SI{150}{\nano\meter} \VO{} on \ce{TiO2}(001) (RF sputtering at \SI{615}{\celsius}), cut into a planar device with Pt
+electrodes for operando TEM. 150 I--V loops; the threshold scatters from loop to loop, and the room-temperature resistance between
+loops is \SI{5020 \pm 30}{\ohm}. TEM shows that after each switch the monoclinic domains (about \SI{100}{\nano\meter}) re-form with
+random orientations: the rutile phase has four ways to become monoclinic. This structural randomness is the source of the electrical
+randomness. The authors predict a broader threshold distribution for devices as small as the domains. Trust: high, direct imaging.
+
+\subsection{Endurance, failure and ageing}
+
+\source{crunteanu2010voltage}{Crunteanu et al.\ 2010, Sci.\ Technol.\ Adv.\ Mater.}
+\SI{200}{\nano\meter} \VO{} by reactive pulsed laser deposition on sapphire, planar switches with Au electrodes (gaps
+\SIrange{5}{50}{\micro\meter}). Voltage-activated switching: the threshold stayed within 20\,\% (the authors blame mainly the microwave source) for about \num{1.6e7} cycles in a \SI{10}{\micro\meter} device, then the
+device failed; the \VO{} changed colour and exfoliated, attributed to heat accumulation. Current-activated switching: more than
+\num{2.6e8} cycles without failure, stopped for technical reasons. Trust: good; large devices and high voltages
+(\SI{\approx 20}{\volt}), so the numbers do not transfer directly to nanogaps, but the lesson (limit the current and the hot time)
+does.
+
+\source{radu2015switching}{Radu et al.\ 2015, Nanotechnology (abstract only)}
+imec planar devices with gaps down to \SI{100}{\nano\meter}. The dependence of \Vset{} and $I_{\mathrm{set}}$ on size and
+temperature fits Joule heating; the return to the HRS takes about \SI{100}{\nano\second}. ``In spite of the Joule heating mechanism
+which is expected to induce device degradation, devices can be switched for more than $10^{10}$ cycles.'' Trust: abstract only.
+
+\source{mani2007observation}{Mani and Ramanathan 2007, Appl.\ Phys.\ Lett.}
+\SI{350}{\nano\meter} \VO{} on sapphire, devices \SI{50}{}--\SI{400}{\micro\meter} long. In every device the room-temperature
+resistance after a thermal cycle exceeded the initial value, and in the device of their Fig.~3b the hysteresis of the second cycle was about twice as wide as that
+of the first (Fig.~\ref{B5:fig:mani}). The authors propose that the grains break up at each transition (cracking, after Berglund and
+Guggenheim), so the grain-boundary network becomes more resistive. Trust: medium; a short letter, the grain-size mechanism is an
+interpretation, not a measurement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/B5/mani2007_fig3.png}
+\caption{Thermal cycling raises the base resistance of a \VO{} film. (a) Two identical devices. (b) Two consecutive cycles of one
+device: trace 3 (second heating) starts above trace 1, and the second loop is wider. Same sign as our \SI{+32}{\percent} after one cycle.
+\credit{mani2007observation}{Fig.~3}{arXiv preprint, private study only}}
+\label{B5:fig:mani}
+\end{figure}
+
+\source{park2013measurement}{Park et al.\ 2013, Nature}
+Strain-controlled single-crystal nanobeams. Lattice constants along the chain axis: $c_\mathrm{R} = \SI{5.700}{\angstrom}$,
+$c_{\mathrm{M1}} = \SI{5.755}{\angstrom}$, a 0.96\,\% change. The authors note that in ordinary samples this mismatch leads to
+``domain structure, hysteresis, and cracking''. Trust: high.
+
+\source{chang2019mitigating}{Chang et al.\ 2019, Matter}
+Sputtered \VO{} thermochromic films in an accelerated test at \SI{60}{\celsius} and 90\,\% relative humidity. ``\VO{} will gradually
+transform into'' \ce{V2O5} or its hydroxides. A bare film lost its transition completely after 15 days; with \ce{HfO2} on the surface
+it lasted about 20 days, and with \ce{HfO2} on the surface and the cut edges more than 100 days. The edges matter as much as the
+surface. Trust: good for films; the relevance to a \SI{30}{\nano\meter} gap is by analogy.
+
+\section{Synthesis}
+
+The sources agree on three points. First, \VO{} films are hard to make reproducibly because \VO{} is an intermediate oxide; the
+best device uniformity comes either from many small grains \cite{bidoul2024tuning}, from a single crystal \cite{zhou2019high}, or
+from interface engineering \cite{maher2024highly}. Second, planar and crossbar \VO{} devices do not need electroforming
+\cite{yi2018biological,posa2023interplay}; forming is used only when the starting film is not \VO{} \cite{pergament2016vanadium,zhou2019high}.
+Third, the transition itself is gentle on the material (endurance up to $>\num{e10}$ cycles \cite{radu2015switching}), but heat
+accumulation \cite{crunteanu2010voltage}, thermal cycling \cite{mani2007observation} and humid air \cite{chang2019mitigating}
+degrade it.
+
+They disagree, or are not comparable, on endurance: the counts in Table~\ref{B5:tab:compare} come from different drive modes,
+pulse lengths and failure criteria, and several are limited by the test time, not by the device (Fig.~\ref{B5:fig:own}a). The
+nanogap devices of the group have the smallest published count (\numrange{e4}{e5}), but that number reflects the length of the
+experiment, not a failure.
+
+\begin{table}[H]
+\centering\small
+\caption{Fabrication and reliability numbers of the sources. CV: coefficient of variation of the threshold voltage. c2c:
+cycle-to-cycle; d2d: device-to-device.}
+\label{B5:tab:compare}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Source & Film & Geometry & Variability & Endurance \\
+\midrule
+P\'osa 2023 \cite{posa2023interplay} & oxidised V, \SIrange{30}{50}{\nano\meter} \VO{} on \ce{V2O5} & planar, Ti/Au, \SI{30}{\nano\meter} gap & \Vset{} grows with gap; film-to-film spread larger & \numrange{e4}{e5} DC \\
+Schmid 2026 \cite{schmid2026voltage} & same route, \SI{40}{\nano\meter} \VO{} & planar, Ti/Pt, \SI{40}{\nano\meter} gap & c2c 1\,\% (\Vset), 2\,\% (\Vreset) & osc.\ frequency shift 3\,\% \\
+Yi 2018 \cite{yi2018biological} & sputtered, \SI{100}{\nano\meter} & Pt crossbar \SIrange{50}{600}{\nano\meter} & d2d CV 7--13\,\%; yield 98--100\,\% & $>\num{2.66e7}$ pulses \\
+Maher 2024 \cite{maher2024highly} & ALD + anneal, \SI{60}{\nano\meter} & crossbar & d2d $<7$\,\% (text also: up to 10\,\%) with \ce{HfO2} & -- \\
+Bidoul 2024 \cite{bidoul2024tuning} & sputtered + anneal, \SI{135}{\nano\meter} & planar, $L$ = \SIrange{0.6}{2.4}{\micro\meter} & c2c 0.09--0.55\,\% (\SI{32}{\nano\meter} grains); 1.1--1.9\,\% (\SI{210}{\nano\meter}) & 300 cycles shown \\
+Cheng 2021 \cite{cheng2021inherent} & epitaxial on \ce{TiO2} & planar FIB, Pt & $R_0$ \SI{5020 \pm 30}{\ohm} & 150 loops shown \\
+Crunteanu 2010 \cite{crunteanu2010voltage} & PLD, \SI{200}{\nano\meter} & planar, \SIrange{5}{50}{\micro\meter} & threshold within 20\,\% (10~\si{\micro\meter} device) & \num{1.6e7} (V), $>\num{2.6e8}$ (I) \\
+Zhou 2019 \cite{zhou2019high} & electroformed single crystal & -- & ``low'' & $>\num{e9}$ \\
+Radu 2015 \cite{radu2015switching} & -- & planar, $\ge\SI{100}{\nano\meter}$ & -- & $>\num{e10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/B5/own_endurance_vset.png}
+\caption{(a) Endurance reported by the sources (log scale). Blue: test stopped without failure; red: failure; grey: abstract value.
+(b) Our \Vset{} of R5C5 in its four loops against the cycle-to-cycle bands of Schmid 2026 ($\pm$1\,\%) and of the large-grain
+devices of Bidoul 2024 ($\pm$2\,\%). Our fall of 8\,\% over four loops is larger than either band.
+\owncredit{numbers from the sources cited in Table~\ref{B5:tab:compare} and from our lab report}}
+\label{B5:fig:own}
+\end{figure}
+
+\paragraph{Open questions in the literature.} (i) Whether the slow threshold drift seen in many devices is conditioning (domain and
+grain rearrangement in the first cycles) or degradation; Bidoul et al.\ remove it as a nuisance (0.001\,\% per cycle)
+\cite{bidoul2024tuning}. (ii) How the \ce{V2O5} underlayer of the group's films ages: it is a good thermal insulator and an oxygen
+reservoir, but no source studies its long-term effect on the \VO{} skin. (iii) Passivation of planar nanogaps: encapsulation works
+for films \cite{chang2019mitigating}, but a capping layer changes the heat flow and therefore \Vset{} (Eq.~\ref{B5:eq:thermal}).
+
+\begin{ourlab}
+\textbf{(1) Only 1 of 5 devices switched below \SI{4}{\volt}.} The four silent devices had \SIrange{83}{91}{\kilo\ohm} and received at
+most about \SI{0.20}{\milli\watt} at \SI{4}{\volt}; R5C5 (\SI{52}{\kilo\ohm}) switched at $P_{\mathrm{set}} = \SI{2.896}{\volt}\times
+\SI{0.094}{\milli\ampere} = \SI{0.27}{\milli\watt}$ (first loop; \SI{0.26(2)}{\milli\watt} over the four loops). If they needed the same power, Eq.~\eqref{B5:eq:thermal} gives
+$V \approx \sqrt{\SI{0.27}{\milli\watt}\times\SI{85}{\kilo\ohm}} = \SI{4.8}{\volt}$, just beyond our limit. But their resistance fell
+only by 3--8\,\% at \SI{3.9}{\volt}, against 40\,\% (52 to \SI{31}{\kilo\ohm}) for R5C5. With the slope of our insulating branch,
+$\mathrm{d}\ln R/\mathrm{d}T = \ln(41.8/19.9)/\SI{22}{\kelvin} = \SI{0.034}{\per\kelvin}$, a 40\,\% fall means about
+$\ln(52/31)/0.034 \approx \SI{15}{\kelvin}$ of heating (an upper bound, because field-assisted conduction also lowers $R$
+\cite{posa2023interplay}), i.e.\ about \SI{56}{\kelvin\per\milli\watt} (a chord estimate of the mean heating of the current path; the slope fit of Chapter~\ref{ch:G2a} gives \SI{60(6)}{\kelvin\per\milli\watt}), while 3--8\,\% means only \SIrange{1}{2.5}{\kelvin}, i.e.\
+\SIrange{5}{13}{\kelvin\per\milli\watt}. \emph{If} both resistance drops were thermal, their hot spot would be 4--10 times less
+effective and they would need several times more power, not \SI{20}{\percent} more. This ratio of two upper bounds is only a hint:
+P\'osa et al.\ attribute much of the HRS nonlinearity to Zener-type conduction \cite{posa2023interplay}. The firm statement is
+the equal-power one: at least about \SI{4.8}{\volt} would have been needed. A larger threshold fits a wider or less focused gap, or current running through a parallel path in the film: \Vset{}
+grows with the gap and scatters strongly between films \cite{posa2023interplay}, and with \SIrange{100}{200}{\nano\meter} grains in a
+\SI{30}{\nano\meter} gap each device sees a different few grains or boundaries \cite{posa2021rational,bidoul2024tuning,cheng2021inherent}.
+No forming step is expected for such devices \cite{yi2018biological,posa2023interplay}, so ``unformed'' is not the explanation.
+The group reports that all their research devices switched \cite{posa2023interplay}. On our chip at least one other device (``2p2'')
+switched under pulses for the supervisor on 22 October, so the film itself works; a yield of 1 in 5 more likely reflects damage or
+contamination of individual gaps (R5C5 was ``visibly cleaner'') on top of the normal spread. This last point is a guess; SEM of the
+gaps would decide it.
+
+\textbf{(2) \Vset{} fell from \SI{2.90}{} to \SI{2.67}{\volt} in four loops.} The current just before the set was almost constant
+(0.094, 0.094, 0.095, \SI{0.086}{\milli\ampere}), so the set power fell from \SI{0.272}{} to \SI{0.230}{\milli\watt}
+(\SI{-15}{\percent}). Constant $I_{\mathrm{set}}$ with falling \Vset{} is the same pattern P\'osa et al.\ saw when they raised the stage
+temperature \cite{posa2023interplay}; they also saw $T_{\mathrm{IMT}}$ shift lower after electrical cycling. Our step of about
+\SI{-2.6}{\percent} per loop is far above the slow drift of \SI{0.001}{\percent} per cycle \cite{bidoul2024tuning} and the 1\,\% scatter
+of the same device type \cite{schmid2026voltage}. In the LRS the device dissipated up to $\SI{0.231}{\volt}\times\SI{1.7}{\milli\ampere}
+\approx \SI{0.4}{\milli\watt}$ (constant \SI{0.231}{\volt} above \SI{1.2}{\milli\ampere}), about one and a half times $P_{\mathrm{set}}$, for the whole metallic part of each slow sweep. Reading: the first loops
+condition the active grain (domain and boundary rearrangement \cite{cheng2021inherent}), lowering its local $T_{\mathrm{IMT}}$ or
+\Rth{}. With four points we cannot tell a trend from scatter; whether it is conditioning or the start of heat-induced damage
+\cite{crunteanu2010voltage} stays a guess. The test would be 50--300 cycles, as in \cite{posa2023interplay,bidoul2024tuning}.
+
+\textbf{(3) $+32$\,\% resistance after one heating to about \SI{64}{\celsius}.} First a fact from our own files that changes the
+picture: the check after the $R(T)$ run (13:42, \SI{71.5}{\kilo\ohm}) was followed by the probe tests on the SMD resistor, and when
+the needles were set down on R5C5 again (14:54), the 9-point pre-pulse of the pulsed readout gave \SI{51}{\kilo\ohm} (bias about \SIrange{0.5}{0.8}{\volt}), but that short reading sits on an edge overshoot; the long low-voltage readouts of the same hour give 60 to \SI{67}{\kilo\ohm} (\SI{62.1(15)}{\kilo\ohm} in Chapter~\ref{ch:G2b}). So about half of the rise was probably still there 70 to \SI{80}{\minute} later (likely, not proven: the pulsed method agreed with DC within 2.5\,\% on the \SI{5}{\kilo\ohm} SMD resistor but is less exact at \SI{60}{\kilo\ohm}; Chapter~\ref{ch:S1}).
+The metallic state read \SI{61}{\ohm} on heating and \SI{59}{\ohm} on cooling, so the needles and leads added at most about
+\SI{60}{\ohm} \emph{at the top of the cycle}; this does not exclude a contact that changed later during cooling, e.g.\ by thermal
+contraction of the holder moving the pad under a fixed needle \unverified{(plausible, not checked)}. Bulk air oxidation is
+negligible anyway: with $E_a$ between \SIrange{128}{177}{\kilo\joule\per\mole} \cite{posa2021rational},
+\begin{equation*}
+\frac{k(\SI{337}{\kelvin})}{k(\SI{673}{\kelvin})} = \exp\!\left[-\frac{E_a}{R}\left(\frac{1}{337}-\frac{1}{673}\right)\right]
+= \num{1.2e-10}\ \text{to}\ \num{2e-14},
+\end{equation*}
+so the \SI{6}{\minute} our run spent above \SI{50}{\celsius} (from the $R(T)$ file) equal well under a microsecond of the
+\SI{400}{\celsius} anneal. (This $E_a$ belongs to V metal oxidation; using it for \VO{} is an extrapolation.) Moisture attack works
+on the scale of days at \SI{60}{\celsius} and 90\,\% RH \cite{chang2019mitigating}, not minutes. Oxidation and cracks would also be
+permanent; ours was at least partly reversible. Two candidates remain. (a) Slow relaxation of the active grain: after a full transition the monoclinic
+domains re-form in random orientations \cite{cheng2021inherent} and the $c$-axis jumps by 1\,\% \cite{park2013measurement}, so a
+strained, more resistive configuration could partly relax within an hour; Cheng et al.\ saw only $\pm$0.6\,\% from domain reshuffling in
+a larger device, but a one-grain gap can show far more. Mani and Ramanathan saw a rise of the same sign after thermal cycling
+\cite{mani2007observation}, but did not report whether it relaxed. (b) The needle contact, which was renewed between the two
+readings. Against (b): the rise scaled with the \VO{} resistance at every temperature of the insulating branch, which points to the film path rather than an added contact resistance (Chapter~\ref{ch:S1}). The cause is not identified; reading $R$ every few minutes after a cycle without lifting the needles would separate them.
+
+\textbf{How the group would measure it:} many devices per chip, 50 or more cycles per device, \Vset{} versus gap from SEM, several
+thermal cycles, and the cycling resistance at a fixed readout \cite{posa2023interplay,schmid2026voltage}.
+
+\textbf{One sentence for the talk:} ``With a \SI{30}{\nano\meter} gap and, if our film is like the group's oxidised films, \SIrange{100}{200}{\nano\meter} grains, each device contains only a few grains, so the literature expects what we saw: a large device-to-device spread and a threshold that moves over the
+first cycles; the \SI{32}{\percent} rise after heating was probably still about half there an hour later and sits in the film path, but its cause we cannot identify.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Do \VO{} devices need electroforming like \ce{Ta2O5} memristors?}{No. Planar and crossbar \VO{} devices switch in the first sweep
+\cite{yi2018biological,posa2023interplay}. Forming is used only when the film is not \VO{} (e.g.\ \ce{V2O5}), and Yi et al.\ found it
+damaging, with voids from released oxygen and poor yield \cite{yi2018biological}; Zhou et al.\ use it on purpose to grow a single-crystal
+channel \cite{zhou2019high}.}
+
+\QA{Why is it hard to make \VO{} films?}{\VO{} sits between the Wadsley and Magn\'eli phases, and \ce{V2O5} is the stable end in oxygen.
+Air oxidation of V works only near \SI{400}{\celsius}, with a time window of \SIrange{3.0}{3.5}{\hour} \cite{posa2021rational}; the
+group's films end as \VO{} on \ce{V2O5} \cite{posa2023interplay}.}
+
+\QA{How reproducible is the threshold?}{Cycle to cycle: 1\,\% in the group's Ti/Pt nanogaps \cite{schmid2026voltage}, 0.2\,\% to 2\,\%
+depending on grain size in planar channels \cite{bidoul2024tuning}. Device to device: 7--13\,\% CV in crossbars \cite{yi2018biological},
+below 7\,\% (up to 10\,\% in another passage) with an \ce{HfO2} interlayer \cite{maher2024highly}. Our four values (2.90, 2.80, 2.78, \SI{2.67}{\volt}: mean \SI{2.79}{\volt}, s.d.\ \SI{0.09}{\volt} or 3.2\,\%) fall monotonically by 8\,\% (about \SI{-2.6}{\percent} per loop); four values cannot separate drift from scatter (rank test $p=0.08$), but against the group's intrinsic spread of about 1\,\% \cite{schmid2026voltage} most of the 8\,\% is a change of the device or its temperature, not noise.}
+
+\QA{How long does a \VO{} device live?}{Between \num{e4} and over \num{e10} cycles in the literature
+\cite{posa2023interplay,radu2015switching}. The failure in voltage-driven mode was film damage from heat accumulation after
+\num{1.6e7} cycles; current-limited drive survived $>\num{2.6e8}$ \cite{crunteanu2010voltage}. That is why the lab uses a series
+resistor and single bursts.}
+
+\QA{Could the \SI{32}{\percent} rise be the needle contact?}{Probably not. At the top of the cycle the metallic state read
+\SI{59}{\ohm} in total, so the contact was good then, and the rise scaled with the \VO{} resistance at every temperature, which points to the film path rather than an added contact resistance. After the needles were set down again, the long readouts 70 to \SI{80}{\minute} later gave 60 to \SI{67}{\kilo\ohm}: about half of the rise was probably still there (the pulsed method is less exact at this resistance). The cause is not identified (Chapter~\ref{ch:S1}).}
+
+\QA{Why is your \Vset{} (\SI{2.8}{\volt}) higher than the group's \SIrange{1.2}{1.7}{\volt}?}{\Vset{} grows with the gap and varies
+more between films than with the gap \cite{posa2023interplay}; the published values are \SI{1.71}{\volt} (Ti/Au,
+\SI{30}{\nano\meter}) \cite{posa2023interplay} and about \SI{1.2}{\volt} (Ti/Pt, \SI{40}{\nano\meter}) \cite{schmid2026voltage}, with
+\SIrange{330}{380}{\ohm} series resistors. Our device probably has a wider effective gap or a more resistive grain (\SI{52}{\kilo\ohm}
+against about \SI{30}{\kilo\ohm} in \cite{schmid2024picosecond}); with our \SI{2.17}{\kilo\ohm} the bias is computed the same way, so
+the series resistor alone does not explain it.}
+
+\QA{Would the device survive in a product?}{Bare \VO{} degrades in humid heat within days to weeks \cite{chang2019mitigating}; a
+product needs encapsulation, e.g.\ \ce{HfO2}, and back-end-compatible processing such as ALD with a low thermal budget
+\cite{maher2024highly}.}

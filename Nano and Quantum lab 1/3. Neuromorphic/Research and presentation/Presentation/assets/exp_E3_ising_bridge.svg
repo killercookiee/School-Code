@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2832" height="960" viewBox="0 0 2832 960">
+<title>exp_E3_ising_bridge</title>
+<rect width="2832" height="960" fill="#FFFFFF"/>
+<rect x="16" y="16" width="880" height="928" rx="8" fill="#F3F5F8" stroke="none" />
+<rect x="956" y="16" width="920" height="928" rx="8" fill="#F3F5F8" stroke="none" />
+<rect x="1936" y="16" width="880" height="928" rx="8" fill="#F3F5F8" stroke="none" />
+<line x1="904" y1="480" x2="927.2" y2="480" stroke="#13233A" stroke-width="8" stroke-linecap="butt"/>
+<polygon points="948,480 922,495 922,465" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1884" y1="480" x2="1907.2" y2="480" stroke="#13233A" stroke-width="8" stroke-linecap="butt"/>
+<polygon points="1928,480 1902,495 1902,465" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="456" y="92" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#13233A" text-anchor="middle"><tspan>Shared: one energy</tspan></text>
+<line x1="286" y1="200" x2="626" y2="200" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="626" y1="200" x2="626" y2="400" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="626" y1="400" x2="286" y2="400" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="286" y1="400" x2="286" y2="200" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<circle cx="286" cy="200" r="46" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<line x1="286" y1="228" x2="286" y2="187.6" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="286,170 297,192 275,192" fill="#FFFFFF" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626" cy="200" r="46" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<line x1="626" y1="172" x2="626" y2="212.4" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="626,230 615,208 637,208" fill="#FFFFFF" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626" cy="400" r="46" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<line x1="626" y1="428" x2="626" y2="387.6" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="626,370 637,392 615,392" fill="#FFFFFF" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="286" cy="400" r="46" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<line x1="286" y1="372" x2="286" y2="412.4" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="286,430 275,408 297,408" fill="#FFFFFF" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="456" y="176" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">J</tspan><tspan dy="11.4" font-size="31.7">ij</tspan></text>
+<text xml:space="preserve" x="186" y="316" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan dy="11.4" font-size="31.7">i</tspan></text>
+<text xml:space="preserve" x="273.283" y="539.44" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">H</tspan><tspan> = −</tspan></text>
+<text xml:space="preserve" x="423.352" y="539.44" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="400" fill="#13233A" text-anchor="start"><tspan>Σ</tspan><tspan dy="14.0" font-size="38.9">i&lt;j</tspan></text>
+<text xml:space="preserve" x="513.233" y="539.44" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">J</tspan><tspan dy="14.0" font-size="38.9">ij</tspan><tspan font-style="italic" dy="-14.0">s</tspan><tspan dy="14.0" font-size="38.9">i</tspan><tspan font-style="italic" dy="-14.0">s</tspan><tspan dy="14.0" font-size="38.9">j</tspan></text>
+<text xml:space="preserve" x="76" y="650" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="11.4" font-size="31.7">i</tspan><tspan dy="-11.4"> = ±1: spin up or down,</tspan></text>
+<text xml:space="preserve" x="76" y="712" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>or oscillator phase 0 or π</tspan></text>
+<text xml:space="preserve" x="76" y="774" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">J</tspan><tspan dy="11.4" font-size="31.7">ij</tspan><tspan dy="-11.4">: coupling of nodes </tspan><tspan font-style="italic">i</tspan><tspan> and </tspan><tspan font-style="italic">j</tspan></text>
+<text xml:space="preserve" x="456" y="884" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>Max-Cut, Hopfield networks</tspan></text>
+<text xml:space="preserve" x="1416" y="92" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#13233A" text-anchor="middle"><tspan>Different: the physics</tspan></text>
+<rect x="996" y="140" width="840" height="330" rx="8" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="996" y="140" width="18" height="330" rx="4" fill="#E69F00" stroke="none" />
+<text xml:space="preserve" x="1042" y="206" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>VO₂ oscillator network</tspan></text>
+<text xml:space="preserve" x="1042" y="272" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>classical phases, plus noise</tspan></text>
+<text xml:space="preserve" x="1042" y="332" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>no superposition, no entanglement</tspan></text>
+<text xml:space="preserve" x="1042" y="392" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>9 oscillators, Max-Cut, 220 K [5]</tspan></text>
+<rect x="996" y="510" width="840" height="330" rx="8" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="996" y="510" width="18" height="330" rx="4" fill="#CC79A7" stroke="none" />
+<text xml:space="preserve" x="1042" y="576" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Quantum annealer, QAOA</tspan></text>
+<text xml:space="preserve" x="1042" y="642" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>qubits in superposition</tspan></text>
+<text xml:space="preserve" x="1042" y="702" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>annealer: tunnelling, 5374 spins</tspan></text>
+<text xml:space="preserve" x="1042" y="762" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>QAOA: the same </tspan><tspan font-style="italic">H</tspan><tspan> on gates</tspan></text>
+<text xml:space="preserve" x="1416" y="902" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>neither has an accepted speed-up</tspan></text>
+<text xml:space="preserve" x="2376" y="92" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#13233A" text-anchor="middle"><tspan>Where the hardware meets</tspan></text>
+<rect x="1976" y="128" width="800" height="168" rx="8" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="1976" y="128" width="18" height="168" rx="4" fill="#56B4E9" stroke="none" />
+<text xml:space="preserve" x="2022" y="194" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Annealer as a neural network</tspan></text>
+<text xml:space="preserve" x="2022" y="258" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>88.8 % on a 100-image MNIST test</tspan></text>
+<rect x="1976" y="316" width="800" height="168" rx="8" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="1976" y="316" width="18" height="168" rx="4" fill="#56B4E9" stroke="none" />
+<text xml:space="preserve" x="2022" y="382" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Parametron → Kerr cat qubit</tspan></text>
+<text xml:space="preserve" x="2022" y="446" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>phases 0 and π in superposition</tspan></text>
+<rect x="1976" y="504" width="800" height="168" rx="8" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="1976" y="504" width="18" height="168" rx="4" fill="#56B4E9" stroke="none" />
+<text xml:space="preserve" x="2022" y="570" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Quantum reservoir</tspan></text>
+<text xml:space="preserve" x="2022" y="634" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>fixed dynamics, trained readout</tspan></text>
+<rect x="1976" y="692" width="800" height="168" rx="8" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="1976" y="692" width="18" height="168" rx="4" fill="#56B4E9" stroke="none" />
+<text xml:space="preserve" x="2022" y="758" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Memristors next to qubits</tspan></text>
+<text xml:space="preserve" x="2022" y="822" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>TiO₂ programmed at 4.2 K</tspan></text>
+<text xml:space="preserve" x="2376" y="918" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>no quantum advantage shown yet</tspan></text>
+</svg>

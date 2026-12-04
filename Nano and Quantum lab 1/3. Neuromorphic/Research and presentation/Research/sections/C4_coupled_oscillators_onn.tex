@@ -1,0 +1,175 @@
+% C4 : Coupled VO2 oscillators and oscillatory neural networks
+\chapter{Coupled \VO\ oscillators and oscillatory neural networks}\label{ch:C4}
+
+\begin{takeaways}
+\begin{itemize}
+\item Two relaxation oscillators coupled through a capacitor lock in \emph{anti-phase}; through a small resistor they lock \emph{in phase}. In simulations of the IBM/Montpellier \VO\ circuit (thresholds taken from earlier IBM measurements) the crossover is sharp: $R_C<\SI{10}{\kilo\ohm}$ gives in-phase, $R_C>\SI{40}{\kilo\ohm}$ out-of-phase, and both states coexist in between, which is what stores a memory~\cite{delacour2021mapping,parihar2014synchronization}; reversible switching of the phase by the coupling resistance was measured by Corti et al.~\cite{corti2020scaled}.
+\item In an oscillatory neural network (ONN) the information is the \emph{phase}, not a voltage level. With symmetric couplings the phase dynamics minimise an energy $E=-\tfrac12\sum_{ij}K_{ij}\cos(\phi_i-\phi_j)$, the same form as a Hopfield energy and, once the phases are forced to 0 or $\pi$, the Ising Hamiltonian~\cite{todrisanial2024computing,wang2019oim}.
+\item The binarisation trick is sub-harmonic (second-harmonic) injection locking: a signal at $2f$ leaves only two stable phases, $\pi$ apart~\cite{wang2019oim,maher2024cmos,dutta2021ising}. This is the same physics as Goto's 1954 parametron, which stored a bit as one of two phases $\pi$ apart while oscillating at half the drive frequency~\cite{ethw2025parametron}.
+\item The largest \emph{\VO\ hardware} networks are still tiny: 9 capacitively coupled crossbar oscillators at about \SI{2}{\kilo\hertz} solved Max-cut and Max-3SAT with success rates up to \SI{75}{\percent} (Max-3SAT; Max-cut above \SI{62}{\percent}), settling within 25 cycles (23 for Max-3SAT), at \SI{180}{\micro\watt} per oscillator; the graph-colouring map shown in our lab manual is Fig.~3 of this paper~\cite{maher2024cmos}. CMOS ring-oscillator networks have reached 1968 nodes~\cite{todrisanial2024computing}.
+\item For our device R5C5 ($\Vset=\SI{2.79}{\volt}$, $\Vreset=\SI{0.29}{\volt}$) with $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$, our own simulation gives about \SI{60}{\kilo\hertz} (settled value about \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift; a model prediction, nothing was measured; Chapter~\ref{ch:S1}) and \SI{14}{\nano\joule} drawn from the supply per cycle (\SI{0.85}{\milli\watt}); two such oscillators detuned by \SI{5}{\percent} need a coupling capacitor of order \SI{100}{\pico\farad} (\SI{10}{\percent} of $C$) to lock; \SI{20}{\pico\farad} is not enough (Fig.~\ref{C4:fig:sim}).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A single \VO\ device in series with a resistor $\RS$ and with a capacitor $C$ across it is a relaxation oscillator (Section 5 of our manual, and Fig.~\ref{C4:fig:maher1}). The capacitor charges through $\RS$ while the device is insulating; when its voltage reaches \Vset\ the device switches to the metallic state and discharges $C$ quickly; at \Vreset\ it switches back. With the device resistance in the high state $R_H$ and in the low state $R_L$, the two branches are exponentials with
+\begin{equation}
+\tau_H=C\,\frac{\RS R_H}{\RS+R_H},\qquad V_H=V_0\frac{R_H}{\RS+R_H},\qquad
+t_{\mathrm{charge}}=\tau_H\ln\frac{V_H-\Vreset}{V_H-\Vset},
+\label{C4:eq:period}
+\end{equation}
+and the same form with $R_L$ for the discharge. The oscillation exists only when the load line crosses neither stable branch ($V_H>\Vset$ and $V_L<\Vreset$)~\cite{maher2024cmos}.
+
+\paragraph{From one oscillator to phases.} Once two or more such oscillators are connected, each one pushes or pulls the timing of the others. If the coupling is weak and the oscillators are nearly identical, each oscillator $i$ is described only by its phase $\phi_i$, and the network obeys~\cite{todrisanial2024computing}
+\begin{equation}
+\frac{d\phi_i}{dt}=\omega_i+\sum_{j}K_{ij}\sin(\phi_j-\phi_i)\qquad\text{(Kuramoto model)} .
+\label{C4:eq:kuramoto}
+\end{equation}
+Two oscillators lock to a common frequency when the coupling exceeds the detuning ($2K>|\omega_1-\omega_2|$ for this sine coupling). The sign of $K_{ij}$ decides the locked phase: positive (attractive) coupling gives $\phi_1-\phi_2\to0$, negative (repulsive) gives $\pi$. For a symmetric $K_{ij}=K_{ji}$, Eq.~\eqref{C4:eq:kuramoto} is a gradient flow, $d\phi_i/dt=-\partial E/\partial\phi_i$ (for identical $\omega_i$, i.e.\ in the rotating frame; a result of Hoppensteadt and Izhikevich~\cite{hoppensteadt1999oscillatory}, as given in the review~\cite{todrisanial2024computing}), with
+\begin{equation}
+E=-\frac12\sum_{i,j}K_{ij}\cos(\phi_i-\phi_j) .
+\label{C4:eq:energy}
+\end{equation}
+This is the key idea. If $\phi_i\in\{0,\pi\}$, then $\cos(\phi_i-\phi_j)=s_is_j$ with spins $s_i=\pm1$, and $E$ becomes the Ising Hamiltonian $H=-\sum J_{ij}s_is_j-\sum h_is_i$~\cite{maher2024cmos,wang2019oim}. The network relaxes towards low $E$ by itself; Hoppensteadt and Izhikevich had already proposed Hopfield-like oscillator networks that converge to attractors and so serve for pattern recognition~\cite{hoppensteadt1999oscillatory,todrisanial2024computing}, so the stored patterns (Hopfield-type associative memory, couplings from the Hebbian rule) or the solutions of a combinatorial problem appear as stable phase patterns. Many NP-complete problems (all of Karp's 21) can be written as Ising problems~\cite{wang2019oim}.
+
+\paragraph{Making the phases binary.} Real oscillators settle to a continuum of phases. A weak extra signal at twice the oscillation frequency, injected into every oscillator, adds a term $-K_s\sin 2\phi_i$ to Eq.~\eqref{C4:eq:kuramoto}; it has exactly two stable phases, 0 and $\pi$. Wang and Roychowdhury proved that the phase dynamics under this sub-harmonic injection locking (SHIL) are governed by a Lyapunov function essentially identical to the Ising Hamiltonian of the coupling graph~\cite{wang2019oim}. Dutta et al.\ measured the effect directly on a \VO\ oscillator: free running, its phase is uniformly spread; with first-harmonic injection it locks in phase; with second-harmonic injection it takes 0 or $\pi$ with equal probability, an ``artificial Ising spin''~\cite{dutta2021ising}.
+
+\paragraph{The historical root.} Computing with the phase of an oscillation is older than the transistor computer. Goto's parametron (University of Tokyo, 1954) is a ferrite-core parametric oscillator that oscillates at half the drive frequency and stores a binary digit ``by the choice between two stationary phases $\pi$ radians apart''; the PC-1 computer (1958) used 4200 parametrons, and logic ran at only 10 to \SI{30}{\kilo\hertz}~\cite{ethw2025parametron}. Von Neumann patented the same idea; our manual dates the patent 1954, N\'u\~nez et al.\ cite it as US Patent 2,815,488 (1957)~\cite{nunez2021oscillatory}. The manual also cites Wigington's 1959 description of the scheme~\cite{wigington1959new} (not opened by us). Second-harmonic injection locking in a modern ONN is the same mechanism: the pump at $2f$ of the parametron is the SHIL signal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\linewidth]{figures/C4/maher2024_fig1_vo2_oscillator.png}
+\caption{A \VO\ relaxation oscillator as used in the largest \VO\ ONN so far. (a) Load line of the series resistor crossing the hysteretic $I(V)$ outside the hysteresis window: no stable point, so the circuit oscillates. (b) Measured $I(V)$ of a crossbar device ($100\times50\times\SI{60}{\nano\meter\cubed}$) with $\RS$, swept 0 to \SI{5}{\volt}: the band of points is the oscillation. (c) SEM of the Pt/\VO/Pt crossbar on \ce{HfO2}. (d) Oscillation at \SI{220}{\kelvin} with $\RS=\SI{50}{\kilo\ohm}$, $C_L=\SI{11.27}{\nano\farad}$, $V_{DD}=\SI{5}{\volt}$: a period of about \SI{0.58}{\milli\second}, between about 0.5 and \SI{2.75}{\volt}, close to our \Vreset\ and \Vset\ (but these are cold values: at \SI{300}{\kelvin} their thresholds are 1.12/\SI{0.29}{\volt}, SI Table S1~\cite{maher2024cmos}).\credit{maher2024cmos}{Fig.~1}{CC BY 4.0}}
+\label{C4:fig:maher1}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Two coupled oscillators: locking and the sign of the coupling}
+
+\source{shukla2014synchronized}{Shukla et al.\ 2014, Sci.\ Rep.}
+Two-terminal \VO\ devices on epitaxial films, each with a discrete series resistor, measured near room temperature (\SI{18}{\celsius}). Two free-running oscillators at \SI{48.43}{\kilo\hertz} and \SI{37.27}{\kilo\hertz} ($\RS=38$ and \SI{47}{\kilo\ohm}) were coupled by $C_C=\SI{680}{\pico\farad}$: they locked to a single frequency, \SI{22.95}{\kilo\hertz}, and the spectral line narrowed sharply, i.e.\ the locked pair is more stable against noise than either alone. Larger $C_C$ gave a narrower line. A single oscillator also locked to an external AC signal through $C_C=\SI{1.15}{\nano\farad}$, and by lowering $\RS$ frequencies up to \SI{1}{\mega\hertz} were reached. Trust: direct measurements with discrete components; the locked frequency is much lower than either free frequency because the coupling capacitor adds to the load.
+
+\source{parihar2014synchronization}{Parihar, Shukla, Datta, Raychowdhury 2014, arXiv}
+The theory paper behind the experiments: two identical relaxation oscillators with a resistive ($R_C$) and a capacitive ($C_C$) coupling element in parallel, piecewise-linear device model. In the device-device configuration, capacitive coupling gives anti-phase locking and resistive coupling gives in-phase locking; for some ranges of $R_C$ and $C_C$ the pair is \emph{bistable} (both locked states stable, selected by the initial condition), which is the basic memory cell of associative computing. In the device-resistor configuration (our circuit) the phase relation depends on the ratio of the coupling impedances. Trust: analytical and numerical, checked against measured waveforms; we cite the arXiv version; its journal DOI could not be confirmed.
+
+\source{corti2020scaled}{Corti et al.\ 2020, Solid-State Electron.}
+IBM Zurich nanoscale \VO\ relaxation oscillators, coupled through a tunable resistor. The phase of two oscillators was switched reversibly between in-phase and out-of-phase by changing the coupling resistance alone. Trust: abstract only was read (the open PDF could not be fetched).
+
+\source{delacour2021mapping}{Delacour and Todri-Sanial 2021, Front.\ Neurosci.}
+Circuit simulations of the IBM \VO\ oscillator model with resistive coupling. Two oscillators go in phase for $R_C<\SI{10}{\kilo\ohm}$ and out of phase for $R_C>\SI{40}{\kilo\ohm}$ for any initial delay, as Corti et al.\ observed in their earlier (2018) work that Delacour cites; between 10 and \SI{40}{\kilo\ohm} both states coexist and the initial delay (the input) selects one. They turn this into a mapping from Hebbian (Hopfield) weights to coupling resistances and simulate a 60-oscillator, fully connected ONN that recognises noisy patterns. Trust: simulation with a calibrated device model; the numbers depend on their $\RS$ and device.
+
+\subsection{From pairs to networks: graph colouring and Ising machines}
+
+\source{parihar2017vertex}{Parihar et al.\ 2017, Sci.\ Rep.}
+Experiment: \VO\ devices from a \SI{10}{\nano\meter} epitaxial film on \ce{TiO2}(001), each with a series resistor and load capacitor, coupled by capacitors only, in the topology of the graph to be coloured. Directly coupled oscillators never sit in phase; an oscillator coupled to several others takes the sum of their ``repelling'' effects. The hardware coloured all tested graphs of up to five vertices optimally (phases read with phase-frequency detectors and a time-averaged XOR). Theory: the steady-state \emph{order} of the phases follows eigenvectors of the adjacency matrix, the same information that spectral colouring algorithms use, so the circuit gives an approximate colouring of larger graphs. Trust: small graphs in hardware, larger ones in simulation.
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat.\ Commun.\ (IBM Zurich, Sevilla, Montpellier, ETH; course reference [5])}
+The state of the art for \VO\ hardware and the source of the map in our manual. CMOS back-end-compatible Pt/\VO/Pt crossbar devices on \ce{HfO2}/\ce{SiO2}/Si, each with $\RS$ and an off-chip load capacitor $C_L$ (in their circuit $C_L$ sits across $\RS$, from the output node to ground; amplitude varies by less than \SI{3.5}{\percent} from cycle to cycle). Couplings are capacitors $C_C$; two oscillators settle out of phase (0 and $\pi$) once $C_C$ is at least about \SI{1}{\percent} of the oscillator capacitance. Results: graph colouring of four maps with 3 to 6 oscillators (Northern Europe, Central Europe, East Asia, \emph{South America}), converging within 10 cycles, cluster diameters \ang{30.0} (South America) and \ang{33.5} (Central Europe); Max-cut on graphs of 4 to 9 oscillators with a $2f$ SHIL signal, stable within 13 to 15 cycles, ground state in more than \SI{62}{\percent} of runs for the densest graph and above \SI{42}{\percent} for nine oscillators; sparse graphs (connection density $\eta<0.4$) failed more often; Max-3SAT with 6 to 9 oscillators, success up to \SI{75}{\percent}, stable within 23 cycles. Their Table 1: 9 nodes, time to solution \SI{11.5}{\milli\second}, about \SI{2}{\kilo\hertz}, accuracy $\le0.75$, \SI{180}{\micro\watt} per oscillator; projected for scaled devices: more than 64 nodes, about \SI{1}{\micro\second}, \SI{30}{\mega\hertz}, \SI{13}{\micro\watt} per oscillator. Annealing schedules for noise or SHIL brought no improvement here; the authors credit device noise and variability for enough randomness. Trust: high for the measured small graphs; the projections are simulations. The single-oscillator trace of Fig.~1d and, by the headers of their data files, the headline Max-cut runs were measured at \SI{220}{\kelvin}; their SI explains that cooling widens each device's oscillation window so that one supply voltage fits all devices despite their spread (at \SI{320}{\kelvin} two devices did not oscillate together), so the network results are not room-temperature results, unlike our device (details in Chapter~\ref{ch:C5}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/C4/maher2024_fig3_graph_coloring.png}
+\caption{Graph colouring with capacitively coupled \VO\ oscillators: (a) maps, (b) graphs (node = country = oscillator, edge = shared border = coupling capacitor), (c) measured waveforms, (d) phase trajectories from the start (centre) to the steady state (rim), (e) cycles to the stable state. The bottom row is the South America example reproduced in our lab manual (whose caption says ``South Africa'' by mistake): 6 oscillators settle in 10 cycles into four phase groups, i.e.\ four colours.\credit{maher2024cmos}{Fig.~3}{CC BY 4.0}}
+\label{C4:fig:maher3}
+\end{figure}
+
+\source{dutta2021ising}{Dutta et al.\ 2021, Nat.\ Electron.}
+Eight \VO\ phase-transition nano-oscillators coupled by capacitors ($J=-1$ edges) on an 8-node M\"obius ladder Max-cut problem (Fig.~4 of the preprint is captioned ``experimental demonstration'', although the abstract says the prototype was shown ``in silico''); SHIL binarises the phases, and slowly raising the SHIL amplitude works like annealing, giving progressively better cuts. The intrinsic stochasticity of the \VO\ switching helps escape local minima. Calibrated simulations project \SI{500}{\mega\hertz} for small networks falling to \SI{87}{\mega\hertz} at 100 nodes, and $1.3\times10^{7}$ solutions per second per watt for 100-node dense Max-cut, about five times a memristor Hopfield network. Trust: we read the open preprint (Research Square), not the journal version; the 100-node numbers are simulations.
+
+\source{avedillo2023operating}{Avedillo et al.\ 2023, IEEE JETCAS}
+Simulation study of coupled \VO\ oscillators as an Ising machine, proposing a SHIL schedule in which the SHIL amplitude is repeatedly raised and lowered; lowering it lets the network leave local minima. An experimental oscillatory Ising machine was built to validate it. Trust: abstract only (the open copy refused the download). Note that Maher et al.\ found no gain from such schedules in their 9-node hardware~\cite{maher2024cmos}: the sources disagree, probably because of problem size.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\linewidth]{figures/C4/maher2024_fig4_shil_maxcut.png}
+\caption{How a Max-cut problem is put on \VO\ oscillators: each node is a device with $\RS$ and $C_L$; edges are coupling capacitors $C_c$; a sine at twice the oscillation frequency (SHIL, through $C_{\mathrm{SHIL}}$) forces every phase to 0 or $\pi$, i.e.\ spin up or down. Bottom: three cuts of an 8-node graph; the maximum is 12.\credit{maher2024cmos}{Fig.~4}{CC BY 4.0}}
+\label{C4:fig:maher4}
+\end{figure}
+
+\subsection{Neural-network uses beyond optimisation}
+
+\source{corti2021coupled}{Corti et al.\ 2021, Front.\ Neurosci.}
+\VO\ crossbar oscillators on silicon, four coupled through resistors; the stable phase patterns of a $2\times2$ (and simulated $3\times3$) ONN act as an edge-detecting filter. Replacing the first convolution layer of a VGG13 network by these ONN filters gave \SI{95}{\percent} test accuracy on MNIST, against \SI{97}{\percent} for the original network. Their energy estimate, from \SI{20}{\micro\watt} oscillators at \SI{3}{\mega\hertz} demonstrated earlier: \SI{0.6}{\micro\joule} per frame for the oscillators and \SI{3.4}{\micro\joule} per frame for the coupling memristors, against \SI{20}{\micro\joule} for a CPU. Their Table 2 lists \SI{3.4}{\micro\joule} per frame for the current ONN as a whole, so the coupling memristors dominate. Trust: the 4-oscillator part is measured; the CNN part and the energy are simulation and estimate (a VGG-13-\emph{inspired} network). Spurious (unstored) patterns appeared, e.g.\ all oscillators in phase.
+
+\source{nunez2021oscillatory}{N\'u\~nez et al.\ 2021, Front.\ Neurosci.}
+Architecture proposal: each \VO\ oscillator is binarised by SHIL, and the sign of a weight is set by inverting or non-inverting logic at the oscillator output, not by the coupling resistor. Two-valued phases make the network more tolerant to \VO\ device variability. Shown in simulation for pattern recognition. They recall that oscillator-based logic goes back to von Neumann and Goto in the 1950s.
+
+\source{dutta2019programmable}{Dutta et al.\ 2019, Nat.\ Commun.}
+Four capacitively coupled \VO\ nano-oscillators in a ring, each with a transistor as tunable series resistor (1T1R), form a central pattern generator: changing the natural frequencies programs the phase pattern, reproducing the phase patterns of animal gaits. Shows that ONNs can also generate rhythms, not only settle to fixed points.
+
+\subsection{Reviews}
+
+\source{todrisanial2024computing}{Todri-Sanial et al.\ 2024, npj Unconv.\ Comput.}
+The most complete recent review. It gives Eqs.~\eqref{C4:eq:kuramoto}--\eqref{C4:eq:energy}, separates frequency-based ONNs (inputs as frequencies, output as which oscillators lock) from phase-based ONNs (common frequency, information in phase), and warns that the Kuramoto description holds for weakly coupled, near-sinusoidal, all-to-all networks, not for strongly coupled relaxation oscillators. Its Table 2 lists demonstrators: analog relaxation oscillators reach 4 to 16 nodes (\VO\ at most 9), while CMOS networks are far larger (ring oscillators: 560 in 2021, 1968 in 2022; analog differential: 400). An analog LC network of 9600 nodes is listed for 1959.
+
+\source{csaba2020coupled}{Csaba and Porod 2020, Appl.\ Phys.\ Rev.; also Raychowdhury et al.\ 2019, Proc.\ IEEE~\cite{raychowdhury2019computing}}
+Two earlier reviews (abstracts read). As cited by N\'u\~nez et al., Csaba and Porod find that phase-transition relaxation oscillators use more than ten times less energy per cycle than CMOS ring oscillators~\cite{nunez2021oscillatory}.
+
+\section{Synthesis}
+
+The sources agree on the mechanism: a \VO\ relaxation oscillator is a cheap, two-terminal phase element, and capacitors give repulsive (anti-phase) coupling suited to colouring and Max-cut, while small resistors give attractive (in-phase) coupling suited to Hopfield-type memories~\cite{parihar2014synchronization,delacour2021mapping,maher2024cmos}. With SHIL the phases become spins and the network becomes an Ising machine~\cite{wang2019oim,dutta2021ising}.
+
+They also agree on the gap: every \VO\ hardware demonstration has at most 9 oscillators (Table~\ref{C4:tab:demos}), runs at kilohertz with discrete, off-chip capacitors, and needs its circuit values tuned per problem~\cite{maher2024cmos}. The energy and speed advantages (\SI{13}{\micro\watt}, \SI{1}{\micro\second}, \SI{30}{\mega\hertz}) are projections for scaled, integrated devices. Open questions: (i) whether annealing schedules help (yes in simulation and in the authors' own experiments~\cite{avedillo2023operating}; yes in Dutta's 8-node preprint, where the Max-cut success probability rose from \SI{30}{\percent} without annealing to \SI{96}{\percent} with over 600 annealing cycles~\cite{dutta2021ising}; but no improvement, inconclusive, in Maher's 9-node hardware~\cite{maher2024cmos}); (ii) whether device noise is a resource or a problem; (iii) how to wire $N^2$ couplings on chip (memristor crossbars are the usual proposal~\cite{maher2024cmos,corti2021coupled}); (iv) the Kuramoto model is only a guide for strongly coupled relaxation oscillators~\cite{todrisanial2024computing}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Coupled-oscillator demonstrations. ``meas.'' = hardware, ``sim.'' = simulation or projection.}
+\label{C4:tab:demos}
+\begin{tabularx}{\linewidth}{@{}l c l l X@{}}
+\toprule
+Source & $N$ & Coupling & Frequency & Task and result \\
+\midrule
+Shukla 2014~\cite{shukla2014synchronized} & 2 & $C_C=\SI{680}{\pico\farad}$ & 37, 48 $\to$ \SI{23}{\kilo\hertz} & frequency locking, line narrowing (meas.) \\
+Parihar 2017~\cite{parihar2017vertex} & $\le5$ & capacitors & -- & optimal colouring of all tested graphs (meas.) \\
+Dutta 2019~\cite{dutta2019programmable} & 4 & capacitors, ring & -- & programmable gait patterns (meas.) \\
+Corti 2021~\cite{corti2021coupled} & 4 & resistors & MHz range & edge filter; MNIST \SI{95}{\percent} vs \SI{97}{\percent} (meas. + sim.) \\
+Dutta 2021~\cite{dutta2021ising} & 8 & capacitors + SHIL & \SI{500}{\mega\hertz} (sim.) & Max-cut, 8 nodes (meas.); $1.3\times10^{7}$ solutions/s/W at 100 nodes (sim.) \\
+Delacour 2021~\cite{delacour2021mapping} & 60 & resistors & -- & Hopfield pattern recognition (sim.) \\
+Maher 2024~\cite{maher2024cmos} & 3--9 & capacitors + SHIL & $\approx$\SI{2}{\kilo\hertz} & colouring in $\le10$ cycles; Max-cut $>$\SI{42}{\percent}--\SI{62}{\percent}; 3SAT $\le$\SI{75}{\percent}; \SI{180}{\micro\watt}/osc. (meas.) \\
+Maher 2024 proj.~\cite{maher2024cmos} & $>64$ & -- & \SI{30}{\mega\hertz} & $\approx$\SI{1}{\micro\second} to solution, \SI{13}{\micro\watt}/osc. (sim.) \\
+CMOS ring osc.~\cite{todrisanial2024computing} & 1968 & transmission gates & -- & combinatorial optimisation (meas.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{caution}
+The lab manual's caption of the map-colouring figure says ``South Africa''; the figure is Maher et al.\ Fig.~3, and the map is \emph{South America}~\cite{maher2024cmos}. The manual attributes it to IBM Zurich, which is right (first and last authors). The phase order only \emph{approximates} the minimum colouring for this unevenly connected graph (cluster diameter \ang{30.0}); it is not guaranteed to be optimal~\cite{maher2024cmos,parihar2017vertex}. Also: in Maher's circuit the load capacitor sits across $\RS$, in our manual across the \VO\ device; both give relaxation oscillations, but the waveforms differ.
+\end{caution}
+
+\begin{ourlab}
+\textbf{The single oscillator we would have built.} With the values of R5C5 ($\Vset=\SI{2.79}{\volt}$, $\Vreset=\SI{0.29}{\volt}$), $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$, and $R_H=\SI{40}{\kilo\ohm}$ (between the measured 52 at \SI{0}{\volt} and 31 at \Vset), $R_L=\SI{0.3}{\kilo\ohm}$, Eq.~\eqref{C4:eq:period} gives $\tau_H=\SI{8.0}{\micro\second}$, $V_H=\SI{3.20}{\volt}$,
+\[
+t_{\mathrm{charge}}=\SI{8.0}{\micro\second}\times\ln\frac{3.20-0.29}{3.20-2.79}=\SI{15.7}{\micro\second},\qquad t_{\mathrm{dis}}=\SI{0.29}{\micro\second}\times\ln\frac{2.79-0.12}{0.29-0.12}=\SI{0.80}{\micro\second},
+\]
+so $f\approx\SI{61}{\kilo\hertz}$. The report's \SI{11}{\micro\second} (about \SI{90}{\kilo\hertz}) neglects the HRS current; both are ``order \SI{100}{\kilo\hertz}'', 30 times faster than Maher's \SI{2}{\kilo\hertz} network because their $\RS C_L$ is 56 times larger. Our \SI{61}{\kilo\hertz} uses $R_H=\SI{40}{\kilo\ohm}$; the settled value for the talk (Chapter~\ref{ch:S1}) is about \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift, from several models that agree within their HRS values; it is a model prediction, nothing was measured, so do not quote \SI{100}{\kilo\hertz} as our prediction. Energy: the capacitor cycles $\tfrac12C(\Vset^2-\Vreset^2)=\SI{3.9}{\nano\joule}$ per cycle, but the supply delivers more, because current also flows through $\RS$ and the device during the whole charging phase: integrating $V_0(V_0-v)/\RS$ over one simulated cycle gives \SI{14}{\nano\joule}, i.e.\ \SI{0.85}{\milli\watt} at \SI{61}{\kilo\hertz} (Chapter~\ref{ch:S1}: about \SIrange{14}{15}{\nano\joule} from the supply, of which about \SI{6}{\nano\joule} are dissipated in the device). (Maher's \SI{180}{\micro\watt} per oscillator is not directly comparable: their definition is not given in the main text.)
+
+\smallskip\noindent\textbf{Coupling two of them.} Maher et al.\ need $C_C\gtrsim\SI{1}{\percent}$ of the oscillator capacitance for anti-phase locking~\cite{maher2024cmos}, i.e.\ $C_C\gtrsim\SI{10}{\pico\farad}$ for us. Our simulation (Fig.~\ref{C4:fig:sim}) shows that this is not enough once the oscillators differ: with a detuning of \SI{5}{\percent} in $\RS$ ($\RS=10$ and \SI{10.5}{\kilo\ohm}; \SI{7}{\percent} in frequency: 60.7 against \SI{56.6}{\kilo\hertz}), \SI{20}{\pico\farad} leaves the phase drifting, \SI{100}{\pico\farad} locks at \ang{250} (not exactly anti-phase), \SI{500}{\pico\farad} locks close to anti-phase (\ang{201}) at a lower frequency (\SI{47}{\kilo\hertz}), as Shukla et al.\ saw~\cite{shukla2014synchronized}. Identical oscillators lock at \ang{180} for all three values. In-phase locking would need a small coupling resistor, below about \SI{10}{\kilo\ohm} in the IBM circuit~\cite{delacour2021mapping}; in our simple model a resistor between the device nodes either gave anti-phase locking or, below about \SI{3}{\kilo\ohm}, stopped one oscillator.
+
+\smallskip\noindent\textbf{Why our drift matters.} \Vset\ of R5C5 fell from 2.90 to \SI{2.67}{\volt} over four loops. In Eq.~\eqref{C4:eq:period} this changes $t_{\mathrm{charge}}$ from $8.0\ln(2.91/0.30)=\SI{18.2}{\micro\second}$ to $8.0\ln(2.91/0.53)=\SI{13.6}{\micro\second}$, a \SI{30}{\percent} frequency change, about four times the \SI{7}{\percent} frequency detuning that \SI{20}{\pico\farad} could not overcome. The settled span over the same drift (Chapter~\ref{ch:S1}) is \SIrange{45}{70}{\kilo\hertz}, larger than our \SI{30}{\percent} because the other models let the HRS vary, and at the highest \Vset{} the circuit may not oscillate at all. Driving harder reduces the sensitivity: at $V_0=\SI{5}{\volt}$ ($V_H=\SI{4.0}{\volt}$) the same drift changes $t_{\mathrm{charge}}$ by only about \SI{17}{\percent}. Device-to-device spread (one of five devices switched) is the same problem at network scale; this is why Maher et al.\ added off-chip load capacitors to equalise frequencies and why SHIL is used to pull the oscillators together~\cite{maher2024cmos}.
+
+\smallskip\noindent\textbf{One sentence for the talk:} ``Our device would oscillate at roughly \SIrange{55}{60}{\kilo\hertz} with a nanofarad capacitor (a model prediction, not measured), drawing about \SI{14}{\nano\joule} per cycle from the supply; two of them coupled by about \SI{100}{\pico\farad} would lock roughly in anti-phase in our simulation, which is the elementary operation behind the map-colouring and Ising-machine demonstrations, but our \SI{8}{\percent} drift of \Vset\ alone would detune them by \SI{30}{\percent}, so stability, not speed, is the first thing to fix.''
+\end{ourlab}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/C4/C4_own_coupled_pair_sim.png}
+\caption{Two simulated \VO\ oscillators with the parameters of our device R5C5 (piecewise-linear switch: \Vset, \Vreset, $R_H=\SI{40}{\kilo\ohm}$, $R_L=\SI{0.3}{\kilo\ohm}$; $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$; $\RS=10$ and \SI{10.5}{\kilo\ohm}), coupled by a capacitor between the device nodes. Top: steady state with \SI{100}{\pico\farad}; each set event of one oscillator kicks the other one (the small steps), and the two fire alternately. Bottom: phase of oscillator 2 behind oscillator 1. \SI{20}{\pico\farad} does not lock (phase slips), \SI{100}{\pico\farad} and \SI{500}{\pico\farad} lock. Uncoupled frequencies: 60.7 and \SI{56.6}{\kilo\hertz}.\owncredit{simulation, script \file{Research/simulations/C4_coupled_oscillators.py}}}
+\label{C4:fig:sim}
+\end{figure}
+
+\section{Likely questions}
+
+\QA{Why does capacitive coupling give anti-phase and not in-phase locking?}{A capacitor passes only the fast edges. When one oscillator switches and its node voltage drops, the capacitor pulls the neighbour's node down with it, delaying the neighbour's next set; the stable compromise is that the two fire alternately. A small resistor instead lets the neighbours share charge continuously, which pulls them together (in phase for $R_C<\SI{10}{\kilo\ohm}$ in the IBM circuit)~\cite{parihar2014synchronization,delacour2021mapping,maher2024cmos}.}
+
+\QA{How is a map-colouring problem solved by oscillators, and is the answer exact?}{Each country is an oscillator and each border a coupling capacitor; neighbours repel in phase, so the phases group into clusters, and each cluster is a colour. For South America six oscillators settled in 10 cycles into four groups. It is a heuristic: the phase order approximates the minimum colouring and is related to the eigenvectors of the adjacency matrix~\cite{maher2024cmos,parihar2017vertex}.}
+
+\QA{What is sub-harmonic injection locking and why is it needed?}{A signal at twice the oscillation frequency makes only the phases 0 and $\pi$ stable, so each oscillator becomes a binary spin; then the network's Lyapunov function equals the Ising Hamiltonian~\cite{wang2019oim}. Without it, multiply coupled oscillators settle at intermediate phases~\cite{maher2024cmos}. Goto's parametron used the same principle in 1954~\cite{ethw2025parametron}.}
+
+\QA{How far is this from being useful?}{\VO\ hardware has reached 9 oscillators at \SI{2}{\kilo\hertz}~\cite{maher2024cmos}, CMOS oscillator networks nearly 2000~\cite{todrisanial2024computing}. The claimed advantages (\SI{13}{\micro\watt}/oscillator, \SI{30}{\mega\hertz}, \SI{1}{\micro\second} to solution) are projections for scaled, integrated devices; the open problems are variability, on-chip coupling for $N^2$ edges, and parameter tuning per problem.}
+
+\QA{Is this related to quantum computing?}{Only in the problem it targets: both oscillator Ising machines and quantum annealers look for the ground state of an Ising Hamiltonian, and Dutta et al.\ compare their energy efficiency with a quantum annealer~\cite{dutta2021ising}. The oscillator network is a classical, dissipative dynamical system; its phases are classical variables, there is no superposition or entanglement.}
+
+\QA{Why would your devices make a poor network today?}{Their \Vset\ drifted by \SI{8}{\percent} in four loops, which detunes an oscillator by about \SI{30}{\percent} at $V_0=\SI{4}{\volt}$ (estimate above; the settled span is \SIrange{45}{70}{\kilo\hertz}, Chapter~\ref{ch:S1}), and only one of five devices switched; locking a network needs frequencies within the locking range set by the coupling, so device stability and uniformity come first.}

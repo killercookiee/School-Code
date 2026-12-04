@@ -1,0 +1,416 @@
+% F5: Neural networks on real quantum hardware: what has been demonstrated, platform by platform.
+\chapter{Neural networks on real quantum hardware: what has been demonstrated, platform by platform}\label{ch:F5}
+
+\begin{takeaways}
+\begin{itemize}
+\item Most published ``quantum neural network'' experiments are small: 2 qubits for IBM's first quantum
+  kernel classifier (on a 5-qubit chip)~\cite{havlicek2019supervised}, 7 qubits for the ETH quantum
+  convolutional network~\cite{herrmann2022realizing}, 6 qubits for a three-layer ``deep'' QNN whose
+  backward pass was computed classically~\cite{pan2023deep}, up to 8 qubits for trapped-ion classifiers and
+  generators~\cite{johri2021nearest,rudolph2022generation}. None of these claims a speed-up on classical
+  data. Where a quantum model scored higher, it was against weak or size-matched classical baselines;
+  no experiment beats well-tuned classical models.
+\item The largest experiments are 108 qubits (QuEra Aquila, analog Rydberg reservoir; arXiv
+  preprint)~\cite{kornjaca2024large} and 156 qubits (IBM fidelity kernel): there the quantum kernel reached
+  80\,\% accuracy against 83\,\% for classical models, and only 37\,\% without the authors' bit-flip-tolerant
+  mitigation~\cite{agliardi2025mitigating}.
+\item The one rigorous, experimentally confirmed advantage concerns \emph{quantum data}: learning
+  properties of a quantum state needs exponentially fewer experiments when copies are processed coherently;
+  Google showed it with up to 40 qubits and 1300 gates~\cite{huang2022quantum}. It is an advantage in the
+  number of experiments (sample complexity), not a speed-up on classical data.
+\item Three structural problems limit QNNs on classical data: loading the data (QRAM, the ``fine
+  print'')~\cite{aaronson2015read,giovannetti2008quantum}; barren plateaus, gradients that vanish
+  exponentially with qubit number~\cite{mcclean2018barren,cerezo2021cost,larocca2025barren}; and
+  dequantisation, i.e.\ classical algorithms that match the quantum
+  ones~\cite{tang2019quantum,huang2021power,cerezo2025does}.
+\item Where machine learning already works with quantum hardware is in the other direction: neural networks
+  decode and control qubits. AlphaQubit decodes Sycamore surface-code data (distance 3 and 5) better than the other state-of-the-art decoders compared~\cite{bausch2024learning}, and an FPGA neural network with sub-microsecond latency
+  resets a transmon by real-time feedback~\cite{reuer2023realizing}.
+\item A QNN and our \VO{} neuron are different in kind: the QNN is unitary and reversible, and its only
+  nonlinearity is the (stochastic) measurement, so a single expectation value at $\pm0.01$ costs about
+  $10^4$ shots; the \VO{} device is dissipative, its nonlinearity is a thermally driven phase
+  transition, a device of our chip relaxes in about \SI{0.12}{\micro\second} (the supervisor's device 2p2; the thermal time of our R5C5 was not measured, Chapter~\ref{ch:S1}), and one pulse
+  readout gives an analog value (own comparison).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The student's research aim is to build neural networks on quantum computers. This chapter collects what
+has actually been \emph{run on hardware}, not what has been proposed, and says what each experiment
+proved. The physics of a quantum neural network (QNN) is easy to state. An $n$-qubit register starts in
+$|0\rangle^{\otimes n}$. The data $\mathbf{x}$ are written into the state by an encoding unitary $U(\mathbf{x})$, a
+trainable circuit $V(\boldsymbol\theta)$ acts on it, and an observable $O$ is measured:
+\begin{equation}
+  f_{\boldsymbol\theta}(\mathbf{x}) = \langle 0|\,U^\dagger(\mathbf{x})\,V^\dagger(\boldsymbol\theta)\,O\,V(\boldsymbol\theta)\,U(\mathbf{x})\,|0\rangle .
+  \label{F5:eq:qnn}
+\end{equation}
+The parameters are trained by a classical optimiser, usually with the parameter-shift rule
+$\partial_\theta f = \tfrac12[f(\theta+\pi/2)-f(\theta-\pi/2)]$ for gates of the form $e^{-i\theta P/2}$.
+Three features separate this from a classical network.
+\begin{enumerate}
+\item \textbf{Linearity.} $V(\boldsymbol\theta)$ is unitary, so the map from state to state is linear. The
+  only nonlinearities come from the encoding (the amplitudes depend nonlinearly on $\mathbf{x}$), from
+  measurement, and from post-selection or mid-circuit measurement with feed-forward.
+\item \textbf{Shot noise.} $f$ is an expectation value. With $N_s$ shots of a $\pm1$-valued observable the
+  standard error is at most $1/\sqrt{N_s}$, so every number that leaves the chip is a statistical
+  estimate.
+\item \textbf{Two kinds of model.} A \emph{quantum kernel} method uses the chip only to estimate
+  overlaps $k(\mathbf{x},\mathbf{x}') = |\langle 0|U^\dagger(\mathbf{x}')U(\mathbf{x})|0\rangle|^2$ and trains a
+  classical support vector machine on them~\cite{havlicek2019supervised}. A \emph{quantum reservoir}
+  leaves the dynamics fixed and trains only a linear readout of measured observables~\cite{kornjaca2024large}.
+  Only the variational QNN of Eq.~\eqref{F5:eq:qnn} trains the quantum gates themselves.
+\end{enumerate}
+\noindent The physical platforms differ in qubit count, connectivity and speed. Superconducting transmons reach
+lifetimes of order \SI{100}{\micro\second} (\SI{150}{\micro\second} average in the 10-qubit device of
+Ren et al.~\cite{ren2022experimental}). Trapped-ion machines with 7 to 11 qubits were used in the experiments below~\cite{zhu2019training,johri2021nearest}.
+Neutral-atom arrays offered 108 qubits, driven as an analog machine~\cite{kornjaca2024large}.
+Photonic chips send single photons through programmable interferometers~\cite{maring2024versatile}.
+
+\section{Findings by source}
+
+\subsection{Superconducting qubits}
+
+\source{havlicek2019supervised}{Havl\'{i}\v{c}ek et al.\ 2019, Nature (IBM)}
+The paper introduced both the variational quantum classifier and the quantum kernel estimator, and ran them on
+two qubits (Q0, Q1) of a 5-qubit processor. The feature map is
+$\mathcal{U}_\Phi(\mathbf{x}) = U_\Phi(\mathbf{x})H^{\otimes n}U_\Phi(\mathbf{x})H^{\otimes n}$ with $n=d=2$. The data set was
+\emph{constructed} so that it can be separated with 100\,\% success. The variational classifier at depth $l=4$ reached 100\,\% on the example test set shown in their figure (the mean over 60 classifications per depth is plotted there and was not read in detail here), and the kernel method gave 100\,\% on two sets and 94.75\,\% on the third. Trust: a sound
+proof of principle. It says nothing about real data or advantage, and the authors say they chose the data
+to separate hardware from data-set questions.
+
+\source{herrmann2022realizing}{Herrmann et al.\ 2022, Nat.\ Commun.\ (ETH Zurich)}
+They realised a quantum convolutional neural network (QCNN, the architecture of Cong, Choi and
+Lukin~\cite{cong2019quantum}) on a 7-qubit superconducting processor. The input was an approximate ground
+state of a cluster-Ising chain, and the task was to decide whether it lies in the symmetry-protected topological
+(SPT) phase. The QCNN uses mid-circuit measurements and classical Boolean feed-forward in place of the
+pooling layers (Fig.~\ref{F5:fig:qcnn}). For $N=7$ the network effectively measures a weighted sum of 10 string-order
+operators. The baseline was direct sampling of the string order parameter
+$\langle Z_1X_2X_4X_6Z_7\rangle$; both the direct and the QCNN values (from 32\,768 samples) reach 0.70 in the SPT phase. Result: the measured QCNN output deviates from the ideal curve by 0.23 on average, the directly sampled string order by 0.34, i.e.\ the QCNN, although built of finite-fidelity gates, is more robust against errors than the direct measurement. Trust:
+high; this is a quantum-data task, the class where QNNs make most sense.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/F5/herrmann_qcnn.png}
+\caption{The 7-qubit QCNN of Herrmann et al. (a) Direct sampling of the string order parameter. (b) The QCNN:
+a convolution layer of CZ gates (C), then measurement of the qubits in $X$ and a classical Boolean
+circuit (XOR/AND) that plays the role of pooling and of the fully connected layer (P+FC). The coloured
+paths show how an $X$ or $Z$ error spreads to the output $y$ and can be corrected. Note that the
+nonlinearity is the measurement followed by classical logic.
+\credit{herrmann2022realizing}{Fig.~3}{CC BY 4.0}}
+\label{F5:fig:qcnn}
+\end{figure}
+
+\source{huang2022quantum}{Huang et al.\ 2022, Science (Google Quantum AI and Caltech)}
+The theory proves that for some tasks (predicting properties of a physical system, quantum principal
+component analysis of noisy states, learning models of dynamics) a machine that stores copies of the quantum state and
+processes them coherently needs exponentially fewer experiments than any conventional strategy that
+measures each copy separately. In some tasks processing only two copies at a time is enough. The experiment used up to 40
+superconducting qubits and 1300 gates on Sycamore and showed a ``substantial'' advantage with a noisy
+processor. Trust: the advantage is rigorous for the stated task, but it is an advantage in the \emph{number of
+experiments} for data that are already quantum. It is not a faster classifier for images.
+
+\source{ren2022experimental}{Ren et al.\ 2022, Nat.\ Comput.\ Sci.\ (Zhejiang University)}
+A variational quantum classifier on ten transmons (average lifetime \SI{150}{\micro\second}; simultaneous
+single- and two-qubit gate fidelities above 99.94\,\% and 99.4\,\%) was trained on medical MRI images and on
+quantum data. Test accuracy reached up to 99\,\%. Small, crafted adversarial perturbations fooled the trained
+classifier, and adversarial training made it markedly more robust. Trust: a careful demonstration of a
+vulnerability that QNNs share with classical networks; no advantage claimed. (The seed text called these
+devices ``Zuchongzhi''; they are not. Zuchongzhi is the USTC processor.)
+
+\source{pan2023deep}{Pan et al.\ 2023, Nat.\ Commun.\ (Tsinghua University)}
+A layer-by-layer ``deep'' QNN of quantum perceptrons (two $R_x$ rotations and a controlled-phase gate) ran on a
+6-transmon chip (Fig.~\ref{F5:fig:dqnn}). The forward pass ran on the chip; the backward pass of the
+backpropagation was \emph{simulated classically}. A three-layer network learned a two-qubit quantum channel with a mean
+fidelity of up to 96.0\,\% and the H$_2$ ground-state energy with an accuracy of up to 93.3\,\%. A six-layer
+network learned a one-qubit channel with a mean fidelity of 94.8\,\%. Qubits were reset and reused, so the number of coherent qubits needed
+did not grow with depth. Trust: honest about its hybrid nature; the tasks are small and quantum, and no advantage is
+claimed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/F5/pan_dqnn.png}
+\caption{Deep QNN of Pan et al. (a) Layered architecture, (b) the quantum perceptron as a circuit,
+(c) forward pass on hardware and backward pass for the gradients, (d) the 6-qubit chip with two bus resonators.
+See how the ``neurons'' are qubits and the ``weights'' are rotation angles of gates; nothing in the
+layer is dissipative except the reset between layers.
+\credit{pan2023deep}{Fig.~1}{CC BY 4.0}}
+\label{F5:fig:dqnn}
+\end{figure}
+
+\source{agliardi2025mitigating}{Agliardi et al.\ 2025, npj Quantum Inf.\ (IBM and partners)}
+Fidelity quantum kernels with a covariant feature map ran at ``utility scale'' on IBM hardware. With
+10 qubits on real data the quantum kernel gave 87\,\% against 80\,\% for the classical benchmark. On real
+electric-vehicle charging data with 40 or more qubits the kernel reached up to 80\,\% with the authors'
+bit-flip-tolerance (BFT) mitigation and 33\,\% without it. On a synthetic data set with 156
+qubits it reached 80\,\%, against 83\,\% for classical models and 37\,\% unmitigated. Trust: the largest gate-based QML run on IBM
+devices; it shows that the kernel values \emph{concentrate} exponentially and need mitigation. The
+10-qubit result is higher than one classical benchmark, which the authors themselves call ``comparable''; at
+large size it reaches classical accuracy, not beyond.
+
+\source{huang2025generative}{Huang et al.\ 2025, arXiv preprint (Google Quantum AI)}
+Families of generative quantum models that are hard to simulate classically and are claimed to be free of barren plateaus
+were trained on a 68-qubit superconducting processor. They learned classically intractable distributions and
+quantum circuits for accelerated simulation. Trust: not peer reviewed at the time of writing; only the
+abstract was read here, so treat it as the current claim, not as an established result.
+
+\subsection{Trapped ions}
+
+\source{zhu2019training}{Zhu et al.\ 2019, Sci.\ Adv.\ (Maryland/IonQ)}
+A data-driven generative circuit (a quantum circuit Born machine) was trained on 4 qubits of a seven-qubit trapped-ion computer to
+reproduce the Bars-and-Stripes distribution; each pixel is a qubit. Two classical optimisers were compared:
+Bayesian optimisation did significantly better than particle swarm. Trust: an early and clean demonstration of the hybrid
+loop; it is a toy data set.
+
+\source{johri2021nearest}{Johri et al.\ 2021, npj Quantum Inf.\ (IonQ, QC Ware)}
+A quantum nearest-centroid classifier used an unary amplitude loader: $d$ features on exactly $d$ qubits with
+$d-1$ parametrised two-qubit gates and depth $\log d$. It estimated distances between loaded states and ran on up to 8 qubits of an 11-qubit
+ion trap. On 10-class MNIST reduced to 8 dimensions the accuracy matched the classical nearest-centroid
+classifier, and on synthetic 8-dimensional data it reached up to 100\,\%. Trust: one of the few experiments that faces data
+loading directly; the price is one qubit per feature, so it matches classical accuracy and is not faster.
+
+\source{rudolph2022generation}{Rudolph et al.\ 2022, Phys.\ Rev.\ X (Zapata, IonQ)}
+A quantum circuit served as the \emph{prior} of a generative adversarial network (``QC-AAN''), and it was
+trained end-to-end on 8 qubits of an 11-qubit $^{171}$Yb$^+$ IonQ device. The classical GAN produced
+high-resolution MNIST digits. The authors report that it outperformed comparable classical GANs on their quality metrics. Trust:
+the quantum part is a small latent sampler and the image is made classically. The comparison is with
+``comparable'' (similar-size) classical priors, not with the state of the art.
+
+\subsection{Neutral atoms}
+
+\source{bravo2022quantum}{Bravo et al.\ 2022, PRX Quantum (Harvard)}
+This is a \emph{numerical} study, not an experiment (the seed list called it one). It proposes a quantum
+recurrent network and a quantum reservoir built from the Hamiltonian dynamics of Rydberg atom arrays, and it
+shows in simulation that such a reservoir can learn cognitive tasks (multitasking, decision making,
+long-term memory). It is the theory that motivated the QuEra experiment below.
+
+\source{kornjaca2024large}{Kornja\v{c}a et al.\ 2024, arXiv preprint (QuEra, Harvard and others)}
+This is gradient-free quantum reservoir computing on QuEra's analog machine Aquila. The data are written into
+detunings or atom positions of the Rydberg Hamiltonian
+$H(t)=\tfrac{\Omega(t)}{2}\sum_j(|g_j\rangle\langle r_j|+\mathrm{h.c.})+\sum_{j<k}V_{jk}n_jn_k-\sum_j[\Delta_g(t)+\alpha_j\Delta_l(t)]n_j$,
+with $V_{jk}=C/\|\mathbf{r}_j-\mathbf{r}_k\|^6$. Local observables are measured at several time steps, and only a
+linear SVM or regression on them is trained. Tasks: binary and 10-class MNIST, a 3-class tomato-leaf disease
+set, and time-series prediction. Learning improved with system size up to 108 qubits, the
+largest QML experiment by the authors' account. A ``comparative quantum kernel advantage'' was seen only on
+synthetic data sets constructed to have a large geometric difference between quantum and classical kernels
+(the test of Huang et al.~\cite{huang2021power}). Trust: large and interesting, but a preprint; on natural
+data sets QRC is \emph{competitive} with classical methods, not better.
+
+\subsection{Photonics}
+
+\source{maring2024versatile}{Maring et al.\ 2024, Nat.\ Photonics (Quandela)}
+Ascella is a cloud-accessible platform: a quantum-dot single-photon source, a demultiplexer and a 12-mode universal integrated
+interferometer, with a 6-photon sampling rate of \SI{4}{\hertz}. Gate fidelities: 99.6\,\% (1 qubit), 93.8\,\% (2 qubits),
+86\,\% (3 qubits). A 3-photon QNN, trained with a gradient-free optimiser on error-mitigated expectation
+values, classified the Iris data set with 92\,\% training and 95\,\% test accuracy. Trust: a platform
+paper; Iris is a small benchmark that simple classical classifiers already handle well.
+
+\source{spagnolo2022experimental}{Spagnolo et al.\ 2022, Nat.\ Photonics (Vienna, Milan)}
+This is an integrated-photonic \emph{quantum memristor} acting on single photons: a tunable beam splitter whose
+reflectivity is updated from a measurement of one output, which gives a pinched hysteresis of the
+memristor type. The device was measured. Its use for quantum reservoir computing, with a predicted
+advantage over classical architectures, was \emph{numerically simulated} only. Trust: the closest quantum relative of our
+memristor, but the neural network built from it has not yet been run in the laboratory.
+
+\source{suprano2024experimental}{Suprano et al.\ 2024, Phys.\ Rev.\ Lett.\ (Rome, Palermo, Belfast)}
+A photonic quantum extreme learning machine: a coined quantum walk in the orbital-angular-momentum
+degree of freedom serves as a fixed reservoir, followed by projective measurement in a fixed basis. Only the linear readout is
+trained. It reconstructed the polarisation state of single photons without a careful calibration of the
+measurement apparatus, and it was robust to imperfections. Trust: an experiment on quantum data with a modest goal
+(state tomography). It is a good example of reservoir thinking.
+
+\subsection{The structural problems}
+
+\source{aaronson2015read}{Aaronson 2015, Nat.\ Phys.\ (``Read the fine print'')}
+The exponential speed-up of HHL-type quantum linear algebra, the engine of many QML proposals, holds only under four caveats.
+(1)~The input vector must be loaded fast, through a quantum RAM; if preparing $|b\rangle$ takes $n^c$
+steps, ``the exponential speedup of HHL vanishes in the very first step''. (2)~$e^{-iAt}$ must be
+applicable efficiently (sparse $A$). (3)~$A$ must be well conditioned, since the run time grows with
+$\kappa=|\lambda_{\max}/\lambda_{\min}|$. (4)~The output is a quantum state $|x\rangle$, not the vector
+$x$; reading it out costs $n$ steps.
+
+\source{giovannetti2008quantum}{Giovannetti, Lloyd and Maccone 2008, Phys.\ Rev.\ Lett.}
+This is the bucket-brigade QRAM: a memory call throws only $O(\log N)$ switches instead of $N$, which reduces
+the entanglement and the addressing power needed. It is a proposal. No large QRAM has been built, which is why the
+hardware experiments above load data with gates (one qubit per feature in Johri et al.~\cite{johri2021nearest}).
+
+\source{mcclean2018barren}{McClean et al.\ 2018, Nat.\ Commun.}
+For a wide class of random parametrised circuits the average gradient is zero, and the probability that a
+gradient component differs from zero by a fixed $\varepsilon$ is exponentially small in the number of qubits:
+the landscape is a ``barren plateau''. The cause is concentration of measure in the $2^n$-dimensional state space.
+
+\source{cerezo2021cost}{Cerezo et al.\ 2021, Nat.\ Commun.}
+The cost function decides the outcome. A \emph{global} cost (comparing whole $2^n$-dimensional states) has barren plateaus even
+for shallow circuits. A \emph{local} cost (sum of few-qubit observables) has at worst polynomially vanishing
+gradients if the depth is $O(\log n)$.
+
+\source{larocca2025barren}{Larocca et al.\ 2025, Nat.\ Rev.\ Phys.\ (review)}
+On a barren plateau, loss differences vanish exponentially with system size. Because a quantum computer
+yields information only through a finite number of shots, exponentially many shots are then needed to find a
+descent direction. The review collects the known causes of barren plateaus and the strategies proposed to avoid them.
+
+\source{cerezo2025does}{Cerezo et al.\ 2025, Nat.\ Commun.\ (perspective)}
+The authors collect case-by-case evidence that the structure that \emph{provably} removes barren plateaus
+usually confines the computation to a small, classically simulable subspace. Such models can then be simulated
+classically, or by a ``quantum-enhanced'' classical algorithm that uses the quantum computer only for
+data acquisition. They list caveats: average-case arguments, smart (warm-start) initialisation, models outside
+their assumptions, and the possibility of provably superpolynomial advantages. This is the sharpest current statement of the
+dilemma ``trainable or useful''.
+
+\source{tang2019quantum}{Tang 2019, STOC}
+This paper dequantised the Kerenidis--Prakash quantum recommendation algorithm, previously among the strongest
+candidates for an exponential QML speed-up. Given a data structure that allows $\ell^2$-norm sampling, a
+classical algorithm samples from a rank-$k$ approximation in $O(\mathrm{poly}(k)\log(mn))$ time, only
+polynomially slower than the quantum one. The lesson: compare with classical algorithms that get the same
+data access the quantum algorithm assumes (the QRAM).
+
+\source{huang2021power}{Huang et al.\ 2021, Nat.\ Commun.\ (``Power of data'')}
+Classical learners that \emph{have data} can learn functions computed by quantum circuits much better than
+complexity arguments suggest. The authors define a ``geometric difference'' between quantum and classical
+kernels as the first test for possible advantage, and propose projected quantum kernels. In simulations up to 30
+qubits they found a prediction advantage, but only on data sets engineered for it.
+
+\subsection{Where learning meets quantum hardware today}
+
+\source{cong2019quantum}{Cong, Choi and Lukin 2019, Nat.\ Phys.}
+The QCNN uses only $O(\log N)$ variational parameters for $N$ input qubits. It recognises 1D SPT phases
+after training on a few solvable points, and it can be used to optimise quantum error-correction schemes. This is the theory
+behind the ETH experiment~\cite{herrmann2022realizing}.
+
+\source{bausch2024learning}{Bausch et al.\ 2024, Nature (Google DeepMind and Quantum AI)}
+AlphaQubit is a neural-network decoder for the surface code. On real data from Sycamore at code distances 3 and 5 it decoded
+more accurately than the other state-of-the-art decoders it was compared with (e.g.\ tensor-network and matching decoders). On simulated data with realistic noise
+(cross-talk, leakage, soft readout) it kept its advantage up to distance 11. Trust: high; whether it is fast enough
+for real-time decoding is a separate open question.
+
+\source{reuer2023realizing}{Reuer et al.\ 2023, Nat.\ Commun.\ (ETH Zurich)}
+A deep reinforcement-learning agent was implemented as a neural network on an FPGA with sub-microsecond latency.
+It was trained only from measurements and initialised (reset) a superconducting qubit by real-time feedback. Here the neural network is classical
+hardware, and the quantum device is the thing it learns to control.
+
+\section{Synthesis}
+
+Figure~\ref{F5:fig:scale} and Table~\ref{F5:tab:demos} summarise the demonstrations. Three things stand out.
+\begin{enumerate}
+\item \textbf{Size grew, advantage on classical data did not.} From 2 qubits in 2019 to 108--156 in
+  2024--2025, the claims on classical data sets are ``competitive with'' or ``in line with''
+  classical models~\cite{kornjaca2024large,agliardi2025mitigating}. The wins that exist are against weak or
+  size-matched baselines (87\,\% vs 80\,\% for one classical benchmark at 10 qubits~\cite{agliardi2025mitigating};
+  small classical GAN priors~\cite{rudolph2022generation}). The quantum-kernel advantages shown so far are on
+  data sets \emph{built} to have a large geometric difference~\cite{huang2021power,kornjaca2024large}.
+\item \textbf{The clean wins are on quantum data.} QCNN phase recognition~\cite{herrmann2022realizing},
+  learning from experiments~\cite{huang2022quantum} and photonic state reconstruction~\cite{suprano2024experimental}
+  all take a quantum state as input. This avoids the loading problem of Aaronson's caveat (1)~\cite{aaronson2015read}.
+\item \textbf{Fixed dynamics scale best.} The largest experiment is a reservoir with no trained gates~\cite{kornjaca2024large}.
+  This sidesteps barren plateaus, but by the same token leaves the question of classical simulability of the readout features open~\cite{cerezo2025does}.
+\end{enumerate}
+The sources disagree on one point: QuEra calls its 108-qubit reservoir ``the largest quantum machine learning experiment
+to date''~\cite{kornjaca2024large}, and IBM calls its 156-qubit kernel the largest on IBM
+hardware~\cite{agliardi2025mitigating}. They count different things: an analog, fixed-dynamics reservoir
+versus a gate-based kernel. Neither has shown an advantage on natural data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/F5/F5_qubits_vs_year.png}
+\caption{Qubits (photons for Maring et al.) used in the QNN/QML experiments of this chapter, by year. The
+scale has grown about a hundredfold since 2019; the claims have not changed from ``matches classical'' for
+classical data. Two of the largest points are preprints. Numbers from
+\cite{havlicek2019supervised,zhu2019training,johri2021nearest,rudolph2022generation,herrmann2022realizing,ren2022experimental,huang2022quantum,pan2023deep,maring2024versatile,kornjaca2024large,agliardi2025mitigating,huang2025generative}.
+\owncredit{plot of the numbers in Table~\ref{F5:tab:demos}}}
+\label{F5:fig:scale}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Neural-network-type learning experiments on quantum hardware (``QRC'': quantum reservoir computing;
+``SC'': superconducting). The claim column gives the authors' claim, hedged as the source supports it.}
+\label{F5:tab:demos}
+\begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.6cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Platform & Qubits & Model & Task & Year & Claim \\
+\midrule
+SC (IBM) & 2 & kernel / var.\ classifier & constructed 2D data & 2019 & 100\,\% on data built to be separable~\cite{havlicek2019supervised} \\
+Ion (UMD) & 4 & circuit Born machine & Bars-and-Stripes & 2019 & learns distribution; no advantage~\cite{zhu2019training} \\
+Ion (IonQ) & $\le8$ & nearest centroid & MNIST (8-dim), synthetic & 2021 & matches classical; 100\,\% synthetic~\cite{johri2021nearest} \\
+Ion (IonQ) & 8 & quantum prior of GAN & MNIST generation & 2022 & beats similar-size classical GANs~\cite{rudolph2022generation} \\
+SC (ETH) & 7 & QCNN & SPT phase recognition & 2022 & beats direct measurement (quantum data)~\cite{herrmann2022realizing} \\
+SC (ZJU) & 10 & var.\ classifier & MRI images, quantum data & 2022 & 99\,\% test; adversarially vulnerable~\cite{ren2022experimental} \\
+SC (Google) & 40 & learning from experiments & quantum-state properties & 2022 & exponential saving in experiments (rigorous)~\cite{huang2022quantum} \\
+SC (Tsinghua) & 6 & deep QNN (BP) & quantum channels, H$_2$ & 2023 & 96.0\,\% / 93.3\,\%; backward pass classical~\cite{pan2023deep} \\
+Photonic (Quandela) & 3 photons & photonic QNN & Iris & 2024 & 95\,\% test; no advantage~\cite{maring2024versatile} \\
+Photonic (Rome) & 1 photon & QELM (quantum walk) & polarisation tomography & 2024 & calibration-free reconstruction~\cite{suprano2024experimental} \\
+Atoms (QuEra) & 108 & analog QRC & MNIST, tomato, time series & 2024* & competitive; advantage on synthetic sets~\cite{kornjaca2024large} \\
+SC (IBM) & 156 & fidelity kernel + BFT & synthetic, EV data & 2025 & 80\,\% vs 83\,\% classical~\cite{agliardi2025mitigating} \\
+SC (Google) & 68 & generative models & hard distributions & 2025* & generative advantage claimed~\cite{huang2025generative} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright * arXiv preprint, not peer reviewed when read.
+\end{table}
+
+\textbf{Open debates.} (i) Is any trainable, barren-plateau-free QNN also classically simulable? Cerezo et
+al.\ argue ``mostly yes'', with caveats~\cite{cerezo2025does}, and Google's 2025 preprint claims models that are both
+trainable and hard to simulate~\cite{huang2025generative}. (ii) Do reservoir features from 100+ atoms carry
+anything that a classical kernel cannot reproduce on natural data? Not shown yet~\cite{kornjaca2024large}.
+(iii) Can neural decoders run in real time at large code distance~\cite{bausch2024learning}?
+
+\begin{ourlab}
+\textbf{What differs in kind.} Our R5C5 device is a dissipative, thermally driven switch: it sets at
+\Vset{} = \SI{2.79}{\volt} with about \SI{0.26}{\milli\watt} (mean of four loops; \SI{0.27}{\milli\watt} in the first), and a device of the same chip (the
+supervisor's device ``2p2'') relaxes back to the HRS with $t_{50}=\SI{0.12+-0.03}{\micro\second}$ after a
+pulsed set. A QNN layer is a unitary and dissipates nothing in the ideal case. Its only
+nonlinearity is measurement (Fig.~\ref{F5:fig:qcnn}), its ``neurons'' must stay coherent, and its output is a
+statistical estimate.
+
+\textbf{Estimate 1: readout cost.} An expectation value of a $\pm1$ observable with standard error
+$\sigma\le 1/\sqrt{N_s}$ needs $N_s \approx 1/\sigma^2 = 1/0.01^2 = 10^4$ shots for $\sigma=0.01$. Herrmann et
+al.\ used 32\,768 shots per point, i.e.\ $\sigma\le 1/\sqrt{32768}\approx0.0055$~\cite{herrmann2022realizing}.
+Our pulsed readout of the \VO{} resistance gives one analog value per pre-pulse; its noise is electronic, not
+projection noise.
+
+\textbf{Estimate 2: depth budget.} With two-qubit gate fidelity $F_2=0.994$ (Ren et al.~\cite{ren2022experimental})
+the fidelity after $m$ gates is roughly $F_2^{\,m}$: $0.994^{100}=e^{100\ln 0.994}\approx e^{-0.60}\approx0.55$.
+A 100-gate QNN therefore keeps only about half of its signal. The \VO{} neuron has the opposite problem: it
+forgets by design (volatile; $t_{50}=\SI{0.12}{\micro\second}$ on device 2p2), which is why it can fire repeatedly.
+
+\textbf{What transfers.} (1)~Physical dynamics as the resource: the 108-atom QuEra reservoir trains
+only a linear readout~\cite{kornjaca2024large}, exactly what a \VO{} oscillator reservoir would do.
+(2)~The Ising formulation: coupled \VO{} oscillators solve Ising problems by phase
+locking~\cite{maher2024cmos}; \unverified{the same Ising cost function is the target of quantum annealers and QAOA}. (3)~Hardware-aware
+training: QNNs are trained on the noisy device with mitigation (Agliardi's BFT~\cite{agliardi2025mitigating});
+memristor hardware has the same need for training that tolerates device spread, which our five devices showed (one in five switched below \SI{4}{\volt}).
+(4)~The memristor itself has a photonic quantum cousin~\cite{spagnolo2022experimental}, although only its device
+physics, not a network, has been measured.
+
+\textbf{One sentence for the talk:} ``Quantum neural networks have reached about a hundred qubits, but on classical
+data they have not beaten well-tuned classical models; our \VO{} neuron is the opposite kind of hardware, dissipative,
+volatile and read out in a single classical shot, its variability being the loop-to-loop change of the threshold (\Vset{} fell from 2.90 to \SI{2.67}{\volt} over our four loops), not projection noise; and the idea the two share is to let physical dynamics do the computing.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Has any quantum neural network beaten a classical one on real-world data?}{Not against well-tuned classical models. Wins exist only against weak or size-matched baselines: 87\,\% vs 80\,\% for one classical
+benchmark at 10 qubits, which the authors call comparable~\cite{agliardi2025mitigating}, and small classical GAN priors~\cite{rudolph2022generation}. The largest gate-based run reached 80\,\% against 83\,\% classical at 156
+qubits~\cite{agliardi2025mitigating}; QuEra's 108-qubit reservoir is ``competitive'' and shows advantage only on
+synthetic sets built for it~\cite{kornjaca2024large}. Rigorous advantages exist for quantum data, e.g.\
+exponentially fewer experiments in Huang et al.~\cite{huang2022quantum}.}
+
+\QA{Where is the nonlinearity in a QNN, if quantum mechanics is linear?}{In the encoding (amplitudes
+nonlinear in the input), in measurement (Born rule, $|\langle\cdot\rangle|^2$), and in mid-circuit measurement with
+classical feed-forward, as in the QCNN pooling layer~\cite{herrmann2022realizing}. The unitary layers
+themselves are linear.}
+
+\QA{What is a barren plateau and how is it avoided?}{The gradient variance of a random parametrised circuit
+falls exponentially with qubit number, so exponentially many shots are needed to see a descent
+direction~\cite{mcclean2018barren,larocca2025barren}. Local cost functions with $O(\log n)$ depth avoid it~\cite{cerezo2021cost},
+but such restricted models are often classically simulable~\cite{cerezo2025does}.}
+
+\QA{Why not load a whole image into $\log_2 N$ qubits by amplitude encoding?}{Because preparing an
+arbitrary state needs a QRAM or a deep circuit. If loading takes $\mathrm{poly}(N)$ steps the exponential speed-up
+is gone~\cite{aaronson2015read}. Bucket-brigade QRAM~\cite{giovannetti2008quantum} has not been built at scale, and with
+the same sampling access classical algorithms can catch up~\cite{tang2019quantum}.}
+
+\QA{Why mention error-correction decoding in a talk about neural networks?}{Because it is where AI already
+helps quantum hardware: a neural-network decoder beat the other state-of-the-art decoders on Sycamore data~\cite{bausch2024learning},
+and a sub-microsecond FPGA network does real-time qubit feedback~\cite{reuer2023realizing}. Low-latency,
+low-energy neural hardware, possibly neuromorphic, is a natural partner for that.}

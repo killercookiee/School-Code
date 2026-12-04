@@ -1,0 +1,8 @@
+rest: V_rest = 2.397 V under I_b = 60 uA; r_diff = 19.8 kOhm, chord 40.0 kOhm -> tau_eff = 19.8 us
+single 1-us pulse fires for A >= 405 uA (grid step 5 uA)
+A = 200 uA: jump 0.200 V per pulse; coincidence window (simulated) nan us; linear-leak formula 1.2 us
+A = 220 uA: jump 0.220 V per pulse; coincidence window (simulated) 3 us; linear-leak formula 5.3 us
+A = 250 uA: jump 0.250 V per pulse; coincidence window (simulated) 8 us; linear-leak formula 11.8 us
+A = 300 uA: jump 0.300 V per pulse; coincidence window (simulated) 18 us; linear-leak formula 24.3 us
+A = 350 uA: jump 0.350 V per pulse; coincidence window (simulated) 34 us; linear-leak formula 44.0 us
+  saved /Users/killercookie/Main file/School-Code/Nano and Quantum lab 1/3. Neuromorphic/Research and presentation/Research/figures/G3c/G3c_coincidence.pdf/.png

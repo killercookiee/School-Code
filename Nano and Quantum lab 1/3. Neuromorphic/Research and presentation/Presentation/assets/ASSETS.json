@@ -1,0 +1,955 @@
+[
+  {
+    "file": "iv_loop_r5c5.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "First switching loop of R5C5: HRS branch, set jump along the load line, LRS branch at almost constant bias, reset jump back to the HRS.",
+    "quantities": [
+      "V_bias: bias voltage on the device (V)",
+      "V_drive: drive voltage of the myDAQ output AO0 (V)",
+      "I: current through the device (mA)",
+      "R_S: series resistor (kOhm)"
+    ],
+    "numbers": {
+      "V_set": "2.79 +- 0.09 V",
+      "V_reset": "0.29 +- 0.03 V",
+      "V_set loop 1": "2.90 V",
+      "V_reset loop 1": "0.30 V",
+      "I before set": "0.09 mA",
+      "I before reset": "0.67 mA",
+      "R_S": "2.170 +- 0.005 kOhm",
+      "LRS bias": "0.23-0.30 V"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "iv_loop_r5c5_wide.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "Left: the first loop against drive and against bias voltage (voltage division by R_S, V_bias = V_drive - I R_S written in the label); right: all four loops overlaid with their set (circle) and reset (square) points, explained in the legend.",
+    "quantities": [
+      "V_bias: bias voltage on the device (V)",
+      "V_drive: drive voltage of the myDAQ output AO0 (V)",
+      "I: current through the device (mA)",
+      "R_S: series resistor (kOhm)"
+    ],
+    "numbers": {
+      "V_set": "2.79 +- 0.09 V",
+      "V_reset": "0.29 +- 0.03 V",
+      "V_set loop 1": "2.90 V",
+      "V_reset loop 1": "0.30 V",
+      "I before set": "0.09 mA",
+      "I before reset": "0.67 mA",
+      "R_S": "2.170 +- 0.005 kOhm",
+      "LRS bias": "0.23-0.30 V"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "iv_five_devices.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Up-sweeps of the five devices on a log current axis: four (83-91 kOhm, grey, one common label) stay smooth up to 4 V; R5C5 (52 kOhm, HRS branch in Cold) jumps to the LRS (Hot) at its set.",
+    "quantities": [
+      "V_bias: bias voltage on the device (V)",
+      "I: current (mA)"
+    ],
+    "numbers": {
+      "R R3C2 (low V)": "91.2 +- 0.5 kOhm",
+      "R R1C3 (low V)": "87.2 +- 0.4 kOhm",
+      "R R1C2 (low V)": "86.7 +- 0.6 kOhm",
+      "R R1C1 (low V)": "82.8 +- 0.3 kOhm",
+      "R R5C5 (low V)": "52.3 +- 0.4 kOhm",
+      "V_set first loop R5C5": "2.90 V",
+      "max drive": "4 V"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_{r1c1,r1c2,r1c3,r3c2,r5c5}.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "vset_vreset_loops.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Set and reset voltage of the four loops of R5C5 with mean and s.d. band: V_set falls monotonically from 2.90 to 2.67 V (8 %; rank test p = 0.08: four values cannot separate a drift from scatter), V_reset is 0.30 V in three loops and 0.25 V in one.",
+    "quantities": [
+      "V_set: bias voltage on the device just before the set jump (V)",
+      "V_reset: bias voltage on the device just before the reset jump (V)"
+    ],
+    "numbers": {
+      "V_set": "2.79 +- 0.09 V",
+      "V_reset": "0.29 +- 0.03 V",
+      "V_set per loop": "2.896, 2.797, 2.775, 2.673 V (_settled.md row 15 rounds them to 2.90, 2.80, 2.78, 2.67 V)",
+      "V_reset per loop": "0.30, 0.30, 0.25, 0.30 V"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "rt_r5c5.png",
+    "kind": "data",
+    "size": "half (custom canvas 6.85 x 4.25 in: the slot of slide 12)",
+    "shows": "R(T) of R5C5: three orders of magnitude drop at 61/58 C, about 6 K below bulk VO2 (340 K), with the DC checks before and after the cycle.",
+    "quantities": [
+      "T: temperature of the Peltier stage, PT-1000 beside the chip (C)",
+      "R: resistance of device R5C5 (Ohm)"
+    ],
+    "numbers": {
+      "T_IMT heating (R = 1 kOhm)": "61 +- 1 C (report: 60.7 C, +-1 C)",
+      "T_IMT cooling (R = 1 kOhm)": "58 +- 1 C (report: 58.1 C, +-1 C)",
+      "hysteresis": "2.7 +- 0.4 K (a temperature difference: kelvin; +- from chapter X2, common offsets cancel; 3.4 K between the steepest slopes)",
+      "R(25 C) heating": "54 kOhm",
+      "R metallic": "61 Ohm",
+      "ratio": "883 (about 10^3)",
+      "absolute temperature scale": "+- 2 K more than the +- 1 C reproducibility (thermometer chain, chapter X2; _settled.md row 12)",
+      "DC check before": "54.3 +- 0.3 kOhm",
+      "DC check after": "71.5 +- 0.5 kOhm",
+      "bulk VO2": "340 K = 66.9 C (Pouget 2021, review; the lab manual rounds to 68 C)"
+    },
+    "source": "own data: task_3_measurement/task_3_r5c5_RT.txt, task3_r5c5_lowV.txt, task3_r5c5_lowV_after.txt (temperatures of the two DC checks, 24.4 and 26.0 C, as in make_figures.py)",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "rt_r5c5_wide.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "Left: full R(T) loop; right: zoom on the transition (53-65 C) showing the 2.7 K hysteresis between the two 1 kOhm crossings.",
+    "quantities": [
+      "T: temperature of the Peltier stage, PT-1000 beside the chip (C)",
+      "R: resistance of device R5C5 (Ohm)"
+    ],
+    "numbers": {
+      "T_IMT heating (R = 1 kOhm)": "61 +- 1 C (report: 60.7 C, +-1 C)",
+      "T_IMT cooling (R = 1 kOhm)": "58 +- 1 C (report: 58.1 C, +-1 C)",
+      "hysteresis": "2.7 +- 0.4 K (a temperature difference: kelvin; +- from chapter X2, common offsets cancel; 3.4 K between the steepest slopes)",
+      "R(25 C) heating": "54 kOhm",
+      "R metallic": "61 Ohm",
+      "ratio": "883 (about 10^3)",
+      "absolute temperature scale": "+- 2 K more than the +- 1 C reproducibility (thermometer chain, chapter X2; _settled.md row 12)",
+      "DC check before": "54.3 +- 0.3 kOhm",
+      "DC check after": "71.5 +- 0.5 kOhm",
+      "bulk VO2": "340 K = 66.9 C (Pouget 2021, review; the lab manual rounds to 68 C)"
+    },
+    "source": "own data: task_3_measurement/task_3_r5c5_RT.txt, task3_r5c5_lowV.txt, task3_r5c5_lowV_after.txt (temperatures of the two DC checks, 24.4 and 26.0 C, as in make_figures.py)",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "rt_arrhenius.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Arrhenius plot of the insulating branch of R5C5 (ln R against 1000/T) with linear fits (green lines) giving activation energies of about 0.25 eV on heating and cooling.",
+    "quantities": [
+      "T: stage temperature (K on the bottom axis, C on the top axis)",
+      "R: resistance of R5C5",
+      "E_a: activation energy in R = R0 exp(E_a / k_B T) (eV)"
+    ],
+    "numbers": {
+      "E_a heating": "0.25 +- 0.01 eV (fit 30-50 C)",
+      "E_a cooling": "0.26 +- 0.03 eV (fit 32-48 C)",
+      "uncertainty": "largest change over five fit windows (fit error alone 0.001-0.003 eV)",
+      "note": "NEW number, not in the lab report"
+    },
+    "source": "own data: task_3_measurement/task_3_r5c5_RT.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "pulse_probe_test.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Probe loss test: both needles on one pad, the transmitted pulse is a 7 ns delayed copy of the reference with 0.98 throughput.",
+    "quantities": [
+      "t: time (ns)",
+      "V: voltage at the 50 Ohm scope input (V)",
+      "eta: probe throughput V_CH1/V_CH2"
+    ],
+    "numbers": {
+      "eta": "0.98 +- 0.01 (statistical +- 0.001)",
+      "delay": "7 ns",
+      "loss": "0.15 dB"
+    },
+    "source": "own data: task_4_measurement/task4_same_pad.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "pulse_smd_resistance.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Point-by-point resistance of the 4.7 kOhm SMD reference from the pulsed method: scope range 4 V scatters by +-40 %, 80 mV by +-2 %, close to the DC value.",
+    "quantities": [
+      "t: time on the readout level of the pulse sequence (us)",
+      "R: resistance from R = 2 Z0 (eta V_in / V_trans - 1) (kOhm)"
+    ],
+    "numbers": {
+      "R DC": "5.17 +- 0.01 kOhm (fit and R_S reading; +- 0.03 with the input gain-mismatch bound of chapter X2)",
+      "R pulsed (80 mV)": "5.04 +- 0.09 kOhm (full budget of chapter X2, checked: range gain of CH1 63 Ohm, throughput 52 Ohm, terminators 30 Ohm; the report's formula alone gives +- 0.06 kOhm)",
+      "R pulsed (4 V)": "4.5 +- 1.1 kOhm",
+      "scatter 4 V range": "+-40 % (16-84 %: 3.2-6.8 kOhm)",
+      "scatter 80 mV range": "+-2.4 % (16-84 %: 4.93-5.16 kOhm)",
+      "points outside plot (4 V)": "6"
+    },
+    "source": "own data: task_4_measurement/task_4_opposite_pad_pulse.txt, task4_opposite_pad_proper_setup.txt, task_1_measurement/task_1_sweep*.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "pulse_r5c5_no_switch.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "R5C5 under a 333 ns pulse with about 9 V across it: the transmitted signal stays close to the one expected for a constant 51 kOhm, so no switching (a fall of 12-20 % against the low-voltage resistance of the same hour is shown on the backup slide, chapter G2b and its checker); the spikes after the two edges are shown whole and marked as not used for R; a note says why the device sees twice the entered amplitude (generator amplitude refers to a 50 Ohm load).",
+    "quantities": [
+      "t: time (us)",
+      "V_trans: transmitted voltage at the 50 Ohm scope input (mV)"
+    ],
+    "numbers": {
+      "R before (report, pre-pulse on the edge spike; not drawn)": "51 +- 2 kOhm",
+      "R during (report; not drawn)": "51.0 +- 0.4 kOhm",
+      "R after (report; not drawn)": "67 +- 1 kOhm",
+      "voltage on the device": "9.0 V = 2 x entered x R/(R + 100 Ohm)",
+      "pulse length": "333 ns (10 AWG samples)",
+      "power on the device": "1.5 to 1.6 mW (one shot; 9.0 +- 0.1 V on the device, hard bounds 5.1 to 10.1 V from the measured channels)",
+      "R during the pulse against longer low-voltage readings": "12 to 20 % lower (G2b and its checker; _settled.md row 4)"
+    },
+    "source": "own data: task_4_measurement/task4_vo2_r5c5_pulse.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "relax_2p2_set.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Supervisor's device 2p2 during a 133 ns programming pulse: at 4 V no switch, at 5 V the resistance halves within one 10 ns sample after a 30 ns delay.",
+    "quantities": [
+      "t: time on the pulse plateau (ns)",
+      "R: resistance of device 2p2 (kOhm)"
+    ],
+    "numbers": {
+      "delay": "30 ns on the flat top in the shot drawn (15 shots: 37 +- 5 ns, s.d.; 78 +- 3 ns from 10 % of the edge, the group's definition)",
+      "drop": "21.8 -> 10.7 kOhm in 10 ns",
+      "R at end of 5 V pulse": "5.9 kOhm",
+      "R at end of 4 V pulse": "23.8 kOhm",
+      "R before (readout)": "28 kOhm",
+      "voltage on 2p2, 4 V entered": "about 8 V (CH2 clipped 1.3 %)",
+      "voltage on 2p2, 5 V entered": "about 10 V",
+      "powers (ranges over our evaluations, _settled.md row 3)": "4 V entered: 2.3 to 2.9 mW, no set; 5 V entered: 3.8 to 4.7 mW, set"
+    },
+    "source": "supervisor's data (device 2p2, 22 Oct 2026): teacher data/lab2/chip4_2p2_notswitching_20261022_11_49_46.txt, chip4_2p2_switchingToProcess_20261022_11_52_29.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "relax_2p2_recovery.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Recovery of 2p2 to the HRS after a 5 V pulse for readout levels 0.6-2.0 V: slower at higher readout, t50 (half-way back in log R, defined on the figure) from 0.12 to 1.05 us.",
+    "quantities": [
+      "t: time after the end of the programming pulse (ns)",
+      "R: resistance of device 2p2 (kOhm), 50 ns moving average",
+      "readout level: amplitude of the after-pulse (V)",
+      "t50, t90: time to recover 50 %, 90 % of log R (us)"
+    ],
+    "numbers": {
+      "t50 (readout <= 0.95 V)": "0.12 +- 0.03 us (8 shots)",
+      "t50 at 0.6 V": "0.12 us",
+      "t50 at 2.0 V": "1.05 us",
+      "t90 at 2.0 V": "1.24 us",
+      "R after recovery": "33 +- 1 kOhm",
+      "whose device (_settled.md rows 5, 6, 18)": "device 2p2, recorded by the supervisor (Zs. Pollner), evaluation ours; not the thermal time of R5C5, which was not measured. Readout levels are entered values (about twice that on the device); the readout heats, so t50 is an upper bound"
+    },
+    "source": "supervisor's data (device 2p2, 22 Oct 2026): teacher data/lab2/chip4_2p2_switching{ToProcess,bestdata}_*.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "relax_2p2_recovery_wide.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "Left: R(t) after the pulse for six readout levels; right: t50 and t90 against the readout level with the scatter of the low-level shots.",
+    "quantities": [
+      "t: time after the end of the programming pulse (ns)",
+      "R: resistance of device 2p2 (kOhm), 50 ns moving average",
+      "readout level: amplitude of the after-pulse (V)",
+      "t50, t90: time to recover 50 %, 90 % of log R (us)"
+    ],
+    "numbers": {
+      "t50 (readout <= 0.95 V)": "0.12 +- 0.03 us (8 shots)",
+      "t50 at 0.6 V": "0.12 us",
+      "t50 at 2.0 V": "1.05 us",
+      "t90 at 2.0 V": "1.24 us",
+      "R after recovery": "33 +- 1 kOhm",
+      "whose device (_settled.md rows 5, 6, 18)": "device 2p2, recorded by the supervisor (Zs. Pollner), evaluation ours; not the thermal time of R5C5, which was not measured. Readout levels are entered values (about twice that on the device); the readout heats, so t50 is an upper bound"
+    },
+    "source": "supervisor's data (device 2p2, 22 Oct 2026): teacher data/lab2/chip4_2p2_switching{ToProcess,bestdata}_*.txt",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "loadline_design.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Measured I(V_bias) branches of R5C5 with three load lines at V0 = 4 V: 2.17 kOhm (the series resistor of the measurement) gives a stable LRS point, 22 kOhm a stable HRS point, 10 kOhm none, so the circuit oscillates set -> reset -> set (arrows, schematic: set jump Hot, reset jump Cold). V0 is the EMF of the source: 2 x the amplitude entered in the program (50 Ohm load setting).",
+    "quantities": [
+      "V_bias: bias voltage on the device (V)",
+      "I: current (mA)",
+      "R_S: series resistor (kOhm)",
+      "V0: supply voltage of the oscillator (V)",
+      "LRS / HRS: low / high resistance state"
+    ],
+    "numbers": {
+      "R_S minimum": "4.3 kOhm = (V_set - V_reset)/(I_reset - I_set)",
+      "V0": "4 V",
+      "window R_S = 10 kOhm": "3.71 V < V0 < 7.02 V",
+      "window R_S = 4.7 kOhm": "3.22 V < V0 < 3.45 V (so 4 V gives a stable LRS point; line not drawn)",
+      "window R_S = 22 kOhm": "4.81 V < V0 < 15.10 V",
+      "R_S range without stable point at V0 = 4 V": "5.5 kOhm < R_S < 13 kOhm ((V0 - V_reset)/I_reset and (V0 - V_set)/I_set; not in the lab report, not drawn)",
+      "period (10 kOhm, 1 nF, 4 V)": "the report's charging formula without the HRS leak gives 11 us (about 90 kHz); with the leak the model gives about 55 kHz, between 40 and 70 kHz (54 kHz and 40 to 64 kHz for the manual's bench circuit; a model, nothing was measured)"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt (+ 3cyc file for the mean set/reset values)",
+    "script": "Presentation/build/figures/figs.py"
+  },
+  {
+    "file": "photo_setup_labeled.png",
+    "kind": "photo",
+    "size": "half",
+    "shows": "Pulsed set-up of the second session: chip and the two needle probes under the stereo microscope, oscilloscope with 50 Ohm terminated inputs, waveform generator and DC power supply (five labels).",
+    "quantities": [],
+    "numbers": {},
+    "source": "own photo: Lab Report/photo_setup.jpg (cropped)",
+    "script": "Presentation/build/figures/photos.py"
+  },
+  {
+    "file": "photo_chip_labeled.png",
+    "kind": "photo",
+    "size": "half",
+    "shows": "Microscope view of chip VO2_Sp_150804_chip4: the 5 x 5 device array and the two needle probes on device R5C5.",
+    "quantities": [],
+    "numbers": {},
+    "source": "own photo: photos/task3_pjptp.jpg (cropped)",
+    "script": "Presentation/build/figures/photos.py"
+  },
+  {
+    "file": "photo_smd.png",
+    "kind": "photo",
+    "size": "half",
+    "shows": "Both needles on the same end cap of the 4.7 kOhm SMD reference resistor (marking 4701), used for the probe-loss test; two labels in the photo.",
+    "quantities": [],
+    "numbers": {},
+    "source": "own photo: photos/Task4_photo.jpg (rotated 165 deg, cropped)",
+    "script": "Presentation/build/figures/photos.py"
+  },
+  {
+    "file": "von_neumann_vs_neuromorphic.png",
+    "kind": "schematic",
+    "size": "custom 2064 x 1200 px (round 2: the box of slide 2 beside the card column; was wide)",
+    "shows": "Left: the conventional (von Neumann) computer, processor and memory as separate blocks joined by a narrow bus over which data is shuttled back and forth. Right: a neural network, where the neurons (circles) compute and the synapses (lines, thickness = weight) store, so memory and computing are in the same place. Round 2: redrawn on a narrower canvas, so that the 44 px labels are shown at 13 pt on slide 2 (two-row legend, 4 x 4 memory grid).",
+    "quantities": [],
+    "numbers": {},
+    "source": "own drawing (hand-written SVG beside the PNG); idea after the lab manual, introduction section 1. No numbers on purpose (they come from the research). Colour code: Sky = element that computes, Amber = stored information.",
+    "script": "Presentation/build/schematics/concepts/c1_von_neumann.py"
+  },
+  {
+    "file": "synapse_vs_neuron_iv.png",
+    "kind": "schematic",
+    "size": "wide",
+    "shows": "Two sketched I-V characteristics on the same axes: a non-volatile bipolar memristor (set at positive, reset at negative voltage, both states stable at zero voltage: an artificial synapse that stores a weight) and a volatile threshold switch (set at V_set, back at a smaller V_reset of the same polarity, only the HRS at zero voltage, labelled 'nothing stored': an artificial neuron or oscillator).",
+    "quantities": [
+      "V: voltage on the device (sketch, no scale)",
+      "I: current through the device (sketch, no scale)",
+      "V_set: voltage where the device switches from the HRS to the LRS",
+      "V_reset: voltage where it switches back to the HRS",
+      "HRS / LRS: high / low resistance state (Cold / Hot)"
+    ],
+    "numbers": {},
+    "source": "own drawing (hand-written SVG beside the PNG); idealised sketch with vertical transitions (no series resistor), NOT our data: the measured loop is iv_loop_r5c5.png. Idea after the lab manual, Figs. I.2.1 and I.3.1c.",
+    "script": "Presentation/build/schematics/concepts/c2_synapse_neuron_iv.py"
+  },
+  {
+    "file": "crossbar_product.png",
+    "kind": "schematic",
+    "size": "half",
+    "shows": "A 3 x 3 memristor crossbar: voltages V_1..V_3 on the horizontal top lines, a memristor of conductance G_ji at every crossing, currents I_1..I_3 collected on the vertical bottom lines, so that I_j = sum_i G_ji V_i: one matrix-vector product in one step (Ohm and Kirchhoff).",
+    "quantities": [
+      "V_i: voltage on top line i (V)",
+      "I_j: current in bottom line j (A)",
+      "G_ji: conductance of the memristor between top line i and bottom line j (S)"
+    ],
+    "numbers": {},
+    "source": "own drawing (hand-written SVG beside the PNG); idea and index convention after the lab manual, Fig. I.2.2 (I_2 = G_21 V_1 + G_22 V_2 + G_23 V_3).",
+    "script": "Presentation/build/schematics/concepts/c3_crossbar.py"
+  },
+  {
+    "file": "neuron_analogy.png",
+    "kind": "schematic",
+    "size": "wide",
+    "shows": "Integrate, fire, reset in two rows: the biological neuron (inputs raise the membrane potential, the threshold is reached, a spike leaves and the potential resets) and the circuit of one VO2 threshold switch parallel to a capacitor C (the input current charges C, at V_set the VO2 turns metallic and discharges C, at V_reset it turns insulating again), each with its trace against time.",
+    "quantities": [
+      "V_bias: voltage on the capacitor and on the VO2 device (V)",
+      "I_in: input current",
+      "I: current through the VO2 device",
+      "C: capacitor parallel to the device",
+      "V_set, V_reset: set and reset voltage of the device (V)",
+      "t: time (sketch, no scale)"
+    ],
+    "numbers": {
+      "V_set": "2.79 +- 0.09 V",
+      "V_reset": "0.29 +- 0.03 V",
+      "energy per spike at 1 nF (_settled.md row 16)": "3.85 nJ stored in the capacitor; about 6 nJ dissipated in the device; about 14 to 15 nJ drawn from the supply per period (model)"
+    },
+    "source": "own drawing (hand-written SVG beside the PNG); V_set and V_reset from own data: task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt (mean of 4 loops of device R5C5). The waveforms are sketches, NOT measured: the oscillator task was not done. Neuron drawn as a schematic (level in the cell body = membrane potential), idea after the lab manual, Figs. I.1.1 and I.3.3.",
+    "script": "Presentation/build/schematics/concepts/c4_neuron_analogy.py"
+  },
+  {
+    "file": "vo2_transition.png",
+    "kind": "schematic",
+    "size": "half",
+    "shows": "The insulator-metal transition of VO2: below about 67 C (340 K) the monoclinic insulator (V atoms in tilted pairs along the chain, electrons localised on the pairs), above it the rutile metal (V atoms evenly spaced, electrons delocalised along the chain); under them resistance against temperature with the hysteresis loop and a jump of several orders of magnitude.",
+    "quantities": [
+      "R: resistance (log scale, sketch)",
+      "T: temperature"
+    ],
+    "numbers": {
+      "transition temperature of bulk VO2": "340 K, about 67 C (Pouget 2021; the lab manual rounds to 68 C)"
+    },
+    "source": "own drawing (hand-written SVG beside the PNG); sketch, NOT our R(T) data (ours: rt_r5c5.png, 60.7 C on heating). 67 C = 340 K as in the reviews (the lab manual rounds to 68 C); atomic picture exaggerated (pairing and tilt), one chain only.",
+    "script": "Presentation/build/schematics/concepts/c5_vo2_transition.py"
+  },
+  {
+    "file": "oscillator_to_computer.png",
+    "kind": "schematic",
+    "size": "wide",
+    "shows": "The outlook in four steps: one device (threshold switch, its I-V loop), one oscillator (device with series resistor and parallel capacitor, sawtooth voltage: relaxation oscillator), two oscillators joined by a capacitor (phase locking, here half a period apart), and an oscillator network whose phases colour a graph so that neighbours differ (phases encode the solution). Round 2: the source voltage of the oscillator panel is labelled E, as on slide 16 (was V_0).",
+    "quantities": [
+      "V_bias: voltage on the device (V)",
+      "I: current through the device",
+      "V_0: supply voltage",
+      "R_S: series resistor",
+      "C: capacitor parallel to the device",
+      "C_c: coupling capacitor",
+      "V_set, V_reset: set and reset voltage",
+      "t: time (sketch, no scale)"
+    ],
+    "numbers": {},
+    "source": "own drawing (hand-written SVG beside the PNG); all waveforms are sketches (the oscillator was not measured). Step 4: a generic 7-node graph with three phases, idea after the map-colouring example of the lab manual, Fig. I.3.4.",
+    "script": "Presentation/build/schematics/concepts/c6_oscillator_to_computer.py"
+  },
+  {
+    "file": "three_families.png",
+    "kind": "schematic",
+    "size": "half",
+    "shows": "Three families of neuromorphic hardware as cards: in-memory computing (non-volatile memristor crossbars: the synapses), spiking neurons (volatile threshold switches or CMOS: the neurons) and oscillator computing (networks of coupled oscillators: physics solves the problem); the second and third carry the marker 'this lab'.",
+    "quantities": [],
+    "numbers": {},
+    "source": "own drawing (hand-written SVG beside the PNG); no numbers. The split into three families is the talk's own ordering of the field.",
+    "script": "Presentation/build/schematics/concepts/c7_three_families.py"
+  },
+  {
+    "file": "device_nanogap.png",
+    "kind": "schematic",
+    "size": "half (round 2: canvas cut to 1488 x 900, the legend box is now a point of slide 6)",
+    "shows": "The nanogap device: top view (a flat-ended Pt electrode facing a pointed one across a gap of about 30 nm on the VO2 film, the active volume in the gap highlighted; schematic, no scale bar) and cross-section through the gap with the layer thicknesses. The orange volume is the part that is metallic only while the current heats it (said in the text column of slide 6).",
+    "quantities": [
+      "gap: distance between the two Pt electrodes (nm)",
+      "layer thicknesses of Pt, Ti and VO2 (nm)"
+    ],
+    "numbers": {
+      "gap": "about 30 nm",
+      "Pt": "60 nm",
+      "Ti": "5 nm",
+      "VO2": "50 nm",
+      "electrode width at the gap": "about 1 um (from the SEM image)"
+    },
+    "source": "own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Fig. I.3.1b (SEM image and layer structure) and Fig. II.6.1c (layout); the layer under the SiO2 is labelled 'substrate †' ('† not shown in the manual' in the source line of slide 6) because the figure of the manual ends at the SiO2",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "device_array.png",
+    "kind": "schematic",
+    "size": "third",
+    "shows": "The 5 x 5 array of two-terminal devices on chip VO2_Sp_150804_chip4, each with two 150 um contact pads, with the row/column naming of the report; R5C5, the device that switched, is marked (bottom right in the microscope view).",
+    "quantities": [
+      "R<n>C<m>: device in row n and column m of the array"
+    ],
+    "numbers": {
+      "array": "5 x 5 devices",
+      "contact pads": "150 um x 150 um",
+      "marked device": "R5C5"
+    },
+    "source": "own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Fig. II.6.1b, and our microscope photo of the chip (Lab Report/photo_chip.jpg)",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "circuit_dc.png",
+    "kind": "schematic",
+    "size": "half",
+    "shows": "DC circuit of the I(V) and R(T) measurements: myDAQ output AO0 drives the VO2 device in series with R_S to ground, AI0 reads the drive voltage and AI1 the voltage on R_S; for the R(T) run the chip sits on a Peltier stage with the PT-1000 sensor beside it.",
+    "quantities": [
+      "V_AI0: drive voltage, read by input AI0 (V)",
+      "V_AI1: voltage on the series resistor, read by input AI1 (V)",
+      "V_bias = V_AI0 - V_AI1: bias voltage on the device (V)",
+      "I = V_AI1 / R_S: current through the device (A)",
+      "R_S: series resistor (kOhm)",
+      "T: temperature of the stage from the PT-1000 beside the chip (C)"
+    ],
+    "numbers": {
+      "R_S": "2.170 +- 0.005 kOhm (drawn as 2.17 kOhm)",
+      "AO0 current limit": "2 mA (drawn as I <= 2 mA in the myDAQ block)",
+      "myDAQ resolution": "16 bit"
+    },
+    "source": "own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Fig. III.1.2 and Fig. II.7.1; report Fig. 2a and Eq. 1",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "circuit_pulsed.png",
+    "kind": "schematic",
+    "size": "wide",
+    "shows": "Pulsed transmission set-up: generator CH1 (50 Ohm output) -> coaxial line -> needle probe -> VO2 device R(t) -> needle probe -> coaxial line -> oscilloscope CH1 with a 50 Ohm shunt; generator CH2 goes directly to oscilloscope CH2 (50 Ohm) as the reference V_in; the oscilloscope inputs are labelled with what they read (CH1: V_trans, CH2: V_in); the shields of the two probe cables are joined by a wire; below, the transmission formula and the resistance it gives.",
+    "quantities": [
+      "V_in: incoming pulse = reference signal on oscilloscope CH2 (V)",
+      "V_trans: pulse transmitted through the device, on oscilloscope CH1 (V)",
+      "R(t): resistance of the device (Ohm)",
+      "Z_0: wave impedance of the lines (Ohm)",
+      "eta: voltage throughput of the probes, V_CH1 / V_CH2 with both needles on one pad"
+    ],
+    "numbers": {
+      "Z_0": "50 Ohm",
+      "eta": "0.98 +- 0.01",
+      "generator sample": "33 ns (30 MSa/s)",
+      "oscilloscope point": "10 ns",
+      "V_trans / V_in": "eta 2 Z_0 / (2 Z_0 + R) (round 2: with eta, so that R(t) follows from it)",
+      "R(t)": "2 Z_0 (eta V_in / V_trans - 1)"
+    },
+    "source": "own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Fig. III.4.1a, Eqs. III.4.1-2 and the connections of Task 4; report Fig. 2b and Eq. 4",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "pulse_sequence.png",
+    "kind": "schematic",
+    "size": "half",
+    "shows": "The drive sequence against time (pre-pulse at readout level, short high programming pulse, long after-pulse at readout level, with the values of our shot on R5C5; amplitudes drawn to scale, time not to scale) and, aligned below it, a sketch of the resistance of a device that switches: HRS -> LRS after a delay during the programming pulse, relaxation back to the HRS during the after-pulse.",
+    "quantities": [
+      "entered amplitude: voltage on a matched 50 Ohm load; a device with R >> 100 Ohm sees about twice this (V)",
+      "delay: time from the start of the programming pulse to the set transition",
+      "set time: duration of the HRS -> LRS drop",
+      "t50: time after the end of the programming pulse at which log R has recovered half-way to the HRS"
+    ],
+    "numbers": {
+      "pre-pulse": "0.4 V, 133 ns (4 samples)",
+      "programming pulse": "4.5 V, 333 ns (10 samples)",
+      "after-pulse": "0.25 V, 2 us (60 samples)",
+      "generator sample": "33 ns",
+      "amplitude scale of the drive": "linear, 80 px per volt (0.4 V and 0.25 V are 1/11 and 1/18 of 4.5 V)",
+      "note": "the resistance trace is a sketch (not to scale); R5C5 itself did not switch with this sequence"
+    },
+    "source": "own data for the amplitudes and lengths: task_4_measurement/task4_vo2_r5c5_pulse.txt; own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Fig. III.4.1b-d",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "circuit_oscillator.png",
+    "kind": "schematic",
+    "size": "half",
+    "shows": "Relaxation oscillator: source V_0, series resistor R_S, node V_bias, the VO2 device to ground with the capacitor C in parallel; beside it the waveform of V_bias (slow charging towards V_set, fast discharge to V_reset) and the formula of the period.",
+    "quantities": [
+      "V_0: supply voltage (V)",
+      "R_S: series resistor (Ohm)",
+      "C: parallel capacitor (F)",
+      "V_bias: voltage on the device and on C (V)",
+      "V_set, V_reset: set and reset voltage of the device (V)",
+      "T: period of the oscillation (s)"
+    ],
+    "numbers": {
+      "T": "about R_S C ln((V_0 - V_reset) / (V_0 - V_set)); neglects the HRS current and the discharge time",
+      "design estimate for R5C5 (not measured, not drawn)": "R_S > 4.3 kOhm; for R_S = 10 kOhm, C = 1 nF, V_0 = 4 V the report's formula without the HRS leak gives 11 us (about 90 kHz); with the leak the model gives about 55 kHz, between 40 and 70 kHz (_settled.md row 1; a model, nothing was measured)"
+    },
+    "source": "own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Fig. I.3.3c-d; report Appendix C",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "transmission_idea.png",
+    "kind": "schematic",
+    "size": "third",
+    "shows": "A series resistor R in a transmission line of impedance Z_0 as a half-transparent mirror: the incoming pulse is partly reflected and partly transmitted, with the two amplitudes.",
+    "quantities": [
+      "V_in: incoming pulse (V)",
+      "V_refl: reflected pulse (V)",
+      "V_trans: transmitted pulse (V)",
+      "R: series resistance (Ohm)",
+      "Z_0: wave impedance of the line (Ohm)"
+    ],
+    "numbers": {
+      "V_trans / V_in": "2 Z_0 / (2 Z_0 + R)",
+      "V_refl / V_in": "R / (2 Z_0 + R)",
+      "pulse heights drawn": "for R = 3 Z_0 (0.4 transmitted, 0.6 reflected)"
+    },
+    "source": "own drawing after the lab manual (Neuromorphic_Speclab_updated.pdf), Task 4 (Measurement methods) and Eq. III.4.1",
+    "script": "Presentation/build/schematics/make_schematics.py"
+  },
+  {
+    "file": "timeline.png",
+    "kind": "literature",
+    "size": "wide",
+    "shows": "Timeline 1940-2026 in three lanes (models and algorithms; devices and materials; machines): 19 dated milestones from the McCulloch-Pitts neuron (1943) and Morin's VO2 transition (1959) to picosecond VO2 switching and Hala Point (2024).",
+    "quantities": [
+      "Year of publication or announcement"
+    ],
+    "numbers": {
+      "TrueNorth (2014)": "1 million neurons, 256 million synapses, 63 mW on 400x240 video at 30 frames/s",
+      "Hala Point (2024)": "1.15 billion neurons, 1152 Loihi 2 chips, max 2600 W (vendor figures)",
+      "VO2 set switching (2024)": "20 ps pulse, <1.7 V, a few fJ"
+    },
+    "source": "own drawing from the sources of Research/sections/H2_history_and_timeline.tex (bib/H2.bib): mcculloch1943logical, hodgkin1952quantitative, rosenblatt1958perceptron, hopfield1982neural, rumelhart1986learning, krizhevsky2017imagenet, nobel2024background, morin1959oxides, crane1962neuristor, chua1971memristor, taketa1975new, strukov2008missing, lee2008metal, yi2018biological, schmid2024picosecond, vonneumann1957nonlinear, goto1959parametron, mead1990neuromorphic, merolla2014million, davies2018loihi, intel2024halapoint",
+    "script": "Research/analysis/H2/timeline.py"
+  },
+  {
+    "file": "oscillator_waveform_sim.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "SIMULATION, not a measurement: the Task 5 relaxation oscillator (V0 = 4 V, R_S = 10 kOhm, C = 1 nF) built from the measured I(V) loop of R5C5 (measured HRS branch as the leak, set at V_set, LRS clamp, reset at the measured reset point); the voltage on the device charges slowly in the HRS and drops within a fraction of a microsecond in the LRS, with current spikes through the device.",
+    "quantities": [
+      "V_bias: voltage on the device node (V)",
+      "t: time (us)",
+      "I: current through the device (mA)",
+      "V_set, V_reset: measured set and reset voltages of R5C5 (V)",
+      "T, f: period (us) and frequency (kHz)",
+      "V0: supply voltage, R_S: series resistor, C: capacitor parallel to the device"
+    ],
+    "numbers": {
+      "f annotated": "55-61 kHz, T = 16.5-18.2 us (mean loop; C + C_p = 1.1 nF drawn, 1.0 nF without the assumed parasitic)",
+      "f, C + C_p = 1.1 nF (drawn curve; C_p = 100 pF assumed as in G3a)": "55.1 kHz, T = 18.2 us",
+      "f, C = 1.0 nF (no parasitic, as G3c)": "60.5 kHz, T = 16.5 us",
+      "f range over the V_set drift (not drawn)": "42-70 kHz (each of the 4 loops with its own HRS branch, V_set, reset point; C = 1.0 and 1.1 nF)",
+      "f per loop (1 nF / 1.1 nF)": "loop 1 (V_set 2.90 V): 46 / 42 kHz; loop 2 (V_set 2.80 V): 60 / 54 kHz; loop 3 (V_set 2.77 V): 62 / 56 kHz; loop 4 (V_set 2.67 V): 70 / 63 kHz",
+      "checked chapters": "G3a 53 kHz (1.1 nF, thermal model), G3b 61 kHz (constant 40 kOhm HRS), G3c 60 kHz (1 nF, fitted leak); all inside the 42-70 kHz drift range, G3a 2 kHz below the annotated 55-61 kHz",
+      "V_set / V_reset drawn": "2.79 V / 0.29 V (mean of 4 loops)",
+      "LRS model": "V_H = 0.23 V + r_on I, r_on = 87 Ohm (from the measured reset point 0.29 V, 0.67 mA)",
+      "discharge time": "0.44 us",
+      "peak current of the model": "29 mA (never measured: the largest measured current is 1.7 mA, myDAQ limit 2 mA; the spike height is a model output, not a prediction)",
+      "lab report estimate (HRS current neglected)": "11.2 us, i.e. about 89 kHz",
+      "note (1.0 nF)": "60.5 kHz lies outside 50-60 kHz"
+    },
+    "source": "simulation from own data: task_2_measurement/task_2_switch_sweep_r5c5.txt and task_2_switch_sweep_r5c5_3cyc.txt; model of chapters G3a/G3c (checked, Research/notes/G3a_check.md, G3c_check.md)",
+    "verified": "checked chapters G3a, G3b, G3c; frequency recomputed here with own code",
+    "script": "Presentation/build/figures/figs_requested_oscillator.py"
+  },
+  {
+    "file": "timt_in_context.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Our R5C5 transition (1 kOhm crossings 61 / 58 C) lies between the group's oxidised V films (55-57 / 43-45 C) and its nanogap device (66.2 / 59.0 C) on both branches (heating 5.5 K below the device, cooling 0.9 K below it, i.e. within error; loop centre about 3 K below), and below bulk and stress-free VO2.",
+    "quantities": [
+      "T: temperature of the Peltier stage, PT-1000 beside the chip (C)",
+      "R: resistance of device R5C5 (Ohm)"
+    ],
+    "numbers": {
+      "T_IMT heating, ours (R = 1 kOhm)": "61 +- 1 C (computed 60.7 C; +-1 C = spread of transition definitions, lab report)",
+      "T_IMT cooling, ours (R = 1 kOhm)": "58 +- 1 C (computed 58.1 C)",
+      "bulk VO2": "340 K = 66.9 C (Pouget 2021, abstract)",
+      "stress-free crystal (triple point)": "65.0 +- 0.1 C (Park 2013, p.1)",
+      "published nanogap device, heating / cooling": "66.2 / 59.0 C (Posa 2023, p.3: 66.22 C, cooling 7.2 C lower)",
+      "oxidised V films of the group, heating / cooling": "55-57 / 43-45 C over four films (Posa 2021, p.4; one film 56 / 43 C, p.3; the abstract's 49 +- 7 C is that loop's centre)",
+      "ours minus nanogap device": "heating -5.5 K, cooling -0.9 K (cooling within our +-1 K), loop centre -3.2 K; the absolute scale of our thermometer has about +-2 K more",
+      "our loop centre against crystals (65 to 68 C)": "5.6 to 8.6 K below (_settled.md row 12: 5.6 to 8.5 K)"
+    },
+    "source": "own data: task_3_measurement/task_3_r5c5_RT.txt; pouget2021basic (abstract), park2013measurement (p.1), posa2023interplay (p.3), posa2021rational (pp.3-4); values checked in Research/notes/B2_check.md",
+    "verified": "chapter B2 checker's report (Research/notes/B2_check.md); every literature value re-read in its PDF; figure critic's review Presentation/assets/_review_requested_timt.md",
+    "script": "Presentation/build/figures/figs_requested_timt.py"
+  },
+  {
+    "file": "time_scales_ladder.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Time scales on one log axis: device 2p2 in our set-up (delay before the set, set bounded by the 10 ns sampling, recovery resolved) against the group's published picosecond set, 600 ps recovery and the 4.4-29 ns reset with a 0.31-0.59 V readout offset of the drive (Pollner Fig. 5e-g). The shaded band is everything faster than one 10 ns scope point. Round 2: custom canvas 6.2 x 4.1 in (the slot of slide 15), no line through the labels, citations in the source line of the slide.",
+    "quantities": [
+      "t: time (log axis, 10 ps to 10 us)",
+      "delay: time on the flat top of the 5 V (entered) pulse before the largest resistance step (ns)",
+      "set (2p2): samples needed for R to fall below half its value before the drop",
+      "t50: time after the pulse to recover half-way in log R; readout = entered after-pulse amplitude (V)",
+      "incubation (Schmid): 10 % of the pulse edge to R = R_HRS/2 = 15 kOhm",
+      "reset (Pollner): middle of the falling edge to R > 10 kOhm; offset = readout voltage left after the pulse"
+    ],
+    "numbers": {
+      "2p2 delay on the pulse top before the set": "37 ± 5 ns (mean ± s.d. of 15 different 5 V shots; one of 16 files is an identical copy)",
+      "2p2 set (R halves)": "within 1–3 samples of 10 ns (5 shots in 1, 8 in 2, 1 in 3; 1 shot with clipped CH1 left out): drawn as ≤ 30 ns",
+      "2p2 recovery t50": "0.12 ± 0.03 us (8 shots, entered readout 0.6-0.95 V) to 1.05 us (2.0 V)",
+      "sampling": "10 ns per oscilloscope point",
+      "Schmid 2024 incubation": "15-30 ps with 20 ps, <= 1.7 V pulses (p.8 text, re-read 25 Nov round 2: 'experimentally observed values of 15 ps < t_inc < 30 ps'; Fig. 3d 27 -> 15 ps; abstract 'down to 15 ps')",
+      "Schmid 2024 HRS recovery": "within 600 ps, 20 ps 0.2 V probe (Fig. 5c, p.7-8)",
+      "Pollner 2026 reset": "4.4 ns (0.31 V offset), 9.6 ns (0.53 V), 28.8 ns (0.59 V), >> 100 ns (0.64 V) (p.8, Fig. 5e-g)"
+    },
+    "source": "own data (supervisor's device 2p2, 22 Oct 2026): teacher data/lab2/chip4_2p2_switching*.txt; schmid2024picosecond p.7-8 and Fig. 3d, 5c; pollner2026vo p.8 and Fig. 5e-g (numbers checked in Research/notes/B4_check.md and B6_check.md)",
+    "script": "Presentation/build/figures/figs_requested_dynamics.py",
+    "verified": "2p2 numbers own recomputation from the raw files; literature numbers from the papers and the B4/B6 checks"
+  },
+  {
+    "file": "pulse_power_ladder.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Power in the device for the DC set of R5C5 and the three pulses, the pulses as ranges over our evaluations: the 333 ns pulse on R5C5 (1.5-1.6 mW) got less power than the pulse that left device 2p2 unswitched (2.3-2.9 mW); 2p2 set at 3.8-4.7 mW.",
+    "quantities": [
+      "P: power dissipated in the device, P = V^2/R (mW)",
+      "V: voltage on the device, V = 2 V_entered R/(R + 100 Ohm) for the pulses (V)",
+      "R: resistance on the pulse plateau, plain transmission method R = 2 Z0 (eta V_ref/V_trans - 1) (kOhm)"
+    ],
+    "numbers": {
+      "R5C5 DC set power": "0.26 ± 0.02 mW (mean ± s.d. of 4 loops: 0.273, 0.262, 0.263, 0.231 mW); 0.156 s per point",
+      "R5C5 pulse": "1.5 to 1.6 mW (_settled.md row 3). High end computed here: 1.58 mW, R = 51.0 ± 0.8 kOhm on the plateau, V = 8.98 V from 4.5 V entered, 333 ns, one shot; low end: G2b, 54.5 kOhm with the edge transient removed",
+      "2p2 4 V entered (no set)": "2.3 to 2.9 mW (_settled.md row 3). Computed here: 2.67 mW, R = 23.8 kOhm (plateau mean, 21.1-25.0 kOhm over 10 points), V = 7.97 V; low end: B4 repaired 2.32 mW, G2b 2.4 mW; high end: (8 V)^2 / 22 kOhm = 2.9 mW (B4)",
+      "2p2 5 V entered (set)": "3.8 to 4.7 mW (_settled.md row 3). High end computed here: 4.72 mW, R before the drop = 21.0 ± 0.6 kOhm (15 shots), V = 9.95 V; set after 37 ns on the plateau; low end: G2b and B4, 3.8 mW",
+      "ratio pulse (R5C5) / DC": "about 6 (5.8 to 6.2)"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5{,_3cyc}.txt; task_4_measurement/task4_vo2_r5c5_pulse.txt; teacher data/lab2/chip4_2p2_notswitching_20261022_11_49_46.txt and the 15 different chip4_2p2_switching*.txt",
+    "script": "Presentation/build/figures/figs_requested_dynamics.py",
+    "verified": "high ends: own recomputation (R on the pulse top, edge transient not removed); low ends: the checked chapters G2b and B4; ranges as in _settled.md row 3 (finishing pass)"
+  },
+  {
+    "file": "thermometer_teff_power.png",
+    "kind": "data",
+    "size": "half (custom canvas 6.85 x 4.25 in: the slot of slide 13)",
+    "shows": "R5C5 as its own thermometer: on the HRS branch the effective temperature rises linearly with power (Joule heating); at the set the mean (resistance-weighted) temperature is only about 44 C, 16 to 23 K below T_IMT, so a purely thermal set would need a hot spot whose rise is about 1.9 times the mean rise (inferred, not imaged). Finishing pass: canvas 6.85 x 4.25 in (the slot of slide 13).",
+    "quantities": [
+      "P = V_bias I: power dissipated in the device (uW), I corrected for the -0.33 uA offset",
+      "T_eff: effective (resistance-weighted mean) device temperature, from R = V_bias/(I - I_0) and the measured heating branch of R(T) (C)",
+      "R_th: thermal resistance, slope of T_eff against P (K/mW)",
+      "T_IMT: insulator-metal transition temperature on heating (C)"
+    ],
+    "numbers": {
+      "R_th (mean heating)": "60 +- 6 K/mW (loops 2.5, calibration map 0.4, fit range 3.9, 5 % R(T) reproducibility; chapter 60 +- 6: same)",
+      "T_amb (intercept)": "25.9 +- 0.5 C",
+      "T_eff at the last point before the set": "44.3 +- 0.8 C (mean +- s.d. of 4 loops; chapter 44.3 +- 0.8: same)",
+      "T_IMT - T_eff": "16 to 23 K (16 K with the R(T) curve of 12 Nov unscaled, scatter of the four loops +- 1 K; up to 23 K with the other calibrations, 38-44 C: _settled.md row 8)",
+      "P_set": "0.26 +- 0.02 mW (mean +- s.d. of 4 loops)",
+      "theta_max = (T_IMT - T_amb)/P_set": "135 +- 9 K/mW = 1.9 x the mean rise",
+      "T_IMT heating": "61 +- 1 C (R = 1 kOhm crossing; +-1 C from the lab report)"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt, task_3_measurement/task_3_r5c5_RT.txt; method of Research/analysis/G2a/g2a_02_thermometer.py",
+    "script": "Presentation/build/figures/figs_requested_g2a.py",
+    "verified": "recomputed; equal to chapter G2a as corrected by its checker (Research/notes/G2a_check.md)"
+  },
+  {
+    "file": "mechanism_power_vs_voltage.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "The bending of the HRS I(V) of R5C5 before the set scales with the dissipated power (one straight line, mostly Joule heating) and not with the voltage; a field term as strong as in the published device would lie visibly above the data (a weaker one is not excluded).",
+    "quantities": [
+      "-ln(R/R_0): drop of the HRS resistance, R = V_bias/(I - I_0), R_0 = low-bias resistance of each cycle (median for 0.1 < V_bias < 0.5 V)",
+      "P = V_bias I: dissipated power (uW)",
+      "V_bias: bias voltage on the device (V)",
+      "V_c: characteristic voltage of a field (Zener-like) term R ~ exp(-V/V_c) (V)"
+    ],
+    "numbers": {
+      "rms deviation, y = k P (P < 0.8 P_set)": "0.9 % (largest 3.7 %)",
+      "rms deviation, y = k V (P < 0.8 P_set)": "5.2 % (largest 17 %)",
+      "points": "377 HRS points of cycles 1-3 in the fit (V_bias > 0.3 V, P < 202 uW); all points up to the set drawn",
+      "R drop at 1.0 V (fit free)": "3.2 +- 0.6 %; heating alone 3.5 %; a 9 V field term would add 7.4 % between 0.3 V and 1 V",
+      "field-term bound (checker)": "V_c > 15 V fit free (and > 29 V offset-free fit to 0.7 V); a weak field term (V_c ~ 20 V) is not excluded",
+      "V_c of the published device": "7.9-9.6 V at 30-50 C (Posa 2023, Fig. 3b, as read by the G2a checker); 9 V drawn"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5_3cyc.txt; method of Research/analysis/G2a/g2a_02_thermometer.py and g2a_05_checks.py; V_c: posa2023interplay Fig. 3b",
+    "script": "Presentation/build/figures/figs_requested_g2a.py",
+    "verified": "recomputed; equal to chapter G2a as corrected by its checker (Research/notes/G2a_check.md)"
+  },
+  {
+    "file": "lrs_filament.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "In the LRS of R5C5 the bias stays at 231 mV while the current changes (a filament whose width follows the current); it collapses at 0.20 mW, close to the power that keeps a hot spot at the cooling transition and far below what the whole heated zone would need.",
+    "quantities": [
+      "I: current through the device (mA)",
+      "V_bias: bias voltage on the device in the low resistance state (mV)",
+      "V_bias I: power dissipated in the device in the LRS (uW)",
+      "P_set: power at the last HRS point before the set (mW)",
+      "holding power: (T_IMT,cool - T_amb)/theta, theta = 135 K/mW (hot spot) or R_th = 60 K/mW (mean)"
+    ],
+    "numbers": {
+      "LRS plateau (I > 1.2 mA)": "230.6 mV, s.d. of the 223 points 1.2 mV (checker: 1.2 mV is a point scatter)",
+      "LRS points": "378 points of 4 loops",
+      "reset point (3 of 4 loops)": "0.671 +- 0.003 mA, 300 +- 2 mV, P_reset = 0.201 +- 0.001 mW (cycle 2 resets early at 0.239 mW)",
+      "P_set (HRS, 4 loops)": "0.26 +- 0.02 mW",
+      "hot-spot holding power (T_cool - T_amb)/theta_max": "0.24 +- 0.02 mW (theta_max = 135 K/mW; the 0.205 mW of model B is model dependent and not drawn, see checker)",
+      "whole-zone holding power (T_cool - T_amb)/R_th": "0.54 +- 0.05 mW",
+      "T_IMT cooling": "58 +- 1 C"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt; method of Research/analysis/G2a/g2a_03_lrs_vset.py",
+    "script": "Presentation/build/figures/figs_requested_g2a.py",
+    "verified": "recomputed; equal to chapter G2a as corrected by its checker (Research/notes/G2a_check.md)"
+  },
+  {
+    "file": "circuit_task5_manual.png",
+    "kind": "schematic",
+    "size": "custom 1488 x 970 px (round 2: the slot of slide 16; was half)",
+    "shows": "The Task-5 oscillator circuit as in the manual's Fig. III.5.1: generator (50 ohm output, EMF E = 2 x entered amplitude V_e, one burst), RS and C in the BNC box, VO2 device, 50-ohm shunt read by scope CH1, so CH1 = 50 ohm x device current. Slide version: type of 46 px or more (13 pt on the slide); the dashed reference path generator CH2 -> scope CH2 is left out, the cable capacitance C_P stays (dashed, added). Round 2: footnote line removed (the source line of the slide carries it), empty strip above the circuit removed, boxes named 'Generator' and 'Scope CH1' (no AWG / OSC abbreviations).",
+    "quantities": [
+      "R_S: series resistor (kOhm)",
+      "C: parallel capacitor to ground (nF)",
+      "C_P: cable capacitance (assumed)",
+      "I_dev: current through the device",
+      "I_C: capacitor current",
+      "E: AWG EMF = 2 x entered amplitude V_e"
+    ],
+    "numbers": {
+      "R_S": "10 kOhm",
+      "C": "1 nF",
+      "shunt": "50 ohm"
+    },
+    "source": "own drawing after lab manual Fig. III.5.1 (Neuromorphic_Speclab_updated.pdf p. 24)",
+    "script": "Presentation/assets/circuit_task5_manual.svg (hand-written; study-file version: Research/simulations/W1/circuit_task5_manual.svg)"
+  },
+  {
+    "file": "task5_predicted_trace.png",
+    "kind": "data",
+    "size": "half (custom canvas 6.2 x 4.05 in: the slot of slide 16)",
+    "shows": "Model prediction of the CH1 trace of Task 5 for R5C5 (2.0 V entered, 10 kOhm, 1 nF + 0.1 nF of cable): discharge spikes every 18.6 us (54 kHz) on a 0.3-4.4 mV leak ramp. The spike height is given as the range of the two LRS models of chapter W1 (the LRS was not measured above 2 mA).",
+    "quantities": [
+      "CH1: voltage on the 50-ohm shunt = 50 ohm x device current (mV)",
+      "t: time after the burst edge (us)"
+    ],
+    "numbers": {
+      "frequency": "54 kHz (model of the manual's bench circuit with 0.1 nF of cable; 40-64 kHz over the V_set drift; in one phrase, _settled.md row 1: about 55 kHz, between 40 and 70 kHz)",
+      "period": "18.6 us",
+      "spike peak": "0.4-0.9 V (8-18 mA): ohmic 300 Ohm LRS to clamp LRS; drawn trace: clamp model",
+      "leak before set": "4.4 mV (87 uA)",
+      "entered amplitude": "2.0 V (EMF 4 V)",
+      "note": "saved scope records of 760 points would under-sample a 110 ns spike (W1): the frequency would be accurate, the measured spike heights not"
+    },
+    "source": "own model (chapter W1: G3c device model of R5C5 from the task_2 data), not a measurement; data read from Research/simulations/W1/trace_design.npz and w1_results.json",
+    "verified": "numbers of chapter W1, arithmetic redone by its checker (Research/notes/W1_check.md)",
+    "script": "Presentation/build/figures/figs_task5_trace.py"
+  },
+  {
+    "file": "thumb_loop.png",
+    "kind": "data",
+    "size": "third",
+    "shows": "The first switching loop of R5C5 with the set and reset points (summary tile).",
+    "quantities": [
+      "simplified version of the full figure: see its entry for the quantities"
+    ],
+    "numbers": {
+      "V_set": "2.79 V",
+      "V_reset": "0.29 V"
+    },
+    "source": "own data: task_2_measurement/task_2_switch_sweep_r5c5.txt",
+    "script": "Presentation/build/figures/thumbs.py"
+  },
+  {
+    "file": "thumb_rt.png",
+    "kind": "data",
+    "size": "third",
+    "shows": "R(T) of R5C5 with the transition on heating marked (summary tile).",
+    "quantities": [
+      "simplified version of the full figure: see its entry for the quantities"
+    ],
+    "numbers": {
+      "T_IMT heating": "61 C",
+      "T_IMT cooling": "58 C"
+    },
+    "source": "own data: task_3_measurement/task_3_r5c5_RT.txt",
+    "script": "Presentation/build/figures/thumbs.py"
+  },
+  {
+    "file": "thumb_thermometer.png",
+    "kind": "data",
+    "size": "third",
+    "shows": "Effective temperature of R5C5 against power with the mean-heating line, the transition temperature and the set point (summary tile).",
+    "quantities": [
+      "simplified version of the full figure: see its entry for the quantities"
+    ],
+    "numbers": {
+      "T_eff at the set": "44 C",
+      "T_IMT heating": "61 C"
+    },
+    "source": "own data: task_2 loops read with the task_3 R(T) heating curve (as thermometer_teff_power.png)",
+    "script": "Presentation/build/figures/thumbs.py"
+  },
+  {
+    "file": "thumb_recovery.png",
+    "kind": "data",
+    "size": "third",
+    "shows": "Recovery of device 2p2 at the lowest and the highest readout level with the two half-way points (summary tile).",
+    "quantities": [
+      "simplified version of the full figure: see its entry for the quantities"
+    ],
+    "numbers": {
+      "t50 at 0.6 V entered readout": "0.12 us",
+      "t50 at 2.0 V": "1.05 us",
+      "note": "device 2p2 (supervisor's data), entered readout levels; t50 is an upper bound (readout heating)"
+    },
+    "source": "supervisor's data (device 2p2, 22 Oct 2026): teacher data/lab2/chip4_2p2_switching*.txt",
+    "script": "Presentation/build/figures/thumbs.py"
+  },
+  {
+    "file": "exp_E2_neuron_sim.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "Simulation (not measured) of a spiking neuron made of R5C5 and 1 nF: (a) firing rate against input current, silent below the set current and latched above the holding current; (b) accuracy of a 40-neuron rate-coded classifier.",
+    "quantities": [
+      "I_in: input current into the node (mA)",
+      "f: firing rate of the neuron (kHz)",
+      "test accuracy on the two-moons task (%), mean +- SD of 10 seeds"
+    ],
+    "numbers": {
+      "I_rheobase": "92 +- 4 uA (measured set current)",
+      "I_hold": "0.67 mA",
+      "f_max": "207 kHz at 1 nF",
+      "acc_linear": "0.876 +- 0.015",
+      "acc_ideal": "0.984 +- 0.009",
+      "acc_count": "0.972 +- 0.025",
+      "acc_3%": "0.968 +- 0.034",
+      "acc_10%": "0.929 +- 0.086"
+    },
+    "source": "own simulation, chapter G3c: Research/simulations/G3c/vo2dev.py, g3c_1_lif.py, g3c_5_classifier.out",
+    "script": "Presentation/build/figures/exp_E2.py"
+  },
+  {
+    "file": "exp_E1_maxcut_mismatch.png",
+    "kind": "data",
+    "size": "wide",
+    "shows": "Simulation with R5C5 thresholds: 8 coupled oscillators find the best cut of a 3-regular graph; two coupled oscillators lock only if their V_set differs by at most 1 to 5 %, less than our 8 % fall.",
+    "quantities": [
+      "phase of each oscillator (0 or 180 deg after second-harmonic injection)",
+      "V_set mismatch: relative difference of the set voltages of two oscillators (%)",
+      "Cc/C: coupling capacitor over the 1 nF oscillator capacitor (%)"
+    ],
+    "numbers": {
+      "cut": "10 of 12 edges = exact optimum",
+      "one run": "528 cycles",
+      "N=8 success": "0.999 (799 of 800 runs)",
+      "largest locked mismatch": "1 / 2 / 3 / 5 % at Cc/C = 2 / 5 / 10 / 20 %",
+      "measured V_set fall": "8 % (2.90 -> 2.67 V)",
+      "s.d. of four loops": "3 %"
+    },
+    "source": "own simulation: Research/simulations/G3b (phase_model.py; results/l1_mismatch.json, l2_maxcut.json, l1_waveforms.json); own measurement R5C5 for V_set",
+    "script": "Presentation/build/figures/exp_E1.py"
+  },
+  {
+    "file": "exp_E3_ising_bridge.png",
+    "kind": "schematic",
+    "size": "wide",
+    "canvas": "2832 x 960 px (11.8 x 4.0 in, wide_figure above a takeaway)",
+    "shows": "Outlook E3: the Ising energy shared by VO2 oscillator networks, quantum annealers and QAOA; the different physics; where the hardware meets (Kerr cat qubit, quantum reservoir, memristors at 4.2 K).",
+    "quantities": [
+      "H: Ising energy",
+      "s_i: spin +-1 or oscillator phase 0 / pi",
+      "J_ij: coupling of nodes i and j"
+    ],
+    "numbers": {
+      "VO2 network": "9 oscillators, 220 K (maher2024cmos)",
+      "annealer": "5374 spins at 12 mK (king2023quantum)",
+      "memristors": "programmed at 4.2 K (mouny2023memristor)"
+    },
+    "source": "own drawing; statements from chapters S5, F3, F2, F6, H1 (see build/fragments/E3_sources.md)",
+    "script": "Presentation/build/schematics/exp_E3.py"
+  },
+  {
+    "file": "exp_E4_pset_vs_stage.png",
+    "kind": "data",
+    "size": "half",
+    "shows": "Predicted set power of R5C5 against stage temperature: purely thermal set (zero at T_IMT = 61 C) against the linear law of the group's 2023 device (zero 14 K higher), through our one measured point; models, not data.",
+    "quantities": [
+      "T_stage: stage temperature (C)",
+      "P_set: power on the device just before the set (mW)"
+    ],
+    "numbers": {
+      "P_set": "0.26 +- 0.02 mW at 25.9 C (fit intercept)",
+      "T_IMT": "60.7 C (61 +- 1 C)",
+      "slope thermal": "-7.4 uW/K",
+      "at 50 C": "0.08 mW (thermal) or 0.13 mW (group's law)"
+    },
+    "source": "own model (G2a Step 5) from our data (R5C5, 5 and 12 Nov 2026); purple: linear law of posa2023interplay, Fig. 2b/2d (P_set -> 0 about 14 K above T_c)",
+    "script": "Presentation/build/figures/exp_E4.py",
+    "canvas": "5.4 x 4.95 in, 1296 x 1188 px (rows slide, figW 5.4, no takeaway)"
+  }
+]

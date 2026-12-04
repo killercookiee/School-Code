@@ -1,0 +1,148 @@
+{
+ "id": "S3",
+ "title": "Numbers, formulas and glossary",
+ "summary": "Synthesis chapter with three reference lists: a longtable of numbers in themed groups (set-up, DC switching, R(T), pulses, our oscillator models, Task 5 on the bench, uncertainty budgets, thermal resistance by definition, holding voltage and filament, R(T) loop width/lag/cycling, low-frequency noise, VO2 constants, the group's device and circuit papers figure by figure, device speeds and energies, energy-per-spike definitions, oscillators and neurons, chips, quantum hardware), each with value, uncertainty or range, source key and chapter; formulas with symbols and validity (now also the bench oscillation window with E = 2 V_entered, the period sensitivity dlnT/dlnVset = 3.3, charge per spike, the constant-voltage filament argument, the sensor-lag loop-width law, the noise ratio and Hooge relation, and the GUM combined uncertainty with gain cancellation in a ratio); and a glossary extended by burst, shunt, entered amplitude/EMF, holding voltage/current, readout offset, FORC, major/minor loop, sensor lag, avalanche, Type A/B, coverage, Hooge parameter, random telegraph noise and precursor noise. Updated 25 Nov after chapters W1-W4, X1, X1b, X2, the repairs of C1, B8, G1, A3, the G2b check and notes/_settled.md; G2b numbers no longer carry a dagger.",
+ "problems": [
+  "Device 2p2 set: B4 (2.9 mW no set, 4.5 mW set after 30 ns), A1 (0.14-0.18 nJ per set) and E4 (2.9 mW) use the entered amplitude; G2b's 15-shot analysis gives 10.1 V on the device, 3.8 mW, t_inc 78(3) ns from pulse start (35(6) ns on the flat top), 223(13) pJ; 8.0 V / 2.4 mW / 304 pJ did not set. S3 uses G2b; B4, A1, E4 should be aligned or say 'entered-amplitude estimate'.",
+  "R5C5 during the 9 V, 333 ns pulse: lab report says R unchanged (51 kOhm); G3a says R fell < ~10 %; G2b finds -12(3) % against a same-hour low-voltage reference (62.1 -> 54.5 kOhm) and a -15 % bias of the report's pre-pulse value by the edge transient. G2a's caution box quotes R after pulse 67 kOhm vs 51 before. S3 uses G2b.",
+  "Thermal resistance of R5C5 quoted as 60(6) K/mW (G2a mean), 83 K/mW (G3a fit), 135 K/mW (G2a, T_amb 25.9 C), 130-155 K/mW (A2, B3, B4, B6, B7, B8, F2 with assumed T0 22-27 C, P_set 0.25-0.27 mW), 84-133 K/mW (B2), 53 K/mW slope (B3), 1.3e4 K/W pulsed (B4). These are different definitions; chapters should name which one they use.",
+  "Activation energy of R5C5: 0.243(6) eV (G2a, 28-42 C), 0.252(1) eV (B1, 30-50 C, statistical error only), 0.26(3) eV (G3a, 25-55 C), 0.29 eV two-point (B1, F4, G1). Fit-window dependence, not a data conflict; B1's +-0.001 understates the uncertainty.",
+  "Oscillator frequency at RS 10 kOhm, C 1 nF, V0 4 V: lab report 'order of 100 kHz' and F3 '~100 kHz' vs 45-70 kHz in C1, C2 (51 kHz), C3, C4, E1, E2, G3a (53 kHz), G3b (60.5 kHz), G3c (60 kHz) once the HRS current is included. F3's per-spin-per-solution estimate (250 us at 100 kHz) should use ~60 kHz.",
+  "Sign convention: F3's Kuramoto equation dphi/dt = omega0 + K sum J sin(phi_i - phi_j) belongs to Mohseni's H = +sum J s s convention, but F3's Ising Hamiltonian is written H = -sum J s s; C5 (-K sum J sin, E = -(K/2) sum J cos) is self-consistent; H1 omits the 1/2 (same minima, factor 2 in the gradient flow).",
+  "Symbol clash: E1, G3a, G3b write the Thevenin resistance/voltage of the oscillator as R_th, V_th, which collides with the preamble macro \\Rth (thermal resistance); S3 uses R_parallel and V_infinity.",
+  "F1 states Maher et al. solved the problems 'at room temperature'; the paper shows its single-oscillator trace at 220 K and leaves conditions to the SI (C5, E1, F3 checks corrected this; F1 was not).",
+  "Electrode metal: Pt/Ti 60/5 nm is confirmed by the manual's Fig. I.3.1b (with ~30 nm gap and 50 nm VO2 on SiO2); Posa 2023 uses Au 50 / Ti 10 nm on Si/SiO2 and Schmid 2024 Au/Ti on sapphire (G1, H2 checks). Unknown are only the film's fabrication route, what lies under the SiO2 and the chip's age.",
+  "Bohaichuk 2019 spike: B8 gives 17 ns + 0.24 ms tail (decay constants); B4/C2 give FWHM 28.5 ns + 0.68 ms transient. Checked in the PDF: FWHM 28.5 ns (VO2-only) and 36.5 ns (CNT), decay constants 17 ns / 0.24 ms and 27 ns. B8 should label them as decay constants.",
+  "Bulk transition temperature quoted as 340 K (=66.9 C, Pouget), 341 K / 68 C (Cui, manual), 65.0(1) C single-crystal equilibrium (Park), 68(6) C (Posa 2021). B7 mixes 67 and 68 C.",
+  "Posa 2021 film T_c: 49(7) C in the abstract vs 55-57 C heating / 43-45 C cooling for one sample (B2, B5, C5 quote different ones).",
+  "Hysteresis of R5C5: 60.7 - 58.1 = 2.6 K from the rounded values; the report and chapters say 2.7 K (presumably from unrounded values). Minor.",
+  "Brain energy per spike: 5.6 fJ (Yi), 10 fJ (Schneider, Toomey table), 'tens to hundreds of fJ' (Liu 2023): definitions differ; chapters A3, C3, F2 should say which.",
+  "D-Wave power: C5 cites clasun2025coupled for '15 kW cooling'; F3 (checked) gives 12.5 kW average electrical and 15 kW facility cooling capacity from dwave2026system.",
+  "Duplicate BibTeX keys for one work: dutta2020ising (misc, preprint, E1) and dutta2021ising (Nature Electronics); ethw2024parametron (F6) and ethw2025parametron (C4, R5) for the same ETHW page. The merged bibliography will list them twice; S3 uses dutta2021ising and ethw2024parametron.",
+  "Ramp rate of the R(T) run: 5.3/4.8 K/min (G1, fit 35-60 C) vs 6.0/3.5 C/min near the transition (B2). Fit-window dependence.",
+  "G2b has no notes JSON and no checker report; G2a and G3c have no checker report: their numbers in S3 are marked with a dagger (own analysis, not independently checked).",
+  "T_eff at the set: 44.3(8) C (G2a), 43-44 C (B3), 42-44 C (R5 check), but E5 and F4 quote 45-50 C (copied from an older LAB_CONTEXT wording).",
+  "Unverified items S3 relies on only with a hedge: IEA 2026 485/950 TWh (search snippet, not used), Schmid 2026 cycle-to-cycle 1 %/2 % (ESI not read), Bersano 2026 and Kornjaca are preprints, nanowire neuron 10 aJ is a stated, not measured, value.",
+  "Symbol clash also in C1 (V_th for the Thevenin voltage of the period formula)."
+ ],
+ "update_25nov": {
+  "added_from": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "X1",
+   "X1b",
+   "X2",
+   "C1_repair",
+   "B8_repair",
+   "G1_repair",
+   "A3_repair",
+   "G2b_check",
+   "_settled.md",
+   "C5_repair",
+   "B2_repair"
+  ],
+  "key_numbers": [
+   {
+    "quantity": "Task-5 frequency, consolidated",
+    "value": "58 kHz (s.d. 3.9 of 7 models), 45-70 kHz over Vset drift",
+    "source_key": "own",
+    "where_in_source": "C1 sec. consolidated"
+   },
+   {
+    "quantity": "Entered amplitude for V0 = 4 V",
+    "value": "2.0 V (awg_load_ohm=50, EMF = 2 Ve)",
+    "source_key": "own",
+    "where_in_source": "W1 takeaways"
+   },
+   {
+    "quantity": "Task-5 spike on 50 ohm shunt",
+    "value": "every 18.6 us; 0.4-0.9 V; FWHM 110-280 ns; Q ~2.9 nC; ~3 nJ dissipated in the device per spike (bench model with the 50 ohm shunt; not the 3.85 nJ capacitor energy, ~6 nJ in the device without shunt or 14-15 nJ from the supply); <= 29 periods per 546 us burst",
+    "source_key": "own",
+    "where_in_source": "W1 takeaways, table"
+   },
+   {
+    "quantity": "T_IMT with budget",
+    "value": "60.4 +- 2.1 C (X2); settled quote 61 +- 1 C plus ~2 K absolute",
+    "source_key": "own",
+    "where_in_source": "X2 sec. 4; _settled.md #12"
+   },
+   {
+    "quantity": "SMD resistor",
+    "value": "DC 5.17 +- 0.03 kOhm; pulsed 5.04 +- 0.09 kOhm; gap 1.4 sigma",
+    "source_key": "own",
+    "where_in_source": "X2 tables"
+   },
+   {
+    "quantity": "t50 of 2p2",
+    "value": "0.12 +- 0.03 us spread; mean +- 0.01 us; 2.0 V: ~1.0 +- 0.2 us",
+    "source_key": "own",
+    "where_in_source": "X2 sec. 8"
+   },
+   {
+    "quantity": "Voltage on R5C5 in 4.5 V-entered pulse",
+    "value": "9.0 +- 0.1 V, bounds 5.1-10.1 V",
+    "source_key": "own",
+    "where_in_source": "G1 sec. vdev"
+   },
+   {
+    "quantity": "R_th of R5C5 by definition",
+    "value": "mean 60 +- 6; hot spot 130-144 (135 +- 9 per loop); fits 83, 184 K/mW",
+    "source_key": "own",
+    "where_in_source": "B8 tab. rth; _settled.md #7"
+   },
+   {
+    "quantity": "LRS holding voltage / reset",
+    "value": "230.6 +- 1.2 mV; 0.671 mA, 201 uW",
+    "source_key": "own",
+    "where_in_source": "W2"
+   },
+   {
+    "quantity": "Loop width; lag",
+    "value": "2.7 K at 1 kOhm; 0.162 K per s of lag; 28-30 s needed",
+    "source_key": "own",
+    "where_in_source": "W3"
+   },
+   {
+    "quantity": "Noise: group HRS level; our resolution",
+    "value": "~1e-4; 1.7e-2 at 0.3 V, 1.0-1.3e-3 near Vset",
+    "source_key": "schmid2026voltage; own",
+    "where_in_source": "W4"
+   },
+   {
+    "quantity": "Energy per spike, biology",
+    "value": "AP 3.8 pJ electrical, 8 pJ ATP; synaptic event 13 fJ/vesicle; 5.6 fJ whole brain",
+    "source_key": "sengupta2010action; lezmy2021optimising; yi2018biological",
+    "where_in_source": "A3 tab. energydefs"
+   }
+  ],
+  "bib_entries_copied": [
+   "jcgm2008gum",
+   "topalian2015resistance",
+   "balogh20211",
+   "santa2019universal",
+   "kumar2025noise",
+   "ramirez2009first",
+   "paul2026multi",
+   "sharoni2008multiple",
+   "vardi2017rampreversal",
+   "karpov2011thermodynamics",
+   "brown2023electrothermal",
+   "goodwill2019spontaneous",
+   "molnar2026neural",
+   "torok2026memristor",
+   "lezmy2021optimising",
+   "sengupta2010action",
+   "schneider2018ultralow",
+   "bme2026neuromorphic"
+  ],
+  "doubts": [
+   "Schmid 2024 incubation: G2b check says only \"down to 15 ps\"; the PDF p. 8 states 15 ps < t_inc < 30 ps (kept, both noted).",
+   "X2 quotes T_IMT 60 +- 2 C; _settled.md quotes 61 +- 1 C (reproducibility) plus ~2 K absolute: the settled form is used for the slide.",
+   "All Task-5 numbers are model predictions (G3c quasi-static model, assumed 0.1 nF cable, LRS at mA never measured).",
+   "C1, B8, G1, A3 repairs and X2/W1-W4/X1/X1b numbers were taken as their checkers or repair reports give them; no repair report has its own independent check.",
+   "S5 not used: notes/S5_check.md does not exist."
+  ]
+ }
+}

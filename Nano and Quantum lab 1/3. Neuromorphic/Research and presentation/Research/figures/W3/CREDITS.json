@@ -1,0 +1,18 @@
+[
+ {
+  "file": "W3_overlay.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work; Posa 2023 Fig. 1e data digitised, CC BY 4.0",
+  "url": "Research/analysis/W3/w3_rt_loop.py",
+  "caption": "R5C5 R(T) loop overlaid on the roughly digitised Posa 2023 loop, normalised; loop widths at three levels"
+ },
+ {
+  "file": "W3_lagtest.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "Research/analysis/W3/w3_rt_loop.py",
+  "caption": "Stage first-order model (tau 64 s) and top-of-run timing of sensor T vs metallic R"
+ }
+]

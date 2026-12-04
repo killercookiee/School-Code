@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2064" height="1200" viewBox="0 0 2064 1200" font-family="Inter, Arial, sans-serif">
+<rect width="2064" height="1200" fill="#FFFFFF"/>
+<text x="516.0" y="104.0" font-size="54" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>Conventional computer</tspan></text>
+<text x="516.0" y="166.0" font-size="44" fill="#4A5568" xml:space="preserve" text-anchor="middle"><tspan>von Neumann architecture</tspan></text>
+<text x="1548.0" y="104.0" font-size="54" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>Neural network</tspan></text>
+<text x="1548.0" y="166.0" font-size="44" fill="#4A5568" xml:space="preserve" text-anchor="middle"><tspan>neuromorphic architecture</tspan></text>
+<line x1="1032.0" y1="60.0" x2="1032.0" y2="1140.0" stroke="#CBD2DC" stroke-width="3" stroke-linecap="round"/>
+<rect x="40.0" y="262.0" width="290.0" height="690.0" rx="8" fill="#F3F5F8" stroke="#13233A" stroke-width="4"/>
+<rect x="702.0" y="262.0" width="290.0" height="690.0" rx="8" fill="#F3F5F8" stroke="#13233A" stroke-width="4"/>
+<text x="185.0" y="348.0" font-size="50" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>Processor</tspan></text>
+<text x="185.0" y="404.0" font-size="44" fill="#4A5568" xml:space="preserve" text-anchor="middle"><tspan>computes</tspan></text>
+<text x="847.0" y="348.0" font-size="50" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>Memory</tspan></text>
+<text x="847.0" y="404.0" font-size="44" fill="#4A5568" xml:space="preserve" text-anchor="middle"><tspan>stores</tspan></text>
+<line x1="167.0" y1="692.0" x2="184.3" y2="692.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="203.0,692.0 181.0,701.2 181.0,682.8" fill="#13233A"/>
+<circle cx="121.0" cy="692.0" r="46.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<line x1="104.0" y1="675.0" x2="138.0" y2="709.0" stroke="#13233A" stroke-width="7" stroke-linecap="butt"/>
+<line x1="104.0" y1="709.0" x2="138.0" y2="675.0" stroke="#13233A" stroke-width="7" stroke-linecap="butt"/>
+<circle cx="249.0" cy="692.0" r="46.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<line x1="226.0" y1="692.0" x2="272.0" y2="692.0" stroke="#13233A" stroke-width="7" stroke-linecap="butt"/>
+<line x1="249.0" y1="669.0" x2="249.0" y2="715.0" stroke="#13233A" stroke-width="7" stroke-linecap="butt"/>
+<rect x="721.0" y="566.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="721.0" y="632.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="721.0" y="698.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="721.0" y="764.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="787.0" y="566.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="787.0" y="632.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="787.0" y="698.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="787.0" y="764.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="853.0" y="566.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="853.0" y="632.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="853.0" y="698.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="853.0" y="764.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="919.0" y="566.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="919.0" y="632.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="919.0" y="698.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="919.0" y="764.0" width="54.0" height="54.0" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4"/>
+<rect x="326.0" y="545.0" width="380.0" height="124.0" rx="0" fill="#F3F5F8"/>
+<line x1="330.0" y1="543.0" x2="702.0" y2="543.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<line x1="330.0" y1="671.0" x2="702.0" y2="671.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<line x1="356.0" y1="580.0" x2="655.6" y2="580.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="676.0,580.0 652.0,590.1 652.0,569.9" fill="#13233A"/>
+<line x1="676.0" y1="634.0" x2="376.4" y2="634.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="356.0,634.0 380.0,623.9 380.0,644.1" fill="#13233A"/>
+<rect x="426.6" y="565.0" width="30.0" height="30.0" rx="3" fill="#E69F00" stroke="#13233A" stroke-width="3"/>
+<rect x="530.8" y="565.0" width="30.0" height="30.0" rx="3" fill="#E69F00" stroke="#13233A" stroke-width="3"/>
+<rect x="471.2" y="619.0" width="30.0" height="30.0" rx="3" fill="#E69F00" stroke="#13233A" stroke-width="3"/>
+<rect x="575.4" y="619.0" width="30.0" height="30.0" rx="3" fill="#E69F00" stroke="#13233A" stroke-width="3"/>
+<text x="516.0" y="513.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>bus</tspan></text>
+<text x="516.0" y="733.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan>data shuttled</tspan></text><text x="516.0" y="789.3" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan>back and forth</tspan></text>
+<text x="516.0" y="1130.0" font-size="46" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan>memory and computing in separate places</tspan></text>
+<line x1="1208.0" y1="412.0" x2="1548.0" y2="327.0" stroke="#E69F00" stroke-width="4" stroke-linecap="round"/>
+<line x1="1208.0" y1="412.0" x2="1548.0" y2="497.0" stroke="#E69F00" stroke-width="11" stroke-linecap="round"/>
+<line x1="1208.0" y1="412.0" x2="1548.0" y2="667.0" stroke="#E69F00" stroke-width="6" stroke-linecap="round"/>
+<line x1="1208.0" y1="412.0" x2="1548.0" y2="837.0" stroke="#E69F00" stroke-width="13" stroke-linecap="round"/>
+<line x1="1208.0" y1="582.0" x2="1548.0" y2="327.0" stroke="#E69F00" stroke-width="5" stroke-linecap="round"/>
+<line x1="1208.0" y1="582.0" x2="1548.0" y2="497.0" stroke="#E69F00" stroke-width="9" stroke-linecap="round"/>
+<line x1="1208.0" y1="582.0" x2="1548.0" y2="667.0" stroke="#E69F00" stroke-width="14" stroke-linecap="round"/>
+<line x1="1208.0" y1="582.0" x2="1548.0" y2="837.0" stroke="#E69F00" stroke-width="4" stroke-linecap="round"/>
+<line x1="1208.0" y1="752.0" x2="1548.0" y2="327.0" stroke="#E69F00" stroke-width="10" stroke-linecap="round"/>
+<line x1="1208.0" y1="752.0" x2="1548.0" y2="497.0" stroke="#E69F00" stroke-width="6" stroke-linecap="round"/>
+<line x1="1208.0" y1="752.0" x2="1548.0" y2="667.0" stroke="#E69F00" stroke-width="12" stroke-linecap="round"/>
+<line x1="1208.0" y1="752.0" x2="1548.0" y2="837.0" stroke="#E69F00" stroke-width="8" stroke-linecap="round"/>
+<line x1="1548.0" y1="327.0" x2="1888.0" y2="492.0" stroke="#E69F00" stroke-width="12" stroke-linecap="round"/>
+<line x1="1548.0" y1="327.0" x2="1888.0" y2="672.0" stroke="#E69F00" stroke-width="5" stroke-linecap="round"/>
+<line x1="1548.0" y1="497.0" x2="1888.0" y2="492.0" stroke="#E69F00" stroke-width="7" stroke-linecap="round"/>
+<line x1="1548.0" y1="497.0" x2="1888.0" y2="672.0" stroke="#E69F00" stroke-width="13" stroke-linecap="round"/>
+<line x1="1548.0" y1="667.0" x2="1888.0" y2="492.0" stroke="#E69F00" stroke-width="14" stroke-linecap="round"/>
+<line x1="1548.0" y1="667.0" x2="1888.0" y2="672.0" stroke="#E69F00" stroke-width="6" stroke-linecap="round"/>
+<line x1="1548.0" y1="837.0" x2="1888.0" y2="492.0" stroke="#E69F00" stroke-width="4" stroke-linecap="round"/>
+<line x1="1548.0" y1="837.0" x2="1888.0" y2="672.0" stroke="#E69F00" stroke-width="10" stroke-linecap="round"/>
+<circle cx="1208.0" cy="412.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1208.0" cy="582.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1208.0" cy="752.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1548.0" cy="327.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1548.0" cy="497.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1548.0" cy="667.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1548.0" cy="837.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1888.0" cy="492.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<circle cx="1888.0" cy="672.0" r="50.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<line x1="1236.9" y1="947.0" x2="1320.9" y2="947.0" stroke="#E69F00" stroke-width="13" stroke-linecap="round"/>
+<text x="1342.9" y="962.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>synapse: stores a weight</tspan></text>
+<circle cx="1278.9" cy="1015.0" r="28.0" fill="#56B4E9" stroke="#13233A" stroke-width="4"/>
+<text x="1342.9" y="1030.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>neuron: sums and fires</tspan></text>
+<text x="1548.0" y="1130.0" font-size="46" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan>memory and computing in the same place</tspan></text>
+</svg>

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "posa2023_fig1.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1021/acsanm.3c00150",
+  "caption": "Fabrication by thermal oxidation of V, SEM of the 30 nm nanogap, EELS of VO2 over V2O5, R(T), I(V)"
+ },
+ {
+  "file": "bidoul2024_fig3.png",
+  "source_key": "bidoul2024tuning",
+  "figure": "Fig. 3",
+  "licence": "(c) American Chemical Society, author version from DIAL repository, private study only",
+  "url": "https://hdl.handle.net/2078.5/261207",
+  "caption": "Cycle-to-cycle threshold spread for small-grain and large-grain VO2 devices"
+ },
+ {
+  "file": "mani2007_fig3.png",
+  "source_key": "mani2007observation",
+  "figure": "Fig. 3",
+  "licence": "arXiv preprint (arXiv non-exclusive licence), private study only",
+  "url": "https://arxiv.org/abs/0707.0885",
+  "caption": "Base resistance rises and hysteresis widens after the first thermal cycle of VO2 film"
+ },
+ {
+  "file": "own_endurance_vset.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work (matplotlib), numbers from the cited sources and the lab report",
+  "url": "",
+  "caption": "Endurance numbers of the sources (log scale) and our V_set of R5C5 in four loops against reported cycle-to-cycle bands"
+ }
+]

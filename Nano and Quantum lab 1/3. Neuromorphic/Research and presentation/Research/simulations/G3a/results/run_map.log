@@ -1,0 +1,12 @@
+  map: 80000 steps
+   RS =  3.3 kOhm:   -     -     -     -     -     -     -     -     -     -     -     -     -  
+   RS =  4.7 kOhm:   -      88   -     -     -     -     -     -     -     -     -     -     -  
+   RS =  6.8 kOhm:   -      54    90   116   -     -     -     -     -     -     -     -     -  
+   RS = 10.0 kOhm:   -     -      54    76    94   111   127   142   152   -     -     -     -  
+   RS = 15.0 kOhm:   -     -     -      43    57    70    83    94   105   116   126   136   146
+   RS = 22.0 kOhm:   -     -     -     -      31    42    51    60    68    76    84    92    99
+  B2-V fast: oscillates for V0 = 3.75 .. 7.00 V
+  B2-V slow: oscillates for V0 = 3.75 .. 7.00 V
+  B2-T fast: oscillates for V0 = 4.50 .. 7.00 V
+  saved /Users/killercookie/neuro_ws/Research/figures/G3a/G3a_freq_map.pdf
+done, CPU 24 s

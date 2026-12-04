@@ -1,0 +1,310 @@
+{
+ "id": "C4",
+ "title": "Coupled VO2 oscillators and oscillatory neural networks",
+ "summary": "Two VO2 relaxation oscillators coupled by a capacitor lock in anti-phase; through a small resistor (<10 kOhm in the IBM circuit) they lock in phase, with a bistable range (10-40 kOhm) that stores memories. With symmetric couplings the phase dynamics minimise E=-1/2 sum K_ij cos(phi_i-phi_j), equal to a Hopfield energy and, after second-harmonic injection locking binarises phases to 0/pi, to the Ising Hamiltonian. The largest VO2 hardware network (Maher et al. 2024, the source of the lab manual's South America map, mislabelled 'South Africa') has 9 capacitively coupled crossbar oscillators at ~2 kHz, solving graph colouring, Max-cut (>42-62% ground state) and Max-3SAT (<=75%) within 25 cycles at 180 uW/oscillator; CMOS oscillator networks reach ~2000 nodes. Parametron (Goto 1954) and von Neumann's 1954 patent used the same two-phase principle. For our R5C5 (Vset 2.79 V, Vreset 0.29 V, RS 10 kOhm, C 1 nF, V0 4 V) the oscillator would run at ~60 kHz (settled 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the V_set drift; model prediction, not measured), drawing ~14 nJ/cycle from the supply (0.85 mW; ~6 nJ dissipated in the device; 3.9 nJ cycled through C); locking two 5%-detuned copies needs ~100 pF coupling, and our 8% Vset drift alone detunes by ~30%.",
+ "key_numbers": [
+  {
+   "quantity": "largest VO2 ONN hardware",
+   "value": "9 oscillators, ~2 kHz, 180 uW/osc, time to solution 11.5 ms",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Table 1, p.9"
+  },
+  {
+   "quantity": "projected scaled VO2 ONN",
+   "value": ">64 nodes, ~1 us, 30 MHz, 13 uW/osc",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Table 1, Discussion p.8"
+  },
+  {
+   "quantity": "Max-cut success",
+   "value": ">62% (densest graph), >42% (9 osc.); stable within 13-15 cycles",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.6-7, Figs 5-6"
+  },
+  {
+   "quantity": "Max-3SAT success",
+   "value": "up to 75% (6 osc.), stable within 23 cycles",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.7, Fig. 8"
+  },
+  {
+   "quantity": "graph colouring South America",
+   "value": "6 osc., 10 cycles, cluster diameter 30.0 deg",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Fig. 3, p.4"
+  },
+  {
+   "quantity": "min coupling for anti-phase",
+   "value": "Cc >= ~1% of oscillator capacitance",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.3"
+  },
+  {
+   "quantity": "two-oscillator locking",
+   "value": "48.43 and 37.27 kHz lock at 22.95 kHz with Cc=680 pF",
+   "source_key": "shukla2014synchronized",
+   "where_in_source": "p.3, Fig. 3"
+  },
+  {
+   "quantity": "resistive coupling phase",
+   "value": "Rc<10 kOhm in-phase, >40 kOhm anti-phase, bistable between",
+   "source_key": "delacour2021mapping",
+   "where_in_source": "Sec. 3, Fig. 5"
+  },
+  {
+   "quantity": "ONN as CNN filter",
+   "value": "MNIST 95% vs 97% original; 0.6 uJ/frame osc. + 3.4 uJ/frame memristors",
+   "source_key": "corti2021coupled",
+   "where_in_source": "Results, Table 2"
+  },
+  {
+   "quantity": "PTNO Ising solver efficiency",
+   "value": "8-node Mobius ladder Max-cut in hardware (Fig.4 'experimental'); 1.3e7 solutions/s/W at 100 nodes (sim.)",
+   "source_key": "dutta2021ising",
+   "where_in_source": "abstract (preprint)"
+  },
+  {
+   "quantity": "largest CMOS oscillator network",
+   "value": "1968 ring oscillators (2022)",
+   "source_key": "todrisanial2024computing",
+   "where_in_source": "Table 2"
+  },
+  {
+   "quantity": "parametron",
+   "value": "1954, two phases pi apart, oscillates at half drive frequency, 10-30 kHz logic, PC-1 4200 parametrons",
+   "source_key": "ethw2025parametron",
+   "where_in_source": "milestone page"
+  },
+  {
+   "quantity": "our oscillator (own estimate)",
+   "value": "f~61 kHz (settled 55-60 kHz, consolidated 58 kHz, model not measured); 14 nJ/cycle from supply (0.85 mW; settled 14-15 nJ, ~6 nJ in the device), 3.9 nJ cycled in C; Cc~100 pF to lock 5% detuning; Vset drift 2.90->2.67 V gives ~30% frequency change",
+   "source_key": "own",
+   "where_in_source": "Research/simulations/C4_coupled_oscillators.py"
+  }
+ ],
+ "sources": [
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "9 coupled VO2 oscillators: graph colouring (manual's map), Max-cut, Max-3SAT with SHIL"
+  },
+  {
+   "key": "parihar2017vertex",
+   "doi": "10.1038/s41598-017-00825-1",
+   "title": "Vertex coloring of graphs via phase dynamics of coupled oscillatory networks",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "capacitively coupled VO2 oscillators colour graphs; link to spectral algorithms"
+  },
+  {
+   "key": "shukla2014synchronized",
+   "doi": "10.1038/srep04964",
+   "title": "Synchronized charge oscillations in correlated electron systems",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "two VO2 oscillators frequency-lock via 680 pF"
+  },
+  {
+   "key": "parihar2014synchronization",
+   "doi": "arXiv:1408.2582",
+   "title": "Synchronization of pairwise-coupled identical relaxation oscillators based on MIT devices",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "theory: capacitive anti-phase, resistive in-phase, bistability"
+  },
+  {
+   "key": "delacour2021mapping",
+   "doi": "10.3389/fnins.2021.694549",
+   "title": "Mapping Hebbian learning rules to coupling resistances for ONNs",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Rc thresholds for in/anti-phase; 60-osc Hopfield ONN in simulation"
+  },
+  {
+   "key": "corti2020scaled",
+   "doi": "10.1016/j.sse.2019.107729",
+   "title": "Scaled resistively-coupled VO2 oscillators for neuromorphic computing",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "coupling resistor switches pair between in- and out-of-phase (abstract)"
+  },
+  {
+   "key": "corti2021coupled",
+   "doi": "10.3389/fnins.2021.628254",
+   "title": "Coupled VO2 oscillators circuit as analog first layer filter in CNNs",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "4-osc ONN edge filter, MNIST 95%"
+  },
+  {
+   "key": "dutta2021ising",
+   "doi": "10.1038/s41928-021-00616-7",
+   "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "8 VO2 PTNOs + SHIL annealing; preprint read"
+  },
+  {
+   "key": "avedillo2023operating",
+   "doi": "10.1109/jetcas.2023.3328887",
+   "title": "Operating coupled VO2-based oscillators for solving Ising models",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "SHIL schedule up/down helps escape minima (abstract)"
+  },
+  {
+   "key": "nunez2021oscillatory",
+   "doi": "10.3389/fnins.2021.655823",
+   "title": "Oscillatory neural networks using VO2 based phase encoded logic",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "SHIL-binarised ONN, weight sign by logic"
+  },
+  {
+   "key": "dutta2019programmable",
+   "doi": "10.1038/s41467-019-11198-6",
+   "title": "Programmable coupled oscillators for synchronized locomotion",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "4 VO2 osc ring as central pattern generator"
+  },
+  {
+   "key": "todrisanial2024computing",
+   "doi": "10.1038/s44335-024-00015-z",
+   "title": "Computing with oscillators from theoretical underpinnings to applications and demonstrators",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "review: Kuramoto, energy function, demonstrator table"
+  },
+  {
+   "key": "wang2019oim",
+   "doi": "arXiv:1903.07163",
+   "title": "OIM: Oscillator-based Ising machines",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "SHIL phase dynamics have Ising-like Lyapunov function"
+  },
+  {
+   "key": "hoppensteadt1999oscillatory",
+   "doi": "10.1103/PhysRevLett.82.2983",
+   "title": "Oscillatory neurocomputers with dynamic connectivity",
+   "year": 1999,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "oscillatory associative memory via Kuramoto (abstract)"
+  },
+  {
+   "key": "csaba2020coupled",
+   "doi": "10.1063/1.5120412",
+   "title": "Coupled oscillators for computing: a review and perspective",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "review (abstract only)"
+  },
+  {
+   "key": "raychowdhury2019computing",
+   "doi": "10.1109/JPROC.2018.2878854",
+   "title": "Computing with networks of oscillatory dynamical systems",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "review, IMT and spin-torque oscillators (abstract)"
+  },
+  {
+   "key": "wigington1959new",
+   "doi": "10.1109/JRPROC.1959.287311",
+   "title": "A new concept in computing",
+   "year": 1959,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "von Neumann phase-based computing (metadata only)"
+  },
+  {
+   "key": "ethw2025parametron",
+   "doi": "",
+   "title": "Milestones: Parametron, 1954",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Goto's parametron facts"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/C4/maher2024_fig1_vo2_oscillator.png",
+   "caption": "VO2 crossbar relaxation oscillator: load line, I-V, SEM, waveform",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C4/maher2024_fig3_graph_coloring.png",
+   "caption": "Graph colouring with coupled VO2 oscillators incl. South America (manual's figure)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C4/maher2024_fig4_shil_maxcut.png",
+   "caption": "Max-cut mapping with SHIL at 2f",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C4/C4_own_coupled_pair_sim.png",
+   "caption": "Own simulation: two R5C5-like oscillators, 5% detuned, locking vs Cc",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'from oscillator to computer': single oscillator -> pair (anti-phase via C) -> network = graph (Maher Fig.3), with the energy equation E=-1/2 sum K cos(dphi)",
+  "SHIL = parametron: 1954 Goto two phases pi apart -> 2024 VO2 Ising machine",
+  "Our numbers slide: 61 kHz (settled 55-60 kHz, model), 3.9 nJ/cycle capacitor energy (~14-15 nJ from the supply), Cc~100 pF needed, Vset drift 8% -> 30% detuning (own sim figure)",
+  "Scale reality check: VO2 9 nodes at 2 kHz vs CMOS 1968 nodes; projection 30 MHz, 13 uW"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why capacitive coupling gives anti-phase?",
+   "a": "Capacitor transmits the switching edge, pulling the neighbour down and delaying its set; alternate firing is the stable state. Small resistors give in-phase (Rc<10 kOhm, Delacour 2021)."
+  },
+  {
+   "q": "How is map colouring solved?",
+   "a": "Country=oscillator, border=capacitor; neighbours repel in phase; phase clusters = colours; heuristic, South America 6 osc 10 cycles 4 groups (Maher 2024)."
+  },
+  {
+   "q": "What is SHIL?",
+   "a": "Injection at 2f makes only 0 and pi stable -> spins; Lyapunov function equals Ising Hamiltonian (Wang & Roychowdhury 2019); same as parametron."
+  },
+  {
+   "q": "Frequency of your oscillator?",
+   "a": "~61 kHz with RS=10k, C=1nF, V0=4V, R_H=40k (report: ~90 kHz neglecting HRS current); settled 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift), a model prediction, not measured. Energy ~14 nJ/cycle from the supply (0.85 mW; ~6 nJ dissipated in the device, 3.85 nJ capacitor energy)."
+  },
+  {
+   "q": "Link to quantum?",
+   "a": "Same target (Ising ground state) as quantum annealers; but classical dissipative phases, no superposition."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Lab manual caption says 'South Africa'; Maher 2024 Fig. 3 shows South America.",
+  "Annealing schedules: help in simulation (Avedillo 2023, Dutta 2021) but gave no gain in Maher's 9-node hardware.",
+  "Dutta 2021 numbers taken from the Research Square preprint, not the journal version; 100-node figures are simulation.",
+  "Corti 2020, Avedillo 2023, Csaba 2020, Hoppensteadt 1999, Raychowdhury 2019: abstracts only; Wigington 1959 not opened (metadata only).",
+  "Own simple model: resistive coupling between device nodes did not give in-phase locking (anti-phase or quenching); in-phase needs the IBM circuit topology. Maher's CL is across RS, the manual's C is across the device.",
+  "Parihar JAP 2015 DOI 10.1063/1.4906783 failed Crossref; arXiv version cited; NeurONN project not verified, left out.",
+  "Von Neumann patent: manual says 1954, Nunez cites US 2,815,488 (1957) - likely filing vs grant.",
+  "Gradient-flow energy result is Hoppensteadt & Izhikevich IEEE TNN 2000 (per review ref 30), not the PRL 1999.",
+  "Maher Fig.1d measured at 220 K; low-T operation motivated in SI (not read)."
+ ]
+}

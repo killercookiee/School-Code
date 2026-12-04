@@ -1,0 +1,519 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{tikz}
+
+\captionsetup{font=small,skip=6pt}
+\setlength{\parskip}{2pt plus 1pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\VO}{\mathrm{VO}_2}
+\newcommand{\kOhm}{\,\mathrm{k\Omega}}
+\newcommand{\degC}{\,^\circ\mathrm{C}}
+\newcommand{\Vbias}{V_{\mathrm{bias}}}
+\newcommand{\Vdrive}{V_{\mathrm{drive}}}
+\newcommand{\Vset}{V_{\mathrm{set}}}
+\newcommand{\Vreset}{V_{\mathrm{reset}}}
+\newcommand{\VIN}{V_{\mathrm{IN}}}
+\newcommand{\VTR}{V_{\mathrm{TRANS}}}
+% heading on its own line inside a task
+\newcommand{\rhead}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+
+\title{\textbf{Neuromorphic Electronics:}\\
+\(\VO\) Memristors}
+
+\author{
+Mariana Uribe Unigarro (IE5SG5)\\
+Phi Nguyen Ba (S3VYH3)\\
+Measurement pair 11\\[2pt]
+{\normalsize Measurement dates: 5 and 12 November 2026}
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+
+
+\section{Abstract}
+Volatile vanadium dioxide (\(\VO\)) memristors are candidate building blocks of artificial neurons and oscillator networks. We characterised such nanogap devices with DC current--voltage and resistance--temperature measurements, and tested a pulsed transmission set-up that follows their resistance on the nanosecond scale. One device switched reproducibly between a high and a low resistance state, setting at about \(2.8\,\mathrm{V}\) and resetting at about \(0.3\,\mathrm{V}\). Its resistance dropped by three orders of magnitude at the insulator--metal transition near \(60\degC\). Under pulsed driving none of our devices switched, so the relaxation was evaluated on data provided by the supervisor: the return to the high resistance state takes \(0.1\)--\(1\,\mu\mathrm{s}\) and is slower at a higher readout voltage.
+
+
+\section{Introduction}
+A memristor is a resistor whose resistance is changed by a high voltage and read at a low voltage \cite{lab_doc}. In a volatile memristor the low resistance state (LRS) exists only under bias: at the set voltage \(\Vset\) the device switches from the high resistance state (HRS) to the LRS, and when the voltage is lowered it returns to the HRS at a smaller reset voltage \(\Vreset\), so the \(I(V)\) curve is hysteretic.
+
+\(\VO\) shows this behaviour because of its insulator--metal transition near \(68\degC\) \cite{lab_doc,morin1959}. In a nanogap device the current heats the narrow \(\VO\) region between the electrodes, and the transition is triggered mainly by this self-heating \cite{lab_doc,posa2023}. With a suitable series resistor and a parallel capacitor the repeated set and reset give an oscillator, the basic element of oscillating neural networks \cite{lab_doc}.
+
+
+\section{Measurement set-up}
+The samples were \(\VO\) nanogap memristors on the chip \file{VO2_Sp_150804_chip4}, which carries a \(5\times5\) array of devices; we label a device by its row and column, e.g.\ R5C5. The devices and a \(4.7\kOhm\) SMD reference resistor on the sample holder were contacted with two needle probes on micromanipulators under a microscope \cite{lab_doc} (Figure~\ref{fig:photos}).
+
+The DC measurements used an NI myDAQ data acquisition card, controlled by our C\# program, with the series resistor \(R_S\) placed in a box with BNC connectors. The sample holder contains a Peltier module, driven by a Siglent SPD1168X DC power supply, and a PT-1000 temperature sensor. The pulsed measurements used a Siglent SDG1062X arbitrary waveform generator (AWG) and an OWON XDS3102A oscilloscope, both controlled by the relaxation time measurement program \cite{lab_doc}. The settings and file names of all measurements are listed in Appendix~\ref{app:settings}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{photo_setup.jpg}
+        \caption*{a) Pulsed set-up}
+    \end{minipage}\hfill
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{photo_chip.jpg}
+        \caption*{b) \(\VO\) chip}
+    \end{minipage}\hfill
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{photo_smd.jpg}
+        \caption*{c) SMD resistor}
+    \end{minipage}
+    \caption{a) Set-up of the second session: probe station under the microscope (left), oscilloscope with the two \(50\,\Omega\) terminated inputs (front), AWG (top right) and DC power supply (top left). b) Microscope view of the chip with the \(5\times5\) device array and the two needle probes on device R5C5. c) Both needles on the same end cap of the SMD reference resistor (marking 4701) for the probe loss test of Task 4.}
+    \label{fig:photos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[font=\small, line width=0.5pt, >=stealth]
+        % a) DC circuit
+        \node[anchor=west] at (-1.2,2.5) {\textbf{a)}};
+        \draw (0,2.0) node[left] {AO0, AI0\(+\)} -- (1.2,2.0) -- (1.2,1.75);
+        \draw (0.9,1.75) rectangle (1.5,1.05); \node[right] at (1.5,1.4) {DUT};
+        \draw (1.2,1.05) -- (1.2,0.45);
+        \draw (0,0.75) node[left] {AI1\(+\)} -- (1.2,0.75); \fill (1.2,0.75) circle (1.3pt);
+        \draw (0.9,0.45) rectangle (1.5,-0.25); \node[right] at (1.5,0.1) {\(R_S\)};
+        \draw (1.2,-0.25) -- (1.2,-0.55); \draw (0.9,-0.55) -- (1.5,-0.55); \draw (1.0,-0.65) -- (1.4,-0.65); \draw (1.1,-0.75) -- (1.3,-0.75);
+        \node[left] at (0,-0.55) {AI0\(-\), AI1\(-\)};
+        \draw (0,-0.55) -- (0.9,-0.55);
+        % b) pulsed set-up
+        \begin{scope}[xshift=4.8cm]
+        \node[anchor=west] at (-0.6,2.5) {\textbf{b)}};
+        \draw (0,-0.4) rectangle (1.5,2.0); \node at (0.75,0.8) {AWG};
+        \draw (7.2,-0.4) rectangle (8.7,2.0); \node at (7.95,0.8) {OSC};
+        \draw[->] (1.5,1.6) node[above right] {CH1} -- (3.6,1.6);
+        \draw (3.6,1.35) rectangle (4.7,1.85); \node at (4.15,1.6) {DUT};
+        \draw[->] (4.7,1.6) -- (7.2,1.6) node[above left] {CH1};
+        \node[below] at (2.5,1.6) {\(\VIN\)}; \node[below] at (5.6,1.6) {\(\VTR\)};
+        \draw[->] (1.5,0.0) node[above right] {CH2} -- (7.2,0.0) node[above left] {CH2};
+        \node[below] at (4.15,0.0) {reference};
+        \node[font=\footnotesize] at (7.95,0.2) {\(50\,\Omega\)}; \node[font=\footnotesize] at (7.95,1.4) {\(50\,\Omega\)};
+        \node[font=\footnotesize] at (0.75,0.2) {\(50\,\Omega\)}; \node[font=\footnotesize] at (0.75,1.4) {\(50\,\Omega\)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Measurement circuits. a) DC circuit of Tasks 1--3: the myDAQ output AO0 drives the device under test (DUT) in series with \(R_S\). b) Pulsed set-up of Task 4: the AWG sends the same pulse sequence through the DUT to CH1 and directly to CH2 of the oscilloscope, both terminated with \(50\,\Omega\).}
+    \label{fig:setup}
+\end{figure}
+
+In the DC circuit (Figure~\ref{fig:setup}a) the input AI0 measures the real drive voltage and AI1 the voltage on \(R_S\), so that \cite{lab_doc}
+\begin{equation}
+\Vbias=V_{\mathrm{AI0}}-V_{\mathrm{AI1}},\qquad I=\frac{V_{\mathrm{AI1}}}{R_S}.
+\label{eq:iv}
+\end{equation}
+Our program steps AO0, averages 20 samples of both inputs at every step, and plots and saves each point. The series resistor was measured with a handheld multimeter: \(R_S=2.170\pm0.005\kOhm\).
+
+The output AO0 can supply at most \(2\,\mathrm{mA}\) \cite{lab_doc}. A violation of this limit would appear as a difference between \(V_{\mathrm{AI0}}\) and the set voltage; this difference never exceeded \(3\,\mathrm{mV}\).
+
+
+
+\section{DC measurements}
+
+\subsection{Task 1: Test of the \(I(V)\) measurement on a reference resistor}
+
+\textbf{Objective.}
+The aim was to build the \(I(V)\) circuit and the control program, and to test them on the \(4.7\kOhm\) SMD resistor.
+
+\textbf{Procedure.}
+The needles were placed on the two end caps of the SMD resistor; the multimeter read \(5.20\pm0.05\kOhm\) through the needles. Two sweeps between \(-1\) and \(+1\,\mathrm{V}\) were recorded, and the line \(I=\Vbias/R+I_0\) was fitted to each of them by least squares.
+
+In a first attempt \(V_{\mathrm{AI1}}\) was equal to \(V_{\mathrm{AI0}}\), because \(R_S\) was wired incorrectly inside the BNC box and the resistor was bypassed. The two sweeps were recorded after \(R_S\) had been reconnected between AI1\(+\) and ground.
+
+\rhead{Results}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{shot_iv_program.png}
+    \caption{Graphs of our control program after the second sweep on the SMD resistor (screenshot). Top: \(I(\Vbias)\). Bottom: drive voltage (AI0, red) and voltage on \(R_S\) (AI1, green) as a function of time. The last line is the resistance that the program calculates from the slope.}
+    \label{fig:t1}
+\end{figure}
+
+The \(I(\Vbias)\) curve is linear (Figure~\ref{fig:t1}). The two fits give \(5168\) and \(5171\,\Omega\) with a fit error below \(1\,\Omega\), and the residuals scatter by only \(0.1\,\mu\mathrm{A}\). The uncertainty is therefore set by \(R_S\), which enters \(R\) through Eq.~\ref{eq:iv}:
+\begin{equation}
+R=5.17\pm0.01\kOhm .
+\end{equation}
+
+This agrees with the multimeter value measured through the needles, but it is \(10\%\) above the nominal \(4.7\kOhm\). Both are two-wire measurements, so they include the contact and cable resistances. However, the metallic state of the \(\VO\) device in Task 3 gave only \(60\,\Omega\) for the whole circuit, so the cables and needles alone do not explain a difference of \(470\,\Omega\). Its cause was not identified.
+
+The fits also give a small current offset, \(I_0=-0.36\,\mu\mathrm{A}\), which comes from a zero offset of about \(-0.7\,\mathrm{mV}\) on AI1. It does not affect a slope, but it matters for single \(V/I\) ratios at small currents, so such ratios were corrected for it in Tasks 2 and 3.
+
+
+
+\subsection{Task 2: \(I(V)\) characteristics of \(\VO\) memristors}
+
+\textbf{Objective.}
+The aim was to measure the hysteretic \(I(V)\) curve of a \(\VO\) memristor and to read its set and reset voltages.
+
+\textbf{Procedure.}
+The measurements were done at room temperature with the same \(R_S\) and a drive voltage of at most \(4\,\mathrm{V}\) \cite{lab_doc}. With this \(R_S\) the current in the LRS stays below \(2\,\mathrm{mA}\), while a much larger \(R_S\) would lead to oscillations \cite{lab_doc}. Each device was swept from \(0\) to \(4\,\mathrm{V}\) and back, and the switching device was then cycled three more times. The set and reset voltages were read as \(\Vbias\) of the last point before each jump, so their resolution is one voltage step.
+
+\rhead{Results}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_t2_iv.pdf}
+    \caption{a) Up-sweeps of the five measured devices; R5C5 is shown up to its set transition. b) First switching loop of R5C5 as a function of the drive voltage and of the bias voltage (Eq.~\ref{eq:iv}). c) Three consecutive cycles of R5C5. Dotted lines connect the last point before and the first point after a jump.}
+    \label{fig:t2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{The measured devices. \(R\) at low voltage is the slope of \(I(\Vbias)\) below \(1\,\mathrm{V}\) drive (\(0.5\,\mathrm{V}\) for R5C5), with its fit error.}
+\label{tab:devices}
+\begin{tabular}{lcccc}
+\hline
+Device & \(R\) at low voltage (k\(\Omega\)) & \(R\) at \(3.9\,\mathrm{V}\) (k\(\Omega\)) & \(I\) at \(4\,\mathrm{V}\) (\(\mu\)A) & Switching \\
+\hline
+R3C2 & \(91.2\pm0.5\) & 88.4 & 44 & no \\
+R1C3 & \(87.2\pm0.4\) & 83.1 & 47 & no \\
+R1C2 & \(86.7\pm0.6\) & 82.5 & 47 & no \\
+R1C1 & \(82.8\pm0.3\) & 76.5 & 50 & no \\
+R5C5 & \(52.3\pm0.4\) & 0.14 (LRS) & 1737 & yes \\
+\hline
+\end{tabular}
+\end{table}
+
+Four devices did not switch up to the \(4\,\mathrm{V}\) limit (Figure~\ref{fig:t2}a, Table~\ref{tab:devices}). Their up and down branches coincide, and their resistance decreased by only a few per cent. On the advice of the supervisor we changed to device R5C5, which had a visibly cleaner surface and a lower resistance, and which switched.
+
+The loop of R5C5 has the shape expected from the manual \cite{lab_doc} (Figure~\ref{fig:t2}b). In the HRS the resistance falls from \(52\) to \(31\kOhm\) as the voltage rises. At the set, \(\Vbias\) collapses from \(2.9\) to \(0.23\,\mathrm{V}\) while the current rises to more than \(1\,\mathrm{mA}\); because of the voltage division with \(R_S\), the jump follows the load line \(I=(\Vdrive-\Vbias)/R_S\). In the LRS the bias stays between \(0.23\) and \(0.30\,\mathrm{V}\), so the resistance depends on the current and lies between \(0.13\) and \(0.45\kOhm\). The reset takes place at a much lower bias of the same polarity.
+
+All four loops switched (Figure~\ref{fig:t2}c). Their mean and standard deviation are
+\begin{equation}
+\Vset=2.79\pm0.09\,\mathrm{V},\qquad \Vreset=0.29\pm0.03\,\mathrm{V};
+\end{equation}
+the individual values are listed in Appendix~\ref{app:loops}.
+
+The power dissipated just before the set was \(0.27\,\mathrm{mW}\), more than the non-switching devices received at \(4\,\mathrm{V}\) (at most \(0.20\,\mathrm{mW}\)). Together with the strong decrease of the HRS resistance before the set, this is consistent with a transition driven by self-heating \cite{posa2023}.
+
+Two details remain open. \(\Vset\) decreased from loop to loop, but with four loops we cannot say whether this is a trend or scatter. In the first loop the current also showed a step at \(2.0\,\mathrm{V}\) drive that disappeared again at \(2.7\,\mathrm{V}\) (Figure~\ref{fig:t2}a); we did not identify its cause.
+
+
+
+\subsection{Task 3: \(R(T)\) characteristics of a \(\VO\) memristor}
+
+\textbf{Objective.}
+The aim was to record the resistance of a \(\VO\) device during heating and cooling and to determine the temperature of the insulator--metal transition.
+
+\textbf{Procedure.}
+Device R5C5 was measured one week after Task 2 in the same circuit, with a constant drive voltage of \(0.3\,\mathrm{V}\). The program was extended to ramp the Peltier voltage through the power supply and to read the PT-1000 sensor with the DMM input of the myDAQ (program window in Appendix~\ref{app:windows}). The temperature follows from \cite{lab_doc}
+\begin{equation}
+T=\frac{R_{\mathrm{PT}}-1000\,\Omega}{3.851\,\Omega/^\circ\mathrm{C}} .
+\label{eq:pt}
+\end{equation}
+
+Because of the limited time, the Peltier voltage was ramped at twice the rate recommended in the manual; this was approved by the supervisor. The temperature kept rising for about \(40\,\mathrm{s}\) after the ramp was reversed (Figure~\ref{fig:t3}b), so the heating and cooling branches were separated at the temperature maximum. A low-voltage \(I(V)\) check was made before and after the run.
+
+The transition temperature \(T_{\mathrm{IMT}}\) was defined as the temperature at which \(R\) crosses \(1\kOhm\), which is close to the geometric mean of the resistance just before the jump and in the metallic state.
+
+\rhead{Results}
+
+The device shows a clear insulator--metal transition (Figure~\ref{fig:t3}a). The resistance falls from \(54\kOhm\) at room temperature to \(60\,\Omega\), i.e.\ by three orders of magnitude, and most of this change happens within about \(4\degC\). The transition is at \(60.7\degC\) on heating and \(58.1\degC\) on cooling, a hysteresis of \(2.7\degC\) (Table~\ref{tab:rt}). We estimate an uncertainty of \(\pm1\degC\) for each value: the two definitions in Table~\ref{tab:rt} differ by up to \(1\degC\), and the sensor reading has a resolution of \(0.26\degC\).
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\linewidth]{fig_t3_rt.pdf}
+    \caption{a) \(R(T)\) of device R5C5 during heating and cooling. Dashed lines mark \(T_{\mathrm{IMT}}\), where \(R\) crosses \(1\kOhm\) (dotted line); the diamonds are the DC checks before and after the run. b) Temperature of the sample holder during the run; the dotted line marks the reversal of the Peltier voltage ramp.}
+    \label{fig:t3}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Results of the \(R(T)\) measurement of R5C5.}
+\label{tab:rt}
+\begin{tabular}{lcc}
+\hline
+ & Heating & Cooling \\
+\hline
+\(R\) at \(33\degC\) (insulating) & \(41.8\kOhm\) & \(62.7\kOhm\) \\
+\(R\) at \(55\degC\) (insulating) & \(19.9\kOhm\) & \(13.8\kOhm\) \\
+\(R\) at \(63.6\degC\) (metallic) & \(61\,\Omega\) & \(59\,\Omega\) \\
+\(T_{\mathrm{IMT}}\) (\(R=1\kOhm\)) & \(60.7\degC\) & \(58.1\degC\) \\
+Temperature of the steepest slope & \(61.7\degC\) & \(58.3\degC\) \\
+\hline
+\end{tabular}
+\end{table}
+
+The transition lies about \(9\degC\) below the literature value of \(68\degC\) \cite{lab_doc,morin1959}. The reference curve of a nanogap device in the manual switches at about \(67\degC\) on heating and \(60\degC\) on cooling \cite{lab_doc,posa2023}. We could not separate the possible reasons for our lower value: a constant temperature difference between the sensor, which sits beside the chip, and the device; the uncalibrated two-wire reading of the sensor; or a lower transition temperature of this film.
+
+Two other effects can be excluded as the main cause. A delay between the sensor and the device would shift the two branches in opposite directions, so it changes the width of the hysteresis rather than its centre. Self-heating by the bias is small, since the dissipated power was at most \(10\,\mu\mathrm{W}\), compared with the \(0.27\,\mathrm{mW}\) that heated the device to the transition in Task 2.
+
+The insulating branch is higher on cooling than on heating (Table~\ref{tab:rt}). This is not only a delay effect: the DC check near room temperature gave \(54.3\pm0.3\kOhm\) before the run and \(71.5\pm0.5\kOhm\) after it, an increase of \(32\%\). The device or its needle contact therefore changed during the first thermal cycle; the cause was not identified. There was no time for a second cycle, so the transition temperatures come from a single run.
+
+
+
+\section{Pulsed measurements}
+
+\subsection{Task 4: Relaxation time of the \(\VO\) memristor}
+
+\textbf{Objective.}
+The aim was to set up the pulsed transmission measurement, to test it on the SMD resistor, and to measure the relaxation of a \(\VO\) memristor from the LRS to the HRS after a programming pulse.
+
+\textbf{Procedure.}
+A resistor \(R\) in a transmission line of wave impedance \(Z_0=50\,\Omega\) transmits the fraction \(2Z_0/(2Z_0+R)\) of the incoming pulse \cite{lab_doc}. With the voltage throughput \(\eta\) of the probes, the resistance follows from the reference signal \(\VIN\) (CH2) and the transmitted signal \(\VTR\) (CH1, Figure~\ref{fig:setup}b):
+\begin{equation}
+R(t)=2Z_0\left(\eta\,\frac{\VIN(t)}{\VTR(t)}-1\right).
+\label{eq:rt}
+\end{equation}
+Its uncertainty follows from the relative uncertainties of the three quantities,
+\begin{equation}
+\sigma_R=(R+2Z_0)\sqrt{\left(\frac{\sigma_{\VTR}}{\VTR}\right)^2+\left(\frac{\sigma_{\VIN}}{\VIN}\right)^2+\left(\frac{\sigma_\eta}{\eta}\right)^2}.
+\label{eq:rterr}
+\end{equation}
+
+The pulse sequence consists of a pre-pulse (first readout level), a programming pulse and an after-pulse (second readout level); the program window with such a sequence is shown in Appendix~\ref{app:windows}. One AWG sample lasts \(33\,\mathrm{ns}\), and the oscilloscope records a point every \(10\,\mathrm{ns}\). The entered amplitudes refer to a \(50\,\Omega\) load, so a device with \(R\gg100\,\Omega\) receives about twice the entered voltage. Before Eq.~\ref{eq:rt} was applied, the zero level of each channel, measured before the trigger, was subtracted.
+
+\rhead{Results: probe loss and reference resistor}
+
+With both needles on the same pad of the SMD resistor (Figure~\ref{fig:photos}c) the transmitted signal is a delayed copy of the reference (Figure~\ref{fig:t4probe}a). The ratio of the two readout levels gives the throughput \(\eta=0.98\pm0.01\), i.e.\ a loss of \(0.15\,\mathrm{dB}\), far below the \(3\,\mathrm{dB}\) limit of the manual \cite{lab_doc}. CH1 arrives \(7\,\mathrm{ns}\) after CH2, and this delay was set in the AWG.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\linewidth]{fig_t4_probe.pdf}
+    \caption{a) Probe loss test with both needles on the same pad: start of the pulse sequence on both channels. b) Point-by-point resistance of the SMD resistor from Eq.~\ref{eq:rt} for two ranges of CH1, compared with the DC value.}
+    \label{fig:t4probe}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Resistance of the SMD resistor on the readout level (180 points), with the digitisation step and the noise of CH1. The uncertainty follows from Eq.~\ref{eq:rterr} with one digitisation step for each voltage.}
+\label{tab:smd}
+\begin{tabular}{lcccc}
+\hline
+Measurement & Step (mV) & Noise (mV) & \(\VTR\) (mV) & \(R\) (k\(\Omega\)) \\
+\hline
+Pulsed, CH1 range \(4\,\mathrm{V}\) & 1.25 & 1.9 & 5.33 & \(4.5\pm1.1\) \\
+Pulsed, CH1 range \(80\,\mathrm{mV}\) & 0.025 & 0.09 & 4.78 & \(5.04\pm0.06\) \\
+DC (Task 1) & & & & \(5.17\pm0.01\) \\
+\hline
+\end{tabular}
+\end{table}
+
+With the needles on the two ends of the resistor only \(2\%\) of the pulse is transmitted. In the first shot CH1 was still on the \(4\,\mathrm{V}\) range, because the new oscilloscope settings had not been sent, and the signal was only four digitisation steps high. After the range was reduced to \(80\,\mathrm{mV}\), the scatter of the single points fell from about \(\pm40\%\) to \(\pm2\%\) (Figure~\ref{fig:t4probe}b), and the uncertainty is now dominated by the throughput (Table~\ref{tab:smd}).
+
+The pulsed result is \(2.5\%\) below the DC value, which is twice its estimated uncertainty. Two effects are not included in this estimate. The result is sensitive to the zero level of CH2: without the zero correction we obtain \(5.19\kOhm\). In addition, the throughput was determined with both channels on the same range, so a gain difference between the two ranges would not be noticed.
+
+\rhead{Results: our \(\VO\) devices}
+
+\begin{table}[H]
+\centering
+\caption{Resistance of our \(\VO\) devices before, during and after the programming pulse (statistical errors), and the voltage across the device during the pulse.}
+\label{tab:vo2}
+\begin{tabular}{llcccc}
+\hline
+Device & Pulse & \(R\) before (k\(\Omega\)) & \(R\) during (k\(\Omega\)) & Voltage (V) & \(R\) after (k\(\Omega\)) \\
+\hline
+R5C5 & \(4.5\,\mathrm{V}\), \(333\,\mathrm{ns}\) & \(51\pm2\) & \(51.0\pm0.4\) & 9.0 & \(67\pm1\) \\
+R2C5 & \(2.0\,\mathrm{V}\), \(667\,\mathrm{ns}\) & \(68.8\pm0.7\) & \(66.3\pm0.2\) & 4.0 & \(76\pm2\) \\
+\hline
+\end{tabular}
+\end{table}
+
+Neither of our devices switched (Table~\ref{tab:vo2}, Figure~\ref{fig:t4vo2}). For R5C5 the transmitted signal grew by the same factor as the entered amplitude, so the resistance stayed at \(51\kOhm\) even with about \(9\,\mathrm{V}\) across the device, more than three times the DC set voltage. The amplitude could not be raised much further, since it was close to the output limit of the AWG. R2C5, a device that had not been heated in Task 3, did not switch either. The relaxation could therefore not be measured on our devices, and the measurement was stopped on the advice of the supervisor.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\linewidth]{fig_t4_vo2.pdf}
+    \caption{Pulse shots on our devices: reference signal (top) and transmitted signal (bottom), compared with the signal expected if the resistance kept its value from before the pulse. a) R5C5; CH2 was clipped during the pulse, so the entered amplitude is used there. b) R2C5.}
+    \label{fig:t4vo2}
+\end{figure}
+
+In the HRS the transmitted signal is only \(0.4\,\mathrm{mV}\), comparable to the zero offset of CH1, so the zero correction is essential: without it the resistance comes out more than twice too high. The short overshoot and undershoot of CH1 after each edge of the pulse are not described by Eq.~\ref{eq:rt} and were excluded.
+
+\rhead{Results: relaxation in the data of the supervisor}
+
+Since our devices did not switch, we evaluated a data set provided by the lab supervisor. It was recorded on 22 October 2026 with the same measurement program on chip 4, on a device labelled 2p2. The programming pulse was \(133\,\mathrm{ns}\) long, and the level of the \(2\,\mu\mathrm{s}\) readout was varied between \(0.6\) and \(2.0\,\mathrm{V}\).
+
+\(R(t)\) was calculated from Eq.~\ref{eq:rt} with a moving average of \(50\,\mathrm{ns}\). The recovery times \(t_{50}\) and \(t_{90}\) are the times after the end of the pulse at which \(\log R\) has recovered \(50\%\) and \(90\%\) of the way from its minimum to its value at the end of the readout.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\linewidth]{fig_t4_relaxation.pdf}
+    \caption{Data of the supervisor (device 2p2). a) Resistance during the plateau of the programming pulse for a \(4\,\mathrm{V}\) and a \(5\,\mathrm{V}\) pulse (single points, \(10\,\mathrm{ns}\) apart). b) \(R(t)\) after a \(5\,\mathrm{V}\) pulse for different readout levels; the shaded band marks the pulse, where the values are distorted by the averaging over its edges. c) Recovery times as a function of the readout level.}
+    \label{fig:t4relax}
+\end{figure}
+
+\emph{Set transition.} A \(4\,\mathrm{V}\) pulse did not switch this device either (Figure~\ref{fig:t4relax}a). With \(5\,\mathrm{V}\) the resistance stayed near \(22\kOhm\) for the first \(30\,\mathrm{ns}\) of the plateau, then fell to half of this value between two consecutive points, and reached \(6\kOhm\) at the end of the pulse. The upper limit for the time of the main drop is therefore the sampling interval of the oscilloscope, \(10\,\mathrm{ns}\).
+
+\emph{Relaxation.} After the pulse the resistance returned to \(33\kOhm\) (Figure~\ref{fig:t4relax}b). For readout levels up to \(0.95\,\mathrm{V}\) the recovery time is \(t_{50}=0.12\pm0.03\,\mu\mathrm{s}\) (mean and standard deviation of eight shots). It becomes longer at higher readout levels and reaches \(1.05\,\mu\mathrm{s}\) at \(2.0\,\mathrm{V}\) (Figure~\ref{fig:t4relax}c).
+
+The relaxation is not exponential: at high readout levels the resistance first rises slowly and then returns to the HRS within about \(0.1\,\mu\mathrm{s}\), which is why two recovery times are given instead of a time constant. This agrees with the manual, according to which a high readout voltage can extend the relaxation to the microsecond range, while under optimised conditions it is faster than \(1\,\mathrm{ns}\) \cite{lab_doc,schmid2024}. The time resolution is limited by the \(50\,\mathrm{ns}\) average, and each readout level was measured only once.
+
+\emph{Comparison with our device.} The pulse applied to R5C5 lies between the non-switching and the switching amplitude of device 2p2, but the resistance of device 2p2 fell by about a fifth already during its non-switching pulse, while that of R5C5 did not change.
+
+
+
+\subsection{Task 5: \(\VO\) oscillator circuit}
+
+The oscillator circuit was not measured: no device switched under pulsed driving, and no time was left in the second session. From the set and reset points of R5C5 in Task 2 we only estimated the circuit that would have been used. Oscillation requires that the load line of the series resistor has no stable intersection with the \(I(\Vbias)\) curve \cite{lab_doc}, which is possible for \(R_S>4.3\kOhm\); with \(R_S=10\kOhm\), \(C=1\,\mathrm{nF}\) and a drive voltage of about \(4\,\mathrm{V}\) a frequency of the order of \(100\,\mathrm{kHz}\) is expected. The estimate is given in Appendix~\ref{app:osc}.
+
+
+
+\section{Summary}
+
+Of the five \(\VO\) devices measured in DC, one switched reproducibly, with the hysteretic loop expected for a volatile memristor. Its \(R(T)\) curve shows the insulator--metal transition about \(9\degC\) below the literature value; the reason for this difference was not identified, and the insulating resistance of the device increased by a third during the thermal cycle.
+
+The pulsed set-up reproduces the DC resistance of the reference resistor within \(2.5\%\). None of our devices switched under pulsed driving, so the relaxation was evaluated on the data of the supervisor, where it is non-exponential and takes \(0.1\)--\(1\,\mu\mathrm{s}\) depending on the readout level. Table~\ref{tab:summary} collects the results.
+
+\begin{table}[H]
+\centering
+\caption{Summary of the results and comparison with reference values.}
+\label{tab:summary}
+\begin{tabular}{lccc}
+\hline
+Quantity & This work & Reference & Source \\
+\hline
+SMD resistor, DC & \(5.17\pm0.01\kOhm\) & \(4.7\kOhm\) (nominal) & \cite{lab_doc} \\
+SMD resistor, pulsed & \(5.04\pm0.06\kOhm\) & \(5.17\pm0.01\kOhm\) & Task 1 \\
+\(\Vset\) / \(\Vreset\) (R5C5) & \(2.79\pm0.09\,\mathrm{V}\) / \(0.29\pm0.03\,\mathrm{V}\) & -- & -- \\
+\(R_{\mathrm{HRS}}\) / \(R_{\mathrm{LRS}}\) (R5C5) & \(52\kOhm\) / \(0.13\)--\(0.45\kOhm\) & -- & -- \\
+\(T_{\mathrm{IMT}}\), heating / cooling & \(60.7\) / \(58.1\degC\) & \(\approx68\degC\) & \cite{lab_doc,morin1959} \\
+Probe throughput & \(0.98\pm0.01\) & \(>0.71\) & \cite{lab_doc} \\
+Set time (device 2p2) & \(\le10\,\mathrm{ns}\) & -- & -- \\
+\(t_{50}\) (device 2p2) & \(0.12\)--\(1.05\,\mu\mathrm{s}\) & \(<1\,\mathrm{ns}\) to \(\mu\mathrm{s}\) & \cite{lab_doc,schmid2024} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+    \bibitem{lab_doc} Physicist-Engineer Nanotechnology and Quantum Applications Specialization Laboratory, ``Measurement 1: Neuromorphic Electronics,'' laboratory manual (updated version).
+    \bibitem{morin1959} F. J. Morin, ``Oxides which show a metal-to-insulator transition at the Neel temperature,'' \textit{Physical Review Letters} \textbf{3}, 34--36 (1959).
+    \bibitem{posa2023} L. P\'osa, P. Hornung, T. N. T\"or\"ok, S. W. Schmid, S. Arjmandabasi, G. Moln\'ar, Z. Baji, G. Dra\v{z}i\'c, A. Halbritter, J. Volk, ``Interplay of thermal and electronic effects in the Mott transition of nanosized VO\(_2\) phase change memory devices,'' \textit{ACS Applied Nano Materials} \textbf{6}, 9137 (2023).
+    \bibitem{schmid2024} S. W. Schmid, L. P\'osa, T. N. T\"or\"ok, B. S\'anta, Z. Pollner, G. Moln\'ar, Y. Horst, J. Volk, J. Leuthold, A. Halbritter, M. Csontos, ``Picosecond femtojoule resistive switching in nanoscale VO\(_2\) memristors,'' \textit{ACS Nano} \textbf{18}, 21966 (2024).
+\end{thebibliography}
+
+
+
+\clearpage
+\appendix
+
+\section{Measurement settings}
+\label{app:settings}
+
+All DC points are averages of 20 samples (100 samples in the \(R(T)\) run) on the \(\pm10\,\mathrm{V}\) input range. All pulse sequences were sent at \(30\,\mathrm{MSa/s}\); a sequence is given as amplitude \(\times\) number of samples for the pre-pulse, the programming pulse and the after-pulse.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Settings and data files of the measurements.}
+\label{tab:settings}
+\begin{tabular}{l >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{6.6cm}}
+\hline
+Task & Sample & Settings & File \\
+\hline
+1 & SMD resistor & \(0\to1\to-1\to0\,\mathrm{V}\), step \(0.05\,\mathrm{V}\), \(100\,\mathrm{ms}\) per step & \file{task_1_sweep.txt}, \file{task_1_sweep2.txt} \\
+2 & five devices & \(0\to4\to0\,\mathrm{V}\), step \(0.05\,\mathrm{V}\), \(150\,\mathrm{ms}\) per step & \file{task_2_switch_sweep_}\textit{device}\file{.txt} \\
+2 & R5C5 & three cycles \(0\to3.5\to0\,\mathrm{V}\), step \(0.02\,\mathrm{V}\) & \file{task_2_switch_sweep_r5c5_3cyc.txt} \\
+3 & R5C5 & checks: \(\pm0.3\,\mathrm{V}\) before, \(\pm1\,\mathrm{V}\) after, step \(0.05\,\mathrm{V}\) & \file{task3_r5c5_lowV.txt}, \file{task3_r5c5_lowV_after.txt} \\
+3 & R5C5 & drive \(0.3\,\mathrm{V}\); Peltier \(0\to6\to0\,\mathrm{V}\), \(0.2\,\mathrm{V}\) every \(15\,\mathrm{s}\); 509 points in \(16\,\mathrm{min}\) & \file{task_3_r5c5_RT.txt} \\
+4 & SMD, same pad & \(0.4\,\mathrm{V}\times4\), \(2.0\,\mathrm{V}\times1\), \(0.25\,\mathrm{V}\times60\); CH1 range \(4\,\mathrm{V}\) & \file{task4_same_pad.txt} \\
+4 & SMD, two ends & same sequence; CH1 range \(4\,\mathrm{V}\), then \(80\,\mathrm{mV}\) & \file{task_4_opposite_pad_pulse.txt}, \file{task4_opposite_pad_proper_setup.txt} \\
+4 & R5C5 & \(0.4\,\mathrm{V}\times4\), \(4.5\,\mathrm{V}\times10\), \(0.25\,\mathrm{V}\times60\); check without pulse & \file{task4_vo2_r5c5_pulse.txt}, \file{task4_vo2_r5c5_test.txt} \\
+4 & R2C5 & \(0.5\,\mathrm{V}\times20\), \(2.0\,\mathrm{V}\times20\), \(0.2\,\mathrm{V}\times30\) & \file{task4_vo2_r2c5_pulse.txt} \\
+4 & 2p2 (supervisor) & \(0.6\,\mathrm{V}\times4\), \(5.0\,\mathrm{V}\times4\), \((0.6\)--\(2.0)\,\mathrm{V}\times60\); \(\eta=0.96\) & \file{chip4_2p2_}\(\ldots\)\file{.txt} (20 files) \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Set and reset points of the individual loops}
+\label{app:loops}
+
+\begin{table}[H]
+\centering
+\caption{Set and reset points of R5C5 (last point before each jump). In cycle 2 the reset came at a higher current than in the other loops.}
+\label{tab:setreset}
+\begin{tabular}{lcccc}
+\hline
+Loop & \(\Vset\) (V) & \(I\) before set (mA) & \(\Vreset\) (V) & \(I\) before reset (mA) \\
+\hline
+First loop & 2.896 & 0.094 & 0.302 & 0.668 \\
+Cycle 1 & 2.797 & 0.094 & 0.300 & 0.673 \\
+Cycle 2 & 2.775 & 0.095 & 0.248 & 0.964 \\
+Cycle 3 & 2.673 & 0.086 & 0.297 & 0.674 \\
+\hline
+Mean \(\pm\) std.\ dev. & \(2.79\pm0.09\) & & \(0.29\pm0.03\) & \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Design of the oscillator circuit (Task 5)}
+\label{app:osc}
+
+The circuit oscillates if the load line \(I=(V_0-\Vbias)/R_S\) has no stable intersection with the \(I(\Vbias)\) curve \cite{lab_doc}: the device must reach the set point, and the current in the LRS must fall below the reset current,
+\begin{equation}
+V_0-I_{\mathrm{set}}R_S>\Vset,\qquad \frac{V_0-\Vreset}{R_S}<I_{\mathrm{reset}} .
+\label{eq:osc}
+\end{equation}
+With the values of R5C5 (Table~\ref{tab:setreset}: \(I_{\mathrm{set}}=0.092\,\mathrm{mA}\), \(I_{\mathrm{reset}}=0.67\,\mathrm{mA}\)) both conditions can be fulfilled only for
+\begin{equation}
+R_S>\frac{\Vset-\Vreset}{I_{\mathrm{reset}}-I_{\mathrm{set}}}=4.3\kOhm .
+\end{equation}
+Table~\ref{tab:osc} gives the allowed range of \(V_0\) for the available resistors. We would have used \(R_S=10\kOhm\) with \(V_0\approx4\,\mathrm{V}\) (Figure~\ref{fig:t5}); the \(2.17\kOhm\) of Task 2 gives a stable LRS point instead.
+
+\begin{table}[H]
+\centering
+\caption{Range of the drive voltage \(V_0\) that fulfils Eq.~\ref{eq:osc}.}
+\label{tab:osc}
+\begin{tabular}{ccc}
+\hline
+\(R_S\) (k\(\Omega\)) & Minimum \(V_0\) (V) & Maximum \(V_0\) (V) \\
+\hline
+4.7 & 3.2 & 3.5 \\
+10 & 3.7 & 7.0 \\
+22 & 4.8 & 15 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{fig_t5_loadline.pdf}
+    \caption{Measured \(I(\Vbias)\) branches of R5C5 (first loop of Task 2) with the load lines for \(V_0=4\,\mathrm{V}\). The line for \(R_S=10\kOhm\) crosses neither the HRS nor the LRS branch.}
+    \label{fig:t5}
+\end{figure}
+
+With \(C=1\,\mathrm{nF}\), charging the capacitor from \(\Vreset\) to \(\Vset\) through \(R_S\) takes
+\begin{equation}
+R_SC\,\ln\frac{V_0-\Vreset}{V_0-\Vset}\approx11\,\mu\mathrm{s},
+\end{equation}
+so a frequency of the order of \(100\,\mathrm{kHz}\) is expected. This estimate neglects the current through the device in the HRS, which makes the period longer, and it is based on DC values that changed after Task 3.
+
+
+\section{Windows of the measurement programs}
+\label{app:windows}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{shot_rt_program.png}
+    \caption{\(R(T)\) window of our control program after the run of Task 3. Left: drive voltage, Peltier ramp and safety limits. Top graph: \(R(T)\) on heating (red) and cooling (blue), without the offset correction. Bottom graph: temperature (orange) and measured Peltier voltage (grey) as a function of time.}
+    \label{fig:shot_rt}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{shot_relaxation_program.png}
+    \caption{Relaxation time measurement program during the measurement of the SMD resistor with CH1 on the \(80\,\mathrm{mV}\) range. Top left: pulse sequence sent to the AWG. Top right: reference (CH2, blue) and transmitted signal (CH1, red). Bottom left: measured CH1 and the signal expected for the entered resistance. Bottom right: \(R(t)\) calculated by the program.}
+    \label{fig:shot_relax}
+\end{figure}
+
+\end{document}

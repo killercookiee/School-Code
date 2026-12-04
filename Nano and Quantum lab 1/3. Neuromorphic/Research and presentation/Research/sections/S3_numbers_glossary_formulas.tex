@@ -1,0 +1,679 @@
+\chapter{Numbers, formulas and glossary}\label{ch:S3}
+
+\begin{takeaways}
+\begin{itemize}
+\item \textbf{Our device against the group's published device.} R5C5 set at $\Vset=\SI{2.79(9)}{\volt}$ with
+  $P_\mathrm{set}=\SI{0.26(2)}{\milli\watt}$ (four loops) and has $\TIMT=\SI{60.7}{\celsius}$ on heating (Chapter~\ref{ch:G2a});
+  the 30\,nm nanogap device of P\'osa et al.\ sets at \SI{1.71}{\volt} and about \SI{40}{\micro\ampere} and has
+  $T_c=\SI{66.22}{\celsius}$ with \SI{7.2}{\kelvin} hysteresis \cite{posa2023interplay} (Chapter~\ref{ch:B6}).
+\item \textbf{The thermal resistance of R5C5 has several values because it has several definitions.} The mean over the
+  conducting path is \SI{60(6)}{\kelvin\per\milli\watt}; the value a purely thermal set needs at the hottest point,
+  $(\TIMT-T_\mathrm{amb})/P_\mathrm{set}$, is \SI{135(9)}{\kelvin\per\milli\watt} (Chapters~\ref{ch:G2a}, \ref{ch:B8}); 129 to
+  \SI{144}{\kelvin\per\milli\watt} in other chapters is the same ratio with an assumed $T_0$; \SI{83}{\kelvin\per\milli\watt} is a model fit. The factor of about two between mean and hot-spot value is the evidence for a hot spot (an inference; nothing was imaged).
+\item \textbf{Energy ladder.} About \SI{5}{\femto\joule} ignites a set in a 30\,nm \VO{} gap \cite{schmid2024picosecond}; a cortical
+  action potential costs at least \SI{3.8}{\pico\joule} electrically and \SI{8}{\pico\joule} in ATP \cite{sengupta2010action,yi2018biological}, while the \SI{5.6}{\femto\joule} ``per spike'' of \cite{yi2018biological} has the size of one synaptic event (Chapter~\ref{ch:A3});
+  published \VO{} spiking devices quote \SI{93}{\femto\joule} (into a \SI{50}{\ohm} load) to
+  \SI{2.9}{\nano\joule} per spike, with different energy definitions \cite{bohaichuk2019fast,yuan2022calibratable}; our planned oscillator swings \SI{3.85}{\nano\joule} per cycle
+  through its \SI{1}{\nano\farad} capacitor (Chapters~\ref{ch:F2}, \ref{ch:W1}).
+\item \textbf{Time ladder.} Set incubation is 15 to \SI{30}{\pico\second} with \SI{20}{\pico\second} pulses
+  \cite{schmid2024picosecond}, \SI{78(3)}{\nano\second} from the pulse start (\SI{35(6)}{\nano\second} on the flat top; a delay of 30--\SI{60}{\nano\second} depending on where the edge is taken) for device 2p2 at \SI{10.1}{\volt} (Chapters~\ref{ch:G2b}, \ref{ch:X2}); the HRS returns
+  within \SI{600}{\pico\second} in Schmid's set-up \cite{schmid2024picosecond} and with $t_{50}=\SI{0.12(3)}{\micro\second}$ (spread over readout levels; the mean itself is known to $\pm\SI{0.01}{\micro\second}$) for device 2p2 of our chip (supervisor's data); the thermal time of R5C5 itself was not measured (its DC heat path is slower than about 5 to \SI{12}{\micro\second}, an inference).
+\item \textbf{Task~5 on the bench} (Chapters~\ref{ch:W1}, \ref{ch:C1}; model of R5C5, never measured): $V_0=\SI{4}{\volt}$ behind \RS{} means entering \SI{2.0}{\volt} on the generator, which is referred to a \SI{50}{\ohm} load. Expected: a consolidated \SI{58}{\kilo\hertz} without cable capacitance (45--\SI{70}{\kilo\hertz} over the \Vset{} drift); with an assumed \SI{0.1}{\nano\farad} of cable, spikes every \SI{18.6}{\micro\second} (\SI{54}{\kilo\hertz}); 0.4--\SI{0.9}{\volt} on the \SI{50}{\ohm} shunt, 110--\SI{280}{\nano\second} wide, about \SI{2.9}{\nano\coulomb} and \SI{3.1}{\nano\joule} dissipated in the device per spike (bench model with the shunt), at most 29 periods per burst.
+\item \textbf{Quote the uncertainties of the budget, not only those of the report} (Chapter~\ref{ch:X2}; \file{notes/_settled.md}): $\TIMT=\SI{61(1)}{\celsius}$ heating and \SI{58(1)}{\celsius} cooling for the reproducibility, with about \SI{2}{\kelvin} more on the absolute scale (the DMM that reads the PT-1000 dominates: \SI{60.4(21)}{\celsius} after correction), SMD resistor \SI{5.17(3)}{\kilo\ohm} DC and \SI{5.04(9)}{\kilo\ohm} pulsed (gap $1.4\sigma$, not $2\sigma$), \Vset{} \SI{2.79}{\volt} with s.d.\ \SI{0.09}{\volt}.
+\item \textbf{Where chapters disagreed}, the value here is the one from the source or the dedicated analysis chapter; the
+  list is in the caution box at the end of Section~\ref{S3:sec:numbers} and in \file{notes/S3.json}.
+\end{itemize}
+\end{takeaways}
+
+\section{How to use this chapter}
+This chapter adds no new literature. It collects the numbers, formulas and terms that the other chapters
+established, with the source and the chapter where the detail is. ``Own'' marks a value computed from our raw data
+or from a model of our device; such values carry no bibliography key, and the chapter named in the last column
+holds the arithmetic. The values of Chapters~\ref{ch:G2a}, \ref{ch:G2b}, \ref{ch:G3a}, \ref{ch:G3b} and \ref{ch:G3c} are quoted as
+their checkers' reports confirmed or corrected them (the dagger of the first version, for the then unchecked Chapter~\ref{ch:G2b}, is gone). ``Model'' marks
+a prediction from a model of R5C5 for something never measured (the oscillator above all). ``Lab'' marks the numbers of our report, which are listed in the lab
+context of this file and re-derived in Chapters~\ref{ch:G1} and~\ref{ch:G2a}; the uncertainty each of them should carry is in the group
+``Uncertainty budgets'' (Chapter~\ref{ch:X2}). Ranges are written as the source gives them; a value
+read off a figure is marked ``(fig.)''. For the group's papers the figure or page is given as Chapters~\ref{ch:X1} and~\ref{ch:X1b} give it.
+
+\section{Numbers}\label{S3:sec:numbers}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}@{}}
+\caption{Reference numbers, grouped by theme. Ch.\ = chapter where the number is explained.}\label{S3:tab:numbers}\\
+\toprule
+Quantity & Value & Source & Ch.\\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Value & Source & Ch.\\
+\midrule
+\endhead
+\midrule\multicolumn{4}{r}{\footnotesize continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textbf{Our measurement: set-up}}\\
+Series resistor (DC) & $\RS=\SI{2.170}{\kilo\ohm}$; $\Vbias=V_\mathrm{AI0}-V_\mathrm{AI1}$, $I=V_\mathrm{AI1}/\RS$ & lab & \ref{ch:G1}\\
+myDAQ & 16 bit, output limited to \SI{2}{\milli\ampere}; DMM \SI{2}{\kilo\ohm} range $\pm(\SI{0.8}{\percent}+\SI{3}{\ohm})$ & \cite{ni2019mydaq} & \ref{ch:R5}\\
+Siglent SDG1062X & \SI{60}{\mega\hertz}, \SI{150}{\mega\sample\per\second}, pulse $\ge\SI{32.6}{\nano\second}$, edges $\ge\SI{16.8}{\nano\second}$; \SI{10}{\volt}pp into \SI{50}{\ohm}; we used \SI{30}{\mega\sample\per\second} (\SI{33}{\nano\second} per sample) & \cite{siglent2017sdg1000x} & \ref{ch:G1}, \ref{ch:R5}\\
+OWON XDS3102A & \SI{100}{\mega\hertz}, rise $\le\SI{3.5}{\nano\second}$, 12 bit, input \SI{1}{\mega\ohm}$\parallel$\SI{15}{\pico\farad} (no built-in \SI{50}{\ohm}) & \cite{owon2023xds3000} & \ref{ch:G1}\\
+PT-1000 linear (chord) formula error & \SI{+0.35}{\kelvin} at \SI{60}{\celsius}; two-wire leads add \SI{+0.26}{\kelvin} per ohm (own) & \cite{tisbaa275rtd} & \ref{ch:R5}, \ref{ch:B2}\\
+Probe throughput & $\eta=\num{0.98(1)}$ (re-analysis \num{0.983(3)}); needles on one pad at most \SI{1.8}{\ohm} in series & lab; own & \ref{ch:G2b}, \ref{ch:X2}\\
+Test resistor (nominal \SI{4.7}{\kilo\ohm}) & DC \SI{5.17(1)}{\kilo\ohm}; multimeter \SI{5.20(5)}{\kilo\ohm}; pulsed \SI{5.04(6)}{\kilo\ohm} & lab & \ref{ch:G1}, \ref{ch:G2b}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Our measurement: DC switching of R5C5}}\\
+Devices that switched below \SI{4}{\volt} & 1 of 5 (R5C5, \SI{52}{\kilo\ohm}); the others 83--\SI{91}{\kilo\ohm}, which received at most \SI{0.20}{\milli\watt} (0.173--\SI{0.198}{\milli\watt}) at \SI{4}{\volt} drive, 67--\SI{76}{\percent} of R5C5's set power & lab; own & \ref{ch:B5}, \ref{ch:B2}\\
+Set voltage & \SI{2.79(9)}{\volt} (mean, s.d.); loops 2.90, 2.80, 2.78, \SI{2.67}{\volt}: a monotonic fall of \SI{8}{\percent}; four values cannot separate drift from scatter (rank test $p=0.08$), but the intrinsic spread of the group's devices is about \SI{1}{\percent} \cite{schmid2026voltage} & lab; own & \ref{ch:G2a}, \ref{ch:E3}, \ref{ch:X2}\\
+Reset voltage & \SI{0.29(3)}{\volt} (mean, s.d.); better \SI{0.30}{\volt}: three loops within \SI{5}{\milli\volt}, one at \SI{0.25}{\volt} (reset at \SI{0.96}{\milli\ampere}) & lab; own & \ref{ch:G2a}, \ref{ch:X2}\\
+Current and power at the set & \SI{0.09}{\milli\ampere}; $P_\mathrm{set}=\SI{258(18)}{\micro\watt}$ (four loops; \SI{0.27}{\milli\watt} = first loop) & lab; own & \ref{ch:G2a}\\
+HRS resistance & \SI{52}{\kilo\ohm} at low bias, \SI{31}{\kilo\ohm} just before the set & lab & \ref{ch:G2a}\\
+LRS & bias plateau \SI{230.6(12)}{\milli\volt} for $I>\SI{1.2}{\milli\ampere}$, $\mathrm{d}V/\mathrm{d}I=\SI{-2.4(7)}{\ohm}$; $\RLRS=$ 0.13--\SI{0.45}{\kilo\ohm} & lab; own & \ref{ch:G2a}\\
+Reset point & \SI{0.671}{\milli\ampere}, \SI{0.300}{\volt}; holding power \SI{201(1)}{\micro\watt}; $P_\mathrm{reset}/P_\mathrm{set}=0.78$ & own & \ref{ch:G2a}\\
+Effective temperature at the last point before the set & \SI{44.3(8)}{\celsius} (mean, if the $R(T)$ curve of 12 Nov applies unscaled), i.e.\ \SI{16}{\kelvin} below \TIMT; 16--\SI{23}{\kelvin} below in any reading & own & \ref{ch:G2a}\\
+Thermal resistance, mean over the HRS path & \SI{60(6)}{\kelvin\per\milli\watt}, ambient intercept \SI{25.9(5)}{\celsius} (all definitions: group ``Thermal resistance'' below) & own & \ref{ch:G2a}, \ref{ch:B8}\\
+Thermal resistance a thermal set needs, $(\TIMT-T_\mathrm{amb})/P_\mathrm{set}$ & \SI{135(9)}{\kelvin\per\milli\watt} (per loop, measured ambient); 129--\SI{144}{\kelvin\per\milli\watt} with an assumed $T_0$ & own & \ref{ch:G2a}, \ref{ch:B8}\\
+Field-law characteristic voltage & $V_c>\SI{15}{\volt}$ (fit-free) for R5C5; P\'osa device 7.9--\SI{9.6}{\volt} at 30--\SI{50}{\celsius} (fig.) & own; \cite{posa2023interplay} & \ref{ch:G2a}\\
+Temperature coefficient of \Vset & predicted \SI{-2.2}{\percent\per\kelvin} ($\approx\SI{-60(10)}{\milli\volt\per\kelvin}$); P\'osa device \SI{-2.0}{\percent\per\kelvin} (fig.) & own; \cite{posa2023interplay} & \ref{ch:G2a}\\
+Minimum \RS{} for oscillation & $(\Vset-\Vreset)/(I_\mathrm{reset}-I_\mathrm{set})=\SI{4.3}{\kilo\ohm}$ & own & \ref{ch:C1}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Our measurement: $R(T)$ of R5C5}}\\
+Resistance change & \SI{54}{\kilo\ohm} (room temperature) to \SI{60}{\ohm}, most within \SI{4}{\celsius} & lab & \ref{ch:B2}\\
+Transition temperature (\SI{1}{\kilo\ohm} crossing) & \SI{60.7}{\celsius} heating, \SI{58.1}{\celsius} cooling as read; \SI{60.4(21)}{} and \SI{57.7(21)}{\celsius} after the \SI{-0.35}{\kelvin} PT-1000 correction (quote \SI{61(1)}{} / \SI{58(1)}{\celsius} and add about \SI{2}{\kelvin} for the absolute scale); hysteresis 2.6--\SI{2.7}{\kelvin}; midpoint \SI{59.4}{\celsius} & lab; own & \ref{ch:G1}, \ref{ch:B2}, \ref{ch:X2}\\
+Ramp rate & \SI{5.3}{\kelvin\per\minute} heating, \SI{4.8}{\kelvin\per\minute} cooling (fit 35--\SI{60}{\celsius}); \SI{5.06}{} and \SI{4.68}{\kelvin\per\minute} near the transition & own & \ref{ch:G1}, \ref{ch:W3}\\
+Insulating branch & \SI{41.8}{\kilo\ohm} at \SI{33}{\celsius}, \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius} & lab & \ref{ch:B1}\\
+Activation energy, insulating branch & \SI{243(6)}{\milli\electronvolt} (heating, 28--\SI{42}{\celsius}); 0.25--\SI{0.26}{\electronvolt} for wider windows; \SI{0.29}{\electronvolt} from the two points above & own & \ref{ch:G2a}, \ref{ch:B1}\\
+$\mathrm{d}\ln R/\mathrm{d}T$ of the HRS & \SI{-3.2}{\percent\per\kelvin} at \SI{25}{\celsius} (\SI{-3.4}{\percent\per\kelvin} from the two points) & own & \ref{ch:G2a}, \ref{ch:D1}\\
+Room-temperature resistance after the thermal cycle & $+\SI{32}{\percent}$ (54.3 to \SI{71.5}{\kilo\ohm}); details in the group ``$R(T)$ loop'' below & lab & \ref{ch:B5}, \ref{ch:W3}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Our measurement: pulses}}\\
+R5C5 under a \SI{333}{\nano\second} pulse & \SI{4.5}{\volt} entered, \SI{9.0(1)}{\volt} on the device (bounds 5.1--\SI{10.1}{\volt}), \SI{0.164}{\milli\ampere}, \SI{1.5}{\milli\watt} with $R$ during the pulse (\SI{1.6}{\milli\watt} with the pre-pulse \SI{51}{\kilo\ohm}, lab): no set; $R$ \SI{62.1(15)}{}$\to$\SI{54.5(8)}{\kilo\ohm}, \SI{12(3)}{\percent} below the low-voltage value of the same hour (raw: 12--\SI{20}{\percent}) & own & \ref{ch:G2b}, \ref{ch:G1}\\
+Edge transient of the chip & about \SI{1}{\milli\volt} per volt of step, decaying in 25--\SI{35}{\nano\second}; biases reads within \SI{150}{\nano\second} of an edge; absent on the SMD resistor, so it belongs to the chip & own & \ref{ch:G2b}\\
+Device 2p2, set & \SI{5}{\volt} entered, \SI{10.1}{\volt} on the device, \SI{3.8}{\milli\watt}; incubation \SI{78(3)}{\nano\second} from the pulse start (\SI{35(6)}{\nano\second} on the flat top; delay 30--\SI{60}{\nano\second} by edge definition); first halving of $R$ within one \SI{10}{\nano\second} sample; \SI{223(13)}{\pico\joule} before the set with the parasitic current removed, about \SI{310}{\pico\joule} raw & own & \ref{ch:G2b}, \ref{ch:X2}\\
+Device 2p2, no set & \SI{8.0}{\volt}, \SI{2.4}{\milli\watt}, \SI{304}{\pico\joule} delivered (\SI{323}{\pico\joule} raw): energy alone is not the criterion; power or voltage is & own & \ref{ch:G2b}\\
+Device 2p2, relaxation & $t_{50}=\SI{0.12(3)}{\micro\second}$ (s.d.\ over eight levels; mean \SI{0.12(1)}{\micro\second}) up to \SI{0.95}{\volt} readout, \SI{1.05}{\micro\second} at \SI{2.0}{\volt} (single shot, about \SI{1.0(2)}{\micro\second}); assumed law $1/t_{50}=(1-V_r^2/V_h^2)/t_0$ gives $t_0=\SI{100(10)}{\nano\second}$, $V_h=\SI{2.12}{\volt}$ entered, but a law without a holding level fits almost as well: $V_h$ is not established & lab; own & \ref{ch:G2b}, \ref{ch:X2}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Our oscillator (not measured; models of R5C5)}}\\
+Frequency, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$ & about 55--\SI{60}{\kilo\hertz} (single models 53--\SI{62}{\kilo\hertz}; consolidated \SI{58}{\kilo\hertz}, see the Task-5 group); \SIrange{45}{70}{\kilo\hertz} over the \Vset{} drift, the low end model-dependent (with \Vset{} = \SI{2.90}{\volt} possibly no oscillation); \SI{89}{\kilo\hertz} if the HRS current is neglected; \SI{100}{\kilo\hertz} needs $V_0\approx\SI{5}{\volt}$ & own & \ref{ch:C1}, \ref{ch:G3a}, \ref{ch:G3b}, \ref{ch:G3c}\\
+Oscillation window at \SI{10}{\kilo\ohm} & $V_0\approx$ 3.6--\SI{3.75}{\volt} to about \SI{7}{\volt} & own & \ref{ch:G3a}\\
+Energy per cycle & \SI{3.85}{\nano\joule} in the capacitor (lower bound); about \SI{6.4}{\nano\joule} in the device and about 14--\SI{15}{\nano\joule} from the supply (model; settled list) & own & \ref{ch:F2}, \ref{ch:G3a}, \ref{ch:C1}\\
+Neuron firing window & rheobase \SI{92(4)}{\micro\ampere}; LRS latch-up above \SI{0.67}{\milli\ampere} & own & \ref{ch:G3c}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Task 5 on the bench, as the manual prescribes it (model of R5C5)}}\\
+Consolidated frequency, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$ (EMF) & \SI{58}{\kilo\hertz} (mean of seven leak-including models, s.d.\ \SI{3.9}{\kilo\hertz}); range \SIrange{45}{70}{\kilo\hertz} over the \Vset{} drift; dominant term \Vset: $\mathrm{d}\ln T/\mathrm{d}\ln\Vset=3.3$; \SI{100}{\kilo\hertz} needs $V_0\approx\SI{5}{\volt}$; outside the range: \SI{27}{\kilo\hertz} if the device needed \SI{10}{\micro\second} to cool, no oscillation below \SI{4.5}{\volt} if the set were a thermal runaway & own (model) & \ref{ch:C1}\\
+What to enter for $V_0=\SI{4}{\volt}$ & \SI{2.0}{\volt}: the program refers amplitudes to \SI{50}{\ohm} (\texttt{awg\_load\_ohm=50}; \SI{5.0}{\volt} entered read \SI{5.05}{\volt} on CH2), so the EMF is $2V_\mathrm{e}$; window $E=$ 3.7--\SI{7.0}{\volt}, i.e.\ 1.85--\SI{3.5}{\volt} entered; entering \SI{4}{\volt} latches the LRS ($I_\mathrm{hold}=\SI{0.67}{\milli\ampere}$) or gives about \SI{190}{\kilo\hertz} ($I_\mathrm{hold}=\SI{0.96}{\milli\ampere}$); safer start 2.25--\SI{2.5}{\volt} entered (72--\SI{95}{\kilo\hertz}) & own; \cite{pollner2026vo} & \ref{ch:W1}, \ref{ch:C1}\\
+Spike spacing & \SI{18.6}{\micro\second} (\SI{54}{\kilo\hertz} with an assumed \SI{0.1}{\nano\farad} cable; \SI{59}{\kilo\hertz} without); 40--\SI{64}{\kilo\hertz} over the \Vset{} drift (2.90--\SI{2.67}{\volt}); first spike \SI{18.9}{\micro\second} after the burst edge & own (model) & \ref{ch:W1}\\
+CH1 trace on the \SI{50}{\ohm} shunt & spikes 0.4--\SI{0.9}{\volt} (8--\SI{18}{\milli\ampere}, depending on the unmeasured LRS at mA currents), FWHM 110--\SI{280}{\nano\second}, time in the LRS \SI{0.62}{\micro\second}; between spikes the HRS leak, 0.3--\SI{4.4}{\milli\volt} (up to \SI{87}{\micro\ampere}); spike height uncertain by $2\times$ & own (model) & \ref{ch:W1}, \ref{ch:C1}\\
+Charge and energy per spike & $Q\approx\SI{2.9}{\nano\coulomb}$ (model; $C_\mathrm{tot}(\Vset-\Vreset)=\SI{1.1}{\nano\farad}\times\SI{2.47}{\volt}=\SI{2.7}{\nano\coulomb}$); \SI{3.9}{\nano\joule} swung in $C$; in the bench model with the shunt \SI{3.1}{\nano\joule} into the device and \SI{1.3}{\nano\joule} into the shunt, \SI{15}{\nano\joule} per period from the generator (\SI{0.8}{\milli\watt}); without the shunt about \SI{6}{\nano\joule} in the device and 14--\SI{15}{\nano\joule} from the supply (settled list). Say which one is meant & own (model) & \ref{ch:W1}, \ref{ch:G3a}\\
+Burst length & 16\,k points per arbitrary waveform \cite{siglent2017sdg1000x}: at \SI{30}{\mega\sample\per\second} at most \SI{546}{\micro\second}, about 29 periods; the group runs about 50 periods per measurement \cite{pollner2026vo}; saved scope records so far 760 points & \cite{siglent2017sdg1000x,pollner2026vo}; own & \ref{ch:W1}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Uncertainty budgets: what each of our results should carry}}\\
+SMD resistor, DC & \SI{5.17(3)}{\kilo\ohm} (report $\pm0.01$); dominant: AI0/AI1 gain mismatch ($\le\SI{23}{\ohm}$, bound) and the \RS{} reading (\SI{12}{\ohm}); a common gain cancels. Quote $\pm0.03$ & own & \ref{ch:X2}\\
+SMD resistor, pulsed & \SI{5.04(9)}{\kilo\ohm} (report $\pm0.06$); dominant: CH1 gain on two ranges (\SI{63}{\ohm}), then $\eta$ (\SI{52}{\ohm}); DC minus pulsed $=1.4\sigma$ (report $2\sigma$); still \SI{7(2)}{\percent} above the \SI{1}{\percent} part's \SI{4.70}{\kilo\ohm}. Quote $\pm0.09$ & own & \ref{ch:X2}, \ref{ch:G1}\\
+\Vset{} (R5C5) & \SI{2.79}{\volt}, s.d.\ \SI{0.09}{\volt} (standard error \SI{0.05}{\volt}; 95\,\% interval of the mean $\pm\SI{0.15}{\volt}$); quote the s.d., because the loops may drift; trend $-69\pm11$\,mV/loop but rank test $p=0.08$: suggestive, not established & own & \ref{ch:X2}\\
+\TIMT{} & \SI{60.4(21)}{\celsius} heating, \SI{57.7(21)}{\celsius} cooling (report $\pm\SI{1}{\celsius}$); dominant: myDAQ DMM accuracy, $\pm\SI{3.35}{\kelvin}$ bound, $u=\SI{1.94}{\kelvin}$. X2 quotes \SI{60(2)}{\celsius}; the settled wording is \SI{61(1)}{} / \SI{58(1)}{\celsius} (reproducibility) plus about \SI{2}{\kelvin} on the absolute scale: use that. Below bulk (\SI{340}{\kelvin}) \SI{6.5(21)}{\kelvin}, still about \SI{1}{\kelvin} below in the worst case (\SI{65.7}{\celsius}); give differences in kelvin & own; \cite{ni2019mydaq,tisbaa275rtd} & \ref{ch:X2}\\
+Hysteresis; on/off ratio & \SI{2.7(4)}{\kelvin} plus any lag; $\approx900$ ($\ge800$, two-wire lower bound) & own & \ref{ch:X2}\\
+$t_{50}$ of 2p2 & \SI{0.12(3)}{\micro\second} at 0.60--\SI{0.95}{\volt} (report and settled list: the spread over eight readout levels, one shot each); uncertainty of the mean \SI{0.01}{\micro\second} (standard error plus the definition of $t=0$); the \SI{50}{\nano\second} average moves it by $\le\SI{5}{\nano\second}$. Quote \SI{0.12(3)}{\micro\second} and say it is the spread. At \SI{2.0}{\volt} \SI{1.05}{\micro\second}, one shot, about \SI{1.0(2)}{\micro\second} & own & \ref{ch:X2}\\
+Set of 2p2 & delay 30--\SI{60}{\nano\second} (by edge definition); ``set within \SI{10}{\nano\second}'' covers only the first halving of $R$ (21.8$\to$\SI{10.7}{\kilo\ohm}); the fall to \SI{5.9}{\kilo\ohm} takes another \SI{50}{\nano\second} & own & \ref{ch:X2}\\
+Voltage on R5C5 in its \SI{4.5}{\volt}-entered pulse & \SI{9.0(1)}{\volt} (generator scaling, \SI{9.05(9)}{\volt}); CH1 consistency \SI{9.0(5)}{\volt}, CH1 upper bound \SI{10.2}{\volt}; hard limits 5.1--\SI{10.1}{\volt} (CH2 clipped at \SI{2.56}{\volt} on \SI{500}{\milli\volt}/div; generator maximum); G2b's \SI{9.01}{\volt} agrees within \SI{1}{\percent} & own & \ref{ch:G1}, \ref{ch:G2b}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Thermal resistance of R5C5, by definition}}\\
+Mean heating of the current path & \SI{60(6)}{\kelvin\per\milli\watt} (device as its own thermometer); about \SI{53}{} and \SI{56}{\kelvin\per\milli\watt} in other chapters & own & \ref{ch:B8}, \ref{ch:G2a}\\
+Model fits & \SI{83}{\kelvin\per\milli\watt} (78--91, uniform model) and \SI{184}{\kelvin\per\milli\watt} (LRS, assumed $T_0=\SI{22}{\celsius}$): fit parameters, not measurements & own & \ref{ch:B8}, \ref{ch:G3a}\\
+Hot-spot value a thermal set needs & about 130--\SI{144}{\kelvin\per\milli\watt}, depending on the assumed room temperature (\SI{135(9)}{\kelvin\per\milli\watt} per loop with the measured ambient): a hot spot about 1.9 times hotter than the mean, inferred, not imaged; two-temperature fit \SI{157}{\kelvin\per\milli\watt} & own & \ref{ch:B8}, \ref{ch:G2a}\\
+LRS filament & $\Delta T/P$ \SI{160}{\kelvin\per\milli\watt} at the reset, \SI{80}{\kelvin\per\milli\watt} at the top of the sweep (hot spot assumed at the cooling \TIMT; 185/146 with a \SI{60}{\ohm} lead) & own & \ref{ch:W2}\\
+Reset as a check & reset at 0.19--\SI{0.20}{\milli\watt}, close to the hot-spot holding power \SI{0.24}{\milli\watt}, not the mean-value \SI{0.54}{\milli\watt} & own & \ref{ch:B8}\\
+Size and time of the heated region & hot core 0.3--\SI{1.2}{\micro\metre}, warm path 0.8--\SI{2.7}{\micro\metre} (Chapter~\ref{ch:B8}); the thermal time of R5C5 was not measured: 0.03--\SI{7}{\micro\second} over plausible $\kappa$ from the size alone, while the pulse response says the DC heat path is slower than about 5 to \SI{12}{\micro\second} (inference). The \SI{0.12}{\micro\second} relaxation belongs to device 2p2 & own & \ref{ch:B8}, \ref{ch:G2b}\\
+Pulsed against DC heat path & self-heating within \SI{333}{\nano\second} about 20 times weaker than in DC: DC heat path $\tau>\SI{5}{\micro\second}$ (single-time-constant assumption); the only pulsed threshold measured on this chip (2p2): no set at 2.3--\SI{2.9}{\milli\watt}, set at 3.8--\SI{4.5}{\milli\watt}; R5C5 got 1.5--\SI{1.6}{\milli\watt}, below it & own & \ref{ch:G2b}, \ref{ch:B4}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Holding voltage and filament of the LRS}}\\
+Holding voltage & \SI{230.6(12)}{\milli\volt} (s.d., $n=223$) for $I>\SI{1.2}{\milli\ampere}$, while \RLRS{} falls 452$\to$\SI{133}{\ohm} (factor 3.4) and the power rises 201$\to$\SI{400}{\micro\watt} & own & \ref{ch:W2}, \ref{ch:G2a}\\
+Holding current and power & reset at \SI{0.671}{\milli\ampere}, \SI{201}{\micro\watt} (three loops; one at \SI{0.96}{\milli\ampere}); sets the upper oscillator edge: $\SI{3.72}{\volt}<V_0<\SI{7.01}{\volt}$ at \SI{10}{\kilo\ohm}, none at \SI{2.17}{\kilo\ohm}, window opens at $\RS>\SI{4.30}{\kilo\ohm}$ & own & \ref{ch:W2}\\
+LRS current & set by the circuit, $(V_\mathrm{drive}-V_h)/\RS$: \SI{1.32}{\milli\ampere} after the set, \SI{1.74}{\milli\ampere} at \SI{4}{\volt} drive (by construction, not an independent test) & own & \ref{ch:W2}\\
+Inferred filament parameters & $\kappa\rho=\SI{2.07e-4}{\volt\squared\per\kelvin}$ (lead 0; \num{1.39e-4} with \SI{30}{\ohm}, \num{0.84e-4} with \SI{60}{\ohm}); $\rho_\mathrm{eff}=\SI{5.6e-3}{\ohm\centi\metre}$, an effective parameter: a film resistivity read from \cite{kumar2013local} predicts only 0.06--\SI{0.10}{\volt}; metallic channel \SI{13}{\percent} of the full metallic cross-section (\SI{56.8}{\ohm} device) at the reset, \SI{43}{\percent} at \SI{1.74}{\milli\ampere}, growing linearly with $I$ (no lead); strip width \SI{76}{} to \SI{255}{\nano\metre} (upper bounds) & own & \ref{ch:W2}\\
+Reset is not a tangency & load-line tangency model 0.17--\SI{0.27}{\milli\ampere} against \SI{0.67}{\milli\ampere} measured; Karpov's $R_L/2$ holding point predicts \SI{1.09}{\kilo\ohm} against \SI{447}{\ohm} & own; \cite{karpov2011thermodynamics} & \ref{ch:W2}\\
+Literature & group's 30\,nm gap: LRS bias 0.2--\SI{0.3}{\volt} up to \SI{3}{\milli\ampere} (Fig.~1e, fig.) \cite{schmid2024picosecond}; \SI{16}{\micro\metre} \VO{} device: imaged hot region (wider than the \SI{8}{\micro\metre} electrodes, so a filament with heat spread) 0 to about \SI{22}{\micro\metre} between about 6 and \SI{25}{\milli\ampere} (Fig.~2b, fig.) \cite{kumar2013local}; hot channel about \SI{3}{\micro\metre} in a \SI{10}{\micro\metre} device \cite{brown2023electrothermal} & see cell & \ref{ch:W2}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{$R(T)$ loop: width, lag, the change after one cycle}}\\
+Loop width of R5C5 & 2.6, 2.7, \SI{3.2}{\kelvin} at \SI{10}{\kilo\ohm}, \SI{1}{\kilo\ohm}, \SI{300}{\ohm}; ramp turned at \SI{63.6}{\celsius}, so probably a slightly minor loop & own & \ref{ch:W3}\\
+Against the group's device & \SI{7.2}{\kelvin} stated (Fig.~1e), \SI{7.5}{\kelvin} digitised at \SI{1}{\kilo\ohm} (66.5/\SI{59.0}{\celsius}); cooling branches agree within \SI{0.9}{\kelvin}, our heating branch is \SI{5.7}{\kelvin} lower & own; \cite{posa2023interplay} & \ref{ch:W3}\\
+Sensor lag & a sensor lagging the chip narrows the loop, by \SI{0.162}{\kelvin} per second of lag (about 0.17 in the settled list) and hardly moves its centre; 28--\SI{30}{\second} of sensor lag would be needed to narrow 7.2--7.5 to \SI{2.7}{\kelvin}; resistance minimum \SI{7(1)}{\second} after the sensor maximum (a weak test); stage response to the Peltier drive about \SI{64}{\second} & own & \ref{ch:W3}\\
+After one thermal cycle & insulating branch a constant factor 1.41--1.53 more resistive at 34--\SI{50}{\celsius} (the rise scales with the film resistance: film path rather than an added contact resistance); $+\SI{32}{\percent}$ at rest (54.3$\to$\SI{71.5}{\kilo\ohm}); pulsed readings of 60--\SI{67}{\kilo\ohm} 70--\SI{80}{\minute} later suggest about half of the rise was still there (likely, not proven). Cause not identified & own & \ref{ch:W3}, \ref{ch:B5}\\
+Literature on loop width & metallic domains persist to \SI{321.6}{\kelvin}, about \SI{20}{\kelvin} below the transition (FORC) \cite{ramirez2009first}; air-oxidised film (\SI{20}{\nano\metre} grains) \SI{16}{\kelvin}, PLD film (\SI{40}{\nano\metre}) \SI{9}{\kelvin} \cite{paul2026multi}; defect-rich film \SI{4}{\celsius} \cite{kepic2026controlled}; avalanche exponent \num{2.45(10)} \cite{sharoni2008multiple}; ramp-reversal memory up to \SI{15}{\percent} \cite{vardi2017rampreversal} & see cell & \ref{ch:W3}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Low-frequency noise}}\\
+Group's figure of merit & $\Delta I/I$ integrated over 100\,Hz--\SI{50}{\kilo\hertz}, zero-bias background subtracted; HRS of \VO{} nanogaps about \num{1e-4} (\num{2e-4} and \num{4e-5} in two devices), independent of base temperature & \cite{schmid2026voltage} & \ref{ch:W4}\\
+Noise rise before switching & HRS: $\Delta I/I$ rises by 3.24 times its zero-bias value (factor about 4, Fig.~1d; about 6 in Fig.~2, almost 10 at the lowest base temperature) while $R$ changes by 0.37; LRS: 25 (R change 14) (p.~2); precursor \num{8e-4} / \num{1e-3} near \Vset{} / \Vreset{} & \cite{schmid2026voltage} & \ref{ch:W4}, \ref{ch:X1}\\
+Intrinsic threshold spread & \Vset{} \SI{1}{\percent}, \Vreset{} \SI{2}{\percent} (main text p.~7); \SI{0.7}{} / \SI{1.6}{\percent} over 80 cycles (ESI) & \cite{schmid2026voltage} & \ref{ch:X1}, \ref{ch:W4}\\
+Other systems & \VO{} film across the MIT: $S_R/R^2\propto R^{\mp2.6}$; Hooge parameter \num{1.3e-4} (semiconducting), \num{3.8e-2} (metallic) \cite{topalian2015resistance}; \ce{NbO2}: $S_I/I^2$ rises about 4 orders at the first NDR (telegraph noise) \cite{kumar2025noise}; widening the band by seven decades raises the noise ratio by $<3\times$ \cite{santa2019universal} & see cell & \ref{ch:W4}\\
+What our set-up resolves & myDAQ floor \SI{195}{\micro\volt} r.m.s.\ on \RS{} (145--\SI{240}{\micro\volt}): relative resolution \num{1.7e-2} at \SI{0.3}{\volt}, 1.0--\num{1.3e-3} near \Vset; about 170 times too coarse for \num{1e-4}, 1.3--5 times above the precursor & own & \ref{ch:W4}\\
+One two-level event & loop 1: HRS 45.3$\to$\SI{33.2}{\kilo\ohm} at \SI{1.87}{\volt}, back to \SI{39.8}{\kilo\ohm} after \SI{2.2}{\second} (single event; a contact event not excluded) & own & \ref{ch:W4}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{\VO{}: material constants}}\\
+Bulk transition temperature & \SI{340}{\kelvin} (\SI{67}{\celsius}) \cite{pouget2021basic}; equilibrium of a single crystal (M1--M2--R triple point) \SI{65.0(1)}{\celsius} \cite{park2013measurement}; ``\SI{68}{\celsius}'' in the manual & \cite{pouget2021basic,park2013measurement} & \ref{ch:B1}, \ref{ch:B2}\\
+V--V distances & R: \SI{2.85}{\angstrom} uniform; M1: pairs \SI{2.62}{\angstrom}, \SI{3.18}{\angstrom} between & \cite{pouget2021basic} & \ref{ch:B1}\\
+Gap of the M1 phase & about \SIrange{0.6}{0.7}{\electronvolt} (charge gap); films: optical gap \SI{0.5}{\electronvolt} & \cite{pouget2021basic,koethe2006transfer,qazilbash2007mott} & \ref{ch:B1}, \ref{ch:F4}\\
+Correlation parameters in DMFT & $U=\SI{4}{\electronvolt}$, $J=\SI{0.68}{\electronvolt}$ & \cite{biermann2005dynamical,weber2012vanadium} & \ref{ch:F4}\\
+Mott critical density & $n_c\approx\SI{3e18}{\per\centi\metre\cubed}$ & \cite{pergament2016vanadium} & \ref{ch:F4}\\
+Latent heat; entropy & \SI{5.0(8)}{\kilo\joule\per\mole}; \SI{1.5}{}\,\kB{} per formula unit & \cite{liu2018recent,pouget2021basic} & \ref{ch:B1}\\
+Volumetric heat capacity & \SI{3.0}{\mega\joule\per\cubic\metre\per\kelvin} (\SI{3.6}{} used by Sood et al.) & \cite{schmid2026voltage,sood2021universal} & \ref{ch:B8}\\
+Thermal conductivity & crystal, insulating \SI{5.8}{\watt\per\metre\per\kelvin}; substrates \ce{SiO2} $\approx1$, Si $\approx100$, \ce{Al2O3} $\approx25$ & \cite{lee2017anomalously,rocco2022exponential} & \ref{ch:B8}\\
+Thin-film activation energy & \SI{256(4)}{\milli\electronvolt} & \cite{peterseim2016optical} & \ref{ch:B1}\\
+Percolation in a film & metallic puddles from \SI{342.4}{\kelvin}, fully metallic at \SI{360}{\kelvin} & \cite{qazilbash2007mott} & \ref{ch:B1}\\
+Resistance ratio & 3--5 orders in single-crystalline films & \cite{shao2018recent} & \ref{ch:B1}\\
+Uniaxial stress coefficient & about \SI{12}{\kelvin\per\giga\pascal} along $c$ & \cite{cao2009strain} & \ref{ch:B2}\\
+Epitaxial strain & \TIMT{} \SI{300}{\kelvin} on \ce{TiO2}(001), \SI{369}{\kelvin} on (110) & \cite{muraoka2002metal} & \ref{ch:B2}\\
+W doping & about $-18$ to \SI{-26}{\celsius} per at.\% & \cite{shao2018recent} & \ref{ch:B2}\\
+Oxidised-V films of the group & $T_c=\SI{49(7)}{\celsius}$ (abstract); one sample 55--\SI{57}{\celsius} heating, 43--\SI{45}{\celsius} cooling; ratio 44--68 & \cite{posa2021rational} & \ref{ch:B2}, \ref{ch:B5}\\
+Granular flash-annealed \VO{} & \TIMT{} about \SI{58}{\celsius} & \cite{maher2024highly} & \ref{ch:C5}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Devices of the group (P\'osa 2023, Schmid 2024)}}\\
+Stack & 30--\SI{50}{\nano\metre} \VO{} on \SI{180(10)}{\nano\metre} \ce{V2O5}; Au/Ti electrodes; gap about \SI{30}{\nano\metre} & \cite{posa2023interplay,schmid2024picosecond} & \ref{ch:B5}, \ref{ch:G1}\\
+$R(T)$ & $T_c=\SI{66.22}{\celsius}$ heating, \SI{7.2}{\kelvin} lower on cooling; ratio $>600$; $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$ & \cite{posa2023interplay} & \ref{ch:B6}\\
+DC set & \SI{1.71}{\volt}, about \SI{40}{\micro\ampere} (nearly independent of $T_0$), \SI{65}{} to \SI{68}{\micro\watt} at \SI{30}{\celsius}; $P_\mathrm{set}$ extrapolates to zero near \SI{80}{\celsius} & \cite{posa2023interplay} & \ref{ch:B3}\\
+Field before the set & $>\SI{0.5}{\mega\volt\per\centi\metre}$; low-bias exponent $\alpha=$ 0.9--1.07 & \cite{posa2023interplay} & \ref{ch:B3}\\
+Sapphire devices, DC & $\Vset\approx\SI{550}{\milli\volt}$, $\Vreset\approx\SI{250}{\milli\volt}$, $\RHRS\approx\SI{30}{\kilo\ohm}$, $\RS=$ 0.3--\SI{1}{\kilo\ohm} & \cite{schmid2024picosecond} & \ref{ch:G1}\\
+Endurance; cycle-to-cycle spread & $10^4$--$10^5$ cycles \cite{posa2023interplay}; \Vset{} \SI{1}{\percent}, \Vreset{} \SI{2}{\percent} \cite{schmid2026voltage} & \cite{posa2023interplay,schmid2026voltage} & \ref{ch:B5}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{The group's device papers, figure by figure (P\'osa 2021, 2023; Schmid 2024, 2026)}}\\
+Film recipe (P\'osa 2021) & \SI{104}{\nano\metre} V oxidised in air at \SI{400}{\celsius}, window 3.0--\SI{3.5}{\hour}; contrast $R_{30}/R_{100}=$ 44--68; $T_c=\SI{49(7)}{\celsius}$ (abstract); \SI{56}{} / \SI{43}{\celsius} by the minimum of $\mathrm{d}\log R/\mathrm{d}T$, hysteresis 10--\SI{13}{\celsius} (p.~3, Fig.~1a) & \cite{posa2021rational} & \ref{ch:X1}\\
+Nanogap device (P\'osa 2023) & Ti 10 / Au \SI{50}{\nano\metre} on 30--\SI{50}{\nano\metre} \VO{} over \SI{180(10)}{\nano\metre} \ce{V2O5} on \SI{1}{\micro\metre} \ce{SiO2}/Si; gap about \SI{30}{\nano\metre} (Methods); $P_\mathrm{set}\approx\SI{66}{\micro\watt}$ (Fig.~2, fig.), zero near \SI{80}{\celsius} (p.~D, Fig.~2d); $d_\mathrm{eff}=\SI{99.5}{\nano\metre}$, three times the gap (pp.~E, G) & \cite{posa2023interplay} & \ref{ch:X1}\\
+\Vset{} against gap (P\'osa 2023) & about 1.7--\SI{3.5}{\volt} at 20--\SI{40}{\nano\metre}, 4.5--\SI{4.8}{\volt} at 70--\SI{75}{\nano\metre} (Fig.~6a, fig.): our \SI{2.79}{\volt} lies in the band of the 20--\SI{40}{\nano\metre} gaps (the manual gives about \SI{30}{\nano\metre}); on this plot the four devices that did not switch below \SI{4}{\volt} would have larger gaps, which nobody measured (inference) & \cite{posa2023interplay} & \ref{ch:X1}\\
+Fast device (Schmid 2024) & 40 nm \VO{} on \SI{180}{\nano\metre} \ce{V2O5} on sapphire; $C\approx\SI{2}{\femto\farad}$, about \SI{60}{\giga\hertz} (pp.~3--4); \SI{5}{\femto\joule} at ignition (Fig.~3e, p.~6); recovery within \SI{600}{\pico\second} (Fig.~5, p.~8) & \cite{schmid2024picosecond} & \ref{ch:X1}\\
+Pt device and noise (Schmid 2026) & Ti 10 / Pt \SI{50}{\nano\metre}, \SI{40}{\nano\metre} \VO{} on \SI{180}{\nano\metre} \ce{V2O5} (Methods); \Vset{} about \SI{1.2}{\volt}, \Vreset{} about \SI{0.2}{\volt} (drive); fitted $E_{g,\mathrm{HRS}}=\SI{460}{\milli\electronvolt}$, $E_c=\SI{1.5}{\mega\volt\per\centi\metre}$, $\kappa_\mathrm{HRS}=\SI{2.18}{\watt\per\metre\per\kelvin}$, $T_c=\SI{338}{\kelvin}$ (ESI Table~1); LRS readout linear at \SI{3}{\nano\second}, DC-like after \SI{2}{\micro\second} (Fig.~4) & \cite{schmid2026voltage} & \ref{ch:X1}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{The group's circuit papers (Pollner 2026, Moln\'ar 2026, T\"or\"ok 2026)}}\\
+Pollner oscillators & \SI{50}{\nano\metre} epitaxial PLD \VO{} on \ce{Al2O3}, Ti/Au electrodes, gap about \SI{30}{\nano\metre}; self-oscillation for $\RS>\SI{4.5}{\kilo\ohm}$ (p.~3); conventional circuit \SI{406}{\kilo\hertz} (Fig.~1c); record \SI{167}{\mega\hertz}, previous \VO{} record 9--\SI{11}{\mega\hertz} (Fig.~1d, pp.~2--3); \SI{103}{\mega\hertz} with \SI{1.2}{\nano\second} rise and \SI{3.4}{\nano\second} fall at $\RS=\SI{16}{\kilo\ohm}$ (Fig.~6, pp.~8--9) & \cite{pollner2026vo} & \ref{ch:X1b}\\
+Pollner statistics & $>50$ devices: about \SI{35}{\percent} with $\Vset<\SI{2.5}{\volt}$, of these about half above \SI{50}{\mega\hertz} and a fifth above \SI{100}{\mega\hertz}; $>\num{2e13}$ cycles, \SI{13}{\percent} frequency change over the life, $<\SI{3}{\percent}$ over $10^7$ cycles (p.~9) & \cite{pollner2026vo} & \ref{ch:X1b}\\
+Pollner simulation (Fig.~2a) & $\RS=\SI{22}{\kilo\ohm}$, $\RHRS=\SI{28}{\kilo\ohm}$, $\RLRS=\SI{180}{\ohm}$, $V_0=\SI{5}{\volt}$, $\Vset=\SI{2.4}{\volt}$, $\Vreset=\SI{0.45}{\volt}$ (p.~3), similar to R5C5 except the LRS voltage; the leak-including formula with $2V_0$ is consistent with its black curve within the reading precision of a log axis (about \SI{20}{\percent}): Chapter~\ref{ch:X1b}'s recomputation and inference, not a statement of the paper, which states the $2V_0$ only for its in-line circuit & \cite{pollner2026vo}; own & \ref{ch:X1b}\\
+Moln\'ar neuron & \ce{Ta2O5} detector plus \VO{} firing stage: $R_L=\SI{50}{\kilo\ohm}$, $R_{s,V}=\SI{1}{\kilo\ohm}$, $C=\SI{4.4}{\nano\farad}$, period about \SI{60}{\micro\second} (Fig.~5d, fig.); detection \SI{99}{\percent} alone, \SI{98}{\percent} with the \VO{} stage & \cite{molnar2026neural} & \ref{ch:X1b}\\
+T\"or\"ok cochlear encoder & $R=\SI{15}{\kilo\ohm}$, $C=\SI{611}{\nano\farad}$: \SI{467}{\hertz} at room temperature, \SI{481}{\hertz} at \SI{37}{\celsius}, $V_\mathrm{in}=\SI{3}{\volt}$ (Fig.~8, p.~5); 26--\SI{60}{\nano\metre} vibration $\to$ about 100--\SI{800}{\hertz} (Fig.~7d); about \SI{640}{\micro\watt} estimated for 16 channels (p.~6). Chapter~\ref{ch:X1b} finds that the published $R$, $C$, $V_\mathrm{in}$ do not close with the thresholds of the device in its Fig.~3d; the paper does not say which device was used, so this is an inference, not a finding to put to the authors & \cite{torok2026memristor} & \ref{ch:X1b}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Device speeds and energies}}\\
+Fastest \VO{} set & \SI{20}{\pico\second} pulses $<\SI{1.7}{\volt}$ incident (threshold about \SI{1}{\volt} incident, about \SI{2}{\volt} on the device); incubation $15<t_\mathrm{inc}<\SI{30}{\pico\second}$ (p.~8), about \SI{27}{\pico\second} at \SI{1.0}{\volt} falling to \SI{15}{\pico\second} at \SI{1.7}{\volt} (Fig.~3d) & \cite{schmid2024picosecond} & \ref{ch:B4}, \ref{ch:X1}\\
+Energy at set onset & about \SI{5}{\femto\joule} injected: \SI{4}{\femto\joule} capacitive, \SI{1}{\femto\joule} Joule heat & \cite{schmid2024picosecond} & \ref{ch:B4}\\
+Return to the HRS, fastest & within \SI{600}{\pico\second} (probed with \SI{20}{\pico\second}, \SI{0.2}{\volt} pulses) & \cite{schmid2024picosecond} & \ref{ch:B4}\\
+Device capacitance; bandwidth & about \SI{2}{\femto\farad}; about \SI{60}{\giga\hertz} effective & \cite{schmid2024picosecond} & \ref{ch:G1}\\
+Reset time with a readout offset & \SI{4.4}{}, \SI{9.6}{}, \SI{28.8}{\nano\second} and $\gg\SI{100}{\nano\second}$ (stuck on) at 0.31, 0.53, 0.59 and \SI{0.64}{\volt} left on the device; \SI{6.8}{\nano\second} after one pulse, \SI{16.6}{\nano\second} after ten (Fig.~5, p.~8) & \cite{pollner2026vo} & \ref{ch:B6}, \ref{ch:X1b}\\
+Insulator recovery of Mott nanodevices & 50--\SI{150}{\nano\second}; re-triggering possible for ms & \cite{delvalle2019subthreshold} & \ref{ch:B4}\\
+Thermal coupling of a \VO{} nanowire & about \SI{45}{\micro\watt\per\kelvin} & \cite{kalcheim2020non} & \ref{ch:B3}\\
+Local temperature jump at switching & up to \SI{45}{\kelvin} (IR: \SI{1}{\kelvin}, \SI{2}{\micro\metre}) & \cite{kumar2013local} & \ref{ch:B3}\\
+Lumped thermal time constants & \SI{0.24}{\micro\second} (neuristor fit) \cite{qiu2024reconfigurable}; \SI{0.223}{\micro\second} (TCAD) \cite{carapezzi2023how} & \cite{qiu2024reconfigurable,carapezzi2023how} & \ref{ch:B8}, \ref{ch:C1}\\
+\VO{}-only vs CNT--\VO{} spike & FWHM \SI{28.5}{\nano\second} + \SI{0.68}{\milli\second} transient, \SI{100}{\pico\joule}, \SI{0.3}{\kilo\hertz}; CNT: \SI{36.5}{\nano\second}, \SI{1.3}{\pico\joule}, about \SI{0.5}{\mega\hertz}; shortest CNT device (\SI{300}{\nano\metre}): \SI{14}{\nano\second}, \SI{93}{\femto\joule} into \SI{50}{\ohm} & \cite{bohaichuk2019fast} & \ref{ch:B4}, \ref{ch:C2}\\
+Device-to-device spread (crossbar) & CV 7--\SI{13}{\percent}; yield 98--\SI{100}{\percent} of 576; $>\num{2.66e7}$ cycles & \cite{yi2018biological} & \ref{ch:C2}, \ref{ch:B5}\\
+Cycle-to-cycle CV and grain size & \SI{0.21}{\percent} (\SI{32}{\nano\metre} grains) vs 1.75--\SI{1.91}{\percent} (\SI{210}{\nano\metre}) & \cite{bidoul2024tuning} & \ref{ch:B5}\\
+\NbO{} temperatures & threshold (NDR) about \SI{400}{\kelvin}; Mott IMT 1000--\SI{1100}{\kelvin} & \cite{kumar2017physical} & \ref{ch:B7}\\
+Ta/\ce{Ta2O5} non-volatile cell & set and reset with \SI{20}{\pico\second} pulses; $C_\mathrm{MEM}=\SI{3}{\femto\farad}$; method resolves $R\lesssim\SI{20}{\kilo\ohm}$ & \cite{csontos2023picosecond} & \ref{ch:D3}\\
+Conductance quantum & $G_0=2e^2/h=\SI{77.5}{\micro\siemens}=(\SI{12.9}{\kilo\ohm})^{-1}$ & \cite{li2015conductance} & \ref{ch:D3}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Oscillators and neurons}}\\
+Record \VO{} oscillator & \SI{167}{\mega\hertz} (previous \SI{9}{\mega\hertz} in Mian et al.'s title; ``9--\SI{11}{\mega\hertz}'' in Pollner's published text); needs $\RS>\SI{4.5}{\kilo\ohm}$ & \cite{pollner2026vo,mian2015self} & \ref{ch:B6}, \ref{ch:C1}\\
+Micrometre \VO{} oscillator (2010) & \SI{0.525}{\mega\hertz} & \cite{kim2010electrical} & \ref{ch:C1}\\
+Yi \VO{} neuron & 2 devices of $100\times100$\,\si{\nano\metre\squared}; 23 behaviours; thresholds 0.4--\SI{1.3}{\volt}; tonic ISI median \SI{29.3}{\micro\second} & \cite{yi2018biological} & \ref{ch:C2}\\
+Bio-competitive target & $<\SI{0.1}{\pico\joule}$ per spike and $<\SI{100}{\micro\metre\squared}$ & \cite{yi2018biological} & \ref{ch:C3}\\
+Monolithic 1T--1\VO{} neuron (preprint) & \SI{18}{\pico\joule} per spike (memristor energy), 40--\SI{410}{\kilo\hertz}, \SI{6}{\micro\metre\squared} & \cite{bersano2026monolithically} & \ref{ch:C2}\\
+Epitaxial \VO{} sensory neuron & \SI{2.9}{\nano\joule} per spike; 105--\SI{283}{\kilo\hertz} as pressure and light neurons (576--\SI{656}{\kilo\hertz} as a temperature neuron) & \cite{yuan2022calibratable} & \ref{ch:E2}\\
+\ce{NbO_x} neuron & \SI{38}{\pico\joule} per spike; $>10^{12}$ cycles & \cite{zhang2020artificial} & \ref{ch:B7}\\
+Best CMOS neuron (measured) & \SI{4}{\femto\joule} per spike, \SI{35}{\micro\metre\squared} & \cite{sourikopoulos20174} & \ref{ch:D5}\\
+Superconducting nanowire neuron & about \SI{10}{\atto\joule} (stated, not measured); ISI \SI{50.4}{\nano\second} at \SI{4.2}{\kelvin} & \cite{toomey2020superconducting} & \ref{ch:F2}\\
+Two coupled \VO{} oscillators & \SI{48.43}{} and \SI{37.27}{\kilo\hertz} lock at \SI{22.95}{\kilo\hertz} with $C_c=\SI{680}{\pico\farad}$ & \cite{shukla2014synchronized} & \ref{ch:C4}\\
+Maher \VO{} Ising machine & 9 oscillators, about \SI{2}{\kilo\hertz}, \SI{180}{\micro\watt} each, $\SI{11.5}{\milli\second}$ to solution, stable within 25 cycles; single-oscillator trace at \SI{220}{\kelvin} & \cite{maher2024cmos} & \ref{ch:C5}\\
+Maher projection & $>64$ nodes, about \SI{30}{\mega\hertz}, \SI{13}{\micro\watt} per oscillator & \cite{maher2024cmos} & \ref{ch:C5}\\
+Anti-phase coupling & $C_c\gtrsim\SI{1}{\percent}$ of the oscillator capacitance & \cite{maher2024cmos} & \ref{ch:C4}\\
+Max-Cut with 8 \VO{} oscillators & \SI{30}{\percent} success without, \SI{96}{\percent} with $>600$ anneal cycles; \num{1.3e7} solutions/s/W projected (100 nodes, sim.) & \cite{dutta2021ising} & \ref{ch:E1}, \ref{ch:F3}\\
+Parametron computers & logic at 10--\SI{30}{\kilo\hertz}; PC-1 with 4200 parametrons & \cite{ethw2024parametron} & \ref{ch:F6}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Brain and computing energy}}\\
+Brain power; neurons & about \SI{20}{\watt} \cite{mehonic2022brain}; \num{86.1(81)e9} neurons \cite{azevedo2009equal} & \cite{mehonic2022brain,azevedo2009equal} & \ref{ch:A1}\\
+Energy per spike: three quantities & (A) action potential: electrical minimum \SI{3.8}{\pico\joule} ($\num{2.36e8}\,e\times\SI{0.1}{\volt}$); metabolic \num{8e7} ATP $\times$ \SI{1e-19}{\joule} $=\SI{8}{\pico\joule}$, 10--\SI{32}{\pico\joule} with the overlap factor 1.3--4, ``\SI{10}{\pico\joule} range'' \cite{sourikopoulos20174}; stated without derivation: ``tens to hundreds of fJ'' \cite{liu2023artificial}, \SI{1e-14}{\joule} \cite{schneider2022supermind} & \cite{sengupta2010action,yi2018biological} & \ref{ch:A3}\\
+ & (B) synaptic event: \num{4e5} postsynaptic ions per vesicle $\to$ \SI{13}{\femto\joule} per vesicle, \SI{3}{\femto\joule} per arriving spike (release probability 0.25); ``roughly \SI{10}{\femto\joule}'' \cite{schneider2018ultralow} & \cite{lezmy2021optimising} & \ref{ch:A3}\\
+ & (C) whole brain: \SI{5.6}{\femto\joule} (\num{1.8e14} spikes/J, with 1 spike/J $=$ 1 MAC/J), the size of row B (reading of Chapter~\ref{ch:A3}, not Yi's statement) & \cite{yi2018biological} & \ref{ch:A3}, \ref{ch:F2}\\
+Energy per spike of \VO{} neurons, by definition & output pulse into the \SI{50}{\ohm} scope \SI{1.3}{\pico\joule} (CNT--\VO), \SI{93}{\femto\joule} (\SI{300}{\nano\metre} device) \cite{bohaichuk2019fast}; memristor only \SI{18}{\pico\joule} \cite{bersano2026monolithically}; total input / spikes \SI{2.9}{\nano\joule} \cite{yuan2022calibratable}; ours \SI{3.9}{\nano\joule} in $C$, \SI{14}{\nano\joule} from the supply (model). All belong to row A, not B or C & see cell & \ref{ch:A3}, \ref{ch:W1}\\
+Brain-size network in software & \SI{7.9}{\mega\watt}, a factor of about \num{4e5} above \SI{20}{\watt} (the paper calls it six orders of magnitude) & \cite{mehonic2022brain} & \ref{ch:A1}\\
+STDP window & about $\pm\SI{20}{\milli\second}$ & \cite{bi1998synaptic} & \ref{ch:A3}\\
+Cost of neuron models & LIF 5, Izhikevich 13, Hodgkin--Huxley 1200 FLOP per \SI{1}{\milli\second} & \cite{izhikevich2004which} & \ref{ch:A3}\\
+Data-centre electricity & \SI{415}{\tera\watt\hour} in 2024 (\SI{1.5}{\percent}), about \SI{945}{\tera\watt\hour} in 2030 (base case) & \cite{iea2025energy} & \ref{ch:A1}, \ref{ch:R5}\\
+DRAM fetch vs MAC & about 200 times the energy & \cite{sze2017efficient} & \ref{ch:A1}\\
+Energy target per operation & $<\SI{10}{\femto\joule}$ & \cite{aguirre2024hardware} & \ref{ch:D1}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Chips and systems}}\\
+IBM PCM speech chip & 35 million PCM devices; up to 12.4\,TOPS/W (best chip), 6.7\,TOPS/W estimated for the whole system; WER \SI{9.258}{\percent} vs \SI{7.452}{\percent} & \cite{ambrogio2023analog} & \ref{ch:D2}\\
+IBM 64-core PCM chip & 16.8 million PCM devices; 9.76\,TOPS/W, 63.1\,TOPS; CIFAR-10 \SI{92.81}{\percent} vs \SI{93.67}{\percent} & \cite{legallo202364} & \ref{ch:D2}, \ref{ch:R5}\\
+NeuRRAM & 48 cores, 3 million RRAM, 130\,nm; MNIST \SI{99.0}{\percent}, CIFAR-10 \SI{85.7}{\percent} & \cite{wan2022compute} & \ref{ch:D1}\\
+Levels in one memristor & 2048 (\SI{2}{\micro\siemens} steps) & \cite{rao2023thousands} & \ref{ch:D3}\\
+ADC share of a crossbar unit & up to 80--\SI{88}{\percent} of the energy; +1 bit $\approx4\times$ power & \cite{aguirre2024hardware} & \ref{ch:D1}\\
+TrueNorth & $10^6$ neurons, \num{2.56e8} synapses, \SI{63}{\milli\watt}; \SI{26}{\pico\joule} per SOP & \cite{merolla2014million,frenkel2023bottom} & \ref{ch:D5}\\
+Loihi; Hala Point & \num{131072} neurons, 128 cores; \num{1.15e9} neurons, max \SI{2600}{\watt} (vendor) & \cite{davies2021advancing,intel2024halapoint} & \ref{ch:D5}\\
+Hopfield capacity & $\alpha_c\approx0.14$ patterns per neuron & \cite{amit1985storing} & \ref{ch:H1}\\
+Optimal synaptic noise (memristive Hopfield) & $\Delta G/G\approx\SI{13.8}{\percent}$: convergence \SI{1.5}{\percent}$\to$40--\SI{50}{\percent} & \cite{fehervari2024noise} & \ref{ch:H1}, \ref{ch:E3}\\
+COBI CMOS oscillator chip & 59 spins, 5.2--\SI{5.4}{\mega\hertz}, 8.2--\SI{10.0}{\milli\watt} & \cite{clasun2025coupled} & \ref{ch:C5}\\
+Coherent Ising machine; simulated bifurcation & \num{100512} spins \cite{honjo2021100000}; 2000-node Max-Cut in \SI{0.5}{\milli\second} on one FPGA \cite{goto2019combinatorial} & \cite{honjo2021100000,goto2019combinatorial} & \ref{ch:F3}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Quantum hardware}}\\
+D-Wave Advantage & 5627 qubits, \SI{12}{\milli\kelvin} \cite{king2025beyond}; \SI{12.5}{\kilo\watt} electrical (average), \SI{15}{\kilo\watt} is the cooling capacity \cite{dwave2026system} & \cite{king2025beyond,dwave2026system} & \ref{ch:F3}\\
+Kerr-cat qubit & \SI{6}{\giga\hertz}, $K/2\pi=\SI{6.7}{\mega\hertz}$, $\bar n\approx2.6$ & \cite{grimm2020stabilization} & \ref{ch:F6}\\
+Dissipative cat qubit & bit flip $>\SI{10}{\second}$, phase flip $>\SI{490}{\nano\second}$ & \cite{reglade2024quantum} & \ref{ch:F6}\\
+Analog quantum reservoir & transmon + \SI{6}{\giga\hertz} cavity at \SI{10}{\milli\kelvin}; $>\SI{97}{\percent}$ (spirals) & \cite{senanian2024microwave} & \ref{ch:F1}\\
+Real-time decoding budget & about \SI{1}{\micro\second} per round (transmons) & \cite{battistel2023real} & \ref{ch:F2}\\
+Cooling overhead at \SI{4.2}{\kelvin} & $<1000$\,W per W & \cite{schneider2022supermind} & \ref{ch:F2}\\
+\end{longtable}
+}
+
+\begin{caution}
+\textbf{Values that differed between chapters} (the line above uses the resolved value; see \file{notes/S3.json}).
+\begin{itemize}
+\item \emph{Device 2p2 set.} From the entered amplitude, Chapter~\ref{ch:E4} estimated \SI{2.9}{\milli\watt} (no set) and Chapter~\ref{ch:A1}
+  0.14--\SI{0.18}{\nano\joule} per set; the 15-shot analysis of Chapter~\ref{ch:G2b} (now also used in Chapter~\ref{ch:B4}) gives \SI{2.4}{\milli\watt} and
+  \SI{3.8}{\milli\watt}, and an incubation of \SI{78(3)}{\nano\second} counted from the pulse start (its checker found \SI{76.4(31)}{\nano\second} independently).
+  The energy before the set is \SI{223(13)}{\pico\joule} with the parasitic current removed and about \SI{310}{\pico\joule} raw: the gap depends on the parasitic model, the conclusion (energy is not the criterion) does not.
+\item \emph{R5C5 during the \SI{9}{\volt} pulse.} The report says ``unchanged''; Chapter~\ref{ch:G3a} reads $<\SI{10}{\percent}$; Chapter~\ref{ch:G2b},
+  using a reference resistance from the same hour, finds \SI{-12(3)}{\percent}, and its checker 12--\SI{20}{\percent} in the raw data without a model. Settled: it did not switch, but its
+  resistance during the pulse was 12--\SI{20}{\percent} lower than in longer low-voltage readings; the report's reference sits on an edge overshoot. With \SI{9.0(1)}{\volt} and 1.5--\SI{1.6}{\milli\watt} it stayed below the only pulsed threshold measured on the chip (2p2: set at 3.8--\SI{4.5}{\milli\watt}).
+\item \emph{Activation energy} 0.24 to \SI{0.29}{\electronvolt} (Chapters~\ref{ch:B1}, \ref{ch:G2a}, \ref{ch:G3a}, \ref{ch:F4}): the data agree; the value
+  depends on the fit window because the curve bends towards the transition above about \SI{45}{\celsius}.
+\item \emph{Thermal resistance of R5C5}: 53--60, 83, 135(9), 129--144, 157 and \SI{184}{\kelvin\per\milli\watt} are definitions (mean, model fit,
+  hot-spot set-power ratio, the same with an assumed $T_0$, two-temperature fit, LRS), not repeated measurements (Chapter~\ref{ch:B8}). The pulsed data add a
+  conflict: a single region with \SI{140}{\kelvin\per\milli\watt} and $\tau\approx\SI{0.1}{\micro\second}$ would have heated R5C5 by about \SI{200}{\kelvin} in its \SI{1.5}{\milli\watt}, \SI{333}{\nano\second} pulse and set it; it did not (Chapter~\ref{ch:G2b}: DC heat path $\tau>\SI{5}{\micro\second}$).
+\item \emph{Oscillator frequency}: the report's ``order of \SI{100}{\kilo\hertz}'' neglects the HRS current; with it every model gives
+  45--\SI{70}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz} (Chapter~\ref{ch:C1}). On the bench, $V_0$ is the EMF, twice the entered amplitude (Chapter~\ref{ch:W1}).
+\item \emph{Uncertainties}: the report's $\pm\SI{0.01}{\kilo\ohm}$ and $\pm\SI{0.06}{\kilo\ohm}$ are too small; the budgets give $\pm0.03$ and $\pm\SI{0.09}{\kilo\ohm}$. The report's $\pm\SI{1}{\celsius}$ on \TIMT{} holds for the
+  reproducibility only; the absolute scale carries about \SI{2}{\kelvin} more (X2 quotes \SI{60(2)}{\celsius}; the settled list keeps \SI{61(1)}{\celsius} plus that remark). The $t_{50}$ ``$\pm0.03$'' is the spread between levels; the mean is known to $\pm\SI{0.01}{\micro\second}$ (Chapter~\ref{ch:X2}).
+\item \emph{Schmid incubation range}: the abstract says ``15\,ps'', the text on p.~8 ``$15<t_\mathrm{inc}<\SI{30}{\pico\second}$'' \cite{schmid2024picosecond}; Chapter~\ref{ch:G2b}
+  quotes only ``down to \SI{15}{\pico\second}''. Both are in the paper. Its \SI{1.7}{\volt} is the incident amplitude; on a common convention device 2p2 needed about five times the paper's threshold voltage, not six.
+\item \emph{Lag sign}: a PT-1000 that lags the chip \emph{narrows} the apparent loop; earlier versions of Chapters~\ref{ch:B1} and~\ref{ch:G1} stated the opposite and have been corrected; Chapters~\ref{ch:B2} and~\ref{ch:W3} and the settled list agree.
+\item \emph{Noise rise before the set}: ``an order of magnitude'' is the paper's wording; its HRS figures show a factor of about 4 to 6, close to 10 only at the lowest base temperature (Chapters~\ref{ch:W4}, \ref{ch:X1}).
+\item \emph{Bohaichuk spike}: \SI{17}{\nano\second} and \SI{0.24}{\milli\second} (Chapter~\ref{ch:B8}) are decay constants, \SI{28.5}{\nano\second} and
+  \SI{0.68}{\milli\second} the width and the length of the transient (checked in the PDF \cite{bohaichuk2019fast}).
+\item \emph{Electrode metal}: the manual's Fig.~I.3.1b gives Pt/Ti (60/5\,nm), gap about \SI{30}{\nano\metre}, \SI{50}{\nano\metre} \VO{} on \ce{SiO2} (Chapter~\ref{ch:G1}); the group's papers use Au/Ti \cite{posa2023interplay,schmid2024picosecond} or
+  Ti/Pt (10/50\,nm) \cite{schmid2026voltage}. How the film of our chip was made (whether it has a \ce{V2O5} under-layer), what lies under the \ce{SiO2} and the
+  chip's age are documented nowhere; ask the supervisor about those.
+\item \emph{Maher temperature}: Chapter~\ref{ch:F1} says ``at room temperature''; the paper shows its single-oscillator trace at
+  \SI{220}{\kelvin} \cite{maher2024cmos}. Its data-file headers put the headline Max-Cut runs at \SI{220}{\kelvin}, and at room temperature its device thresholds are
+  1.12/\SI{0.29}{\volt} against our 2.79/\SI{0.29}{\volt} (Chapter~\ref{ch:C5}; also Chapter~\ref{ch:F3}).
+\end{itemize}
+\end{caution}
+
+\section{Formulas}\label{S3:sec:formulas}
+Each formula is followed by its symbols and, in one line, where it holds. Thermal symbols are $\Rth$ and $\Cth$;
+the Th\'evenin resistance and voltage seen by the capacitor of an oscillator are written $R_\parallel$ and $V_\infty$ here
+(Chapters~\ref{ch:C1}, \ref{ch:E1}, \ref{ch:G3a} and \ref{ch:G3b} write them $R_\mathrm{th}$, $V_\mathrm{th}$, which is not a thermal resistance).
+
+\subsection{Measurement}
+\paragraph{Bias and current from the two inputs; load line.}
+\begin{equation}
+\Vbias=V_\mathrm{AI0}-V_\mathrm{AI1},\qquad I=\frac{V_\mathrm{AI1}}{\RS}=\frac{\Vdrive-\Vbias}{\RS},\qquad
+R=\frac{\Vbias}{I},\qquad P=\Vbias I .
+\label{S3:eq:divider}
+\end{equation}
+$V_\mathrm{AI0}=\Vdrive$ is the source voltage, $V_\mathrm{AI1}$ the voltage on $\RS=\SI{2.170}{\kilo\ohm}$. The second equality is the
+load line: the operating point lies on the device curve $I(\Vbias)$ and on the straight line of slope $-1/\RS$; when
+the line cuts the S-shaped curve three times, the state jumps along the load line at \Vset{} and \Vreset{} (Chapters~\ref{ch:G1}, \ref{ch:C1}).
+Relative error of $I$: $\delta I/I=\sqrt{(\delta V_\mathrm{AI1}/V_\mathrm{AI1})^2+(\delta\RS/\RS)^2}$.
+\emph{Holds} for DC and slow sweeps; two-wire, so lead and contact resistance are inside $R$; the source is limited to
+\SI{2}{\milli\ampere} \cite{ni2019mydaq}.
+
+\paragraph{PT-1000.}
+\begin{equation}
+R(T)=R_0\left(1+AT+BT^2\right),\quad A=\SI{3.9083e-3}{\per\celsius},\quad B=\SI{-5.775e-7}{\per\celsius\squared},\quad R_0=\SI{1000}{\ohm}
+\end{equation}
+\cite{tisbaa275rtd}. $T$ in \si{\celsius}. The manual's \SI{3.851}{\ohm\per\celsius} is the 0--\SI{100}{\celsius} chord; the linear
+formula reads \SI{0.35}{\kelvin} high at \SI{60}{\celsius} (Chapter~\ref{ch:R5}). \emph{Holds} above \SI{0}{\celsius} (below, IEC 60751 adds a third
+coefficient \cite{tisbaa275rtd}); it gives the sensor's temperature, not the film's.
+
+\paragraph{Transmission of a series resistance in a \SI{50}{\ohm} line.}
+\begin{gather}
+\frac{V_\mathrm{trans}}{V_\mathrm{in}}=\frac{2Z_0}{2Z_0+R},\qquad
+R(t)=2Z_0\left(\frac{\eta\,V_\mathrm{in}}{V_\mathrm{trans}(t)}-1\right),\nonumber\\
+\frac{\delta R}{R}=\frac{R+2Z_0}{R}\sqrt{\left(\frac{\delta V_\mathrm{trans}}{V_\mathrm{trans}}\right)^2+\left(\frac{\delta V_\mathrm{in}}{V_\mathrm{in}}\right)^2+\left(\frac{\delta\eta}{\eta}\right)^2}
+\label{S3:eq:trans}
+\end{gather}
+\cite{csontos2023picosecond}. $Z_0=\SI{50}{\ohm}$; $V_\mathrm{in}$ is the amplitude the generator gives into a matched \SI{50}{\ohm} load
+(its open-circuit voltage is $2V_\mathrm{in}$); $\eta$ is the probe throughput; device voltage $V_\mathrm{dev}=2V_\mathrm{in}R/(R+2Z_0)$,
+power $4V_\mathrm{in}^2R/(R+2Z_0)^2$ (Chapter~\ref{ch:G2b}). For $R\gg2Z_0$ the error grows as $R$: \emph{holds} with useful accuracy for
+$R\lesssim\SI{20}{\kilo\ohm}$ \cite{csontos2023picosecond}, for device capacitance negligible at the signal frequency, and outside the
+first \SI{150}{\nano\second} after an edge on our chip (Chapters~\ref{ch:G1}, \ref{ch:G2b}, \ref{ch:D3}).
+
+\paragraph{Combined standard uncertainty; what a ratio cancels.}
+\begin{gather}
+u_c^2(y)=\sum_i\left(\frac{\partial f}{\partial x_i}\right)^2u^2(x_i),\qquad u_\mathrm{A}=\frac{s}{\sqrt n},\qquad u_\mathrm{B}=\frac{a}{\sqrt3},\qquad
+\frac{u(s)}{s}\approx\frac{1}{\sqrt{2(n-1)}},\nonumber\\
+R_\mathrm{meas}=\RS\left[\frac{g_0}{g_1}\frac{V_0}{V_1}-1\right],\qquad
+\frac{\delta R}{R}=\frac{V_0/V_1}{V_0/V_1-1}\,\delta\!\left(\frac{g_0}{g_1}\right)
+\label{S3:eq:gum}
+\end{gather}
+\cite{jcgm2008gum}. $y=f(x_1,\dots,x_N)$ a result from independent inputs $x_i$ with standard uncertainties $u(x_i)$; Type~A: $s$ the s.d.\ of $n$ repeated readings;
+Type~B: $\pm a$ a data-sheet bound taken as uniform (GUM 4.3.7); the last form says that an s.d.\ from four loops is itself uncertain by \SI{41}{\percent} (GUM 4.3.2), so it carries one digit.
+In the second line $g_0$, $g_1$ are the gains of the inputs AI0 and AI1 reading $V_0$ and $V_1$: a gain \emph{common} to both cancels exactly, only the mismatch $g_0/g_1$ enters, amplified by
+$(V_0/V_1)/(V_0/V_1-1)=1.42$ for the SMD resistor; likewise \RS{} cancels in every ratio of DC resistances (the \SI{32}{\percent} rise after the cycle, the 52$\to$\SI{31}{\kilo\ohm} drop) and
+does not enter \Vset{} or \Vreset{} at all (Chapter~\ref{ch:X2}). Example: \TIMT{} is limited by the DMM bound $0.008\times\SI{1234}{\ohm}+\SI{3}{\ohm}=\SI{12.9}{\ohm}$, i.e.\ $\pm\SI{3.35}{\kelvin}$,
+$u=\SI{1.94}{\kelvin}$ \cite{ni2019mydaq}. \emph{Holds} for independent inputs and small errors (first-order propagation); correlated inputs add covariance terms; known systematic
+effects (the \SI{-0.35}{\kelvin} of the linear PT-1000 formula) are corrected, and only the uncertainty of the correction enters. Quote $u_c$ with at most two significant digits (GUM 7.2.6).
+
+\subsection{Material and heat}
+\paragraph{Arrhenius law of the insulating phase.}
+\begin{equation}
+R(T)=R_\infty\exp\!\left(\frac{E_a}{\kB T}\right),\qquad E_a=\kB\,\frac{\ln(R_1/R_2)}{1/T_1-1/T_2},\qquad E_a=\frac{E_g}{2}\ \text{(intrinsic)}
+\end{equation}
+\cite{peterseim2016optical,posa2023interplay}. $E_a$ activation energy, $E_g$ gap, $T$ in kelvin. Example: $\ln(41.8/19.9)$ between
+\SI{306.2}{} and \SI{328.2}{\kelvin} gives \SI{0.29}{\electronvolt} (Chapter~\ref{ch:G1}). \emph{Holds} on the insulating branch well below the
+transition (for R5C5 up to about \SI{45}{\celsius}); papers quote either $E_a$ or $E_g=2E_a$, so check the factor 2 (Chapter~\ref{ch:B1}).
+
+\paragraph{Thermal balance, thermal resistance, time constant.}
+\begin{gather}
+\Cth\frac{\mathrm{d}T}{\mathrm{d}t}=\frac{V^2}{R(T)}-\frac{T-T_0}{\Rth},\qquad T=T_0+\Rth P\ \text{(steady)},\nonumber\\
+P_\mathrm{set}=\frac{\TIMT-T_0}{\Rth},\qquad \tau=\Rth\Cth=\frac{c_Vr^2}{3\kappa}=\frac{r^2}{3D}
+\label{S3:eq:thermal}
+\end{gather}
+\cite{posa2023interplay,sood2021universal}. $T_0$ base temperature, $c_V$ volumetric heat capacity, $\kappa$ thermal conductivity,
+$D=\kappa/c_V$, $r$ radius of a heated hemisphere. The last form says that halving the size halves the set power and
+quarters the time (Chapter~\ref{ch:B8}). \emph{Holds} for one well-mixed hot region with one time constant; it fails when a hot
+spot forms (our set comes \SI{16}{\kelvin} early on the mean temperature, Chapter~\ref{ch:G2a}) and for short pulses (Chapter~\ref{ch:G2b}).
+
+\paragraph{Delay (incubation) time.}
+\begin{equation}
+t_d=\tau\ln\frac{P}{P-P_\mathrm{th}}\ \approx\ \tau\,\frac{P_\mathrm{th}}{P}\quad(P\gg P_\mathrm{th}),\qquad P_\mathrm{th}=\frac{\TIMT-T_0}{\Rth}
+\end{equation}
+\cite{sood2021universal}. $P$ power of a rectangular pulse. Diverges as $P\to P_\mathrm{th}$, falls as $1/V^2$ far above it
+(Chapter~\ref{ch:B4}). \emph{Holds} in the same lumped model as Eq.~\eqref{S3:eq:thermal} with constant $R$; device 2p2 does not follow it
+(Chapter~\ref{ch:G2b}).
+
+\paragraph{Field-assisted conduction (Zener-type law).}
+\begin{equation}
+R(V,T)=R_0(T)\exp\!\left[-\left(V/V_c\right)^{\alpha}\right]
+\end{equation}
+\cite{posa2023interplay}. $V_c$ characteristic voltage, $\alpha$ exponent (0.9--1.07 for P\'osa's device at low bias). \emph{Holds} as a
+phenomenological fit; for R5C5 the non-linearity scales with $P$, not $V$, and $V_c>\SI{15}{\volt}$ (Chapter~\ref{ch:G2a}).
+
+\subsection{Filament, hysteresis loop and noise}
+\paragraph{Constant voltage of a widening filament.}
+\begin{gather}
+\frac{V^2}{R_f}=G_\mathrm{th}(w)\,\Delta T,\qquad R_f=\frac{\rho L}{wt},\qquad G_\mathrm{th}=gw\ \Rightarrow\nonumber\\
+V_h=\sqrt{\Delta T\,g\,\rho L/t}=\text{const},\qquad \RLRS=\frac{V_h}{I}\propto\frac1I;\qquad
+\Delta T_{\max}=\frac{V^2}{8\kappa\rho}
+\label{S3:eq:filament}
+\end{gather}
+Own derivation from one-dimensional heat flow (Chapter~\ref{ch:W2}); the same constant-voltage picture in filament theory \cite{karpov2011thermodynamics} and in thermal imaging of a \VO{} device \cite{kumar2013local}. A metallic channel of width $w$, thickness $t$ and length $L$ (the gap), resistivity $\rho$, whose edge must stay above the cooling transition
+($\Delta T$ above ambient); $g$ the thermal conductance per unit width. If the heat loss grows with the width, the current sets $w\propto I$ and the voltage is pinned: the holding voltage.
+The last form is the electrode-sunk limit (heat leaves along the channel into electrodes at $T_0$, $\kappa$ thermal conductivity): $w$, $L$ and $t$ drop out, so a pinned $V$ means a pinned
+peak temperature. For R5C5 $V_h=\SI{0.2306}{\volt}$ and $\Delta T=\SI{32.2}{\kelvin}$ give $\kappa\rho=\SI{2.07e-4}{\volt\squared\per\kelvin}$ (Chapter~\ref{ch:W2}). With a constant edge loss
+$P_e$ the curve is $V(I)=[P_e+(P_e^2+4I^2V_\infty^2)^{1/2}]/(2I)$: constant power at small $I$, the plateau $V_\infty$ at large $I$. \emph{Holds} for a single channel whose width follows the
+current and a lead resistance small against \RLRS{} (a \SI{60}{\ohm} lead turns our plateau into a falling branch); a vertical cylinder instead of a planar strip gives $r\propto\sqrt I$
+\cite{karpov2011thermodynamics}; the electrode-sunk limit underestimates our $V_h$ by 2.4--4 times, so the electrodes are not ideal heat sinks (Chapter~\ref{ch:W2}).
+
+\paragraph{Sensor lag and the width of an $R(T)$ loop.}
+\begin{equation}
+T_\mathrm{d}-T_\mathrm{s}\approx\dot T\,\tau,\qquad
+\Delta T_\mathrm{app}=\Delta T_\mathrm{true}-\left(|\dot T_\mathrm{h}|+|\dot T_\mathrm{c}|\right)\tau,\qquad
+T_\mathrm{mid,app}=T_\mathrm{mid,true}-\tfrac12\left(|\dot T_\mathrm{h}|-|\dot T_\mathrm{c}|\right)\tau
+\label{S3:eq:lag}
+\end{equation}
+Own derivation (Chapter~\ref{ch:W3}). $T_\mathrm{d}$ device, $T_\mathrm{s}$ sensor temperature; $\dot T_\mathrm{h}$, $\dot T_\mathrm{c}$ ramp rates on heating and cooling; $\tau>0$ when the sensor lags the device,
+$\tau<0$ when the device lags; widths and midpoint defined at one resistance level $R^*$ on the two branches. A lagging sensor \emph{narrows} the apparent loop. For R5C5
+($\SI{5.06}{}$ and \SI{4.68}{\kelvin\per\minute}) each second of lag changes the width by \SI{0.162}{\kelvin}, so 28--\SI{30}{\second} of lag would be needed to turn the group's 7.2--\SI{7.5}{\kelvin}
+into our \SI{2.7}{\kelvin} (Chapter~\ref{ch:W3}). \emph{Holds} for a first-order lag at a steady ramp, and for a major loop (both turning points outside the coexistence region); a ramp reversed
+inside the loop traces a narrower minor loop \cite{ramirez2009first,vardi2017rampreversal}.
+
+\paragraph{Relative noise and the Hooge relation.}
+\begin{gather}
+\frac{\Delta I}{I}=\frac1I\sqrt{\int_{f_1}^{f_2}\left[S_I(f)-S_{I,0}(f)\right]\mathrm{d}f},\qquad
+\frac{S_I}{I^2}=\frac{S_R}{R^2},\qquad
+\frac{S_R}{R^2}=\frac{\alpha_\mathrm{H}}{N_e f^{\gamma}},\nonumber\\
+\frac{\langle(\Delta R)^2\rangle}{R^2}=\frac{l_F^3}{V}\,\frac{\langle(\Delta R_F)^2\rangle}{R_F^2},\qquad
+S_R(f)=\frac{4\langle(\Delta R)^2\rangle\,\tau}{1+(2\pi f\tau)^2}
+\label{S3:eq:noise}
+\end{gather}
+\cite{schmid2026voltage,balogh20211,topalian2015resistance}. $S_I$ the current noise spectral density, $S_{I,0}$ the zero-bias background (thermal noise of device and amplifier),
+$f_1$--$f_2$ the band (100\,Hz--\SI{50}{\kilo\hertz} in the group's work), $\alpha_\mathrm{H}$ the Hooge parameter, $N_e$ the number of carriers, $\gamma\approx1$; $V$ the active volume,
+$l_F^3=V/N$ the volume per fluctuator; the Lorentzian is one two-level fluctuator with time constant $\tau$ (random telegraph noise). Because the fluctuation is in $R$, $\Delta I/I=\Delta R/R$
+does not depend on the bias, and the relative noise grows as the active volume shrinks: noise measures the size of the conducting region. For a pure $1/f$ spectrum the integral grows only as
+$\ln(f_2/f_1)$: seven decades more raise the ratio by less than 3 \cite{santa2019universal}. Our myDAQ resolution is $\SI{195}{\micro\volt}/(I\RS)$, \num{1.7e-2} at \SI{0.3}{\volt}
+(Chapter~\ref{ch:W4}). \emph{Holds} for steady-state resistance fluctuations in the ohmic regime; a rise of $\Delta I/I$ with bias means the bias itself drives new fluctuations (the
+precursor of switching \cite{schmid2026voltage}); near a percolation threshold $S_R/R^2\propto R^{x}$ with large $|x|$ \cite{topalian2015resistance}; in nanometre devices a single fluctuator can
+dominate \cite{balogh20211}.
+
+\subsection{Oscillator and neuron}
+\paragraph{Oscillation condition.}
+\begin{gather}
+V_0-I_\mathrm{set}\RS>\Vset,\qquad \frac{V_0-\Vreset}{\RS}<I_\mathrm{reset}
+\quad\Longrightarrow\quad \RS>\frac{\Vset-\Vreset}{I_\mathrm{reset}-I_\mathrm{set}},\nonumber\\
+\Vset+I_\mathrm{set}\RS<V_0<\Vreset+I_\mathrm{reset}\RS
+\end{gather}
+\cite{carapezzi2023how}. The load line must cross the NDR branch only, so that neither state is stable. For R5C5:
+$(2.79-0.29)/(0.67-0.09)\,\si{\volt\per\milli\ampere}=\SI{4.3}{\kilo\ohm}$; at $\RS=\SI{10}{\kilo\ohm}$ the window is $2.79+0.09\times10=\SI{3.7}{\volt}$ (about \SI{3.6}{\volt} with the HRS leakage) to $0.29+0.67\times10=\SI{7.0}{\volt}$
+(Chapters~\ref{ch:C1}, \ref{ch:G3a}); with $I_\mathrm{set}=\SI{0.092}{\milli\ampere}$, $I_\mathrm{reset}=\SI{0.671}{\milli\ampere}$ the window is 3.72--\SI{7.01}{\volt}, it inverts at
+\SI{2.17}{\kilo\ohm} (2.99 and \SI{1.76}{\volt}: the LRS is stable, as seen in Task~2) and opens at $\RS>\SI{4.30}{\kilo\ohm}$; the holding (reset) current sets the upper edge (Chapter~\ref{ch:W2}).
+\emph{On the bench} $V_0$ is the EMF $E$ of the generator: with the load set to \SI{50}{\ohm} the entered amplitude is $V_\mathrm{e}=E/2$, and the \SI{50}{\ohm} source and shunt add to \RS{} and
+\Vreset{}, so the window is $E=$ 3.71--\SI{7.05}{\volt}, $V_\mathrm{e}=$ 1.85--\SI{3.5}{\volt} (Chapters~\ref{ch:W1}, \ref{ch:C1}) \cite{pollner2026vo}.
+\emph{Holds} for a quasi-static device with sharp thresholds and no drift of \Vset; a thermal-runaway set moves the lower edge (to about \SI{4.5}{\volt} in one model, Chapter~\ref{ch:C1}).
+
+\paragraph{Period of the relaxation oscillator.}
+\begin{gather}
+t_\mathrm{ch}=R_\parallel C\ln\frac{V_\infty-\Vreset}{V_\infty-\Vset},\quad R_\parallel=\frac{\RS\RHRS}{\RS+\RHRS},\quad V_\infty=V_0\frac{\RHRS}{\RS+\RHRS};\nonumber\\
+t_\mathrm{dis}=(\RS\parallel\RLRS)C\ln\frac{\Vset-V_{\infty,\mathrm L}}{\Vreset-V_{\infty,\mathrm L}};\qquad f=\frac{1}{t_\mathrm{ch}+t_\mathrm{dis}}
+\end{gather}
+\cite{carapezzi2023how}. $C$ capacitor parallel to the device, $V_{\infty,\mathrm L}$ the Th\'evenin voltage with the device in the LRS.
+For $\RHRS\to\infty$, $t_\mathrm{dis}\to0$: $T=\RS C\ln[(V_0-\Vreset)/(V_0-\Vset)]=\SI{11.2}{\micro\second}$ (\SI{89}{\kilo\hertz}) for
+\SI{10}{\kilo\ohm}, \SI{1}{\nano\farad}, \SI{4}{\volt}; with the HRS leakage about 55--\SI{60}{\kilo\hertz} (single models 53--\SI{62}{\kilo\hertz}; Chapters~\ref{ch:C1}, \ref{ch:G3b}). \emph{Holds} when the $RC$
+times are much longer than the switching and thermal times (here \SI{10}{\micro\second} against about \SI{0.1}{\micro\second}, the relaxation of device 2p2; the thermal time of R5C5 was not measured, and its DC heat path is slower than about 5 to \SI{12}{\micro\second}, an inference, so with a slow thermal reset the frequency could fall to about \SI{27}{\kilo\hertz}, Chapters~\ref{ch:S1}, \ref{ch:C1}).
+With the leak, $V_\infty=4\times31/41=\SI{3.02}{\volt}$ lies only 0.2--\SI{0.4}{\volt} above \Vset, so the period is very sensitive to the threshold:
+$\mathrm{d}\ln T/\mathrm{d}\ln\Vset=3.3$, and $\pm\SI{4}{\percent}$ of \Vset{} drift moves $f$ by $\pm\SI{14}{\percent}$; the consolidated value is \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} (Chapter~\ref{ch:C1}).
+A cable capacitance $C_p$ adds to $C$ ($f\propto1/(C+C_p)$: \SI{100}{\pico\farad} lowers $f$ by \SI{10}{\percent}). The leak formula with $2V_0$ is also consistent with Pollner's simulated oscillator \cite{pollner2026vo} within the reading precision of its log axis (Chapter~\ref{ch:X1b}; our inference, the paper states $2V_0$ only for its in-line circuit).
+
+\paragraph{Charge per spike and its read-out on a shunt.}
+\begin{gather}
+Q=C_\mathrm{tot}\left(\Vset-\Vreset\right),\qquad Q=\frac{1}{R_\mathrm{sh}}\int V_\mathrm{CH1}\,\mathrm{d}t,\nonumber\\
+E_\mathrm{sh}=\frac{1}{R_\mathrm{sh}}\int V_\mathrm{CH1}^2\,\mathrm{d}t,\qquad \tau_\mathrm{dis}=(r_\mathrm{LRS}+R_\mathrm{sh})\,C_\mathrm{tot}
+\label{S3:eq:charge}
+\end{gather}
+$C_\mathrm{tot}=C+C_p$ the capacitor plus cable, $R_\mathrm{sh}=\SI{50}{\ohm}$ the shunt on CH1, $r_\mathrm{LRS}$ the on-resistance during the spike, $E_\mathrm{sh}$ the energy that reaches
+the shunt. For R5C5: $\SI{1.1}{\nano\farad}\times\SI{2.47}{\volt}=\SI{2.7}{\nano\coulomb}$ (the model gives \SI{2.9}{\nano\coulomb}); $\tau_\mathrm{dis}\approx\SI{150}{\nano\second}$; the
+shunt receives about \SI{1.3}{\nano\joule} of the \SI{4.4}{\nano\joule} discharged (Chapter~\ref{ch:W1}). Measured $Q$ gives the swing $Q/C_\mathrm{tot}$, i.e.\ $\Vset-\Vreset$ on the bench,
+even though the device voltage is not recorded. \emph{Holds} when the whole discharge passes the shunt (the manual's topology: $C$ to ground, device in series with the shunt), when the
+scope samples the spike (at \SI{132}{\nano\second} per point it does not), and for a reset at a fixed \Vreset. In Pollner's in-line circuit the matched scope sees the current transmitted through the whole oscillator, $I_\mathrm{dev}+I_C$ (Chapter~\ref{ch:W1}'s reading of its Fig.~2c) \cite{pollner2026vo}.
+
+\paragraph{Energy per cycle.}
+\begin{equation}
+E_C=\tfrac12C\left(\Vset^2-\Vreset^2\right)=\tfrac12(\SI{1}{\nano\farad})\left[(\SI{2.79}{\volt})^2-(\SI{0.29}{\volt})^2\right]=\SI{3.85}{\nano\joule},\qquad \bar P=E f
+\end{equation}
+(Chapters~\ref{ch:F2}, \ref{ch:D5}). The energy cycled through the capacitor; it is a \emph{lower bound} on what the device dissipates
+(about \SI{6.4}{\nano\joule}) and on what the supply delivers (about 14--\SI{15}{\nano\joule}, Chapters~\ref{ch:G3a}, \ref{ch:G3b}). It scales with $C$: with a
+\SI{2}{\femto\farad} device capacitance alone it would be in the femtojoule range, but at \Vset{} of a few volts. Energies per spike
+in papers use different definitions (into a \SI{50}{\ohm} load, memristor only, or the whole supply) \cite{bohaichuk2019fast,yuan2022calibratable}.
+
+\paragraph{Leaky integrate-and-fire rate.}
+\begin{equation}
+\tau_m\frac{\mathrm{d}V}{\mathrm{d}t}=-(V-V_\mathrm{rest})+R\,I,\qquad
+f=\left[t_\mathrm{ref}+\tau_m\ln\frac{RI}{RI-(V_\mathrm{th}-V_\mathrm{rest})}\right]^{-1}\ \text{for}\ I>\frac{V_\mathrm{th}-V_\mathrm{rest}}{R}
+\end{equation}
+\cite{izhikevich2004which}. $\tau_m=RC$ membrane time constant, $V_\mathrm{th}$ threshold, $t_\mathrm{ref}$ refractory time. For the
+\VO{} neuron $R=\RHRS$, $V_\mathrm{th}=\Vset$, the reset goes to \Vreset{}, and the rate is
+$1/(t_c+t_d+t_\mathrm{dead})$ with $t_c=\tau_m\ln[(I\RHRS-\Vreset)/(I\RHRS-\Vset)]$ (Chapters~\ref{ch:A3}, \ref{ch:G3c}). \emph{Holds} between the
+rheobase (\SI{92}{\micro\ampere} for R5C5) and the LRS latch-up (\SI{0.67}{\milli\ampere}).
+
+\subsection{Computing}
+\paragraph{Crossbar product and its read-out.}
+\begin{equation}
+I_j=\sum_i G_{ij}V_i,\qquad W_{ij}\propto G^+_{ij}-G^-_{ij},\qquad
+B_\mathrm{ADC}=\Big\lceil\log_2\big[(2^K-1)(2^M-1)N\big]\Big\rceil,\qquad E_\mathrm{op}=1/\eta_\mathrm{eff}
+\end{equation}
+\cite{aguirre2024hardware}. Ohm's law gives the products, Kirchhoff's current law the sums; two devices per weight give the sign.
+$N$ rows, $K$-bit inputs, $M$-bit weights; $\eta_\mathrm{eff}$ in TOPS/W, so \SI{10}{}\,TOPS/W means \SI{100}{\femto\joule} per operation
+(Chapters~\ref{ch:D1}, \ref{ch:D2}). \emph{Holds} for ohmic, linear devices without wire (IR) drop; passive arrays add sneak-path currents.
+
+\paragraph{Ising energy, Max-Cut, QUBO, time to solution.}
+\begin{gather}
+H(\mathbf s)=-\sum_{i<j}J_{ij}s_is_j-\sum_ih_is_i,\quad s_i=\pm1;\qquad
+\mathrm{cut}(\mathbf s)=\frac W2-\frac12\sum_{(i,j)}w_{ij}s_is_j;\nonumber\\
+s_i=1-2x_i;\qquad T_{99}=\tau\frac{\ln0.01}{\ln(1-p)}
+\label{S3:eq:ising}
+\end{gather}
+\cite{mohseni2022ising}. $J_{ij}$ couplings, $h_i$ fields, $w_{ij}$ edge weights, $W$ their sum, $x_i\in\{0,1\}$ the QUBO variables,
+$p$ the success probability of one run of length $\tau$. Maximising the cut is minimising $H$ with $J_{ij}=-w_{ij}$ (Chapter~\ref{ch:C5}).
+Mohseni et al.\ write $H=+\sum J_{ij}\sigma_i\sigma_j$ with $J_{ij}=+1$ on edges \cite{mohseni2022ising}: the sign convention of $J$ must be
+checked in every paper. \emph{Holds} for any problem written in Ising form; $T_{99}$ assumes independent runs.
+
+\paragraph{Kuramoto phases and second-harmonic locking.}
+\begin{equation}
+\frac{\mathrm{d}\phi_i}{\mathrm{d}t}=\omega_i+\sum_jK_{ij}\sin(\phi_j-\phi_i);\qquad
+\frac{\mathrm{d}\phi_i}{\mathrm{d}t}=-K\sum_{j\neq i}J_{ij}\sin(\phi_i-\phi_j)-K_s\sin2\phi_i ,
+\end{equation}
+\begin{equation}
+E(\boldsymbol\phi)=-\frac K2\sum_{i\neq j}J_{ij}\cos(\phi_i-\phi_j)-\frac{K_s}{2}\sum_i\cos2\phi_i
+\end{equation}
+\cite{todrisanial2024computing,wang2019oim}. Two oscillators lock when $2K>|\omega_1-\omega_2|$ (Chapter~\ref{ch:C4}). The second form, with a
+second-harmonic injection of strength $K_s$, is the gradient flow $\dot\phi_i=-\partial E/\partial\phi_i$; at $\phi_i\in\{0,\pi\}$
+$\cos(\phi_i-\phi_j)=s_is_j$, so $E=K\,H(\mathbf s)$ (with $h=0$) up to a constant (Chapter~\ref{ch:C5}). \emph{Holds} for weak coupling (phase
+reduction) and equal natural frequencies (or in the frame of the common frequency); Chapter~\ref{ch:H1} omits the $\frac12$ (same minima)
+and Chapter~\ref{ch:F3} writes $+K\sum J_{ij}\sin(\phi_i-\phi_j)$, which belongs to the $+J$ convention of Mohseni et al.
+
+\paragraph{Hopfield energy.}
+\begin{equation}
+E(\mathbf s)=-\frac12\sum_{i\neq j}w_{ij}s_is_j-\sum_i\theta_is_i,\qquad w_{ij}=\frac1N\sum_\mu\xi_i^\mu\xi_j^\mu,\qquad
+\Delta E=-\Delta s_i\Big(\sum_{j\neq i}w_{ij}s_j+\theta_i\Big)\le0
+\end{equation}
+\cite{hopfield1982neural,nobel2024scientific}. $s_i=\pm1$ (Chapter~\ref{ch:H2} uses $s\in\{0,1\}$), $w_{ij}=w_{ji}$, $w_{ii}=0$, $\xi^\mu$ stored
+patterns (Hebb rule). Each asynchronous update lowers $E$, so the network falls into a minimum; the Boltzmann machine samples
+$P(\mathbf s)\propto e^{-E/T}$ \cite{nobel2024scientific}. \emph{Holds} for symmetric weights and one-at-a-time updates; recall works below
+$p/N\approx0.14$ \cite{amit1985storing} (Chapter~\ref{ch:H1}).
+
+\paragraph{Two further formulas often asked.}
+Conductance of a few-atom filament: $G=G_0\sum_i\tau_i$, $G_0=2e^2/h$, $0\le\tau_i\le1$ the channel transmissions
+\cite{li2015conductance,torok2023quantum} (Chapter~\ref{ch:D3}). Mott criterion: $a_\mathrm H n_c^{1/3}\approx0.25$ with $a_\mathrm H$ the effective
+Bohr radius; for \VO{} $n_c\approx\SI{3e18}{\per\centi\metre\cubed}$ \cite{pergament2016vanadium} (Chapter~\ref{ch:F4}).
+
+\section{Glossary}\label{S3:sec:glossary}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}@{}}
+\caption{Terms and abbreviations, with the chapter where each is explained.}\label{S3:tab:glossary}\\
+\toprule
+Term & Definition & Ch.\\
+\midrule
+\endfirsthead
+\toprule
+Term & Definition & Ch.\\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r}{\footnotesize continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textbf{Material physics}}\\
+IMT / MIT & Insulator--metal transition (on heating) and metal--insulator transition (on cooling); in \VO{} near \SI{340}{\kelvin}, with a resistance change of several orders \cite{pouget2021basic,shao2018recent}. & \ref{ch:B1}\\
+Rutile (R) & The high-temperature metallic, tetragonal phase: V chains along $c_R$ with equal V--V distances of \SI{2.85}{\angstrom} \cite{pouget2021basic}. & \ref{ch:B1}\\
+M1 & The low-temperature insulating monoclinic phase: V atoms pair up (\SI{2.62}{\angstrom} pairs, \SI{3.18}{\angstrom} between) and tilt \cite{pouget2021basic}. & \ref{ch:B1}\\
+M2, T & Other insulating phases that appear under strain or doping; R, M1 and M2 meet at a triple point near \SI{65}{\celsius} \cite{pouget2021basic,park2013measurement}. & \ref{ch:B2}\\
+Mott insulator & An insulator caused by the on-site Coulomb repulsion $U$ of the electrons when $U$ exceeds the bandwidth $W$, not by a filled band \cite{biermann2005dynamical}. & \ref{ch:B1}, \ref{ch:F4}\\
+Peierls transition & A gap opened by a lattice distortion, here the V--V pairing (dimerisation) of the M1 phase \cite{pouget2021basic}. In \VO{} both effects act; one calculation calls it a Peierls-assisted orbital-selection Mott instability \cite{weber2012vanadium}. & \ref{ch:B1}, \ref{ch:F4}\\
+DMFT & Dynamical mean-field theory: maps the lattice problem onto one (or a cluster of) correlated sites in a bath; cluster DMFT gives the M1 gap of about \SI{0.6}{\electronvolt} \cite{biermann2005dynamical,weber2012vanadium}. & \ref{ch:F4}\\
+Hubbard $U$ & Energy cost of two electrons on one site; about \SI{4}{\electronvolt} in DMFT studies of \VO{} \cite{weber2012vanadium}. & \ref{ch:F4}\\
+Percolation & The film becomes metallic when nanoscale metallic puddles, nucleated in the insulating matrix, connect into a continuous path \cite{qazilbash2007mott}; in a nanodevice switching follows one percolation path \cite{bidoul2024tuning}. & \ref{ch:B1}, \ref{ch:B5}\\
+Hysteresis (thermal) & \TIMT{} on heating is above that on cooling; \SI{7.2}{\kelvin} for the group's device \cite{posa2023interplay}, 2.6--\SI{2.7}{\kelvin} for R5C5. & \ref{ch:B2}\\
+Activation energy & $E_a$ in $R\propto\exp(E_a/\kB T)$; half the gap for intrinsic conduction \cite{peterseim2016optical}. & \ref{ch:B1}, \ref{ch:G2a}\\
+Clausius--Clapeyron & $\mathrm dT_\mathrm{IMT}/\mathrm d\sigma=\varepsilon_0T_\mathrm{IMT}/\Delta H$: stress shifts the transition in proportion to the transformation strain \cite{cao2009strain}. & \ref{ch:B2}\\
+Magn\'eli, Wadsley phases & Vanadium oxides between \ce{V2O3} and \VO{} ($\mathrm V_n\mathrm O_{2n-1}$) and between \VO{} and \ce{V2O5} ($\mathrm V_n\mathrm O_{2n+1}$); \ce{V2O5} is the stable end point in oxygen \cite{maher2024highly,posa2021rational}. P\'osa 2021 uses the two names the other way round. & \ref{ch:B5}\\
+Major / minor loop & A major $R(T)$ loop has both turning points outside the region where the phases coexist; a ramp reversed inside it traces a narrower minor loop and leaves a memory in the film \cite{ramirez2009first,vardi2017rampreversal}. & \ref{ch:W3}\\
+FORC & First-order reversal curve: cool from the full metal to a reversal temperature $T_R$ inside the loop and heat back; the mixed derivative of $\log R(T_R,T)$ maps the distribution of switching temperatures and the interactions of domains \cite{ramirez2009first}. & \ref{ch:W3}\\
+Sensor lag & Delay of the thermometer behind the device during a ramp, $T_\mathrm{d}-T_\mathrm{s}\approx\dot T\tau$ (Eq.~\eqref{S3:eq:lag}); a lagging sensor narrows the apparent loop. & \ref{ch:W3}\\
+Avalanche (switching) & In few-grain devices the transition proceeds in discrete resistance jumps whose sizes follow a power law (exponent \num{2.45(10)}) \cite{sharoni2008multiple}. & \ref{ch:W3}\\
+Annealing (film) & Heat treatment of the film; in \SI{30}{\nano\metre} films the hysteresis widened from 4 to \SI{13}{\kelvin} as the anneal went from 500 to \SI{600}{\celsius} \cite{kepic2026controlled}. & \ref{ch:B2}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Devices and switching}}\\
+Memristor; memristive system & Ideal memristor: $v=M(q)i$; memristive system: $V=R(x,I)I$ with a state equation $\dot x=f(x,I)$ \cite{chua1976memristive}. A \VO{} device is a memristive system whose state is essentially its temperature. & \ref{ch:A2}\\
+HRS / LRS & High- and low-resistance state; R5C5: about \SI{52}{\kilo\ohm} and 0.13--\SI{0.45}{\kilo\ohm} (lab). & \ref{ch:A2}, \ref{ch:G2a}\\
+Set & Switching from HRS to LRS; in \VO{} the channel turns metallic above \Vset{} \cite{posa2023interplay}. & \ref{ch:B3}\\
+Reset & Return to the HRS. In a volatile threshold switch it happens by itself when the bias falls below \Vreset{} of the same polarity; in a non-volatile cell it is a separate programming step \cite{csontos2023picosecond}. & \ref{ch:A2}, \ref{ch:D3}\\
+Volatile / non-volatile & Volatile: the LRS decays when the drive is removed (\VO{}, threshold switches); non-volatile: the state is kept without power (ReRAM, PCM) \cite{aguirre2024hardware}. & \ref{ch:A2}, \ref{ch:D3}\\
+Threshold switching & Volatile switching with a threshold and a lower holding voltage, seen as an S-shaped $I(V)$ under current drive \cite{kumar2017physical}. & \ref{ch:B7}\\
+NDR & Negative differential resistance, $\mathrm dV/\mathrm dI<0$ on part of the $I(V)$ curve; S-type (current-controlled) in \VO{} and \NbO{} \cite{kumar2017physical}. & \ref{ch:A2}, \ref{ch:B7}\\
+Load line & $I=(\Vdrive-V)/\RS$; its crossings with the device curve are the possible operating points \cite{carapezzi2023how}. & \ref{ch:G1}, \ref{ch:C1}\\
+Compliance & A current limit imposed during switching, by the instrument or a series element, to protect the device (e.g.\ \SI{200}{\micro\ampere} in \cite{parihar2018stochastic}); our \RS{} plays this role passively. & \ref{ch:E3}, \ref{ch:G1}\\
+Forming (electroforming) & A first, stronger stress that creates the conducting path in a fresh device. Yi's \VO{} crossbars are forming-free \cite{yi2018biological}; pulsed forming improved \ce{Ta2O5} cells \cite{csontos2023picosecond}. & \ref{ch:B5}, \ref{ch:D3}\\
+Filament & A narrow conducting channel. In oxide ReRAM a few-atom bridge (3--8 Ta atoms in \ce{Ta2O5}) \cite{torok2023quantum}; in \VO{} a hot metallic channel into which the current constricts on the NDR branch \cite{goodwill2019spontaneous,brown2023electrothermal}, imaged in micrometre devices growing with current \cite{kumar2013local}; R5C5's constant LRS voltage suggests a channel that widens with current (inference). & \ref{ch:D3}, \ref{ch:G2a}, \ref{ch:W2}\\
+Holding voltage; holding current & The voltage the LRS keeps while its current changes (\SI{0.231}{\volt} for R5C5, Eq.~\eqref{S3:eq:filament}), and the current below which the LRS cannot be held and the device resets (\SI{0.67}{\milli\ampere}, \SI{0.20}{\milli\watt}); the holding current sets the upper edge of the oscillation window \cite{karpov2011thermodynamics}. & \ref{ch:W2}\\
+Joule heating; hot spot & Heating by $P=VI$; a hot spot is a region hotter than the mean that switches first. A thermal set of R5C5 needs one about 1.9 times hotter (above ambient) than the mean: 130--\SI{144}{\kelvin\per\milli\watt} against the measured mean \SI{60(6)}{\kelvin\per\milli\watt} (inference, not imaged). & \ref{ch:B3}, \ref{ch:G2a}\\
+Field-assisted switching & Carrier generation by the field (Zener, Poole--Frenkel) that lowers $R$ or \TIMT{} beyond heating \cite{pergament2016vanadium,kalcheim2020non}. & \ref{ch:B3}\\
+Incubation (delay) time & Time from the start of a pulse above threshold to the onset of switching \cite{sood2021universal}. Its value depends on the definition: Schmid et al.\ count from \SI{10}{\percent} of the edge to \SI{15}{\kilo\ohm} (15--\SI{30}{\pico\second}) \cite{schmid2024picosecond}; for 2p2, from \SI{10}{\percent} of the edge to $\RHRS/2$ (\SI{78}{\nano\second}), \SI{35}{\nano\second} on the flat top, 30--\SI{60}{\nano\second} by other edge choices. & \ref{ch:B4}, \ref{ch:G2b}, \ref{ch:X2}\\
+Readout offset (residual voltage) & The voltage left on the device after a set pulse (for reading it). It keeps the conducting region warm and slows the reset: \SI{4.4}{\nano\second} at \SI{0.31}{\volt}, $\gg\SI{100}{\nano\second}$ at \SI{0.64}{\volt} \cite{pollner2026vo}; the same trend as $t_{50}$ of 2p2 growing with the readout level. & \ref{ch:X1b}, \ref{ch:G2b}\\
+Relaxation time; $t_{50}$ & Time for the HRS to return after the drive; $t_{50}$ is our half-recovery time (\SI{0.12}{\micro\second} for 2p2) \cite{schmid2024picosecond}. & \ref{ch:B4}, \ref{ch:G2b}\\
+$\Rth$, $\Cth$, $\tau$ & Thermal resistance (K per W of steady heating), heat capacity, and their product, the thermal time constant \cite{sood2021universal}. & \ref{ch:B8}\\
+Endurance; retention & Number of switching cycles before failure; how long a stored state survives. Many endurance claims rest on few devices \cite{lanza2021standards}. & \ref{ch:D3}, \ref{ch:B5}\\
+C2C, D2D, CV & Cycle-to-cycle and device-to-device variation, usually given as coefficient of variation $\sigma/\mu$ \cite{yi2018biological}. & \ref{ch:B5}, \ref{ch:E3}\\
+ReRAM (RRAM) & Non-volatile resistive memory; ECM: metal-cation filaments (Ag, Cu); VCM: oxygen-vacancy filaments in oxides \cite{waser2009redoxbased,valov2011electrochemical}. & \ref{ch:D3}\\
+PCM & Phase-change memory (GST): non-volatile switching between crystalline and amorphous states \cite{kumar2022dynamical}, 3--4 decades of contrast, about \SI{25}{\nano\second} set in the best devices \cite{legallo2020overview}. & \ref{ch:D3}\\
+Conductance quantum & $G_0=2e^2/h\approx(\SI{12.9}{\kilo\ohm})^{-1}$, the conductance of one fully open channel \cite{li2015conductance}. & \ref{ch:D3}\\
+Transmission method & Reading $R$ from the transmitted amplitude of a pulse through the device in a \SI{50}{\ohm} line (Eq.~\eqref{S3:eq:trans}) \cite{csontos2023picosecond}. & \ref{ch:G1}\\
+Throughput $\eta$ & Fraction of the signal the probes and cables pass; ours $0.98$. & \ref{ch:G1}\\
+Entered amplitude; EMF & The amplitude typed into the program refers to a \SI{50}{\ohm} load (\texttt{awg\_load\_ohm=50}); the generator's EMF behind its \SI{50}{\ohm} output is twice that, and a high-resistance circuit sees about $2V_\mathrm{e}$ \cite{pollner2026vo,siglent2017sdg1000x}. & \ref{ch:W1}, \ref{ch:G1}\\
+Burst & A drive applied for a finite time (one pre-pulse of the program per press of Measure), so that the oscillator runs a limited number of periods ``to avoid sample degradation'' \cite{bme2026neuromorphic,pollner2026vo}; at most 16\,k samples, \SI{546}{\micro\second} at \SI{30}{\mega\sample\per\second} \cite{siglent2017sdg1000x}. & \ref{ch:W1}\\
+Shunt (\SI{50}{\ohm}) & The \SI{50}{\ohm} termination on the T-piece of the high-impedance CH1 input, in series with the device: CH1 reads $\SI{50}{\ohm}\times I_\mathrm{dev}$, the device current only, not the capacitor current \cite{bme2026neuromorphic}. & \ref{ch:W1}\\
+Parasitic edge response & A linear current of our chip after every voltage step (about \SI{1}{\milli\volt} per volt, 25--\SI{35}{\nano\second} plus a slow tail); it biases resistances read within \SI{150}{\nano\second} of an edge. & \ref{ch:G2b}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Uncertainty and noise}}\\
+Standard uncertainty; combined & The standard deviation of what we know about a quantity, $u(x)$; for a result from several inputs the combined $u_c$ of Eq.~\eqref{S3:eq:gum} \cite{jcgm2008gum}. & \ref{ch:X2}\\
+Type A / Type B & Type~A: evaluated from the scatter of repeated readings ($s/\sqrt n$ for a mean); Type~B: from other knowledge, typically a data-sheet bound $\pm a$ taken as uniform, $u=a/\sqrt3$ \cite{jcgm2008gum}. & \ref{ch:X2}\\
+s.d.\ and standard error & The s.d.\ $s$ says how far the next reading will scatter (\SI{0.09}{\volt} for \Vset); the standard error $s/\sqrt n$ is the uncertainty of the mean (\SI{0.05}{\volt}), valid only for independent draws. With a possible drift quote the s.d. & \ref{ch:X2}\\
+Coverage (interval) & An interval stated to contain the value with a given probability, wider than $\pm u$: for the mean of four \Vset{} loops the 95\,\% interval is $\pm t_3\,s/\sqrt4=\pm\SI{0.15}{\volt}$ against $u=\SI{0.05}{\volt}$ \cite{jcgm2008gum}. & \ref{ch:X2}\\
+Spectral density; $1/f$ noise & $S_I(f)$ is the averaged squared modulus of the Fourier transform of the current per unit bandwidth; resistance fluctuations from many fluctuators with spread time constants add up to $S\propto1/f^{\gamma}$, $\gamma\approx1$ \cite{balogh20211}. & \ref{ch:W4}\\
+Noise ratio $\Delta I/I$ & The square root of the background-subtracted current noise integrated over a band, divided by the current (Eq.~\eqref{S3:eq:noise}); bias independent for steady resistance noise \cite{schmid2026voltage}. & \ref{ch:W4}\\
+Hooge parameter & $\alpha_\mathrm{H}$ in $S_R/R^2=\alpha_\mathrm{H}/(N_e f^{\gamma})$; \num{1.3e-4} for a semiconducting and \num{3.8e-2} for a metallic \VO{} film \cite{topalian2015resistance}. & \ref{ch:W4}\\
+Random telegraph noise & A signal jumping between two levels, from one dominant fluctuator; its spectrum is a Lorentzian \cite{balogh20211}; seen in \ce{NbO2} near its NDR \cite{kumar2025noise}. & \ref{ch:W4}\\
+Precursor noise & The rise of $\Delta I/I$ with bias before a switching event: about \num{8e-4} near \Vset{} in the group's Pt/Ti nanogaps, matching their \SI{1}{\percent} threshold spread \cite{schmid2026voltage}. & \ref{ch:W4}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Neurons and networks}}\\
+Neuromorphic & Carver Mead's word (1989/1990) for electronics that imitates the nervous system; his motivation was the energy per operation \cite{mead1990neuromorphic}. & \ref{ch:A1}, \ref{ch:H2}\\
+Relaxation oscillator (Pearson--Anson) & A capacitor charged through a resistor and discharged by a hysteretic switch; first with a neon lamp \cite{pearson1921neon}. & \ref{ch:C1}\\
+LIF & Leaky integrate-and-fire neuron: a leaky capacitor that fires and resets at a threshold \cite{izhikevich2004which}. & \ref{ch:A3}, \ref{ch:G3c}\\
+Hodgkin--Huxley & Conductance-based neuron model with \ce{Na+} and \ce{K+} channels; about 1200 FLOP per ms to simulate \cite{izhikevich2004which}. & \ref{ch:A3}\\
+Neuristor & A Mott-memristor neuron circuit with all-or-nothing spikes \cite{pickett2013scalable}; Yi's version uses two \VO{} devices as \ce{Na+} and \ce{K+} channels \cite{yi2018biological}. & \ref{ch:C2}\\
+Rheobase & The smallest constant input that makes a neuron fire; \SI{92}{\micro\ampere} for an R5C5 LIF model. & \ref{ch:G3c}\\
+Rate / temporal coding & Information in the spike frequency or in the exact spike times \cite{bi1998synaptic}. & \ref{ch:A3}\\
+STDP & Spike-timing-dependent plasticity: a synapse strengthens if the presynaptic spike comes first and weakens otherwise, within about \SI{20}{\milli\second} \cite{bi1998synaptic}. & \ref{ch:A3}, \ref{ch:D4}\\
+SNN & Spiking neural network: neurons exchange spikes, not real numbers \cite{davies2021advancing}. & \ref{ch:D4}\\
+SOP & Synaptic operation; its energy is quoted as incremental (one more event) or global (total power / event rate) \cite{frenkel2023bottom}. & \ref{ch:D5}\\
+Crossbar & An array of memristors at row--column crossings that computes a matrix--vector product in one step \cite{aguirre2024hardware}. & \ref{ch:D1}\\
+Sneak path & Current through unselected cells of a passive (1R) array that corrupts reads \cite{aguirre2024hardware}. & \ref{ch:D1}\\
+1T1R & One transistor in series with each memristor; suppresses sneak paths at the cost of area \cite{aguirre2024hardware}. & \ref{ch:D1}\\
+TOPS/W & Tera-operations per second per watt; \SI{10}{}\,TOPS/W is \SI{100}{\femto\joule} per operation. & \ref{ch:D2}\\
+Hebb rule & Repeated simultaneous activity of two neurons strengthens their synapse; Hopfield's couplings follow it \cite{nobel2024scientific}. & \ref{ch:H1}, \ref{ch:H2}\\
+Hopfield network & Recurrent binary network with symmetric weights whose updates lower an energy; an associative memory \cite{hopfield1982neural}. & \ref{ch:H1}\\
+Boltzmann machine & Stochastic version of the Hopfield network that samples $P\propto e^{-E/T}$ \cite{nobel2024scientific}. & \ref{ch:H1}\\
+Equilibrium propagation & Training rule for energy-based networks from two relaxed states, free and slightly nudged \cite{scellier2017equilibrium}. & \ref{ch:H1}\\
+Reservoir computing & A fixed nonlinear dynamical system with fading memory and a trained linear read-out \cite{tanaka2019recent}. & \ref{ch:E4}\\
+Delay reservoir; virtual node & One nonlinear node with delayed feedback, time-multiplexed into $N$ virtual nodes spaced $\theta\approx0.2$ of its time constant \cite{appeltant2011information}. & \ref{ch:E4}\\
+Echo state property & Fading memory: the reservoir state forgets its initial condition \cite{tanaka2019recent}. & \ref{ch:E4}\\
+p-bit & A probabilistic bit whose binary output fluctuates with a tunable mean, $\langle m\rangle=\tanh(\beta I)$ \cite{camsari2017stochastic}. & \ref{ch:E3}\\
+TRNG & True random number generator using physical noise, e.g.\ a diffusive memristor that passed all 15 NIST tests \cite{jiang2017novel}. & \ref{ch:E3}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Oscillator and Ising computing}}\\
+ONN & Oscillatory neural network: information in the relative phases of coupled oscillators \cite{todrisanial2024computing}. & \ref{ch:C4}\\
+Kuramoto model & Phase equation of weakly coupled oscillators, $\dot\phi_i=\omega_i+\sum K_{ij}\sin(\phi_j-\phi_i)$ \cite{todrisanial2024computing}. & \ref{ch:C4}\\
+Injection locking; SHIL & Locking to an external signal; second-harmonic injection at $2f$ forces each phase to 0 or $\pi$, i.e.\ to a spin \cite{wang2019oim,maher2024cmos}. & \ref{ch:C5}\\
+Ising machine & Hardware that searches the minimum of an Ising energy (classical, optical or quantum) \cite{mohseni2022ising}. & \ref{ch:C5}, \ref{ch:F3}\\
+Max-Cut & Split a graph's vertices into two groups so that as many edges as possible run between them; the Ising ground state with antiferromagnetic couplings \cite{mohseni2022ising}. & \ref{ch:C5}\\
+QUBO & Quadratic unconstrained binary optimisation, the Ising problem in 0/1 variables via $\sigma_i=1-2x_i$ \cite{mohseni2022ising}. & \ref{ch:F3}\\
+Annealing (computing) & Simulated annealing lowers a temperature to escape local minima; quantum annealing lowers a transverse field \cite{mohseni2022ising}; noise annealing in oscillator and Hopfield networks reduces added noise over time \cite{dutta2021ising,fehervari2024noise}. & \ref{ch:F3}, \ref{ch:H1}\\
+Time to solution & Run time needed to reach the ground state with \SI{99}{\percent} confidence, $T_{99}$ in Eq.~\eqref{S3:eq:ising} \cite{mohseni2022ising}. & \ref{ch:C5}\\
+CIM & Coherent Ising machine: a network of degenerate optical parametric oscillators whose phases are the spins \cite{inagaki2016coherent}. & \ref{ch:F3}, \ref{ch:F6}\\
+Simulated bifurcation & Integration of classical Kerr-oscillator equations on digital hardware as an Ising solver \cite{goto2019combinatorial}. & \ref{ch:F6}\\
+Parametron & A 1950s logic element: a parametric oscillator whose two phases, $\pi$ apart, store a bit \cite{ethw2024parametron}. & \ref{ch:F6}\\
+KPO & Kerr parametric oscillator: the quantum parametron, with two degenerate phase states $|\pm\alpha\rangle$, $\alpha=\sqrt{\epsilon_2/K}$ \cite{grimm2020stabilization}. & \ref{ch:F6}\\
+Cat qubit & A qubit stored in superpositions of $|\pm\alpha\rangle$, protected against bit flips \cite{grimm2020stabilization,reglade2024quantum}. & \ref{ch:F6}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Quantum hardware}}\\
+Quantum annealer & Hardware that minimises an Ising energy by slowly removing a transverse field; D-Wave Advantage has 5627 qubits \cite{king2025beyond}. & \ref{ch:F3}\\
+QNN & Quantum neural network: a parametrised circuit trained like a network \cite{mcclean2018barren}. & \ref{ch:F5}\\
+Barren plateau & Gradients of random parametrised circuits vanish exponentially with the qubit number \cite{mcclean2018barren}. & \ref{ch:F1}, \ref{ch:F5}\\
+Quantum reservoir & A quantum system used as a fixed reservoir with a trained classical read-out \cite{senanian2024microwave}. & \ref{ch:F1}\\
+SFQ & Single-flux-quantum pulses of Josephson circuits, about \SI{e-19}{\joule} per soma event \cite{schneider2022supermind}. & \ref{ch:F2}\\
+\end{longtable}
+}
+
+\begin{ourlab}
+\textbf{Five numbers to know by heart.} $\Vset=\SI{2.79}{\volt}$ at \SI{0.26}{\milli\watt}; $\TIMT=\SI{60.7}{\celsius}$ against
+$T_c=\SI{66.22}{\celsius}$ of the group's device \cite{posa2023interplay}; $t_{50}=\SI{0.12}{\micro\second}$ (device 2p2); about
+\SI{5}{\femto\joule} and \SI{15}{\pico\second} for the group's fastest set \cite{schmid2024picosecond}; about \SI{58}{\kilo\hertz} (45--\SI{70}{\kilo\hertz}, model) and
+\SI{3.85}{\nano\joule} per cycle in the capacitor for our planned oscillator. The ratio of the last energy to the first is about $8\times10^5$ (\SI{3.85}{\nano\joule}/\SI{5}{\femto\joule}); $E_C$ scales with the external capacitor (Chapter~\ref{ch:F2}) and the set power with the size of the heated region (Chapter~\ref{ch:B8}), so most of this gap is circuit and geometry (our reading).
+\end{ourlab}

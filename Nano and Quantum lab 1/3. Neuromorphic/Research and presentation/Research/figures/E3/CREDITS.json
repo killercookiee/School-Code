@@ -1,0 +1,18 @@
+[
+ {
+  "file": "parihar2018_fig5.png",
+  "source_key": "parihar2018stochastic",
+  "figure": "Fig. 5",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.3389/fnins.2018.00210",
+  "caption": "VO2 IMT neuron I-V and cycle-to-cycle V_IMT spread over 300+ cycles"
+ },
+ {
+  "file": "woo2022_fig2.png",
+  "source_key": "woo2022probabilistic",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-022-33455-x",
+  "caption": "Diffusive-memristor p-bit: I-V, sigmoid of mean output vs input, random output traces"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "pollner_fig1.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2506.01139",
+  "caption": "Conventional and transmission-line VO2 oscillator circuits, 406 kHz and 167 MHz traces, device layout and I(V)"
+ },
+ {
+  "file": "pollner_fig2a.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 2a",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2506.01139",
+  "caption": "Simulated and measured oscillation frequency versus parallel capacitance"
+ },
+ {
+  "file": "carapezzi_fig2.png",
+  "source_key": "carapezzi2023how",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1088/2634-4386/acf2bf",
+  "caption": "TCAD oscillation traces and frequency vs Cext; oscillation stops at 400 pF"
+ }
+]

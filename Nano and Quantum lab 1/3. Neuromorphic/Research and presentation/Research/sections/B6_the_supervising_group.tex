@@ -1,0 +1,329 @@
+% B6 : The work of the BME / HUN-REN group that built this exercise
+\chapter{The work of the BME / HUN-REN group that built this exercise}\label{ch:B6}
+
+\begin{takeaways}
+\begin{itemize}
+\item The group's own nanogap \VO{} devices (thermally oxidised V, a \SIrange{30}{50}{\nano\metre} \VO{} top layer on
+  about \SI{180}{\nano\metre} of \ce{V2O5}, electrode gap about \SI{30}{\nano\metre}) switch at
+  $\Vset=\SI{1.71}{\volt}$ with a nearly constant set current of about \SI{40}{\micro\ampere}; neither a purely thermal
+  nor a purely field-driven model fits, only a combined electro-thermal one does~\cite{posa2023interplay}.
+\item The same device family sets in real time with \SI{20}{\pico\second} pulses below \SI{1.7}{\volt},
+  \SI{15}{\pico\second} incubation time and a few femtojoules, and returns to the HRS within
+  \SI{600}{\pico\second} if no readout voltage holds it~\cite{schmid2024picosecond}.
+\item In oscillator conditions the reset slows down sharply as the voltage left on the device after the pulse
+  rises: \SI{9.6}{\nano\second} at a \SI{0.53}{\volt} readout offset, \SI{28.8}{\nano\second} at \SI{0.59}{\volt},
+  and no reset at all within the record at \SI{0.64}{\volt}~\cite{pollner2026vo}. This is the same trend as in the
+  supervisor's data set of our exercise.
+\item Optimised layout and circuit raised the frequency of a single \VO{} relaxation oscillator to a record
+  \SI{167}{\mega\hertz}, against a previous best of \SI{9}{\mega\hertz}; their conventional $R_\mathrm{S}C$ circuit
+  oscillates only for $\RS>\SI{4.5}{\kilo\ohm}$~\cite{pollner2026vo}.
+\item Their thermally oxidised \VO{} films switch at $49\pm\SI{7}{\celsius}$, well below the bulk
+  \SI{68}{\celsius}~\cite{posa2021rational}; our \TIMT{} of \SI{60.7}{\celsius} lies between that and the
+  \SI{66.2}{\celsius} of their nanogap device~\cite{posa2023interplay}.
+\item Noise is a theme of the group: relative current noise rises by an order of magnitude just before the set and
+  reset of \VO{} and limits how reproducible \Vset{} can be~\cite{schmid2026voltage}; in filamentary
+  \ce{Ta2O5}/\ce{Nb2O5} devices the noise is tunable over orders of magnitude and can serve as a resource in Hopfield
+  networks~\cite{santa2021noise,fehervari2024noise}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+The examiners built this exercise from their own research line. Knowing that line tells the student which
+questions are likely and which numbers they will compare our result with. The group sits at the Department of
+Physics of BME (Halbritter, Balogh, Santa, Pollner, Molnar D.), in the HUN-REN-BME Condensed Matter Research Group, and works with the
+Nanosensors Laboratory of the HUN-REN Centre for Energy Research, which makes the \VO{} films and the nanogaps
+(Volk, Molnar Gy., Posa, Torok), and with the group of Leuthold at ETH Zurich (Csontos), which supplies the
+broadband, picosecond measurements~\cite{schmid2024picosecond,pollner2026vo}.
+
+Their research has three threads that meet in our exercise.
+\begin{enumerate}
+\item \textbf{Volatile Mott switches (\VO{}).} A two-terminal \VO{} nanogap is a threshold switch: above \Vset{}
+  a local metallic region forms; below \Vreset{} it disappears. The physics question is how much of the set is Joule
+  heating and how much is the electric field. A pure thermal model predicts that the set power vanishes linearly at
+  the transition temperature $T_c$,
+  \begin{equation}
+    P_\mathrm{set}=\frac{T_c-T_0}{\Rth},
+  \end{equation}
+  with $T_0$ the base temperature and \Rth{} the thermal resistance from the hot spot to the bath. A field-assisted
+  conduction adds a voltage dependence to the insulating resistance already at low bias,
+  \begin{equation}
+    R(V,T)=R_0(T)\exp\!\left[-\left(V/V_c\right)^{\alpha}\right],
+  \end{equation}
+  where $\alpha=1/2$ stands for Poole--Frenkel conduction, $\alpha=1$ for Zener tunnelling and $\alpha=2$ for
+  phonon-assisted tunnelling~\cite{posa2023interplay}.
+\item \textbf{Filamentary (non-volatile) memristors} (\ce{Ag2S}, \ce{Ta2O5}, \ce{Nb2O5}). Here a few-atom metallic
+  filament forms across a thin oxide. Near the conductance quantum $G_0=2e^2/h\approx\SI{77.5}{\micro\siemens}$
+  the device is a quantum point contact, and the group reads its individual transmission channels with
+  superconducting subgap spectroscopy~\cite{torok2020breaking,torok2023quantum}.
+\item \textbf{Speed, noise and circuits.} Pulsed measurements through a \SI{50}{\ohm} transmission line, the same
+  principle as Task 4 of our exercise ($V_\mathrm{trans}/V_\mathrm{in}=2Z_0/(2Z_0+R)$), give real-time resistance
+  traces with picosecond resolution~\cite{csontos2023picosecond,schmid2024picosecond}. Low-frequency $1/f$ noise
+  spectroscopy gives the size and dynamics of the active region~\cite{santa2019universal,santa2021noise}. The devices
+  are then combined into small dynamical circuits: oscillators, spiking neurons, reservoir layers and Hopfield
+  networks~\cite{molnar2026neural,molnar2026high,fehervari2024noise,pollner2026vo}.
+\end{enumerate}
+
+\section{Findings by source}
+
+\subsection{VO2 nanogap devices: material and mechanism}
+
+\source{posa2021rational}{P\'osa et al.\ 2021, Nanomaterials}
+How the group makes its \VO{}: metallic vanadium is oxidised in air. An annealing window of
+\SIrange{3.0}{3.5}{\hour} at an optimal \SI{400}{\celsius} gives \VO{}-rich layers (confirmed by electron
+diffraction). The resistance contrast $R_{30\,^\circ\mathrm{C}}/R_{100\,^\circ\mathrm{C}}$ was 44 to 68, and the
+transition temperature, from both resistance and ellipsometry, was $49\pm\SI{7}{\celsius}$, against
+$68\pm\SI{6}{\celsius}$ for bulk \VO{}. Trust: one deposition route, film-level measurements; it shows the
+spread such films have, not the cause of the lowering for a given device.
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.}
+The parent paper of our devices. Lateral devices on Si/\ce{SiO2}: \SI{100}{\nano\metre} of V oxidised to about
+\SI{220}{\nano\metre}, a grainy \ce{V2O5} bottom layer ($180\pm\SI{10}{\nano\metre}$) under a
+\SIrange{30}{50}{\nano\metre} \VO{} top layer (EELS); Ti/Au electrodes, one V-shaped, about \SI{30}{\nano\metre}
+apart at the tip. Numbers: insulating gap $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$ from an Arrhenius fit;
+$T_c=\SI{66.22}{\celsius}$ on heating, back-transition \SI{7.2}{\celsius} lower; ratio $>600$ between
+\SI{30}{\celsius} and \SI{100}{\celsius}; discrete steps in $R(T)$ attributed to only a few grains carrying the
+current. With $\RS=\SI{380}{\ohm}$, $\Vset=\SI{1.71}{\volt}$, unipolar, stable for $10^4$--$10^5$ cycles. \Vset{}
+grows with electrode separation (\SIrange{15}{75}{\nano\metre} tested). Between \SI{30.4}{\celsius} and
+\SI{66}{\celsius} base temperature, \Vset{} falls linearly while $I_\mathrm{set}\approx\SI{40}{\micro\ampere}$ stays
+nearly constant; the linear $P_\mathrm{set}(T_0)$ extrapolates to zero at about \SI{80}{\celsius}, not at $T_c$, and
+$R(V)$ already falls at low bias, which pure Joule heating cannot do. The low-bias nonlinearity gives $\alpha=0.9$ to
+$1.07$, i.e.\ Zener-type conduction. Fields before the set exceed \SI{0.5}{\mega\volt\per\centi\metre}. A COMSOL
+model with both Joule heating and a field-dependent resistivity reproduces the data with a nearly
+temperature-independent \Rth{}; the pure thermal model needs a strongly temperature-dependent \Rth{}. Trust: high;
+careful single-device study with simulation, but one geometry.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/B6/posa_fig1.png}
+\caption{The group's nanogap \VO{} device. (a) Process: V on \ce{SiO2}/Si, thermal oxidation into \ce{V2O5} under
+\VO{}, Ti/Au electrodes \SI{30}{\nano\metre} apart. (b,c) SEM before and after cycling (scale bars \SI{500}{} and
+\SI{200}{\nano\metre}). (d) EELS of the two layers. (e) $R(T)$: compare with our \SI{54}{\kilo\ohm}$\to$\SI{60}{\ohm}
+curve with \TIMT{} = \SI{60.7}{\celsius}. (f) The unipolar volatile I(V) loop, the same shape as our task~2.%
+\credit{posa2023interplay}{Fig. 1}{CC BY 4.0}}
+\label{fig:B6:posa}
+\end{figure}
+
+\subsection{Speed limits: picosecond switching}
+
+\source{csontos2023picosecond}{Csontos et al.\ 2023, Adv.\ Electron.\ Mater.}
+Ta/\ce{Ta2O5}(\SI{5}{\nano\metre})/Pt crosspoints with a $180\times\SI{150}{\nano\metre}$ overlap, embedded in a coplanar
+waveguide and measured with \SI{65}{\giga\hertz}-class instruments. Bipolar, multilevel switching was cycled by
+\SI{20}{\pico\second} pulses of alternating polarity. The set completes within the bandwidth limit of the set-up;
+the reset outlasts the pulse, which the authors attribute to thermal diffusion. This is the methodological template
+for the \VO{} work below. Trust: high; filamentary oxide, not \VO{}.
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano}
+Nanoscale \VO{} memristors (\SI{40}{\nano\metre} \VO{} on \SI{180}{\nano\metre} \ce{V2O5}, Ti/Au electrodes forming
+a coplanar waveguide, gap about \SI{30}{\nano\metre}, parasitic capacitance about \SI{2}{\femto\farad}). Pulses of
+\SI{20}{\pico\second} FWHM and amplitude below \SI{1.7}{\volt} set the device; incubation times went down to
+\SI{15}{\pico\second}; switching energies started at a few femtojoules (\SIrange{1}{5}{\femto\joule} quoted). The
+LRS resistance depends on the set-pulse energy (a larger metallic volume). With a \SI{20}{\pico\second},
+\SI{0.2}{\volt} probe instead of a long readout, the HRS was recovered within \SI{600}{\pico\second}; the authors
+chose the short probe explicitly to minimise the role of the readout in maintaining the LRS. Earlier electrical
+work had reached only $\geq\SI{300}{\pico\second}$ set and $\gg\SI{1}{\nano\second}$ reset at $\geq\SI{100}{\femto\joule}$.
+Trust: high; best-case conditions (short probe, overdriven set pulse), as the group itself stresses later~\cite{pollner2026vo}.
+
+\source{molnar2018situ}{Moln\'ar et al.\ 2018, Nanoscale}
+Nb/\ce{Nb2O5}/PtIr nanojunctions (abstract read). ON and OFF states are well separated at low bias, but at the
+switching bias the I(V) becomes so nonlinear that both impedances fall to about \SI{50}{\ohm}, i.e.\ matched to
+the line. This overrides the RC limit and gave nanosecond switching between several states with sub-nanosecond
+pulses. Trust: moderate (abstract only).
+
+\subsection{VO2 oscillators and neural circuits}
+
+\source{pollner2026vo}{Pollner et al.\ 2026, Adv.\ Electron.\ Mater.}
+The closest paper to our task~5. Conventional circuit (Fig.~\ref{fig:B6:osc}a): source, series \RS{}, \VO{} with a
+parallel $C$; with $\RS=\SI{380}{\ohm}$ the device simply switches, but for $\RS>\SI{4500}{\ohm}$ the load line no
+longer crosses a stable state and the circuit self-oscillates, here at \SI{406}{\kilo\hertz}. Devices on
+\ce{Al2O3} (less stray capacitance than doped Si), \SI{50}{\nano\metre} epitaxial \VO{} (a different film route from
+the oxidised-V devices above), Ti/Au electrodes, gaps
+\SIrange{30}{60}{\nano\metre}. By removing the external capacitor and treating cables as transmission lines (already
+a \SI{0.25}{\metre} cable to a high-impedance scope limits the frequency), they reached \SI{167}{\mega\hertz}
+(previous \VO{} record \SI{9}{\mega\hertz}; a \ce{TaO_x} oscillator reached \SI{250}{\mega\hertz} only with a
+transistor). Pulsed tests (Fig.~\ref{fig:B6:pulse}) define set time to $<\SI{2}{\kilo\ohm}$ and reset time to
+$>\SI{10}{\kilo\ohm}$: reference \SI{5.4}{\nano\second} set and \SI{9.6}{\nano\second} reset; raising the pulse
+amplitude (\SIrange{1.7}{2.1}{\volt}) shortens the set to \SI{3.7}{} and \SI{2.8}{\nano\second} but lengthens the
+reset to \SI{36.4}{} and \SI{54.4}{\nano\second}; raising the readout offset (\SIrange{0.31}{0.64}{\volt}) lengthens
+the reset from \SI{4.4}{\nano\second} (at \SI{0.31}{\volt}) to \SI{28.8}{\nano\second} and then $\gg\SI{100}{\nano\second}$ (stuck ON);
+the \SI{600}{\pico\second} best case needs zero readout voltage~\cite{schmid2024picosecond}. A \SI{100}{\giga\hertz} set-up showed \SI{103}{\mega\hertz} oscillation with
+\SI{1.2}{\nano\second} rise and \SI{3.4}{\nano\second} fall: the reset limits the frequency. Trust: high; the
+analysis uses the same transmission formula as our Task~4.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/B6/pollner_fig1.png}
+\caption{(a) The conventional \VO{} relaxation oscillator (series \RS{}, parallel $C$), the circuit of our
+unmeasured task~5; (c) its \SI{406}{\kilo\hertz} output: slow RC charging of $V_\mathrm{bias}$, a current spike at
+each set. (b,d) The ultrafast version without external $C$ reaches \SI{167}{\mega\hertz}. (e,f) Stack and
+V-shaped gap (\SIrange{30}{60}{\nano\metre}); (g) I(V) with threshold near \SI{0.6}{\volt}.%
+\credit{pollner2026vo}{Fig. 1}{CC BY 4.0}}
+\label{fig:B6:osc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/B6/pollner_fig5.png}
+\caption{Set and reset under pulses, measured as in our Task~4 (AWG, device, \SI{50}{\ohm} scope; $R_M$ from the
+transmitted voltage). Left: larger pulse amplitude, faster set but slower reset ($t^A_1<t^A_2<t^A_3$). Right: a
+higher readout offset after the pulse slows the reset and at \SI{0.64}{\volt} (red) the device stays ON. Note the
+shape of the recovery: slow at first, then a fast final rise, as in the supervisor's data of our exercise.%
+\credit{pollner2026vo}{Fig. 5b--g}{CC BY 4.0}}
+\label{fig:B6:pulse}
+\end{figure}
+
+\source{molnar2026neural}{Moln\'ar et al.\ 2025/2026, Adv.\ Electron.\ Mater.}
+(Published online 2025; volume 12, 2026.) Uses not the multilevel weights but the exponential voltage dependence of
+the switching speed of a non-volatile Ta/\ce{Ta2O5}/Pt crosspoint. One memristor with a series resistor tells
+sub-threshold from super-threshold pulses and finds neural spikes buried in noise; coupled to a \VO{} (Au/\VO{}/Au)
+oscillator it forms a neuron that fires an output pulse on detection and resets itself autonomously; two
+memristors plus a linear readout predict the output of an external dynamical system. Trust: high (open, CC BY);
+demonstrator scale.
+
+\source{molnar2026high}{Moln\'ar et al.\ 2026, arXiv preprint}
+\ce{Ta2O5} memristors as a reservoir layer with tunable programming and forgetting times. Six channels with fixed
+forgetting times, or only two with optimised forgetting times, give high accuracy on time-series benchmarks; by
+raising the input voltages the same layer runs from the kHz to the MHz range. Trust: preprint, not yet refereed.
+
+\subsection{Noise}
+
+\source{santa2019universal}{S\'anta et al.\ 2019, Nanoscale}
+Ag filaments in redox memristors down to the atomic limit. The $1/f$ current noise comes from resistance
+fluctuations of defects inside the filament; the noise ratio (\SIrange{0.01}{1}{\percent}) depends only on the
+device resistance, not on the electrolyte or forming, and shows the diffusive-to-ballistic crossover. Trust: high.
+
+\source{santa2021noise}{S\'anta et al.\ 2021, ACS Appl.\ Mater.\ Interfaces}
+Ta/\ce{Ta2O5}/PtIr and Nb/\ce{Nb2O5}/PtIr point contacts, Al/\ce{Nb2O5}/Pt crosspoints, and earlier \ce{Ag2S} data,
+all below $G_0^{-1}\approx\SI{12.9}{\kilo\ohm}$. Noise integrated over \SI{100}{\hertz}--\SI{50}{\kilo\hertz}. The
+oxides are about an order of magnitude quieter than the \ce{Ag2S} devices (diffusive-regime $\Delta I/I$ lower by a factor of about 14 for
+\ce{Nb2O5} and 31 for \ce{Ta2O5}); $\Delta I/I\propto R^{3/2}$ in the diffusive and $\propto R^{1/4}$ in the
+ballistic regime, with the crossover at about \SI{1.5}{\kilo\ohm} (\ce{Nb2O5}), \SI{2.5}{\kilo\ohm} (\ce{Ta2O5}) and \SI{400}{\ohm} (\ce{Ag2S}). Choosing material and
+resistance state tunes the noise by orders of magnitude. Trust: high (read through the PMC full text).
+
+\source{schmid2026voltage}{Schmid et al.\ 2026, ACS Appl.\ Mater.\ Interfaces}
+Noise spectroscopy on \VO{} devices with Ti(\SI{10}{\nano\metre})/Pt(\SI{50}{\nano\metre}) contacts across a gap of
+about \SI{40}{\nano\metre}, the same electrode metal as our chip; \SI{40}{\nano\metre} \VO{} on
+\SI{180}{\nano\metre} \ce{V2O5}; $\Vset\approx\SI{1.2}{\volt}$ with $\RS=\SI{380}{\ohm}$. Far from the thresholds
+the relative noise is voltage independent and also base-temperature independent ($\Delta R/R$ constant although $R$
+changes by a factor of two). Approaching \Vset{} in the HRS or \Vreset{} in the LRS, the relative noise rises by about
+an order of magnitude: a precursor of the transition. A 2D resistor-network model
+($5\times5\times\SI{40}{\nano\metre}$ cells) traces it to phase fluctuations near the percolation threshold. The precursor
+noise is consistent with the cycle-to-cycle spread of \Vset{}, so noise sets a lower bound on threshold variability.
+The HRS is quieter than filamentary devices of similar resistance (bulk-like transport). Trust: high; also on arXiv.
+
+\source{fehervari2024noise}{Feh\'erv\'ari et al.\ 2024, APL Mach.\ Learn.}
+Simulated memristive Hopfield networks solving max-cut, with noise models taken from measured devices. Noise varies
+by orders of magnitude with material and resistance state; the paper separates the effects of programming accuracy
+and of ON/OFF-state noise and proposes noise tailoring and noise annealing, compared with injected external
+perturbation. Trust: simulation only, but on measured noise data.
+
+\subsection{Atomic-scale filaments and the group's roots}
+
+\source{torok2020breaking}{T\"or\"ok et al.\ 2020, Nano Lett.}
+Nb/\ce{Nb2O5} junctions (\unverified{\SI{20}{\nano\metre} oxide, measured at \SI{1.4}{\kelvin}, below the Nb $T_c$ of \SI{9.22}{\kelvin}}; abstract read only).
+Superconducting subgap spectroscopy decomposes the conductance into channel transmissions (the ``quantum PIN code''):
+the high-conductance ON state is a truly atomic-sized metallic filament (abstract); \unverified{one dominant, nearly open channel ($\tau_1\approx0.6$--$0.9$) plus a weaker one near $1\,G_0$}.
+
+\source{torok2023quantum}{T\"or\"ok et al.\ 2023, ACS Appl.\ Nano Mater.}
+The same method on \ce{Ta2O5}: filaments of 3 to 8 Ta atoms at the narrowest point; the diameter does not change on
+switching; instead oxygen vacancies move and build or remove a barrier at the bottleneck, changing the transmission
+of open channels.
+
+\source{gubicza2015non}{Gubicza et al.\ 2015, Nanoscale}
+Ag/\ce{Ag2S} nanojunctions contacted by a tip (abstract read): the resistance change under a bias pulse is strongly
+non-exponential, so response times differ greatly with bias; this gives fast write/erase but stability against
+reading. The same idea (exponential voltage dependence of speed) drives the 2025 neural circuits~\cite{molnar2026neural}.
+
+\source{gubicza2016asymmetry}{Gubicza et al.\ 2016, Sci.\ Rep.}
+Ag--\ce{Ag2S}--Ag junctions switch with a polarity set only by the geometric asymmetry of the electrodes, enabling a
+simple planar design (abstract read). Note the analogy with the V-shaped electrode of the \VO{} devices, which
+focuses the active region.
+
+\source{makk2012correlation}{Makk et al.\ 2012, ACS Nano}
+The group's earlier field, before memristors: mechanically controllable break junctions of atomic and single-molecule
+contacts (Al, Ta, Fe, V point contacts; Pt--CO--Pt and Au--bipyridine--Au molecules), analysed with a 2D cross-correlation of conductance histograms
+(abstract-level reading). This is the origin of the statistical, atomic-scale view of conductance (channels,
+$G_0$, noise) that the group later applied to filaments.
+
+\section{Synthesis}
+The group treats a memristor as a physical system first and a circuit element second. For \VO{} their answer to
+``thermal or electronic?'' is ``both'': the set power behaves thermally, but the low-bias nonlinearity and the
+offset of $P_\mathrm{set}(T_0)$ need a field effect~\cite{posa2023interplay}. The speed limit is set by heat:
+the set can be \SI{15}{\pico\second}, but the reset (cooling of the metallic volume) is slower and slows further when
+the circuit keeps a voltage on the device~\cite{schmid2024picosecond,pollner2026vo}, as for \ce{Ta2O5}
+filaments~\cite{csontos2023picosecond}. Noise is seen as information about the active volume and as a possible
+resource~\cite{santa2021noise,schmid2026voltage,fehervari2024noise}. One tension: the picosecond paper presents a
+\SI{600}{\pico\second} reset as the device limit~\cite{schmid2024picosecond}, while the oscillator paper shows that
+under realistic driving (readout offsets of \SIrange{0.31}{0.64}{\volt}) the reset is \SIrange{4.4}{54}{\nano\second} or
+longer~\cite{pollner2026vo}. Both are right;
+the conditions differ.
+
+\begin{table}[H]
+\centering\small
+\caption{The group's \VO{} devices next to ours. ``--'' = not given in the source.}
+\label{tab:B6:devices}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & P\'osa 2023 & Schmid 2024 & Schmid 2026 & Pollner 2026 & Ours (R5C5) \\
+\midrule
+Electrodes, gap & Ti/Au, \SI{30}{\nano\metre} & Ti/Au, \SI{30}{\nano\metre} & Ti/Pt, \SI{40}{\nano\metre} & Ti/Au, \SIrange{30}{60}{\nano\metre} & Ti/Pt, about \SI{30}{\nano\metre} \\
+Substrate & \ce{V2O5}/\ce{SiO2}/Si & \ce{V2O5} on \ce{Al2O3} & \ce{V2O5} & epitaxial \VO{} on \ce{Al2O3} & \SI{50}{\nano\metre} \VO{} on \ce{SiO2} (manual Fig.~I.3.1b; what lies below is not shown) \\
+$T_c$ heating / hysteresis & \SI{66.2}{\celsius} / \SI{7.2}{\celsius} & -- & -- & -- & \SI{60.7}{\celsius} / \SI{2.7}{\celsius} \\
+\Vset{} (DC) & \SI{1.71}{\volt} & pulse $<\SI{1.7}{\volt}$ & $\approx\SI{1.2}{\volt}$ & $\approx\SI{0.6}{\volt}$ & \SI{2.79}{\volt} \\
+$I_\mathrm{set}$, $P_\mathrm{set}$ & \SI{40}{\micro\ampere}, $\approx\SI{68}{\micro\watt}$ & few fJ per set & -- & -- & \SI{90}{\micro\ampere}, \SI{0.26 \pm 0.02}{\milli\watt} (four loops) \\
+Fastest set / reset & -- & \SI{15}{\pico\second} / \SI{600}{\pico\second} & -- & \SI{2.8}{\nano\second} / \SI{4.4}{\nano\second} & device 2p2: $\leq\SI{10}{\nano\second}$ / $t_{50}=\SI{0.12}{\micro\second}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent $P_\mathrm{set}$ for P\'osa 2023 is our product $\SI{1.71}{\volt}\times\SI{40}{\micro\ampere}$; the
+\Vset{} of Pollner 2026 is read from their Fig.~1g; our times are from the supervisor's device ``2p2''.
+
+\begin{ourlab}
+\textbf{\TIMT{} of \SI{60.7}{\celsius}.} The group's own thermally oxidised films switch at $49\pm\SI{7}{\celsius}$
+\cite{posa2021rational} and their nanogap device at \SI{66.2}{\celsius} \cite{posa2023interplay}. Ours lies between
+these values, so a loop centre \SIrange{5.6}{8.5}{\kelvin} below the crystal values of \SIrange{65}{68}{\celsius} (and about \SI{3}{\kelvin} below their nanogap device) is within what the group's oxidised-vanadium films show; P\'osa et al.\ name non-stoichiometry, stress from the \ce{SiO2} substrate or small grains as possible causes~\cite{posa2021rational}, and we cannot tell which one acts in our chip. The thermometer chain makes our absolute value uncertain by about \SI{\pm 2}{\kelvin} (Chapter~\ref{ch:X2}); a sensor lag narrows the measured loop but hardly moves its centre (Chapter~\ref{ch:S1}). Our narrower hysteresis
+(\SI{2.7}{\celsius} against \SI{7.2}{\celsius}) is plausible for a different grain structure, but a sensor that lags the chip would also narrow the measured loop, and we had a single
+run.
+
+\textbf{Set power.} P\'osa et al.\ set at $\SI{1.71}{\volt}\times\SI{40}{\micro\ampere}\approx\SI{68}{\micro\watt}$;
+we needed $P_\mathrm{set}=\SI{0.26 \pm 0.02}{\milli\watt}$ (four-loop mean, DC-analysis Chapter~\ref{ch:G2a}; \SI{0.27}{\milli\watt} in the first loop) at a mean \SI{2.79}{\volt} and about \SI{0.09}{\milli\ampere} (the current is rounded, so the product of the rounded values, \SI{0.25}{\milli\watt}, is not exact), about four times more. Since
+\Vset{} grows with gap size \cite{posa2023interplay}, a wider effective gap or a less focused active region is one possible reason (our nominal gap is also about \SI{30}{\nano\metre}, so film quality, contacts and the different series resistance, \SI{2.17}{\kilo\ohm} against \SI{380}{\ohm}, are equally possible); \unverified{the same could explain why four of five devices did not switch below \SI{4}{\volt}}. If the set
+were purely thermal, $\Rth\approx(\TIMT-T_0)/P_\mathrm{set}\approx(60.7-22)\,\mathrm{K}/\SI{0.27}{\milli\watt}
+\approx\SI{1.4e5}{\kelvin\per\watt}$ (first-loop power, with an assumed room temperature of \SI{22}{\celsius}). This is the thermal resistance a purely thermal set would need at a local hot spot (\SIrange{130}{144}{\kelvin\per\milli\watt}, depending on the assumed room temperature), inferred, not measured; the measured mean heating of the current path is only \SI{60 \pm 6}{\kelvin\per\milli\watt} (Chapters~\ref{ch:G2a} and \ref{ch:S1}). Our observation that the
+HRS at the set point (\SI{31}{\kilo\ohm}) matches only about \SI{44}{\celsius} on our $R(T)$ curve (switching-mechanism Chapter~\ref{ch:B3}) does not by itself show a field effect: the bending of our HRS branch follows the dissipated power, i.e.\ Joule heating, and the trigger is either a local hot spot about 1.9 times hotter than the mean or field-assisted, which one device at one stage temperature cannot decide; any field term is weaker than in the group's devices ($V_c>\SI{15}{\volt}$, Chapter~\ref{ch:B3}).
+
+\textbf{Relaxation.} The supervisor's $t_{50}$ growing from \SI{0.12}{\micro\second} to \SI{1.05}{\micro\second} as
+the readout rises, and the slow-then-fast recovery, are the same behaviour that Pollner et al.\ show in
+Fig.~\ref{fig:B6:pulse}: Pollner et al.\ attribute the slowdown to the finite voltage ($\gtrsim\Vreset$) left on the device and to the active region heating up slightly~\cite{pollner2026vo}; \unverified{our reading is that the readout power keeps the metallic volume warm until the resistance rises enough to cut the heating, after which the recovery collapses quickly}. The $t_{50}=\SI{0.12 \pm 0.03}{\micro\second}$ of device 2p2 (recorded by the supervisor on the same chip and set-up, evaluation ours; not a property of our R5C5, whose thermal time was not measured) is roughly 12 to 27 times their reset times of \SIrange{4.4}{9.6}{\nano\second} (they used \SIrange{0.31}{0.53}{\volt} offsets on optimised devices); the definitions differ ($t_{50}$ against resistance crossing \SI{10}{\kilo\ohm}), so this is only an order of magnitude.
+
+\textbf{Oscillator.} Our design condition $\RS>\SI{4.3}{\kilo\ohm}$ is the same load-line criterion the group uses;
+for their (epitaxial, $\Vset\approx\SI{0.6}{\volt}$) device it gave \SI{4.5}{\kilo\ohm} \cite{pollner2026vo}. The
+criterion $(\Vset-\Vreset)/(I_\mathrm{reset}-I_\mathrm{set})$ is device specific, so the closeness of the two numbers
+is partly coincidence; it shows the same order of magnitude, not a validation. Our estimate: the charging time from \Vreset{} to \Vset{} is $t\approx\RS C\ln\frac{V_0-\Vreset}{V_0-\Vset}=\SI{10}{\micro\second}\times\ln\frac{3.71}{1.21}\approx\SI{11}{\micro\second}$, i.e.\ about \SI{90}{\kilo\hertz} (the fast discharge is neglected; with the current leaking through the HRS the simulations give about 55--\SI{60}{\kilo\hertz}, see the oscillator-simulation Chapter~\ref{ch:G3a}). The settled prediction is therefore about \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured $\Vset$ drift: the \SI{11}{\micro\second} / \SI{90}{\kilo\hertz} estimate above neglects the current through the high resistance state, and nothing was measured (Chapter~\ref{ch:S1}). The capacitance of their \SI{406}{\kilo\hertz} circuit is not stated in the text we read, so the two frequencies are not comparable beyond ``same regime''.
+
+\textbf{The 9 V pulse that did not switch.} Here the literature does not help us: their devices set with
+$<\SI{1.7}{\volt}$ in \SI{20}{\pico\second} \cite{schmid2024picosecond}. The \SI{333}{\nano\second} pulse put \SI{9.0 \pm 0.1}{\volt} on the device (hard bounds 5.1 to \SI{10.1}{\volt} from the measured channels), a power of 1.5 to \SI{1.6}{\milli\watt}. The DC set power is not the right yardstick: the DC heat path of R5C5 is slow (more than about 5 to \SI{12}{\micro\second}, inferred). The right comparison is the only pulsed threshold measured on this chip, on device 2p2: no set at 2.3 to \SI{2.9}{\milli\watt}, set at 3.8 to \SI{4.5}{\milli\watt}. Our pulse was below it. R5C5 did not switch, but its resistance during the pulse was 12 to \SI{20}{\percent} lower than in longer low-voltage readings, so it did respond (Chapters~\ref{ch:G2b} and \ref{ch:S1}).
+
+\textbf{One sentence for the talk:} ``Our device behaves like the group's published nanogaps, with a lower
+transition temperature typical of oxidised-vanadium films and a set driven by Joule heating, whose trigger, a local hot spot or field assistance, one device cannot decide; on device 2p2 of the same chip the reset
+slows down when the readout keeps it warm, as seen in your oscillator study.''
+\end{ourlab}
+
+\section{Likely questions}
+\QA{Is the set in your device thermal or electronic?}{Both. In the group's devices $P_\mathrm{set}(T_0)$ is linear but
+extrapolates to about \SI{80}{\celsius} instead of $T_c$, and $R(V)$ drops at low bias with a Zener-like exponent
+$\alpha\approx1$; only a combined model fits \cite{posa2023interplay}. In our device the bending of the HRS branch follows the dissipated power (Joule heating), and the HRS at the set point corresponds to a mean of only
+about \SI{44}{\celsius}, so the trigger is either a local hot spot or field-assisted; one device at one stage temperature cannot decide, and any field term is weaker than theirs ($V_c>\SI{15}{\volt}$, Chapter~\ref{ch:B3}).}
+\QA{Why is your transition at \SI{60.7}{\celsius}, not \SI{68}{\celsius}?}{Thermally oxidised V films switch lower;
+the group found $49\pm\SI{7}{\celsius}$ for such films \cite{posa2021rational}. Against the crystal values of \SIrange{65}{68}{\celsius} our loop centre is \SIrange{5.6}{8.5}{\kelvin} low, and about \SI{3}{\kelvin} below the group's nanogap device. Stoichiometry and grain structure are the likely cause; the thermometer chain adds about \SI{\pm 2}{\kelvin} to the absolute value (Chapter~\ref{ch:X2}), while a sensor lag narrows the loop but hardly moves its centre.}
+\QA{How fast can these devices switch, and what limits an oscillator?}{Set in \SI{15}{\pico\second} with a few fJ;
+reset in \SI{600}{\pico\second} at best \cite{schmid2024picosecond}. In an oscillator the reset (cooling) dominates
+and slows with the voltage left on the device; record \SI{167}{\mega\hertz} \cite{pollner2026vo}.}
+\QA{Why does the relaxation slow down at a higher readout voltage?}{Pollner et al.\ attribute it to the finite voltage ($\gtrsim\Vreset$) left on the device and slight heating of the active region; \unverified{in our reading the readout current keeps dissipating power in the
+metallic region, which delays its cooling below \TIMT}. Pollner et al.\ see the reset time grow from \SI{9.6}{} to
+$\gg\SI{100}{\nano\second}$ as the offset rises from \SI{0.53}{} to \SI{0.64}{\volt} \cite{pollner2026vo}.}
+\QA{Is noise only a problem?}{No. It limits \Vset{} reproducibility \cite{schmid2026voltage}, but its level is tunable
+by material and resistance state \cite{santa2021noise} and can be exploited by noise annealing in Hopfield networks
+\cite{fehervari2024noise}.}
+\QA{How does this relate to quantum devices?}{The group's filament work is literally quantum transport: single
+channels near $G_0$ read by superconducting spectroscopy \cite{torok2020breaking,torok2023quantum}. The \VO{}
+switch itself is a classical, thermally assisted phase transition at room temperature; it is not a qubit.}

@@ -1,0 +1,42 @@
+[
+ {
+  "file": "G2a_fig1_arrhenius.pdf",
+  "source_key": "own",
+  "figure": "own work (g2a_01_arrhenius.py)",
+  "licence": "own work, student's raw data",
+  "url": "Research/analysis/G2a/g2a_01_arrhenius.py",
+  "caption": "Arrhenius plot of R(T) of R5C5 (heating, cooling) and local activation energy"
+ },
+ {
+  "file": "G2a_fig2_thermometer.pdf",
+  "source_key": "own",
+  "figure": "own work (g2a_02_thermometer.py)",
+  "licence": "own work, student's raw data",
+  "url": "Research/analysis/G2a/g2a_02_thermometer.py",
+  "caption": "HRS resistance and effective temperature against bias and dissipated power; Rth = 60 K/mW"
+ },
+ {
+  "file": "G2a_fig3_mechanism.pdf",
+  "source_key": "own",
+  "figure": "own work (g2a_02_thermometer.py)",
+  "licence": "own work, student's raw data",
+  "url": "Research/analysis/G2a/g2a_02_thermometer.py",
+  "caption": "-ln(R/R0) against P, V and sqrt(V): only the power linearises it"
+ },
+ {
+  "file": "G2a_fig4_lrs.pdf",
+  "source_key": "own",
+  "figure": "own work (g2a_03_lrs_vset.py)",
+  "licence": "own work, student's raw data",
+  "url": "Research/analysis/G2a/g2a_03_lrs_vset.py",
+  "caption": "LRS: voltage plateau at 231 mV, reset point, power against holding power"
+ },
+ {
+  "file": "G2a_fig5_vset_T0.pdf",
+  "source_key": "own",
+  "figure": "own work (g2a_03_lrs_vset.py)",
+  "licence": "own work, student's raw data",
+  "url": "Research/analysis/G2a/g2a_03_lrs_vset.py",
+  "caption": "Predicted set voltage against stage temperature, four estimates"
+ }
+]

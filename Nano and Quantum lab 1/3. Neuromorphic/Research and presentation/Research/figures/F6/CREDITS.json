@@ -1,0 +1,26 @@
+[
+ {
+  "file": "goto2016_fig1.png",
+  "source_key": "goto2016bifurcation",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/srep21686",
+  "caption": "Single KPO: classical pitchfork bifurcation and Wigner function of the cat state"
+ },
+ {
+  "file": "iyama2024_fig2.png",
+  "source_key": "iyama2024observation",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-023-44496-1",
+  "caption": "Measured Wigner tomography: Fock states mapped to cat states in a superconducting KPO"
+ },
+ {
+  "file": "own_energy_scale.png",
+  "source_key": "own",
+  "figure": "own calculation",
+  "licence": "own work",
+  "url": "figures/F6/own_energy_scale.py",
+  "caption": "Energy per cycle / kBT: VO2 oscillator vs photons and a Kerr cat"
+ }
+]

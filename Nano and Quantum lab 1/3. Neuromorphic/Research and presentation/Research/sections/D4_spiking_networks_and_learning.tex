@@ -1,0 +1,181 @@
+% D4 : Spiking neural networks and learning rules in hardware
+\chapter{Spiking neural networks and learning rules in hardware}\label{ch:D4}
+
+\begin{takeaways}
+\begin{itemize}
+\item Training a spiking network by gradient descent fails at the spike itself: the output $S=\Theta(U-\vartheta)$ has a derivative that is zero everywhere except at threshold, where it is undefined. The standard fix is a \emph{surrogate gradient}, e.g.\ the derivative of a fast sigmoid used only in the backward pass~\cite{neftci2019surrogate}. E-prop replaces backpropagation through time by local eligibility traces times a learning signal and comes close to it (TIMIT framewise error about \SI{34.6}{\percent} versus \SI{32.9}{\percent}, read from Fig.~2c)~\cite{bellec2020solution}.
+\item SNN hardware does not win everywhere. On Intel's Loihi (\num{131072} neurons on 128 cores), ``conventional feedforward deep neural networks show modest if any benefit''. Recurrent, sparse, temporally coded networks gain orders of magnitude: for example a \num{6e4} times lower energy--delay product than a GPU on sequential MNIST at batch size 1, falling to \num{37} times against larger batches~\cite{davies2021advancing}.
+\item Device-level learning is real but mostly small. One example is STDP learning in a $20\times20$ passive Pt/\ce{Al2O3}/\ce{TiO_{2-x}}/Pt crossbar driving a \emph{discrete silicon} LIF neuron~\cite{prezioso2018spike}. Another used phase-change devices, where grouping $N=7$ devices per synapse cut misclassified inputs from 49 ($N=1$) to 0 in a smaller correlation experiment; a run with more than a million devices classified \SI{99.91}{\percent} of the inputs correctly~\cite{boybat2018neuromorphic}.
+\item Volatile memristors give \emph{fading memory}, which is exactly what reservoir computing needs. In a WOx reservoir with $\tau\approx\SI{50}{\milli\second}$, 88 devices reached \SI{88.1}{\percent} on handwritten digits~\cite{du2017reservoir}. A Ti/\ce{TiO_x}/\ce{TaO_y} reservoir with $t_0\approx\SI{400}{\micro\second}$ reached a \SI{0.4}{\percent} word error rate on spoken digits~\cite{zhong2021dynamic}.
+\item VO$_2$ threshold switches already serve as LIF and adaptive-LIF neurons: $V_\mathrm{th}\approx\SI{3.4}{\volt}$, $V_\mathrm{hold}\approx\SI{1.45}{\volt}$, switching in under \SI{70}{\nano\second} (on) and \SI{60}{\nano\second} (off), and spiking at roughly \SIrange{140}{460}{\kilo\hertz}~\cite{yuan2023neuromorphic}. Arrays of thermally coupled VO$_2$ neuristors reach \SI{96}{\percent} on MNIST as a reservoir \emph{in simulation}~\cite{zhang2024collective}.
+\item A VO$_2$ device on our chip (device 2p2, the supervisor's data set) relaxes in $t_{50}=\SIrange{0.12}{1.05}{\micro\second}$, tuned by the readout voltage. That is about $4\times10^{2}$ (vs.\ \ce{TiO_x}/\ce{TaO_y}) to $4\times10^{5}$ (vs.\ WOx) times faster than the ionic reservoirs above and suits input events spaced by about \SIrange{0.1}{1}{\micro\second} (MHz rates), not speech or ECG at their natural speed.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+An artificial neuron (Chapter on VO$_2$ neurons) is only useful inside a network that can be trained. A spiking neural network (SNN) passes binary events in continuous time instead of real numbers at every clock tick. The workhorse model is the leaky integrate-and-fire (LIF) neuron, which in its circuit form reads~\cite{prezioso2018spike}
+\begin{equation}
+  C\,\frac{\mathrm{d}U}{\mathrm{d}t} = \sum_i G_i\,V^{\mathrm{pre}}_i(t) - \frac{U(t)}{R_\mathrm{L}},\qquad
+  \text{spike and reset when } U\ge\vartheta ,
+  \label{D4:eq:lif}
+\end{equation}
+where the synaptic conductances $G_i$ are the weights, and $\tau_\mathrm{m}=R_\mathrm{L}C$ is the membrane time constant. Three features are claimed to make spikes efficient: computation happens only when an event arrives, most neurons are silent most of the time (sparsity), and information can sit in spike \emph{timing} as well as in rates~\cite{roy2019towards,davies2021advancing}.
+
+\paragraph{The training problem.} Gradient descent needs $\partial y/\partial a$ for every unit. For a spiking unit $S(U)=\Theta(U-\vartheta)$ the derivative is zero everywhere except at $U=\vartheta$, where it is ill defined~\cite{neftci2019surrogate}. Three families of solutions exist~\cite{davies2021advancing,neftci2019surrogate}:
+\begin{enumerate}
+  \item \emph{Conversion}: train an ordinary ANN, then map its activations onto spike rates. It is simple, but it needs many spikes per value.
+  \item \emph{Direct training with surrogate gradients}: keep the true spiking forward pass, but in the backward pass replace $\Theta'$ by a smooth stand-in (for example the derivative of a fast sigmoid). Then use backpropagation through time (BPTT).
+  \item \emph{Online, local rules}: e-prop computes, at each synapse, an eligibility trace $e_{ji}^t$ forward in time. It multiplies the trace by a broadcast learning signal $L_j^t$: $\Delta W_{ji}\propto -\sum_t L_j^t e_{ji}^t$. No storage of the past is needed~\cite{bellec2020solution}. Spike-timing-dependent plasticity (STDP) is the fully local, unsupervised extreme: the weight change depends only on the time difference between pre- and post-synaptic spikes~\cite{jo2010nanoscale,prezioso2018spike}.
+\end{enumerate}
+
+\paragraph{Reservoir computing.} The cheapest way around the training problem is not to train the network at all. A fixed, nonlinear dynamical system with \emph{short-term (fading) memory} maps an input sequence $u(t)$ to a state $x(t)$. Only a linear readout $y(t)=\Theta\,x(t)$ is trained, by linear regression~\cite{du2017reservoir,zhong2021dynamic}. The reservoir needs two properties. Separation: different input histories give different states. Fading memory: the far past is forgotten~\cite{du2017reservoir}. A volatile memristor provides both for free: its conductance rises with each pulse and decays back with a time constant $\tau$. The design rule follows directly. The spacing of the input events must be comparable to $\tau$. If the spacing is much shorter, the device saturates; if it is much longer, each pulse is forgotten before the next one arrives~\cite{du2017reservoir}. This is the point where our measured relaxation time becomes a computing parameter.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/D4/davies_fig2_training}
+  \caption{The three routes to a trained spiking network. Conversion (top) maps ANN activations onto spike rates. Direct training (middle) applies BPTT with surrogate gradients to the spiking model offline. Online learning (bottom) updates weights on the chip itself. What to see: only the bottom route needs learning \emph{in} the hardware; the other two only need the hardware to run a fixed network.\credit{davies2021advancing}{Fig.~2}{CC BY 4.0}}
+  \label{D4:fig:training}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Algorithms: what SNNs can learn, and how}
+
+\source{roy2019towards}{Roy, Jaiswal, Panda 2019, Nature (review)}
+A review of spike-based algorithms and hardware. It covers the fundamentals of learning and hardware frameworks, and it names algorithm--hardware co-design as the main open challenge. We read only the abstract (paywalled). Use it as the general entry reference; take no numbers from it.
+
+\source{neftci2019surrogate}{Neftci, Mostafa, Zenke 2019, IEEE Signal Process.\ Mag.}
+A tutorial (open arXiv version) on why ordinary backpropagation fails for spiking units. The Heaviside output has a derivative that ``is zero everywhere except at $U=\vartheta$, where it is ill defined''. Surrogate gradient (SG) methods keep the spiking model unchanged and introduce a smooth pseudo-derivative only for the weight update. ``Smoothed'' SNNs, by contrast, change the model itself. Trust: a widely used tutorial, written by the group that introduced the method. It contains no hardware numbers.
+
+\source{bellec2020solution}{Bellec et al.\ 2020, Nat.\ Commun.}
+E-prop splits the exact gradient of a recurrent SNN into a local eligibility trace and a top-down learning signal. This removes the need to store the network history required by BPTT. It ``approaches the performance of BPTT''. On TIMIT framewise phoneme recognition (61 classes per \SI{10}{\milli\second} frame), the long short-term memory SNN (LSNN, LIF plus adaptive-threshold neurons) reaches about \SI{34.6}{\percent} error with e-prop versus \SI{32.9}{\percent} with BPTT. These two numbers were read from the bar labels of Fig.~2c. No neuron fired more often than \SI{12}{\hertz}. Trust: high (open, CC BY). This is the algorithm behind the VO$_2$ ALIF network of~\cite{yuan2023neuromorphic}.
+
+\source{davies2021advancing}{Davies et al.\ 2021, Proc.\ IEEE (Loihi survey)}
+A survey of all published Loihi benchmarks. Loihi implements \num{131072} LIF neurons on 128 cores. For feedforward deep networks the gain is ``modest if any''; GPUs win on dense, batched workloads (Fig.~\ref{D4:fig:edp}). Recurrent and temporally coded networks gain much more. An LSNN on sequential MNIST had a \num{6e4} times lower energy--delay product (EDP) than a GPU at batch size 1, and 37 times against larger batches. A robot-navigation network had 83 times lower EDP than an edge GPU. Trust: high, but it is the chip-maker's own survey; the comparisons are to the reference architectures the authors chose.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/D4/davies_fig3_edp}
+  \caption{Energy ratio (x) and solution-time ratio (y) of CPUs and GPUs relative to Loihi for every deep SNN benchmarked. Points to the upper right favour Loihi. What to see: the deep networks converted from ANNs (red) scatter from clearly worse than parity to roughly $10^{2}$ times lower energy, while the recurrent LSNN trained by BPTT (light blue) sits at roughly $2.5\times10^{2}$ (larger batches) to $10^{4}$ times lower energy. Arrows show how batching moves the GPU back toward parity.\credit{davies2021advancing}{Fig.~3}{CC BY 4.0}}
+  \label{D4:fig:edp}
+\end{figure}
+
+\subsection{Local learning in memristive synapses}
+
+\source{jo2010nanoscale}{Jo et al.\ 2010, Nano Lett.}
+This paper demonstrated a nanoscale silicon-based memristor and showed that a hybrid of CMOS neurons and memristor synapses supports spike-timing-dependent plasticity. It is the starting point of ``memristor as synapse''. We read only the abstract (paywalled), so we quote no device numbers.
+
+\source{prezioso2018spike}{Prezioso et al.\ 2018, Nat.\ Commun.}
+The synapses were Pt/\ce{Al2O3}/\ce{TiO_{2-x}}/Pt memristors, passively integrated (0T1R) in a $20\times20$ crossbar. The pre- and post-synaptic voltage pulses were shaped to give balanced STDP windows with about \SIrange{50}{200}{\percent} maximum conductance change for most devices. The network learned coincidence detection within 20 epochs (\SI{1.68}{\second} of spiking activity). It also re-learned a new pattern while forgetting the old one. Caveat in the authors' own words: the LIF neuron ``was realized with discrete conventional semiconductor circuits''. Only the synapses are memristive.
+
+\source{boybat2018neuromorphic}{Boybat et al.\ 2018, Nat.\ Commun.}
+Phase-change memory (PCM) synapses suffer from limited range, asymmetric, nonlinear and stochastic updates. The fix: each synapse is $N$ devices, with a global counter that selects which one to program. In an experiment learning temporal correlations, misclassified inputs fell from 49 ($N=1$) to 8 ($N=3$) and 0 ($N=7$); the same task scaled to 144\,000 input streams with $N=7$ (more than a million PCM devices) gave \SI{99.91}{\percent} correctly classified inputs. In simulation of an MNIST network (ideal \SI{97.8}{\percent}), the usual two-device differential synapse gave below \SI{15}{\percent}, while multi-memristive synapses exceeded \SI{88.9}{\percent}. Trust: high (IBM, open); the MNIST numbers are simulations with a measured device model.
+
+\source{wang2017memristors}{Wang et al.\ 2017, Nat.\ Mater.\ (diffusive memristors)}
+These are Ag-in-oxide ``diffusive'' memristors. \unverified{Ag disperses under bias and regroups spontaneously at zero bias, driven by interfacial energy minimisation, which the authors liken to synaptic \ce{Ca^{2+}} influx and extrusion.} \unverified{The decay gives short-term plasticity, and with stronger stimulation long-term plasticity.} This is the ionic analogue of our volatile VO$_2$ relaxation. The mechanism is different: in VO$_2$ the Joule-heated, metallic filament cools (Section~\ref{D4:sec:vo2}). Only the abstract was read.
+
+\subsection{Reservoir computing with volatile devices}
+
+\source{du2017reservoir}{Du et al.\ 2017, Nat.\ Commun.}
+The reservoir was 88 WOx memristors (from a $32\times32$ array) with a short-term memory time constant $\tau\approx\SI{50}{\milli\second}$. Pixel rows, cut into short sections, were fed as pulse streams of \SI{1.5}{\volt} write pulses (the small $5\times4$ demo of Fig.~\ref{D4:fig:du} used \SI{1}{\milli\second} pulses in \SI{3}{\milli\second} time frames; the MNIST run used two input rates, with time frames of \SI{0.8}{\milli\second} and \SI{4}{\milli\second}), and only a $176\times10$ readout was trained. The result was \SI{88.1}{\percent} on 2000 test digits. Feeding the inputs at two rates improved accuracy against one rate (\SI{85.6}{\percent}); the simulation predicted \SI{91.1}{\percent}. The authors state the time-scale rule explicitly. With frames short compared with $\tau$, conductance accumulates. With long frames, only the latest pulses count. Devices ``with different internal time constants'' give the same benefit as several input rates. Trust: high (open, CC BY).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/D4/du_fig1_reservoir}
+  \caption{Memristor reservoir computing. (a) Only the readout weights $\Theta$ are trained. (b) The read current of a WOx device rises with closely spaced pulses (red arrow) and decays during gaps (green arrow), so the state encodes the recent input history. (c,d) A $5\times4$ digit fed row by row as pulse trains into five devices. What to see: the decay in (b) takes tens of ms; in our VO$_2$ the same role is played by a decay of 0.1--\SI{1}{\micro\second}.\credit{du2017reservoir}{Fig.~1}{CC BY 4.0}}
+  \label{D4:fig:du}
+\end{figure}
+
+\source{zhong2021dynamic}{Zhong et al.\ 2021, Nat.\ Commun.}
+The device was a Ti/\ce{TiO_x}/\ce{TaO_y}/Pt (50/16/30/\SI{50}{\nano\meter}) cross-point memristor. After a \SI{3}{\volt}, \SI{1}{\milli\second} write, the current decays under \SI{1.9}{\volt}, \SI{10}{\micro\second} reads, with a characteristic time $t_0\approx\SI{400}{\micro\second}$ from a single-exponential fit. Time multiplexing with an input mask creates many \emph{virtual nodes} from one device. Results: waveform classification NRMSE 0.14, a spoken-digit word error rate of \SI{0.4}{\percent}, and H\'enon-map prediction NRMSE 0.046, half that of a standard echo-state network. Trust: high (open, CC BY). The virtual-node trick is the natural way to use a \emph{single} VO$_2$ device as a reservoir.
+
+\source{milano2022materia}{Milano et al.\ 2022, Nat.\ Mater.}
+\unverified{A self-organised Ag nanowire network acts as a ``designless'' physical reservoir with nonlinear dynamics and fading memory, read out by a resistive-switching memory layer, giving a fully memristive reservoir that recognises spatio-temporal patterns and predicts time series.} We read only the abstract (paywalled), so no numbers are taken from it.
+
+\subsection{VO\texorpdfstring{$_2$}{2} in spiking networks and reservoirs}\label{D4:sec:vo2}
+
+\source{yuan2023neuromorphic}{Yuan et al.\ 2023, Nat.\ Commun.}
+The devices are planar threshold switches on a \SI{20}{\nano\meter} epitaxial VO$_2$ film (pulsed-laser deposition on c-\ce{Al2O3} at \SI{530}{\celsius}). They switch on above $V_\mathrm{th}\approx\pm\SI{3.4}{\volt}$ and back below $V_\mathrm{hold}\approx\pm\SI{1.45}{\volt}$. Over 100 cycles the coefficients of variation of the four thresholds were \SIrange{0.31}{1.68}{\percent}, and the switching times were below \SI{70}{\nano\second} (on) and \SI{60}{\nano\second} (off). The authors attribute switching to a Joule-heated metallic filament, backed by a COMSOL model. In the neuron circuit, a capacitor $C_\mathrm{p}$ sits in parallel with the VO$_2$ device and $R_\mathrm{L}$ in series, the same Pearson--Anson topology as our planned oscillator. It spiked at about \SIrange{140}{460}{\kilo\hertz}; the frequency falls with $R_\mathrm{L}$ (8 to \SI{20}{\kilo\ohm}) and rises with $V_\mathrm{in}$ (Fig.~\ref{D4:fig:yuan}). An extra transistor makes an adaptive LIF neuron. The VO$_2$ threshold switch also forms an asynchronous UP/DOWN spike encoder (delta modulation). An LSNN built from these neurons reached \SI{95.83}{\percent} on arrhythmia classification and \SI{99.79}{\percent} on epileptic-seizure detection. Trust: the device data are measured. The network results come from simulations with the device models (``During network simulations\dots''), not from a hardware network.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/D4/yuan_fig2_vo2_lif}
+  \caption{A VO$_2$ LIF neuron. (b) Volatile threshold switching over 100 cycles. (d) The circuit: VO$_2$ in parallel with $C_\mathrm{p}$, load $R_\mathrm{L}$ in series, output across $R_\mathrm{o}$. (e--h) Spike trains for different $R_\mathrm{L}$ and $V_\mathrm{in}$. (i,j) Firing frequency of about \SIrange{140}{460}{\kilo\hertz} versus $R_\mathrm{L}$ and $V_\mathrm{in}$. What to see: the frequency range and its dependence on the series resistance; compare it with our model prediction of about \SI{58}{\kilo\hertz} (\SIrange{45}{70}{\kilo\hertz}; Chapter~\ref{ch:S1}).\credit{yuan2023neuromorphic}{Fig.~2}{CC BY 4.0}}
+  \label{D4:fig:yuan}
+\end{figure}
+
+\source{yuan2022calibratable}{Yuan et al.\ 2022, Nat.\ Commun.}
+The device is a \SI{20}{\nano\meter} epitaxial VO$_2$ film (pulsed-laser deposition on c-\ce{Al2O3}) with $V_\mathrm{th}\approx\pm\SI{1.35}{\volt}$ and $V_\mathrm{hold}\approx\pm\SI{0.85}{\volt}$. Its 1000 sweep cycles showed ``extremely low'' cycle-to-cycle variation. The authors credit the crystalline quality and the absence of defect-mediated (redox) switching. Switching took under \SI{200}{\nano\second} (on) and \SI{75}{\nano\second} (off). A calibration resistor equalises different neurons. As sensory input neurons of a 3-layer SNN (simulated), the network reached \SI{90.33}{\percent} on MNIST-based pressure images. Relevance: it shows that device-to-device spread, our open point~2, is the recognised obstacle, and how one group handles it.
+
+\source{zhang2024collective}{Zhang et al.\ 2024, Nat.\ Commun.}
+In ``thermal neuristors'', VO$_2$ relaxation oscillators couple only through heat flow to their neighbours. The single and paired devices were fabricated (epitaxial VO$_2$, $100\times\SI{500}{\nano\meter\squared}$ devices with \SI{500}{\nano\meter} gaps). The large arrays ($64\times64$) are simulated with a model calibrated on them. The collective phases are tuned by the thermal coupling and the input voltage. A simulated $28\times28$ array used as a spiking reservoir with a trained fully connected softmax readout reached \SI{96}{\percent} test accuracy on MNIST. The best parameters lay in a synchronised ``rigid'' phase, not in the long-range-order phase. The authors state that the long-range order they find stems from the time-nonlocal response, not from criticality, and that criticality is not a prerequisite for good reservoir performance. Relevance: for VO$_2$, heat is both the switching mechanism and a free interconnect. The same thermal time constant that sets our relaxation sets the coupling.
+
+\section{Synthesis}
+
+The sources agree on a division of labour. Non-volatile devices (PCM, oxide RRAM) are the synapses: they store weights and learn by STDP or by programmed updates, and their imperfections are handled by architecture (multi-device synapses~\cite{boybat2018neuromorphic}). Volatile devices (diffusive Ag, WOx, \ce{TiO_x}/\ce{TaO_y}, VO$_2$) supply dynamics. They act as neurons~\cite{yuan2023neuromorphic,yuan2022calibratable}, as short-term synapses~\cite{wang2017memristors}, or as reservoirs~\cite{du2017reservoir,zhong2021dynamic,zhang2024collective}. On the algorithm side, gradient training of SNNs is solved in software (surrogate gradients, e-prop)~\cite{neftci2019surrogate,bellec2020solution}. Learning \emph{on} memristive hardware, however, is still demonstrated on small tasks~\cite{prezioso2018spike}. And the energy advantage of spikes appears only for sparse, recurrent, temporal workloads, not for dense feedforward ones~\cite{davies2021advancing}.
+
+\begin{table}[H]
+\centering\small
+\caption{Volatile and spiking memristive systems compared. ``Sim.'' = network result from simulation with a measured device model.}
+\label{D4:tab:compare}
+\begin{tabularx}{\linewidth}{@{}l l l X l@{}}
+\toprule
+Source & Device & Memory / switching time & Task and result & HW/Sim. \\
+\midrule
+\cite{du2017reservoir} & WOx & $\tau\approx\SI{50}{\milli\second}$ & digits, \SI{88.1}{\percent} (88 devices) & HW \\
+\cite{zhong2021dynamic} & Ti/\ce{TiO_x}/\ce{TaO_y} & $t_0\approx\SI{400}{\micro\second}$ & spoken digits WER \SI{0.4}{\percent}; H\'enon NRMSE 0.046 & HW \\
+\cite{yuan2023neuromorphic} & epitaxial planar VO$_2$ & $<\SI{70}{\nano\second}$ on, $<\SI{60}{\nano\second}$ off & arrhythmia \SI{95.83}{\percent}, seizure \SI{99.79}{\percent}; LIF at 140--\SI{460}{\kilo\hertz} & neuron HW, net Sim. \\
+\cite{yuan2022calibratable} & epitaxial VO$_2$ & $<\SI{200}{\nano\second}$ on, $<\SI{75}{\nano\second}$ off & pressure-MNIST \SI{90.33}{\percent} & neuron HW, net Sim. \\
+\cite{zhang2024collective} & epitaxial VO$_2$ & thermal coupling & MNIST reservoir \SI{96}{\percent} & Sim. \\
+\cite{prezioso2018spike} & \ce{Al2O3}/\ce{TiO_{2-x}} & non-volatile & STDP coincidence detection, $20\times20$ & HW (Si neuron) \\
+\cite{boybat2018neuromorphic} & PCM & non-volatile & temporal correlation, $>10^6$ devices & HW \\
+Our lab & VO$_2$ nanogap (2p2) & $t_{50}=0.12$--\SI{1.05}{\micro\second} & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Open debates.} (i) Whether the brain, or a good reservoir, must operate near criticality: Zhang et al.\ find that VO$_2$ neuristor reservoirs perform best without long-range order and conclude that criticality is not necessary~\cite{zhang2024collective}. (ii) Whether SNN hardware beats GPUs at all on mainstream deep learning: the Loihi survey says mostly not~\cite{davies2021advancing}. (iii) How far device-level numbers carry to systems. Most VO$_2$ network accuracies quoted are simulations~\cite{yuan2023neuromorphic,yuan2022calibratable,zhang2024collective}, so an examiner may rightly ask what has been shown in hardware.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/D4/timescales_and_toy_reservoir}
+  \caption{(a) Memory and switching time scales on a log axis. WOx~\cite{du2017reservoir} and \ce{TiO_x}/\ce{TaO_y}~\cite{zhong2021dynamic} reservoirs; our VO$_2$ relaxation $t_{50}$ at low and at \SI{2.0}{\volt} readout (supervisor's data set); epitaxial VO$_2$ off-switching time~\cite{yuan2023neuromorphic}; the \SI{10}{\milli\second} speech frame of the TIMIT task~\cite{bellec2020solution}. (b) A toy leaky node $\dot x=-x/\tau+u(t)/\SI{50}{\nano\second}$ (single exponential, which our relaxation is \emph{not}) driven by six \SI{50}{\nano\second} pulses. What to see: with $\tau=\SI{0.12}{\micro\second}$ the state remembers pulses \SI{100}{\nano\second} apart (red solid) but forgets pulses \SI{400}{\nano\second} apart (blue solid). Raising $\tau$ to \SI{1.05}{\micro\second} via the readout voltage makes the node integrate both (dashed).\owncredit{plot from cited numbers and lab data; toy model}}
+  \label{D4:fig:timescales}
+\end{figure}
+
+\begin{ourlab}
+\textbf{The relaxation is a fading memory.} After the \SI{5}{\volt} pulse, device ``2p2'' returned to its HRS with $t_{50}=\SI{0.12(3)}{\micro\second}$ for readout levels up to \SI{0.95}{\volt}, and $t_{50}=\SI{1.05}{\micro\second}$ at \SI{2.0}{\volt}. In reservoir language this is the device time constant $\tau$ of Du et al.~\cite{du2017reservoir}.
+
+\textbf{Time-scale estimate.} Inputs should arrive at intervals $\Delta t\sim\tau$. For $t_{50}=\SI{0.12}{\micro\second}$ this gives an input rate $1/\Delta t\approx 1/\SI{0.12}{\micro\second}\approx\SI{8}{\mega\hertz}$; at \SI{2.0}{\volt} readout, $1/\SI{1.05}{\micro\second}\approx\SI{1}{\mega\hertz}$. Compared with WOx ($\tau\approx\SI{50}{\milli\second}$): $(50\times10^{-3})/(0.12\times10^{-6})\approx4\times10^{5}$ times faster (and $5\times10^{4}$ at \SI{1.05}{\micro\second}). Compared with \ce{TiO_x}/\ce{TaO_y} ($\SI{400}{\micro\second}$): about $3\times10^{3}$ times faster (and about 400 times at \SI{1.05}{\micro\second}). A speech frame (\SI{10}{\milli\second}) lasts $10^{4}$ ($t_{50}=\SI{1.05}{\micro\second}$) to $8\times10^{4}$ ($\SI{0.12}{\micro\second}$) relaxation times. So a VO$_2$ reservoir would forget each frame long before the next one, unless the signal is replayed some $10^{4}$ times faster or more. Natural matches are signals whose structure lives on 0.1--\SI{1}{\micro\second}: fast sensor or radio-frequency envelopes, or pre-encoded event streams.
+
+\textbf{The readout voltage is a knob.} The 9-fold change of $t_{50}$ between \SI{0.95}{\volt} and \SI{2.0}{\volt} readout (the latter a single shot) is useful. Du et al.\ gained accuracy by using several input rates or ``different internal time constants''~\cite{du2017reservoir}; the same device read at two voltages gives two time constants.
+
+\textbf{Non-exponential is not a defect.} A reservoir needs nonlinearity. The slow-then-fast return we saw is a nonlinear memory, whereas Zhong et al.\ fitted a single exponential~\cite{zhong2021dynamic}.
+
+\textbf{Can our set-up feed it?} The AWG gives one sample per \SI{33}{\nano\second}, i.e.\ 3--4 samples per $t_{50}$ at low readout, and the scope about 12 per $t_{50}$ (\SI{10}{\nano\second} per point). That is enough to demonstrate virtual nodes~\cite{zhong2021dynamic} with a spacing of about \SI{33}{\nano\second}, but not finer.
+
+\textbf{Oscillator as a spiking neuron.} Our design estimate (\RS{} = \SI{10}{\kilo\ohm}, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$ at the circuit: about \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift; a model prediction, nothing was measured; the report's ``about \SI{100}{\kilo\hertz}'' neglected the current through the HRS, Chapter~\ref{ch:S1}) sits a factor of about 2.5 to 8 below the \SIrange{140}{460}{\kilo\hertz} that Yuan et al.\ measured with $R_\mathrm{L}=8$--\SI{20}{\kilo\ohm} and $V_\mathrm{in}$ up to about \SI{11}{\volt}~\cite{yuan2023neuromorphic}. That is the same order, with a lower drive and a lower \Vset{} (2.79 versus about \SI{3.4}{\volt}); the capacitance $C_\mathrm{p}$ of Yuan et al.\ is \unverified{not given in the main text, so no comparison of $C$ is made}.
+
+\textbf{Variability.} Our \Vset{} over four loops, \SI{2.79(9)}{\volt}, gives a relative spread of $0.09/2.79\approx\SI{3}{\percent}$, and it drifted from 2.90 to \SI{2.67}{\volt}, a monotonic fall of \SI{8}{\percent}. Four values cannot separate drift from scatter (rank test $p=0.08$), so the \SI{3}{\percent} is not an established noise figure; since the group's Pt/Ti devices show an intrinsic cycle-to-cycle spread of about \SI{1}{\percent}, most of our \SI{8}{\percent} is a change of the device or its temperature, not noise (Chapter~\ref{ch:S1}). The planar VO$_2$ of Yuan et al.\ showed \SIrange{0.31}{1.68}{\percent} over 100 cycles~\cite{yuan2023neuromorphic}. In networks, such spread is absorbed by architecture or calibration~\cite{boybat2018neuromorphic,yuan2022calibratable}.
+
+\textbf{One sentence for the talk:} ``The 0.1 to \SI{1}{\micro\second} relaxation measured on a device of our chip is the device's short-term memory. In a reservoir computer it would set the time scale of signals the device can process, between a few hundred and a few hundred thousand times faster than the ionic memristors used for reservoirs so far, and we can tune it with the readout voltage.''
+\end{ourlab}
+
+\begin{caution}
+The ``$4\times10^{2}$--$4\times10^{5}$ times faster'' comparison is between our $t_{50}$ (time to half recovery, non-exponential) and fitted time constants of other devices. The definitions differ, so treat it as order of magnitude. No VO$_2$ reservoir \emph{using the relaxation after a programming pulse} was found in the opened literature. The VO$_2$ reservoir of Zhang et al.\ uses spiking oscillators and thermal coupling and is simulated~\cite{zhang2024collective}.
+\end{caution}
+
+\section{Likely questions}
+
+\QA{Why not just use a normal deep network on a GPU?}{For dense, batched feedforward workloads the GPU is as good or better; the Loihi survey reports ``modest if any benefit''. Spikes pay off for sparse, recurrent, real-time temporal tasks, where Loihi reached up to \num{6e4} times lower energy--delay product at batch size 1~\cite{davies2021advancing}.}
+
+\QA{How do you train a network whose neurons output step functions?}{The derivative of the step is zero almost everywhere. You keep the spikes in the forward pass and use a smooth surrogate derivative in the backward pass~\cite{neftci2019surrogate}. Or you use e-prop, which needs only local eligibility traces and a broadcast learning signal, close to BPTT accuracy~\cite{bellec2020solution}. Or you convert a trained ANN~\cite{davies2021advancing}.}
+
+\QA{Is your VO$_2$ device a synapse or a neuron?}{A neuron, or a reservoir node. It is volatile: device 2p2 of the same chip returns to the HRS within about \SI{0.1}{\micro\second}--\SI{1}{\micro\second} (the relaxation of R5C5 itself was not measured), so it cannot store a weight. Weights need non-volatile devices such as RRAM or PCM~\cite{prezioso2018spike,boybat2018neuromorphic}; VO$_2$ supplies the threshold and fire dynamics~\cite{yuan2023neuromorphic}.}
+
+\QA{What is reservoir computing, and why does a volatile memristor suit it?}{A fixed dynamical system with fading memory projects the input history into a state; only a linear readout is trained. A volatile memristor accumulates closely spaced pulses and forgets old ones with a time constant $\tau$, which is exactly fading memory~\cite{du2017reservoir}. One device can emulate many nodes by time multiplexing~\cite{zhong2021dynamic}.}
+
+\QA{Which signals would a VO$_2$ reservoir with the \SI{0.12}{\micro\second} relaxation of your chip (device 2p2) suit?}{Those with structure on 0.1--\SI{1}{\micro\second}, i.e.\ MHz-rate events. Speech (\SI{10}{\milli\second} frames) or ECG would need to be time-compressed by a factor of $10^{4}$ to $10^{5}$. The readout voltage tunes $\tau$ about 9-fold (0.12 to \SI{1.05}{\micro\second}).}
+
+\QA{Have fully VO$_2$ spiking networks been built in hardware?}{Single neurons, adaptive neurons and spike encoders have been measured. The quoted network accuracies (\SI{95.83}{\percent}, \SI{99.79}{\percent}, \SI{90.33}{\percent}, \SI{96}{\percent}) come from simulations with device models~\cite{yuan2023neuromorphic,yuan2022calibratable,zhang2024collective}.}

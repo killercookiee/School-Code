@@ -1,0 +1,62 @@
+START BRIEFING for a worker agent (from the knowledge graph; read a line's (get <identity>) for the full fact)
+RULES AND LIMITS (always)
+- Never stop, start or restart MAIN, the gateway, the UI or the voice node: the operator runs the stack; ask them when new code needs a restart. (get pref:self_test_live_authority)
+- Never git commit, push, stash, reset or checkout on your own: prepare the tree, summarize it and suggest a message; the operator reviews and commits. (get pref:operator_commits)
+- At 70% of any weekly Claude usage line launch no new agent work: check with Protocols/System_Info/usage_budget.py {action: check, ceiling: 0.7} and stop when allowed is false; ask the operator before lifting this line. (get pref:usage_stop_line_70_percent)
+- (+14 more rules: get pref:reversible_tests, decision:messaging_tools_operator_only, pref:chrome_automation_profile_rules, pref:phone_sensors_only_on_request, pref:operator_only_actions, pref:no_system_clipboard, pref:never_open_downloads, lesson:vscode_shell_permission_prompts, lesson:permission_system_refusals, lesson:ui_live_src_edits_break_screen, lesson:memory_limit_builders_8gb, lesson:workflow_subagents_take_operator_chat, pref:ui_hide_network_addresses, pref:prototype_over_security)
+HOW TO LOOK THINGS UP
+Look things up in the knowledge graph first; a (get <identity>) below is read with knowledge_graph.py get.
+You already have this briefing; do not run start_briefing again.
+
+HOW TO FIND AND CALL THINGS (Criticality mesh)
+Shell: cwd and functions do not survive between tool calls, so begin EVERY command with this line:
+  cd "/Users/killercookie/Main file/Project-Criticality" && c() { .venv/bin/python Claude_Code/cli/criticality_cli.py "$@"; };
+  then: c run <protocol .py> '<json>'   or   c call http_api/<name> <op> '<json>' (two words; the joined
+  form http_api/<name>/<op> only waits out the timeout). --timeout (default 60 s) goes before the subcommand:
+  c --timeout 140 run ... The shell has no "timeout" command. Never run a protocol script directly with
+  python and never pass it --help: it hangs. Call tools only through c run / c call.
+Lookup order: 1. the knowledge graph, 2. live state (system_info), 3. one doc section, 4. only then code.
+  Search in plain words (add "scope":"tools" for tools only):
+    c run Protocols/RAG_Global_learning/knowledge_graph.py '{"action":"search","query":"<what you need>","fields":"context","audience":"terminal"}'
+  A map:        c run Protocols/RAG_Global_learning/knowledge_graph.py '{"action":"overview"}'   (drill down with "prefix":"guide" | "lesson" | "open")
+  One fact:     c run Protocols/RAG_Global_learning/knowledge_graph.py '{"action":"get","identity":"<identity from a result line>"}'
+  Input schema: c run Protocols/System_Info/system_info.py '{"action":"protocol","key":"<protocol or http_api/<name>/<op>>"}'
+  Find tools:   c run Protocols/System_Info/system_info.py '{"action":"protocols","query":"<word or http_api/<name>>"}'
+  Doc section:  c run Protocols/System_Info/doc_sections.py '{"action":"section","doc":"<doc>","heading":"<number or anchor>"}'
+Replies: stdout is one JSON object.
+  run  -> {"response":"completed","output":{...the protocol's reply: success, error_type, ...}}
+  call -> {"response":"completed","output":{"status":200,"headers":{...},"body":{...the API's JSON, or XML text}}}
+  A failed protocol still says "completed": check output.success and output.error_type (RateLimited carries
+  output.retry_after_sec). {"cli_error": ...} with exit code 1 means no reply (timeout, wrong receiver).
+  Print one field: c call http_api/wikipedia summary '{"title":"PsiQuantum"}' | .venv/bin/python -c 'import json,sys; print(json.load(sys.stdin)["output"]["body"]["extract"])'
+WEB RESEARCH (one search at a time: parallel or looped searches trip the engines' bot challenge for minutes)
+  c --timeout 140 run Protocols/Research_Tools/web_research.py '{"action":"search_and_read","query":"<question>","max_sources":5,"deadline_sec":90}'
+    actions search_and_read {query} | read_urls {urls: [...], query?}; -> output.sources[{title,url,extract,more}], output.unread
+  c run Protocols/Research_Tools/web_search.py '{"query":"<words>","max_results":5}'   -> output.results[{title,url,snippet}]
+  c run Protocols/Research_Tools/fetch_url_content.py '{"url":"<url>","max_chars":20000,"offset":0}'   -> output.content;
+    a long page: while output.truncated, call again with "offset": output.next_offset (a PDF: "page_from")
+  Search RateLimited: use Tavily (1 credit a call; read results[].content, its "answer" is unreliable):
+    c call http_api/tavily search '{"query":"<words>","max_results":5}'   -> output.body.results[{title,url,content}]
+  Wikipedia: never guess en.wikipedia.org URLs (they 404). Find the title, then its summary:
+    c call http_api/wikipedia search '{"srsearch":"<words>","srlimit":5}'   -> output.body.query.search[].title
+    c call http_api/wikipedia summary '{"title":"<exact title>"}'   -> output.body.extract
+    c call http_api/wikidata search_entities '{"search":"<name>","limit":5}'   -> output.body.search[{id,label,description}]
+  A person (same-name authors, stale affiliations): c run Protocols/RAG_Global_learning/knowledge_graph.py '{"action":"get","identity":"guide:person_lookup"}'
+Result lines: a "CALL:" line is the command that calls that tool: run it with its leading
+  "python Claude_Code/cli/criticality_cli.py" replaced by c, after the cd line (replace each <placeholder> in its JSON; an "e.g." note
+  is a working input). A "FETCH:" line returns the live value: run it before answering from memory.
+  A tool marked operator-only is not for you unless your brief says so.
+Files: a task's files live in a workstation, never in loose paths. If your brief names a key file, add
+  --workstation-key-file <file> before the subcommand; never put a key in a command or an input.
+If the graph does not answer, say what you searched for; do not guess a protocol path or an input name.
+
+KNOWLEDGE FOR THIS TASK (from the knowledge graph; pointers, not the data: run a FETCH or CALL line for live values)
+
+--- search: extend a talk slide deck (pptxgenjs spec file) with new slides and rewrite its speaker notes from an existing LaTeX study file
+NOTES FROM PAST WORK (lessons, open items, decisions and results from earlier sessions; dated, check before relying on them):
+- [knowledge:lesson:deck_pipeline_that_worked c=0.75] Building a reviewed slide deck with agents: spec file plus builder, rendered slides for visual review, upload to Google Slides: Worked on 2026-11-25: figures re-plotted from raw data in one shared style and hand-written SVG schematics, each looked at by a second agent; a pptxgenjs builder where the content is a spec file (one object per slide with speaker notes) and the look is separate code; headless LibreOffice renders slides to PNG contact sheets that agents read (its profile needs the fonts copied into <UserInstallation>/user/fonts); critics by lens (course rules, physics and numbers, layout, spoken notes) then one editor, two rounds; google_drive upload with convert_to slides kept fonts and layout.
+- [knowledge:guide:update_protocol c=0.83] How to change an existing protocol safely: READ_FILE the whole file first (page with FROM_LINE when it is truncated). Keep every existing input, output and default behaviour unless the task says otherwise; add new inputs as optional with a default. Bump version: in the header. Propose the COMPLETE file at the SAME path with WRITE_FILE (fenced code block); partial snippets are rejected. Check callers that depend on its outputs with SEARCH for its path. <Protocols/Template_protocols/PROTOCOL_TEMPLATES.md (checklist item 7)>
+    FETCH: python Claude_Code/cli/criticality_cli.py run Protocols/System_Info/system_info.py '{"action": "protocol", "key": "<the protocol path>"}' (its current interface and run metrics)
+- [knowledge:guide:slide_deck c=0.75] Build a talk deck (.pptx) from a JSON spec, check its timing and rules, render it to PNGs, write the speaker script, upload it to Drive as Google Slides: Protocols/Documents/slide_deck.py (not on the loop's CALL_PROTOCOL allowlist): spec {meta, sections, slides: [{kind, section, title, ..., source, notes: "[m:ss] ..."}]}, kinds title, contents, figure_text, wide_figure, two_figures, stats, rows, table, summary, closing. build {spec, out, theme?} -> 16:9 .pptx, missing pictures listed; check {spec, wpm?=120, target?} the formal rules, no workstation needed; render {deck, out_dir} PDF, slide PNGs, contact sheets (LibreOffice, else NeedsSetup); script {spec, out?} speaker script; upload {deck, name} via google_drive.py as Slides. <Protocols/Documents/slide_deck.py (docstring; template slide_deck_template.pptx); criticality_guide.md §14.1>
+    FETCH: python Claude_Code/cli/criticality_cli.py run Protocols/System_Info/system_info.py '{"action": "protocol", "key": "Protocols/Documents/slide_deck.py"}' (its full input schema)
+NOTE: these are locations and summaries, not the data. If the question asks for a value, number, definition, rule or exact wording that is not shown above, run the closest FETCH command first (from the repo root).

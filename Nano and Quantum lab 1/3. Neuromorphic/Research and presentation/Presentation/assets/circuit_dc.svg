@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1488" height="1104" viewBox="0 0 1488 1104">
+<title>circuit_dc</title>
+<defs><clipPath id="clip1"><rect x="552" y="395" width="76" height="176" rx="6"/></clipPath></defs>
+<rect width="1488" height="1104" fill="#FFFFFF"/>
+<rect x="40" y="60" width="290" height="984" rx="8" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="185" y="132" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>NI myDAQ</tspan></text>
+<text xml:space="preserve" x="300" y="231" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="end"><tspan>AO0</tspan></text>
+<text xml:space="preserve" x="300" y="341" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="end"><tspan>AI0+</tspan></text>
+<text xml:space="preserve" x="300" y="666" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="end"><tspan>AI1+</tspan></text>
+<text xml:space="preserve" x="300" y="966" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="end"><tspan>GND</tspan></text>
+<text xml:space="preserve" x="300" y="1016" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="end"><tspan>AI0−, AI1−</tspan></text>
+<text xml:space="preserve" x="185" y="474" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan> ≤ 2 mA</tspan></text>
+<text xml:space="preserve" x="185" y="530" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>16 bit</tspan></text>
+<polyline points="330,215 590,215 590,395" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="330,325 590,325" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="590,571 590,715" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="330,650 590,650" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="590,891 590,950" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="330,950 590,950" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<g clip-path="url(#clip1)"><rect x="552" y="395" width="76" height="176" fill="#0072B2"/><rect x="552" y="483" width="76" height="88" fill="#D55E00"/></g>
+<rect x="552" y="395" width="76" height="176" rx="6" fill="none" stroke="#13233A" stroke-width="4" />
+<rect x="552" y="715" width="76" height="176" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<line x1="590" y1="950" x2="590" y2="976" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<line x1="556" y1="976" x2="624" y2="976" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="568" y1="990" x2="612" y2="990" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="580" y1="1004" x2="600" y2="1004" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<circle cx="590" cy="325" r="10" fill="#13233A" stroke="none"/>
+<circle cx="590" cy="650" r="10" fill="#13233A" stroke="none"/>
+<circle cx="590" cy="950" r="10" fill="#13233A" stroke="none"/>
+<circle cx="330" cy="215" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<circle cx="330" cy="325" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<circle cx="330" cy="650" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<circle cx="330" cy="950" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<polygon points="486,215 456,227 456,203" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="462" y="189" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">I</tspan></text>
+<text xml:space="preserve" x="624" y="341" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">AI0</tspan><tspan dy="-12.0"> = </tspan><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">drive</tspan></text>
+<text xml:space="preserve" x="624" y="666" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">AI1</tspan></text>
+<text xml:space="preserve" x="654" y="499" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>VO</tspan><tspan dy="12.0" font-size="33.1">2</tspan><tspan dy="-12.0"> device</tspan></text>
+<text xml:space="preserve" x="654" y="819" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">R</tspan><tspan dy="12.0" font-size="33.1">S</tspan><tspan dy="-12.0"> = 2.17 kΩ</tspan></text>
+<polyline points="522,395 506,395 506,571 522,571" fill="none" stroke="#4A5568" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text xml:space="preserve" x="490" y="499" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">bias</tspan></text>
+<rect x="950" y="60" width="506" height="536" rx="8" fill="#F3F5F8" stroke="none" />
+<text xml:space="preserve" x="980" y="132" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Test: SMD resistor</tspan></text>
+<image href="photo_smd_plain.png" x="988.0" y="164" width="430" height="322" preserveAspectRatio="xMidYMid slice"/>
+<rect x="988" y="164" width="430" height="322" rx="0" fill="none" stroke="#13233A" stroke-width="3" />
+<text xml:space="preserve" x="1203" y="536" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>marking 4701:</tspan></text>
+<text xml:space="preserve" x="1203" y="586" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>4.70 kΩ nominal</tspan></text>
+<rect x="950" y="632" width="506" height="412" rx="8" fill="#F3F5F8" stroke="none" />
+<text xml:space="preserve" x="980" y="702" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>Bias on the device</tspan></text>
+<text xml:space="preserve" x="980" y="770" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">bias</tspan><tspan dy="-12.5"> = </tspan><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">AI0</tspan><tspan dy="-12.5"> − </tspan><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">AI1</tspan></text>
+<text xml:space="preserve" x="980" y="866" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>Current</tspan></text>
+<text xml:space="preserve" x="980" y="973.28" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">I</tspan><tspan> =</tspan></text>
+<text xml:space="preserve" x="1098.98" y="932" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">AI1</tspan></text>
+<text xml:space="preserve" x="1098.98" y="1006.88" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="12.5" font-size="34.6">S</tspan></text>
+<line x1="1046.8" y1="956" x2="1151.17" y2="956" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,514 @@
+\chapter{The whole story in brief}\label{ch:S0}
+% S0 : synthesis chapter. No literature search of its own: every number is taken from a topic chapter (named
+% next to it) and keeps the citation that chapter gives. Own-data numbers are used as the checkers confirmed them.
+
+This chapter is for a reader who has one hour. It connects the topic chapters and adds no sources of its own:
+every number keeps the citation of the chapter it comes from, and ``Chapter~X'' says where the detail and the
+caveats are. Numbers from our own data are quoted as the independent checkers of
+Chapters~\ref{ch:G2a}, \ref{ch:G2b}, \ref{ch:G3a}, \ref{ch:G3b} and \ref{ch:G3c} confirmed them.
+
+\begin{takeaways}
+\begin{itemize}
+\item \textbf{The problem} is energy spent on moving data, not on arithmetic: an operand fetched from DRAM costs
+  about 200 times the operation it feeds~\cite{sze2017efficient}, while the brain runs on about
+  \SI{20}{\watt}~\cite{mehonic2022brain}. Neuromorphic hardware computes where the data are stored.
+\item \textbf{Two device roles.} Non-volatile memristors store synaptic weights; volatile ones have dynamics and
+  act as neurons or oscillators~\cite{kumar2022dynamical}. \VO{} is volatile: it is on the neuron side.
+\item \textbf{The physics.} \VO{} has a first-order insulator-metal transition at \SI{340}{\kelvin} that needs
+  electron correlations and V--V pairing together~\cite{pouget2021basic,biermann2005dynamical}. A voltage triggers
+  it by Joule heating, assisted by the field in nanogaps; the shares are not settled~\cite{posa2023interplay}.
+\item \textbf{Our device} R5C5 sets at \SI{2.79(9)}{\volt}, resets at \SI{0.29(3)}{\volt} and has
+  $\TIMT=\SI{60.7}{\celsius}$. Used as its own thermometer it is on average only at \SI{44}{\celsius} when it
+  sets (mean heating $\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$), so a thermal set needs a local hot spot; a
+  field-assisted trigger is the other reading, and our data cannot decide (Chapters~\ref{ch:G2a} and \ref{ch:S1}).
+\item \textbf{In a circuit} it would be a relaxation oscillator at about \SIrange{55}{60}{\kilo\hertz} (not the
+  report's \SI{100}{\kilo\hertz}; a model prediction, \SIrange{45}{70}{\kilo\hertz} over the measured drift of
+  \Vset) and a leaky integrate-and-fire neuron at \SIrange{4}{6}{\nano\joule} per spike:
+  \SI{3.85}{\nano\joule} stored in the \SI{1}{\nano\farad} capacitor, about \SI{6}{\nano\joule} dissipated in the
+  device in the models, about \SIrange{14}{15}{\nano\joule} drawn from the supply (Chapters~\ref{ch:G3a} to
+  \ref{ch:G3c}).
+\item \textbf{Networks} of such oscillators minimise an Ising energy; the largest \VO{} machine has 9
+  oscillators~\cite{maher2024cmos}. Quantum annealers minimise the same energy, and the phase-bit idea runs from
+  the parametron to Kerr-cat qubits~\cite{grimm2020stabilization}; the \VO{} device itself computes classically.
+\end{itemize}
+\end{takeaways}
+
+\section{The problem and the idea}\label{S0:sec:problem}
+Computing is limited by energy. Data centres used about \SI{415}{\tera\watt\hour} in 2024, about
+\SI{1.5}{\percent} of world electricity, and the base case of the International Energy Agency for 2030 is about
+\SI{945}{\tera\watt\hour}, just under \SI{3}{\percent}~\cite{iea2025energy}. The lab manual's ``20\,\% of world
+energy by 2030'' is not in the report it cites: that report treats mainly the USA and gives at most about
+\SI{8}{\percent} of US electricity in 2030 in its highest scenario~\cite{koomey2025electricity}
+(Chapters~\ref{ch:A1} and \ref{ch:R5}). The motivation that survives the check is a growth and an efficiency
+problem, not a fifth of the world's energy.
+
+The efficiency problem has an architectural cause. A von Neumann machine keeps its data in a memory and moves them
+to a processor for every operation, and the movement dominates: one operand fetched from DRAM costs about 200
+times the energy of the multiply-accumulate operation it feeds~\cite{sze2017efficient}. The brain shows that
+another organisation exists. It uses about \SI{20}{\watt}~\cite{mehonic2022brain} for $86.1\pm8.1$ billion
+neurons~\cite{azevedo2009equal}, against \SI{7.9}{\mega\watt} for a digital simulation of a network of similar
+size~\cite{mehonic2022brain}, a factor of about $4\times10^{5}$. (The manual's \SI{30}{\watt} is high, and GPT-3
+has 175 billion parameters, not 175 million~\cite{brown2020language}.)
+
+Neuromorphic hardware copies the organisation: store and compute at the same place, let analogue device physics do
+the arithmetic, and communicate with sparse events. Mead gave the programme its name around 1990, arguing from a
+factor of about $10^{9}$ between the brain and the digital electronics of his day~\cite{mead1990neuromorphic}
+(Chapter~\ref{ch:H2}). Three hardware families follow (Chapter~\ref{ch:A1}): crossbars of non-volatile memristors
+that do a matrix-vector product in one analogue step, spiking chips, and oscillator or ``physical'' computers that
+let a dynamical system relax into the answer. Our \VO{} device belongs to the third family and can be the neuron
+of the second.
+
+\section{Two device roles, and where \texorpdfstring{\VO}{VO2} sits}\label{S0:sec:roles}
+A memristive system is a two-terminal element with a state-dependent Ohm's law, $V=R(x,I)\,I$ with
+$\dot x=f(x,I)$, where $x$ is an internal state~\cite{diventra2009circuit,chua1976memristive}. What $x$ is, and
+how long it lives, decides the role (Chapter~\ref{ch:A2}). If $x$ is an arrangement of ions or a crystal phase
+that stays when the voltage is removed, the device is non-volatile and stores a synaptic weight as a conductance.
+If $x$ relaxes by itself, the device is volatile: it cannot keep a weight, but it has dynamics, which is what a
+neuron or an oscillator needs. The review of Kumar et al.\ makes exactly this division: volatile devices for
+neurons, non-volatile ones for synapses~\cite{kumar2022dynamical}.
+
+\VO{} is the model volatile device. Its state variable is the temperature, or the metallic fraction, of the
+switched region~\cite{driscoll2009phase,yi2025nonlinear}. Above a set voltage \Vset{} it jumps from a high
+resistance state (HRS) to a low resistance state (LRS), and below a smaller reset voltage \Vreset{} of the
+\emph{same} polarity it returns. Between the two the current-voltage curve has negative differential resistance,
+which makes the device locally active: together with a capacitor, a second state variable, it oscillates, and
+oscillation needs at least two state variables~\cite{kumar2022dynamical,yi2025nonlinear}. \VO{} is the standard volatile material
+because its transition lies only some tens of kelvin above room temperature. Its main competitor \NbO{} has its
+transition at \SIrange{1000}{1100}{\kelvin}, and the threshold switching used in \NbO{} neurons is a thermal
+runaway of Poole-Frenkel conduction near \SI{400}{\kelvin}~\cite{kumar2017physical} (Chapter~\ref{ch:B7}). The
+closeness to room temperature is also the weakness of \VO: about \SI{67}{\celsius} is below the
+\SIrange{80}{100}{\celsius} environment of scaled circuits, which is why Ge alloying, with a transition at
+\SIrange{85}{95}{\celsius}, is studied~\cite{schofield2022decoupling}.
+
+The synapse role belongs to other materials (Section~\ref{S0:sec:synapse}). The examiners' group works on both
+sides: \VO{} nanogaps as the volatile element, \ce{Ta2O5} and \ce{Nb2O5} filaments as the non-volatile one
+(Chapter~\ref{ch:B6}).
+
+\section{The physics: the transition, and how a voltage triggers it}\label{S0:sec:physics}
+\paragraph{The transition.} Bulk \VO{} has a first-order transition at \SI{340}{\kelvin} from a rutile metal to a
+monoclinic (M1) insulator in which the vanadium atoms pair: V--V distances of \SI{2.62}{\angstrom} and
+\SI{3.18}{\angstrom} instead of a uniform \SI{2.85}{\angstrom}~\cite{pouget2021basic}. The insulator has a gap of
+about \SIrange{0.6}{0.7}{\electronvolt}~\cite{pouget2021basic,biermann2005dynamical}, the latent heat is
+\SI{5.0(8)}{\kilo\joule\per\mole}~\cite{liu2018recent}, and the resistance of the best single-crystalline films
+changes by three to five orders of magnitude~\cite{shao2018recent} (Chapter~\ref{ch:B1}). The old question
+``Peierls or Mott'' has the answer ``both together''. With the realistic on-site repulsion
+$U=\SI{4}{\electronvolt}$, calculations give the measured gap only when the electron correlations and the V--V
+dimers are treated together~\cite{biermann2005dynamical,weber2012vanadium}; correlations alone would need $U$ of
+\SIrange{21}{25}{\electronvolt}~\cite{weber2012vanadium}, and Pouget's review finds the Peierls picture without
+interactions insufficient~\cite{pouget2021basic}. The papers differ in the name they give this
+result~\cite{brito2016metal}, and the split of the transition entropy between phonons and electrons is not
+settled~\cite{pouget2021basic} (Chapters~\ref{ch:B1} and \ref{ch:F4}).
+
+In a film the transition is not sharp in space: in the near-field images of Qazilbash et al.\ metallic puddles
+appear at \SI{342.4}{\kelvin} and the film is fully metallic only at
+\SI{360}{\kelvin}~\cite{qazilbash2007mott}, and a \SI{30}{\nano\metre} gap sees only a few
+grains~\cite{posa2023interplay}. The temperature depends on the sample. The stress-free equilibrium measured on
+nanobeams is \SI{65.0(1)}{\celsius}~\cite{park2013measurement}; uniaxial stress along the $c$ axis moves the transition by about
+\SI{12}{\kelvin\per\giga\pascal}~\cite{cao2009strain}, tungsten lowers it by about \SI{24}{\celsius} per atomic
+percent in polycrystalline films~\cite{shao2018recent}, and oxygen vacancies lowered it by \SI{8}{\celsius} in an
+oxidation process similar to the group's~\cite{chu2022fabrication}. The group's own air-oxidised vanadium films
+switch at \SIrange{55}{57}{\celsius} on heating~\cite{posa2021rational}, their published nanogap device at
+\SI{66.22}{\celsius}~\cite{posa2023interplay} (Chapter~\ref{ch:B2}). There is no single ``literature value'':
+\SI{68}{\celsius} is the manual's number and $\SI{340}{\kelvin}=\SI{66.9}{\celsius}$ the bulk value of the
+reviews.
+
+\paragraph{Switching by a voltage.} This is settled for large devices and open for small ones
+(Chapter~\ref{ch:B3}). In micrometre devices the set is electrothermal: thermal imaging finds the hottest spot at
+the transition temperature when the device switches~\cite{kumar2013local}. A \VO{} nanowire with calibrated
+temperature switched by Joule heating alone, while the same experiment proved a non-thermal set in defect-rich
+\ce{V2O3}, with a temperature rise of only about \SI{0.3}{\kelvin}~\cite{kalcheim2020non}. The switched region is
+a metallic filament that grows wider with the current~\cite{kumar2013local}. In the group's \SI{30}{\nano\metre} nanogaps neither a purely
+thermal nor a purely electronic model fits; Joule heating plus a field-dependent resistivity does, and the set
+power extrapolates to zero near \SI{80}{\celsius} instead of at the transition temperature of
+\SI{66}{\celsius}~\cite{posa2023interplay}. The manual's ``primarily self-heating, nonlinear conduction may also
+play a role'' is compatible with this (Chapters~\ref{ch:R5} and \ref{ch:S1}). The safe statement is: heat is always involved, the field assists in
+nanogaps, and their shares are not settled~\cite{hoffmann2022quantum}.
+
+\paragraph{Time scales.} They follow the heated volume (Chapters~\ref{ch:B4} and \ref{ch:B8}). For a hot region
+of size $r$ in a material of thermal conductivity $\kappa$, volumetric heat capacity $c_V$ and diffusivity
+$D=\kappa/c_V$,
+\begin{equation}
+\Rth\sim\frac{1}{\kappa r},\qquad \Cth\sim c_V r^{3},\qquad \tau_{\mathrm{th}}=\Rth\Cth\sim\frac{r^{2}}{D}.
+\label{S0:eq:scaling}
+\end{equation}
+In optimised \SI{30}{\nano\metre} devices on sapphire the group set \VO{} with \SI{20}{\pico\second} long pulses
+below \SI{1.7}{\volt} after an incubation of \SI{15}{\pico\second}; about \SI{5}{\femto\joule} is injected, of
+which about \SI{1}{\femto\joule} is Joule heat, and the HRS is restored within
+\SI{600}{\pico\second}~\cite{schmid2024picosecond}. Under oscillator-like driving the same group measures resets
+of \SIrange{4.4}{54}{\nano\second}, and longer when a voltage stays on the device~\cite{pollner2026vo}. In
+micrometre devices the delay before the set reaches microseconds and follows the heat-balance law
+$t_d=\tau_{\mathrm{th}}\ln[P/(P-P_{\mathrm{th}})]$, which diverges at the DC threshold
+power~\cite{sood2021universal}.
+
+\section{What we measured and what it means}\label{S0:sec:measured}
+The sample is chip \file{VO2_Sp_150804_chip4}: planar two-terminal devices with a nominal gap of about
+\SI{30}{\nano\metre}. The group's published devices have Au/Ti~\cite{posa2023interplay,schmid2024picosecond} or
+Ti/Pt~\cite{schmid2026voltage} electrodes on \VO{} over \ce{V2O5} made by oxidising vanadium, and the oscillator
+papers use epitaxial \VO{} grown by pulsed laser deposition on sapphire with Ti/Au electrodes~\cite{pollner2026vo}.
+For our devices the lab manual (its Fig.~I.3.1b) shows Pt (\SI{60}{\nano\metre}) on Ti (\SI{5}{\nano\metre})
+electrodes on a \SI{50}{\nano\metre} \VO{} film on \ce{SiO2}, but not how the film was made or what lies under the
+\ce{SiO2}, so every comparison with those papers is between similar, not identical, devices (Chapter~\ref{ch:G1}).
+
+\paragraph{Task 1, the test resistor.} The I(V) line of the \SI{4.7}{\kilo\ohm} SMD resistor gave
+\SI{5.17(1)}{\kilo\ohm}, the multimeter through the needles \SI{5.20(5)}{\kilo\ohm}, and the pulsed method of
+Task~4 \SI{5.04(6)}{\kilo\ohm}. The three agree within about \SI{3}{\percent} and all lie \SIrange{7}{11}{\percent} above the
+nominal value; the cause was not found. The DC circuit is the one the device makers use, but they take a series
+resistor of \SIrange{0.3}{1}{\kilo\ohm} and a current amplifier~\cite{schmid2024picosecond}, where we had
+\SI{2.17}{\kilo\ohm} and the \SI{2}{\milli\ampere} limit of the myDAQ (Chapter~\ref{ch:G1}).
+
+\paragraph{Task 2, the switching loop.} Four of five devices (\SIrange{83}{91}{\kilo\ohm}) did not switch up to
+\SI{4}{\volt}; R5C5 (\SI{52}{\kilo\ohm}) switched in all four loops with $\Vset=\SI{2.79(9)}{\volt}$ and
+$\Vreset=\SI{0.29(3)}{\volt}$, at a set power of \SI{0.26(2)}{\milli\watt}. The group's published nanogap sets at
+\SI{1.71}{\volt} with about \SI{40}{\micro\ampere}, i.e.\ about \SI{67}{\micro\watt}~\cite{posa2023interplay},
+and its sapphire devices at about \SI{0.55}{\volt}~\cite{schmid2024picosecond}: our device needs four times the
+power of the first. One switching device out of five is poor against the \SIrange{98}{100}{\percent} yield and
+\SIrange{7}{13}{\percent} threshold spread of sputtered crossbar devices~\cite{yi2018biological}; if their film has the same temperature coefficient (an assumption), the four
+silent devices heat four to eight times less per milliwatt than R5C5, so they are not merely a little under-driven
+(Chapters~\ref{ch:B5} and \ref{ch:G2a}).
+
+The re-analysis of Chapter~\ref{ch:G2a} uses the device as its own thermometer
+(Fig.~\ref{S0:fig:thermo}). On the HRS branch the resistance, converted to temperature with the measured $R(T)$,
+rises linearly with the dissipated power, $\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$; the non-linearity of the HRS
+scales with the power (rms deviation \SI{0.9}{\percent}) and not with the voltage (\SI{5.2}{\percent}), so it is
+mostly Joule heating. At the last point before the set the mean temperature is \SI{44.3(8)}{\celsius},
+\SI{16}{\kelvin} below \TIMT. A purely thermal trigger then needs a hot spot whose rise is about twice the mean (1.9 from
+the set power, the robust number; up to 2.6 in one fitted model); the spot was not imaged, so this is an inference. A field term of the size published for the group's
+device (characteristic voltage \SIrange{7.9}{9.6}{\volt}~\cite{posa2023interplay}) is excluded for R5C5
+(above \SI{15}{\volt}), a weak one is not. In the LRS the voltage stays at \SI{0.231}{\volt} above
+\SI{1.2}{\milli\ampere} while the current varies, which points to a conducting channel that widens with current
+(an inference; such filaments were imaged in larger devices~\cite{kumar2013local}), and the
+device resets when the power falls to \SI{0.20}{\milli\watt}. \Vset{} fell from \SI{2.90}{\volt} to
+\SI{2.67}{\volt} over the four loops (\SI{2.90}{}, \SI{2.80}{}, \SI{2.78}{}, \SI{2.67}{\volt}), a monotonic fall of
+\SI{8}{\percent}. Four values cannot separate drift from scatter (rank test $p=0.08$), but the group's Pt/Ti
+devices scatter by only about \SI{1}{\percent} from cycle to cycle~\cite{schmid2026voltage}, so most of our
+\SI{8}{\percent} is a change of the device or its temperature, not noise (Chapters~\ref{ch:E3} and \ref{ch:S1}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/G2a/G2a_fig2_thermometer.pdf}
+\caption{The device as its own thermometer (reused from Chapter~\ref{ch:G2a}). (a) HRS resistance of R5C5 against
+bias for the four loops; the right-hand scale converts it into an effective temperature with the measured heating
+branch of $R(T)$. Plus signs: a transient step of the first loop, not used. (b) The same points against
+dissipated power: a straight line with $\Rth=\SI{60}{\kelvin\per\milli\watt}$ (solid; the mean heating of the
+current path), then an upturn. The set
+(grey band) happens at \SI{44}{\celsius}, far below $\TIMT=\SI{60.7}{\celsius}$ (dotted); the dashed line is the
+thermal resistance a hot spot must have to reach \TIMT{} at the same
+power.\owncredit{g2a\_02\_thermometer.py, raw files task\_2\_switch\_sweep\_r5c5*.txt}}
+\label{S0:fig:thermo}
+\end{figure}
+
+\paragraph{Task 3, $R(T)$.} The resistance of R5C5 fell from \SI{54}{\kilo\ohm} to \SI{60}{\ohm}, three orders of
+magnitude, with $\TIMT=\SI{60.7}{\celsius}$ on heating and \SI{58.1}{\celsius} on cooling (hysteresis
+\SI{2.7}{\celsius}); quote \SI{61(1)}{\celsius} and \SI{58(1)}{\celsius} for the reproducibility, and say that
+the absolute scale has about \SI{2}{\kelvin} more from the thermometer chain (Chapter~\ref{ch:X2}). ``About
+\SI{9}{\celsius} below the literature'' holds only against the manual's \SI{68}{\celsius}. The reference is a
+range, \SIrange{65}{68}{\celsius} for crystals (\SI{65.0(1)}{\celsius} stress-free~\cite{park2013measurement},
+\SI{340}{\kelvin} in the reviews~\cite{pouget2021basic}); our loop centre lies \SIrange{5.6}{8.5}{\kelvin} below
+that range and about \SI{3}{\kelvin} below the group's nanogap device (\SI{66.22}{\celsius} on heating,
+\SI{7.2}{\celsius} lower on cooling~\cite{posa2023interplay}; on cooling we differ from it by
+\SI{0.9}{\kelvin}), while the group's own films and devices span \SIrange{43}{66}{\celsius} (oxidised films
+\SIrange{55}{57}{\celsius} on heating~\cite{posa2021rational}) (Chapters~\ref{ch:B2}, \ref{ch:G1}, \ref{ch:R5}
+and \ref{ch:S1}). The film type (oxygen deficiency, fine grains) is
+a plausible cause, the sensor beside the chip and a readout self-heating of about \SI{1}{\kelvin} contribute, and
+the data cannot rank them. The insulating branch is activated with \SI{0.24(1)}{\electronvolt}
+(\SIrange{28}{42}{\celsius}), close to the \SI{256(4)}{\milli\electronvolt} of
+films~\cite{peterseim2016optical} and to half of the \SI{565}{\milli\electronvolt} ``gap'' the group quotes for
+its device~\cite{posa2023interplay}; the \SI{0.29}{\electronvolt} from the two table values of the report is an
+artefact of the range. After the cycle the room-temperature resistance rose by \SI{32}{\percent}, from
+\SI{54.3}{\kilo\ohm} to \SI{71.5}{\kilo\ohm}. About 70 to 80 minutes later, with the needles landed again, the
+pulsed read-out before the Task-4 pulse gave \SI{51}{\kilo\ohm} (Chapter~\ref{ch:B5}), but
+Chapter~\ref{ch:G2b} finds that pre-pulse reading biased low, and the longer low-voltage readings of that hour
+give \SIrange{60}{67}{\kilo\ohm} (the report's \SI{67}{\kilo\ohm} after the pulse among them): about half of the
+rise was likely still there (not proven: the pulsed method is less exact at \SI{60}{\kilo\ohm}). The cause is not
+identified; the rise scaled with the film resistance, which points to the film path rather than an added contact
+resistance (Chapters~\ref{ch:W3} and \ref{ch:S1}).
+
+\paragraph{Task 4, pulses.} The set-up passed its test (throughput $\eta=\num{0.98(1)}$, resistor
+\SI{5.04(6)}{\kilo\ohm}), but it has \SI{10}{\nano\second} per point where the group's set-up has a
+\SI{113}{\giga\hertz} oscilloscope~\cite{schmid2024picosecond}. Our devices did not switch. R5C5 read about
+\SI{51}{\kilo\ohm} before and during a \SI{333}{\nano\second} pulse with \SI{9.0(1)}{\volt} on the device
+(hard bounds \SIrange{5.1}{10.1}{\volt} from the measured channels; the program sets the generator's load to
+\SI{50}{\ohm}, so the device sees about twice the entered level, Chapter~\ref{ch:S1}), three times the DC set
+voltage and, at \SIrange{1.5}{1.6}{\milli\watt}, six times the DC set power, but below the pulsed threshold of
+device 2p2 (below). Against that pre-pulse reading
+the resistance fell by less than about \SI{10}{\percent} during the pulse (Chapter~\ref{ch:G3a}); against the
+low-voltage readings of the same hour (\SIrange{62}{66}{\kilo\ohm}) it fell by \SIrange{12}{20}{\percent}
+(Chapter~\ref{ch:G2b}), so R5C5 warmed a little but far from the set. The supervisor's device 2p2 on the same chip
+shows why this is not a contradiction: it did not switch at about \SI{2.9}{\milli\watt} in
+\SI{133}{\nano\second} and switched at about \SI{4.5}{\milli\watt} (\SI{5}{\volt} entered, about \SI{10}{\volt}
+on the device; both powers with the cold \SI{22}{\kilo\ohm}, while Chapter~\ref{ch:G2b} finds
+\SI{2.4}{} and \SI{3.8}{\milli\watt} with the resistance measured during the pulse) after a delay of about \SI{30}{\nano\second}, between two \SI{10}{\nano\second} samples, which is
+the resolution of the scope and not a switching time (Chapter~\ref{ch:B4}). R5C5 stayed below the pulse threshold
+of its neighbour, and the DC set power is not a pulse threshold because DC heating also uses slow heat paths.
+How little R5C5 heated fits a large, slow heated volume: its DC heat path needs more than about
+\SIrange{5}{12}{\micro\second} (an inference from the pulse response and the DC calibration; the thermal time of
+R5C5 was not measured, Chapters~\ref{ch:G2a} and \ref{ch:S1}); the voltage did reach the device (see above), and
+the report's \SI{67}{\kilo\ohm} after the pulse fits the remainder of the rise after the thermal cycle of Task~3.
+The relaxation of device 2p2
+back to the HRS has a half-time
+$t_{50}=\SI{0.12(3)}{\micro\second}$, growing to \SI{1.05}{\micro\second} at a \SI{2.0}{\volt} readout (one
+shot), and is
+not exponential. That is about 200 times the \SI{600}{\pico\second} of the optimised
+devices~\cite{schmid2024picosecond}, but it has the same sign as the group's finding that the reset slows from
+\SI{9.6}{\nano\second} to \SI{28.8}{\nano\second} and beyond when more voltage is left on the
+device~\cite{pollner2026vo}, and the same order as the \SI{0.24}{\micro\second} thermal time used in simulations of
+\VO{} neuristors~\cite{zhang2024collective}: it is consistent with a micrometre-sized region that the readout
+keeps warm (Chapter~\ref{ch:B8}, qualitative). Chapter~\ref{ch:G2b} goes back to the raw traces, and its checker
+confirmed the main results: a parasitic transient of the chip after every edge biases the report's pre-pulse
+reading (by about \SI{-15}{\percent} for R5C5), and the delay of 2p2 is \SI{78(3)}{\nano\second} counted from the
+start of the edge, \SI{35(6)}{\nano\second} of it on the flat top. Its caveats: the energy before the set
+(\SI{223}{} or about \SI{310}{\pico\joule}) depends on the parasitic correction, and a ``holding level'' in the
+relaxation is not shown by the data.
+
+\paragraph{Task 5, the oscillator,} was not measured. The loop of Task~2 gives the design rule
+$\RS>(\Vset-\Vreset)/(I_{\mathrm{reset}}-I_{\mathrm{set}})=\SI{4.3}{\kilo\ohm}$, close to the
+\SI{4.5}{\kilo\ohm} the group quotes for its own devices~\cite{pollner2026vo}.
+
+\begin{caution}
+Three numbers look contradictory across the chapters and are not. \emph{Thermal resistance:}
+\SI{60}{\kelvin\per\milli\watt} is the measured mean heating of the HRS (Chapter~\ref{ch:G2a});
+\SIrange{130}{144}{\kelvin\per\milli\watt} (depending on the assumed room temperature) is
+$(\TIMT-T_0)/P_{\mathrm{set}}$, what a hot spot about 1.9 times hotter than the mean would need (inferred, not imaged)
+(Chapters~\ref{ch:G2a} and \ref{ch:B8}); \SI{83}{\kelvin\per\milli\watt} is a fit parameter of the uniform model
+of Chapter~\ref{ch:G3a}, which matches \Vset{} only with twice the measured set current. \emph{Temperature at the
+set:} \SIrange{38}{44}{\celsius}, depending on how $R(T)$ is scaled between the two sessions; never \TIMT.
+\emph{Oscillator frequency:} \SI{89}{\kilo\hertz} is the charging-time formula without the leak, the
+report's ``order of \SI{100}{\kilo\hertz}''; \SIrange{53}{61}{\kilo\hertz} is what three models with the leak
+give.
+\end{caution}
+
+\section{What our device would do in a circuit}\label{S0:sec:circuit}
+\paragraph{Oscillator.} A threshold switch with a series resistor \RS{} and a parallel capacitor $C$ is a
+relaxation oscillator: $C$ charges through \RS{} to \Vset, the device switches on and discharges $C$ to \Vreset,
+switches off, and the cycle repeats (Chapter~\ref{ch:C1}). Without the current through the HRS the period is
+\begin{equation}
+T=\RS C\,\ln\frac{V_0-\Vreset}{V_0-\Vset}=\SI{11.2}{\micro\second}\quad
+(\RS=\SI{10}{\kilo\ohm},\ C=\SI{1}{\nano\farad},\ V_0=\SI{4}{\volt}),
+\label{S0:eq:period}
+\end{equation}
+i.e.\ \SI{89}{\kilo\hertz}. But the HRS (\SIrange{31}{52}{\kilo\ohm}) loads the capacitor: it charges towards
+only about \SI{3.0}{\volt} to \SI{3.4}{\volt}, just above \Vset. Three independent models with the leak give
+\SI{53}{\kilo\hertz} (Chapter~\ref{ch:G3a}, with \SI{100}{\pico\farad} of cable capacitance),
+\SI{61}{\kilo\hertz} (Chapter~\ref{ch:G3b}) and \SI{60}{\kilo\hertz} (Chapter~\ref{ch:G3c}): about
+\SIrange{55}{60}{\kilo\hertz}, and \SIrange{45}{70}{\kilo\hertz} over the observed drift of \Vset, where the
+lower end may also mean no oscillation at all. \SI{100}{\kilo\hertz} needs $V_0\approx\SI{5}{\volt}$
+(Fig.~\ref{S0:fig:map}). The margin is small: a \SI{3}{\percent} change of \Vset{} changes the frequency by
+\SI{10}{\percent}. Per cycle the capacitor stores \SI{3.85}{\nano\joule}, the device dissipates about
+\SI{6.4}{\nano\joule} and the supply delivers \SIrange{14}{15}{\nano\joule} (about \SI{0.85}{\milli\watt}). These
+are models: they let \SI{1}{\nano\farad} discharge with about \SI{9}{\milli\ampere}, five times the largest
+current the device carried, and none was tested.
+
+The literature frames this. The first \VO{} film oscillators ran at about
+\SI{0.5}{\mega\hertz}~\cite{lee2008metal}, the demonstrator of Maher et al.\ at about \SI{2}{\kilo\hertz} with
+\SI{11.27}{\nano\farad}~\cite{maher2024cmos}, and the group's nanogaps hold the record of
+\SI{167}{\mega\hertz}, reached with femtofarad stray capacitance in a transmission-line
+layout~\cite{pollner2026vo}. The frequency is set by $C$ until the reset time of the device takes over; with
+$t_{50}$ of \SIrange{0.12}{1.05}{\micro\second} (measured on device 2p2) our chip would stop at roughly \SIrange{1}{10}{\mega\hertz}
+(Chapter~\ref{ch:C1}, order of magnitude only).
+
+\paragraph{Neuron.} The same circuit is a leaky integrate-and-fire neuron: the capacitor integrates the input
+current, the HRS is the leak, the set is the threshold and the discharge is the spike
+(Chapter~\ref{ch:A3}). With the measured leak, a neuron built on R5C5 fires between a threshold current of
+\SI{92(4)}{\micro\ampere} and the holding current of \SI{0.67}{\milli\ampere}, above which it latches in the
+LRS, at \SIrange{21}{207}{\kilo\hertz} for \SI{1}{\nano\farad} (Chapter~\ref{ch:G3c}). Richer behaviour needs a
+second device. Yi et al.\ biased two \VO{} switches with opposite polarity, as the \ce{Na+} and \ce{K+} channels
+of the Hodgkin-Huxley picture, and measured 23 biological spiking behaviours with $100\times100$~nm$^2$
+devices that survived more than $2.66\times10^{7}$ cycles~\cite{yi2018biological} (Chapter~\ref{ch:C2}). Our
+simulated two-device neuron shows tonic spiking and bursting, but not the continuous onset of Yi's Class~1
+neurons (Chapter~\ref{ch:G3c}). The same oscillator is a
+sensor-to-spike converter: the examiners' group drives \VO{} nanogap oscillators with piezoelectric cantilevers
+as a cochlear front end whose spike rate rises from about \SI{100}{\hertz} to
+\SI{800}{\hertz}~\cite{torok2026memristor} (Chapter~\ref{ch:E2}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/G3a/G3a_freq_map}
+\caption{The oscillator we did not measure (reused from Chapter~\ref{ch:G3a}). a) Simulated frequency (colour) in
+the $(V_0,\RS)$ plane for $C=\SI{1}{\nano\farad}$; white means no oscillation. Lines: the load-line limits of
+the lab report. b) Frequency versus $V_0$ at $\RS=\SI{10}{\kilo\ohm}$: the charging-time formula (black; with
+the \SI{100}{\pico\farad} of the cable it gives \SI{81}{\kilo\hertz} at \SI{4}{\volt}) lies
+$1.3$ to $2$ times above the model with a voltage-threshold set (B2-V, blue); a slow thermal time (orange) makes
+the frequency nearly independent of $V_0$; a purely thermal set rule (B2-T, green) needs
+$V_0\ge\SI{4.5}{\volt}$.\owncredit{run\_map.py}}
+\label{S0:fig:map}
+\end{figure}
+
+\paragraph{Energy per spike.} Ours would be at least \SI{3.85}{\nano\joule}, the energy stored in the
+\SI{1}{\nano\farad} capacitor; with the leak the model neuron dissipates about \SI{6.3}{\nano\joule} per spike
+(Chapter~\ref{ch:G3c}), so the capacitor sets the scale but not all of it. Measured Mott neurons range from \SI{0.34}{\pico\joule}~\cite{fang2026recent} over
+\SI{18}{\pico\joule} (a monolithic \VO{} neuron, preprint)~\cite{bersano2026monolithically} to
+\SI{2.9}{\nano\joule}~\cite{yuan2022calibratable}. Yi's target for a competitive neuron is below
+\SI{0.1}{\pico\joule} per spike, and the \SI{5.6}{\femto\joule} in that paper is an estimate for the human
+brain~\cite{yi2018biological}; the best measured CMOS neuron needs
+\SI{4}{\femto\joule}~\cite{sourikopoulos20174}. The device event itself costs femtojoules in an optimised
+nanogap~\cite{schmid2024picosecond}; everything above that is capacitor and heated volume. Two cautions: the
+papers define ``energy per spike'' differently, and estimates of the biological spike from its sodium charge and
+ATP use are of the order of picojoules~\cite{sengupta2010action}, a thousand times \SI{5.6}{\femto\joule}
+(Chapters~\ref{ch:A3} and \ref{ch:D5}).
+
+\section{What networks of such elements compute}\label{S0:sec:networks}
+Two \VO{} oscillators coupled by a capacitor synchronise~\cite{shukla2014synchronized}, in anti-phase once the
+coupling capacitor is about \SI{1}{\percent} of the oscillator capacitance~\cite{maher2024cmos}. In a
+network the phases $\varphi_i$ settle so that they minimise $E=-\tfrac12\sum_{ij}K_{ij}\cos(\varphi_i-\varphi_j)$;
+an injected signal at twice the oscillation frequency allows only the phases $0$ and $\pi$, and $E$ becomes the
+Ising energy $-\tfrac12\sum J_{ij}s_is_j$ with $s_i=\pm1$~\cite{wang2019oim}. This is the energy of a Hopfield
+network (Chapter~\ref{ch:H1}), and many NP-complete problems can be written in this form~\cite{lucas2014ising}:
+wire the problem graph into the couplings, let the oscillators settle, read the phases
+(Chapters~\ref{ch:C4} and \ref{ch:C5}).
+
+The course reference of Maher et al.\ does this with up to 9 capacitively coupled \VO{} crossbar oscillators on
+silicon at about \SI{2}{\kilo\hertz}: graph colouring, Max-cut and Max-3SAT settle within 25 cycles, in
+\SI{11.5}{\milli\second} at \SI{180}{\micro\watt} per oscillator, with success rates of
+\SIrange{42}{75}{\percent}~\cite{maher2024cmos}. Three caveats belong to it: the single-oscillator trace of the
+paper was recorded at \SI{220}{\kelvin}; the attractive row of its benchmark table (\SI{13}{\micro\watt},
+about \SI{30}{\mega\hertz}, more than 64 nodes) is a projection from simulation papers; and the coloured map,
+which the manual's caption calls South Africa, is South America. For an 8-oscillator \VO{} prototype, Dutta et al.\ report that annealing the injection signal
+raises the Max-cut success from \SI{30}{\percent} to \SI{96}{\percent}~\cite{dutta2021ising}; the open preprint
+read here calls this demonstration ``in silico'', and its large-network figures are simulations
+(Chapter~\ref{ch:C4}). Our own simulations with R5C5 parameters (Chapter~\ref{ch:G3b}; an idealised
+model) colour the 13-country map in \SI{96.5}{\percent} of 200 starts, and the Max-cut success falls from
+\SI{99.9}{\percent} for 8 nodes to \SI{6}{\percent} for 64. They also name the practical obstacle: two
+oscillators detuned by \SI{10}{\percent} lock only with a coupling capacitor of at least \SI{10}{\percent} of
+$C$. Maher's group selected devices within \SI{5}{\percent} and calls \SI{10}{\percent} the edge of
+tolerance~\cite{maher2024highly}; on our chip one device in five switched and its \Vset{} drifted by
+\SI{8}{\percent}.
+
+Compared with other hardware the \VO{} networks are proofs of physics, not records. CMOS oscillator networks
+reach about 2000 nodes~\cite{todrisanial2024computing}, a ring-oscillator chip has 59 all-to-all coupled spins at
+\SIrange{8}{10}{\milli\watt}~\cite{clasun2025coupled}, an optical coherent Ising machine 100\,512
+spins~\cite{honjo2021100000}, and a classical ``simulated bifurcation'' algorithm on one FPGA solves a
+2000-node Max-cut in \SI{0.5}{\milli\second}~\cite{goto2019combinatorial}. A cross-platform review finds classical
+digital solvers still best on the common benchmarks~\cite{mohseni2022ising}. The same holds for spiking systems:
+the large machines are digital CMOS (TrueNorth, $10^{6}$ neurons at \SI{63}{\milli\watt}~\cite{merolla2014million};
+Loihi, 131\,072 neurons per chip~\cite{davies2021advancing}; Hala Point, $1.15\times10^{9}$ neurons at up to
+\SI{2600}{\watt}, a company figure~\cite{intel2024halapoint}), and they beat conventional processors only on
+sparse, recurrent, temporal tasks~\cite{davies2021advancing} (Chapter~\ref{ch:D5}). Volatile devices have two more
+uses: as the fading memory of a reservoir computer, for \VO{} so far only in
+simulation~\cite{zhang2024collective} (Chapter~\ref{ch:E4}), and as a source of randomness, where the examiners'
+group found in simulation that a noise level of about \SI{14}{\percent} in the synapses raises the convergence of
+a memristive Hopfield network from \SI{1.5}{\percent} to \SIrange{40}{50}{\percent}~\cite{fehervari2024noise}
+(Chapter~\ref{ch:E3}).
+
+\section{The synapse side and the state of the industry}\label{S0:sec:synapse}
+A crossbar of non-volatile memristors multiplies a vector by a matrix in one step: Ohm's law multiplies,
+Kirchhoff's law adds, $I_j=\sum_iG_{ij}V_i$. The cost moves to the periphery: the course reference of Aguirre et
+al.\ quotes up to \SIrange{70}{90}{\percent} of the area and \SIrange{80}{88}{\percent} of the energy for the
+analogue-to-digital converters~\cite{aguirre2024hardware} (Chapter~\ref{ch:D1}). Integrated chips now come close
+to software accuracy with 4 to 8 bit weights: NeuRRAM (3 million RRAM cells, \SI{85.7}{\percent} on
+CIFAR-10)~\cite{wan2022compute}, IBM's 64-core phase-change chip (\SI{92.81}{\percent} against
+\SI{93.67}{\percent} in software)~\cite{legallo202364}, and IBM's chip with 35 million phase-change devices at
+up to \SI{12.4}{TOPS\per\watt}, five of which ran a speech model~\cite{ambrogio2023analog}; a single foundry memristor has been set to 2048
+conductance levels~\cite{rao2023thousands} (Chapter~\ref{ch:D2}; the course reference of Huang et al.\ could be
+read only as an abstract). The materials are ionic: in the reference oxide \ce{Ta2O5} a bilayer cell
+reached more than $10^{12}$ cycles~\cite{lee2011fast}, and work with the examiners' group showed that the filament
+is 3 to 8 tantalum atoms wide~\cite{torok2023quantum} and can be set by \SI{20}{\pico\second} pulses, measured
+with the transmission formula of our Task~4~\cite{csontos2023picosecond} (Chapter~\ref{ch:D3}). Such a filament
+conducts through a few quantum channels, in units of the conductance quantum
+$G_0=2e^{2}/h=\SI{77.5}{\micro\siemens}$~\cite{li2015conductance,torok2023quantum}: here the word ``quantum''
+applies to the memristor itself, as a transport effect, not as quantum computing.
+
+In industry the memristor is so far a memory and an accelerator element; the neuromorphic products on the market
+are small CMOS edge chips, for example an event-vision processor with a resting power of
+\SI{0.42}{\milli\watt}~\cite{yao2024spike}, none of them uses memristive neurons, and large-scale integration of
+memristors with CMOS is described as being at ``an early stage''~\cite{frenkel2023bottom}
+(Chapter~\ref{ch:D5}). A device of our chip, which forgets within \SIrange{0.1}{1}{\micro\second} (device 2p2),
+is the other half of such a system; the group's own circuit combines a \ce{Ta2O5} element with a \VO{}
+oscillator~\cite{molnar2026neural}. Aguirre et al.\ note that most studies measured one or a few devices and
+simulated the network~\cite{aguirre2024hardware}; ours is honestly a device characterisation.
+
+\section{The honest connection to quantum computing}\label{S0:sec:quantum}
+\paragraph{What does not transfer.} A \VO{} switch is a hot, strongly dissipative classical element: one
+oscillation of our design turns over at least \SI{3.85}{\nano\joule} (the energy stored in the capacitor), about $10^{12}\,\kB T$ at room temperature
+(Chapter~\ref{ch:F6}), and there is no superposition or entanglement in it. \VO{} is called a quantum material
+because its insulating state is a many-electron effect~\cite{hoffmann2022quantum}, not because the device
+processes quantum information (Chapter~\ref{ch:F4}). The mismatch is one of principle: a neuron is non-linear
+and dissipative, quantum evolution is linear and unitary~\cite{markovic2020quantum}, so quantum ``neurons'' take
+their non-linearity from measurement~\cite{tacchino2019artificial}. Trainable quantum circuits suffer from barren
+plateaus, gradients that vanish exponentially with the number of qubits~\cite{mcclean2018barren}, and the known
+cures tend to make the model classically simulable~\cite{cerezo2025does}. On classical data, quantum machine
+learning on hardware matches classical models at best (\SI{80}{\percent} against \SI{83}{\percent} at 156
+qubits~\cite{agliardi2025mitigating}); the proven advantage is for learning from quantum data, shown with up to 40
+qubits~\cite{huang2022quantum}. The only experimental ``quantum memristor'' is photonic and keeps its memory in a
+classical feedback loop~\cite{spagnolo2022experimental} (Chapters~\ref{ch:F1} and \ref{ch:F5}).
+
+\paragraph{What transfers.} Four ideas. (i) \emph{Physical dynamics as the computer:} a quantum reservoir uses a
+fixed quantum system and trains only a linear readout, as an oscillator network would; a cavity with a transmon
+at \SI{10}{\milli\kelvin} classified microwave signals of about 0.3 photons with more than
+\SI{97}{\percent} accuracy~\cite{senanian2024microwave}, without a proven advantage. (ii) \emph{The Ising
+formulation}, below. (iii) \emph{Neural networks in the service of qubits:} classical networks decode
+error-correction syndromes~\cite{bausch2024learning} and control qubits with \SI{48}{\nano\second} network
+latency on an FPGA~\cite{reuer2023realizing}, against a budget of about \SI{1}{\micro\second} per round for
+transmons~\cite{battistel2023real}; this is where fast analogue neuromorphic hardware could matter, and oxide
+memristors have been programmed at \SI{4.2}{\kelvin} for use as bias sources~\cite{mouny2023memristor}
+(Chapter~\ref{ch:F2}). (iv) \emph{The circuit logic:} a superconducting nanowire neuron is an electrothermal
+relaxation oscillator like ours, with a stated \SI{10}{\atto\joule} per spike at
+\SI{4.2}{\kelvin}~\cite{toomey2020superconducting}, before a cooling overhead of 400 to 1000 watts per
+watt~\cite{toomey2019design,schneider2022supermind}.
+
+\paragraph{From the parametron to the Kerr oscillator.} Von Neumann's patent, filed in 1954 and granted in
+1957~\cite{vonneumann1957nonlinear}, and Goto's parametron store a bit in the phase, $0$ or $\pi$, of a resonator
+pumped at twice its frequency; the parametron computer PC-1 had 4200 of them and such machines clocked at
+\SIrange{10}{30}{\kilo\hertz}~\cite{ethw2024parametron}. This is digital phase logic, not a neural network
+(Chapter~\ref{ch:R5}). The same trick binarises the phases of an oscillator Ising
+machine~\cite{wang2019oim,maher2024cmos}, and optical parametric oscillators form coherent Ising machines of 2000
+spins~\cite{inagaki2016coherent}. In the quantum limit the parametron becomes the Kerr parametric oscillator:
+its two phase states are coherent states $|{\pm\alpha}\rangle$, and their superposition is a cat
+qubit~\cite{goto2016bifurcation}, realised at \SI{6}{\giga\hertz} with a Kerr non-linearity of
+$K/2\pi=\SI{6.7}{\mega\hertz}$ and about 2.6 photons~\cite{grimm2020stabilization}. The classical phase bit of
+such a cat is very stable (more than \SI{10}{\second}), its superposition is not (above
+\SI{490}{\nano\second})~\cite{reglade2024quantum}, and cat qubits now run in error-correcting codes with
+\SI{1.65}{\percent} logical error per cycle~\cite{putterman2025hardware} (Chapter~\ref{ch:F6}). The line from
+the lab manual's 1954 patent to a current qubit is real; the \VO{} oscillator sits on its classical, dissipative
+end.
+
+\paragraph{Ising problems on quantum and classical machines.} A problem written for a \VO{} network runs
+unchanged on a quantum annealer, because both minimise the same energy (Chapter~\ref{ch:F3}). A D-Wave annealer
+has 5627 qubits at \SI{12}{\milli\kelvin}~\cite{king2025beyond} and draws about \SI{12.5}{\kilo\watt} on
+average~\cite{dwave2026system}; sparse connectivity put the earlier 2000-qubit model several orders of magnitude
+behind an optical machine on dense problems above 50 vertices~\cite{hamerly2019experimental}. No practical quantum advantage for
+optimisation is accepted: an early benchmark found no speed-up~\cite{rnnow2014defining}, the cross-platform
+review finds classical digital solvers best~\cite{mohseni2022ising}, and the beyond-classical claim of
+2025~\cite{king2025beyond} is contested by classical tensor-network simulations~\cite{tindall2026dynamics}. The
+sentence for the talk: an oscillator network replaces tunnelling and superposition by classical phase dynamics
+and noise; it is a cheap heuristic at or near room temperature, not a quantum computer, and both compete with
+very good classical algorithms.
+
+\section{Fifteen numbers worth knowing by heart}\label{S0:sec:numbers}
+\begin{table}[H]
+\centering\small
+\caption{Fifteen numbers for the talk and the questions. ``Own'' means our measurement or the checked re-analysis
+in the chapter named; values of others carry their citation.}
+\label{S0:tab:numbers}
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}l@{}}
+\toprule
+ & Quantity & Value & Source & Chapter\\
+\midrule
+1 & Bulk \VO{} transition & \SI{340}{\kelvin} (\SI{67}{\celsius}), first order; stress-free equilibrium \SI{65.0(1)}{\celsius} & \cite{pouget2021basic,park2013measurement} & \ref{ch:B1}, \ref{ch:B2}\\
+2 & Our \TIMT{} (R5C5) & \SI{60.7}{\celsius} heating, \SI{58.1}{\celsius} cooling, hysteresis \SI{2.7}{\celsius} (absolute scale about $\pm\SI{2}{\kelvin}$); \SI{54}{\kilo\ohm} to \SI{60}{\ohm} & own, Task 3 & \ref{ch:B2}, \ref{ch:G1}\\
+3 & The group's nanogap device & $T_c=\SI{66.22}{\celsius}$ (\SI{7.2}{\celsius} lower on cooling); $\Vset=\SI{1.71}{\volt}$, $I_{\mathrm{set}}\approx\SI{40}{\micro\ampere}$ & \cite{posa2023interplay} & \ref{ch:B3}, \ref{ch:B6}\\
+4 & Our set and reset & \SI{2.79(9)}{\volt} and \SI{0.29(3)}{\volt}; set power \SI{0.26(2)}{\milli\watt} & own, Task 2 & \ref{ch:G2a}\\
+5 & Mean heating of R5C5 & $\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$; \SI{44}{\celsius} at the set, \SI{16}{\kelvin} below \TIMT & own & \ref{ch:G2a}\\
+6 & Activation energy, gap & \SI{0.24(1)}{\electronvolt} (ours); gap of M1 about \SI{0.6}{\electronvolt} & own; \cite{biermann2005dynamical} & \ref{ch:G2a}, \ref{ch:B1}\\
+7 & Fastest \VO{} switching & \SI{20}{\pico\second} pulses below \SI{1.7}{\volt}, \SI{15}{\pico\second} incubation, about \SI{5}{\femto\joule} (\SI{1}{\femto\joule} Joule heat); HRS back within \SI{600}{\pico\second} & \cite{schmid2024picosecond} & \ref{ch:B4}\\
+8 & Pulses on our chip (device 2p2) & $R$ halves between two \SI{10}{\nano\second} samples after about \SI{30}{\nano\second}; $t_{50}=\SI{0.12(3)}{\micro\second}$, \SI{1.05}{\micro\second} at \SI{2}{\volt} readout & supervisor's data & \ref{ch:B4}, \ref{ch:G2b}\\
+9 & Our oscillator (not measured) & needs $\RS>\SI{4.3}{\kilo\ohm}$; about \SIrange{55}{60}{\kilo\hertz} at \SI{10}{\kilo\ohm}, \SI{1}{\nano\farad}, \SI{4}{\volt} (report: order of \SI{100}{\kilo\hertz}) & own models & \ref{ch:G3a} to \ref{ch:G3c}\\
+10 & Record \VO{} oscillator & \SI{167}{\mega\hertz} & \cite{pollner2026vo} & \ref{ch:C1}\\
+11 & Energy per spike & ours $\geq\SI{3.85}{\nano\joule}$ stored in $C=\SI{1}{\nano\farad}$ (model: \SI{6.3}{\nano\joule} dissipated); best measured Mott neuron \SI{0.34}{\pico\joule}; target below \SI{0.1}{\pico\joule}; brain estimate \SI{5.6}{\femto\joule} & own; \cite{fang2026recent,yi2018biological} & \ref{ch:C3}, \ref{ch:G3c}\\
+12 & The \VO{} neuron & 23 spiking behaviours with two devices; threshold spread \SIrange{7}{13}{\percent} & \cite{yi2018biological} & \ref{ch:C2}\\
+13 & The \VO{} Ising machine & 9 oscillators, about \SI{2}{\kilo\hertz}, \SI{180}{\micro\watt} each, \SI{11.5}{\milli\second}, success \SIrange{42}{75}{\percent} & \cite{maher2024cmos} & \ref{ch:C5}\\
+14 & Brain and data centres & \SI{20}{\watt}, $8.6\times10^{10}$ neurons; \SI{415}{\tera\watt\hour} (\SI{1.5}{\percent}) in 2024, about \SI{945}{\tera\watt\hour} in 2030 & \cite{mehonic2022brain,azevedo2009equal,iea2025energy} & \ref{ch:A1}\\
+15 & A quantum annealer & 5627 qubits at \SI{12}{\milli\kelvin}, about \SI{12.5}{\kilo\watt} & \cite{king2025beyond,dwave2026system} & \ref{ch:F3}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The story in one breath.} Moving data costs more than computing with them, so one builds hardware
+whose devices store and process at the same place: non-volatile memristors as synapses, volatile ones as neurons.
+\VO{} is volatile because its state is the temperature of a small region that crosses a correlated
+insulator-metal transition near \SI{340}{\kelvin}. Our device shows the transition at \SI{61}{\celsius} and sets
+at \SI{2.8}{\volt} with a quarter of a milliwatt, mostly by Joule heating, triggered either by a hot spot or with the help of the
+field; under fast pulses it did not switch, while its neighbour did within tens of nanoseconds. With a resistor
+and a capacitor it would oscillate near \SI{60}{\kilo\hertz} and spike like a neuron, and coupled oscillators of
+this kind minimise an Ising energy: the bridge to Hopfield networks on one side and to quantum annealers and
+Kerr-cat qubits on the other. What stands between one switching device and a network is spread, drift and the
+energy of the surrounding circuit.

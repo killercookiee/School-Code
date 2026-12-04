@@ -1,0 +1,203 @@
+{
+ "circuit_pulsed.png": {
+  "title": "Task 4 · Pulsed set-up: the transmitted pulse gives R(t)",
+  "sections": [
+   [
+    "Set-up",
+    "The waveform generator (Siglent SDG1062X, arbitrary mode at 30 MSa/s, so one generator sample = 33 ns) sends the same pulse sequence on its two outputs, CH1 and CH2. Each output is a voltage source behind 50 Ω.\n- CH1 path: 50 Ω coaxial cable to the probe station, first needle, the VO2 device, second needle, a second coaxial cable, oscilloscope CH1.\n- CH2 path: one cable straight to oscilloscope CH2. This is the reference V_in, recorded in the same shot, so we never have to trust the generator's amplitude.\n- The oscilloscope (OWON XDS3102A) has only high-impedance inputs. Each input therefore has a T-piece with an external 50 Ω resistor. Both lines are terminated and nothing is reflected back.\n- The scope is triggered on CH2 (by default at half the pre-pulse level) and saves one point every 10 ns.\n- The two cable shields are joined by a short copper wire at the probe station. The ground return then runs next to the signal and has about the same length as the needles, which the manual says is enough for minimal distortion below about 30 MHz.\nWhy this way: the DC set-up (myDAQ, about 0.16 s per point) is far too slow for nanoseconds. In a 50 Ω line a resistor acts like a semi-transparent mirror. What passes through tells us its resistance at every instant, with no series resistor.\nBefore the devices, the probe throughput η was measured with both needles on one pad of the SMD resistor (R ≈ 0)."
+   ],
+   [
+    "Label explanation",
+    "- Waveform generator, CH1 / CH2: its two outputs, carrying the same waveform.\n- 50 Ω box inside the generator: its output resistance. It is always 50 Ω; the Load setting only changes what the typed number means.\n- time step 33 ns: one generator sample. Every pulse length is a whole number of samples: 133 ns = 4, 333 ns = 10, 2 µs = 60.\n- coaxial line, Z0 = 50 Ω: cable with a wave impedance of 50 Ω.\n- Green small pulse and arrow, V_in: the incident wave, the voltage a matched 50 Ω load would receive. Read on CH2.\n- VO2 device, R(t): the device, whose resistance may change in time. Blue half = insulating state (HRS), orange half = metallic state (LRS), the colour code of the whole deck.\n- Amber squares: the contact pads of the device.\n- Grey triangles, needle probes: the two needles on micromanipulators.\n- Grey line, shields joined by a wire: the copper wire between the two cable shields.\n- Black small pulse, V_trans: the transmitted wave, much smaller than V_in.\n- 50 Ω to ground at the scope: the external terminators on T-pieces.\n- CH1: V_trans and CH2: V_in: what each scope input records.\n- 1 point = 10 ns: the saved sample interval of the scope (100 MS/s in the file headers).\n- reference V_in: the same pulse, sent directly: the CH2 path.\n- Formula box: V_trans / V_in = η · 2Z0 / (2Z0 + R), solved for R(t) = 2Z0 (η V_in / V_trans − 1).\n- η = 0.98 ± 0.01: throughput of the needles and cables, 1 would be lossless.\n- Source line: drawing after the manual, Fig. III.4.1a and Eqs. III.4.1 and III.4.2. R(t) is shown as raw 10 ns samples on slide 16 and as a 50 ns moving average on slide 17."
+   ],
+   [
+    "Graph explanation",
+    "This is a schematic, not a data plot. How a trace becomes R(t):\n- The zero level of each channel is the mean of the points before the trigger. It is subtracted from both channels.\n- For each 10 ns point the program and our scripts compute R = 2 · 50 Ω · (η V_CH2 / V_CH1 − 1).\n- Numbers are quoted only on flat parts (plateaus) of the sequence. Points just after an edge are left out (see Limits).\n- If R stays constant, V_trans is an exact scaled copy of V_in. If the device switches to the LRS, V_trans jumps up by a large factor."
+   ],
+   [
+    "Explanation",
+    "Why 2Z0. Think of the generator as an open-circuit voltage 2V_in behind 50 Ω. The device R and the 50 Ω scope input are in series with it. So I = 2V_in / (R + 100 Ω) and V_trans = 50 Ω · I = V_in · 100 Ω / (R + 100 Ω). The two 50 Ω resistors give the 2Z0 = 100 Ω.\nEntered against on the device. The measurement program sets the generator's Load to 50 Ω (every file header says awg_load_ohm=50). The typed amplitude is then the level on a matched 50 Ω load, half of the open-circuit voltage. A device of tens of kΩ takes almost the whole open-circuit voltage: V_dev = 2V_in · R / (R + 100 Ω). So 4.5 V entered gives 9.0 V on R5C5. Check in the data: the terminated reference reads 1.003 to 1.017 times the entered pre-pulse level in all 26 shots. With Load = HiZ it would read 0.5.\nWorked numbers:\n- R = 5 kΩ: V_trans / V_in = 100 / 5100 ≈ 0.02. A 0.25 V readout gives about 4.8 mV; measured 4.78 mV.\n- R = 51 kΩ: the ratio is only about 0.002. The 4.5 V pulse gives 0.98 · 4.5 V · 100 / 51100 ≈ 8.6 mV; measured 8.47 mV. A 0.25 V readout gives only about 0.5 mV.\nLumped picture. A 3.5 ns edge is about 0.7 m long in cable, much longer than the few centimetres of needle. So the needles behave as one lumped element and the formula holds."
+   ],
+   [
+    "Where the numbers come from",
+    "- Z0 = 50 Ω: nominal impedance of cables, generator output and terminators.\n- η = 0.98 ± 0.01: our same-pad test on the SMD resistor, 12 Nov 2026. The readout plateau gives 0.983 ± 0.003 (statistical), the short pre-pulse 0.993; the ± 0.01 covers this level dependence. Loss 0.15 dB. CH1 arrives 7 ns after CH2 (backup 32).\n- The supervisor's 2p2 files carry η = 0.96 in their headers, and we used it for his data. 0.98 instead of 0.96 would move every HRS value by about 2 %.\n- 33 ns: the default 30 MSa/s of the program. 10 ns: the scope sample interval in the file headers."
+   ],
+   [
+    "Measured, model or inferred",
+    "- The circuit and its connections: the manual's prescription; we built it.\n- The formula: a model of a purely resistive, lumped element in a 50 Ω line.\n- η: measured by us.\n- That the device sees twice the entered amplitude: inferred from the Load setting and checked on the reference in 26 shots."
+   ],
+   [
+    "Limits and assumptions",
+    "- The formula assumes no capacitive current. After every edge the chip passes a parasitic current of about 1 mV per volt of step, decaying in 25 to 35 ns with a weaker tail of several hundred ns. It behaves like about 1 pF charged through tens of kΩ (film or substrate). Readings within about 150 ns of an edge are biased.\n- In the HRS only about 0.002 of the pulse is transmitted (0.4 to 0.8 mV on the readouts). Zero offsets of 0.01 to 0.1 mV then matter: about 10 % error at 50 kΩ.\n- Nothing faster than one 10 ns point is resolved. The group's picosecond set-up samples every 3.9 ps, about 2600 times finer.\n- The terminator tolerance is not documented (± 2 % assumed in chapter X2)."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why is it 2Z0 and not Z0 in the formula?\nA: The generator's 50 Ω output and the scope's 50 Ω input are both in series with the device. So the current is 2V_in / (R + 100 Ω), and V_trans is 50 Ω times that current.\nQ: You entered 4.5 V. Why do you say 9 V on the device?\nA: The program sets the generator's load to 50 Ω, so the typed value is the voltage on a matched load, half the open-circuit voltage. A device of 51 kΩ takes almost the full open-circuit voltage. The reference channel confirms the convention in all 26 shots.\nQ: How did you measure η, and what does it contain?\nA: Both needles on one pad of the SMD resistor, so R ≈ 0. The ratio of the readout levels was 0.983, so η = 0.98 ± 0.01. It contains the loss of needles, cables and the gain difference of the two channels on that range.\nQ: Is the device purely resistive?\nA: Not near the edges. The spikes after each edge, negative after a falling edge, are a displacement current of about 1 pF through the chip. We read R only on plateaus, away from the edges.\nQ: What is your time resolution?\nA: One scope point every 10 ns, a scope rise time of at most 3.5 ns, and generator edges of one 33 ns sample. So any switching faster than 10 ns is only bounded, not measured.\nQ: Why not use the DC set-up with a faster recording?\nA: The myDAQ takes about 0.16 s per point and drives through a 2.17 kΩ series resistor. The transmission method needs no series resistor and follows R every 10 ns."
+   ],
+   [
+    "Where to read more",
+    "Chapter G1 (pulsed method, entered amplitude, section on the voltage on the device), X2 (throughput, terminations, time grid), G2b step 1 (parasitic current), R5 (manual and report check). Backup slide 32 (probe test and error budget)."
+   ]
+  ]
+ },
+ "pulse_sequence.png": {
+  "title": "Task 4 · On a resistor, pulsed and DC agree to 2.5 %",
+  "sections": [
+   [
+    "Set-up",
+    "Left: the drive sequence of the program, with the values of our shot on R5C5 (12 Nov 2026): pre-pulse 0.4 V for 133 ns (4 samples), programming pulse 4.5 V for 333 ns (10 samples), after-pulse 0.25 V for 2 µs (60 samples). The supervisor's 2p2 shots used a 0.6 V pre-pulse, 5 V for 133 ns and readouts of 0.6 to 2.0 V. All values are entered.\nRight: the check of the method on the 4.7 kΩ SMD reference resistor (marked 4701). The needles were on its two end caps. The sequence was 0.4 V pre-pulse, a one-sample 2.0 V pulse, then a 0.25 V readout for 2 µs. R was read on that readout level. Two shots:\n- first shot: CH1 still on its 4 V range, because the new scope settings had not been sent;\n- second shot: CH1 on the 80 mV range.\nThe DC value comes from Task 1 (5 Nov): two linear I(V) sweeps with the myDAQ and R_S = 2.170 kΩ.\nWhy a resistor first: its R is known and constant. It tests the formula, η, the zero levels and the scope ranges before we trust any device data."
+   ],
+   [
+    "Label explanation",
+    "Left figure:\n- Drive: entered amplitude (values of our shot on R5C5): the typed levels of the three parts.\n- pre-pulse (readout) 0.4 V, 133 ns: reads the starting HRS.\n- programming pulse 4.5 V, 333 ns: the pulse meant to set the device.\n- after-pulse (readout) 0.25 V, 2 µs: follows the recovery.\n- a device with R much greater than 100 Ω sees about twice this: the 50 Ω Load convention (slide 14).\n- Resistance of a device that switches (sketch): an illustration, not our data.\n- Blue line, HRS; orange line, LRS: high and low resistance state.\n- Grey dashed verticals: start and end of the programming pulse. Grey dashed horizontal: the LRS level.\n- delay (double arrow): from the start of the pulse to the drop.\n- set time: the duration of the drop itself.\n- t50 (double arrow) and open circle: time after the pulse at which R is half-way back in log R.\n- relaxation time: the whole return to the HRS.\n- time (not to scale; 1 generator sample = 33 ns).\nRight figure:\n- y axis: resistance from the pulse, R in kΩ; x axis: time on the readout level in µs.\n- Grey open circles: 4 V range shot, points scatter by ± 40 %; 6 of them are off the plot.\n- Black filled squares: 80 mV range shot, ± 2 % scatter.\n- Green line, DC value 5.17 ± 0.01 kΩ.\n- mean R = 5.04 ± 0.09 kΩ (error estimate): the systematic budget of chapter X2.\n- scatter: half the 16 to 84 % spread of single points (like one standard deviation, but robust to outliers).\n- Caption: +7 % and +10 % above nominal (open): pulsed 5.04 / 4.70 = 1.07, DC 5.17 / 4.70 = 1.10; cause not found."
+   ],
+   [
+    "Graph explanation",
+    "Right: for each of the 180 points between 0.25 and 2.05 µs on the readout level, both channels are zero-corrected and R = 100 Ω · (0.98 V_CH2 / V_CH1 − 1). The mean R uses the mean voltages.\nWhy the grey points scatter so much: V_trans is only about 5 mV. On the 4 V range one digitisation step is 1.25 mV, so the signal was only four steps high. On the 80 mV range one step is 0.025 mV, 0.5 % of the 4.78 mV signal.\nHow to read it: a constant resistor must give a flat band. The black band is flat and lies on the green line. A wrong formula, η or zero level would put the band away from green; a drift in time would tilt it."
+   ],
+   [
+    "Explanation",
+    "Worked calculation with the measured levels: CH2 251 mV, CH1 4.78 mV. 0.98 × 251 / 4.78 ≈ 51.5, minus 1 is 50.5, times 100 Ω gives about 5.05 kΩ. The script gives 5.04 kΩ.\nAgreement: 5.17 − 5.04 = 0.13 kΩ, 2.5 % of the value. With the systematic budget (0.089 kΩ pulsed, 0.026 kΩ DC) this is 0.13 / √(0.089² + 0.026²) ≈ 1.4 standard deviations: within the uncertainty.\nAbove nominal: not the contacts. The same-pad test (η = 0.983) allows at most about 1.8 Ω in series. The DC value and the multimeter through the needles (5.20 ± 0.05 kΩ) share the same handheld meter, because R_S was read with it. A common scale error of about 3 % of that meter would bring the three values together (hypothesis). The pulsed method does not use the meter and still gives +7 %, so the part itself is high.\nWhy the HRS is worse (about 10 %): at 50 kΩ only 0.4 to 0.8 mV is transmitted on the readouts. A zero offset of 0.01 to 0.1 mV is then several percent of the signal. The method was checked at 5 kΩ only.\nLeft sketch: log R is used for t50 because R spans a factor of 3 to 5 between LRS and HRS; half-way in log R is the geometric mean."
+   ],
+   [
+    "Where the numbers come from",
+    "- 5.17 ± 0.01 kΩ: Task 1, mean of two linear fits. The ± 0.01 is the reading of R_S (5 Ω in 2170 Ω) scaled to R; ± 0.03 with the possible gain mismatch of the two myDAQ inputs (X2).\n- 5.04 ± 0.09 kΩ: 80 mV shot, 12 Nov. Budget of X2: gain of CH1 on two different ranges 63 Ω (1.5 % each by the data sheet; η was measured with CH1 on 500 mV/div, the resistor on 10 mV/div), throughput 52 Ω, terminators 30 Ω (assumed), noise, quantisation and zero below 10 Ω each. The report gave ± 0.06 kΩ from its formula with steps and η only, and called the gap twice the uncertainty; the settled budget gives 1.4 standard deviations.\n- ± 40 % and ± 2 % (2.4 % exactly): 16 to 84 % spread of single points, 3.2 to 6.8 kΩ and 4.93 to 5.16 kΩ. The 4 V shot gives 4.5 ± 1.1 kΩ."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Pulsed and DC values, scatters: measured by us.\n- The ± 0.09 kΩ: a budget from data-sheet values, one term (terminators) assumed.\n- The common meter scale error: a hypothesis.\n- The lower sketch: an illustration of definitions, not data."
+   ],
+   [
+    "Limits and assumptions",
+    "- One shot per range; the 4 V range shot was a slip (settings not sent).\n- η was measured on a different CH1 range than the resistor: the largest error term.\n- A resistor has no parasitic current like the chip, so this check does not test the edges or the 50 kΩ range."
+   ],
+   [
+    "Questions that may come",
+    "Q: Your ± is about the scatter of 180 points. The standard error of the mean is far smaller. Are the two methods then really different?\nA: Statistically yes, so the scatter is not the right yardstick. The difference is systematic, and the systematic budget, dominated by the scope gain on two ranges, is ± 0.09 kΩ. Against it the gap is 1.4 standard deviations.\nQ: Why is the resistor 7 to 10 % above its nominal 4.7 kΩ? Contacts?\nA: Not the contacts: the same-pad test allows at most about 2 Ω. The pulsed method, independent of the meter, still reads 7 % high, so the part itself is high; a 3 % scale error of the handheld meter might explain the rest.\nQ: Why did the first shot scatter by 40 %?\nA: CH1 was still on the 4 V range. One step was 1.25 mV against a 5 mV signal. On 80 mV the step is 0.025 mV.\nQ: Does a good result at 5 kΩ prove the method at 50 kΩ?\nA: No. There only 0.4 to 0.8 mV is transmitted and the zero level dominates, about 10 % error. We should have checked a 50 kΩ resistor through the same needles.\nQ: Why define t50 in log R?\nA: R changes by a factor of several between the states. Half-way in log R is the geometric mean, and it is less sensitive to the scatter of the HRS value than a linear half-way point."
+   ],
+   [
+    "Where to read more",
+    "Chapter X2 (budget of the pulsed SMD resistance; the 470 Ω above nominal), G1, G2b (reference measurements), R5. Backup slides 32 (probe test, error budget) and 34 (what each ± means)."
+   ]
+  ]
+ },
+ "pulse_r5c5_no_switch.png": {
+  "title": "Task 4 · Short pulses need far more power than the DC set",
+  "sections": [
+   [
+    "Set-up",
+    "Left: our one shot on R5C5, 12 Nov 2026, about 70 to 80 min after the thermal cycle of Task 3. Entered: 0.4 V pre-pulse (133 ns), 4.5 V programming pulse (333 ns), 0.25 V readout (2 µs). CH1 on the 80 mV range, CH2 on the 4 V range. CH2 clipped at 2.56 V during the pulse (33 points), because 4.5 V is above its range.\nRight: the supervisor's data, device 2p2 on the same chip (chip 4), same set-up, 22 Oct 2026. Programming pulses of 133 ns (4 samples): one shot at 4 V entered, and 16 files at 5 V entered (15 different shots; one is an identical copy). The drawn 5 V shot has a 0.6 V pre-pulse and readout.\nWhy his data: neither of our devices switched under pulses (R5C5 here, R2C5 at 2.0 V entered, 667 ns), and the measurement was stopped on his advice. His shots are the only pulsed set and relaxation data of this chip."
+   ],
+   [
+    "Label explanation",
+    "Left:\n- y axis: transmitted voltage V_trans in mV; x axis: time in µs.\n- measured (black): the zero-corrected CH1 trace.\n- expected for constant 51 kΩ (green dashed): the reference times 0.98 · 100 / (51 kΩ + 100 Ω), with the clipped part set to 4.5 V. The 51 kΩ is the report's pre-pulse value.\n- pulse on the device: ≈ 9 V, 333 ns.\n- entered: 4.5 V ... sees twice the entered value: the Load convention.\n- spikes after the edges: not used for R: the parasitic current of the chip.\nRight:\n- y axis: R of 2p2 in kΩ, raw 10 ns samples (no averaging); x axis: time on the pulse plateau in ns, t = 0 at the first point where CH2 is above 97 % of its maximum.\n- Grey open circles: 4 V entered (≈ 8 V on 2p2), no switch.\n- Orange squares: 5 V entered (≈ 10 V on 2p2), set.\n- delay ≈ 30 ns (double arrow): flat-top time before the drop in this shot.\n- 22 → 11 kΩ within one 10 ns sample (arrow): the drop.\n- supervisor's data: device 2p2, chip 4, 22 Oct 2026.\nCaptions: 1.5 to 1.6 mW for 333 ns, one shot; R ≈ 51 to 55 kΩ during the pulse; 3.8 to 4.7 mW and 2.3 to 2.9 mW are the 2p2 power ranges."
+   ],
+   [
+    "Graph explanation",
+    "Left: the plateau sits near 8.5 mV, the pre-pulse near 0.8 mV, the readout near 0.5 mV. Black follows green on the plateau: no switch. A set would have lowered R to a few kΩ or less, and V_trans would have jumped tenfold or more, off the plot.\nCareful: black following green does not mean no change. Green uses 51 kΩ from the short pre-pulse, which sits on the decaying overshoot and reads about 15 % low. Against the 62 kΩ of longer low-voltage readings, R during the pulse was 12 to 20 % lower.\nRight: the grey curve rises from 20 to 24 kΩ. That rise is not the device (heating can only lower R). It is the parasitic current dying away after the edge; with it removed the 4 V shot is flat at 26.8 kΩ, about a fifth below the 33 kΩ at low voltage. The orange curve keeps falling after the drop, to 5.9 kΩ at the end of the pulse."
+   ],
+   [
+    "Explanation",
+    "Why 9 V did not switch a device that sets at 2.8 V in DC. Compare power and time, not voltage.\n- DC: 0.26 mW, with each myDAQ step lasting about 0.16 s.\n- Our pulse: P = V² / R ≈ 9.0² / 51 kΩ ≈ 1.6 mW (1.5 mW with 54.5 kΩ), for 333 ns: about 6 times the DC set power.\n- 2p2 under pulses: no set at 2.3 to 2.9 mW, set at 3.8 to 4.7 mW. R5C5 lies below that threshold.\nWhy the DC set needs so little: in DC slow heat paths (a larger volume, the substrate) also warm up. The fall of R per mW is about 20 times larger in DC (2.0 to 2.6 per mW) than within 333 ns (0.09 ± 0.02 per mW). So most of the DC heating builds up later than 333 ns: a slow heat path above about 5 to 12 µs (inference, not measured).\nEntered against power: the report noted that 4.5 V entered lies between the 4 V and 5 V of 2p2. But R5C5 has about twice the resistance, so the same voltage gives half the power.\nEnergy is not the criterion: the 4 V shot put at least about 300 pJ into 2p2 without a set; the 5 V shot had delivered about 220 pJ when it set.\nHow hot was R5C5? 12 to 20 % on the R(T) slope of the insulating branch is about 4 to 7 K of mean heating, if it is thermal."
+   ],
+   [
+    "Where the numbers come from",
+    "- 9.0 ± 0.1 V: CH2 clipped, so the plateau was rebuilt from the unclipped pre-pulse ratio; hard bounds 5.1 to 10.1 V from the measured channels.\n- 1.5 to 1.6 mW: settled range; 1.5 with 54.5 kΩ (parasitic removed, G2b), 1.58 with the plain 51.0 kΩ.\n- 62 kΩ: 62.1 ± 1.5 kΩ, four low-voltage values (two readouts of this shot, two of a check shot 7 min earlier).\n- 12 to 20 %: 12 ± 3 % with the parasitic removed; up to 20 % raw (52.4 kΩ against 62 to 66.5 kΩ).\n- 2p2: 8.04 and 10.1 V on the device; power ranges from three evaluations (parasitic removed or not; 2.9 mW = 8² / 22 kΩ).\n- 30 ns: this shot. 37 ± 5 ns: mean ± s.d. of 15 shots from the start of the flat top (35 ± 6 ns with the parasitic removed; 78 ± 3 ns from 10 % of the edge, the group's definition). R halves within 1 to 3 samples.\nThe report said R5C5 stayed at 51 kΩ, unchanged, and gave a set within 10 ns from one shot; the settled values are the 12 to 20 % fall and a set within 30 ns over 15 shots."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Left trace, right curves: measured (left ours, right Zsigmond Pollner's data, our evaluation).\n- 9 V: reconstructed from the pre-pulse, bounded by the data.\n- The slow DC heat path above 5 to 12 µs: inferred.\n- That R5C5 needs about 10 to 16 V: an extrapolation from 2p2."
+   ],
+   [
+    "Limits and assumptions",
+    "- One shot on R5C5; one 4 V shot on 2p2.\n- The title compares two devices. No device has both a DC set power and a pulsed threshold; 2p2 has no DC loop, no V_set, no R(T).\n- The fall of R5C5 was not checked against a 50 kΩ resistor; an artefact of the method at that level is not excluded."
+   ],
+   [
+    "Questions that may come",
+    "Q: Your device sets at 2.8 V in DC. Why did 9 V for 333 ns not switch it?\nA: The pulse gave 1.5 to 1.6 mW, below the only pulsed threshold measured on this chip, 3.8 to 4.7 mW on 2p2. In DC the slow heat paths help: R falls about 20 times more per mW in DC than within the pulse.\nQ: CH2 clipped. How do you know 9 V reached the device?\nA: The load setting is 50 Ω, the reference confirms it in 26 shots, and scaling the unclipped pre-pulse gives 9.05 V. Even without that, the data bound it to 5.1 to 10.1 V.\nQ: Why does the grey resistance rise during the pulse?\nA: A parasitic current after the edge adds to V_trans, so R reads low at first. Removed, the shot is flat at 26.8 kΩ.\nQ: The title compares two devices. Is it shown for one?\nA: No. It is suggestive; the DC loop of 2p2 would close the argument.\nQ: Why use the supervisor's data?\nA: Our devices did not switch, and his are the only set and relaxation shots of this chip. I evaluated them myself and say whose they are.\nQ: What would you try next on R5C5?\nA: The highest output, about 10 V on the device, which might just reach the lowest estimate, or pulses of several µs."
+   ],
+   [
+    "Where to read more",
+    "Chapter G2b steps 2 and 4, G1 (voltage on the device), S1 open point 4, S6 (2p2 questions), _settled.md rows 3, 4, 5, 18. Backup slide 30 (pulse powers)."
+   ]
+  ]
+ },
+ "relax_2p2_recovery.png": {
+  "title": "Task 4 · Device 2p2 recovers in 0.1 to 1 µs; a readout slows it",
+  "sections": [
+   [
+    "Set-up",
+    "Left: the supervisor's shots on device 2p2, 22 Oct 2026. Each shot: 0.6 V pre-pulse, a 5 V (entered) programming pulse of 133 ns that sets the device, then a 2 µs readout. The readout level was changed from shot to shot: 13 levels from 0.6 to 2.0 V entered (0.6, 0.65 ... 0.95, 1.2, 1.45, 1.5, 1.85, 2.0), one shot each. Six are drawn. CH1 on the 0.16 V range.\nRight: a time ladder. Upper lane: our numbers for 2p2. Lower lane: published numbers of the group, Schmid 2024 [7] (picosecond set-up on sapphire) and Pollner 2026 [8] (oscillator paper)."
+   ],
+   [
+    "Label explanation",
+    "Left:\n- y axis: R of 2p2 in kΩ, log scale 5 to 100; x axis: time after the end of the pulse in ns.\n- Grey band, pulse: the 133 ns pulse. Values there are distorted by the 50 ns average across the edges.\n- Colours, readout (entered): blue 0.6 V to orange 2.0 V; on the device about twice.\n- Blue dot, t50 = 0.12 µs; orange dot, t50 = 1.05 µs: half-way back in log R.\n- supervisor's data: device 2p2, 22 Oct 2026.\nRight:\n- Log time axis 10 ps to 10 µs.\n- Orange dot with error bar: delay before the set, 37 ± 5 ns.\n- Orange arrow ending at a bar: set ≤ 30 ns, R halves in 1 to 3 samples. The arrow means: could be anywhere shorter.\n- Blue bar with a black error cap: recovery t50 from 0.12 ± 0.03 µs (readout ≤ 0.95 V) to 1.05 µs (2.0 V).\n- Orange bar: set (incubation) 15 to 30 ps with 20 ps pulses.\n- Blue arrow with dot: HRS back ≤ 600 ps with a weak probe.\n- Blue bar: reset with a 0.31 to 0.59 V readout offset, 4.4 to 29 ns; dashed arrow: 0.64 V, much longer than 100 ns.\n- Shaded region: faster than one point of our sampling (10 ns).\n- 30 to 60 nm gaps: the gap range of the published devices."
+   ],
+   [
+    "Graph explanation",
+    "R(t) = 100 Ω · (0.96 V_CH2 / V_CH1 − 1), with both channels smoothed by a 5-point (50 ns) moving average. t = 0 is the end of the pulse: the last point where CH2 is above half-way between pulse and readout level. From 30 ns on, the script takes the minimum of R (L0 = its log) and the end value (median of the last 0.4 µs, L1). t50 is the first time log R passes L0 + 0.5 (L1 − L0); t90 uses 0.9.\nHow to read: all curves start at 7 to 16 kΩ and end at 31 to 35 kΩ. At low readout R is back within about 200 to 300 ns. At 2.0 V it creeps from about 7 to 16 kΩ over about 1.1 µs, then jumps to 30 kΩ within about 100 ns.\nNot exponential: Newtonian cooling would be fastest at the start and slow at the end. Here it is slow first, fast at the end: a compressed exponential (fitted exponent about 1.8). If the device stayed on, the curve would stay low until the end of the readout."
+   ],
+   [
+    "Explanation",
+    "Why the readout slows the return. After the pulse 2p2 is at about 7 kΩ, not a few hundred Ω, so the DC holding voltage of 0.3 V does not apply. The readout puts a stiff voltage on the conducting region and heats it with V² / R. Cooling must beat that heating.\n- 2.0 V entered: about 3.9 V on the device. At 7 to 10 kΩ that is 1.6 to 2.2 mW, close to the 2.3 to 2.9 mW pulse that did not set 2p2. It is almost a second programming pulse, so 1.05 µs measures heating against cooling.\n- Up to 0.95 V entered the readout still puts 0.2 to 0.5 mW into the device. So even 0.12 µs is an upper bound for the device's own recovery.\nCreep then jump: as the region shrinks, R rises, the heating V² / R falls, and the region collapses. That collapse is the reset transition itself.\nAn empirical law, 1/t50 = (1 − V²/V_h²) / t0 with t0 = 100 ± 10 ns, gives V_h near 2.1 V entered. But a law with no holding level fits almost as well. The data do not show a level at which the device would stay on.\nWhy 0.1 µs and not 600 ps: our pulse is longer and stronger and heats a larger region; the readout heats; SiO2 conducts heat worse than sapphire; and 10 ns sampling cannot see a sub-ns part. Pollner 2026 shows the same trend on the ns scale."
+   ],
+   [
+    "Where the numbers come from",
+    "- 0.12 ± 0.03 µs: mean ± s.d. of 8 single shots, readouts 0.6 to 0.95 V entered; standard error 0.01 µs. With the parasitic removed: 0.112 ± 0.023 µs. Moving the time zero within the 30 ns edge shifts t50 by about ± 15 ns.\n- 1.05 µs: one shot at 2.0 V (0.96 µs with the parasitic removed; t90 = 1.24 µs). The caption's ± 0.2 µs is the 20 % shot-to-shot scatter seen at low readout, not a repeat.\n- 37 ± 5 ns and ≤ 30 ns: 15 shots at 5 V; halving in 1 sample in 5 shots, 2 in 8, 3 in 1; one shot with clipped CH1 left out.\n- 15 to 30 ps, ≤ 600 ps: Schmid 2024 (incubation: 10 % of the edge to R_HRS/2). 4.4 to 29 ns, 0.64 V: Pollner 2026, Fig. 5e to g (middle of the falling edge to R above 10 kΩ; offsets of the drive, not voltages on the device)."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Curves and t50: measured by Zsigmond Pollner, evaluation ours.\n- Readout heating, upper bounds: our reading, supported by Pollner 2026.\n- The V_h law: an assumed form.\n- Lower lane: published values."
+   ],
+   [
+    "Limits and assumptions",
+    "- One shot per level, never repeated.\n- 0.12 µs belongs to 2p2. The thermal time of R5C5 was not measured.\n- The ladder compares different definitions and devices."
+   ],
+   [
+    "Questions that may come",
+    "Q: At 2.0 V entered, is that still a readout?\nA: Not really: about 3.9 V and 2 mW on the device, close to a pulse that did not set it. So 1.05 µs measures heating against cooling.\nQ: Is 0.12 µs the thermal time of your device?\nA: No. It is device 2p2, and even there an upper bound, because the readout heats. R5C5 was not measured.\nQ: Why is it not exponential?\nA: It creeps and then jumps, a compressed exponential. A conducting region kept warm shrinks slowly and then collapses.\nQ: Is there a holding level?\nA: A law with one near 2.1 V entered fits, but one without fits almost as well. The data do not show one.\nQ: Why 200 times slower than your 600 ps?\nA: Longer, stronger pulse, a heating readout, SiO2 instead of sapphire, and our 10 ns sampling."
+   ],
+   [
+    "Where to read more",
+    "Chapter G2b step 3, X2 (time grid), X1 and X1b (Schmid 2024, Pollner 2026), B4, S1 open point 5, _settled.md rows 5 and 6. Backup slide 31 (t50 and t90 against the readout)."
+   ]
+  ]
+ },
+ "table:Quantity|This work (R5C5)|Published 30 nm gap devices": {
+  "title": "Tasks 2 to 4 · R5C5 next to the group's published nanogap devices",
+  "sections": [
+   [
+    "Set-up",
+    "A table, no new measurement. Middle column: our values for R5C5 from Tasks 2 and 3; last row from device 2p2 (supervisor's data). Right column: the group's published nanogap devices, Pósa et al. 2023 [6] and Schmid et al. 2024 [7]. The stacks differ: theirs have Ti/Au electrodes (2023 on VO2 over a V2O5 layer on SiO2/Si; 2024 on sapphire); ours, by the manual's Fig. I.3.1b, Pt (60 nm) on Ti (5 nm), a gap of about 30 nm, 50 nm VO2 on SiO2. These are sister devices, not the same device."
+   ],
+   [
+    "Label explanation",
+    "- Quantity / This work (R5C5) / Published 30 nm gap devices: the three columns.\n- Set voltage at room temperature: bias across the device just before the jump to the LRS.\n- 1.7 to 3.5 V for gaps of 20 to 40 nm: the spread of V_set in the 2023 paper over gaps and films, read from their Fig. 6a.\n- Current, power just before the set: I and P = V · I at the last point before the jump.\n- Reset voltage: bias at the jump back to the HRS.\n- Field term exp(−V / V_c) in the HRS: the part of the HRS resistance fall that depends on voltage, not on power. A larger V_c means a weaker term.\n- Transition, heating / cooling: T_IMT from R(T) on both branches.\n- Set time, HRS recovery: last row, ours from 2p2, theirs from a picosecond set-up.\n- (entered): readout levels as typed; the device saw about twice.\n- weak probe: a short, low pulse that reads R without heating.\n- Takeaway: 4× the set power, a weaker field term: a longer current path? One hypothesis among several.\n- Source line: 2023 values read from figures; electrodes of each stack."
+   ],
+   [
+    "Explanation",
+    "4× the set power: 0.26 mW against about 0.065 mW. As a check, 1.71 V × 40 µA ≈ 68 µW.\nThe field term: in the 2023 device R falls with voltage already at low bias, R = R0 exp[−(V/V_c)^α] with α about 1. For R5C5 the total fall at 1 V is only 3.2 ± 0.6 %; a term with V_c = 9 V alone would give 10.5 %. So V_c > 15 V, without any model: at least about 1.6 to 2 times weaker. A weak term near 20 V is not excluded.\nWhy a longer current path fits both: the same field over a longer path needs more voltage, so V_c looks larger; a longer, larger heated region needs more power. Other causes give the same signature: a series or contact resistance, or simply another film. The 2.17 kΩ series resistor is not the cause, because the bias is measured across the device.\nV_set is not unusual: 2.79 V lies inside their 1.7 to 3.5 V.\nTransition: our loop centre (59.4 °C) is about 3 K below theirs (62.6 °C); their hysteresis is 7.2 K, ours 2.7 K.\nLast row: 2p2 is bounded by our 10 ns sampling and measured under a readout; theirs used a 20 ps pump and a weak probe. The rows compare different methods."
+   ],
+   [
+    "Where the numbers come from",
+    "- 2.79 ± 0.09 V: mean and s.d. of four loops (2.90, 2.80, 2.78, 2.67 V), 5 Nov.\n- 0.092 mA, 0.26 ± 0.02 mW: four loops; the report's 0.27 mW is the first loop only.\n- 0.29 ± 0.03 V: four loops.\n- V_c > 15 V: fit-free bound (G2a). An earlier 79 V was withdrawn. 8 to 10 V: 7.9 to 9.6 V at 30 to 50 °C, read from their Fig. 3b.\n- 61 ± 1 / 58 ± 1 °C: 60.7 / 58.1 °C at the 1 kΩ crossing, 12 Nov; ± 1 °C is reproducibility, the absolute scale has about 2 K more.\n- 1.71 V, about 40 µA, about 65 µW (from a plot), 66.2 / 59.0 °C: Pósa 2023. About 0.55 V and 0.25 V: Schmid 2024, Fig. 1.\n- ≤ 30 ns, 0.1 to 1 µs: slides 16 and 17. 15 to 30 ps, 600 ps: Schmid 2024."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Middle column: measured by us; last row: Zsigmond Pollner's data, our evaluation.\n- Right column: published, partly read from plots.\n- The longer current path: a hypothesis, not imaged."
+   ],
+   [
+    "Limits and assumptions",
+    "- One device of ours against the published best devices.\n- We have no electron microscope image of the R5C5 gap.\n- How our film was made, and whether it has a V2O5 layer, is not stated."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why do you need four times the set power?\nA: I do not know for sure. A longer current path would explain both the higher power and the weaker field term, but a series resistance or another film looks the same. Only an image of the gap would decide.\nQ: Is 2.79 V abnormal?\nA: No. Your 2023 paper shows 1.7 to 3.5 V for gaps of 20 to 40 nm on different films.\nQ: Do you claim there is no field effect?\nA: No. Only that it is weaker: V_c above 15 V against 8 to 10 V. The trigger itself could still be field-assisted.\nQ: Which published device is closest to yours?\nA: By contacts, the 2026 noise devices with Pt/Ti. By analysis, the 2023 device, whose R(T) the manual shows.\nQ: Can you compare the last row directly?\nA: Not directly: ours is bounded by 10 ns sampling and taken under a heating readout."
+   ],
+   [
+    "Where to read more",
+    "Chapter X1 (comparison tables), G2a (field-term bound), B3, B6, S1, S2. PROMOTED_BACKUP_NOTES.md (table notes). Backup slide 34 (what each ± means)."
+   ]
+  ]
+ }
+}

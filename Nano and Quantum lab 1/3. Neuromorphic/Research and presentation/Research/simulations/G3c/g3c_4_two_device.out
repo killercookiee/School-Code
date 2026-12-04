@@ -1,0 +1,23 @@
+rest (no input): V1 = -0.138 V, V2 = 0.168 V, |u1| = 2.51 V, |u2| = 2.48 V (V_set 2.79 V)
+tonic set: I_in =   0 uA: 0 spikes in 375 us, median ISI -, output swing 0.15..0.18 V
+tonic set: I_in =  20 uA: 0 spikes in 375 us, median ISI -, output swing 0.19..0.30 V
+tonic set: I_in =  30 uA: 0 spikes in 375 us, median ISI -, output swing 0.19..0.36 V
+tonic set: I_in =  40 uA: 7 spikes in 375 us, median ISI 37.8 us, output swing -0.14..2.36 V
+tonic set: I_in =  60 uA: 10 spikes in 375 us, median ISI 33.8 us, output swing -0.14..2.36 V
+tonic set: I_in =  80 uA: 11 spikes in 375 us, median ISI 31.6 us, output swing -0.14..2.36 V
+tonic set: I_in = 100 uA: 12 spikes in 375 us, median ISI 30.2 us, output swing -0.14..2.36 V
+tonic set: I_in = 120 uA: 13 spikes in 375 us, median ISI 29.2 us, output swing -0.14..2.36 V
+tonic set: I_in = 150 uA: 1 spikes in 375 us, median ISI -, output swing -0.13..2.33 V
+tonic set: I_in = 300 uA: 1 spikes in 375 us, median ISI -, output swing -0.13..2.33 V
+onset sweep: I_in = 31 uA: 0 spikes in 1.5 ms, rate 0.0 kHz
+onset sweep: I_in = 33 uA: 0 spikes in 1.5 ms, rate 0.0 kHz
+onset sweep: I_in = 35 uA: 33 spikes in 1.5 ms, rate 25.3 kHz
+onset sweep: I_in = 37 uA: 35 spikes in 1.5 ms, rate 25.8 kHz
+onset sweep: I_in = 39 uA: 36 spikes in 1.5 ms, rate 26.3 kHz
+     spikes per burst [8], intra-burst ISI 12.1 us, inter-burst gaps [] us
+burst set (C1 = 21 nF, C2 = 1 nF stray, R_L2 = 10 k): I_in = 60 uA: 8 spikes, ISI min 9.5 max 19.6 us, CV 0.25
+     spikes per burst [7, 7], intra-burst ISI 11.9 us, inter-burst gaps [262.0] us
+burst set (C1 = 21 nF, C2 = 1 nF stray, R_L2 = 10 k): I_in = 100 uA: 14 spikes, ISI min 9.6 max 261.8 us, CV 2.09
+     spikes per burst [6, 6, 6], intra-burst ISI 11.8 us, inter-burst gaps [129.0, 129.0] us
+burst set (C1 = 21 nF, C2 = 1 nF stray, R_L2 = 10 k): I_in = 200 uA: 18 spikes, ISI min 9.5 max 129.2 us, CV 1.41
+  saved /Users/killercookie/Main file/School-Code/Nano and Quantum lab 1/3. Neuromorphic/Research and presentation/Research/figures/G3c/G3c_two_device.pdf/.png

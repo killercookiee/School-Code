@@ -1,0 +1,430 @@
+{
+ "id": "A3",
+ "title": "Biological neurons, neuron models and what a device must do",
+ "summary": "A biological spike is a stereotyped ~100 mV, ~1 ms all-or-nothing event produced by voltage-gated Na+ (fast positive feedback) and K+ (delayed negative feedback) conductances charging a ~1 uF/cm2 membrane capacitor (Hodgkin-Huxley). 'Energy per spike' means three different things, now sorted in one definitions table: a cortical pyramidal action potential costs at least 2.36e8 Na+ x e x 0.1 V = 3.8 pJ electrically and 8-32 pJ in ATP (8e7 ATP x 1e-19 J, overlap 1.3-4), whereas the femtojoule figures (5.6 fJ Yi 2018 whole-brain efficiency, ~10 fJ Schneider 2018, 1e-14 J SuperMind) have the size of one synaptic event (4e5 postsynaptic ions -> 1.3e5 ATP -> ~13 fJ per vesicle). The leaky integrate-and-fire model maps one-to-one on a volatile threshold switch in parallel with a capacitor fed through a series resistor, while richer behaviours need extra state variables, which Yi et al. 2018 supplied with a second, oppositely biased VO2 switch acting as the K+ channel (23 behaviours). Measured VO2 neurons cost 1.3 pJ (output pulse energy, CNT-VO2) and 18 pJ (memristor energy, 1T-1MR preprint) to 2.9-3 nJ (total energy) per spike, under three definitions, and belong on the action-potential (pJ) row, far above Yi's simulated <0.1 pJ target. With the measured R5C5 values the Task 5 circuit (RS 10 kOhm, C 1 nF, V0 4 V) is a LIF neuron at ~61 kHz in our simple model (settled: about 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the V_set drift; a model prediction, nothing was measured), with a capacitor energy of 3.9 nJ per spike, about 6 nJ dissipated in the device and 14 nJ drawn from the supply, about 1e3 times a pyramidal action potential.",
+ "key_numbers": [
+  {
+   "quantity": "resting potential / threshold / spike apex (Izhikevich model)",
+   "value": "-70 to -60 mV / -55 to -40 mV / +30 mV",
+   "source_key": "izhikevich2003simple",
+   "where_in_source": "p.1569, Sec. II"
+  },
+  {
+   "quantity": "squid giant axon AP amplitude and half-width",
+   "value": "100 mV, 1.5 ms",
+   "source_key": "sengupta2010action",
+   "where_in_source": "Introduction p.1-2"
+  },
+  {
+   "quantity": "minimum Na+ load of a pyramidal neuron spike",
+   "value": "2.36e8 Na+ ions, ~8e7 ATP",
+   "source_key": "sengupta2010action",
+   "where_in_source": "Discussion"
+  },
+  {
+   "quantity": "Na+ load per area: squid (6.3 C) vs mouse thalamocortical",
+   "value": "1098 vs 65 nC/cm2 (2.3e12 vs 1.35e11 ATP/cm2)",
+   "source_key": "sengupta2010action",
+   "where_in_source": "Results, first section"
+  },
+  {
+   "quantity": "Na+ entry ratio (mossy fibre; cortex updated)",
+   "value": "1.3; 1.24 (vs 4 in 2001 budget)",
+   "source_key": "alle2009energy; howarth2012updated",
+   "where_in_source": "abstracts"
+  },
+  {
+   "quantity": "cortex energy split (updated)",
+   "value": "postsynaptic 50%, APs 21%, resting 20%, release 5%, recycling 4%; mean rate 4 Hz",
+   "source_key": "howarth2012updated",
+   "where_in_source": "abstract and Methods"
+  },
+  {
+   "quantity": "active fraction of neurons allowed by energy",
+   "value": "<=15% (Attwell), <1% (Lennie)",
+   "source_key": "attwell2001energy; lennie2003cost",
+   "where_in_source": "abstracts"
+  },
+  {
+   "quantity": "brain power; cortical computation; communication",
+   "value": "20 W; 0.1 W; 3.5 W",
+   "source_key": "levy2021communication",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "STDP windows",
+   "value": "+-20 ms (LTP post after pre, LTD post before pre)",
+   "source_key": "bi1998synaptic",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "model cost (FLOPs per 1 ms)",
+   "value": "LIF 5, Izhikevich 13, HH 1200",
+   "source_key": "izhikevich2004which",
+   "where_in_source": "Sec. III, Fig. 2"
+  },
+  {
+   "quantity": "VO2 neuron: behaviours, device size, CV of threshold, endurance",
+   "value": "23 behaviours, 100x100 nm2, CV<13%, >26.6 million cycles",
+   "source_key": "yi2018biological",
+   "where_in_source": "Results p.3-5"
+  },
+  {
+   "quantity": "Yi target for competitive neurons; quoted brain EE",
+   "value": "<0.1 pJ/spike and <100 um2; 1.8e14 spikes/J = 5.6 fJ/spike",
+   "source_key": "yi2018biological",
+   "where_in_source": "Discussion"
+  },
+  {
+   "quantity": "thermal neuristor: gap, RthCth, spike, energy",
+   "value": "50 nm, ~1e-8 s, 30 ns, 3e-9 J/spike (projected 1e-11 J)",
+   "source_key": "delvalle2020caloritronics",
+   "where_in_source": "pp.2-5, Methods"
+  },
+  {
+   "quantity": "monolithic 1T-1MR VO2 neuron",
+   "value": "6 um2, 60 nm VO2, 40-410 kHz, 18 pJ/spike, 8 uW",
+   "source_key": "bersano2026monolithically",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "R5C5 LIF design (own simulation)",
+   "value": "tau1 8 us, t1 15.7 us, t2 0.8 us, f 61 kHz (settled: about 55-60 kHz, 45-70 kHz over the V_set drift; model, not measured), 14 nJ/spike from supply (3.9 nJ capacitor energy; about 6 nJ dissipated in the device)",
+   "source_key": "own (A3_plots.py)",
+   "where_in_source": "Fig. A3 oscillator"
+  },
+  {
+   "quantity": "R5C5 thermal estimate (own)",
+   "value": "Rth ~1.4e5 K/W (0.27 mW for ~38 K; what a purely thermal set would need, not the measured mean heating of 60 +- 6 K/mW), Cth ~1e-12 J/K from t50=0.12 us (device 2p2; R5C5's thermal time not measured, its DC heat path > ~5-12 us)",
+   "source_key": "own; compare delvalle2020caloritronics",
+   "where_in_source": "ourlab box"
+  },
+  {
+   "quantity": "electrical energy of a pyramidal action potential (minimum)",
+   "value": "2.36e8 x 1.6e-19 C x 0.1 V = 3.8 pJ (our arithmetic)",
+   "source_key": "sengupta2010action",
+   "where_in_source": "Discussion (2.36e8 Na+)"
+  },
+  {
+   "quantity": "ATP energy conversion",
+   "value": "1 ATP = 1e-19 J; 8e7 ATP -> 8 pJ, x1.3-4 overlap -> 10-32 pJ",
+   "source_key": "yi2018biological",
+   "where_in_source": "Supplementary Fig. 2 caption"
+  },
+  {
+   "quantity": "biological neuron energy per spike from ATP",
+   "value": "'in the 10 pJ range'",
+   "source_key": "sourikopoulos20174",
+   "where_in_source": "Results, full neuron section"
+  },
+  {
+   "quantity": "ions per synaptic event; release probability",
+   "value": "~12000 Ca2+ pre, ~4000 glutamate per vesicle, ~400000 postsynaptic ions; p ~0.25; 3 Na+/ATP -> ~13 fJ per vesicle, ~3 fJ per arriving spike (our arithmetic)",
+   "source_key": "lezmy2021optimising",
+   "where_in_source": "Sec. 3 and 4; Sec. 2 (pump stoichiometry)"
+  },
+  {
+   "quantity": "brain energy per synaptic event",
+   "value": "roughly 10 fJ (no source given)",
+   "source_key": "schneider2018ultralow",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "brain energy per spike (review)",
+   "value": "order 1e-14 J (cites Dayan & Abbott textbook)",
+   "source_key": "schneider2022supermind",
+   "where_in_source": "p.3"
+  },
+  {
+   "quantity": "brain efficiency (Yi)",
+   "value": "1.8e14 spikes/J = 5.6 fJ; 20 W/5.6 fJ = 3.6e15 events/s (our arithmetic)",
+   "source_key": "yi2018biological",
+   "where_in_source": "Discussion; SI Fig. 2 (1 spike/J = 1 MAC/J)"
+  },
+  {
+   "quantity": "CNT-VO2 oscillator pulse energy",
+   "value": "1.3 pJ at ~0.5 MHz (VO2 only 100 pJ at 0.3 kHz)",
+   "source_key": "bohaichuk2019fast",
+   "where_in_source": "p.6, Fig. 3 text"
+  },
+  {
+   "quantity": "epitaxial VO2 LIF neuron energy",
+   "value": "~2.9 nJ per spike (total energy / spike number)",
+   "source_key": "yuan2022calibratable",
+   "where_in_source": "Results, power consumption (Suppl. Fig. 14)"
+  }
+ ],
+ "sources": [
+  {
+   "key": "hodgkin1952quantitative",
+   "doi": "10.1113/jphysiol.1952.sp004764",
+   "title": "A quantitative description of membrane current and its application to conduction and excitation in nerve",
+   "year": 1952,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "HH model; full text blocked by PMC browser check, cited for model structure only"
+  },
+  {
+   "key": "sengupta2010action",
+   "doi": "10.1371/journal.pcbi.1000840",
+   "title": "Action Potential Energy Efficiency Varies Among Neuron Types in Vertebrates and Invertebrates",
+   "year": 2010,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Na+ load and ATP per spike for 7 neuron models; overlap sets energy"
+  },
+  {
+   "key": "alle2009energy",
+   "doi": "10.1126/science.1174331",
+   "title": "Energy-Efficient Action Potentials in Hippocampal Mossy Fibers",
+   "year": 2009,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "measured Na+ entry only 1.3x minimum"
+  },
+  {
+   "key": "attwell2001energy",
+   "doi": "10.1097/00004647-200110000-00001",
+   "title": "An Energy Budget for Signaling in the Grey Matter of the Brain",
+   "year": 2001,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "classic energy budget, <=15% active; abstract only"
+  },
+  {
+   "key": "howarth2012updated",
+   "doi": "10.1038/jcbfm.2012.35",
+   "title": "Updated energy budgets for neural computation in the neocortex and cerebellum",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "updated split, entry ratio 1.24, 4 Hz mean rate (PMC HTML read)"
+  },
+  {
+   "key": "lennie2003cost",
+   "doi": "10.1016/S0960-9822(03)00135-0",
+   "title": "The Cost of Cortical Computation",
+   "year": 2003,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "<1% of cortical neurons active; abstract only"
+  },
+  {
+   "key": "levy2021communication",
+   "doi": "10.1073/pnas.2008173118",
+   "title": "Communication consumes 35 times more energy than computation in the human cortex",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "20 W brain; 0.1 W computation vs 3.5 W communication"
+  },
+  {
+   "key": "bi1998synaptic",
+   "doi": "10.1523/JNEUROSCI.18-24-10464.1998",
+   "title": "Synaptic Modifications in Cultured Hippocampal Neurons",
+   "year": 1998,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "STDP +-20 ms windows"
+  },
+  {
+   "key": "izhikevich2003simple",
+   "doi": "10.1109/TNN.2003.820440",
+   "title": "Simple model of spiking neurons",
+   "year": 2003,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "2-variable model, parameters for RS/IB/CH/FS (author copy)"
+  },
+  {
+   "key": "izhikevich2004which",
+   "doi": "10.1109/TNN.2004.832719",
+   "title": "Which Model to Use for Cortical Spiking Neurons?",
+   "year": 2004,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "20 neuro-computational features; FLOP costs; LIF limitations"
+  },
+  {
+   "key": "crane1962neuristor",
+   "doi": "10.1109/JRPROC.1962.288234",
+   "title": "Neuristor-A Novel Device and System Concept",
+   "year": 1962,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "origin of neuristor (distributed active line); 1962 not 1960"
+  },
+  {
+   "key": "pickett2013scalable",
+   "doi": "10.1038/nmat3510",
+   "title": "A scalable neuristor built with Mott memristors",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "two Mott memristors = Na/K channels; abstract only"
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "23 behaviours with 2 VO2 devices; energy/area targets"
+  },
+  {
+   "key": "kumar2020third",
+   "doi": "10.1038/s41586-020-2735-5",
+   "title": "Third-order nanocircuit elements for neuromorphic engineering",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "action potential needs third-order dynamics; abstract only"
+  },
+  {
+   "key": "delvalle2020caloritronics",
+   "doi": "10.1038/s41598-020-61176-y",
+   "title": "A caloritronics-based Mott neuristor",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "temperature as integrator in a VO2 nanogap: thermal LIF, 3 nJ/spike"
+  },
+  {
+   "key": "liu2023artificial",
+   "doi": "10.1002/adma.202205047",
+   "title": "Artificial neuronal devices based on emerging materials",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "review; neuron requirements; fJ-scale bio energy claim"
+  },
+  {
+   "key": "bersano2026monolithically",
+   "doi": "arXiv:2604.21487",
+   "title": "Monolithically Integrated VO2 Mott Oscillators for Energy-Efficient Spiking Neurons",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "BEOL 1T-1MR VO2 neuron, 18 pJ/spike, 40-410 kHz (preprint)"
+  },
+  {
+   "key": "lezmy2021optimising",
+   "doi": "10.1016/j.neuropharm.2021.108727",
+   "title": "Optimising the energetic cost of the glutamatergic synapse",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "ion counts per synaptic event, release probability 0.25"
+  },
+  {
+   "key": "schneider2018ultralow",
+   "doi": "10.1126/sciadv.1701329",
+   "title": "Ultralow power artificial synapses using nanotextured magnetic Josephson junctions",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "'roughly 10 fJ per synaptic event in the human brain' (abstract)"
+  },
+  {
+   "key": "schneider2022supermind",
+   "doi": "10.1088/1361-6668/ac4cd2",
+   "title": "SuperMind: a survey of the potential of superconducting electronics for neuromorphic computing",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "brain spike ~1e-14 J (textbook)"
+  },
+  {
+   "key": "sourikopoulos20174",
+   "doi": "10.3389/fnins.2017.00123",
+   "title": "A 4-fJ/Spike Artificial Neuron in 65 nm CMOS Technology",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "biological neuron ~10 pJ per spike from ATP"
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "1.3 pJ output pulse energy"
+  },
+  {
+   "key": "yuan2022calibratable",
+   "doi": "10.1038/s41467-022-31747-w",
+   "title": "A calibratable sensory neuron based on epitaxial VO2 for spike-based neuromorphic multisensory system",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "2.9 nJ per spike total energy"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/A3/own_lif_vs_izhikevich.png",
+   "caption": "LIF vs Izhikevich RS/IB/CH/FS under the same step current",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A3/yi2018_fig2_NaK.png",
+   "caption": "Yi 2018 Fig. 2: two VO2 switches as Na+ and K+ channels, measured spike",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A3/delvalle2020_fig3_LIF.png",
+   "caption": "del Valle 2020 Fig. 3: thermal leaky integrate-and-fire in a VO2 nanogap",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A3/own_vo2_oscillator_r5c5.png",
+   "caption": "Task 5 circuit as LIF neuron with R5C5 numbers: 61 kHz (settled 55-60 kHz, model, not measured)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Side-by-side: HH membrane circuit (C, gNa, gK, gL) vs VO2 + C + RS circuit, colour-coded component mapping",
+  "Table row slide: biology vs Yi VO2 neuron vs our R5C5 (threshold, width, rate, energy, size)",
+  "Energy ladder on log axis: 5.6 fJ (Yi quoted brain), 4 pJ (biological minimum), 18 pJ (EPFL 2026), 3 nJ (thermal neuristor), 14 nJ from the supply (our design; 3.9 nJ capacitor energy, about 6 nJ in the device)",
+  "Own simulation of R5C5 oscillator at 61 kHz (settled 55-60 kHz, model, not measured) as the 'what Task 5 would have shown' slide"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why does a neuron need a volatile device?",
+   "a": "It must reset and leak; volatile threshold switches return to HRS by themselves; non-volatile memristors are synapses."
+  },
+  {
+   "q": "Why two memristors in Yi's neuron?",
+   "a": "One switch = Na+-like positive feedback (LIF/oscillator); the oppositely biased second switch gives delayed K+-like negative feedback, undershoot and refractoriness; full spikes need third-order dynamics (Kumar 2020)."
+  },
+  {
+   "q": "Energy of a biological spike vs VO2 neurons?",
+   "a": ">=8e7 ATP, ~4 pJ electrical for pyramidal neuron; VO2 neurons measured ~0.1-1.3 pJ (output pulse into 50 ohm, Bohaichuk), 18 pJ (Bersano) to 3 nJ; single set events a few fJ (Schmid 2024); full neurons <0.1 pJ from the supply only in simulation; the 5.6-10 fJ brain figures have the size of a synaptic event."
+  },
+  {
+   "q": "What would your oscillator's frequency be?",
+   "a": "tau1=C(RS||RH)=8 us, t1=15.7 us, t2=0.8 us -> ~61 kHz in our simple model; settled about 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift), a model prediction, not measured; ~14 nJ/spike drawn from the supply (3.85 nJ capacitor energy, about 6 nJ dissipated in the device)."
+  },
+  {
+   "q": "Is it quantum?",
+   "a": "Mott-type correlated-electron transition in the material, but the nanogap switching is mainly Joule-heating driven (for R5C5 the HRS bending follows the power; whether the trigger is a local hot spot or field-assisted is undecided) and the neuron dynamics are classical RC/thermal."
+  },
+  {
+   "q": "Yi says the brain uses 5.6 fJ per spike, you say 4 pJ. Which is right?",
+   "a": "Different quantities: 5.6 fJ is whole-brain power over a brain-wide operation count (~synaptic events, 3.6e15/s at 20 W); one pyramidal action potential moves >=2.36e8 Na+ through 0.1 V = 3.8 pJ."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Biological energy per spike: ATP-based ~1e-11 J (pJ scale, Sengupta/Attwell) vs 'tens-hundreds fJ' (Liu 2023) vs 5.6 fJ (Yi 2018); the fJ figures are probably per synaptic event; ATP free energy (~1e-19 J) was not checked against a source.",
+  "Lab manual says brain ~30 W; Levy & Calvert 2021 quote the usual 20 W.",
+  "Seed said Crane 1960: the full paper is Proc. IRE 50, 2048 (1962); a 1960 short note exists (not opened).",
+  "Pickett 2013 material (NbO2) not verified from full text (paywalled); abstract does not name it.",
+  "Hodgkin-Huxley 1952 full text not opened (PMC browser check); parameter values deliberately not quoted.",
+  "Sengupta text renders the mossy-fibre AP half-width as '250 ms' (lost mu); it is 250 us.",
+  "Own R5C5 model uses an ohmic LRS (0.3 kOhm); measured LRS pins the bias at 0.23-0.30 V, so real peak currents and t2 differ; thermal delay ignored. Thermal estimate assumes ambient 23 C and that the set happens at T_IMT, which open point 3 questions.",
+  "Energy per spike: resolved by definition (A3 table): pJ per action potential vs fJ per synaptic event. Liu 2023 'tens to hundreds of fJ per action potential' and SuperMind 1e-14 J per spike are given without derivation; they correspond to only 110-1100 um2 of membrane."
+ ]
+}

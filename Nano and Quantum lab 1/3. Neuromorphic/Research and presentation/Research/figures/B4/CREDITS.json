@@ -1,0 +1,26 @@
+[
+ {
+  "file": "schmid_fig3_set.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 3",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2403.13530",
+  "caption": "Set switching with 20 ps pulses: incubation time, R_LRS and energy"
+ },
+ {
+  "file": "schmid_fig5_reset.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 5",
+  "licence": "CC BY 4.0",
+  "url": "https://arxiv.org/abs/2403.13530",
+  "caption": "Pump-probe recovery of the HRS within 600 ps"
+ },
+ {
+  "file": "B4_delay_law.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "Research/analysis/B4/b4_delay_law.py",
+  "caption": "Our three pulse outcomes on the lumped delay law, with Sood 2021 and Schmid 2024 points"
+ }
+]

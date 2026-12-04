@@ -1,0 +1,124 @@
+{
+ "ours_crossings": {
+  "10 kOhm": {
+   "heat": 58.25,
+   "cool": 55.63,
+   "width": 2.62,
+   "centre": 56.94
+  },
+  "1 kOhm": {
+   "heat": 60.74,
+   "cool": 58.06,
+   "width": 2.68,
+   "centre": 59.4
+  },
+  "300 Ohm": {
+   "heat": 61.73,
+   "cool": 58.52,
+   "width": 3.22,
+   "centre": 60.13
+  }
+ },
+ "rate_heat_C_per_min_near_Tc": 5.06,
+ "rate_cool_C_per_min_near_Tc": -4.68,
+ "posa_crossings_digitised": {
+  "10 kOhm": {
+   "heat": 66.33,
+   "cool": 58.82,
+   "width": 7.51,
+   "centre": 62.57
+  },
+  "1 kOhm": {
+   "heat": 66.48,
+   "cool": 58.97,
+   "width": 7.51,
+   "centre": 62.73
+  },
+  "300 Ohm": {
+   "heat": 67.54,
+   "cool": 60.05,
+   "width": 7.49,
+   "centre": 63.8
+  }
+ },
+ "posa_R30_kOhm": 72.5,
+ "ours_R30_heat_kOhm": 46.1,
+ "top_turn": {
+  "t_Tmax": 525.0,
+  "t_Rmin": 532.4,
+  "lag_s": -7.3,
+  "lag_boot_sd_s": 1.0,
+  "lag_other_windows_s": [
+   -4.0,
+   -9.0,
+   -4.7,
+   -9.7
+  ],
+  "Tmax": 63.52,
+  "Rmin_Ohm": 58.6,
+  "t_drive_reversed": 496.26
+ },
+ "stage_model": {
+  "tau_s": 63.7,
+  "tau_sd_s": 0.2,
+  "rms_residual_C": 0.36,
+  "params": [
+   25.867,
+   5.615,
+   0.222,
+   63.72
+  ]
+ },
+ "insulating_offset": {
+  "T": [
+   34.0,
+   36.0,
+   38.0,
+   40.0,
+   42.0,
+   44.0,
+   46.0,
+   48.0,
+   50.0
+  ],
+  "Rcool_over_Rheat": [
+   1.51,
+   1.5,
+   1.53,
+   1.5,
+   1.49,
+   1.51,
+   1.46,
+   1.46,
+   1.41
+  ],
+  "dT_equiv_K": [
+   14.3,
+   13.8,
+   15.3,
+   13.8,
+   12.5,
+   14.5,
+   12.4,
+   12.3,
+   13.6
+  ],
+  "rates_C_per_min": [
+   5.06,
+   -5.03
+  ],
+  "tau_needed_s": [
+   85.0,
+   82.0,
+   91.0,
+   82.0,
+   74.0,
+   87.0,
+   74.0,
+   73.0,
+   81.0
+  ]
+ },
+ "tau_sensor_lag_to_narrow_posa_to_ours_s": 29.8,
+ "width_change_per_s_of_lag_C": 0.162
+}

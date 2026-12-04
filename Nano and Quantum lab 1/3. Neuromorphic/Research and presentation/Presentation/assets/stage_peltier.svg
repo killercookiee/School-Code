@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="330" viewBox="0 0 1248 330">
+<title>stage_peltier</title>
+<rect width="1248" height="330" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1248" height="330" rx="8" fill="#F3F5F8" stroke="none" />
+<text xml:space="preserve" x="150" y="86" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>VO</tspan><tspan dy="11.4" font-size="31.7">2</tspan><tspan dy="-11.4"> chip</tspan></text>
+<text xml:space="preserve" x="384" y="86" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>PT-1000</tspan></text>
+<line x1="150" y1="106" x2="150" y2="146" stroke="#13233A" stroke-width="3" stroke-linecap="round"/>
+<line x1="384" y1="106" x2="384" y2="156" stroke="#13233A" stroke-width="3" stroke-linecap="round"/>
+<rect x="65" y="154" width="170" height="44" rx="4" fill="#56B4E9" stroke="#13233A" stroke-width="4" />
+<rect x="334" y="164" width="100" height="34" rx="4" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<rect x="40" y="198" width="450" height="38" rx="4" fill="#CBD2DC" stroke="#13233A" stroke-width="4" />
+<rect x="90" y="236" width="350" height="84" rx="4" fill="#D55E00" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="265" y="294" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan>Peltier</tspan></text>
+<text xml:space="preserve" x="560" y="96" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>For the </tspan><tspan font-style="italic">R</tspan><tspan>(</tspan><tspan font-style="italic">T</tspan><tspan>) run</tspan></text>
+<text xml:space="preserve" x="560" y="168" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>a Peltier stage heats the chip</tspan></text>
+<text xml:space="preserve" x="560" y="226" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>PT-1000 sensor beside the chip</tspan></text>
+<text xml:space="preserve" x="560" y="284" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>one run, about 5 K/min</tspan></text>
+</svg>

@@ -1,0 +1,237 @@
+{
+ "id": "G2b",
+ "title": "Our pulsed data re-analysed: delay, relaxation and why our device did not switch",
+ "summary": "Original re-analysis of the raw oscilloscope files of Task 4 (our R5C5 and R2C5 shots, the supervisor's 20 files on device 2p2) with four scripts. The numbers of the report are reproduced (eta 0.983, SMD 5.04 kOhm, t50 0.12 and 1.05 us), but a linear parasitic current of the chip (about 1 mV per volt of step, 25-35 ns plus a slow tail) biases every value read within 150 ns of an edge: R5C5 did change during its 9 V pulse, from 62.1 +- 1.5 to 54.5 +- 0.8 kOhm (-12 +- 3 %). Device 2p2 sets at 10.1 V and 3.8 mW after an incubation of 78 +- 3 ns and 223 +- 13 pJ (parasitic removed; about 310 pJ raw), while an 8 V pulse with at least as much energy (304 pJ corrected, 323 raw) does not, so energy alone is not the criterion; a one-node thermal model cannot produce this set (runaway only at 12 +- 2 V), because the resistance had fallen by only a fifth (about 7 K average heating, 36 K needed): the transition starts in a hot spot or is field assisted. The recovery slows from about 0.11 us to 1.0 us as the readout rises to 2.0 V entered; the assumed law 1/t50 = (1 - V^2/Vh^2)/t0 gives t0 = 100 +- 10 ns and Vh = 2.12 V entered (4.2 V on the device, about 0.57 mA), but a law without a holding level fits almost as well, so a holding level is NOT shown by the data. R5C5 received 1.5 mW where 2p2 needed 3.8 mW; it would have needed 10-16 V on the device (9.0 V applied, close to the generator limit, about 10 V on the device by the manual's 20 Vpp), and its DC self-heating is about 20 times stronger than at 333 ns, so the DC heat path has a time constant above 5 us (this contradicts the single-region 0.1 us estimate of B8). Literature: Schmid 2024 sets at a threshold V_In about 1 V (about 2 V on the device), so 2p2 needs about five times the voltage, not six.",
+ "key_numbers": [
+  {
+   "quantity": "R5C5 at low voltage (pulsed, 12 Nov)",
+   "value": "62.1 +- 1.5 kOhm",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_01_resistance.py, step 4"
+  },
+  {
+   "quantity": "R5C5 during the 9.0 V, 333 ns pulse",
+   "value": "54.5 +- 0.8 kOhm (ratio 0.88 +- 0.03; report: 51.0, 'no change')",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_01_resistance.py, step 4-5"
+  },
+  {
+   "quantity": "parasitic response of the chip (R5C5 pads)",
+   "value": "0.95 mV/V with 35 ns plus 0.15 mV/V with 350 ns; about 1 pF",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_01_resistance.py, step 4b"
+  },
+  {
+   "quantity": "voltage on device 2p2 for 3, 4, 5 V entered",
+   "value": "6.04, 8.04, 10.11 V (0.4 % lost on 100 ohm)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 2"
+  },
+  {
+   "quantity": "incubation time of 2p2 at 10.1 V (10 % of edge to R_HRS/2, 15 shots)",
+   "value": "78 +- 3 ns (35 +- 6 ns on the flat top)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 4"
+  },
+  {
+   "quantity": "energy delivered before the set / whole 5 V pulse / non-switching 4 V pulse",
+   "value": "223 +- 13 pJ / 0.99 +- 0.11 nJ / 304 pJ (parasitic current removed; raw integration about 310 pJ / 1.1 nJ / 323 pJ)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 4"
+  },
+  {
+   "quantity": "power in 2p2 before the set / at the end of the pulse",
+   "value": "3.8 mW at 26.9 +- 0.7 kOhm / 14 mW at 7.0 kOhm",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 4"
+  },
+  {
+   "quantity": "self-heating coefficient of the HRS within 133 ns, c = ln(R0/R)/P",
+   "value": "0.08 +- 0.02 per mW, tau < 40 ns; R_th = 2.6 +- 0.7 K/mW with T1 = 32 +- 3 K (thermometer of R5C5)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 3"
+  },
+  {
+   "quantity": "field-law alternative R = R0 exp(-V/Vc)",
+   "value": "Vc = 41 +- 2 V (fits as well as heating)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 3 and 7"
+  },
+  {
+   "quantity": "runaway voltage of the one-node model for 2p2",
+   "value": "12 +- 2 V on the device (6.1 +- 0.8 V entered); observed set at 10.1 V with x = 0.21",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_02_set_thermal.py, step 5"
+  },
+  {
+   "quantity": "t50 for readout <= 0.95 V / at 2.0 V",
+   "value": "120 +- 25 ns / 1.05 us raw (as in the report); 112 +- 23 ns / 0.96 us with the parasitic removed",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_03_relaxation.py, step 1"
+  },
+  {
+   "quantity": "recovery law 1/t50 = (1 - V^2/Vh^2)/t0",
+   "value": "ASSUMED LAW: t0 = 100 +- 10 ns, Vh = 2.12 +- 0.02 V entered = 4.2 V on the device (there 0.57 mA, 2.4 mW); a law without holding level (t50 ~ exp(bV^4)) fits almost as well, so Vh is not established",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_03_relaxation.py, step 3"
+  },
+  {
+   "quantity": "one-node heat-balance fit of the relaxation",
+   "value": "tau = 125 ns, c_r = 0.92 per mW, chi2/dof = 27: fails",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_03_relaxation.py, step 3"
+  },
+  {
+   "quantity": "DC self-heating coefficient of R5C5 (Task 2)",
+   "value": "2.0-2.6 per mW, about 22 times the 333 ns value 0.09 +- 0.02 per mW",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_04_r5c5_outcome.py, step 1-2"
+  },
+  {
+   "quantity": "time constant of the DC heat path of R5C5",
+   "value": "> 5 us (2 sigma, single-time-constant assumption)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_04_r5c5_outcome.py, step 2"
+  },
+  {
+   "quantity": "amplitude R5C5 would have needed",
+   "value": "10-16 V on the device (5.1-8.1 V entered); applied 9.0 V, generator limit about 10 V on the device (inferred from the manual's 20 Vpp)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_04_r5c5_outcome.py, step 3"
+  },
+  {
+   "quantity": "statistical resolution during the R5C5 pulse",
+   "value": "1.1 % per point, 0.35 % per 100 ns, smallest visible step 1.0 % (0.5 kOhm); systematic 2-5 % from the parasitic",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G2b/g2b_01_resistance.py, step 6"
+  },
+  {
+   "quantity": "incubation time, set energy, recovery of optimised nanogap devices",
+   "value": "down to 15 ps, about 5 fJ (about 4 fJ capacitive), within 600 ps; pulses 20 ps, V_In <= 1.7 V incoming, threshold V_In about 1 V (about 2 V on the device)",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "abstract and Results (set switching, sub-nanosecond reset)"
+  },
+  {
+   "quantity": "DC set of a 30 nm gap device",
+   "value": "V_set = 1.71 V, I_set about 40 uA; R(V) = R0 exp[-(V/Vc)^alpha], alpha 0.9-1.07",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Section 2, Figs. 1f, 2c, 3"
+  },
+  {
+   "quantity": "spike decay constants of a 5 um x 4 um VO2 device",
+   "value": "17 ns and 0.24 ms",
+   "source_key": "bohaichuk2019fast",
+   "where_in_source": "text to Figure 3"
+  },
+  {
+   "quantity": "readout delay that changes the LRS",
+   "value": "linear at 3 ns, DC-like non-linearity after 2 us; 100 us wait at 50 mV between shots",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "pulsed readout section, Fig. 4"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "DC study of the group's 30 nm gap devices: neither a thermal nor an electronic model alone fits; R falls exponentially with V at low bias."
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Same transmission method with 20 ps pulses: incubation 15-30 ps, about 5 fJ, recovery within 600 ps."
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "A readout pulse of 2 us changes the low resistance state, one read after 3 ns does not."
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Micrometre-scale VO2 oscillator with two decay constants, 17 ns and 0.24 ms."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/G2b/G2b_fig1_r5c5_pulse.pdf",
+   "caption": "R5C5 under the 9 V, 333 ns pulse: transmitted signal with the parasitic fit; resistance during the pulse (54.5 kOhm) against the low-voltage value (62 kOhm) and the report's 51 kOhm.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G2b/G2b_fig2_set_transition.pdf",
+   "caption": "Device 2p2: R(t) during 3, 4 and 5 V pulses (15 shots at 5 V) with heating model and field law; x = ln(R0/R) against voltage with the runaway limit of the one-node model.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G2b/G2b_fig3_relaxation.pdf",
+   "caption": "Relaxation of 2p2 for five readout levels with the one-node fit, and t50 against readout level with the rate law 1 - (V/Vh)^2.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G2b/G2b_fig4_outcome.pdf",
+   "caption": "Power, duration and outcome of all pulsed and DC experiments with the literature points of Schmid 2024 and Posa 2023.",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'What the pulsed data really say': Fig. 3b (t50 against readout level with the 1 - (V/Vh)^2 law) and the sentence 'recovery slows tenfold with the readout level; a holding level, if it exists, would be near 4.2 V on the device (not proven)'.",
+  "Replace the report's statement on R5C5 by Fig. 1b: 62 kOhm at low voltage, 54.5 kOhm at 9 V, 'heated but below threshold: 1.5 mW where the supervisor's device needed 3.8 mW'.",
+  "Fig. 4 as the closing slide of the pulsed part: our devices need about 4 (DC) to 15 (pulsed) times the power of the group's optimised nanogap devices; energy before the set 0.2-0.3 nJ against 5 fJ.",
+  "One line for the mechanism: 'the device switched when its resistance had fallen by only a fifth (about 7 K on average, 36 K needed): hot spot or field, not uniform heating'.",
+  "Backup slide: the parasitic current (Fig. 1a) and the list 'what we would measure next time'."
+ ],
+ "exam_questions": [
+  {
+   "q": "Your report says R5C5 did not change during the pulse. Is that right?",
+   "a": "No. The comparison value was a 133 ns pre-pulse sitting on a parasitic overshoot (about 15 % low). Long low-voltage readings give 62.1 +- 1.5 kOhm, the pulse 54.5 +- 0.8 kOhm: a fall of 12 +- 3 %, the same per milliwatt as device 2p2."
+  },
+  {
+   "q": "How do you know the overshoot is parasitic?",
+   "a": "The signal goes negative after a falling edge, one linear kernel proportional to the voltage step fits rising and falling edges to the noise level, and with it the resistance of 2p2 is continuous across the end of the pulse (7.0 and 7.2 kOhm). Its charge corresponds to about 1 pF."
+  },
+  {
+   "q": "Is the set transition thermal?",
+   "a": "Not uniform heating: the device switched at 10.1 V when R had fallen by a fifth, a one-node model runs away only at 12 +- 2 V and R0/e. An 8 V pulse with at least as much energy did not switch. A local hot spot or field assistance fit; the data cannot separate them."
+  },
+  {
+   "q": "Why is the relaxation slower at a higher readout voltage?",
+   "a": "These are the supervisor's data on device 2p2. The readout heats the region that is still conducting. An assumed law in which the recovery rate falls linearly with the readout power extrapolates to zero at 2.12 V entered (4.2 V on the device, 0.57 mA, close to the DC reset current 0.67 mA). The level was not reached in the data, and a law without any holding level fits almost as well, so a holding level is not shown by the data."
+  },
+  {
+   "q": "Why does R5C5 set at 2.8 V in DC and not at 9 V in a pulse?",
+   "a": "DC heats the surroundings too: the resistance decrease per milliwatt is about 20 times larger than within 333 ns, with a time constant above 5 us. For a fast set R5C5 needed about 10-16 V; we had 9 V, close to the generator limit."
+  },
+  {
+   "q": "What would you measure next time?",
+   "a": "Unclipped reference channel, a pre-pulse of at least 0.5 us, an open-needle shot for the parasitic, repeated shots, a DC loop right before the pulses, an amplitude series and a pulse-length series."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "CONTRADICTS THE REPORT: 'R5C5 stayed at 51 kOhm, no heating' is not supported; R fell from 62.1 +- 1.5 to 54.5 +- 0.8 kOhm (the pre-pulse value 51 +- 2 kOhm is biased low by the parasitic overshoot). The report's comparison sentence '2p2 fell by a fifth while R5C5 did not change' should be dropped.",
+  "The report's raw values next to an edge are biased: 22 kOhm before the drop of 2p2 is 26.9 +- 0.7 kOhm, 12 kOhm just after the pulse is 7.2 kOhm.",
+  "The supervisor's 4 V shot has a clipped CH2 (3.88 V instead of 4.04 V); the report used the clipped value, so its 4 V curve is 4 % low.",
+  "'Set time <= 10 ns' is the sampling interval, not a switching time: the edge takes 30 ns and R keeps falling for 60 ns after the first drop.",
+  "Heating or field for the resistance decrease of the high resistance state cannot be decided (both fit; exponent 1.6 +- 0.6).",
+  "Temperatures of 2p2 use the R(T) of R5C5, another device; the DC coefficient of R5C5 was measured a week before the pulse test and the device changed in between (54.3 -> 71.5 -> 62 kOhm).",
+  "The 2.12 V 'holding level' is only an extrapolation of an assumed law from 13 single, unrepeated shots on device 2p2 (highest level 2.0 V); a law without a holding level fits almost as well, so the data do not show a holding level.",
+  "Tool note: check_chapter.sh printed CHAPTER OK although the second LaTeX pass failed (no PDF) because the doi2bib entry schmid2026voltage contains an unescaped '&' and combining accents; fixed in bib/G2b.bib only, other chapters citing this key may be affected."
+ ],
+ "checked": "independent check 25 Nov 2026, see notes/G2b_check.md"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "S5",
+ "title": "From this lab to neural networks on quantum hardware: a reading path and project ideas",
+ "summary": "Synthesis chapter for the student's own aim (neural networks on quantum computers), built on chapters F1-F6, H1, E3, E4 and their checkers' reports; body 8 built pages. It confirms the student's sentence: the hardware is different in kind (VO2 computes because it is hot and dissipative, T_IMT about 334 K and about 1e12 kBT per oscillator cycle (the 3.85 nJ stored in the capacitor); a 6 GHz circuit needs T << 0.29 K and a Kerr shift above its loss), while the method carries over. Section 1 is a table of nine ideas (physical dynamics, threshold/nonlinearity/dissipation, Ising formulation, phase bits, reservoirs, noise as a resource, hardware-aware training, fast small signals on matched lines, the material) with what carries over, what does not, the chapters and the key reference. Section 2 treats five meeting places with key references, what is measured and what is open: analog quantum reservoirs (Senanian 2024: >97 % at about 0.3 photons per round, 'easily simulated classically'; Kornjaca 2024 preprint, 108 qubits), Kerr parametric oscillators and cat qubits (Grimm 2020; Reglade 2024 >10 s / >490 ns; Putterman 2025 1.65(3) % per cycle at distance 5; no KPO Ising machine found), Ising machines (Hamerly 2019, Mohseni 2022, Maher 2024; no accepted advantage), superconducting neurons and cryogenic memristors (Toomey 2020, Mouny 2023/2024; single devices, decoder chip tested with fixed resistors), and neural decoders/controllers (AlphaQubit (2.748 +- 0.015)e-2 at d=5 but slower than 1 us per round; FPGA network 48 ns of a 451 ns loop). Section 3 is a reading path of 12 entries (15 papers, all PDFs local), Section 4 five project ideas (four laptop-only: Kerr-oscillator reservoir vs classical, oscillator Ising machine vs simulated annealing vs small QAOA, equilibrium propagation on an oscillator network, small neural decoder in a latency budget; one bench project: phase-slip statistics of an injection-locked VO2 oscillator) each with first reference and risk, and Section 5 seven classes of claims to distrust plus five test questions; a caution box settles where the topic chapters differ.",
+ "problems": [
+  "Length: the chapter body is 8 built pages (target 6-9); the single-chapter test build shows 16 pages because its own 70-entry bibliography takes 8 more pages there. check_chapter.sh S5 prints CHAPTER OK (17 cross-chapter references, as expected).",
+  "One reference is new to the study file: govia2021quantum (Phys. Rev. Research 3, 013077; entry made with doi2bib.py, arXiv:2004.14965v1 pages 1-3 read, PDF saved as Research/papers/govia2021quantum.pdf). It is the 'read first' paper of project P1 only, is not in the reading path, and is not in Research/references.bib until assemble.py merges bib/S5.bib. OpenAlex search was rate-limited (429); the paper was found through arXiv search and Crossref.",
+  "Chapter conflict settled from the source: F1 calls Maher's VO2 Ising machine a room-temperature machine; the Fig. 1d caption in maher2024cmos.pdf says 220 K (re-checked) and C5 found 220 K in the data-file headers of the headline Max-cut run. S5 states this in a caution box and follows F3/C5; the text of F1 was not edited (not my file).",
+  "The row 'fast, small signals on matched lines = same craft as qubit read-out' is an own comparison. It rests on Reuer 2023 (field scatters off a resonator, is amplified and digitised; loop latency dominated by converters) and Senanian 2024 (60 dB attenuation); that qubit lines are 50-ohm coax is marked \\unverified because no opened source states it.",
+  "Absence claims are limited to what the topic chapters found: no KPO Ising-machine experiment (F6), no hardware VO2 reservoir (E4, whose search was itself rate-limited), no QNN beating a well-tuned classical model on classical data (F5).",
+  "Sources used only at abstract or title level, or preprints (flagged in the text where it matters): fujii2017harnessing, tang2019quantum, ebadi2022quantum, inagaki2016coherent, mouny2023analog, wang2024training, lucas2014ising, goto1959parametron, yamamoto2017coherent (title), huang2025generative, kano2026change, pawowski2025toward, tindall2026dynamics / king2025comment, kornjaca2024large (preprint when checked).",
+  "All energy and power comparisons reused here are the topic chapters' own order-of-magnitude estimates (3.85 nJ stored in the capacitor = about 1e12 kBT per oscillator cycle and 75 kBT per cat state from F6; 2-4 mW to switch VO2 from 4 K from F2; 1e4 shots for +-0.01 from F5; hf = 25 ueV and 0.29 K from F1), not measurements.",
+  "The five project ideas are proposals; none was run. The stated risk of P1 (the quantum gain may vanish when the classical reservoir gets a nonlinear readout) is my inference from Govia et al.'s own attribution of the gain to 'the nonlinearity of quantum measurement', not a published result.",
+  "Side finding for chapter F2: its Q&A says superconducting neuromorphic circuits 'share the fabrication and the cryostat with superconducting qubits' citing schneider2022supermind; a text search of that PDF finds no 'qubit', only 'quantum state readout' named as a near-term application. S5 quotes only the latter."
+ ],
+ "sources": [
+  "senanian2024microwave", "kornjaca2024large", "fujii2017harnessing", "govia2021quantum", "markovic2020quantum",
+  "schuld2014quest", "tacchino2019artificial", "spagnolo2022experimental", "herrmann2022realizing",
+  "goto2016bifurcation", "grimm2020stabilization", "wang2019quantum", "reglade2024quantum", "putterman2025hardware",
+  "kano2026change", "goto2019combinatorial", "vonneumann1957nonlinear", "goto1959parametron",
+  "mohseni2022ising", "hamerly2019experimental", "maher2024cmos", "king2023quantum", "rnnow2014defining", "lucas2014ising",
+  "wang2019oim", "dutta2021ising", "denchev2016what", "ebadi2022quantum", "munozbauza2025scaling", "pawowski2025toward",
+  "king2025beyond", "tindall2026dynamics", "king2025comment", "inagaki2016coherent", "yamamoto2017coherent",
+  "abbas2024challenges", "dwave2026system", "farhi2014quantum",
+  "schneider2022supermind", "toomey2019design", "toomey2020superconducting", "khan2022superconducting",
+  "mouny2023memristor", "mouny2023analog", "mouny2024towards",
+  "battistel2023real", "bausch2024learning", "reuer2023realizing", "torlai2017neural",
+  "agliardi2025mitigating", "huang2022quantum", "huang2021power", "huang2025generative", "mcclean2018barren",
+  "larocca2025barren", "cerezo2025does", "aaronson2015read", "tang2019quantum",
+  "appeltant2011information", "zhang2024collective", "wright2022deep", "fehervari2024noise", "camsari2017stochastic",
+  "cai2020power", "scellier2017equilibrium", "laydevant2024training", "wang2024training",
+  "csontos2023picosecond", "schmid2024picosecond", "weber2012vanadium"
+ ],
+ "reading_path": [
+  "markovic2020quantum", "mohseni2022ising", "battistel2023real", "cerezo2025does (+ larocca2025barren)",
+  "senanian2024microwave", "kornjaca2024large", "goto2016bifurcation -> grimm2020stabilization",
+  "putterman2025hardware", "hamerly2019experimental", "laydevant2024training", "huang2022quantum",
+  "bausch2024learning (+ reuer2023realizing)"
+ ],
+ "projects": [
+  "P1 Kerr-oscillator reservoir vs classical oscillator reservoir (laptop); read first govia2021quantum",
+  "P2 oscillator Ising machine vs simulated annealing vs small QAOA on the same Max-cut instances (laptop); read first mohseni2022ising",
+  "P3 equilibrium propagation on a simulated oscillator network (laptop); read first scellier2017equilibrium",
+  "P4 phase-slip statistics of an injection-locked VO2 oscillator (bench); read first maher2024cmos",
+  "P5 smallest neural decoder inside a latency budget (laptop, later FPGA); read first battistel2023real"
+ ]
+}

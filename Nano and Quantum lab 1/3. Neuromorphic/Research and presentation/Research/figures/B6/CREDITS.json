@@ -1,0 +1,26 @@
+[
+ {
+  "file": "posa_fig1.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1021/acsanm.3c00150",
+  "caption": "VO2 nanogap device: fabrication, SEM, EELS, R(T), switching I(V)"
+ },
+ {
+  "file": "pollner_fig1.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1002/aelm.202500433",
+  "caption": "Conventional 406 kHz and ultrafast 167 MHz VO2 oscillators, device stack and I(V)"
+ },
+ {
+  "file": "pollner_fig5.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 5b-g",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1002/aelm.202500433",
+  "caption": "Pulsed set/reset times vs pulse amplitude and readout offset"
+ }
+]

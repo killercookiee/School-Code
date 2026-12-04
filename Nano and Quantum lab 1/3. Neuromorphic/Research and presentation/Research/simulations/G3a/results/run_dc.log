@@ -1,0 +1,33 @@
+R(T) fit: {'lnA': 0.8906, 'Ea': 0.2573, 'Ea_err': 0.0012, 'rms_ins': 0.0183, 'RM': 58.7924, 'Tc_heat': 60.549, 'w_heat': 1.0141, 'Tc_heat_err': 0.0691, 'w_heat_err': 0.0655, 'rms_heat': 0.2122, 'Tc_cool': 57.7349, 'w_cool': 0.9613, 'Tc_cool_err': 0.079, 'w_cool_err': 0.0711, 'rms_cool': 0.2523}
+LRS fit V = Vh + Ron I: {'Vh': 0.3016, 'Vh_err': 0.005, 'Ron': -47.1459, 'Ron_err': 3.7524, 'rms': 0.009, 'Vmin': 0.229, 'Vmax': 0.3017}
+1/a at 22 C: 29.2 K (NOT the set temperature rise: see checker note, the model sets at T_on)
+fold factor at T_on: a(T_on)*(T_on-T0)*(R-RS)/(R+RS) = 0.79 (<1: no runaway before T_on); uniform R_I(T_on) = 16.2 kOhm
+  thermal  Rth =    70 K/mW: Vset 3.11, Iset 0.000156, Rset 2e+04, Vd_set 3.45, Vreset 0.0923, Ireset 0.00157, Vd_reset 3.5
+  thermal  Rth =    80 K/mW: Vset 2.83, Iset 0.000124, Rset 2.29e+04, Vd_set 3.1, Vreset 0.0921, Ireset 0.00141, Vd_reset 3.15
+  thermal  Rth =    90 K/mW: Vset 2.61, Iset 0.000132, Rset 1.98e+04, Vd_set 2.9, Vreset 0.0791, Ireset 0.00135, Vd_reset 3
+  thermal  Rth =   100 K/mW: Vset 2.48, Iset 0.000125, Rset 1.98e+04, Vd_set 2.75, Vreset 0.0752, Ireset 0.00128, Vd_reset 2.85
+  thermal  Rth =   110 K/mW: Vset 2.5, Iset 0.000115, Rset 2.18e+04, Vd_set 2.75, Vreset 0.0778, Ireset 0.00132, Vd_reset 2.95
+  thermal  Rth =   120 K/mW: Vset 2.35, Iset 0.000117, Rset 2.01e+04, Vd_set 2.6, Vreset 0.0699, Ireset 0.00119, Vd_reset 2.65
+  thermal  Rth =   130 K/mW: Vset 2.26, Iset 0.000113, Rset 2e+04, Vd_set 2.5, Vreset 0.0673, Ireset 0.00114, Vd_reset 2.55
+  thermal  Rth =   140 K/mW: Vset 2.38, Iset 0.000127, Rset 1.88e+04, Vd_set 2.65, Vreset 0.0712, Ireset 0.00121, Vd_reset 2.7
+  thermal  Rth =   150 K/mW: Vset 2.14, Iset 9.58e-05, Rset 2.24e+04, Vd_set 2.35, Vreset 0.0677, Ireset 0.00114, Vd_reset 2.55
+  thermal  Rth =   160 K/mW: Vset 2.05, Iset 9.11e-05, Rset 2.25e+04, Vd_set 2.25, Vreset 0.0607, Ireset 0.00103, Vd_reset 2.3
+  filament Rth =    70 K/mW: Vset 3.05, Iset 0.00016, Rset 1.91e+04, Vd_set 3.4, Vreset 0.298, Ireset 0.00145, Vd_reset 3.45
+  filament Rth =    80 K/mW: Vset 2.83, Iset 0.00017, Rset 1.66e+04, Vd_set 3.2, Vreset 0.297, Ireset 0.00136, Vd_reset 3.25
+  filament Rth =    90 K/mW: Vset 2.71, Iset 0.000135, Rset 2.01e+04, Vd_set 3, Vreset 0.295, Ireset 0.00129, Vd_reset 3.1
+  filament Rth =   100 K/mW: Vset 2.58, Iset 0.000148, Rset 1.74e+04, Vd_set 2.9, Vreset 0.294, Ireset 0.00122, Vd_reset 2.95
+  filament Rth =   110 K/mW: Vset 2.38, Iset 0.000147, Rset 1.62e+04, Vd_set 2.7, Vreset 0.292, Ireset 0.00113, Vd_reset 2.75
+  filament Rth =   120 K/mW: Vset 2.28, Iset 0.000126, Rset 1.81e+04, Vd_set 2.55, Vreset 0.29, Ireset 0.00104, Vd_reset 2.55
+  filament Rth =   130 K/mW: Vset 2.19, Iset 0.000121, Rset 1.81e+04, Vd_set 2.45, Vreset 0.289, Ireset 0.000973, Vd_reset 2.4
+  filament Rth =   140 K/mW: Vset 2.11, Iset 0.000112, Rset 1.87e+04, Vd_set 2.35, Vreset 0.288, Ireset 0.000904, Vd_reset 2.25
+  filament Rth =   150 K/mW: Vset 2.04, Iset 0.00012, Rset 1.7e+04, Vd_set 2.3, Vreset 0.286, Ireset 0.000836, Vd_reset 2.1
+  filament Rth =   160 K/mW: Vset 1.97, Iset 0.000106, Rset 1.86e+04, Vd_set 2.2, Vreset 0.285, Ireset 0.00079, Vd_reset 2
+  thermal: Rth for V_set = 2.79 V: 82 K/mW (range 78-86)
+  filament: Rth for V_set = 2.79 V: 83 K/mW (range 78-91)
+  P_reset = 0.194 mW -> Rth_on = 184 K/mW
+  A: Vset 2.916, Iset 0.0001311, Rset 2.225e+04, Vd_set 3.2, Vreset 0.09101, Ireset 0.001548, Vd_reset 3.45, V_at4 3.11, I_at4 0.00041, T_at4 50.5, R_at_1p8V 4.362e+04
+  B1: Vset 2.737, Iset 0.0001673, Rset 1.636e+04, Vd_set 3.1, Vreset 0.2956, Ireset 0.001315, Vd_reset 3.15, V_at4 0.3036, I_at4 0.001703, T_at4 65.07, R_at_1p8V 4.347e+04
+  B2: Vset 2.737, Iset 0.0001673, Rset 1.636e+04, Vd_set 3.1, Vreset 0.2836, Ireset 0.0006988, Vd_reset 1.8, V_at4 0.3033, I_at4 0.001704, T_at4 117, R_at_1p8V 4.347e+04
+  B_brief: Vset 2.086, Iset 0.0001215, Rset 1.717e+04, Vd_set 2.35, Vreset 0.2873, Ireset 0.0008814, Vd_reset 2.2, V_at4 0.3033, I_at4 0.001704, T_at4 96.06, R_at_1p8V 3.648e+04
+  measured R at V_drive = 1.8 V: 46.1 kOhm
+  saved /Users/killercookie/neuro_ws/Research/figures/G3a/G3a_dc_loop.pdf

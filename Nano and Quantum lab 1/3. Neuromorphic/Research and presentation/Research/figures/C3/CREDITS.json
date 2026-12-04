@@ -1,0 +1,26 @@
+[
+ {
+  "file": "fang2026_table1.png",
+  "source_key": "fang2026recent",
+  "figure": "Table 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.26599/NR.2026.94908456",
+  "caption": "Benchmark table of artificial spiking neurons (Mott, ion diffusion, OTS, PCM, transistor)"
+ },
+ {
+  "file": "liu2023_fig1.png",
+  "source_key": "liu2023artificial",
+  "figure": "Fig. 1",
+  "licence": "CC BY-NC-ND 4.0, unmodified",
+  "url": "https://doi.org/10.1002/adma.202205047",
+  "caption": "Map of artificial neuron research: neuron models, architectures, sensory neurons, applications"
+ },
+ {
+  "file": "delvalle2020_fig2.png",
+  "source_key": "delvalle2020caloritronics",
+  "figure": "Fig. 2b-e",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41598-020-61176-y",
+  "caption": "VO2 nanogap neuristor: delayed switching under 1 us pulses, threshold voltage vs temperature, firing with load resistor"
+ }
+]

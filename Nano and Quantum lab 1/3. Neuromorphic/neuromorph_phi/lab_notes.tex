@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\title{Neuromorphic Electronics -- Lab Notes\\\large VO$_2$ memristors}
+\author{}
+\date{5 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Equipment and addresses}
+\begin{tabular}{ll}
+\toprule
+Instrument & Name / VISA address \\
+\midrule
+NI myDAQ & \texttt{myDAQ1} (AO0 drive, AI0 $V_\mathrm{drive}$, AI1 $V_{R_S}$, DMM) \\
+Siglent SPD1168X power supply & \texttt{USB0::0xF4EC::0x1410::SPD1XECC800033::INSTR} \\
+Control program & \texttt{neuromorph\_control} (C\#, .NET 4.7.2, x86) \\
+\bottomrule
+\end{tabular}
+
+\section{Task 1 -- I(V) measurement circuit and program, test on SMD resistor}
+
+\subsection*{Circuit}
+AO0 and AI0+ are connected to one side of the device under test (DUT).
+The other side of the DUT goes to AI1+ and the series resistor $R_S$, and $R_S$ goes to ground.
+AI0$-$ and AI1$-$ are connected to GND.
+\[
+V_\mathrm{bias} = V_\mathrm{AI0} - V_\mathrm{AI1}, \qquad I = \frac{V_\mathrm{AI1}}{R_S}.
+\]
+
+\subsection*{Steps}
+\begin{enumerate}[label=\arabic*.]
+  \item Wired the circuit to the myDAQ BNC board and the BNC box with $R_S$.
+        The power supply stays OFF, because it is only needed for Task~3 (Peltier).
+  \item Measured the series resistor with a handheld multimeter:
+        $R_S = \SI{2.170(5)}{k\ohm}$ (nominal \SI{2}{k\ohm}).
+        This value is entered in the program.
+  \item Control program written and built. NI-DAQmx detects \texttt{myDAQ1}, and VISA detects the Siglent SPD.
+  \item Probe station: placed the needles on the two ends of the \SI{4.7}{k\ohm} SMD reference resistor.
+        One needle on each end cap; the resistor sits between the needles.
+        Handheld multimeter reading through the needles: $R = \SI{5.20(5)}{k\ohm}$
+        (about \SI{10}{\percent} above nominal; likely needle contact and lead resistance).
+  \item Pressed \emph{Test} in the program: AI0 = \rule{1.5cm}{0.4pt}~V, AI1 = \rule{1.5cm}{0.4pt}~V.
+  \item I(V) sweep on the SMD resistor. Parameters:
+        $V_\mathrm{min}$ = \rule{1cm}{0.4pt}, $V_\mathrm{max}$ = \rule{1cm}{0.4pt}, step = \rule{1cm}{0.4pt},
+        interval = \rule{1cm}{0.4pt}~ms, cycles = \rule{1cm}{0.4pt}.
+        Data file: \rule{5cm}{0.4pt}.
+  \item \textbf{First sweep} (14:12; $\pm\SI{1}{V}$, step \SI{0.05}{V}, \SI{100}{ms}, 1 cycle):
+        AI1 matched AI0 to within $\sim\SI{0.3}{mV}$ at every point, so $V_\mathrm{bias}\approx 0$ and
+        $I = V/R_S$ ($\SI{0.46}{mA}$ at \SI{1}{V}). The DUT was bypassed, so this run is not usable.
+        Its file was later overwritten by sweep~1.
+  \item \textbf{Fix:} $R_S$ was wired incorrectly inside the BNC box. It was reconnected
+        between AI1+ and GND, as in Fig.~III.1.2.
+  \item \textbf{Sweep 1} (\texttt{task\_1\_measurement/task\_1\_sweep.txt}, 14:24) and
+        \textbf{sweep 2} (\texttt{task\_1\_sweep2.txt}, 14:31). Both use the same parameters:
+        $\pm\SI{1}{V}$ drive, step \SI{0.05}{V}, \SI{100}{ms} interval, 1 cycle, 20 samples/point, AI range $\pm\SI{10}{V}$,
+        81 points each. The $I(V_\mathrm{bias})$ curves are linear, with $V_\mathrm{bias}$ reaching $\pm\SI{0.705}{V}$
+        and $I_\mathrm{max}\approx\SI{0.14}{mA}$. AI0 stayed within \SI{2.7}{mV} of the set value,
+        so the \SI{2}{mA} output limit was not reached. $V_\mathrm{AI1}/V_\mathrm{AI0}=0.295$, matching
+        $R_S/(R+R_S)$.
+\end{enumerate}
+
+\subsection*{Result}
+Linear fit $I = V_\mathrm{bias}/R + I_0$:
+
+\begin{tabular}{lccc}
+\toprule
+Run & $R$ (\si{\ohm}, fit error only) & $I_0$ (\si{\micro A}) & residual rms (\si{\micro A}) \\
+\midrule
+Sweep 1 & $5168.2 \pm 0.8$ & $-0.36$ & 0.11 \\
+Sweep 2 & $5170.6 \pm 0.7$ & $-0.35$ & 0.09 \\
+\bottomrule
+\end{tabular}
+
+The uncertainty is dominated by $R_S$ ($\pm\SI{0.005}{k\ohm}$, i.e.\ \SI{0.23}{\percent}), giving
+\[
+R = \SI{5.17(1)}{k\ohm}.
+\]
+This agrees with the handheld multimeter reading through the needles, \SI{5.20(5)}{k\ohm}.
+It is about \SI{10}{\percent} above the nominal \SI{4.7}{k\ohm}. Both methods are two-wire measurements, so the
+result includes the needle contact and cable resistances, as well as the resistor's own tolerance.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\textwidth]{task_1_measurement/task_1_sweep_image.png}
+  \caption{Control program after sweep~2 on the \SI{4.7}{k\ohm} SMD resistor ($R_S=\SI{2.17}{k\ohm}$).
+  Top: linear $I(V_\mathrm{bias})$ curve. Bottom: drive voltage (AI0, red) and voltage across $R_S$ (AI1, green) against time.
+  The program's linear fit gives $R=\SI{5.171}{k\ohm}$. The log also shows the miswired first run, where $R\approx\SI{20}{\ohm}$ because the DUT was bypassed.}
+\end{figure}
+
+\section{Task 2 -- I(V) of a VO$_2$ memristor}
+
+\subsection*{Setup}
+\begin{itemize}
+  \item Chip: \texttt{VO2\_Sp\_150804\_chip4}. Grid positions are given as R$\langle$row$\rangle$C$\langle$column$\rangle$.
+        Device 1: R3C2 (row 3, column 2), printed number \rule{1cm}{0.4pt}.
+        The ``dev12'' in its file names is only a placeholder name and not the device ID. Room temperature, Peltier off.
+  \item Series resistor $R_S = \SI{2.170(5)}{k\ohm}$ (unchanged from Task~1).
+        Reason: in the LRS, $I_\mathrm{max}\approx(\SI{4}{V}-V_\mathrm{bias})/R_S\approx\SI{1.4}{mA} < \SI{2}{mA}$ (myDAQ limit),
+        and $R_S$ is low enough to avoid oscillation.
+  \item Needles moved from the SMD resistor to the VO$_2$ pads with the needles raised, under supervision. One needle on each pad.
+  \item Safety limit: $|V_\mathrm{drive}| \le \SI{4}{V}$.
+\end{itemize}
+
+\subsection*{Measurements}
+\begin{enumerate}[label=\arabic*.]
+  \item Low-voltage HRS check (\texttt{task\_2\_measurement/task\_2\_dev12\_lowV.txt}, 14:56;
+        $\pm\SI{0.3}{V}$, step \SI{0.01}{V}, \SI{100}{ms}, 121 points):
+        linear and symmetric, with no hysteresis and therefore no switching. The maximum current was $\approx\SI{3}{\micro A}$.
+        Linear fit: $R_\mathrm{HRS} = \SI{91.3(4)}{k\ohm}$ (fit \SI{0.38}{\percent}, $R_S$ \SI{0.23}{\percent}),
+        offset $I_0=\SI{-0.33}{\micro A}$ (myDAQ input offset $\approx\SI{0.7}{mV}$), residual rms \SI{0.08}{\micro A}.
+        Since $R_\mathrm{HRS}\gg R_S$, $V_\mathrm{bias}\approx V_\mathrm{drive}$ before switching (Fig.~\ref{fig:t2lowV}).
+
+        \begin{figure}[htbp]\centering
+          \includegraphics[width=0.85\textwidth]{task_2_measurement/task2_dev12_lowV.png}
+          \caption{Task~2, device R3C2: low-voltage check ($\pm\SI{0.3}{V}$). The curve is linear, with $R_\mathrm{HRS}=\SI{91.3(4)}{k\ohm}$.}
+          \label{fig:t2lowV}
+        \end{figure}
+  \item Switching sweeps (0 $\to V_\mathrm{max}\to$ 0, step \SI{0.02}{V}):\\
+        \begin{tabular}{lll}
+        \toprule
+        $V_\mathrm{max}$ (V) & File & Switching? \\
+        \midrule
+        4.0 (step \SI{0.05}{V}, \SI{150}{ms}) & \texttt{task\_2\_switch\_sweep\_r3c2.txt} (15:05) & No \\
+        \bottomrule
+        \end{tabular}
+
+        In the \SI{4}{V} sweep the up and down branches overlap, and the largest step between points was \SI{0.9}{\micro A}, so there was no hysteresis.
+        $R=V_\mathrm{bias}/I$ fell slightly from \SI{98}{k\ohm} (\SI{0.5}{V}) to \SI{89}{k\ohm} (\SI{3.9}{V}),
+        which suggests mild self-heating. $I_\mathrm{max}=\SI{44}{\micro A}$ and the dissipated power was $\approx\SI{170}{\micro W}$ at the maximum.
+        The device stayed in the HRS, so the \SI{4}{V} limit was reached without switching and the supervisor was consulted.
+        Supervisor decision: change to another VO$_2$ device. Device R3C2 did not switch up to \SI{4}{V} (Fig.~\ref{fig:t2r3c2}).
+
+        \begin{figure}[htbp]\centering
+          \includegraphics[width=0.85\textwidth]{task_2_measurement/task_2_switch_sweep_r3c2.png}
+          \caption{Task~2, device R3C2: 0 $\to$ \SI{4}{V} $\to$ 0 sweep. There is no switching; the up and down branches coincide.}
+          \label{fig:t2r3c2}
+        \end{figure}
+  \item Further devices. All were swept 0 $\to$ \SI{4}{V} $\to$ 0 with step \SI{0.05}{V}, \SI{150}{ms}, at room temperature:\\
+        \begin{tabular}{llcccc}
+        \toprule
+        Device & File & $R$ (low $V$) & $R$ (\SI{3.9}{V}) & $I$ (\SI{4}{V}) & Switching? \\
+        \midrule
+        R3C2 & \texttt{task\_2\_switch\_sweep\_r3c2.txt} & \SI{96}{k\ohm} & \SI{89}{k\ohm} & \SI{44}{\micro A} & No \\
+        R1C3 & \texttt{task\_2\_switch\_sweep\_r1c3.txt} & \SI{100}{k\ohm} & \SI{84}{k\ohm} & \SI{47}{\micro A} & No \\
+        R1C2 & \texttt{task\_2\_switch\_sweep\_r1c2.txt} & \SI{109}{k\ohm} & \SI{83}{k\ohm} & \SI{47}{\micro A} & No \\
+        R1C1 & \texttt{task\_2\_switch\_sweep\_r1c1.txt} & \SI{90}{k\ohm} & \SI{77}{k\ohm} & \SI{50}{\micro A} & No \\
+        R5C5 & \texttt{task\_2\_switch\_sweep\_r5c5.txt} & \SI{55}{k\ohm} & LRS & \SI{1.69}{mA} & \textbf{Yes} \\
+        \bottomrule
+        \end{tabular}
+
+        All devices show $R_\mathrm{HRS}\approx\SIrange{90}{110}{k\ohm}$, consistent with Fig.~I.3.1a at room temperature.
+        $R$ drops by \SIrange{10}{15}{\percent} with increasing voltage because of self-heating, but the dissipated
+        $\approx\SI{200}{\micro W}$ at \SI{4}{V} is not enough to reach the insulator--metal transition ($\approx\SI{68}{\celsius}$).
+        The setup itself works: AI0 follows the set voltage to within \SI{1}{mV}, and the contacts are neither open nor shorted.
+        Proposed next step: pre-heat the stage with the Peltier ($\approx\SIrange{45}{55}{\celsius}$) and repeat,
+        or measure $R(T)$ (Task~3) first to confirm the transition.
+  \item \textbf{Device R5C5 switches.} It was chosen because its surface was visibly cleaner, with fewer scratches.
+        File \texttt{task\_2\_switch\_sweep\_r5c5.txt} (15:27): 0 $\to$ \SI{4}{V} $\to$ 0, step \SI{0.05}{V}, \SI{150}{ms}, 1 cycle, at room temperature.
+        \begin{itemize}
+          \item HRS: $R=\SI{55}{k\ohm}$ at \SI{0.3}{V}, falling to \SI{31}{k\ohm} just before the set because of self-heating.
+                A small irregularity in $I$ appeared at $V_\mathrm{drive}\approx\SIrange{2.1}{2.7}{V}$ (a possible precursor).
+          \item \textbf{Set:} between $V_\mathrm{drive}=\SI{3.10}{V}$ and \SI{3.15}{V}, $V_\mathrm{bias}$ jumped from \SI{2.90}{V} to \SI{0.23}{V}
+                and $I$ from \SI{0.094}{mA} to \SI{1.35}{mA}. This gives $V_\mathrm{set}\approx\SI{2.90}{V}$.
+          \item LRS: $V_\mathrm{bias}\approx\SIrange{0.23}{0.30}{V}$ stays nearly constant while $I$ follows the load line
+                $I=(V_\mathrm{drive}-\SI{0.23}{V})/R_S$, for example \SI{1.69}{mA} at \SI{3.9}{V}.
+                $R_\mathrm{LRS}=V_\mathrm{bias}/I$ ranges from $\approx\SI{140}{\ohm}$ (\SI{1.7}{mA}) to \SI{450}{\ohm} (\SI{0.67}{mA}).
+          \item \textbf{Reset:} between $V_\mathrm{drive}=\SI{1.75}{V}$ and \SI{1.70}{V}, $V_\mathrm{bias}$ went from \SI{0.30}{V} back to \SI{1.56}{V}
+                and $I$ from \SI{0.67}{mA} to \SI{0.064}{mA}. This gives $V_\mathrm{reset}\approx\SI{0.30}{V}$.
+          \item $I_\mathrm{max}=\SI{1.74}{mA}$, below the \SI{2}{mA} limit. AI0 stayed within \SI{1.1}{mV} of the set value.
+        \end{itemize}
+  \item \textbf{Repeatability} (\texttt{task\_2\_switch\_sweep\_r5c5\_3cyc.txt}, 15:34; 0 $\to$ \SI{3.5}{V} $\to$ 0, step \SI{0.02}{V}, 3 cycles):
+        every cycle switches. $V_\mathrm{set}$ (as $V_\mathrm{bias}$) was 2.80, 2.77 and \SI{2.67}{V}, and $V_\mathrm{reset}$ was 0.30, 0.25 and \SI{0.30}{V}.
+        In cycle 2 the reset came early ($V_\mathrm{drive}=\SI{2.34}{V}$). One point there was averaged across the transition and was excluded.
+        $R_\mathrm{LRS}\approx\SI{155}{\ohm}$ at \SI{1.5}{mA}. Combined with the first run:
+        $V_\mathrm{set}=\SI{2.79(9)}{V}$ and $V_\mathrm{reset}=\SI{0.29(3)}{V}$ (mean $\pm$ std of 4 loops).
+
+        The loops are shown in Figs.~\ref{fig:t2r5c5} and \ref{fig:t2r5c5cyc}.
+\end{enumerate}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.95\textwidth]{task_2_measurement/task_2_switch_sweep_r5c5.png}
+  \caption{Task~2, device R5C5: the first switching $I(V_\mathrm{bias})$ loop (0 $\to$ \SI{4}{V} $\to$ 0, step \SI{0.05}{V}).
+  The set happens at $V_\mathrm{bias}\approx\SI{2.9}{V}$ and the reset at $\approx\SI{0.3}{V}$.}
+  \label{fig:t2r5c5}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.95\textwidth]{task_2_measurement/task_2_switch_sweep_r5c5_3cyc.png}
+  \caption{Task~2, device R5C5: three consecutive cycles (0 $\to$ \SI{3.5}{V} $\to$ 0, step \SI{0.02}{V}). The switching is reproducible.}
+  \label{fig:t2r5c5cyc}
+\end{figure}
+
+\subsection*{Result}
+Device R5C5 (4 loops): $V_\mathrm{set}=\SI{2.79(9)}{V}$ and $V_\mathrm{reset}=\SI{0.29(3)}{V}$ (both measured across the device as $V_\mathrm{bias}$, mean $\pm$ std),
+$R_\mathrm{HRS}\approx\SIrange{52}{57}{k\ohm}$ (\SI{0.3}{V}), $R_\mathrm{LRS}\approx\SIrange{150}{450}{\ohm}$ (current dependent).
+The switching is reproducible. The threshold resolution is one voltage step (\SI{0.05}{V} in the first loop, \SI{0.02}{V} in the 3-cycle run).
+For comparison, the non-switching device R3C2 had $R_\mathrm{HRS}=\SI{91.3(4)}{k\ohm}$.
+
+\section{Task 3 -- R(T) of a VO$_2$ memristor}
+\textit{Second lab session, 12 November 2026.}
+
+\subsection*{Method}
+The circuit is the same as in Tasks 1--2 ($R_S=\SI{2.170(5)}{k\ohm}$). A constant drive voltage is applied on AO0, and
+$R_\mathrm{sample}=V_\mathrm{bias}/I$ is evaluated from AI0 and AI1.
+The Peltier module in the sample holder is driven by the Siglent SPD1168X (CH1, controlled over VISA/SCPI). Its voltage is
+ramped slowly up and back down, with no PID control. The temperature is read with the PT-1000 on the myDAQ DMM
+(2-wire, \SI{2}{k\ohm} range, \SI{1}{mA} excitation), using $T=(R_\mathrm{PT}-\SI{1000}{\ohm})/\SI{3.851}{\ohm\per\celsius}$.
+
+\subsection*{Program (R(T) window, opened with the ``Task 3: R(T)'' button)}
+\begin{itemize}
+  \item (a) Constant drive voltage input. (b) Peltier ramp over SCPI (\texttt{CH1:VOLTage}, \texttt{CH1:CURRent},
+        \texttt{OUTPut CH1,ON/OFF}, \texttt{MEASure:VOLTage?/CURRent? CH1}). (c) PT-1000 read via the DMM. (d) $R_\mathrm{sample}$ from AI0/AI1.
+        (e) Plot and file at every tick: $t$, $V_\mathrm{Peltier}$ set and measured, $I_\mathrm{Peltier}$, $R_\mathrm{PT}$, $T$,
+        AI0, AI1, $V_\mathrm{bias}$, $I$, $R_\mathrm{sample}$, phase. (f) All parameters editable in the window. (g) Manual output ON/OFF.
+  \item Safety: the program refuses ramps faster than \SI{0.1}{V} per \SI{15}{s}. It starts cooling automatically at $T_\mathrm{max}$.
+        On stop, error or close it sets the Peltier to \SI{0}{V} and the output OFF, and AO0 to \SI{0}{V}.
+  \item Pre-checks (5 Nov, read-only): the SPD1168X responded to \texttt{*IDN?} with the output off,
+        and the PT-1000 read \SI{1102}{\ohm}, i.e.\ $\approx\SI{26.5}{\celsius}$ at room temperature.
+  \item Connection check at the start of session 2 (12 Nov, read-only): myDAQ1 found (S/N 320EC4D), AI0/AI1 at \SI{-0.9}{mV} / \SI{-0.2}{mV} with the output idle.
+        PT-1000 read \SI{1093.0}{\ohm}, i.e.\ $T=\SI{24.1}{\celsius}$. The SPD1168X answered \texttt{*IDN?};
+        status 0x0 (output OFF), set \SI{0}{V}, current limit \SI{4}{A}, measured \SI{0}{V} / \SI{0}{A}.
+\end{itemize}
+
+\subsection*{Deviation from the manual: fast (fixed-voltage) mode}
+Because of time limits (at most about \SI{2}{min} per run), the manual's slow ramp ($\le\SI{0.1}{V}$ per \SI{15}{s}, $\approx\SI{40}{min}$ for
+0 $\to$ \SI{6}{V} $\to$ 0) was replaced by a fast mode added to the program. The Peltier is set to a fixed voltage (e.g.\ \SI{6}{V})
+for at most \SI{120}{s}, or until $T_\mathrm{max}$ (\SI{80}{\celsius}) is reached. The output is then switched OFF and passive cooling
+is recorded for \SI{120}{s}. Consequence: the PT-1000 lags behind the chip, so the transition reads too high on heating and too low on cooling,
+and the measured hysteresis is an upper limit.
+
+\textbf{Decision:} the supervisor approved a ramp of \SI{0.2}{V} per \SI{15}{s}, twice the manual's rate
+($\approx\SI{15}{min}$ for 0 $\to$ \SI{6}{V} $\to$ 0). The program's ramp limit was raised to this value; faster ramps are still refused.
+This ramp mode was used for the measurement. Fast mode remains available only as a backup.
+
+\subsection*{Steps}
+\begin{enumerate}[label=\arabic*.]
+  \item Wiring checked: Peltier red $\to$ PSU $+$, black $\to$ PSU $-$; PT-1000 (blue) $\to$ myDAQ DMM. Supervisor approval: \rule{2cm}{0.4pt}.
+  \item Device R5C5, the device that switched in Task~2.
+        \texttt{task\_3\_measurement/test.txt} (12:56, $\pm\SI{1}{V}$): $I\approx 0$, an open circuit before the needles made contact (test only).
+        Contact check \texttt{task\_3\_measurement/task3\_r5c5\_lowV.txt} (13:01; $\pm\SI{0.3}{V}$, step \SI{0.05}{V}, 25 points):
+        linear, $R=\SI{54.3(3)}{k\ohm}$ (offset \SI{-0.31}{\micro A}). This matches the Task~2 value ($\SIrange{52}{57}{k\ohm}$),
+        so the contact is good and the device is unchanged after one week.
+        PT-1000 read in the R(T) window: $T=\SI{24.4}{\celsius}$.
+  \item R(T) run (started 13:19:43): drive \SI{0.3}{V} on AO0, Peltier 0 $\to$ \SI{6}{V} $\to$ 0 in steps of \SI{0.2}{V} every \SI{15}{s},
+        current limit \SI{4}{A}, $T_\mathrm{max}=\SI{85}{\celsius}$ (not reached), one point per $\approx\SI{1.9}{s}$ (100 samples averaged), 509 points in \SI{965}{s}.
+        File \texttt{task\_3\_measurement/task\_3\_r5c5\_RT.txt}. It was saved by default as \texttt{Documents/RT\_20261112\_131931.txt} and copied into the folder.
+        Analysis: \texttt{python analysis/analyze.py rt ...}, with the plot in \texttt{task\_3\_r5c5\_RT\_analysis.png}.
+  \item Peltier: $I\approx\SI{1.84}{A}$ at \SI{6}{V} (\SI{11}{W}). Heating and cooling rates were $\pm\SI{0.08}{\celsius\per s}$.
+        $T$ peaked at \SI{63.6}{\celsius} at $t=\SI{525}{s}$, \SI{45}{s} \emph{after} the ramp had turned at \SI{6}{V} (thermal lag of the holder).
+        The heating and cooling branches were therefore split at the temperature maximum, not at the ramp turn-around.
+  \item The sample bias power is negligible: $\le\SI{2}{\micro W}$ ($V_\mathrm{bias}\le\SI{0.29}{V}$, $I\le\SI{0.13}{mA}$), so there is no self-heating.
+\end{enumerate}
+
+\begin{center}
+  \includegraphics[width=\textwidth]{task_3_measurement/task_3_r5c5_RT_analysis.png}\\
+  \small R5C5: $R(T)$ on heating (red) and cooling (blue), and $T(t)$. The dashed lines mark the transition temperatures.
+\end{center}
+
+\subsection*{Result}
+\begin{tabular}{lcccc}
+\toprule
+Branch & $R$ (insulating) & $R$ (metallic, $\approx\SI{63}{\celsius}$) & $T_\mathrm{IMT}$ (log-midpoint of jump) & steepest drop \\
+\midrule
+Heating & \SI{55.5}{k\ohm} (\SI{25}{\celsius}), \SI{12.7}{k\ohm} (\SI{57}{\celsius}) & \SI{63}{\ohm} & \SI{60.9}{\celsius} & \SI{61.7}{\celsius} \\
+Cooling & \SI{19.2}{k\ohm} (\SI{54}{\celsius}), \SI{68}{k\ohm} (\SI{31}{\celsius}) & \SI{59}{\ohm} & \SI{58.0}{\celsius} & \SI{58.3}{\celsius} \\
+\bottomrule
+\end{tabular}
+
+\begin{itemize}
+  \item Clear insulator--metal transition: $R$ drops by $\approx 2.3$ decades within $\approx\SI{5}{\celsius}$ (about 3 decades from room temperature to \SI{63}{\celsius}).
+        Thermal hysteresis $\Delta T = \SI{2.9}{\celsius}$; centre $\SI{59.4}{\celsius}$, about \SI{8.6}{\celsius} below the literature value of $\approx\SI{68}{\celsius}$.
+        Possible reasons: the PT-1000 sits beside the chip and not at the nanogap; thin-film and nanogap VO$_2$ often switch below bulk; and the faster
+        ramp ($2\times$ the manual's rate). The metallic-state resistance of \SI{60}{\ohm} also contains the needle and lead resistance.
+  \item \textbf{Anomaly:} on cooling, the insulating branch lies \emph{above} the heating branch. At equal $R$ the cooling branch is
+        \SIrange{2}{13}{\celsius} hotter, and the offset grows towards low $T$. At \SI{33}{\celsius} after cooling, $R=\SI{66}{k\ohm}$, compared with
+        $\approx\SI{44}{k\ohm}$ at the same $T$ on heating. A constant sensor lag would give a constant offset, so the device (or the needle contact)
+        likely became more resistive after passing through the metallic state. The thermal expansion of the holder may have changed the needle pressure.
+        Check: the contact check was repeated after the run (\texttt{task3\_r5c5\_lowV\_after.txt}, 13:41:42, $\pm\SI{1}{V}$, step \SI{0.05}{V}).
+        It gave $R=\SI{71.5(5)}{k\ohm}$ (fit over $\pm\SI{0.3}{V}$; \SI{71.46(10)}{k\ohm} over $\pm\SI{1}{V}$, still linear), against \SI{54.3(3)}{k\ohm} at 13:01.
+        That is \textbf{+32\,\%}. The PT-1000 read \SI{1100.0}{\ohm}, i.e.\ \SI{26.0}{\celsius}, at 13:44:24, so the check was at $\approx\SIrange{26}{27}{\celsius}$.
+        At that temperature the heating branch of the first run gave $\approx\SI{55}{k\ohm}$, so the change ($\approx$+29--32\,\%) is real and not a temperature effect.
+        This confirms that the insulating state of R5C5 changed during its first thermal cycle through the metallic state (a change in the device, or in the
+        needle contact from thermal expansion of the holder). It was not only sensor lag.
+  \item No second R(T) run, for lack of time (Tasks 4--5 still to do). The transition temperatures therefore come from a single thermal cycle,
+        and no repeatability uncertainty is available.
+\end{itemize}
+
+\section{Task 4 -- Relaxation time (preparation)}
+\begin{itemize}
+  \item Tasks 4--5 cannot be measured in parallel with Task~3. They share the needles, the chip and the BNC box, and they need the chip
+        at room temperature. Set-up was prepared during the Task~3 run instead.
+  \item Program: \texttt{C:\textbackslash Users\textbackslash Labor\textbackslash Desktop\textbackslash VO2\_relaxation\_tool\textbackslash VO2\_relaxation\_tool.exe}
+        (the full version with \texttt{\_internal}).
+  \item Order: oscilloscope to USBTMC $\to$ Scan USB devices $\to$ Init OWON $\to$ Init AWG (with \textbf{nothing} connected to the AWG outputs).
+        Connections: AWG CH2 $\to$ OSC CH2 (reference), AWG CH1 $\to$ probe station $\to$ OSC CH1; both OSC inputs with a \SI{50}{\ohm} T-piece.
+  \item Instruments (12 Nov, verified with \texttt{*IDN?}): OWON XDS3102A at \texttt{USB0::0x5345::0x1235::23300079::INSTR} (USBTMC mode on);
+        Siglent SDG1062X AWG at \texttt{USB0::0xF4EC::0x1103::SDG1XDDC801291::INSTR}.
+  \item \textbf{Pitfall:} the first ``Scan USB devices'' (13:51) ran while the SPD1168X power supply was still connected and before the AWG and OSC were visible.
+        The program identified the \emph{power supply} (\texttt{0xF4EC::0x1410}) as ``the Siglent AWG'', because both Siglent instruments share USB vendor ID 0xF4EC.
+        Init AWG was \emph{not} pressed. The power supply was disconnected for Tasks 4--5 and the scan was repeated.
+  \item Default pulse sequence of the program: pre-pulse \SI{0.4}{V} $\times$ 4 samples, programming pulse \SI{2.0}{V} $\times$ 1 sample (\SI{33}{ns}),
+        after-pulse (readout) \SI{0.25}{V} $\times$ 60 samples, \SI{30}{MSa/s} (\SI{33.3}{ns} per sample), total \SI{2.23}{\micro s}.
+  \item \textbf{Probe loss test} (both needles on the same pad of the SMD resistor; default pulse; AWG delay \SI{0}{ns}, throughput 1.0):
+        file \texttt{task\_4\_measurement/task4\_same\_pad.txt} (saved 14:25 as \texttt{task4\_first\_measurement.txt}, then renamed; the chip, device and note fields were left empty).
+        The scope sampled every \SI{10}{ns} (760 points, both ranges \SI{4}{V}).
+        \begin{itemize}
+          \item Throughput $=V_\mathrm{CH1}/V_\mathrm{CH2}$ on the plateaus: 0.990 (\SI{0.4}{V} pre-pulse) and 0.979 (\SI{0.25}{V} readout, 155 points),
+                so \textbf{0.98} ($-\SI{0.2}{dB}$), far better than the \SI{-3}{dB} limit. The \SI{33}{ns} spike is under-sampled at \SI{10}{ns} per point,
+                so its height is not used.
+          \item Consistency check: with throughput 1.0 the short circuit reads $R\approx\SI{2.1}{\ohm}$, which matches $2Z_0(1/0.98-1)\approx\SI{2}{\ohm}$.
+          \item Delay of CH1 behind CH2: \SI{7.2}{ns} from the program's cursors (\SI{125.2}{ns} vs \SI{132.4}{ns}), \SI{7.4}{ns} from the half-height crossing,
+                and \SI{6.5}{ns} from cross-correlation, so $\approx\SI{7}{ns}$.
+          \item Entered: throughput 0.98 in (17), AWG delay \SI{7}{ns} in (13), analysis delay (19) left at \SI{0}{ns} (compensated only once).
+          \item Scope zero levels (no signal): CH1 \SI{-7.7}{mV}, CH2 \SI{-6.9}{mV}. With these subtracted the throughput is still 0.98.
+        \end{itemize}
+  \item \textbf{SMD resistor through the pulse system} (needles on opposite ends; default pulse):
+        file \texttt{task\_4\_measurement/task\_4\_opposite\_pad\_pulse.txt} (14:37:52). Throughput 0.98 and virtual DUT \SI{5170}{\ohm} were applied.
+        The header shows \textbf{AWG delay \SI{0}{ns} and CH1 range \SI{4}{V}}: the new values had not been sent with SETUP AWG and SETUP OSC.
+        \begin{itemize}
+          \item Expected transmission $100/(100+5170)\times0.98\approx\SI{1.9}{\percent}$, i.e.\ $\approx\SI{5}{mV}$ on CH1 during the \SI{0.25}{V} readout.
+                At the \SI{4}{V} range CH1 is quantised in steps of \SI{1.25}{mV}, with noise std $\approx\SI{2}{mV}$.
+          \item The program's point-by-point $R(t)$ on the readout has a median of \SI{6.1}{k\ohm} and a single-point scatter of $\pm\SI{4.3}{k\ohm}$ (151 points).
+          \item Readout plateau averaged over 155 points: $R=\SI{5.42(21)}{k\ohm}$ without zero correction, and $\SI{4.55(16)}{k\ohm}$ after subtracting the zero levels
+                (CH1 \SI{-1.0}{mV}, CH2 \SI{-6.5}{mV}).
+          \item \textbf{Result:} $R_\mathrm{pulsed}\approx\SI{5.0(5)}{k\ohm}$, consistent with the DC value \SI{5.17(1)}{k\ohm} (Task~1).
+                The uncertainty is dominated by systematics, not statistics: a \SI{1}{mV} zero shift on CH1 changes $R$ by $\approx\SI{20}{\percent}$, set by the CH1 resolution
+                and range relative to the $\approx\SI{5}{mV}$ signal. Improvement: lower the CH1 range so the signal fills the screen (manual, Task~4 step~3).
+          \item \textbf{Repeat with the proper set-up:} \texttt{task\_4\_measurement/task4\_opposite\_pad\_proper\_setup.txt} (14:40:46).
+                AWG delay \SI{7}{ns}; CH1 range \SI{80}{mV} (\SI{10}{mV/div}); CH2 \SI{4}{V}; throughput 0.98; virtual DUT \SI{5170}{\ohm}. The spike peaked at \SI{35.3}{mV}, with no clipping.
+                The CH1 quantisation step was \SI{0.025}{mV} (50$\times$ finer) and the noise std \SI{0.09}{mV} (zero level \SI{-0.24}{mV}).
+                The program's point-by-point $R(t)$ on the readout had a median of \SI{5.20}{k\ohm} and a single-point scatter of \SI{2}{\percent} (was \SI{80}{\percent}).
+                Readout plateau average (155 points): \SI{5.184(8)}{k\ohm} raw, \SI{5.039(9)}{k\ohm} after zero correction (CH2 offset $\approx\SI{-6}{mV}$).
+                A throughput between 0.979 and 0.990 changes $R$ by $\pm\SI{0.03}{k\ohm}$.
+          \item \textbf{Result:} $R_\mathrm{pulsed}=\SI{5.1(1)}{k\ohm}$. The uncertainty is now set by the scope offsets and the throughput; the statistical error is $\pm\SI{0.01}{k\ohm}$.
+                This agrees with the DC value \SI{5.17(1)}{k\ohm} and the multimeter value \SI{5.20(5)}{k\ohm}. Lowering the CH1 range so that the signal fills the screen
+                improved the uncertainty from $\pm\SI{0.5}{k\ohm}$ to $\pm\SI{0.1}{k\ohm}$.
+        \end{itemize}
+  \item \textbf{Considerations before the VO$_2$ measurement:} (i) R5C5 is now \SI{71.5}{k\ohm} after the thermal cycle in Task~3. (ii) The amplitudes in the program refer to a
+        \SI{50}{\ohm} load. A device in the HRS sees $V\approx 2V_\mathrm{IN}R/(R+\SI{100}{\ohm})\approx 2V_\mathrm{IN}$, so the default \SI{2}{V} pulse puts $\approx\SI{4}{V}$ across it for \SI{33}{ns}.
+        (iii) With the default \SI{0.25}{V} readout, the device in the LRS ($\approx\SI{300}{\ohm}$) sees $\approx\SI{0.38}{V}$, just above $V_\mathrm{reset}\approx\SI{0.29}{V}$ (Task~2),
+        which can delay the relaxation (Fig.~III.4.1e). (iv) After the set, CH1 reaches $\approx\SI{60}{mV}$ on the readout, so a CH1 range of $\approx\SI{0.4}{V}$ is proposed.
+        Supervisor-approved pulse parameters: \rule{6cm}{0.4pt}.
+  \item \textbf{VO$_2$ device R5C5} (chip \texttt{VO2\_Sp\_150804\_chip4}). Shots (each saved):\\[2pt]
+        \begin{tabular}{lllll}
+        \toprule
+        File & Pulse (V $\times$ samples) & Readout (V) & Switched? & $R_\mathrm{HRS}$ / $R$ after pulse / $t_{50}$, $t_{90}$ \\
+        \midrule
+        \texttt{task4\_vo2\_r5c5\_test.txt} (14:54) & 0.25 $\times$ 1 (no spike) & 0.25 & no (contact check) & \SI{52}{k\ohm} (\SI{0.8}{V}), \SI{61}{k\ohm} (\SI{0.49}{V}) \\
+        \texttt{task4\_vo2\_r5c5\_pulse.txt} (15:01) & 4.5 $\times$ 10 (\SI{333}{ns}) & 0.25 & \textbf{no} & \SI{51}{k\ohm} before and \emph{during} the pulse; HRS after \\
+         & & & & \\
+        \bottomrule
+        \end{tabular}
+
+        Contact check (CH1 range \SI{80}{mV}; AWG delay accidentally \SI{0}{ns}, which is irrelevant for plateau averages): the CH1 signal is only \SIrange{0.15}{0.5}{mV},
+        against a CH1 zero offset of \SI{-0.25}{mV} (noise \SI{0.10}{mV}). The program's $R(t)$ does not subtract this offset and shows $\approx\SI{156}{k\ohm}$.
+        With the offset subtracted: $R=\SI{61(1)}{k\ohm}$ on the readout ($\approx\SI{0.49}{V}$ across the device) and $\approx\SI{52}{k\ohm}$ on the pre-pulse ($\approx\SI{0.8}{V}$).
+        This is consistent with the DC value of \SI{71.5}{k\ohm} at $\approx\SI{0.3}{V}$; $R$ falls with voltage, as in Task~2 (self-heating). The contact is good.
+        In the HRS this method is limited by the scope zero offset, not by noise.
+
+        Shot \SI{4.5}{V} $\times$ 10 samples (\SI{333}{ns}; AWG delay \SI{0}{ns}, analysis delay \SI{7}{ns}; CH1 range \SI{80}{mV}, CH2 range \SI{4}{V}):
+        \textbf{no switching}. CH1 stayed at $\approx 0$ after the pulse, and $R\approx\SIrange{66}{72}{k\ohm}$ at the end of the readout.
+        During the pulse CH1 rose by the same factor as the drive ($8.6/0.76=11.3$ against $4.5/0.4=11.25$), so $R\approx\SI{51}{k\ohm}$ even at $\approx\SI{8.8}{V}$ across the device.
+        This contrasts with the DC sweep (Task~2), where $R$ fell to $\approx\SI{31}{k\ohm}$ before the set at \SI{2.8}{V}; a \SI{333}{ns} pulse heats the gap much less.
+        Note: $V_\mathrm{set}=\SI{2.79(9)}{V}$ (HRS$\to$LRS) and $V_\mathrm{reset}=\SI{0.29(3)}{V}$ (LRS$\to$HRS) are DC values.
+        \textbf{Problem:} CH2 was clipped (\SI{4.3}{\percent} of the points, maximum \SI{2.56}{V} at the \SI{4}{V} range), so the CH2 range has to be increased to \SI{8}{V}.
+        Next options (supervisor): the AWG amplitude is near its 50-ohm limit ($\approx\SI{10}{Vpp}$), so try a longer pulse, or a fresh, un-heated device.
+
+        \textbf{Outcome:} the VO$_2$ part of Task~4 was stopped on the supervisor's advice (the VO$_2$ is probably degraded). No set transition, and therefore no
+        relaxation time, could be measured. Supporting observations: (i) after the Task~3 thermal cycle the HRS of R5C5 rose by $\approx\SI{30}{\percent}$
+        (\SI{54}{} $\to$ \SI{71.5}{k\ohm}); (ii) during a \SI{333}{ns}, $\approx\SI{8.8}{V}$ pulse the device stayed ohmic at $\approx\SI{51}{k\ohm}$ and showed none of the
+        heating-induced drop in $R$ seen in Task~2. Completed parts of Task~4: the probe loss test (throughput 0.98, delay \SI{7}{ns}) and the pulsed measurement
+        of the SMD resistor ($R=\SI{5.1(1)}{k\ohm}$, agreeing with the DC value \SI{5.17(1)}{k\ohm}).
+  \item Notes: \rule{8cm}{0.4pt}
+\end{itemize}
+
+\section{Task 5 -- VO$_2$ oscillator (preparation)}
+Estimate of $R_S$ from the Task~2 data (R5C5: $V_\mathrm{set}\approx\SI{2.8}{V}$ with $I\approx\SI{0.09}{mA}$ just before set;
+reset at $V_\mathrm{bias}\approx\SI{0.3}{V}$, $I\approx\SI{0.67}{mA}$). Oscillation requires
+$V_0 - I_\mathrm{set}R_S > V_\mathrm{set}$ (the device can switch on) and $(V_0-V_\mathrm{reset})/R_S < I_\mathrm{reset}$ (no stable LRS point):
+
+\begin{tabular}{lccc}
+\toprule
+$R_S$ & min.\ $V_0$ & $I_\mathrm{LRS}$ at that $V_0$ & oscillates? \\
+\midrule
+\SI{4.7}{k\ohm} & \SI{3.2}{V} & \SI{0.63}{mA} & borderline \\
+\SI{10}{k\ohm} & \SI{3.7}{V} & \SI{0.34}{mA} & yes (proposed) \\
+\SI{22}{k\ohm} & \SI{4.9}{V} & \SI{0.21}{mA} & yes \\
+\bottomrule
+\end{tabular}
+
+Proposed start (subject to supervisor approval): $R_S=\SI{10}{k\ohm}$, $C=\SI{1}{nF}$, $V_0\approx\SI{4}{V}$. These are DC estimates;
+pulsed driving may need a somewhat higher $V_0$.
+
+\subsection*{Set-up}
+\begin{itemize}
+  \item BNC box: $R_S$ between the white pins (left BNC, from AWG CH1) and the brown pins (right BNC, towards the sample); $C$ between the brown pins and the blue pins (ground).
+        Sample via the short black SMA cables, then the \SI{50}{\ohm} shunt (T-piece) on OSC CH1, so $I=V_\mathrm{CH1}/\SI{50}{\ohm}$. Reference AWG CH2 $\to$ OSC CH2 (trigger).
+  \item The program's amplitudes refer to a \SI{50}{\ohm} load. Into the high-impedance RC circuit the AWG delivers $\approx 2\times$ the entered value,
+        so an entered \SI{2.0}{V} gives $V_0\approx\SI{4}{V}$.
+  \item Expected period: charging of $C$ through $R_S$ from $V_\mathrm{reset}\approx\SI{0.3}{V}$ to $V_\mathrm{set}\approx\SI{2.8}{V}$, i.e.
+        $T\approx R_SC\ln\frac{V_0-V_\mathrm{reset}}{V_0-V_\mathrm{set}}\approx\SI{10}{\micro s}\cdot\ln\frac{3.7}{1.2}\approx\SI{11}{\micro s}$ ($f\approx\SI{90}{kHz}$).
+        Discharge through the LRS is fast ($\approx R_\mathrm{LRS}C\approx\SI{0.3}{\micro s}$).
+  \item Burst: pre-pulse $V_0$ for 100 samples at \SI{1}{MSa/s} (\SI{100}{\micro s}); pulse and after-pulse \SI{0}{V}; scope view \SI{100}{\micro s}; CH1 range \SI{0.8}{V}.
+  \item Device used: \rule{2cm}{0.4pt}. Supervisor approval of circuit and settings: \rule{2cm}{0.4pt}.
+\end{itemize}
+
+\subsection*{Measurements}
+\begin{tabular}{lllll}
+\toprule
+File & $C$ & $V_0$ (entered / at circuit) & Oscillates? & $f$ (Hz), peaks, $I_\mathrm{pp}$ \\
+\midrule
+ & & & & \\
+\bottomrule
+\end{tabular}
+
+\end{document}

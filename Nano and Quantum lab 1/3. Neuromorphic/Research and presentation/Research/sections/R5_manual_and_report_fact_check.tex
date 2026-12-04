@@ -1,0 +1,315 @@
+% R5 : fact check of the lab manual and of our report against the literature
+\chapter{Fact check: statements of the lab manual and of our report against the literature}\label{ch:R5}
+
+\begin{takeaways}
+\begin{itemize}
+\item The energy forecast of the manual (``by 2030 more than \SI{20}{\percent} of the world's energy for IT'') is not in the report it cites. Koomey et al.\ treat mainly the USA (their appendix on world estimates puts data centres at ``a little under 1\%'' of world electricity in 2018), where data centres reach about \SI{8}{\percent} of US electricity in 2030 even in the highest (EPRI) scenario. They argue against the ``explosive growth'' story~\cite{koomey2025electricity}. The figure of about \SI{20}{\percent} matches the \emph{expected} case of Andrae and Edler (2015): \SI{21}{\percent} of global \emph{electricity} for all communication technology in 2030, within a range of \SIrange{8}{51}{\percent}~\cite{andrae2015global}. The IEA gives \SI{415}{\tera\watt\hour} (\SI{1.5}{\percent}) for data centres in 2024 and about \SI{945}{\tera\watt\hour} in 2030~\cite{iea2025energy}.
+\item GPT-3 has 175 \emph{billion} parameters, not 175 million~\cite{brown2020language}. One generated token costs about $2N\approx\num{3.5e11}$ operations~\cite{kaplan2020scaling}, so ``10--20 trillion'' ($10^{13}$) is about 30--60 tokens. The gloss ``billion times billion'' would be $10^{18}$.
+\item The brain is usually quoted at about \SI{20}{\watt}, not \SI{30}{\watt}~\cite{mehonic2022brain}. Bulk \VO{} switches at \SI{340}{\kelvin} (\SI{66.9}{\celsius}), so ``around \SI{68}{\celsius}'' is fine~\cite{pouget2021basic,posa2023interplay}. The device of the cited paper switches at \SI{66.22}{\celsius} on heating and \SI{7.2}{\kelvin} lower on cooling~\cite{posa2023interplay}.
+\item The cited Pósa paper does \emph{not} say that switching is ``primarily'' self-heating. It finds that neither a purely thermal nor a purely electronic model works, and that the set power extrapolates to zero at about \SI{80}{\celsius} instead of at $T_c$~\cite{posa2023interplay}. The manual's full wording (``primarily'' self-heating, nonlinear conduction ``may also play a role'') is nevertheless compatible with our own data (Chapter~\ref{ch:S1}).
+\item Schmid et al.\ give these numbers~\cite{schmid2024picosecond}:
+  \begin{itemize}
+  \item set with \SI{20}{\pico\second}, $<\SI{1.7}{\volt}$ pulses;
+  \item incubation time down to \SI{15}{\pico\second};
+  \item about \SI{5}{\femto\joule} at ignition, of which about \SI{4}{\femto\joule} is capacitive and about \SI{1}{\femto\joule} is Joule heat;
+  \item HRS fully recovered within \SI{600}{\pico\second}.
+  \end{itemize}
+  So ``reset shorter than \SI{1}{\nano\second}'' is confirmed.
+\item The map-colouring figure is from Maher et al.\ (IBM Research Europe, Zurich, with Sevilla, Montpellier, Zurich and Eindhoven partners). The map shows South \emph{America}, solved with six oscillators in 10 cycles. The paper itself says the solution there ``can only approximate'' the minimum colouring~\cite{maher2024cmos}.
+\item The instrument and formula statements check out:
+  \begin{itemize}
+  \item $2Z_0/(2Z_0+R)$ follows from current continuity;
+  \item myDAQ: \SI{2}{\milli\ampere}, 16 bit, \SI{200}{\kilo\sample\per\second}~\cite{ni2019mydaq};
+  \item AWG: \SI{60}{\mega\hertz}, and \SI{20}{\volt}pp only into high impedance~\cite{siglent2017sdg1000x};
+  \item scope: \SI{100}{\mega\hertz}, no internal \SI{50}{\ohm}~\cite{owon2023xds3000}.
+  \end{itemize}
+  The linear PT-1000 formula is good to \SI{0.4}{\kelvin}. The DMM tolerance ($\pm$\SI{3.3}{\kelvin} as a data-sheet limit, about $\pm\SI{2}{\kelvin}$ as a standard uncertainty in the full budget of Chapter~\ref{ch:X2}) is the larger error~\cite{tisbaa275rtd,ni2019mydaq}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+The examiners wrote the manual, and the talk will be built on its introduction. Most of the introduction is right. A handful of numbers are wrong by a large factor (million versus billion) or are attributed to a source that says something else (the energy forecast). Repeating them in front of the people who will ask the questions is an avoidable risk. This chapter takes every statement of the manual and of our report that concerns the outside world, and checks it against a primary source that was actually opened. Each statement gets a verdict:
+\begin{itemize}
+\item \textbf{confirmed}: the source says the same;
+\item \textbf{imprecise}: the gist is right but a number, a scope or an emphasis differs;
+\item \textbf{wrong}: the source contradicts it;
+\item \textbf{not checked}: no open source could be opened.
+\end{itemize}
+
+Two pieces of physics run through the checks, so they are derived here.
+
+\paragraph{Transmission through a series resistor.} A resistor $R$ sits between two lines of impedance $Z_0$, and the far line is matched. An incident wave $V_i$ produces a reflected wave $V_r$ on the input side and a transmitted wave $V_t$ on the output side. The current through $R$ is the current of the transmitted wave, $I=V_t/Z_0$. Current continuity on the input side gives $(V_i-V_r)/Z_0=V_t/Z_0$, so $V_r=V_i-V_t$. The voltage jump across the resistor is $(V_i+V_r)-V_t=IR$. Substituting gives
+\begin{equation}
+2V_i-2V_t=\frac{R}{Z_0}V_t\quad\Longrightarrow\quad \frac{V_t}{V_i}=\frac{2Z_0}{2Z_0+R},\qquad R=2Z_0\left(\frac{V_i}{V_t}-1\right).
+\label{R5:eq:trans}
+\end{equation}
+This is Eq.~III.4.1 of the manual. Three consequences matter for us.
+\begin{itemize}
+\item $R$ is frequency independent, so the shape of any waveform is kept and only its amplitude changes.
+\item The voltage across the device is $V_\mathrm{dev}=IR=2V_iR/(2Z_0+R)$. For $R\gg\SI{100}{\ohm}$ this approaches $2V_i$, the open-circuit voltage of the generator. That is why our report says the device sees about twice the entered (50-ohm) amplitude.
+\item For $R=\SI{51}{\kilo\ohm}$ only $100/51100=\num{2.0e-3}$ of the wave is transmitted. The method resolves high resistances poorly, a limit the group also states for its own set-up~\cite{schmid2024picosecond}.
+\end{itemize}
+
+\paragraph{The PT-1000 characteristic.} IEC 60751 defines the platinum sensor above \SI{0}{\celsius} by the Callendar--Van Dusen equation~\cite{tisbaa275rtd}:
+\begin{equation}
+R(T)=R_0\left(1+AT+BT^2\right),\quad A=\SI{3.9083e-3}{\per\celsius},\quad B=\SI{-5.775e-7}{\per\celsius\squared},\quad R_0=\SI{1000}{\ohm}.
+\end{equation}
+The manual's $\SI{3.851}{\ohm\per\celsius}$ is not the linear coefficient, which is $AR_0=\SI{3.9083}{\ohm\per\celsius}$. It is the mean slope between 0 and \SI{100}{\celsius}: $R_0(A+100B)=\SI{3.8506}{\ohm\per\celsius}$, the familiar ``$\alpha=0.00385$''. The quadratic term at \SI{60}{\celsius} is $BR_0T^2=\SI{-2.08}{\ohm}$. The chord formula $T=(R-R_0)/3.851$ makes an error of $R_0BT(T-100)/3.851$, which is \SI{+0.35}{\kelvin} at \SI{60}{\celsius} and at most \SI{0.37}{\kelvin} (at \SI{50}{\celsius}). The formula therefore reads slightly \emph{too high}, almost uniformly.
+
+\section{Findings by source}
+
+\subsection{Energy and computing demand}
+
+\source{koomey2025electricity}{Koomey, Das and Schmidt 2025, Bipartisan Policy Center report (manual ref.~[1])}
+\begin{itemize}
+\item \textbf{What it is:} a 30-page policy report, funded by NVIDIA, on US electricity demand. It uses FERC Form 714 utility data and published forecasts.
+\item \textbf{Its conclusion:} the report finds ``no evidence'' of explosive national demand growth in recent years. It notes strong regional growth in Virginia and Georgia, and higher utility forecasts since 2023 (p.~3).
+\item \textbf{Its numbers:} even EPRI's highest projection brings data centres to ``about \SI{8}{\percent} of U.S.\ electricity use in 2030, up from about \SI{2}{\percent} in 2020''. Estimates for the world are ``around \SI{1}{\percent}'' (p.~12).
+\item \textbf{What is missing:} nowhere does it give a world share of \SI{20}{\percent} or any share of total energy.
+\item \textbf{Authors:} the manual's ``P.~Jonathan Koomey, P.~Tanya Das'' is the ``Ph.D.'' of the cover page turned into an initial (p.~2).
+\item \textbf{Trust:} a careful secondary analysis, but mainly US; its global material (Appendix C) is a survey of other people's estimates up to 2022.
+\end{itemize}
+
+\source{andrae2015global}{Andrae and Edler 2015, Challenges}
+\begin{itemize}
+\item \textbf{What they did:} a bottom-up model of the electricity used by all communication technology (consumer devices, networks, data centres and their production) for 2010--2030, in best, expected and worst scenarios.
+\item \textbf{Shares of global electricity in 2030} (Fig.~8, p.~138; our Fig.~\ref{R5:fig:andrae}): \SI{8}{\percent} (best), \SI{21}{\percent} (expected), \SI{51}{\percent} (worst).
+\item \textbf{Data centres alone:} \SIrange{3}{13}{\percent} of global electricity in 2030.
+\item \textbf{Relation to the manual:} this is the most plausible origin of ``more than \SI{20}{\percent}''. It is a share of electricity, not of energy, it covers all communication technology rather than AI, and it predates the AI boom.
+\item \textbf{Trust:} widely cited (about 1800 citations), but the worst case has not happened. The paper itself quotes the IEA's view that world demand grows from about \SI{20000}{\tera\watt\hour} to \SI{28000}{\tera\watt\hour} by 2030.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/R5/andrae2015_fig8_ct_share.png}
+\caption{The likely origin of the ``more than \SI{20}{\percent}'' of the manual. Andrae and Edler's share of communication technology in global \emph{electricity}, in three scenarios. The 2030 expected value is \SI{21}{\percent}. It covers devices, networks and data centres, not AI alone.\credit{andrae2015global}{Fig.~8}{CC BY 4.0}}
+\label{R5:fig:andrae}
+\end{figure}
+
+\source{iea2025energy}{International Energy Agency 2025, ``Energy and AI'' (executive summary)}
+\begin{itemize}
+\item In 2024 data centres used ``around \SI{1.5}{\percent} of the world's electricity consumption \ldots{} or \SI{415}{\tera\watt\hour}''.
+\item Consumption ``is set to more than double to around \SI{945}{\tera\watt\hour} by 2030''.
+\item Data centres account for ``around one-tenth of global electricity demand growth to 2030''.
+\item \textbf{Trust:} the reference forecast today. It quotes scenario ranges, not a single number.
+\end{itemize}
+
+\source{brown2020language}{Brown et al.\ 2020, arXiv (GPT-3)}
+The abstract: ``we train GPT-3, an autoregressive language model with 175 billion parameters''. \unverified{The parameter counts of the later models behind ChatGPT were not published, so ``175'' can refer only to GPT-3,} and then in billions.
+
+\source{kaplan2020scaling}{Kaplan et al.\ 2020, arXiv (scaling laws)}
+A forward pass of a transformer costs $C_\mathrm{forward}\approx2N+2n_\mathrm{layer}n_\mathrm{ctx}d_\mathrm{model}$ add-multiply operations per token (Eq.~2.2, p.~6), where $N$ is the number of non-embedding parameters. The factor 2 counts the multiply and the add. With $N=\num{1.75e11}$, one token costs about \num{3.5e11} operations, and a 100-token answer about \num{3.5e13}.
+
+\source{mehonic2022brain}{Mehonic and Kenyon 2022, Nature (perspective)}
+``The $10^{10}$ neurons and $10^{14}$ synapses contained in the typical human brain expend approximately \SI{20}{\watt} of power'' (arXiv version, p.~3). The neuron count there is low: the counted value is $8.6\times10^{10}$ (see Chapter~\ref{ch:A1}). The power figure is the standard one.
+
+\subsection{\VO{} physics and the group's own devices}
+
+\source{pouget2021basic}{Pouget 2021, Comptes Rendus Physique (critical review)}
+``Vanadium dioxide exhibits a first order metal to insulator transition (MIT) at \SI{340}{\kelvin}'' (abstract), from a rutile metal to a monoclinic insulator. Morin's 1959 letter is the usual reference for the discovery~\cite{shao2018recent,morin1959oxides}. Its full text is not open, so we do not quote the value Morin measured. The title and pages cited in our report are correct: ``Oxides Which Show a Metal-to-Insulator Transition at the Neel Temperature'', Phys.\ Rev.\ Lett.\ \textbf{3}, 34--36 (1959)~\cite{morin1959oxides}.
+
+\source{posa2023interplay}{Pósa et al.\ 2023, ACS Appl.\ Nano Mater.\ (manual ref.~[4])}
+\begin{itemize}
+\item \textbf{Sample:} \VO{} made by thermal oxidation of \SI{100}{\nano\metre} V on SiO$_2$/Si. The top \VO{} layer is \SIrange{30}{50}{\nano\metre} thick over a \ce{V2O5}-like bottom layer. The electrodes are Ti/Au, with a V-shaped tip and a nominal \SI{30}{\nano\metre} gap.
+\item \textbf{$R(T)$:} the device switches at $T_c=\SI{66.22}{\celsius}$ and returns \SI{7.2}{\kelvin} lower on cooling. The ratio between 30 and \SI{100}{\celsius} is above 600. The insulating gap is $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$.
+\item \textbf{Mechanism, set power:} the set power is linear in base temperature, but it extrapolates to zero at about \SI{80}{\celsius} rather than at $T_c$. They conclude ``either strongly temperature dependent thermal transport parameters \ldots{} or nonlinear conduction phenomena are also crucial''.
+\item \textbf{Mechanism, models:} ``neither the pure thermal model nor the pure electronic model'' fits. A combined model fits well, with a field fit giving an effective gap of \SI{99.5}{\nano\metre}.
+\item \textbf{Introduction:} it gives $T\approx\SI{68}{\celsius}$ and recalls that circuits of ``one or two'' \VO{} switches mimic most neuronal patterns.
+\item \textbf{Trust:} the examiners' own work and the reference for our device type.
+\end{itemize}
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano (manual ref.~[9])}
+\begin{itemize}
+\item \textbf{Sample:} V-shaped Au electrodes on a \SI{40}{\nano\metre} \VO{} layer inside a coplanar waveguide.
+\item \textbf{DC:} $\RHRS\approx\SI{30}{\kilo\ohm}$, LRS of \SIrange{e2}{e3}{\ohm}, set (reset) at about \SI{550}{\milli\volt} (\SI{250}{\milli\volt}).
+\item \textbf{Set:} \SI{20}{\pico\second} FWHM pulses below \SI{1.7}{\volt} switch the device, with incubation times down to \SI{15}{\pico\second}.
+\item \textbf{Energy:} the set ignites after about \SI{5}{\femto\joule}. About \SI{4}{\femto\joule} of this is capacitive charging ($CU^2/2$ with $C=\SI{2}{\femto\farad}$, $U\approx\SI{2}{\volt}$) and about \SI{1}{\femto\joule} is Joule heat.
+\item \textbf{Reset:} in a pump--probe test (\SI{1.2}{\volt}, \SI{20}{\pico\second} pulse; \SI{0.2}{\volt}, \SI{20}{\pico\second} probe) ``the initial HRS resistance \ldots{} is recovered within \SI{600}{\pico\second}'' (Fig.~\ref{R5:fig:schmid}).
+\item \textbf{Prior art:} electrical switching had reached ``$\geq\SI{300}{\pico\second}$ set and $\gg\SI{1}{\nano\second}$ reset switching times at $\geq\SI{100}{\femto\joule}$''.
+\item \textbf{Brain comparison:} they quote 5--\SI{100}{\femto\joule} per neural spike.
+\item \textbf{What is not in it:} the manual's ``microseconds after a high-amplitude pulse or at high readout'' is not a statement of this paper. In our material it is supported by the supervisor's device 2p2 (\SIrange{0.12}{1.05}{\micro\second}).
+\item \textbf{Trust:} high, and open access (CC BY).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\linewidth]{figures/R5/schmid2024_fig5_recovery.png}
+\caption{The evidence behind ``under optimised conditions the reset is shorter than \SI{1}{\nano\second}''. A \SI{20}{\pico\second} probe pulse follows the set pulse after a delay $t_\mathrm{delay}$. Panel (c): the resistance climbs from about \SI{1}{\kilo\ohm} back to the HRS (dashed line) within \SI{600}{\pico\second}. Our device 2p2 needed \SIrange{0.12}{1.05}{\micro\second}, about 200--1700 times longer.\credit{schmid2024picosecond}{Fig.~5}{CC BY 4.0}}
+\label{R5:fig:schmid}
+\end{figure}
+
+\subsection{Neurons, oscillators and their history}
+
+\source{yi2018biological}{Yi et al.\ 2018, Nat.\ Commun.\ (manual ref.~[5])}
+``Twenty three types of biological neuronal behaviors are experimentally demonstrated''. All are measured ``from a single tonic, phasic, or mixed-mode neuron circuit that consist[s] of only 2 \VO{} active memristors and 4 or 5 passive R, C elements''. The devices are nano-crossbars made at HRL. The paper estimates the brain at $1.8\times10^{14}$ spikes/J (\SI{5.6}{\femto\joule} per spike) and sets a target below \SI{0.1}{\pico\joule} per spike. The manual's statement is confirmed. The circuit also needs two DC bias sources, which the manual's figure shows.
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat.\ Commun.\ (manual ref.~[6])}
+\begin{itemize}
+\item \textbf{Authors:} first and last authors at IBM Research Europe, Zurich (Rüschlikon), with co-authors from UZH/ETH, IMSE Sevilla, LIRMM Montpellier and TU Eindhoven.
+\item \textbf{Devices:} crossbar \VO{} relaxation oscillators, each with a series resistance and a load capacitor, capacitively coupled.
+\item \textbf{Graph colouring:} four maps (3--6 oscillators). The South America graph uses 6 nodes and 4 colours and converges ``within 10 oscillation cycles''. The paper adds that the phase ordering ``can only approximate the minimum vertex coloring''.
+\item \textbf{Other problems:} Max-cut and Max-3SAT, with up to nine oscillators, binarised by sub-harmonic injection locking.
+\item \textbf{Speed:} the demonstration runs at low frequency (the waveforms in Fig.~3 have periods of a fraction of a millisecond). The paper's Table~1 gives for this work an operating frequency of about \SI{2}{\kilo\hertz}, a time to solution of about \SI{11500}{\micro\second} and \SI{180}{\micro\watt} per oscillator. The quoted \SI{13}{\micro\watt} per oscillator and $<\SI{1}{\micro\second}$ time to solution are projections for scaled devices. The single-oscillator trace of its Fig.~1d was taken at \SI{220}{\kelvin} (with $R_s=\SI{50}{\kilo\ohm}$, $C_L=\SI{11.27}{\nano\farad}$), and the paper motivates low-temperature operation in its supplement.
+\item \textbf{Relation to the manual:} its figure is this one, and ``South Africa'' in the caption should read South America (Fig.~\ref{R5:fig:maher}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/R5/maher2024_fig3_row4.png}
+\caption{The map-colouring example of the manual, from its source. From left to right: the input map (South America), the oscillator graph (six \VO{} oscillators, coupling capacitors on the edges), the measured waveforms (time in \si{\milli\second}), the phases on a polar plot settling into four groups, and the number of cycles to the stable state (10).\credit{maher2024cmos}{Fig.~3, bottom row}{CC BY 4.0}}
+\label{R5:fig:maher}
+\end{figure}
+
+\source{vonneumann1957nonlinear}{von Neumann, US Patent 2,815,488 (filed 1954, granted 1957; manual ref.~[7])}
+\begin{itemize}
+\item \textbf{Title:} ``Non-linear capacitance or inductance switching, amplifying, and memory organs'', assigned to IBM.
+\item \textbf{The circuit:} a resonant circuit with a nonlinear reactance (preferably a crystal diode) is pumped near twice its resonance frequency and oscillates at the subharmonic.
+\item \textbf{How it stores a bit:} a weak input at the subharmonic picks one of two phases $\pi$ apart, and that phase is a binary digit.
+\item \textbf{Logic:} chains of such organs with staggered pump envelopes give majority, AND, OR and parity, and so binary addition.
+\end{itemize}
+
+\source{wigington1959new}{Wigington 1959, Proc.\ IRE (manual ref.~[8])}
+\unverified{The abstract (NSA author) explains ``a new computing scheme \ldots{} proposed by von Neumann in a patent submitted in 1954'', using ``the phase of a sine-wave signal as an information-bearing medium'' with majority logic} (only the title, pages and author are confirmed by Crossref; the von Neumann scheme itself is confirmed from the patent~\cite{vonneumann1957nonlinear}). Goto's parametron of the same year works on the same principle: ferrite cores, two phases of a parametric oscillation, 4200 parametrons in the PC-1 of 1958~\cite{ethw2025parametron}. So the historical root is \emph{digital phase logic}. It is not oscillatory neural networks with continuous phases. The bridge to today is that sub-harmonic injection locking in Maher et al.\ binarises oscillator phases by exactly this mechanism~\cite{maher2024cmos}.
+
+\subsection{Memristor crossbars at scale}
+
+\source{aguirre2024hardware}{Aguirre et al.\ 2024, Nat.\ Commun.\ (review, manual ref.~[2])}
+The review lists the hardware prototypes in its Table~1. The memristor (RRAM) crossbars we could read there range from \SI{1}{\kilo\bit} to \SI{2}{\mega\bit} (e.g.\ \ce{W/Ta2O5/TaO_x/W}, MLP on MNIST, \SI{180}{\nano\metre} CMOS). It stresses that ``ADCs are commonly the largest and most power-hungry'' part, which tempers the ``single step'' picture of the manual. Ref.~[3] (Huang et al.\ 2024) was not opened (not open access).
+
+\source{ambrogio2023analog}{Ambrogio et al.\ 2023, Nature (IBM)}
+One 14-nm chip ``combines 35 million phase-change memory devices across 34 tiles''. A speech model with 45 million weights runs on more than 140 million PCM devices across five chips. This is speech recognition, not image recognition.
+
+\source{legallo202364}{Le Gallo et al.\ 2023, Nature Electronics (IBM)}
+64 analog cores of $256\times256$ PCM unit cells in \SI{14}{\nano\metre} CMOS. The chip runs ResNet and LSTM inference end to end at a maximal \SI{63.1}{TOPS}.
+
+\source{wan2022compute}{Wan et al.\ 2022, Nature (NeuRRAM)}
+``3 million RRAM devices''. It reaches \SI{99.0}{\percent} on MNIST and \SI{85.7}{\percent} on CIFAR-10 image classification, plus speech commands.
+
+\subsection{Instrument data sheets}
+
+\source{ni2019mydaq}{National Instruments, NI myDAQ Device Specifications (373061G-01, 2019)}
+\begin{itemize}
+\item \textbf{Analog input:} 2 differential channels, 16 bit, \SI{200}{\kilo\sample\per\second}, ranges $\pm\SI{10}{\volt}$ and $\pm\SI{2}{\volt}$.
+\item \textbf{Analog output:} 16 bit, \SI{200}{\kilo\sample\per\second}, $\pm\SI{10}{\volt}$, maximum output current \SI{2}{\milli\ampere}, output impedance \SI{1}{\ohm}. Supplies and outputs share a power budget of \SI{500}{\milli\watt} typical (\SI{100}{\milli\watt} minimum).
+\item \textbf{DMM:} 3.5 digits. On the \SI{2}{\kilo\ohm} range the resolution is \SI{1}{\ohm} and the accuracy is $\pm(\SI{0.8}{\percent}+\SI{3}{\ohm})$ (Table~7).
+\end{itemize}
+
+\source{siglent2017sdg1000x}{Siglent, SDG1000X Data Sheet (2017)}
+\begin{itemize}
+\item \textbf{Headline:} up to \SI{60}{\mega\hertz}, \SI{150}{\mega\sample\per\second}, 14 bit.
+\item \textbf{Amplitude:} \SI{20}{\volt}pp ``$\leq\SI{10}{\mega\hertz}$, HiZ load'', with ``Note 1: the specification will be divided by 2 when applied to a \SI{50}{\ohm} load''. Output impedance \SI{50}{\ohm}.
+\item \textbf{Arbitrary waveforms:} up to \SI{6}{\mega\hertz}, with \SI{6.7}{\nano\second} jitter.
+\item \textbf{Pulse function:} rise time down to \SI{16.8}{\nano\second} and width down to \SI{32.6}{\nano\second}. The square-wave rise time is \SI{4.2}{\nano\second}.
+\end{itemize}
+
+\source{owon2023xds3000}{OWON, XDS3000 Technical Specifications (2023)}
+\begin{itemize}
+\item \textbf{XDS3102A:} \SI{100}{\mega\hertz}, rise time $\leq\SI{3.5}{\nano\second}$, 12 bit, \SI{500}{\mega\sample\per\second} with both channels on.
+\item \textbf{Input impedance:} \SI{1}{\mega\ohm}$\pm\SI{2}{\percent}$ in parallel with \SI{15(5)}{\pico\farad}. The \SI{50}{\ohm} option exists only on other models (e.g.\ XDS3102AP, XDS3202A).
+\end{itemize}
+
+\source{tisbaa275rtd}{Texas Instruments, ``A Basic Guide to RTD Measurements'' (SBAA275A)}
+It gives the Callendar--Van Dusen equation with the IEC 60751 coefficients $A=\num{3.9083e-3}$, $B=\num{-5.775e-7}$ and $C=\num{-4.183e-12}$, the last used only below \SI{0}{\celsius}.
+
+\section{Synthesis}
+
+Table~\ref{R5:tab:check} lists every checked statement. Abbreviations: M = manual (page), R = our report (section).
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{5.75cm}>{\raggedright\arraybackslash}p{1.6cm}}
+\caption{Every statement about the outside world in the manual and the report, with its check.}\label{R5:tab:check}\\
+\toprule
+Statement & Where & Verdict & Sourced value & Source\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Where & Verdict & Sourced value & Source\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+By 2030 IT ($>$\SI{20}{\percent}) of world energy, ``based on AI'', after Koomey 2025 & M p.1, p.3 & \textcolor{nmred}{wrong source / imprecise} & Koomey: US only, data centres about \SI{8}{\percent} of US electricity in 2030 (EPRI high case), world about \SI{1}{\percent} (2020). Andrae: all communication technology \SI{21}{\percent} of world electricity in 2030 (expected; 8--\SI{51}{\percent}). IEA: data centres \SI{415}{\tera\watt\hour} (\SI{1.5}{\percent}) in 2024, about \SI{945}{\tera\watt\hour} in 2030 & \cite{koomey2025electricity,andrae2015global,iea2025energy}\\
+Reference [1] authors ``P.~Jonathan Koomey, P.~Tanya Das, Z.~Schmidt'' & M p.26 & \textcolor{nmorange}{imprecise} & ``P.'' is ``Ph.D.''; Bipartisan Policy Center report, Feb.\ 2025 & \cite{koomey2025electricity}\\
+ChatGPT has 175 million parameters & M p.2 & \textcolor{nmred}{wrong} & GPT-3: 175 billion; the models behind ChatGPT are unpublished & \cite{brown2020language}\\
+10--20 trillion (``billion times billion'') calculations per question & M p.2 & \textcolor{nmorange}{imprecise} & $2N=\num{3.5e11}$ per token, so $10^{13}$ is about 30--60 tokens; a 100--500-token answer needs \numrange{3.5e13}{1.8e14}. ``Billion times billion'' $=10^{18}$ & \cite{kaplan2020scaling}\\
+Brain uses about \SI{30}{\watt} & M p.3 & \textcolor{nmorange}{imprecise} & about \SI{20}{\watt} & \cite{mehonic2022brain}\\
+Filamentary switching by oxygen-ion motion in \ce{Ta2O5}/\ce{HfO_x} & M p.3 & \textcolor{nmgreen}{confirmed} & standard picture of valence-change memories (details in Chapters~\ref{ch:A2}, \ref{ch:D3}) & \cite{aguirre2024hardware}\\
+Crossbar gives the $N^2$ multiply-accumulates of a layer ``in a single step'' & M p.3--4 & \textcolor{nmorange}{imprecise} & Physics (Ohm, Kirchhoff) is right, but ADC/DAC periphery dominates area and power & \cite{aguirre2024hardware}\\
+``Networks of tens of millions of memristors'' do image recognition & M p.4 & \textcolor{nmorange}{imprecise} & Tens of millions only with PCM: 35~M on one chip, 140~M on five, for speech. Image tasks: about 16.8~M PCM devices on one chip (64 cores $\times256^2$ unit cells $\times4$ devices; i.e.\ 4.2~M weights), 3~M RRAM (NeuRRAM); RRAM prototypes in the review up to \SI{2}{\mega\bit} & \cite{ambrogio2023analog,legallo202364,wan2022compute,aguirre2024hardware}\\
+\VO{} IMT ``around \SI{68}{\celsius}'' & M p.4; R intro & \textcolor{nmgreen}{confirmed} & bulk \SI{340}{\kelvin} = \SI{66.9}{\celsius}; ``$\approx\SI{68}{\celsius}$'' in Pósa & \cite{pouget2021basic,posa2023interplay}\\
+Phase transition ``primarily caused by self-heating'', nonlinear conduction ``may also play a role'' & M p.4; R intro, Task 2 & \textcolor{nmorange}{imprecise} & Neither purely thermal nor purely electronic model fits; $P_\mathrm{set}$ extrapolates to \SI{80}{\celsius}, not $T_c$; Zener-type conduction in the HRS. The manual's wording is compatible with our data (Joule heating up to the set; trigger hot spot or field, undecided) & \cite{posa2023interplay}\\
+Two \VO{} memristors reproduce various biological spiking types & M p.5 & \textcolor{nmgreen}{confirmed} & 23 behaviours, 2 \VO{} + 4--5 R, C (+ bias sources) & \cite{yi2018biological}\\
+Map colouring ``by researchers of IBM Zürich'' & M p.5 & \textcolor{nmorange}{imprecise} & IBM Research Europe led, with UZH/ETH, Sevilla, Montpellier, Eindhoven & \cite{maher2024cmos}\\
+Caption: ``countries of South Africa'' & M p.6 & \textcolor{nmred}{wrong (slip)} & South America; text p.5 is right & \cite{maher2024cmos}\\
+Phases settle at four values that give the colouring & M p.6 & \textcolor{nmgreen}{confirmed} & 6 oscillators, 4 colours, 10 cycles; ``can only approximate'' the minimum colouring & \cite{maher2024cmos}\\
+von Neumann made ``fundamental contributions to the idea of oscillator networks'' & M p.6 & \textcolor{nmorange}{imprecise} & The 1954 patent is digital phase logic (subharmonic, two phases, majority); same principle as Goto's parametron; not neural & \cite{vonneumann1957nonlinear,wigington1959new,ethw2025parametron}\\
+Wigington, Proc.\ IRE 47, 516 (1959) & M p.26 & \textcolor{nmgreen}{confirmed} & ``A New Concept in Computing'', pp.~516--523, explains von Neumann's scheme & \cite{wigington1959new}\\
+myDAQ: 16 bit, $\pm2$/$\pm\SI{10}{\volt}$, 3.5-digit DMM, ranges \SI{200}{\ohm}, \SI{2}{\kilo\ohm}, \SI{20}{\kilo\ohm} & M p.9 & \textcolor{nmgreen}{confirmed} & also \SI{200}{\kilo\sample\per\second}; DMM \SI{2}{\kilo\ohm}: \SI{1}{\ohm} resolution, $\pm(\SI{0.8}{\percent}+\SI{3}{\ohm})$ & \cite{ni2019mydaq}\\
+myDAQ output limited to \SI{2}{\milli\ampere} & M p.19; R set-up & \textcolor{nmgreen}{confirmed} & \SI{2}{\milli\ampere}, \SI{1}{\ohm} output impedance; shared \SI{500}{\milli\watt} budget & \cite{ni2019mydaq}\\
+PT-1000: $R=\SI{1000}{\ohm}+\SI{3.851}{\ohm\per\celsius}\cdot T$ & M p.12; R Task 3 & \textcolor{nmorange}{imprecise (small)} & IEC 60751: $A R_0=\SI{3.9083}{\ohm\per\kelvin}$, $BR_0T^2=\SI{-2.08}{\ohm}$ at \SI{60}{\celsius}; 3.851 is the 0--\SI{100}{\celsius} chord; reads \SI{0.35}{\kelvin} high at \SI{60}{\celsius} & \cite{tisbaa275rtd}\\
+AWG: \SI{60}{\mega\hertz}, up to \SI{20}{\volt}pp, \SI{150}{\mega\sample\per\second} & M p.13 & \textcolor{nmorange}{confirmed, with a condition} & \SI{20}{\volt}pp only into HiZ and $\leq\SI{10}{\mega\hertz}$; \SI{10}{\volt}pp into \SI{50}{\ohm}; arbitrary waveforms $\leq\SI{6}{\mega\hertz}$; pulse $\geq\SI{32.6}{\nano\second}$ & \cite{siglent2017sdg1000x}\\
+OWON has no built-in \SI{50}{\ohm} termination & M p.15, p.22 & \textcolor{nmgreen}{confirmed} & \SI{1}{\mega\ohm}$\parallel$\SI{15}{\pico\farad}; \SI{100}{\mega\hertz}, $\leq\SI{3.5}{\nano\second}$, 12 bit & \cite{owon2023xds3000}\\
+Wavelength $>\SI{3}{\metre}$ for $\lessapprox\SI{30}{\mega\hertz}$ & M p.12 & \textcolor{nmgreen}{confirmed} & $c/f=\SI{10}{\metre}$ in vacuum; $>\SI{3}{\metre}$ for any velocity factor $>0.3$ & own arithmetic\\
+\SI{3}{\decibel} loss $\approx\SI{70}{\percent}$ voltage ratio & M p.24 & \textcolor{nmgreen}{confirmed} & $10^{-3/20}=0.708$ & own arithmetic\\
+$V_\mathrm{trans}/V_\mathrm{in}=2Z_0/(2Z_0+R)$, shape preserved for a resistor & M p.22 & \textcolor{nmgreen}{confirmed} & derived in Eq.~\eqref{R5:eq:trans}; caption form $100/(100+R)$ consistent & own derivation\\
+Reset ``shorter than \SI{1}{\nano\second}'' under optimised conditions & M p.22; R Task 4 & \textcolor{nmgreen}{confirmed} & HRS recovered within \SI{600}{\pico\second}; set \SI{20}{\pico\second} pulses, incubation \SI{15}{\pico\second}, about \SI{5}{\femto\joule} (\SI{1}{\femto\joule} Joule) & \cite{schmid2024picosecond}\\
+After high pulses / high readout the relaxation lasts microseconds & M p.22; R Task 4 & \textcolor{nmgrey}{not in the cited paper} & not stated in Schmid 2024 (prior art there: $\gg\SI{1}{\nano\second}$); supported by device 2p2 (\SIrange{0.12}{1.05}{\micro\second}) & \cite{schmid2024picosecond}\\
+Morin 1959 title and pages & R refs & \textcolor{nmgreen}{confirmed} & PRL \textbf{3}(1), 34--36, 1 July 1959 & \cite{morin1959oxides}\\
+Morin 1959 as the source of \SI{68}{\celsius} & R Task 3 & \textcolor{nmgrey}{not checked} & full text not open; cite Pouget for \SI{340}{\kelvin} & \cite{pouget2021basic,shao2018recent}\\
+Pósa 2023 and Schmid 2024 bibliographic data & R refs & \textcolor{nmgreen}{confirmed} & ACS Appl.\ Nano Mater.\ \textbf{6}, 9137--9147; ACS Nano \textbf{18}, 21966--21974 & \cite{posa2023interplay,schmid2024picosecond}\\
+Manual's reference curve switches at about \SI{67}{\celsius} / \SI{60}{\celsius} & R Task 3 & \textcolor{nmgreen}{confirmed} & \SI{66.22}{\celsius} heating, \SI{7.2}{\kelvin} lower (\SI{59.0}{\celsius}) cooling & \cite{posa2023interplay}\\
+``About \SI{9}{\celsius} below the literature value'' & R Task 3 & \textcolor{nmorange}{imprecise} & vs bulk \SI{66.9}{\celsius}: \SI{6.2}{\kelvin}; vs Pósa heating: \SI{5.5}{\kelvin}; cooling: \SI{0.9}{\kelvin} & \cite{pouget2021basic,posa2023interplay}\\
+Device gets about twice the entered (50-ohm) amplitude; \SI{9}{\volt} near the AWG limit & R Task 4 & \textcolor{nmgreen}{confirmed} & $V_\mathrm{dev}=2V_iR/(R+2Z_0)$; \SI{20}{\volt}pp (HiZ) $=\pm\SI{10}{\volt}$ open circuit & \cite{siglent2017sdg1000x}\\
+Throughput 0.98 is a loss of \SI{0.15}{\decibel} & R Task 4 & \textcolor{nmorange}{imprecise (arithmetic)} & $-20\log_{10}0.98=\SI{0.18}{\decibel}$; 0.15 dB needs $\eta=0.983$ & own arithmetic\\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/R5/pt1000_error_budget.png}
+\caption{Error budget of our temperature reading. Blue: the error of the manual's linear PT-1000 formula against IEC 60751, about $+\SI{0.35}{\kelvin}$ and almost constant. Grey: the \SI{1}{\ohm} digit of the DMM. Orange: the data-sheet accuracy of the myDAQ DMM on the \SI{2}{\kilo\ohm} range, $\pm\SI{3.3}{\kelvin}$ at \SI{60}{\celsius}. It is mostly a gain error, which a one-point calibration at room temperature would largely remove. Two-wire lead resistance (not shown) would add a positive offset.\owncredit{computed from the IEC 60751 coefficients in \cite{tisbaa275rtd} and Table~7 of \cite{ni2019mydaq}}}
+\label{R5:fig:pt}
+\end{figure}
+
+\subsection*{The items that matter most for the talk}
+
+\paragraph{1. The energy motivation.} The source cited for the opening slide argues the opposite of an energy emergency. Koomey et al.\ find no explosive national growth in the USA, and their worst case is \SI{8}{\percent} of US electricity for data centres~\cite{koomey2025electricity}. A defensible opening uses two numbers. Data centres use \SI{1.5}{\percent} of world electricity (\SI{415}{\tera\watt\hour}) today, and their use more than doubles to about \SI{945}{\tera\watt\hour} by 2030~\cite{iea2025energy}. Andrae and Edler's \SI{21}{\percent} (all communication technology, expected case, of electricity) can be shown as an older, much higher forecast~\cite{andrae2015global}. The underlying argument for new hardware stays intact: moving data between memory and processor costs energy, and the brain does far more with about \SI{20}{\watt}~\cite{mehonic2022brain}.
+
+\paragraph{2. ``175 million parameters''.} Say 175 billion (GPT-3)~\cite{brown2020language}. The neat way to use the number is the rule ``about two operations per parameter per generated token''~\cite{kaplan2020scaling}. A crossbar does exactly these multiply-accumulates in place.
+
+\paragraph{3. Self-heating versus field.} The cited Pósa paper concludes that both thermal and electronic effects are needed~\cite{posa2023interplay}. That fits our data. The HRS resistance at our DC set point (\SI{31}{\kilo\ohm}) corresponds to only about \SI{44}{\celsius} on our $R(T)$ curve, not to \TIMT. \emph{Our own reading:} the measured two-terminal resistance averages over a hot spot and a cooler surrounding film, so a hot spot at \TIMT{} can coexist with a modest average. Field-assisted conduction lowers the needed temperature further. Our data (one device, one stage temperature) cannot decide between the two readings, and the field term is bounded only weakly ($V_c>\SI{15}{\volt}$; Chapter~\ref{ch:S1}). Both are compatible with the paper's combined model and with the manual's ``primarily self-heating, nonlinear conduction may also play a role''.
+
+\paragraph{4. The \SI{9}{\celsius}.} Compare like with like. Against the bulk value (\SI{340}{\kelvin} = \SI{66.9}{\celsius})~\cite{pouget2021basic} our heating value is \SI{6.2}{\kelvin} lower. Against the group's own nanogap device it is \SI{5.5}{\kelvin} lower on heating, but only \SI{0.9}{\kelvin} lower on cooling~\cite{posa2023interplay}. Most of the difference is a narrower hysteresis (\SI{2.7}{\kelvin} versus \SI{7.2}{\kelvin}). In loop centres, ours (\SI{59.4}{\celsius}) lies \SIrange{5.6}{8.5}{\kelvin} below the crystal range of 65 to \SI{68}{\celsius} and about \SI{3}{\kelvin} below the group's nanogap device (66.2/\SI{59.0}{\celsius}); quote \SI{61(1)}{\celsius}/\SI{58(1)}{\celsius} for the reproducibility, with about \SI{2}{\kelvin} more on the absolute scale (Chapter~\ref{ch:S1}). The systematic errors we know of do not explain it away. The chord formula and the two-wire leads both make the indicated temperature too \emph{high}, so correcting them moves our film \TIMT{} further below \SI{68}{\celsius}. Only the DMM tolerance ($\pm\SI{3.3}{\kelvin}$ as a data-sheet limit, about $\pm\SI{2}{\kelvin}$ as a standard uncertainty in Chapter~\ref{ch:X2}; sign unknown) is large enough to matter (Fig.~\ref{R5:fig:pt}).
+
+\paragraph{5. Picosecond switching and our microseconds.} ``Reset shorter than \SI{1}{\nano\second}'' is confirmed: recovery within \SI{600}{\pico\second}, with the set at \SI{20}{\pico\second} pulses and a few femtojoules~\cite{schmid2024picosecond}. These are V-shaped, field-focused devices in a coplanar waveguide with a \SI{100}{\giga\sample\per\second} source. Our \SI{30}{\mega\sample\per\second} generator and \SI{100}{\mega\hertz} scope can only bound times from above. ``Microseconds after a large pulse or a high readout'' rests in our material on the supervisor's data, not on the cited paper.
+
+\paragraph{6. The map-colouring example.} The paper is Maher et al.\ 2024, an IBM Research Zurich-led collaboration. The map is South America, and the paper reports only an approximate minimum colouring for this graph~\cite{maher2024cmos}. Its oscillators ran at about \SI{2}{\kilo\hertz} (Table~1 of the paper), with $R_s=\SI{50}{\kilo\ohm}$ and nanofarad load capacitors. The report's design estimate of about \SI{100}{\kilo\hertz} for an R5C5 oscillator ($R_S=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$) neglects the current through the high resistance state; with it the model gives about 55 to \SI{60}{\kilo\hertz} (45 to \SI{70}{\kilo\hertz} over the measured \Vset{} drift; a prediction, nothing was measured; Chapter~\ref{ch:S1}). That is a factor of order 30 faster, because $R_S$ and $C$ are smaller; it is the same relaxation mechanism, not the same operating point.
+
+\paragraph{7. von Neumann.} His 1954 patent is a digital logic based on the two possible phases of a subharmonic oscillation~\cite{vonneumann1957nonlinear,wigington1959new}. It is the same idea as Goto's parametron~\cite{ethw2025parametron}. The modern link is precise and worth one sentence: sub-harmonic injection locking, which binarises the \VO{} oscillator phases in Ising machines, is that same mechanism~\cite{maher2024cmos}.
+
+\begin{caution}
+Two statements in this chapter rest on reading rather than on an open primary text. The Morin 1959 full text is behind a paywall, so the transition temperature is taken from Pouget's review. The Huang et al.\ 2024 review (manual ref.~[3]) was not opened. The interpretation of the \SI{31}{\kilo\ohm} at the set point (hot spot versus average) is our own reasoning.
+\end{caution}
+
+\begin{ourlab}
+\textbf{Temperature.} Our $\TIMT=\SI{60.7}{\celsius}$ (heating) and \SI{58.1}{\celsius} (cooling) were read with the linear PT-1000 formula through the myDAQ DMM. The formula error is $+\SI{0.35}{\kelvin}$ at \SI{60}{\celsius}: $R_\mathrm{true}=\SI{1232.42}{\ohm}$, and $(1232.42-1000)/3.851=\SI{60.35}{\celsius}$. The DMM accuracy on the \SI{2}{\kilo\ohm} range is $0.008\times1232+3=\SI{12.9}{\ohm}$. Divided by the local slope $R_0(A+2BT)=\SI{3.84}{\ohm\per\kelvin}$, that is $\pm\SI{3.3}{\kelvin}$~\cite{ni2019mydaq,tisbaa275rtd}. The report's $\pm\SI{1}{\celsius}$ covers definitions and resolution, not this calibration term. One extra room-temperature reading of the sensor against a reference thermometer would have reduced it to the \SI{0.26}{\kelvin} digit.
+
+\textbf{Pulses.} With $Z_0=\SI{50}{\ohm}$ lines and $R=\SI{51}{\kilo\ohm}$, the device sees $2V_iR/(R+100)\approx1.996\,V_i$. Our ``\SI{9}{\volt} across the device'' therefore needs $V_i\approx\SI{4.5}{\volt}$ entered, close to the \SI{5}{\volt} limit into \SI{50}{\ohm} (\SI{10}{\volt}pp)~\cite{siglent2017sdg1000x}. The transmitted level is only $\num{2e-3}V_i\approx\SI{9}{\milli\volt}$, which is why the zero-offset correction mattered so much.
+
+\textbf{One sentence for the talk:} ``The transition of our device lies about \SI{6}{\kelvin} below the bulk \SI{340}{\kelvin} on heating. On cooling it agrees within \SI{1}{\kelvin} with the group's own nanogap device. Our thermometer chain alone carries about $\pm\SI{2}{\kelvin}$ of calibration uncertainty (standard uncertainty; the data-sheet limit is $\pm\SI{3.3}{\kelvin}$).''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Where does the \SI{20}{\percent} energy figure come from, and do you believe it?}{The cited Koomey report gives mainly US numbers, at most \SI{8}{\percent} of US electricity for data centres in 2030~\cite{koomey2025electricity}. A figure of about \SI{20}{\percent} appears in Andrae and Edler's expected case for all communication technology as a share of \emph{electricity}~\cite{andrae2015global}. The IEA's current projection for data centres is about \SI{945}{\tera\watt\hour} in 2030, roughly double today's \SI{1.5}{\percent}~\cite{iea2025energy}. So the trend is real, but the size of the share depends strongly on the scope.}
+
+\QA{Is the switching in your devices thermal?}{The heating is: before the set our resistance follows the dissipated power (Joule heating), but whether the trigger is a local hot spot or field-assisted our data (one device, one stage temperature) cannot decide; a field term is bounded only weakly ($V_c>\SI{15}{\volt}$, Chapter~\ref{ch:S1}). In the literature: largely thermal, but not only. Pósa et al.\ show that the set power extrapolates to zero at about \SI{80}{\celsius} rather than at $T_c$, and that only a combined electro-thermal model fits~\cite{posa2023interplay}. Our set-point resistance (\SI{31}{\kilo\ohm} corresponds to about \SI{44}{\celsius} on our $R(T)$) points the same way.}
+
+\QA{Derive the transmission formula.}{Current continuity gives $(V_i-V_r)/Z_0=V_t/Z_0$. The voltage drop across the resistor gives $V_i+V_r-V_t=RV_t/Z_0$. Eliminating $V_r$ gives $V_t/V_i=2Z_0/(2Z_0+R)$, Eq.~\eqref{R5:eq:trans}. The voltage across a high-ohmic device approaches $2V_i$.}
+
+\QA{How accurate is your temperature scale?}{The linear formula is good to \SI{0.4}{\kelvin} between 20 and \SI{80}{\celsius}~\cite{tisbaa275rtd}. The DMM data sheet allows $\pm(\SI{0.8}{\percent}+\SI{3}{\ohm})$, which is $\pm\SI{3.3}{\kelvin}$ at \SI{60}{\celsius} as a limit, about $\pm\SI{2}{\kelvin}$ as a standard uncertainty (Chapter~\ref{ch:X2})~\cite{ni2019mydaq}. The reading is two-wire, so the lead resistance makes it read slightly high (about \SI{0.26}{\kelvin} per ohm of lead). The sensor sits beside the chip: the sign of that offset depends on the geometry, which we did not measure; a sensor that sees less than the chip's temperature rise would read low and make the indicated \TIMT{} too low (Chapter~\ref{ch:S1}).}
+
+\QA{How fast can these devices really switch?}{In the same group's optimised devices, set takes \SI{20}{\pico\second} pulses with incubation down to \SI{15}{\pico\second} and about \SI{1}{\femto\joule} of Joule heat. The HRS returns within \SI{600}{\pico\second}~\cite{schmid2024picosecond}. Our instruments (\SI{33}{\nano\second} samples, \SI{10}{\nano\second} points) can only give upper bounds.}
+
+\QA{What did von Neumann actually propose?}{A logic element: a nonlinear reactance pumped at $2f$ that oscillates at $f$ in one of two phases $\pi$ apart. The phase stores a bit, and majority gates are built from it~\cite{vonneumann1957nonlinear,wigington1959new}. It is the same mechanism as Goto's parametron~\cite{ethw2025parametron} and as the sub-harmonic injection locking of modern \VO{} Ising machines~\cite{maher2024cmos}.}

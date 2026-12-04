@@ -1,0 +1,351 @@
+% G3b : original analysis (simulations). Programs: Research/simulations/G3b/, driver Research/analysis/G3b/run_all.py
+\chapter{Sample programs I: coupled oscillators that synchronise, colour a map and cut a graph}\label{ch:G3b}
+
+
+\begin{takeaways}
+\begin{itemize}
+\item With the parameters of R5C5 (\RS{} = \SI{10}{\kilo\ohm}, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$,
+  $\RHRS\approx\SI{40}{\kilo\ohm}$) the oscillator period is \SI{16.5}{\micro\second} (\SI{61}{\kilo\hertz});
+  including the HRS current makes it 1.5 times the \SI{11}{\micro\second} of the report's estimate, and the
+  uncertain \RHRS{} (31--52\,k$\Omega$) spans \SIrange{52}{67}{\kilo\hertz}. The value to quote is the consolidated
+  one of this file: about \SIrange{55}{60}{\kilo\hertz} (\SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the
+  measured \Vset{} drift, a model prediction (nothing was measured; Chapter~\ref{ch:S1}).
+\item The period is very sensitive to \Vset: $\mathrm{d}\ln T/\mathrm{d}\ln\Vset = 3.3$, so our measured
+  3\,\% spread of \Vset{} (s.d.\ of four loops that fell monotonically by 8\,\%; not established noise,
+  Chapter~\ref{ch:S1}) is a 10\,\% spread in frequency, because the voltage the capacitor charges towards
+  (\SI{3.2}{\volt}, the Thevenin voltage of $V_0$, \RS{} and \RHRS) is only \SI{0.4}{\volt} above \Vset.
+\item Capacitive coupling locks two oscillators in anti-phase (10/10 random starts for $C_c/C\ge5\,\%$),
+  as in the VO$_2$ experiments~\cite{maher2024cmos,dutta2021ising}. A static 10\,\% detuning (3\,\% in \Vset)
+  needs $C_c/C\gtrsim10\,\%$. Under a 3\,\% cycle-to-cycle jitter of \Vset{} the pair stays frequency-locked
+  (no cycle slips in 23 of 24 runs) for $C_c/C\ge5\,\%$, but the anti-phase is smeared to a phase s.d.\ of
+  $65\pm20^\circ$ at 5\,\% and $35\pm7^\circ$ at 20\,\%.
+\item Resistive coupling between the device nodes did \emph{not} give in-phase locking in our model except for
+  very strong coupling ($R_c=\SI{2}{\kilo\ohm}<\RS$); for $R_c=$\,10--50\,k$\Omega$ all starts ended in anti-phase.
+  This differs from the in-phase preference that Dutta et al.\ measured~\cite{dutta2021ising}, but their pairs ran with a
+  second-harmonic injection signal and transistor loads, which our model does not have, so the two are not directly comparable.
+\item Repulsive phase oscillators on the 13-country map of South America give a valid 4-colouring in
+  $96.5\pm1.3\,\%$ of 200 starts, but only with the circular-ordering read-out of Parihar et al.~\cite{parihar2017vertex};
+  the phases themselves never form four clean clusters (median cluster width 46$^\circ$).
+\item With second-harmonic injection the oscillator Ising machine finds the exact Max-Cut of random 3-regular
+  graphs in 99.9\,\% (8 nodes) down to $61\pm7$\,\% (20 nodes) of runs; against a simulated-annealing reference
+  it falls to $6\pm2$\,\% at 64 nodes. The time to 99\,\% success grows from about $5\times10^2$ to $5\times10^4$
+  oscillation cycles: \SI{5}{\milli\second} to \SI{0.5}{\second} at \SI{100}{\kilo\hertz} (a round number; our device
+  would run at about \SIrange{55}{60}{\kilo\hertz}, so about 1.7 times longer), \SI{5}{\micro\second}
+  to \SI{0.5}{\milli\second} at \SI{100}{\mega\hertz}.
+\end{itemize}
+\end{takeaways}
+
+\begin{caution}
+Everything in this chapter is a \emph{simulation with an idealised model}, not a measurement. Level~1
+uses an idealised hysteretic switch with the parameters of our device R5C5; Level~2 uses the phase
+(Kuramoto) model of Wang and Roychowdhury~\cite{wang2019oim}. No oscillator was measured in our lab
+session (Task~5 was not done).
+\end{caution}
+
+\section{Why this matters}\label{G3b:why}
+
+A \VO{} device in series with a resistor \RS{} and with a capacitor $C$ in parallel is a relaxation oscillator:
+$C$ charges through \RS{} while the device is insulating, the device switches to the LRS at \Vset{} and
+discharges $C$ until the voltage falls to \Vreset, where it switches back. The lab manual proposes to use
+networks of such oscillators for computing: each oscillator is a node, a coupling element between two
+oscillators is an edge, and the steady-state \emph{phases} hold the answer. The manual's example is the
+colouring of a map of South America with four phases (its Fig.~I.3.4, taken from Maher et al.~\cite{maher2024cmos};
+the caption there says ``South Africa'', a typo).
+
+Near a stable limit cycle every weakly perturbed oscillator can be described by one variable, its phase
+$\varphi_i$. For weak coupling the phases obey a generalised Kuramoto equation~\cite{wang2019oim}
+\begin{equation}
+\frac{\mathrm{d}\varphi_i}{\mathrm{d}t} = -K\sum_{j} J_{ij}\sin(\varphi_i-\varphi_j) - K_s\sin(2\varphi_i) + \text{noise},
+\label{G3b:eq:oim}
+\end{equation}
+which minimises the Lyapunov function $E=-K\sum_{i\neq j}J_{ij}\cos(\varphi_i-\varphi_j)-K_s\sum_i\cos 2\varphi_i$
+(Wang and Roychowdhury, Eqs.~9--10~\cite{wang2019oim}). The term $K_s\sin 2\varphi_i$ comes from a signal at twice
+the oscillation frequency (sub-harmonic injection locking, SHIL); it forces every phase to $0$ or $\pi$, which are
+read as Ising spins $s_i=\pm1$, and then $E$ equals the Ising energy $-\sum J_{ij}s_is_j$ up to constants. A
+negative $J_{ij}$ (repulsion) favours opposite spins and is what Max-Cut needs; without the $\sin 2\varphi$ term the
+repulsion spreads the phases around the circle, and the order of the phases approximates a graph colouring~\cite{parihar2017vertex}.
+Which sign of $J$ a real coupling element produces is a property of the circuit, which is why Level~1 below
+simulates the circuit itself.
+
+\section{Level 1: two coupled circuits with the parameters of our device}\label{G3b:l1}
+
+\subsection{Model and assumptions}
+Each oscillator is a node $i$ with voltage $v_i$ across the device and $C$; the device conductance is
+$g_i=s_i/\RLRS+(1-s_i)/\RHRS$, where the state $s_i\in[0,1]$ follows a latch $m_i$ with a first-order switching time:
+\begin{gather}
+(C\,\mathbb{1}+C_c L)\,\dot{\mathbf v} = \frac{V_0-\mathbf v}{\RS} - \mathbf g\circ\mathbf v - \frac{1}{R_c}L\mathbf v,
+\label{G3b:eq:circuit}\\
+\dot s_i=\frac{m_i-s_i}{\tau_{\mathrm{sw}}},\qquad m_i:\ 0\to1 \text{ at } v_i>\Vset,\quad 1\to0 \text{ at } v_i<\Vreset,\nonumber
+\end{gather}
+with $L$ the Laplacian of the coupling graph, $C_c$ a coupling capacitor or $R_c$ a coupling resistor between the device nodes.
+Assumptions: \Vset{} = \SI{2.79}{\volt}, \Vreset{} = \SI{0.29}{\volt} (R5C5, Task~2); \RHRS{} = \SI{40}{\kilo\ohm}
+constant (measured: 52\,k$\Omega$ at low bias, 31\,k$\Omega$ just before set); \RLRS{} = \SI{0.3}{\kilo\ohm} ohmic
+(measured 0.13--0.45\,k$\Omega$; in reality the LRS clamps the voltage near 0.25\,V, which affects only the short
+discharge, but in the model the capacitor discharge drives up to $\Vset/\RLRS\approx\SI{9}{\milli\ampere}$ through the device, five times the
+largest current we applied, \SI{1.7}{\milli\ampere}); $\tau_{\mathrm{sw}}=\SI{20}{\nano\second}$, an assumed value much shorter than the period;
+an instantaneous reset (the supervisor's data on device 2p2 show a return to the HRS in 0.1--\SI{1}{\micro\second}, comparable to the
+\SI{0.8}{\micro\second} discharge, so the real discharge phase may be longer); no noise unless stated;
+no thermal coupling between devices. Integration: explicit Euler, \SI{4}{\nano\second} step (5 steps per $\tau_{\mathrm{sw}}$),
+exact exponential update of $s$; phases from the set events (timing error $\le\SI{4}{\nano\second}$, $2.5\times10^{-4}$ of a cycle).
+
+\subsection{Single oscillator: period and its sensitivity}
+With the device insulating, $C$ charges towards the Thevenin voltage $V_{\mathrm{th}}=V_0\RHRS/(\RS+\RHRS)=\SI{3.2}{\volt}$
+through $R_{\mathrm{th}}=\RS\parallel\RHRS=\SI{8}{\kilo\ohm}$; in the LRS it discharges towards \SI{0.12}{\volt}
+through \SI{0.29}{\kilo\ohm}:
+\begin{equation}
+T = R_{\mathrm{th}}C\ln\frac{V_{\mathrm{th}}-\Vreset}{V_{\mathrm{th}}-\Vset} + R'_{\mathrm{th}}C\ln\frac{\Vset-V'_{\mathrm{th}}}{\Vreset-V'_{\mathrm{th}}}
+= \SI{15.7}{\micro\second}+\SI{0.8}{\micro\second}=\SI{16.5}{\micro\second}.
+\end{equation}
+The circuit simulation gives \SI{60.5}{\kilo\hertz} (\SI{16.5}{\micro\second}); the oscillator-simulation chapter G3a gets \SI{53}{\kilo\hertz} for the same point because it takes $\RHRS\approx\SI{34}{\kilo\ohm}$ and adds a \SI{100}{\pico\farad} cable capacitance. The report's estimate
+$\RS C\ln[(V_0-\Vreset)/(V_0-\Vset)]=\SI{11.2}{\micro\second}$ neglects the HRS current, as the report itself says.
+With \RHRS{} = 31 or 52\,k$\Omega$ the period becomes 19.4 or \SI{15.0}{\micro\second}, so the honest prediction is
+$f\approx\SIrange{50}{70}{\kilo\hertz}$ (\SI{72}{\kilo\hertz} with the \SI{71.5}{\kilo\ohm} measured after the thermal cycle), within the same order of magnitude as the report's estimate but not \SI{100}{\kilo\hertz}: the consolidated prediction of this file is about \SIrange{55}{60}{\kilo\hertz} (\SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift (Chapter~\ref{ch:S1}). Because $V_{\mathrm{th}}$ is only
+\SI{0.4}{\volt} above \Vset, the charging curve is flat at the threshold and
+$\mathrm{d}\ln T/\mathrm{d}\ln\Vset = 3.3$: a 3\,\% change in \Vset{} changes the frequency by 10\,\%.
+A larger $V_0$ would reduce this sensitivity.
+
+\subsection{Coupling type decides the phase relation}
+Figure~\ref{G3b:fig:wave} shows the two locked states, Fig.~\ref{G3b:fig:type} the statistics over 10 random initial
+conditions per coupling value (classification from the last 20 of about 40 cycles). Capacitive coupling gives anti-phase only:
+10/10 runs for $C_c/C\ge5\,\%$, 8/10 at 2\,\%; at $C_c/C\le1\,\%$ most runs had not settled after 40 cycles. The coupling capacitor
+also lowers the frequency (\SI{56.9}{\kilo\hertz} at $C_c/C=10\,\%$), as Maher et al.\ note, citing earlier work of Parihar et al.~\cite{maher2024cmos}.
+Mechanism: when oscillator~1 fires, its node drops by \SI{2.5}{\volt} in \SI{1}{\micro\second}; through $C_c$ this pulls node~2 down and delays it.
+The kick is repulsive, so the two firings move apart until they are half a period apart.
+
+Resistive coupling turned out to be bistable. In-phase is always a solution, because no current flows through $R_c$ when $v_1=v_2$.
+It was the only outcome for $R_c=\SI{2}{\kilo\ohm}$, 5/10 at \SI{5}{\kilo\ohm}, and 0/10 for 10--50\,k$\Omega$, where every run ended in anti-phase.
+The resistor has two effects. During the long charging phase it equalises the two voltages, which is attractive. During the firing of one
+oscillator it drains the other node, which is repulsive like the capacitor. Only when $R_cC$ is shorter than the charging time
+(\SI{2}{\micro\second} against \SI{16}{\micro\second}) does the attraction win. This is a model result for our topology (capacitor across the
+device, 5\,\% duty cycle in the LRS). It does not reproduce the in-phase preference measured by Dutta et al.\ at $R_c=\SI{40}{\kilo\ohm}$
+in their transistor-loaded oscillators~\cite{dutta2021ising}. One clear difference: their pair measurements were made with a
+second-harmonic injection signal applied (\SI{20}{\pico\farad} injection capacitor), so each phase was already restricted to two values
+(\ang{40} or \ang{220} against the injection signal) and the coupling only chose between them~\cite{dutta2021ising}. Our free-running model has no such
+signal. Whether this, the transistor load or something else causes the difference cannot be decided here. An independent check with a
+different integrator (fourth-order Runge--Kutta, instantaneous switching instead of $\tau_{\mathrm{sw}}=\SI{20}{\nano\second}$, 8 starts per value)
+gave the same pattern: in-phase 8/8 at \SI{2}{\kilo\ohm}, 2/8 at \SI{5}{\kilo\ohm}, anti-phase 8/8 at 10, 20 and \SI{50}{\kilo\ohm}. The result
+is therefore not an artefact of the integration, but it is still a property of the idealised model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/G3b/G3b_two_osc_waveforms}
+\caption{Simulated device voltages of two identical R5C5-type oscillators. Top: capacitive coupling
+($C_c=\SI{50}{\pico\farad}$, 5\,\% of $C$) locks them half a period apart. Bottom: strong resistive coupling ($R_c=\SI{5}{\kilo\ohm}$),
+started near in-phase, keeps them in phase. Dotted lines: \Vset{} and \Vreset. \owncredit{l1\_waveforms.py}}
+\label{G3b:fig:wave}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/G3b/G3b_coupling_type}
+\caption{Final phase relation of two oscillators from 10 random starts per coupling value. Left: capacitive coupling gives only anti-phase.
+Right: resistive coupling gives in-phase only for $R_c\lesssim\SI{5}{\kilo\ohm}$ and anti-phase for weaker coupling.
+\owncredit{l1\_coupling\_type.py}}
+\label{G3b:fig:type}
+\end{figure}
+
+\subsection{Does locking survive our device-to-device and cycle-to-cycle spread?}
+Static mismatch: oscillator~2 got $\Vset(1+\delta)$, $\delta=$\,0--14\,\%, which converts to a natural detuning $\Delta f/f$ of 0--60\,\%
+through the analytic period. A pair counts as locked if, over the last 30 of about 60 cycles, $|f_1-f_2|/f<0.2\,\%$ and the phase
+s.d.\ is $<0.05$ cycles. The locking range (Fig.~\ref{G3b:fig:mm}, left), bracketed by the grid, is
+$\Delta f/f<3.3\,\%$ at $C_c/C=1\,\%$, 3.3--6.7\,\% at 2\,\%, 6.7--10\,\% at 5\,\%, 10--17\,\% at 10\,\%, and 17--24\,\% at 20\,\%. So a 3\,\% \emph{static}
+difference in \Vset{} (10\,\% detuning) locks only for $C_c/C\gtrsim10\,\%$, i.e.\ $C_c\gtrsim\SI{100}{\pico\farad}$ with $C=\SI{1}{\nano\farad}$.
+Inside the tongue the phase difference moves away from 180$^\circ$ as the detuning grows (up to about 0.75 cycles near the edge, a quarter period away from anti-phase). For colouring, that
+shift is an error.
+
+Cycle-to-cycle jitter: \Vset{} of each oscillator was redrawn at every set event with a 3\,\% relative s.d.; 8 independent runs of
+about 70 cycles per coupling value. The period of one oscillator then scatters by 8--10\,\%. A cycle slip was counted when the numbers of
+set events of the two oscillators (after the first 10 cycles) differed by more than one. Results (Fig.~\ref{G3b:fig:mm}, right; mean $\pm$ s.d.\
+over the 8 runs): at $C_c/C=2\,\%$ only 4/8 runs were slip-free and the phase s.d.\ was $82\pm17^\circ$; at 5\,\% 8/8 slip-free, $65\pm20^\circ$;
+at 10\,\% 7/8, $52\pm13^\circ$; at 20\,\% 8/8, $35\pm7^\circ$. So the frequency locking survives the jitter for $C_c/C\ge5\,\%$, but the phase
+does not stay sharp: with 4 colours 90$^\circ$ apart, an s.d.\ above about 30$^\circ$ makes a single-shot read-out unreliable, and averaging the phase
+over many cycles would be needed. A network that reads phases cycle by cycle would need $C_c/C$ of 20\,\% or more, or a device with less spread.
+Our four loops cannot tell whether the 3\,\% is random jitter or drift (\Vset{} fell monotonically from 2.90 to \SI{2.67}{\volt}, by 8\,\%; rank test
+$p=0.08$); drift would act like a slow static detuning. The group's Pt/Ti devices show an intrinsic cycle-to-cycle spread of only about 1\,\%, so most of our
+8\,\% is likely a change of the device or its temperature, not noise (Chapter~\ref{ch:S1}); the 3\,\% jitter above is an assumption, not a measured noise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/G3b/G3b_locking_mismatch}
+\caption{Left: locking of two capacitively coupled oscillators against the natural detuning set by a \Vset{} mismatch (dashed line: the
+detuning of a 3\,\% \Vset{} difference). Green dots: locked; crosses: not locked. Right: width of the anti-phase distribution with a
+3\,\% cycle-to-cycle jitter of \Vset{} (mean $\pm$ s.d.\ over 8 runs; labels: runs without a cycle slip). \owncredit{l1\_mismatch.py}}
+\label{G3b:fig:mm}
+\end{figure}
+
+\subsection{Calibration of the phase model}
+To convert phase-model time into oscillation cycles, the approach to anti-phase in the $C_c/C=5\,\%$ run was fitted with the two-oscillator
+phase model, $\mathrm{d}\delta/\mathrm{d}n=-2K\sin\delta$ ($\delta$: distance from anti-phase in rad, $n$: cycle number), i.e.\ $\ln\tan(\delta/2)$
+linear in $n$. Thirteen cycles give $K\approx0.08$\,rad per cycle (one run; the $\pm30\,\%$ we attach to it is a guess, not a measured spread). In Level~2, time is measured in units of $1/K$, so
+$\tau$ units correspond to $\tau/K\approx13\tau$ cycles. Wang and Roychowdhury quote $K\approx0.02$ for their LC oscillators with
+\SI{100}{\kilo\ohm} coupling~\cite{wang2019oim}. Maher et al.\ measured convergence within 10 cycles for colouring and 15 for Max-Cut~\cite{maher2024cmos},
+which means a stronger effective coupling than ours. Our cycle counts below are therefore conservative for their circuit.
+
+\section{Level 2: phase-model programs}\label{G3b:l2}
+All programs integrate Eq.~\eqref{G3b:eq:oim} with Euler--Maruyama ($\Delta\tau=0.05$) for many random starts at once, with fixed seeds.
+Each program uses one schedule, the same for every graph size; the code contains no per-graph tuning (when the schedules were chosen cannot be checked from the code).
+
+\subsection{Program (a): colouring the map of South America}
+Graph: 13 nodes (Argentina AR, Bolivia BO, Brazil BR, Chile CL, Colombia CO, Ecuador EC, French Guiana GF, Guyana GY, Paraguay PY,
+Peru PE, Suriname SR, Uruguay UY, Venezuela VE) and the 25 land borders AR--BO, AR--BR, AR--CL, AR--PY, AR--UY, BO--BR, BO--CL, BO--PY,
+BO--PE, BR--CO, BR--GF, BR--GY, BR--PY, BR--PE, BR--SR, BR--UY, BR--VE, CL--PE, CO--EC, CO--PE, CO--VE, EC--PE, GY--SR, GY--VE, SR--GF
+\unverified{(from general geography, not from a source)}. Backtracking gives the chromatic number $\chi=4$; AR, BO, BR, PY are mutually adjacent.
+Second graph: the manual's 6 nodes, edges 1--2, 1--3, 1--4, 1--5, 1--6, 2--3, 2--6, 3--4, 3--6, 4--6, 5--6, read from its Fig.~I.3.4b; also $\chi=4$.
+Model: $J=-A$, $K_s=0$, noise s.d.\ falling from 0.3 to 0 over 70\,\% of $\tau_{\mathrm{end}}=60$ (about 800 cycles with our $K$).
+
+Results over 200 random starts (Fig.~\ref{G3b:fig:map}):
+\begin{itemize}
+\item \textbf{Circular ordering and greedy read-out} (Parihar et al.~\cite{parihar2017vertex}): walk around the phase circle and open a new colour
+  when the next node has a neighbour in the current colour. 13-node map: 4 colours in 193 runs and 5 colours in 7, a success of $96.5\pm1.3\,\%$.
+  6-node graph: 4 colours in 200/200.
+\item \textbf{Naive cluster read-out} (split the phases at gaps $>30^\circ$): the clusters were a proper colouring in 88.5\,\% of the 13-node runs,
+  but with 5--7 clusters; exactly 4 valid clusters never occurred. The median cluster width was 46$^\circ$ (no experiment on the 13-node map
+  to compare with). Maher et al.\ note that the phase ordering ``can only approximate'' the minimum colouring~\cite{maher2024cmos}.
+\item \textbf{A failure that the read-out hides.} On the manual's 6-node graph, nodes 1 (Brazil) and 6 (Argentina) are neighbours but ended at
+  the \emph{same} phase in 200/200 runs. They share all four other neighbours; for the merged pair the relative mode grows as
+  $\dot\delta=\delta\,[2+\sum_j\cos(\varphi_1-\varphi_j)]$, which is stable when the sum is below $-2$, as it is here ($-3.0$). Pure sinusoidal repulsion
+  therefore cannot separate them, and only the greedy read-out repairs the colouring. Maher et al.'s experiment on this same South-America graph
+  (6 oscillators, the same 11 edges; the manual's figure is taken from it, its Ref.~6) separated the phases into colour groups with a cluster diameter
+  averaging 30.0$^\circ$ within 10 cycles~\cite{maher2024cmos}.
+  Real relaxation oscillators, whose pulse-like coupling has higher harmonics, therefore behave better than this first-harmonic model.
+\item \textbf{An extension that did not help:} adding $-\sin 4\varphi_i$ (a fourth-harmonic analogue of SHIL, our own choice, strength ramped to 1) to
+  force four discrete phases gave a directly valid colouring in only $22\pm3\,\%$ (13 nodes) and 1\,\% (6 nodes) of runs: the phases freeze too early.
+  Only this one schedule was tried.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/G3b/G3b_map_coloring}
+\caption{One of the 193 successful runs on the 13-country map. Left: border graph, nodes drawn at approximate country centroids and coloured from the phase order.
+Right: final phases (phase clock); nodes with the same colour lie in the same arc, but the arcs are of unequal width.
+\owncredit{l2\_coloring.py}}
+\label{G3b:fig:map}
+\end{figure}
+
+\subsection{Program (b): Max-Cut with second-harmonic injection}
+Graphs: random connected 3-regular graphs (configuration model with rejection), $N=8$--64, 8 graphs per size, 100 runs per graph.
+Model: $J=-A$, $K_s$ ramped from 0 to 1.5 over 60\,\% of $\tau_{\mathrm{end}}=40$, noise s.d.\ falling from 0.6 to 0 over 80\,\%; read-out
+$s_i=\mathrm{sign}\cos\varphi_i$. Reference: the exact optimum by enumeration of $2^{N-1}$ cuts for $N\le20$, and the best of 64 simulated-annealing
+restarts for $N\ge32$ (``best found''; for $N\le20$ the annealer matched the exact optimum in 12/12 checked graphs). Time to 99\,\% success
+$\mathrm{TTS}=t_{\mathrm{run}}\ln0.01/\ln(1-p)$, the same definition as Dutta et al.~\cite{dutta2021ising}, with $t_{\mathrm{run}}=40/K\approx530$ cycles.
+
+\begin{table}[H]
+\centering
+\caption{Max-Cut on random 3-regular graphs. $p$: success probability per run (mean $\pm$ s.e.m.\ over 8 graphs); ratio: mean cut / best cut;
+TTS: median over the graphs, a graph never solved in 100 runs ($p=0$; at $N=64$ at least one and at most three of the 8 graphs, since $p_{\min}=0$ and the median is finite) counts as infinite. Seconds assume $K=0.08$ rad/cycle (uncertain by about $\pm30\,\%$).}
+\label{G3b:tab:maxcut}
+\begin{tabular}{rllrrr}
+\toprule
+$N$ & reference & $p$ & ratio & TTS (cycles) & TTS at \SI{100}{\kilo\hertz} \\
+\midrule
+8  & exact   & $0.999$          & 1.000 & $5\times10^2$   & \SI{5}{\milli\second} \\
+12 & exact   & $0.82\pm0.06$    & 0.986 & $1.3\times10^3$ & \SI{13}{\milli\second} \\
+16 & exact   & $0.79\pm0.05$    & 0.985 & $1.3\times10^3$ & \SI{13}{\milli\second} \\
+20 & exact   & $0.61\pm0.07$    & 0.978 & $2.2\times10^3$ & \SI{22}{\milli\second} \\
+32 & SA best & $0.32\pm0.04$    & 0.974 & $6\times10^3$   & \SI{64}{\milli\second} \\
+48 & SA best & $0.21\pm0.04$    & 0.969 & $1.0\times10^4$ & \SI{0.10}{\second} \\
+64 & SA best & $0.06\pm0.02$    & 0.964 & $5\times10^4$   & \SI{0.5}{\second} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At \SI{100}{\mega\hertz} the same cycle counts take \SI{5}{\micro\second} ($N=8$) to \SI{0.5}{\milli\second} ($N=64$). Without the second harmonic
+($K_s=0$) the success at $N=16$ fell from 0.79 to 0.46: the injection does real work, as Maher et al.\ and Dutta et al.\ found experimentally~\cite{maher2024cmos,dutta2021ising}.
+The fall of $p$ with $N$ is roughly exponential, as expected for an annealer with a fixed schedule; longer schedules raise it~\cite{dutta2021ising}.
+The cut found is never far from the best: the mean approximation ratio is still 0.96 at $N=64$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/G3b/G3b_maxcut}
+\caption{Left: probability that one run finds the best cut (circles: exact optimum; squares: best of simulated annealing; cross: $N=16$ without
+second-harmonic injection). Error bars: s.e.m.\ over 8 graphs. Right: median time to 99\,\% success in oscillation cycles (left axis) and in ms for a
+\SI{100}{\kilo\hertz} oscillator (right axis). \owncredit{l2\_maxcut.py}}
+\label{G3b:fig:maxcut}
+\end{figure}
+
+\subsection{Program (c): a 25-oscillator associative memory}
+Three $5\times5$ patterns (letters T, L, X; pairwise overlaps $-0.12$, $0.04$, $0.04$, chosen nearly orthogonal) are stored with the Hebbian rule
+$J=\frac1N\sum_\mu\xi^\mu\xi^{\mu\mathsf T}$, $J_{ii}=0$ (attractive couplings), with weak SHIL ($K_s$ ramped to 0.2) and weak noise. The input is a stored
+pattern with $m$ flipped pixels, written as phases $0/\pi$ plus \SI{0.5}{\radian} phase noise. Recall means the binarised output equals the pattern or its
+inverse, since a global phase shift of $\pi$ is the same state. Baseline: a discrete Hopfield network with the same $J$. Over 200 trials per $m$
+(Fig.~\ref{G3b:fig:mem}) both recall perfectly up to 3 flips (at 4 flips the oscillators 1.000, Hopfield 0.995). At 8 flips the oscillators reach 0.80 and Hopfield 0.73; at 10 flips, 0.44 and 0.34
+(68\,\% Wilson intervals about $\pm0.03$). The advantage of the oscillators at large corruption is 1.7 and 2.1 standard errors at 8 and 10 flips (unpaired
+estimate; it has the same sign at every flip count from 6 to 10). The oscillators also get continuous input phases and a noise schedule, so this is not a
+like-for-like comparison of the two dynamics; we do not claim more.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/G3b/G3b_memory}
+\caption{Associative memory. Left: the three stored patterns, an input with 5 flipped pixels and the recalled output. Right: recall probability against the
+number of flipped pixels for the oscillator network and for a discrete Hopfield network with the same couplings (200 trials each, 68\,\% Wilson intervals).
+\owncredit{l2\_memory.py}}
+\label{G3b:fig:mem}
+\end{figure}
+
+\section{Comparison with literature}\label{G3b:lit}
+For Dutta et al.\ and Wang and Roychowdhury the open preprint versions were read; the numbers quoted are from those versions.
+\begin{table}[H]
+\centering
+\small
+\caption{Our simulations next to the VO$_2$ oscillator experiments they imitate.}
+\label{G3b:tab:lit}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}X X}
+\toprule
+ & Literature & This chapter (simulation) \\
+\midrule
+Anti-phase with $C_c$ & Out-of-phase if $C_c\gtrsim1\,\%$ of the oscillator capacitance~\cite{maher2024cmos}; out-of-phase probability rises from 0.5 to 1 with $C_c$~\cite{dutta2021ising} & 8/10 settled at 2\,\%, 10/10 at $\ge5\,\%$ within 40 cycles \\
+In-phase with $R_c$ & In-phase preferred at $R_c=\SI{40}{\kilo\ohm}$, measured with second-harmonic injection on; resistive coupling acts as ferromagnetic (positive $J$)~\cite{dutta2021ising} & Only for $R_c\le\SI{5}{\kilo\ohm}$; anti-phase at 10--50\,k$\Omega$ (disagrees) \\
+Colouring & 3--6 VO$_2$ oscillators, steady within 10 cycles; mean cluster diameter 30.0$^\circ$ on the 6-node South-America graph~\cite{maher2024cmos}; phase ordering approximates colouring~\cite{parihar2017vertex} & Same 6-node graph: two neighbours merge in 200/200 runs (sine model fails); 13-node map: 96.5\,\% valid 4-colourings via ordering, cluster width 46$^\circ$ \\
+Max-Cut & 6--9 oscillators, best cut in $>42\,\%$ of runs for 9 nodes, within 15 cycles~\cite{maher2024cmos}; 8-node M\"obius ladder: 30\,\% without and 96\,\% with $>600$ annealing cycles~\cite{dutta2021ising} & 99.9\,\% at 8 nodes and 61\,\% at 20 nodes, with 530 cycles \\
+Speed & Projected \SI{13}{\micro\watt} per oscillator and time to solution $<\SI{1}{\micro\second}$ at the nanoscale~\cite{maher2024cmos}; about 500\,MHz for small networks, falling to 87\,MHz at 100 nodes (SPICE)~\cite{dutta2021ising}; set in \SI{15}{\pico\second} and relaxation in 100s of ps in nanoscale VO$_2$~\cite{schmid2024picosecond} & 100\,kHz (a round number near our device's predicted 55--60\,kHz) and 100\,MHz (literature devices) used for the conversion \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two points matter for the talk. First, the device physics sets the clock, not the algorithm. P\'osa et al.\ showed, on nanogap devices with an electrode separation of about \SI{30}{\nano\meter}, that the switching needs both Joule heating and field effects~\cite{posa2023interplay}, and Schmid et al.\ showed that a nanoscale device can set in
+\SI{15}{\pico\second} with a few femtojoule~\cite{schmid2024picosecond}. The \SI{1}{\nano\farad} capacitor, not the \VO{} device, limits our oscillator to
+about \SI{60}{\kilo\hertz}. Second, Wang and Roychowdhury report that their oscillator Ising machine found the best-known cut in 38 of 54 G-set benchmarks
+(800--3000 nodes, in simulation) with one fixed schedule, about 2000 oscillation cycles for their LC oscillators~\cite{wang2019oim}. The phase model is not a toy, but the success depends on the
+schedule, as our $N=64$ result shows.
+
+\begin{ourlab}
+\textbf{What to say.} ``With our measured \Vset, \Vreset{} and resistances, an idealised circuit model predicts about \SI{60}{\kilo\hertz} for the
+planned Task~5 oscillator (about 55 to \SI{60}{\kilo\hertz} across the models of this file, \SIrange{45}{70}{\kilo\hertz} over our \Vset{} drift; not measured). Two such oscillators coupled by a capacitor lock in anti-phase, which is the repulsive coupling used for map colouring and
+Max-Cut. In the phase model a 13-country map is coloured with 4 colours in 96\,\% of starts, and 8-node Max-Cut problems are solved in 799 of 800 runs.''
+
+\textbf{Estimate worth showing.} Charging \SIrange{0.29}{2.79}{\volt} towards \SI{3.2}{\volt} through \SI{8}{\kilo\ohm}: $8\,\mu\mathrm{s}\times\ln(2.91/0.41)=\SI{15.7}{\micro\second}$,
+plus \SI{0.8}{\micro\second} of discharge. From the simulated waveform, $\langle v\rangle=\SI{1.88}{\volt}$, so the mean supply current is $(V_0-\langle v\rangle)/\RS=\SI{0.21}{\milli\ampere}$:
+\SI{0.85}{\milli\watt} from the supply (\SI{0.34}{\milli\watt} in the device) and \SI{14}{\nano\joule} drawn from the supply per cycle
+(about \SI{6}{\nano\joule} of it dissipated in the device; the capacitor energy $C(\Vset^2-\Vreset^2)/2$ is \SI{3.85}{\nano\joule}). That is about 60 times the
+\SI{13}{\micro\watt} per oscillator projected for nanoscale devices~\cite{maher2024cmos}.
+
+\textbf{What not to claim.}
+(i) These are not measurements: no oscillator was measured. (ii) The 100\,MHz figures are for literature devices. Our supervisor's data (device 2p2) give a relaxation of
+0.1--\SI{1}{\micro\second}, which limits such devices to the MHz range at best. The relaxation of R5C5 was not measured, and its DC heat path is slower than about
+5 to \SI{12}{\micro\second} (an inference, Chapter~\ref{ch:G2b}). (iii) In our model, resistive coupling did not give in-phase locking except at very
+strong coupling; do not state ``resistors give in-phase'' as a general rule. (iv) The colouring success relies on the read-out algorithm; the raw phases are not four
+clean clusters. (v) A 3\,\% \Vset{} spread is a 10\,\% frequency spread for this circuit: device variability, not speed, is the first obstacle for a network built
+from our chip, where only 1 of 5 devices switched.
+(vi) The model lets the \SI{1}{\nano\farad} capacitor discharge up to about \SI{9}{\milli\ampere} through the device, far above the \SI{1.7}{\milli\ampere}
+our device carried; whether R5C5 survives or behaves like this in a real Task-5 circuit is untested.
+(vii) Oscillator Ising machines are classical analogue annealers. They share the Ising formulation with quantum annealers, and Dutta et al.\ report a better
+energy efficiency than a quantum annealer for dense 100-node problems~\cite{dutta2021ising}, but no quantum effect is involved.
+\end{ourlab}
+
+\section{Likely questions}\label{G3b:qa}
+\QA{Why does capacitive coupling give anti-phase?}{When one oscillator fires, its node voltage drops by about \SI{2.5}{\volt}. The coupling capacitor transfers this step
+to the neighbour and delays its next firing, so the interaction is repulsive and the firings settle half a period apart. In the phase model this is $J<0$. Maher et al.\ choose capacitive
+coupling because it exchanges non-dissipative power between the oscillators~\cite{maher2024cmos}; it also leaves the DC operating points unchanged.}
+\QA{Would your oscillators lock with a 3\,\% spread in \Vset?}{A static 3\,\% difference is a 10\,\% frequency difference, because the capacitor charges towards a
+Thevenin voltage only \SI{0.4}{\volt} above \Vset. In the model it locks only with $C_c\gtrsim\SI{100}{\pico\farad}$ ($\gtrsim10\,\%$ of $C$). Random cycle-to-cycle jitter of the same size
+does not break the frequency locking for $C_c/C\ge5\,\%$, but it smears the anti-phase to a 35--65$^\circ$ s.d. A higher $V_0$ would reduce the sensitivity.}
+\QA{How do you read a colour or a spin from a phase?}{Measure the time of each oscillator's spike relative to a reference oscillator (phase = delay/period). For Max-Cut the
+second-harmonic signal leaves only $0$ or $\pi$, i.e.\ a spin. For colouring, sort the phases around the circle and group the nodes into colours so that no colour contains neighbours, as in
+Parihar et al.~\cite{parihar2017vertex}.}
+\QA{Is this faster than a computer?}{Not at our size: \unverified{a laptop solves a 64-node Max-Cut exactly in well under a second}. The claims are about energy per solution and the
+parallel, continuous-time dynamics at large $N$ with nanoscale oscillators. Dutta et al.\ estimate $1.3\times10^7$ solutions per second per watt for dense 100-node problems~\cite{dutta2021ising}.
+For our \SI{60}{\kilo\hertz} circuit a 64-node problem would need about \SI{0.8}{\second} ($5\times10^4$ cycles).}
+\QA{What limits the oscillation frequency?}{In our circuit, $\RS C$ = \SI{10}{\micro\second}. With $C$ reduced to parasitics, the device's own heating and cooling
+times limit it: our supervisor's data (device 2p2; R5C5 itself was not measured) show a relaxation of 0.1--\SI{1}{\micro\second}, while nanoscale devices relax in hundreds of picoseconds~\cite{schmid2024picosecond}.}
+\QA{What has this to do with quantum computing?}{Max-Cut in Ising form is the same problem class given to quantum annealers. Oscillator Ising machines solve it with
+classical phase dynamics and noise, so they are a classical benchmark for such machines. They are not a route to qubits.}

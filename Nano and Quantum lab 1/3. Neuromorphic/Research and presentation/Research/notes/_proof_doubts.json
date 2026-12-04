@@ -1,0 +1,510 @@
+[
+ {
+  "chapters": [
+   "A3",
+   "B1"
+  ],
+  "doubt": "B1 takeaways (latent heat bullet) say about 1.5 kB per VO2 entropy gain, while the Thermodynamics paragraph computes 1.8 R (=1.8 kB) from DeltaH/T and says it is compatible with Pouget's 1.5 kB; compatibility rests on the 16% error of DeltaH."
+ },
+ {
+  "chapters": [
+   "A3",
+   "B1"
+  ],
+  "doubt": "B1 Pouget source entry refers to 'Sections 6--7' of the review; this is clear only to a reader who has the paper."
+ },
+ {
+  "chapters": [
+   "A3",
+   "B1"
+  ],
+  "doubt": "A3 Table 1.1 gives thermal-neuristor integration time R_th C_th about 10 ns, while the text for del Valle says the warm-up is about 130 to 70 ns and the pulse integrates for about 0.8 microseconds; consistent with the stated definitions but worth a glance."
+ },
+ {
+  "chapters": [
+   "A3",
+   "B1"
+  ],
+  "doubt": "A3 takeaways say measured VO2 neuron energies span 'about 93 fJ and 1.3 pJ' and then up to 2.9-3 nJ; the later paragraph says the measured neurons span 'about 0.1 pJ to 3 nJ'. The 0.1 pJ is the VO2-only 100 pJ or Yi's target, so that lower bound looks inconsistent with 93 fJ."
+ },
+ {
+  "chapters": [
+   "C2",
+   "C3"
+  ],
+  "doubt": "C2 takeaways/C3: the 'ourlab' box in C2 gives f of about 50 kHz and 17 nJ, while the box text also computes 83 kHz and a simple C V0 (Vset-Vreset)=10 nJ; consistent as stated, but C3 estimates 3.9 nJ per spike (1/2 C (Vset^2-Vreset^2)) for the same circuit vs C2's 17 nJ; two different energy definitions for the same device, not reconciled."
+ },
+ {
+  "chapters": [
+   "C2",
+   "C3"
+  ],
+  "doubt": "C3 takeaways/Table 1.1: 'Yi et al. endurance 26.6 million' vs '2.66x10^7' in Synthesis and '26.6x10^6' in the findings; numerically consistent, but written three ways."
+ },
+ {
+  "chapters": [
+   "C2",
+   "C3"
+  ],
+  "doubt": "C3 Synthesis 'Where VO2 sits' says Yi report 'more than 2.66x10^7 cycles' while C2 says '>26.6 million'; same value."
+ },
+ {
+  "chapters": [
+   "C2",
+   "C3"
+  ],
+  "doubt": "C2 Yuan et al.: Yuan's 2.9 nJ described as 'factor 6 lower' than the own 17 nJ; 17/2.9 is about 5.9, so fine, but the text then says Yuan's device sets at 1.35 V with 2 nF, so energy per spike is not comparable."
+ },
+ {
+  "chapters": [
+   "C2",
+   "C3"
+  ],
+  "doubt": "C3 Energy paragraph says the spread covers 'seven decades'; the plotted figure spans roughly fJ-scale lines to 1e-8 J (about 6 decades)."
+ },
+ {
+  "chapters": [
+   "B7",
+   "B8"
+  ],
+  "doubt": "B7 takeaways/Table 1.2: VO2 IMT given as about 340 K (67 C), while our R5C5 film is 60.7 C and the figure caption says 'single rectangular-type jump at ~330 K'; consistent enough but the reader may notice the three values."
+ },
+ {
+  "chapters": [
+   "B7",
+   "B8"
+  ],
+  "doubt": "B8 takeaways: 'Both are four to ten times below the 550 K/mW' of the 30 nm devices: 550/135 is about 4 and 550/60 is about 9, which is fine, but Fig. 1.3 caption gives r about 0.3-1.7 um for 144 K/mW while the takeaways say hot core radius 0.3-1.2 um; Table 1.4 gives 0.32-1.11 um."
+ },
+ {
+  "chapters": [
+   "B7",
+   "B8"
+  ],
+  "doubt": "B8 Section 'Which thermal resistance': text says 'Five chapters of this file give five values ... from 53 to 184', but the table lists nine rows (some repeated per chapter); count is loose."
+ },
+ {
+  "chapters": [
+   "B7",
+   "B8"
+  ],
+  "doubt": "B8 box item 4 says the 'mean rise after 333 ns is 96(1-e^-0.17) about 15 K' which assumes tau = 2 us; it is consistent but the 40 percent drop in R (0.034 x 15 = 0.51 in ln R) is closer to 40 percent only roughly."
+ },
+ {
+  "chapters": [
+   "C4",
+   "C5"
+  ],
+  "doubt": "C4 ourlab 'Why our drift matters': t_charge going from 18.2 to 13.6 microseconds is called a 30% frequency change; the ratio is about 25% (about 34% if taken the other way). Same 30% appears in the talk sentence and the last Likely question."
+ },
+ {
+  "chapters": [
+   "C4",
+   "C5"
+  ],
+  "doubt": "C4 Fig 1.1 caption gives the period as about 0.58 ms while C5 Fig 1.2 caption gives about 0.6 ms for the same trace (consistent when rounded)."
+ },
+ {
+  "chapters": [
+   "C4",
+   "C5"
+  ],
+  "doubt": "C4 Maher entry says 'success up to 75%, stable within 23 cycles' while the takeaways and C5 takeaways say 'settling within 25 cycles'; likely different measures (Max-cut vs 3SAT), not reconciled in the text."
+ },
+ {
+  "chapters": [
+   "C4"
+  ],
+  "doubt": "(layout/left) Fig 1.1 image has its panel labels (a),(b) cropped at the top of the source image; figure not replaced"
+ },
+ {
+  "chapters": [
+   "A1",
+   "A2"
+  ],
+  "doubt": "A1 ourlab and Table 1.1: the SI-based 25x ratio to a 4 pJ action potential is quoted next to 0.1 nJ (0.1 nJ/4 pJ = 25 but the range 0.14-0.18 nJ gives about 35-45); the earlier 10^4 ratio to 5.6 fJ is 2.5-3x10^4 for the range."
+ },
+ {
+  "chapters": [
+   "A1",
+   "A2"
+  ],
+  "doubt": "A1 takeaways/Section 1.1: the digital-simulation factor is given as about 4x10^5, correct, but Section 1.2.4 notes Mehonic's 10^10 neurons vs 8.6x10^10, so the 7.9 MW comparison network size is only 'about the same size'."
+ },
+ {
+  "chapters": [
+   "A1",
+   "A2"
+  ],
+  "doubt": "A2 takeaways say the loop collapses above 'roughly 1 MHz' while the ourlab block computes 1.3 MHz (consistent as rounding, but Q&A also says 1 MHz)."
+ },
+ {
+  "chapters": [
+   "A1",
+   "A2"
+  ],
+  "doubt": "A2 Kumar 2022 lists the periodic action potential as second order vs Kumar 2020 third order: already flagged by the author as a tension in the chapter."
+ },
+ {
+  "chapters": [
+   "B4",
+   "B5"
+  ],
+  "doubt": "B4 takeaways and Fig. 1.4 caption: P_th is given as 0.27 mW in some places and 0.274 mW in others, and the R5C5 power is 1.49 mW in the main text but the caption of the early-version Fig. 1.4 says 1.6 mW and a ratio of 6.3 (the caption says it is an early version)"
+ },
+ {
+  "chapters": [
+   "B4",
+   "B5"
+  ],
+  "doubt": "B4 Fig. 1.4 caption: the rise 0.13 x 32 K is about 4 K, but 32 K does not obviously match the other numbers in the chapter; the 32 K figure was not checked"
+ },
+ {
+  "chapters": [
+   "B4",
+   "B5"
+  ],
+  "doubt": "B4 ourlab: the text says tau_th = t_d/0.94 gives 37 ns for the 35 ns flat-top delay, which works out to 37 ns, but the same box also gives 83 ns for 78 ns; elsewhere (Sect. 1.3.1) the 2p2 pair is said to need tau_th of about 1.05 microseconds with the DC threshold, so the 'tens of ns' reading depends on taking 2.3 mW as threshold"
+ },
+ {
+  "chapters": [
+   "B4",
+   "B5"
+  ],
+  "doubt": "B5 ourlab (1): the 4.8 V estimate uses 0.27 mW x 85 kOhm; the text also says the power received at 4 V was 'about 0.20 mW', which was not checked against the other numbers"
+ },
+ {
+  "chapters": [
+   "B4",
+   "B5"
+  ],
+  "doubt": "B5 Likely questions: our CV is given as 3.2%, while the figure panel title says -8% over four loops with CV 3.2% and the ourlab box gives a step of -2.6% per loop; these are different measures but may confuse a reader"
+ },
+ {
+  "chapters": [
+   "B4",
+   "B5"
+  ],
+  "doubt": "B5 takeaways and Section 1.1: the group's films are called 30-50 nm VO2 on 180 nm V2O5, while the Schmid 2026 source entry says 40 nm; consistent, but the Maher 2024 entry says a 10 nm HfO2 interlayer with thin SiO2 '(<= 10 nm)', which is hard to parse"
+ },
+ {
+  "chapters": [
+   "D1",
+   "D2"
+  ],
+  "doubt": "D2 takeaway 1 and Table 1.1: Khwa 2022 row printed as 20.5--718 TOPS/W and Xue 417.96, chapter itself flags these as contradicting the cited titles (already stated in text, not a new error)."
+ },
+ {
+  "chapters": [
+   "D1",
+   "D2"
+  ],
+  "doubt": "D2 Table 1.1: 'Khwa 2022' is listed as PCM 40 nm while the chapter elsewhere calls it a '40 nm PCM macro'; consistent but not checked against source."
+ },
+ {
+  "chapters": [
+   "D1",
+   "D2"
+  ],
+  "doubt": "D1 takeaway says ADC 13 bit for 5-bit weights at N=256 with binary inputs: log2(1*31*256)=12.95 -> 13, consistent."
+ },
+ {
+  "chapters": [
+   "D1",
+   "D2"
+  ],
+  "doubt": "D2 Our-lab section says 'Hung's macro 64 fJ at 8 bit' while the table gives 5.1 fJ only for the best end of range; consistent (1/15.6)."
+ },
+ {
+  "chapters": [
+   "E3",
+   "E4"
+  ],
+  "doubt": "E3 takeaways and table: 'Our device R5C5 set at 2.79(9) V' versus mean mu=2.785 V in the ourlab box (rounding, fine); the Figure 1.1 caption says '+-0.09 V from four loops' while the text calls 0.091 V the standard deviation (not a +- range)"
+ },
+ {
+  "chapters": [
+   "E3",
+   "E4"
+  ],
+  "doubt": "E3 Parihar paragraph: the text says the box is about +-0.05 V, whiskers +-0.18 V, outliers up to 0.25 V, taken from a figure read by eye; the table uses IQR for the c2c spread but the lab row uses a standard deviation, so the two columns are not like for like"
+ },
+ {
+  "chapters": [
+   "E3",
+   "E4"
+  ],
+  "doubt": "E3 Likely-questions text: 'Thermal noise near the bifurcation point' is not argued in the chapter body"
+ },
+ {
+  "chapters": [
+   "E3",
+   "E4"
+  ],
+  "doubt": "E4 Synthesis (iii) cites only Tanaka for 'variability is tolerated', which is a weak support"
+ },
+ {
+  "chapters": [
+   "E3",
+   "E4"
+  ],
+  "doubt": "E4 Table: Ta2O5 row is called 'non-volatile' in the table while the Molnar takeaway says 'volatile memristor reservoirs'; also 'Molnar 2025/26' versus 'preprint (August 2026)' dating"
+ },
+ {
+  "chapters": [
+   "E5",
+   "F1"
+  ],
+  "doubt": "E5 ourlab and takeaways: '\\SI{0.09}{}' (current rise from 0.09 to about 0.7 mA) has no unit on the first number; fine as written but check the 0.09 value vs 0.7 mA."
+ },
+ {
+  "chapters": [
+   "E5",
+   "F1"
+  ],
+  "doubt": "E5 ourlab: bulk T_IMT quoted as 68 C (341 K) while F1 takeaways give our T_IMT ~334 K and Park/Liu use 67 C; these are different sources, not a contradiction."
+ },
+ {
+  "chapters": [
+   "E5",
+   "F1"
+  ],
+  "doubt": "F1 Spagnolo section: the text itself flags that Eq. (8) gives purity 0.96, not the quoted 0.67 (already marked unverified)."
+ },
+ {
+  "chapters": [
+   "E5",
+   "F1"
+  ],
+  "doubt": "E5 Hillman: 'f_c ~ 40 THz' from C_off ~4 fF and R_on ~1 ohm gives 1/(2 pi 4e-15) = 40 THz, consistent; but then our-lab estimate C_off ~0.07 fF for R_on 60 ohm is also consistent."
+ },
+ {
+  "chapters": [
+   "E5"
+  ],
+  "doubt": "(layout/left) bibliography entry [15] shows raw 'Si-VO_2' (comes from the .bib file, not the chapter)"
+ },
+ {
+  "chapters": [
+   "D5",
+   "E1"
+  ],
+  "doubt": "D5 takeaways and the Synthesis paragraph give the complete VO2 neuron range as 0.1 pJ to a few nJ (0.1--3000 pJ), while the Synthesis intro line says 'cost 0.1--3000 pJ' and the figure caption says 0.1 pJ--4 nJ (includes our own); consistent only if ours is excluded."
+ },
+ {
+  "chapters": [
+   "D5",
+   "E1"
+  ],
+  "doubt": "D5 Synthesis point (1) says SOP energy 'stayed at 1--30 pJ for ten years', but the table lists SpiNNaker at 11.3 nJ and DYNAP-SE at 134 fJ; read as 'good CMOS chips' only."
+ },
+ {
+  "chapters": [
+   "D5",
+   "E1"
+  ],
+  "doubt": "D5 ourlab: the figure-caption number 3.85 nJ for our oscillator vs 3.9 nJ in text and 'at least 4 nJ' in the takeaways (rounding, possibly inconsistent)."
+ },
+ {
+  "chapters": [
+   "D5",
+   "E1"
+  ],
+  "doubt": "E1 takeaway 1 says phases appeared 'within 25 cycles' while the Maher paragraph gives 10, 13--15 cycles per task and the Synthesis says 10--25 (different task maxima; probably consistent)."
+ },
+ {
+  "chapters": [
+   "D5",
+   "E1"
+  ],
+  "doubt": "E1 ourlab: f range stated as 50--69 kHz in the text and takeaways but 52--68 kHz in the figure 1.4 caption for the sweep over R_HRS only; the two cover different sweeps, not a clear contradiction."
+ },
+ {
+  "chapters": [
+   "D5",
+   "E1"
+  ],
+  "doubt": "E1 Max-Cut: 'time to solution 11500 us at about 2 kHz' and '9 nodes accuracy <=0.75' versus 'over 62 percent / over 42 percent' ground-state hits; not reconciled in the text."
+ },
+ {
+  "chapters": [
+   "E1"
+  ],
+  "doubt": "(layout/left) Sec. 1.3 reference for the label E1:sec:lab points to the Synthesis section"
+ },
+ {
+  "chapters": [
+   "F2",
+   "F3"
+  ],
+  "doubt": "F3, first takeaway bullet on Maher: the text says the network 'settled within 25 oscillation cycles', but the Maher source paragraph gives 10 (colouring), 15 (Max-cut) and 23 (Max-3SAT) cycles. 25 appears again in 'Our lab' as a quotation ('stable within 25 cycles'). Which number is right needs checking against the paper."
+ },
+ {
+  "chapters": [
+   "F2",
+   "F3"
+  ],
+  "doubt": "F3, Maher source paragraph: 'ground state in over 62% of runs for the densest graph' and 'over 42% for the 9-node graph' while the takeaways say 'up to 75% (Max-3SAT, 6 nodes)'. The 6-node detail does not appear in the source paragraph, which says only 'up to 75% success'."
+ },
+ {
+  "chapters": [
+   "F2",
+   "F3"
+  ],
+  "doubt": "F2, Mouny 2023 paragraph: 'simulated biasing of a double quantum dot giving 120 s stability diagrams'. A time in seconds looks odd for a stability diagram, so this may be a mistranscribed figure or unit."
+ },
+ {
+  "chapters": [
+   "F2",
+   "F3"
+  ],
+  "doubt": "F2, takeaways and Synthesis: the brain is quoted at about 1e-14 J per spike in some places, 10 fJ (Toomey) and 5.6 fJ (Yi) in others. The chapter flags this itself in Open debates, so this is only a reminder."
+ },
+ {
+  "chapters": [
+   "F2",
+   "F3"
+  ],
+  "doubt": "F2, Our-lab section: 'nine to fourteen times our dc set power' works out (2.4/0.27 is about 9, 3.7/0.27 is about 14), but 'Rth about 0.9e5 K/W' is based on a filament at 45-50 degC that the text attributes to 'open point 3', which is not in this chapter."
+ },
+ {
+  "chapters": [
+   "F2",
+   "F3"
+  ],
+  "doubt": "F3, takeaways: the D-Wave site is said to need 15 kW of cooling capacity while Cilasun et al. list 15 kW as the power of the cryogenic cooling. The chapter flags this itself; no action needed."
+ },
+ {
+  "chapters": [
+   "D3",
+   "D4"
+  ],
+  "doubt": "D3 takeaways: 'cells of the examiners' circle' wording is odd but not changed"
+ },
+ {
+  "chapters": [
+   "D3",
+   "D4"
+  ],
+  "doubt": "D3 Table 1.1: VCM row 'RHRS/RLRS approx 5-15' for Csontos is not stated elsewhere in the text (HRS 10-30 kOhm over LRS 2 kOhm gives 5-15, consistent)"
+ },
+ {
+  "chapters": [
+   "D3",
+   "D4"
+  ],
+  "doubt": "D4 takeaways say 4e2 to 4e5 faster; ourlab text gives 3e3 vs TiOx/TaOy at 0.12 us (and 400 at 1.05 us), so the 4e2 lower bound relies on the 1.05 us value while 4e5 uses 0.12 us; the 'one sentence for the talk' says 'a thousand to a hundred thousand times'"
+ },
+ {
+  "chapters": [
+   "D3",
+   "D4"
+  ],
+  "doubt": "D4 Fig 1.5 caption says VO2 relaxation 't50 at low and 2.0 V readout' but table/text give 0.12-1.05 us; consistent, only noting"
+ },
+ {
+  "chapters": [
+   "G3a",
+   "G3b"
+  ],
+  "doubt": "G3b ourlab 'Estimate worth showing': 0.85 mW from the supply and 0.34 mW in the device, 14 nJ per cycle: 0.85 mW x 16.5 us = 14 nJ is consistent, but 'about 60 times 13 uW' gives 65, fine; no change needed (checked only roughly)."
+ },
+ {
+  "chapters": [
+   "G3a",
+   "G3b"
+  ],
+  "doubt": "G3b takeaways say period 1.5 times the 11 us estimate (16.5/11.2 = 1.47) while G3a gives about 19 us / 53 kHz for the same R5C5 point (R_HRS 34 kOhm, C_p included) against G3b's 16.5 us / 61 kHz (R_HRS 40 kOhm, no cable capacitance): different assumptions, but the two chapters give different headline frequencies (53 vs 61 kHz)."
+ },
+ {
+  "chapters": [
+   "G3a",
+   "G3b"
+  ],
+  "doubt": "G3a Step 4 and Fig. 1.3 caption state the Eq. 1.1 curve lies 1.3 to 2 times above the model, while Step 5 gives a constant factor 0.66 (1.5 times) at large C; probably different ranges, not checked."
+ },
+ {
+  "chapters": [
+   "G3a",
+   "G3b"
+  ],
+  "doubt": "G3b 'Likely questions' says 64-node Max-Cut needs about 0.8 s at 60 kHz (5e4 cycles), consistent with 5e4/60 kHz = 0.83 s, whereas the table gives 0.5 s at 100 kHz; consistent."
+ },
+ {
+  "chapters": [
+   "F4",
+   "F5"
+  ],
+  "doubt": "F4 takeaways and Estimate 1: E_a from 41.8 kOhm and 19.9 kOhm, 306.15 K and 328.15 K. The text gives ln(R1/R2)=0.742 and 1/T1-1/T2=2.19e-4 1/K, which does give 0.29 eV. The table row says 'insulating branch (33 and 55 C)'. This is consistent."
+ },
+ {
+  "chapters": [
+   "F4",
+   "F5"
+  ],
+  "doubt": "F4 Estimate 3: 'HRS resistance at set (31 kOhm) corresponds to only 45-50 C' sits oddly next to R(T) values of 41.8 kOhm at 33 C and 19.9 kOhm at 55 C. A 31 kOhm resistance would lie between 33 and 55 C, so 45-50 C is plausible but cannot be checked from the chapter."
+ },
+ {
+  "chapters": [
+   "F4",
+   "F5"
+  ],
+  "doubt": "F5 takeaways say the IBM kernel at 40 or more qubits reached up to 80% with mitigation, and 33% without. The synthetic 156-qubit case gives 80% against 83% classical and 37% unmitigated. The takeaway quotes only the 37% figure. This is consistent, but the chapter's 40+ qubit 80% figure is for EV data and is not distinguished in the takeaway."
+ },
+ {
+  "chapters": [
+   "F4",
+   "F5"
+  ],
+  "doubt": "F5 Estimate 2: 0.994^100 = e^-0.60, about 0.55. Correct arithmetic, but it treats the two-qubit gate fidelity as the whole-circuit fidelity per gate. This is a rough estimate, as the text says."
+ },
+ {
+  "chapters": [
+   "F4",
+   "F5"
+  ],
+  "doubt": "F5 'one in five switched below 4 V' for our five devices is stated without a source in the chapter."
+ },
+ {
+  "chapters": [
+   "F6",
+   "H1"
+  ],
+  "doubt": "H1 takeaways and Ourlab: 'drift of Vset over four loops is -8 %' (2.90 to 2.67) versus 0.09/2.79 = 3.2 % spread; consistent with the text, but the claim that the 8 % drift is 'twice the +-4 %' is worded loosely."
+ },
+ {
+  "chapters": [
+   "F6",
+   "H1"
+  ],
+  "doubt": "H1 Ourlab: the margin figures 0.56 V and 0.23 V and the 9 %/16 % jitter estimates depend on R_HRS values (52 and 31 kOhm); I did not recheck the arithmetic."
+ },
+ {
+  "chapters": [
+   "F6",
+   "H1"
+  ],
+  "doubt": "F6 Ourlab: the 8 % drift 'in four cycles' is computed from 2.90 to 2.67 V, which is 7.9 %; fine, but H1 calls the same data 'four loops'."
+ },
+ {
+  "chapters": [
+   "F6",
+   "H1"
+  ],
+  "doubt": "F6 takeaways say PC-1 used 4 200 parametrons and the table says '4 200 elements'; consistent, but the source page itself notes sources disagree on memory sizes."
+ },
+ {
+  "chapters": [
+   "G3c",
+   "R5"
+  ],
+  "doubt": "G3c: the 'Careful' box says the 'measured 3 % (SD 0.09 V of 4 loops)' while the figure-3 caption and text use an 'assumed i.i.d. 3 % spread'; consistent, noted only. No factual contradictions found."
+ },
+ {
+  "chapters": [
+   "G3c",
+   "R5"
+  ],
+  "doubt": "R5, section 1.3 item 4: the text says the heating value is '6.2 K lower' than the bulk value, and Table 1.1 says 'vs bulk 66.9 C: 6.2 K; vs Posa heating: 5.5 K'. The 5.5 K figure is the value for Posa's own device, so this is consistent, but the Takeaways box says the paper's device switches at 66.22 C on heating (0.7 K below bulk), which differs from the 5.5 K in the table only by a different reference. Left as is."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "roadmap_fig1.png",
+  "source_key": "christensen20222022",
+  "figure": "Fig. 1 (section 1, PCM)",
+  "licence": "CC BY",
+  "url": "https://doi.org/10.1088/2634-4386/ac4a83",
+  "caption": "Physical attributes of non-volatile memristive devices used for in-memory logic, analog MVM and accumulative learning"
+ },
+ {
+  "file": "data_movement_energy.png",
+  "source_key": "sze2017efficient",
+  "figure": "Fig. 22 (numbers only, redrawn)",
+  "licence": "own plot of published numbers",
+  "url": "https://doi.org/10.1109/JPROC.2017.2761740",
+  "caption": "Normalised energy of operand access vs one MAC"
+ },
+ {
+  "file": "electricity_share_estimates.png",
+  "source_key": "iea2025energy",
+  "figure": "own plot (IEA, Koomey, Andrae and Edler numbers)",
+  "licence": "own plot of published numbers",
+  "url": "https://www.iea.org/reports/energy-and-ai",
+  "caption": "Computing share of electricity estimates; Andrae data-centre 3-13 percent bar unverified"
+ },
+ {
+  "file": "power_ladder.png",
+  "source_key": "mehonic2022brain",
+  "figure": "own plot (Mehonic and Kenyon, Azevedo, lab data)",
+  "licence": "own plot of published numbers and own measurement",
+  "url": "https://doi.org/10.1038/s41586-021-04362-w",
+  "caption": "Power ladder neuron to simulated brain-sized network"
+ }
+]

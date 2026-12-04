@@ -1,0 +1,298 @@
+{
+ "id": "D3",
+ "title": "Non-volatile memristors: materials and switching mechanisms",
+ "summary": "Non-volatile resistive switches store a synaptic weight as a conductance and are classed by what moves: metal cations (ECM, Ag/Cu), oxygen vacancies and host cations in oxides (VCM: TaOx, HfOx, TiOx), or heat (TCM, PCM). Tantalum oxide is the reference oxide: >1e12 cycles and 10 ns switching in a Ta2O5-x/TaO2-x bilayer, set by 20 ps pulses in Ta/Ta2O5/Pt cells measured with the same transmission formula as our lab, and 2048 conductance levels on foundry CMOS. The BME group showed that Ta2O5 filaments are 3-8 Ta atoms wide and switch by changing channel transmissions at about 1-15 G0, where G0 = 2e^2/h = 1/(12.9 kOhm); near G0 the states are noisy. Other families (PCM, FTJ, ECRAM, MRAM) trade window, linearity, speed and maturity; best numbers come from different single devices and endurance claims are often poorly supported. Our VO2 device uses the same set/reset vocabulary but is volatile and unipolar (resets at the same polarity, forgets within ~0.1 us as measured on device 2p2 of the same chip), so it is a neuron element, while these devices are synapses.",
+ "key_numbers": [
+  {
+   "quantity": "endurance of Ta2O5-x/TaO2-x bilayer",
+   "value": ">1e12 cycles, 10 ns switching",
+   "source_key": "lee2011fast",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "shortest set/reset pulse in Ta/Ta2O5/Pt",
+   "value": "20 ps FWHM; set within pulse, reset delayed thermally",
+   "source_key": "csontos2023picosecond",
+   "where_in_source": "abstract, Fig. 2, Fig. 6 (arXiv 2209.06732)"
+  },
+  {
+   "quantity": "Ta2O5 cell resistances and DC endurance",
+   "value": "R_LRS ~2 kOhm, R_HRS 10-30 kOhm, >1000 DC cycles, C_MEM = 3 fF, transmission method resolves R <~ 20 kOhm",
+   "source_key": "csontos2023picosecond",
+   "where_in_source": "Sec. 2.1-2.2, pp. 3-4 (arXiv)"
+  },
+  {
+   "quantity": "filament size at bottleneck (Ta2O5)",
+   "value": "3-8 Ta atoms; states 1-15 G0, multilevel 4-7 G0",
+   "source_key": "torok2023quantum",
+   "where_in_source": "abstract, Fig. 1 (arXiv 2302.03214)"
+  },
+  {
+   "quantity": "conductance levels in one memristor on CMOS",
+   "value": "2048 levels, 50-4144 uS, 2 uS steps, 256x256 arrays; HfO2/Al2O3 stack (the >1e6-cycle claim is unverified)",
+   "source_key": "rao2023thousands",
+   "where_in_source": "preprint text, Fig. 1g (Research Square version)"
+  },
+  {
+   "quantity": "quantum of conductance",
+   "value": "G0 = 2e^2/h = 77.5 uS = 1/12.9 kOhm; G0 and 0.5 G0 steps in ~20 ReRAM systems",
+   "source_key": "li2015conductance",
+   "where_in_source": "Fig. 2 text, Table 2"
+  },
+  {
+   "quantity": "PCM device numbers",
+   "value": "3-4 decades contrast; individual devices >1e12 cycles, <10 uA reset, ~25 ns set; up to 3 bits/cell",
+   "source_key": "legallo2020overview",
+   "where_in_source": "Sec. 2.1, 2.2, 3.2.2"
+  },
+  {
+   "quantity": "FTJ memristor",
+   "value": "BaTiO3 2 nm; >2 decades; 10 ns operation",
+   "source_key": "chanthbouala2012ferroelectric",
+   "where_in_source": "abstract, p. 4"
+  },
+  {
+   "quantity": "polymer ECRAM",
+   "value": ">1e9 write-read, >1 MHz, <10 nA read",
+   "source_key": "fuller2019parallel",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "MRAM crossbar",
+   "value": "64x64 in 28 nm CMOS, MNIST 93.23 % (software 95.24 %)",
+   "source_key": "jung2022crossbar",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "endurance reporting",
+   "value": "many >1e6 claims rest on <20 points from one device",
+   "source_key": "lanza2021standards",
+   "where_in_source": "abstract"
+  }
+ ],
+ "sources": [
+  {
+   "key": "waser2009redoxbased",
+   "doi": "10.1002/adma.200900375",
+   "title": "Redox-Based Resistive Switching Memories - Nanoionic Mechanisms, Prospects, and Challenges",
+   "year": 2009,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "ECM / VCM / TCM taxonomy"
+  },
+  {
+   "key": "valov2011electrochemical",
+   "doi": "10.1088/0957-4484/22/25/254003",
+   "title": "Electrochemical metallization memories - fundamentals, applications, prospects",
+   "year": 2011,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "ECM review, rate-limiting steps, sneak paths"
+  },
+  {
+   "key": "kwon2010atomic",
+   "doi": "10.1038/nnano.2009.456",
+   "title": "Atomic structure of conducting nanofilaments in TiO2 resistive switching memory",
+   "year": 2010,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Magneli TinO2n-1 filaments seen by HRTEM"
+  },
+  {
+   "key": "wedig2016nanoscale",
+   "doi": "10.1038/nnano.2015.221",
+   "title": "Nanoscale cation motion in TaOx, HfOx and TiOx memristive systems",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "host cations move too: ECM-VCM bridge"
+  },
+  {
+   "key": "lee2011fast",
+   "doi": "10.1038/nmat3070",
+   "title": "A fast, high-endurance and scalable non-volatile memory device made from asymmetric Ta2O5-x/TaO2-x bilayer structures",
+   "year": 2011,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": ">1e12 cycles, 10 ns"
+  },
+  {
+   "key": "csontos2023picosecond",
+   "doi": "10.1002/aelm.202201104",
+   "title": "Picosecond Time-Scale Resistive Switching Monitored in Real-Time",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "20 ps set in Ta2O5, same transmission formula as our lab, thermal reset delay (BME/ETH)"
+  },
+  {
+   "key": "torok2023quantum",
+   "doi": "10.1021/acsanm.3c04769",
+   "title": "Quantum Transport Properties of Nanosized Ta2O5 Resistive Switches: Variable Transmission Atomic Synapses for Neuromorphic Electronics",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "3-8 atom filaments, switching by channel transmission (BME)"
+  },
+  {
+   "key": "li2015conductance",
+   "doi": "10.1186/s11671-015-1118-6",
+   "title": "Conductance Quantization in Resistive Random Access Memory",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "G0 / 0.5 G0 steps across ~20 ReRAM systems (read as PMC HTML)"
+  },
+  {
+   "key": "yi2016quantized",
+   "doi": "10.1038/ncomms11142",
+   "title": "Quantized conductance coincides with state instability and excess noise in tantalum oxide memristors",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "noise peak at G0"
+  },
+  {
+   "key": "rao2023thousands",
+   "doi": "10.1038/s41586-023-05759-5",
+   "title": "Thousands of conductance levels in memristors integrated on CMOS",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "2048 levels on foundry CMOS"
+  },
+  {
+   "key": "fuller2019parallel",
+   "doi": "10.1126/science.aaw5581",
+   "title": "Parallel programming of an ionic floating-gate memory array for scalable neuromorphic computing",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "polymer ECRAM, linear updates"
+  },
+  {
+   "key": "onen2022nanosecond",
+   "doi": "10.1126/science.abp8064",
+   "title": "Nanosecond protonic programmable resistors for analog deep learning",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "protonic ECRAM, ns, 20x window"
+  },
+  {
+   "key": "legallo2020overview",
+   "doi": "10.1088/1361-6463/ab7794",
+   "title": "An overview of phase-change memory device physics",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "PCM numbers (read as HTML)"
+  },
+  {
+   "key": "wuttig2007phase",
+   "doi": "10.1038/nmat2009",
+   "title": "Phase-change materials for rewriteable data storage",
+   "year": 2007,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "PCM bonding and crystallisation"
+  },
+  {
+   "key": "chanthbouala2012ferroelectric",
+   "doi": "10.1038/nmat3415",
+   "title": "A ferroelectric memristor",
+   "year": 2012,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "FTJ, domains, 10 ns, >100x"
+  },
+  {
+   "key": "jung2022crossbar",
+   "doi": "10.1038/s41586-021-04196-6",
+   "title": "A crossbar array of magnetoresistive memory devices for in-memory computing",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "MRAM crossbar via resistance summation"
+  },
+  {
+   "key": "lanza2021standards",
+   "doi": "10.1021/acsnano.1c06980",
+   "title": "Standards for the Characterization of Endurance in Resistive Switching Devices",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "how to report endurance"
+  },
+  {
+   "key": "lanza2022memristive",
+   "doi": "10.1126/science.abj9979",
+   "title": "Memristive technologies for data storage, computation, encryption, and radio-frequency communication",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "applications review"
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "passive non-volatile synapse vs volatile active VO2 neuron"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/D3/csontos_fig2_ps_pulses.png",
+   "caption": "20-500 ps set/reset of a Ta2O5 memristor read by transmission (same method as our pulsed task, CC BY 4.0)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D3/torok_fig1_ta2o5_filament.png",
+   "caption": "Atomic-size Ta2O5 filament, I(V) loops and states in G0 units (CC BY 4.0)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D3/own_polarity_rules.png",
+   "caption": "Bipolar non-volatile switch vs our volatile same-polarity VO2 loop (own sketch from lab numbers)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Synapse vs neuron: non-volatile oxide (Ta2O5) set +V / reset -V, keeps state; our VO2 set 2.79 V / reset 0.29 V same polarity, forgets in ~0.12 us (device 2p2, supervisor's data)",
+  "Same measurement method as the examiners: R = 2 Z0 (V_in/V_trans - 1), they at 20 ps and 256 GSa/s, we at 33 ns and 10 ns/pt",
+  "Quantum scale check: our LRS 0.13-0.45 kOhm = 29-99 G0 vs Ta2O5 filaments 1-15 G0 (3-8 atoms): our channel is classical",
+  "Comparison table of device families (speed, endurance, levels)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Difference between your VO2 device and a Ta2O5 memristor?",
+   "a": "Ta2O5: VCM filament, bipolar, non-volatile. VO2: Joule-heated Mott/IMT threshold switch (trigger hot spot or field-assisted: open), same-polarity reset, volatile."
+  },
+  {
+   "q": "What is G0 and why does it appear?",
+   "a": "2e^2/h = 77.5 uS; atomic-size filaments are quantum point contacts, G = G0 sum tau_i; steps of G0 and G0/2 seen in many ReRAMs."
+  },
+  {
+   "q": "Would a Ta2O5 cell have switched with your 9 V, 333 ns pulse?",
+   "a": "Very likely: field-driven set in 20 ps at a few volts; VO2 needs Joule heating towards T_IMT (trigger hot spot or field-assisted: open), and our pulse (1.5-1.6 mW) was below the only pulsed threshold measured on this chip."
+  },
+  {
+   "q": "Can you trust 1e12 cycles?",
+   "a": "Single device; Lanza 2021 shows many endurance claims use <20 points; plot every cycle for several devices."
+  },
+  {
+   "q": "Which technology for analog training?",
+   "a": "ECRAM for linear symmetric updates; filamentary oxides for density and levels (2048 on CMOS); PCM/MRAM most mature."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Torrezan 2011 (~100 ps TaOx switching) dropped: only secondary sources, which disagree (105 vs 120 ps).",
+  "TiO2 filament phase: Magneli (Kwon 2010) vs a later spectromicroscopy study pointing to a Ti2O3-like phase (not opened).",
+  "VCM mobile species: oxygen vacancies vs host cations (Wedig 2016).",
+  "Csontos and Torok PDFs read are the arXiv versions (CC BY 4.0) of the cited journal papers; page numbers refer to arXiv.",
+  "Many sources read at abstract level only (Nature/Science/Wiley closed or bot-blocked); FeFET/HfZrO and 2D-material (hBN) synapses not covered with sourced numbers."
+ ]
+}

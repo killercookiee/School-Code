@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- encoding, fonts, language ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+
+% ---------- layout ----------
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{itemsep=0.3em, topsep=0.4em}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small M1 -- Transistor amplifiers}
+\fancyhead[R]{\small Electronics Laboratory (BMETE80AP00)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------- maths, units, tables, figures ----------
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator={\,}, group-minimum-digits=5, detect-all, output-decimal-marker={.}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,pdftitle={M1 - Transistor amplifiers, lab report},pdfauthor={Bozóki Bertalan, Phi Nguyen Ba}]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{section}{Section}{Sections}
+
+% ---------- handy macros ----------
+\newcommand{\Uin}{U_{\mathrm{in}}}
+\newcommand{\Uout}{U_{\mathrm{out}}}
+\newcommand{\Au}{A_{u}}
+\newcommand{\mVpp}[1]{\SI{#1}{\milli\volt_{pp}}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}   % red placeholders to be filled in before submission
+
+\begin{document}
+
+% =====================================================
+%                      TITLE PAGE
+% =====================================================
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  \includegraphics[width=0.45\textwidth]{images/logo.png}\par\vspace{0.4cm}
+  {\bfseries Budapest University of Technology and Economics\par}
+  {\small Faculty of Natural Sciences\par}
+  \vspace{2.8cm}
+  {\Huge M1 -- Transistor amplifiers\par}\vspace{0.3cm}
+  {\Large Lab report\par}
+  \vspace{1.8cm}
+  Date of measurement: 09/10/2026\par
+  \vspace{1.6cm}
+  \underline{Lab responsible}\par
+  \textbf{Viktor Farkas}\par
+  \vfill
+  \begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}
+    \centering \underline{Student} & \centering \underline{Student}\tabularnewline
+    \centering \textbf{Bozóki Bertalan (K8DD8Z)} & \centering \textbf{Phi Nguyen Ba (S3VYH3)}\tabularnewline
+    \centering \small PhD in Physics 3\textsuperscript{rd} grade & \centering \small BSc in Physics 3\textsuperscript{rd} grade\tabularnewline
+    \centering \small bertalanbozoki@gmail.com & \centering \small nguyenbaphiuni@gmail.com\tabularnewline
+  \end{tabular}
+  \vspace{2cm}
+
+  {\large\bfseries Electronics laboratory\par}
+  \vspace{1cm}
+\end{titlepage}
+
+% =====================================================
+%                      ABSTRACT
+% =====================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+We investigated two basic transistor amplifier circuits built with BC182 NPN transistors: a common-emitter (CE) amplifier and a common-collector (CC) amplifier, including the Miller effect and its suppression by a cascode connection.
+For the CE stage we measured the DC operating point ($U_{BE}=\SI{0.632}{\volt}$, $U_{CE}=\SI{6.46}{\volt}$), the saturation limit (\mVpp{152} input at \SI{1}{\kilo\hertz}), and the amplitude and phase response between \SI{50}{\hertz} and \SI{100}{\kilo\hertz}. The mid-band voltage gain was $\Au=72.8$ ($\SI{37.24}{\decibel}$) and the phase shift \SI{175}{\degree}. With the \SI{22}{\pico\farad} capacitor $C_3$ between base and collector (unintentionally left in the circuit during tasks c and d), the $-3$~dB band extended from $f_l=\SI{66}{\hertz}$ to $f_u=\SI{12.58}{\kilo\hertz}$ (bandwidth $B=\SI{12.51}{\kilo\hertz}$). Removing $C_3$ raised $f_u$ to \SI{82.8}{\kilo\hertz}, and adding the second transistor (cascode) raised it to \SI{217.8}{\kilo\hertz}, which demonstrates the Miller effect.
+The CC stage had a voltage gain of $0.78$, no measurable phase shift up to \SI{100}{\kilo\hertz} and an input resistance of \SI{69.5}{\kilo\ohm}; bootstrapping the bias network increased the input resistance to \SI{309.3}{\kilo\ohm}.
+All results are compared with simple theoretical estimates and summarised in \cref{sec:summary}.
+
+\tableofcontents
+\clearpage
+
+% =====================================================
+%                      INTRODUCTION
+% =====================================================
+\section{Introduction}
+Transistor amplifiers are the building blocks of analogue electronics. Depending on which electrode is common to the input and the output, three basic circuits exist: common emitter, common collector (emitter follower) and common base. Their gain, phase, input and output resistance and frequency behaviour differ, which determines where each of them is used.
+
+The aim of this laboratory exercise was to
+\begin{itemize}
+  \item set up and verify the DC operating point of a bias-divider CE amplifier,
+  \item measure its saturation limit, frequency and phase response, cut-off frequencies and bandwidth,
+  \item study how the collector--base capacitance degrades the high-frequency response (Miller effect) and how a cascode connection removes this limitation (task M1),
+  \item characterise a CC amplifier (gain, phase, input resistance) and the effect of bootstrapping on its input resistance (task M2).
+\end{itemize}
+\Cref{sec:theory} summarises the theory needed, \cref{sec:equipment} lists the instruments, \cref{sec:m1,sec:m2} describe the measurements and their evaluation, and \cref{sec:summary} summarises and compares all results with the expected values.
+
+% =====================================================
+%                      THEORY
+% =====================================================
+\section{Theoretical background}\label{sec:theory}
+
+\subsection{Basic configurations}
+A transistor amplifier uses a small input signal to control a much larger supply power. A bipolar transistor must stay in its active region to amplify linearly: a DC bias sets the quiescent point (Q-point) so that the signal swing does not reach cut-off or saturation (class A operation). The three basic configurations are compared in \cref{tab:config}; $g_m=I_C/U_{th}$ is the transconductance, $r_e=1/g_m$ the dynamic emitter resistance ($U_{th}\approx\SI{25.9}{\milli\volt}$ at room temperature) and $\beta$ the current gain.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Basic transistor amplifier configurations (small-signal, mid-band estimates).}
+  \label{tab:config}
+  \small
+  \begin{tabular}{@{}l c c c l@{}}
+    \toprule
+    Configuration & Voltage gain & Current gain & Phase & Typical use\\
+    \midrule
+    Common emitter   & $-g_m R_C$ (high) & $\approx\beta$   & \SI{180}{\degree} & audio-frequency amplification\\
+    Common collector & $\frac{R_E}{R_E+r_e}\lesssim 1$ & $\approx\beta+1$ & \SI{0}{\degree} & impedance matching, buffer\\
+    Common base      & $+g_m R_C$ (high) & $\alpha<1$ & \SI{0}{\degree} & high-frequency stages\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Biasing and operating point}
+In the bias-divider circuit (\cref{fig:ce}) the divider $R_2,R_3$ fixes the base voltage independently of the base current, provided the divider current is much larger than $I_B$:
+\begin{equation}
+  U_B=U_T\,\frac{R_3}{R_2+R_3},\qquad U_E=U_B-U_{BE},\qquad I_E=\frac{U_E}{R_4},\qquad U_C=U_T-I_C R_C .
+  \label{eq:bias}
+\end{equation}
+For a silicon transistor $U_{BE}\approx\SIrange{0.5}{0.7}{\volt}$. To obtain the largest symmetric output swing, $U_{CE}$ is set to about $U_T/2$.
+
+\subsection{Gain, cut-off frequencies and bandwidth}
+The voltage gain is usually given in decibels,
+\begin{equation}
+  a_u = 20\lg\left|\frac{\Uout}{\Uin}\right|\ \si{\decibel}.
+  \label{eq:gain}
+\end{equation}
+The cut-off frequencies $f_l$ and $f_u$ are where the gain has dropped by \SI{3}{\decibel}, i.e.\ to $1/\sqrt2\approx0.707$ of the mid-band value, and the bandwidth is $B=f_u-f_l$. The lower cut-off is set by the coupling and bypass capacitors, the upper one by the transistor capacitances and the Miller effect. The phase shift is obtained from the time delay $t$ between the two signals with period $T$:
+\begin{equation}
+  \varphi=\frac{t}{T}\cdot\SI{360}{\degree}.
+  \label{eq:phase}
+\end{equation}
+
+\subsection{Miller effect and cascode connection}
+In an inverting stage with base-to-collector voltage gain $A_b=-g_m R_C$, the collector--base capacitance $C_{CB}$ (and any external capacitor $C_3$ between these nodes) appears at the input multiplied by $(1+|A_b|)$ \cite{miller1920,sedra}:
+\begin{equation}
+  C_M=(C_{CB}+C_3)\,(1+g_m R_C),\qquad
+  f_u\approx\frac{1}{2\pi R_{th}\,\bigl(C_{BE}+C_M\bigr)},
+  \label{eq:miller}
+\end{equation}
+where $R_{th}$ is the resistance seen by the base (source, bias divider and $r_\pi$ in parallel). In a cascode, a common-base transistor $T_2$ (base at constant DC voltage) is placed on top of the common-emitter transistor $T_1$. The load of $T_1$ is then only the small input resistance of $T_2$ ($\approx r_e$), so the gain of $T_1$ is about $-1$ and $C_M$ is only about $2C_{CB}$; the voltage gain of the whole circuit is still $\approx g_mR_C$ \cite{sedra,horowitz}.
+
+\subsection{Input resistance and bootstrapping}
+The input resistance of the CC stage is limited by the bias network in parallel with the base input resistance $(\beta+1)(r_e+R_E)$. It is measured by the half-output method: a series resistance is inserted in front of the input until the output voltage halves; this resistance then equals $R_{in}$. Bootstrapping feeds the emitter signal (which follows the base, $A_u\approx 1$) back to the lower end of a bias resistor $R$; the signal voltage across it shrinks to $(1-A_u)\Uin$, so it appears as
+\begin{equation}
+  R_{\mathrm{eff}}=\frac{R}{1-A_u},
+  \label{eq:bootstrap}
+\end{equation}
+which can be much larger than $R$ \cite{horowitz}.
+
+% =====================================================
+%                      EQUIPMENT
+% =====================================================
+\section{Instruments and components}\label{sec:equipment}
+The instruments used are listed in \cref{tab:equipment} and shown in \cref{fig:setup}. The component values of the panel are taken from the circuit diagrams of the laboratory guide \cite{guide} (\cref{fig:ce,fig:cc}); they were not measured individually.
+
+\begin{table}[htbp]
+  \centering
+  \caption{List of applied instruments and components.}
+  \label{tab:equipment}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l X l c@{}}
+    \toprule
+    Instrument / part & Type & Serial no. & Pieces\\
+    \midrule
+    Oscilloscope & Siglent SDS 1052DL+ (50 MHz, 500 MSa/s) & \todo{S/N} & 1\\
+    Function generator & Hameg HM 8030-4 & \todo{S/N} & 1\\
+    Digital multimeter & Hameg HM 8011-3 & \todo{S/N} & 1\\
+    Triple power supply & Hameg HM 8040-3 (set to $+\SI{15}{\volt}$) & \todo{S/N} & 1\\
+    Measurement panel & Transistor amplifier panel no.\ V, block D (M1) and block E (M2) & \todo{S/N} & 1\\
+    Transistors & BC182 (NPN), $T_1$ and $T_2$ on block D; $T_1$ on block E & -- & 3\\
+    Capacitor $C_3$ & \SI{22}{\pico\farad}, plugged between collector and base of $T_1$ & -- & 1\\
+    Jumpers (JP) & blue short-circuit caps, as set in \cref{sec:m1,sec:m2} & -- & \todo{no.}\\
+    Cables & BNC and banana cables & -- & \todo{no.}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=8cm]{images/setup_photo.jpg}
+  \caption{Measurement setup on the laboratory bench: Siglent SDS 1052DL+ oscilloscope (top), Hameg HM 8011-3 multimeter and HM 8030-4 function generator, and HM 8040-3 triple power supply. The HM 8021-3 frequency counters visible in the rack were not used.}
+  \label{fig:setup}
+\end{figure}
+
+% =====================================================
+%                      M1
+% =====================================================
+\section{M1 -- Common-emitter amplifier}\label{sec:m1}
+
+\subsection{Circuit and set-up}
+The circuit under test is block D of the panel (\cref{fig:ce}). Before switching on, the jumpers were set as prescribed: JP$_1$ open, JP$_2$ 3--4 closed, JP$_3$ 3--4 closed, JP$_4$ open. The supply was $+\SI{15}{\volt}$; a silicon protection diode in series with the supply lowers the voltage at the circuit to $U_T\approx\SI{14.4}{\volt}$ (assuming a diode drop of about \SI{0.6}{\volt}). With JP$_1$ open the input signal reaches the base through $R_1=\SI{4.8}{\kilo\ohm}$ and $C_1$; $R_4$ is bypassed by $C_2$ for AC signals, and the load of $T_1$ is $R_9=\SI{7.5}{\kilo\ohm}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/fig_ce_circuit.png}
+  \caption{Common-emitter amplifier on block D of the panel (circuit diagram from the laboratory guide \cite{guide}). $T_1$ is the amplifying transistor, $T_2$ is only used in the cascode measurement (task f).}
+  \label{fig:ce}
+\end{figure}
+
+\paragraph{Deviation from the instructions.} The guide prescribes that $C_3$ is not plugged in. During tasks a)--d) the capacitor was \emph{accidentally left in the circuit}; we noticed this only afterwards. Instead of repeating the measurement series, we measured task e) with $C_3$ removed. Consequently, the frequency response in tasks c) and d) belongs to the amplifier \emph{with} $C_3$, and the comparison without $C_3$ is made in task e). This does not influence the DC operating point or the mid-band gain.
+
+\subsection{a) DC operating point}
+With no input signal, the DC voltages of the electrodes of $T_1$ were measured against ground with the multimeter. The base-emitter and collector-emitter voltages follow from the differences:
+\begin{align*}
+  U_{BE} &= U_B - U_E = \SI{1.288}{\volt} - \SI{0.656}{\volt} = \SI{0.632}{\volt},\\
+  U_{CE} &= U_C - U_E = \SI{7.12}{\volt} - \SI{0.656}{\volt} = \SI{6.46}{\volt}.
+\end{align*}
+
+\begin{table}[htbp]
+  \centering
+  \caption{DC operating point of $T_1$: measured values and expected values from \cref{eq:bias} with $U_T=\SI{14.4}{\volt}$.}
+  \label{tab:dc}
+  \small
+  \begin{tabular}{@{}l S[table-format=1.3] l l r@{}}
+    \toprule
+    Quantity & {Measured [V]} & Expected & Basis of the expectation & Deviation\\
+    \midrule
+    $U_B$    & 1.288 & \SI{1.31}{\volt} & unloaded divider $R_2,R_3$ & $-\SI{1.6}{\percent}$\\
+    $U_E$    & 0.656 & \SI{0.66}{\volt} & $U_B-\SI{0.65}{\volt}$ & $-\SI{0.6}{\percent}$\\
+    $U_C$    & 7.12  & \SI{7.16}{\volt} & $U_T-I_E R_9$, $I_E=U_E/R_4$ & $-\SI{0.6}{\percent}$\\
+    $U_{BE}$ & 0.632 & \SIrange{0.5}{0.7}{\volt} & silicon junction & within range\\
+    $U_{CE}$ & 6.46  & $\approx\SI{7.2}{\volt}$ & $U_T/2$ & $-\SI{10}{\percent}$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Evaluation.} $U_{BE}=\SI{0.632}{\volt}$ is in the expected range for a forward-biased silicon junction, and $U_{CB}=\SI{5.8}{\volt}>0$ means the base-collector junction is reverse-biased, so $T_1$ is in the active region. $U_{CE}=\SI{6.46}{\volt}$ is \SI{10}{\percent} below $U_T/2$, so the operating point is close to the centre.
+
+\subsection{b) Saturation}
+The layout of Figure~2 of the guide was used: the function generator drives the amplifier input and channel 1 of the oscilloscope, channel 2 shows the output. At \SI{1}{\kilo\hertz}, the sinusoidal input amplitude was increased from \mVpp{100} until the output started to distort. The first distortion appeared at an input amplitude of
+\[
+  \Uin^{\mathrm{sat}}=\mVpp{152},
+\]
+where the lower peaks of the output waveform were clipped (the transistor goes into saturation). With $\Au=72.8$ this corresponds to an output of about $\SI{11.1}{\volt_{pp}}$.
+
+\textbf{Evaluation.} The clipping appeared at the bottom of the waveform, as expected from the Q-point (less room towards saturation than towards cut-off). The Q-point allows about $\SI{12.6}{\volt_{pp}}$ output, i.e.\ an input of about \mVpp{172}; the measured value is \SI{12}{\percent} lower, within the \SI{30}{\percent} limit (the onset of distortion was judged by eye).
+
+\subsection{c) Frequency response}
+The frequency dependence was measured with an input of $\Uin\approx\mVpp{50}$, much below the saturation limit and is therefore undistorted, at the frequencies of \cref{tab:freq}. At each frequency the output peak-to-peak voltage was read on the oscilloscope and the phase shift between input and output was determined from the time delay of the two signals (comparison method, \cref{eq:phase}). The gain was calculated as $\Au=\Uout/\Uin$ and $a_u$ from \cref{eq:gain}.
+
+\begin{table}[H]
+  \centering
+  \caption{Measured frequency dependence of the CE amplifier (with $C_3$ plugged in, $\Uin\approx\mVpp{50}$): output voltage, voltage gain $\Au$ (ratio) and $a_u$ (dB), and phase shift $\varphi$.}
+  \label{tab:freq}
+  \small
+  \begin{tabular}{S[table-format=6.0] S[table-format=2.0] S[table-format=4.0] S[table-format=2.1] S[table-format=2.2] S[table-format=3.0]}
+    \toprule
+    {$f$ [Hz]} & {$\Uin$ [mV]} & {$\Uout$ [mV]} & {$\Au$} & {$a_u$ [dB]} & {$\varphi$ [\si{\degree}]}\\
+    \midrule
+    50     & 50 & 2120 & 42.4 & 32.55 & 112\\
+    100    & 50 & 3120 & 62.4 & 35.90 & 133\\
+    200    & 50 & 3520 & 70.4 & 36.95 & 156\\
+    500    & 50 & 3600 & 72.0 & 37.15 & 169\\
+    1000   & 50 & 3640 & 72.8 & 37.24 & 175\\
+    2000   & 50 & 3600 & 72.0 & 37.15 & 183\\
+    5000   & 50 & 3400 & 68.0 & 36.65 & 199\\
+    10000  & 50 & 2960 & 59.2 & 35.45 & 218\\
+    20000  & 50 & 2000 & 40.0 & 32.04 & 235\\
+    50000  & 50 &  960 & 19.2 & 25.67 & 253\\
+    100000 & 50 &  520 & 10.4 & 20.34 & 254\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/freq_response.pdf}
+    \caption{Amplitude characteristic (Bode plot) of the CE amplifier: voltage gain $a_u$ versus frequency on a logarithmic axis. Dashed line is the $-3$~dB level below the maximum; Diamonds are the directly measured cut-off frequencies.}
+    \label{fig:freq}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/phase_response.pdf}
+    \caption{Phase characteristic of the CE amplifier: phase shift $\varphi$ between input and output versus frequency (logarithmic axis).}
+    \label{fig:phase}
+  \end{minipage}
+\end{figure}
+
+\textbf{Evaluation.} The gain is flat around \SI{1}{\kilo\hertz} with a maximum of $\Au=72.8$ ($a_u=\SI{37.24}{\decibel}$) and falls towards both low and high frequencies (\cref{fig:freq}). The phase shift at \SI{1}{\kilo\hertz} is \SI{175}{\degree}, i.e.\ the stage inverts the signal as expected ($\SI{180}{\degree}$); it leads at low and lags at high frequencies (\cref{fig:phase}). The expected mid-band gain is about $77$--$112$ for the datasheet range $\beta=120\ldots500$ \cite{bc182}; the measured value is \SI{5}{\percent} below the lower end, within the \SI{30}{\percent} limit.
+
+\subsection{d) Cut-off frequencies and bandwidth}
+The cut-off frequencies were found by changing the frequency at constant input amplitude until the output dropped to $1/\sqrt2$ of its mid-band value:
+\[
+  U_{cutoff}=\frac{\SI{3640}{\milli\volt}}{\sqrt2}\approx\SI{2574}{\milli\volt}\quad(a_u=\SI{34.23}{\decibel}).
+\]
+The measured values (with $C_3$) are
+\begin{align*}
+  f_l &= \SI{66}{\hertz}, & f_u &= \SI{12580}{\hertz}, & B &= f_u-f_l=\SI{12514}{\hertz}\approx\SI{12.51}{\kilo\hertz}.
+\end{align*}
+
+\textbf{Evaluation.} The values agree with \cref{tab:freq}. The lower cut-off is set by the emitter bypass capacitor $C_2$; the expected value is about \SI{65}{\hertz}, which matches the measured \SI{66}{\hertz}. The upper cut-off is discussed in task e).
+
+\subsection{e) Effect of the capacitor \texorpdfstring{$C_3$}{C3} (Miller effect)}
+Since $C_3$ was already plugged in during tasks c) and d), the upper cut-off without $C_3$ was measured after removing it. The mid-band output was unchanged (\SI{3640}{\milli\volt}, cut-off level \SI{2574}{\milli\volt}). The results are given in \cref{tab:fu}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Upper cut-off frequency of the CE amplifier in the three configurations, with the estimate from \cref{eq:miller} ($\beta=120\ldots500$, $C_{CB}\approx\SI{4}{\pico\farad}$, $C_{BE}\approx\SI{40}{\pico\farad}$) and the gain--bandwidth product $\Au f_u$.}
+  \label{tab:fu}
+  \small
+  \begin{tabular}{@{}l c c c c@{}}
+    \toprule
+    Configuration & $f_u$ measured [kHz] & $\Au$ & $f_u$ estimated & $\Au f_u$ [MHz]\\
+    \midrule
+    CE with $C_3=\SI{22}{\pico\farad}$ (tasks c, d) & 12.58 & 72.8 & \SIrange{11}{16}{\kilo\hertz}  & 0.92\\
+    CE without $C_3$ (task e)                         & 82.8  & 72.8 & \SIrange{70}{103}{\kilo\hertz} & 6.0\\
+    Cascode (task f)                                  & 217.8 & 74.4 & Miller effect removed          & 16.2\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Evaluation.} Removing $C_3$ raises $f_u$ from \SI{12.58}{\kilo\hertz} to \SI{82.8}{\kilo\hertz}, a factor of 6.6. This is the Miller effect: $C_3$ lies between base and collector of an inverting stage with a gain of about $-280$, so it acts at the input as a capacitance about 280 times larger and limits the bandwidth. Both measured values lie inside the estimated ranges of \cref{tab:fu}.
+
+\subsection{f) Cascode connection}
+$T_2$ was plugged in with JP$_2$ 1--2 closed and 3--4 open, so that $T_2$ is connected in cascode on top of $T_1$ (its base is held at a constant DC voltage by the zener-based divider and $C_4$). The output was taken at the collector of $T_2$ (output ``Ki2'' / TP1 of the guide, load $R_8=\SI{7.5}{\kilo\ohm}$). $C_3$ was not plugged in. The mid-band output was $\SI{3720}{\milli\volt}$ for \mVpp{50} input ($\Au=74.4$, $a_u=\SI{37.4}{\decibel}$), so the cut-off level is $\SI{3720}{\milli\volt}/\sqrt2\approx\SI{2630}{\milli\volt}$. The upper cut-off frequency is
+\[
+  f_u^{\mathrm{cascode}}=\SI{217.8}{\kilo\hertz}.
+\]
+
+\textbf{Evaluation.} Compared with the single transistor without $C_3$, $f_u$ increased by a factor of 2.6, and by a factor of 17.3 compared with the circuit containing $C_3$ (\cref{tab:fu}), while the mid-band gain stayed the same ($74.4$ versus $72.8$). The reason is that $T_2$ is a common-base stage with its base at AC ground: it is the only load of $T_1$, so the gain of $T_1$ is only about $-1$ and the Miller multiplication of $C_{CB}$ practically disappears. The remaining limit is most likely the output node (load, oscilloscope and stray capacitances).
+
+% =====================================================
+%                      M2
+% =====================================================
+\section{M2 -- Common-collector amplifier}\label{sec:m2}
+
+\subsection{Circuit and set-up}
+The circuit is block E of the panel (\cref{fig:cc}). The settings before the measurement were: $P_1$ turned counter-clockwise to its end point, JP$_1$ 1--2 open and 3--4 closed, JP$_2$ open, JP$_3$ open. In this configuration the base is connected directly to the divider $R_2=R_3=\SI{82}{\kilo\ohm}$ and the emitter resistor is $R_5=\SI{1}{\kilo\ohm}$; the output is taken at the emitter.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/fig_cc_circuit.png}
+  \caption{Common-collector amplifier (emitter follower) on block E of the panel (circuit diagram from the laboratory guide \cite{guide}). The input resistance is determined between points A and B.}
+  \label{fig:cc}
+\end{figure}
+
+\subsection{a) Gain and phase shift at \SI{1}{\kilo\hertz}}
+A sinusoidal signal of $\Uin=\SI{1}{\volt_{pp}}$ and \SI{1}{\kilo\hertz} was applied. The output was an undistorted sine wave in phase with the input, with $\Uout=\mVpp{780}$:
+\[
+  \Au=\frac{\SI{780}{\milli\volt}}{\SI{1000}{\milli\volt}}=0.78\quad(a_u=\SI{-2.16}{\decibel}),\qquad \varphi=\SI{0}{\degree}.
+\]
+
+\textbf{Evaluation.} A gain below 1 and no phase shift are the expected properties of a CC stage. The expected gain is about $0.96$; the measured $0.78$ is \SI{19}{\percent} lower, within the \SI{30}{\percent} limit. The likely cause is a residual resistance of $P_1$ at its end point (see task c).
+
+\subsection{b) Frequency dependence}
+The measurement was repeated at \SI{100}{\hertz}, \SI{10}{\kilo\hertz}, \SI{100}{\kilo\hertz} and \SI{1}{\mega\hertz} with similar input amplitude (\cref{tab:cc}; the \SI{1}{\kilo\hertz} values are from a)).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Common-collector amplifier: output voltage, gain and phase shift for different input frequencies ($\Uin=\SI{1}{\volt_{pp}}$).}
+  \label{tab:cc}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    $f$ [Hz] & 100 & 1000 & 10000 & 100000 & 1000000\\
+    \midrule
+    $\Uout$ [mV$_{pp}$] & 780 & 780 & 780 & 780 & 780\\
+    $\Au$ & 0.78 & 0.78 & 0.78 & 0.78 & 0.78\\
+    $a_u$ [dB] & $-2.16$ & $-2.16$ & $-2.16$ & $-2.16$ & $-2.16$\\
+    $\varphi$ [\si{\degree}] & 0 & 0 & 0 & 0 & 19\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Evaluation.} The gain is constant ($0.78$) from \SI{100}{\hertz} to \SI{1}{\mega\hertz} and the phase shift is \SI{0}{\degree} up to \SI{100}{\kilo\hertz}; only at \SI{1}{\mega\hertz} does a phase shift of \SI{19}{\degree} appear. The upper cut-off of the CC stage is therefore in the MHz range, much higher than that of the CE stage, because the voltage gain is close to 1 and the Miller multiplication of $C_{CB}$ does not occur.
+
+\subsection{c) Input resistance}
+At \SI{1}{\kilo\hertz} the maximum output was $\SI{780}{\milli\volt}$ with $P_1$ at its end point. $P_1$ was then turned until the output halved ($\SI{390}{\milli\volt}$). After switching off the supply and removing the input signal, the resistance between points A and B was measured with the multimeter. Since this series resistance halved the output, it equals the input resistance:
+\[
+  R_{in}=\SI{69.5}{\kilo\ohm}.
+\]
+
+\textbf{Evaluation.} The expected input resistance is at most $R_2\parallel R_3=\SI{41}{\kilo\ohm}$ (about \SIrange{31}{38}{\kilo\ohm} with the base resistance included), so the measured \SI{69.5}{\kilo\ohm} is about 1.8 times larger, beyond the \SI{30}{\percent} limit. We did not measure the actual resistor values or the residual resistance of $P_1$, so we cannot confirm the cause. The most likely explanation is that $P_1$ was not exactly at zero resistance at the start, so the reference output was already attenuated (this would also explain the low gain in task a)); the half-amplitude point read by eye and component tolerances also contribute.
+
+\subsection{d) Bootstrapped common-collector amplifier}
+$P_1$ was turned back counter-clockwise to its end, and the jumpers were set to JP$_1$ 1--2 closed and 3--4 open, JP$_2$ closed, JP$_3$ open (so-called high-input-resistance CC amplifier). Now the maximum output was $\SI{864}{\milli\volt}$ ($\Au=0.864$, $a_u=\SI{-1.27}{\decibel}$) and the half-output value $\SI{432}{\milli\volt}$ was reached with a resistance between A and B of
+\[
+  R_{in}^{\mathrm{boot}}=\SI{309.3}{\kilo\ohm}.
+\]
+
+\textbf{Evaluation.} The input resistance increased by a factor of $309.3/69.5=4.45$ compared with task c), and the gain rose from $0.78$ to $0.864$ because the amplifier loads the signal source less. The expected value is about \SIrange{108}{351}{\kilo\ohm} for $\beta=120\ldots500$; the measured value lies inside this range. This confirms the bootstrap principle (\cref{eq:bootstrap}): the emitter signal is fed back through $C_2$ to the bias resistor $R_4$, so $R_4$ appears much larger and the amplifier hardly loads the source.
+
+% =====================================================
+%                      SUMMARY
+% =====================================================
+\section{Summary}\label{sec:summary}
+All tasks of M1 and M2 were completed. The measured results and their comparison with the expected values are collected in \cref{tab:summary}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of the results.}
+  \label{tab:summary}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Task & Measured & Expected / comment\\
+    \midrule
+    M1 a) $U_{BE}$, $U_{CE}$ & \SI{0.632}{\volt}, \SI{6.46}{\volt} & \SIrange{0.5}{0.7}{\volt}; $U_T/2=\SI{7.2}{\volt}$ ($-\SI{10}{\percent}$)\\
+    M1 b) saturation & \mVpp{152} & $\approx\mVpp{172}$ from the Q-point ($-\SI{12}{\percent}$)\\
+    M1 c) gain, phase at \SI{1}{\kilo\hertz} & $\Au=72.8$ (\SI{37.24}{\decibel}), \SI{175}{\degree} & $\approx77\ldots112$ for $\beta=120\ldots500$ ($-5\,\%$ to $-35\,\%$); \SI{180}{\degree}\\
+    M1 d) $f_l$, $f_u$, $B$ (with $C_3$) & \SI{66}{\hertz}, \SI{12.58}{\kilo\hertz}, \SI{12.51}{\kilo\hertz} & $f_l\approx\SI{65}{\hertz}$; $f_u\approx\SIrange{11}{16}{\kilo\hertz}$\\
+    M1 e) $f_u$ without $C_3$ & \SI{82.8}{\kilo\hertz} & $\approx\SIrange{70}{103}{\kilo\hertz}$; factor 6.6 above the value with $C_3$\\
+    M1 f) $f_u$, cascode & \SI{217.8}{\kilo\hertz} & Miller effect suppressed: 2.6$\times$ (vs.\ e) and 17.3$\times$ (vs.\ d)\\
+    M2 a), b) gain, phase & $\Au=0.78$; \SI{0}{\degree} up to \SI{100}{\kilo\hertz}, \SI{19}{\degree} at \SI{1}{\mega\hertz} & $\Au\approx0.96$ ($-\SI{19}{\percent}$); \SI{0}{\degree}\\
+    M2 c) $R_{in}$ & \SI{69.5}{\kilo\ohm} & $\lesssim\SI{41}{\kilo\ohm}$ (about $+\SI{80}{\percent}$, not fully explained)\\
+    M2 d) $R_{in}$, bootstrapped & \SI{309.3}{\kilo\ohm} & \SIrange{108}{351}{\kilo\ohm}; 4.45$\times$ higher than c)\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The CE amplifier gives a large voltage gain (72.8, \SI{37.2}{\decibel}) with a phase inversion of about \SI{180}{\degree}, but its bandwidth is limited at high frequencies by the Miller effect: with the \SI{22}{\pico\farad} capacitor $C_3$ the upper cut-off was only \SI{12.58}{\kilo\hertz}, without it \SI{82.8}{\kilo\hertz}, and with the cascode connection \SI{217.8}{\kilo\hertz} at the same mid-band gain. The CC amplifier has a voltage gain below 1, no phase shift and a flat response up to the MHz range, and its input resistance, \SI{69.5}{\kilo\ohm}, can be increased by a factor of 4.45 by bootstrapping.
+
+Most results agree with simple theoretical estimates within the uncertainty of the transistor parameters ($\beta$, $C_{CB}$) and of the reading of the oscilloscope. The exceptions are the input resistance in M2 c), which is about 1.8 times larger than the upper limit set by the bias divider, and the CC gain of 0.78, which is lower than expected; both are probably connected with a residual series resistance or the judgement of the half-amplitude point, which we could not verify.
+
+\paragraph{Sources of error and limitations.} (1) The capacitor $C_3$ was unintentionally left in the circuit during tasks c) and d); the data are valid for the amplifier with $C_3$, and task e) provides the comparison without it. (2) The value $U_C=\SI{0.712}{\volt}$ in the laboratory notes was a misplaced decimal point and was corrected to \SI{7.12}{\volt} (see task a)). (3) The component values were taken from the nominal values of the panel and not measured, so the theoretical estimates carry the component tolerances and the unknown $\beta$ of the transistors. (4) The output voltages were read with a resolution of \SI{20}{\milli\volt}, the cut-off frequencies and the saturation onset were judged by eye.
+
+% =====================================================
+%                      REFERENCES
+% =====================================================
+\begin{thebibliography}{9}
+  \bibitem{guide} Budapest University of Technology and Economics, Electronics Laboratory (BMETE80AP00): \emph{Measurement of basic circuits of transistor amplifiers}, laboratory guide, pp.~10/1--10/10.
+  \bibitem{sedra} A.~S.~Sedra, K.~C.~Smith: \emph{Microelectronic Circuits}, 7th ed., Oxford University Press, 2015.
+  \bibitem{horowitz} P.~Horowitz, W.~Hill: \emph{The Art of Electronics}, 3rd ed., Cambridge University Press, 2015.
+  \bibitem{miller1920} J.~M.~Miller: Dependence of the input impedance of a three-electrode vacuum tube upon the load in the plate circuit, \emph{Scientific Papers of the Bureau of Standards}, vol.~15, no.~351, pp.~367--385, 1920.
+  \bibitem{bc182} Central Semiconductor: \emph{BC182 silicon NPN transistor}, datasheet, R0 (26 October 2017) (typical data for the BC182: $h_{FE}=120\ldots500$ at $I_C=\SI{2}{\milli\ampere}$, $C_{ob}\le\SI{5}{\pico\farad}$, $f_T\ge\SI{150}{\mega\hertz}$).
+\end{thebibliography}
+
+\end{document}

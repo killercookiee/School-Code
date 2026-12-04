@@ -1,0 +1,39 @@
+R_H at set point = 30.3 kOhm
+ideal: t_charge = 11.20 us -> f = 89.3 kHz ; t_discharge(RL=0.3k) = 0.797 us
+Thevenin RH=52k: t_ch=14.18 us t_dis=0.797 us f=66.8 kHz
+Thevenin RH=40k: t_ch=15.68 us t_dis=0.797 us f=60.7 kHz
+Thevenin RH=30k: t_ch=18.97 us t_dis=0.797 us f=50.6 kHz
+numeric (R_H(V) linear 52k->30k): T = 18.68 us, f = 53.5 kHz
+peak device current = 9.30 mA
+E_C = C(Vset^2-Vreset^2)/2 = 3.85 nJ
+per cycle: from source 15.13 nJ, dissipated in device 6.47 nJ ; mean power 0.81 mW
+f vs C (RS=10k, V0=4):
+   C=0.1 nF  f=535.4 kHz  f*C=5.35e-05
+   C=0.33 nF  f=162.2 kHz  f*C=5.35e-05
+   C=1 nF  f=53.5 kHz  f*C=5.35e-05
+   C=3.3 nF  f=16.2 kHz  f*C=5.35e-05
+   C=10 nF  f=5.4 kHz  f*C=5.35e-05
+f vs V0 (RS=10k, C=1n):
+   V0=3.6 V  f=none kHz
+   V0=3.8 V  f=38.4 kHz
+   V0=4.0 V  f=53.5 kHz
+   V0=4.2 V  f=64.6 kHz
+   V0=4.4 V  f=74.1 kHz
+   V0=4.6 V  f=82.8 kHz
+   V0=4.8 V  f=91.0 kHz
+   V0=5.0 V  f=98.7 kHz
+   V0=5.2 V  f=106.2 kHz
+   V0=5.4 V  f=113.3 kHz
+   V0=5.6 V  f=120.2 kHz
+   V0=5.8 V  f=126.9 kHz
+   V0=6.0 V  f=133.3 kHz
+   V0=6.2 V  f=139.6 kHz
+   V0=6.4 V  f=145.7 kHz
+   V0=6.6 V  f=151.5 kHz
+   V0=6.8 V  f=157.2 kHz
+   V0=7.0 V  f=162.6 kHz
+f vs RS (C=1n, V0=5):
+   RS=4.7k f=none kHz
+   RS=10.0k f=98.7 kHz
+   RS=22.0k f=27.1 kHz
+figures written

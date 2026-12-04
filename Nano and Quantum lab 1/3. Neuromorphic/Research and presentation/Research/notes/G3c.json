@@ -1,0 +1,165 @@
+{
+ "id": "G3c",
+ "title": "Sample programs II: spiking neurons built from our device",
+ "summary": "All results are simulations built from the measured I(V) of device R5C5 (Task 2); scripts in Research/simulations/G3c/ (g3c_1..5, each < 1 min, outputs *.out). A one-switch LIF neuron (C parallel to the device) with the measured non-ohmic leak fires between the measured set current 92 +- 4 uA and the holding current 0.67 mA (latch-up / excitation block above), at 21-207 kHz for C = 1 nF; the constant-40-kOhm estimate of the rheobase (70 uA) is about 25 % low. The bench version is the Task-5 oscillator: with the leak included, R_S = 10 kOhm, C = 1 nF, V0 = 4 V gives about 60 kHz (45-70 kHz over the V_set drift; consolidated over the chapters about 55-60 kHz, 58 kHz; a model prediction, nothing measured), lower than the report's ~100 kHz open-circuit estimate. Energy per spike: capacitor energy C(Vset^2-Vreset^2)/2 = 3.8 nJ x C/nF, plus 60-180 % leak energy in the energy dissipated in the device per cycle (Task-5 oscillator: about 6 nJ in the device, 14-15 nJ drawn from the supply per period), 3-6 orders above the biological reference values quoted by Yi 2018. Threshold noise (assumed i.i.d., 1/3/10 %) gives ISI CV 0.04-0.09 at 3 %, a sigmoidal firing probability, and a 40-neuron rate-coded classifier keeps 0.968 +- 0.034 accuracy (two moons) versus 0.984 ideal and 0.876 linear; two devices in Yi's circuit give tonic spiking (ISI 29-38 us at 40-120 uA), excitation block above ~150 uA and bursting (7 spikes per burst at 100 uA), but not Yi's Class 1 onset.",
+ "key_numbers": [
+  {
+   "quantity": "rheobase of one-switch LIF (measured leak)",
+   "value": "92 +- 4 uA (constant 40 kOhm model: 70 uA)",
+   "source_key": "own: g3c_1_lif.py",
+   "where_in_source": "g3c_1_lif.out"
+  },
+  {
+   "quantity": "upper edge of firing window (LRS latch-up)",
+   "value": "0.67 mA (0.96 mA in one loop)",
+   "source_key": "own: g3c_1_lif.py",
+   "where_in_source": "lab report Table set/reset"
+  },
+  {
+   "quantity": "Task-5 oscillator R_S=10k, C=1nF, V0=4V",
+   "value": "60 kHz (45-70 kHz over V_set 2.90-2.67 V); consolidated over the chapters about 55-60 kHz (58 kHz); model prediction, not measured",
+   "source_key": "own: g3c_1_lif.py",
+   "where_in_source": "g3c_1_lif.out"
+  },
+  {
+   "quantity": "energy per spike",
+   "value": "3.8 nJ x C/1nF (capacitor energy); energy dissipated in the device per cycle (current-source drive) 1.6-2.8 x that",
+   "source_key": "own: g3c_1_lif.py",
+   "where_in_source": "g3c_1_lif.out"
+  },
+  {
+   "quantity": "brain energy per spike (reference)",
+   "value": "5.6 fJ; bio-competitive < 0.1 pJ",
+   "source_key": "yi2018biological",
+   "where_in_source": "Discussion, p. 9"
+  },
+  {
+   "quantity": "ISI CV at 3 % threshold spread",
+   "value": "0.088 (0.12 mA), 0.047 (0.2 mA), 0.037 (0.4 mA)",
+   "source_key": "own: g3c_2_stochastic.py",
+   "where_in_source": "g3c_2_stochastic.out"
+  },
+  {
+   "quantity": "classifier accuracy (two moons, 40 neurons)",
+   "value": "ideal 0.984+-0.009; 3% noise 0.968+-0.034; 10% 0.929+-0.086; linear 0.876+-0.015",
+   "source_key": "own: g3c_5_classifier.py",
+   "where_in_source": "g3c_5_classifier.out"
+  },
+  {
+   "quantity": "Yi tonic neuron element values",
+   "value": "RL 5 kOhm, C1 5 nF, C2 2 nF, +-1.5 V, ~1 nF stray",
+   "source_key": "yi2018biological",
+   "where_in_source": "Supplementary Table 2"
+  }
+ ],
+ "sources": [
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "two-device VO2 neuron, 23 behaviours, circuit values in Supp. Table 2 (via Europe PMC)"
+  },
+  {
+   "key": "pickett2013scalable",
+   "doi": "10.1038/nmat3510",
+   "title": "A scalable neuristor built with Mott memristors",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "first two-NbO2-memristor neuristor (abstract only)"
+  },
+  {
+   "key": "liu2023artificial",
+   "doi": "10.1002/adma.202205047",
+   "title": "Artificial Neuronal Devices Based on Emerging Materials",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "review; Table 3 compares LIF neurons (NbO2 ~1 MHz, VO2 ~10 MHz)"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "group's device: Vset 1.71 V, 1e4-1e5 cycles, both polarities"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "intrinsic limit: 15 ps set, few fJ, reset in 100s of ps"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/G3c/G3c_lif_fI.pdf",
+   "caption": "Measured leak, f-I curve with silent and latch-up regions, Task-5 oscillator frequency vs V0",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3c/G3c_energy.pdf",
+   "caption": "Time constants and energy per spike vs C, validity floor",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3c/G3c_stochastic.pdf",
+   "caption": "ISI histograms, CV vs current, firing-probability sigmoid",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3c/G3c_coincidence.pdf",
+   "caption": "Coincidence detection traces and fire/no-fire map",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/G3c/G3c_two_device.pdf",
+   "caption": "Yi-type two-device neuron with R5C5 parameters: tonic spiking, spike detail, bursting",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3c/G3c_classifier.pdf",
+   "caption": "Two-moons classifier with 40 simulated VO2 neurons; accuracy with noise",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "'Our device is already a neuron': circuit sketch + f-I curve with silent / firing / latch-up bands (G3c_lif_fI b)",
+  "Task-5 outlook slide: expected about 55-60 kHz (45-70 kHz over the V_set drift; model, not measured) at 4 V, 10 kOhm, 1 nF (G3c_lif_fI c)",
+  "Energy slide: 3.8 nJ per spike at 1 nF (capacitor energy) vs 5.6 fJ brain; why (Vset^2, leak)",
+  "Sample program: 40-neuron spiking classifier, 97 % with 3 % threshold noise"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why is the rheobase not V_set/R_HRS?",
+   "a": "Leak is non-ohmic (49 -> 31 kOhm before set); the rheobase is the measured set current, 92 uA."
+  },
+  {
+   "q": "What would the Task-5 oscillator frequency be?",
+   "a": "About 60 kHz (45-70) for 10 kOhm, 1 nF, 4 V once the device leak is included; consolidated over the chapters about 55-60 kHz (58 kHz). A model prediction, nothing was measured."
+  },
+  {
+   "q": "Is the 3 % spread stochasticity?",
+   "a": "No: the 4 loops drift monotonically 2.90 -> 2.67 V (8 %); four values cannot separate drift from scatter (rank test p = 0.08), but the group's Pt/Ti devices show only about 1 % intrinsic spread, so most of it is a change of the device or its temperature; noise would need hundreds of cycles to show."
+  },
+  {
+   "q": "What limits the speed?",
+   "a": "Charging time R_HRS C at nF; at small C the thermal reset (0.12-1 us on 2p2, 100s of ps in optimised devices)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Lab report Task-5 estimate (~100 kHz at 4 V, 10 kOhm, 1 nF) neglects the device leak; with the measured leak the model gives 60 kHz (45-70 kHz).",
+  "The brief's rheobase V_set/40 kOhm = 70 uA contradicts the measured set current 92 +- 4 uA (chord resistance at set 31 kOhm).",
+  "The measured 3 % V_set spread is mostly monotonic drift over 4 loops, not demonstrated noise.",
+  "LRS at mA discharge currents, the switching threshold on us time scales and R5C5's own relaxation time were never measured (its DC heat path is slower than about 5-12 us, an inference; the 0.12 us dead time belongs to device 2p2); they are assumptions of the model.",
+  "Two-device model: with Yi's C2 < C1 the onset is abrupt (0 at 33 uA, 25 kHz at 35 uA), so Yi's Class 1 excitability is not reproduced by the instant-switch model (no continuous thermal state)."
+ ]
+}

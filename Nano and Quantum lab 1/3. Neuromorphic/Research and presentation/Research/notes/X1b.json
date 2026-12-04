@@ -1,0 +1,249 @@
+{
+ "id": "X1b",
+ "title": "The examiners' own VO2 papers, figure by figure (II): oscillators, neural circuits and networks",
+ "summary": "Digest of the group's 2025-2026 circuit papers: Pollner et al. 2026 (Adv. Electron. Mater. 12, e00433: passive VO2 oscillators up to 167 MHz), Molnar et al. 2026 (Adv. Electron. Mater. 12, e00353: Ta2O5 detector plus VO2 firing stage, self-resetting neuron), Torok et al. 2026 (Biomed. Signal Process. Control 125, 110761: VO2 oscillator as rate encoder for a cochlear implant) and the Ta2O5-only preprint Molnar et al. arXiv:2608.04856. Pollner shows that removing C and cables from the oscillating node (series resistor a few mm away on a 50-ohm line, matched scope) lifts the frequency to 75-100 MHz routinely and 167 MHz at best, with the device reset time (ns, strongly dependent on residual voltage and repetition) as the final limit. The group's conventional oscillator needs RS > 4.5 kOhm, essentially our R5C5 condition of 4.3 kOhm. Recomputing their Fig. 2a simulation with the two-state RC formula including the HRS leak and the doubled generator voltage reproduces it within reading precision, and their nF measurements fall on or up to ~1.6x below it, which supports our leak-included Task-5 estimate (two-state 50-65 kHz; settled about 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the measured V_set drift, a model prediction, not 100 kHz); Torok's published R, C and Vin do not close with the thresholds of the device in their Fig. 3d. Our design is marginal (HRS divider voltage 3.02 V vs Vset 2.79-2.90 V), so Task 5 would likely have shown a jittery 55-60 kHz sawtooth (45-70 kHz over the V_set drift) or no oscillation; 5 V drive would be robust.",
+ "key_numbers": [
+  {
+   "quantity": "record passive VO2 oscillator frequency",
+   "value": "167 MHz (previous VO2 record 9-11 MHz)",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 1d, p. 2-3"
+  },
+  {
+   "quantity": "series resistance needed for self-oscillation (their device)",
+   "value": "RS > 4500 Ohm",
+   "source_key": "pollner2026vo",
+   "where_in_source": "p. 3"
+  },
+  {
+   "quantity": "conventional oscillator example",
+   "value": "406 kHz, Vbias ~0.5-2.2 V, ~4 mA spikes (read; RS, C, V0 not stated)",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 1c"
+  },
+  {
+   "quantity": "simulation parameters",
+   "value": "RS 22 kOhm, RHRS 28 kOhm, RLRS 180 Ohm, V0 5 V, Vset 2.4 V, Vreset 0.45 V",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 2a caption, p. 3"
+  },
+  {
+   "quantity": "voltage build-up time d=6.5 mm",
+   "value": "2.2 ns = 68 round trips; ~57 round trips before next set",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Eq. 3, p. 5; Fig. 3e"
+  },
+  {
+   "quantity": "rise/fall in oscillator at 103 MHz (100 GHz setup, RS 16 kOhm)",
+   "value": "1.2 ns / 3.4 ns",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 6, p. 9"
+  },
+  {
+   "quantity": "pulsed reset time vs readout offset 0.31/0.53/0.59/0.64 V",
+   "value": "4.4 / 9.6 / 28.8 / >>100 ns",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 5e-g, p. 8"
+  },
+  {
+   "quantity": "reset after 1 vs 10 pulses",
+   "value": "6.8 ns vs 16.6 ns",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 5h-j, p. 8"
+  },
+  {
+   "quantity": "on-chip meander RS 30 kOhm, d~1.5 mm",
+   "value": "no oscillation; with C=1 pF 47.7 MHz",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 4e, p. 6"
+  },
+  {
+   "quantity": "device statistics and endurance",
+   "value": ">50 devices; ~35% Vset<2.5 V, of these ~50% >50 MHz, ~20% >100 MHz; >2e13 cycles, 13% drift over life, <3% over 1e7",
+   "source_key": "pollner2026vo",
+   "where_in_source": "p. 9"
+  },
+  {
+   "quantity": "cochlear oscillator",
+   "value": "R 15 kOhm, C 611 nF; 467 Hz (room temperature) / 481 Hz (37 C) at Vin 3 V",
+   "source_key": "torok2026memristor",
+   "where_in_source": "Fig. 8, p. 5"
+  },
+  {
+   "quantity": "rate coding",
+   "value": "26-60 nm vibration -> ~90-800 Hz, linear",
+   "source_key": "torok2026memristor",
+   "where_in_source": "Fig. 7d, p. 5"
+  },
+  {
+   "quantity": "power estimate 16 channels",
+   "value": "~640 uW vs 10-100 mW digital",
+   "source_key": "torok2026memristor",
+   "where_in_source": "p. 6, Table 1"
+  },
+  {
+   "quantity": "VO2 firing stage",
+   "value": "RL 50 kOhm, Rs,V 1 kOhm, C 4.4 nF; ~0.45 mA spikes, period ~60 us (read)",
+   "source_key": "molnar2026neural",
+   "where_in_source": "Fig. 5 caption and 5d, p. 7"
+  },
+  {
+   "quantity": "neuron detection accuracy",
+   "value": "99% detector alone, 98% with VO2 stage and feedback",
+   "source_key": "molnar2026neural",
+   "where_in_source": "pp. 6, 8"
+  },
+  {
+   "quantity": "our Task 5 recompute",
+   "value": "no leak 80 kHz; leak RH 31-52 kOhm 50-65 kHz (settled about 55-60 kHz, consolidated 58 kHz, model); oscillation needs RH > 23 kOhm; 3.9 nJ/period capacitor energy (about 6 nJ dissipated in the device, 14-15 nJ drawn from the supply)",
+   "source_key": "own: scratch x1b_rc.py",
+   "where_in_source": "chapter ourlab box"
+  },
+  {
+   "quantity": "Pollner Fig. 2a recompute",
+   "value": "leak + 2V0=10 V: 162 MHz at 1 pF vs ~160 MHz read; with V0=5 V: 45 MHz",
+   "source_key": "own",
+   "where_in_source": "Synthesis"
+  }
+ ],
+ "sources": [
+  {
+   "key": "pollner2026vo",
+   "doi": "10.1002/aelm.202500433",
+   "title": "VO2 Oscillator Circuits Optimized for Ultrafast, 100 MHz-Range Operation",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "passive VO2 oscillators to 167 MHz; reset time is the limit"
+  },
+  {
+   "key": "pollner2025vo2",
+   "doi": "arXiv:2506.01139",
+   "title": "VO2 oscillator circuits optimized for ultrafast, 100 MHz-range operation (preprint with SI)",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "SI S2-S5: build-up formula, Simulink rate model"
+  },
+  {
+   "key": "molnar2026neural",
+   "doi": "10.1002/aelm.202500353",
+   "title": "Neural Information Processing and Time-Series Prediction with Only Two Dynamical Memristors",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Ta2O5 detector + VO2 oscillator neuron, NARMA2 with two devices"
+  },
+  {
+   "key": "torok2026memristor",
+   "doi": "10.1016/j.bspc.2026.110761",
+   "title": "Memristor-driven spike encoding for fully implantable cochlear implants",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 oscillator rate-encodes MEMS vibration for cochlear implants"
+  },
+  {
+   "key": "molnar2026high",
+   "doi": "arXiv:2608.04856",
+   "title": "High-speed time-series prediction using compact memristor circuits with adjustable dynamics",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "Ta2O5 reservoir, kHz to MHz clock; no VO2"
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "noise grows 10x near thresholds; sets threshold variance"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "15 ps set, 600 ps relaxation, 2 fF (as cited by Pollner)"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "device paper, outlook only"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/X1b/pollner_fig1.png",
+   "caption": "406 kHz and 167 MHz oscillators, stack, SEM, I(V)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/X1b/pollner_fig4.png",
+   "caption": "measured f vs d and V0; meander needs 1 pF",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/X1b/pollner_fig5.png",
+   "caption": "pulsed set/reset times vs amplitude, offset, repetition",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/X1b/molnar_fig2.png",
+   "caption": "Ta2O5 and VO2 I(V), neuron schematic",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/X1b/molnar_fig5.png",
+   "caption": "detector-triggered VO2 firing and self reset",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/X1b/torok_fig7.png",
+   "caption": "MEMS-driven VO2 spike rate coding 90-800 Hz",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Side-by-side: our planned Task-5 circuit and Pollner Fig. 1a/1c (406 kHz sawtooth) with the load-line condition 4.3 vs 4.5 kOhm",
+  "One slide: why the oscillator cannot use the 15 ps switching: Pollner Fig. 5 reset vs residual voltage",
+  "Table: Task-5 estimate no leak 80 kHz vs with leak about 55-60 kHz (58 kHz consolidated, model), validated by Pollner Fig. 2a recompute",
+  "Outlook: group applications (cochlear encoder 100-800 Hz, neuron with Ta2O5 detector, 100 MHz ONN building blocks)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why RS > 4.3 kOhm?",
+   "a": "load line must miss both HRS and LRS branches: RS > (Vset-Vreset)/(Ireset-Iset); group finds 4.5 kOhm"
+  },
+  {
+   "q": "50 or 100 kHz?",
+   "a": "HRS leak lowers the charging target to 3.02 V: about 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift; model, not measured; our two-state 50-65 kHz); same formula reproduces Pollner Fig. 2a"
+  },
+  {
+   "q": "Why not GHz if set is 15 ps?",
+   "a": "in oscillator the device sits near Vset/Vreset; near-threshold set takes ns and reset 4-100 ns; without delay the oscillation dies (Fig. 4e)"
+  },
+  {
+   "q": "How to measure Task 5?",
+   "a": "step through 10 kOhm, 1 nF across device, high-Z scope on device; cable ~100 pF shifts f ~10%; current via small sense resistor"
+  }
+ ],
+ "contradictions_or_doubts": [
+  "papers/pollner2026vo.pdf is the arXiv v1 preprint; numbers and page/figure references in the chapter are from the published version (real.mtak.hu/231189), opened from a scratch copy; published SI (S5-S10) not opened",
+  "Torok: R 15 kOhm, C 611 nF, Vin 3 V cannot give 467 Hz with the Fig. 3d thresholds (2.65/0.5 V): RC gives 52 Hz and with RHRS<=100 kOhm no oscillation; Fig. 7 (3.6 V, ~370 Hz) vs Fig. 8 (3 V, 467 Hz) runs opposite to the Vin dependence: probably different devices",
+  "Torok cites Pollner for 15-30% spread across 70 devices; published Pollner says >50 devices",
+  "Electrode thickness 60 nm Au (Pollner) vs 50 nm Au (Torok); both PLD VO2 on Al2O3, unlike Pt/Ti on VO2 on SiO2 shown for our chip in the manual's Fig. I.3.1b",
+  "Several values are read from figures (thresholds, 406 kHz waveform levels, Molnar firing period ~60 us); Pollner gives no power/energy, our ~1 pJ/period is an order-of-magnitude estimate",
+  "The match of Pollner Fig. 2a to the 2V0 leak-included RC formula is our inference",
+  "Pollner Eq. 3 (main text) reproduces the stated 2.2 ns / 68 round trips; the SI derivation with t=(2N-1)dt would give about twice that: a factor-2 tension inside the paper, not resolved here",
+  "RS of the 167 MHz record trace is not stated (SI S3 gives d=6.5 mm; its simulation uses 30.77 kOhm)"
+ ]
+}

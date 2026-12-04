@@ -1,0 +1,279 @@
+\chapter{Uncertainty budgets of our results}\label{ch:X2}
+
+\begin{takeaways}
+\begin{itemize}
+\item The reference resistor from DC is $R=\SI{5.17+-0.03}{\kilo\ohm}$, not $\pm0.01$: the fit error is \SI{1}{\ohm}, the reading of \RS{} gives \SI{12}{\ohm} and a possible gain mismatch of the two myDAQ inputs up to \SI{23}{\ohm} (upper bound from the full-scale accuracy) \cite{ni2019mydaq}. The ratio $R/\RS=\num{2.3822}$ needs no \RS{} and is the robust DC result.
+\item The pulsed value $\SI{5.04+-0.09}{\kilo\ohm}$ (report: $\pm0.06$) is dominated by the unknown gain ratio of oscilloscope channel~1 on two vertical ranges (data sheet for the XDS3102A: \SI{1.5}{\percent} each at $\ge\SI{5}{\milli\volt}$/div) \cite{owon2023xds3000}. With this budget DC and pulsed differ by $1.4\sigma$: the \SI{2.5}{\percent} gap is explained.
+\item The needle contacts cannot hide the \SI{470}{\ohm}: the same-pad test ($\eta=0.983$) allows at most about \SI{2}{\ohm} in series. The excess sits in the resistor; a common scale error of the handheld meter of about \SI{3}{\percent} would remove the remaining DC--pulsed gap (hypothesis).
+\item $\TIMT$ on heating is $\SI{60.4+-2.1}{\celsius}$ (standard uncertainty) after the IEC~60751 correction of $-\SI{0.35}{\kelvin}$ \cite{tisbaa275rtd}. The largest term is the myDAQ DMM accuracy, $\pm(\SI{0.8}{\percent}+\SI{3}{\ohm})=\pm\SI{3.4}{\kelvin}$ as a bound \cite{ni2019mydaq}. The shortfall against \SI{340}{\kelvin} \cite{pouget2021basic} is $6.5\pm2.1$\,K, which is significant: the one-sided biases (linear formula, leads, self-heating, gradient) all push the reading up, and even with the two-sided terms at their limits the reading stays at or below \SI{65.7}{\celsius}. But \SI{340}{\kelvin} is one of several reference values: crystals give \SIrange{65}{68}{\celsius}, our loop centre lies \SIrange{5.6}{8.5}{\kelvin} below that range and about \SI{3}{\kelvin} below the group's published nanogap device (66.2\,/\,\SI{59.0}{\celsius}) (Chapter~\ref{ch:S1}). For the talk the settled quote is \SI{61+-1}{\celsius} / \SI{58+-1}{\celsius} for the reproducibility, with about \SI{2}{\kelvin} more on the absolute scale from this budget.
+\item $\Vset=\SI{2.79}{\volt}$ with a loop-to-loop s.d.\ of \SI{0.09}{\volt} (itself uncertain by about \SI{40}{\percent} for $n=4$ \cite{jcgm2008gum}). The fall from \SI{2.90}{} to \SI{2.67}{\volt} is suggestive (two-sided rank $p=0.08$), not proven. $\Vreset=\SI{0.30}{\volt}$ in three of four loops.
+\item $t_{50}=\SI{0.12}{\micro\second}$ (device 2p2, recorded by the supervisor; evaluation ours) is robust: changing the moving average from 0 to \SI{70}{\nano\second} moves it by at most \SI{5}{\nano\second}; the scatter (\SI{25}{\nano\second}) is over eight readout levels, one shot each. The ``set within \SI{10}{\nano\second}'' is only the first halving; the delay is \SIrange{30}{40}{\nano\second} from the plateau but \SIrange{50}{60}{\nano\second} from the half-height of the pulse edge.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+An examiner asks two things about every number on a slide: how large is its uncertainty, and how many digits does that support. The international rules are those of the GUM \cite{jcgm2008gum}. Each input $x_i$ gets a \emph{standard uncertainty} $u(x_i)$, the standard deviation of what we know about it. A \emph{Type~A} evaluation uses the scatter of repeated readings; the standard uncertainty of a mean of $n$ readings is $s/\sqrt n$ (GUM 4.2). A \emph{Type~B} evaluation uses other knowledge, typically a data-sheet bound. If we know only that a quantity lies within $\pm a$, it is treated as uniform and $u=a/\sqrt3$ (GUM 4.3.7). For a result $y=f(x_1,\dots,x_N)$ with independent inputs the combined standard uncertainty is
+\begin{equation}
+u_c^2(y)=\sum_i\left(\frac{\partial f}{\partial x_i}\right)^2u^2(x_i).
+\label{X2:eq:gum}
+\end{equation}
+Correlated inputs add a covariance term; when two quantities share the same error (one meter, one gain), it cancels in their ratio or difference. This cancellation is the main tool of this chapter.
+
+A standard deviation from $n$ values is itself uncertain: its relative standard deviation is about $[2(n-1)]^{-1/2}$ (GUM 4.3.2, Note), i.e.\ \SI{41}{\percent} for $n=4$. So an $s$ from four loops has one significant digit at best. The GUM recommends quoting $u_c$ with at most two significant digits and rounding the value to match (GUM 7.2.6) \cite{jcgm2008gum}. Systematic effects that are known are \emph{corrected}; only the uncertainty of the correction enters the budget (GUM 3.2.3--3.2.4).
+
+\section{Sources of the instrument data}
+
+\source{ni2019mydaq}{National Instruments, NI myDAQ Device Specifications (2019)}
+Analog input: 16 bit, $\pm\SI{10}{\volt}$ and $\pm\SI{2}{\volt}$, absolute accuracy at full scale \SI{22.8}{\milli\volt} typical and \SI{38.9}{\milli\volt} maximum on the \SI{10}{\volt} range (Table~1; no split into gain and offset). Analog output limited to \SI{2}{\milli\ampere}, output impedance \SI{1}{\ohm}. DMM: 3.5 digits; \SI{2}{\kilo\ohm} range with \SI{1}{\ohm} resolution and accuracy $\pm(\SI{0.8}{\percent}\text{ of reading}+\SI{3}{\ohm})$, ``exclusive of lead wire resistance'' (Table~7). The test current of the resistance function is not stated.
+
+\source{owon2023xds3000}{OWON, XDS3000 Technical Specifications (2023)}
+XDS3102A: \SI{100}{\mega\hertz}, rise time $\le\SI{3.5}{\nano\second}$, 12-bit vertical resolution, input \SI{1}{\mega\ohm}$\pm\SI{2}{\percent}\parallel\SI{15}{\pico\farad}$ (the \SI{50}{\ohm} input is listed only for other models), DC gain accuracy (XDS3102A row of the table) \SI{3}{\percent} at \SI{1}{\milli\volt}/div, \SI{2}{\percent} at \SI{2}{\milli\volt}/div and \SI{1.5}{\percent} at $\ge\SI{5}{\milli\volt}/div$ (the \SI{2}{\percent} for $\ge\SI{2}{\milli\volt}/div$ belongs to the XDS3102 without A).
+
+\source{siglent2017sdg1000x}{Siglent, SDG1000X Data Sheet (2017)}
+\SI{150}{\mega\sample\per\second}, 14 bit, \SI{60}{\mega\hertz}; arbitrary waveforms up to \SI{6}{\mega\hertz} with \SI{6.7}{\nano\second} peak-to-peak jitter. Time is referenced to the CH2 crossing of the same shot, so this jitter cancels; the amplitude accuracy does not enter either, since CH2 measures the input.
+
+\source{tisbaa275rtd}{Texas Instruments, A Basic Guide to RTD Measurements (SBAA275A)}
+Callendar--Van Dusen equation $R=R_0(1+AT+BT^2)$ above \SI{0}{\celsius}, with $A=\num{3.9083e-3}$\,K$^{-1}$, $B=\num{-5.775e-7}$\,K$^{-2}$ (IEC~60751). Class~B tolerance $\pm(0.3+0.005|T|)$\,\si{\celsius}. In a two-wire connection the lead resistance ``cannot be separated from the RTD measurement''.
+
+\source{yageo2022rcl}{YAGEO, RC\_L chip resistor specification (2022)}
+Used only for the marking convention: on 0805 and larger chips a four-digit code (our ``4701'') marks a \SI{1}{\percent} or \SI{0.5}{\percent} part; the 0805 size has a TCR of $\pm\SI{100}{}\,ppm/K$. (The manual calls our resistor a thin-film part, so its exact TCR is unknown; thin-film parts are usually tighter.)
+
+\source{pouget2021basic}{Pouget 2021, C. R. Physique (review)}
+Bulk \VO{} has its first-order metal--insulator transition at \SI{340}{\kelvin} (\SI{66.9}{\celsius}); this is our reference value for the budget below. Other crystal values span \SIrange{65}{68}{\celsius} (Chapter~\ref{ch:S1}).
+
+All numbers below were recomputed from the raw files with \file{Research/analysis/X2/x2_budgets.py} (output in \file{x2_output.txt}).
+
+\section{(1) The series resistor \texorpdfstring{$\RS=\SI{2.170+-0.005}{\kilo\ohm}$}{RS}}
+
+\RS{} was read once with a handheld multimeter whose model is not recorded. The $\pm\SI{5}{\ohm}$ is a reading estimate, not the meter's accuracy specification, which is unknown. Typical handheld meters are specified to a few tenths of a per cent to \SI{1}{\percent} on this range \unverified{(no data sheet available)}; at \SIrange{0.5}{1}{\percent} the standard uncertainty is \SIrange{0.29}{0.58}{\percent}, i.e.\ \SIrange{6}{13}{\ohm}.
+
+\RS{} enters every result in the same way. $I=V_{\mathrm{AI1}}/\RS$ scales as $1/\RS$, every DC resistance $R=\RS\,\Vbias/V_{\mathrm{AI1}}$ scales as \RS, and every power $P=\Vbias I$ as $1/\RS$. \Vset, \Vreset{} and \Vbias{} do not contain \RS{} at all. Because the error is common to all DC resistances, it cancels in every ratio ($R_{\mathrm{HRS}}/R_{\mathrm{met}}$, the \SI{32}{\percent} increase after the thermal cycle, the \SI{52}{} to \SI{31}{\kilo\ohm} drop before the set). One more point matters: \RS{} reads \SI{8.5}{\percent} above its nominal \SI{2}{\kilo\ohm} (lab notes), and the SMD resistor \SI{10}{\percent} above its nominal value, both through the same meter (Section~2).
+
+\section{(2) The reference resistor from DC}
+
+\paragraph{Fit and ratio.} The two sweeps give $5168.2\pm0.8$ and $5170.6\pm0.7$\,\si{\ohm} (fit errors), residuals \SI{0.1}{\micro\ampere} r.m.s. The slope of \Vbias{} against $V_{\mathrm{AI1}}$ gives $R/\RS=\num{2.3817}$ and \num{2.3828} directly, without \RS.
+
+\paragraph{Gains and offsets.} The offsets (AI1 about $-\SI{0.7}{\milli\volt}$) only move the intercept $I_0=-\SI{0.36}{\micro\ampere}$, not the slope. For the gains write $V_{\mathrm{AI0}}\to g_0V_0$, $V_{\mathrm{AI1}}\to g_1V_1$. Then
+\begin{equation}
+R_{\mathrm{meas}}=\RS\frac{g_0V_0-g_1V_1}{g_1V_1}=\RS\left[\frac{g_0}{g_1}\frac{V_0}{V_1}-1\right],\qquad
+\frac{\delta R}{R}=\frac{V_0/V_1}{V_0/V_1-1}\,\delta\!\left(\frac{g_0}{g_1}\right).
+\end{equation}
+A gain error \emph{common} to both inputs cancels exactly. Only the mismatch $g_0/g_1$ remains, amplified by $(V_0/V_1)/(V_0/V_1-1)=1.42$ at $V_0/V_1=(R+\RS)/\RS=3.38$. The data sheet gives only the total full-scale error, at most $\SI{38.9}{\milli\volt}/\SI{10}{\volt}=\SI{0.39}{\percent}$ \cite{ni2019mydaq}. Taking this as an independent rectangular gain bound for each input gives $u(g_0/g_1)=\SI{0.32}{\percent}$ and $u(R)=\SI{23}{\ohm}$. This is an \emph{upper bound}: much of the full-scale error is offset and reference error shared by both inputs, and AO0 and AI0 agreed within \SI{3}{\milli\volt} over the whole sweep.
+
+\begin{table}[H]
+\centering\small
+\caption{Budget of the DC resistance of the SMD resistor.}
+\label{X2:tab:dc}
+\begin{tabular}{lcccc}
+\toprule
+Source & Type & Size & How estimated & $u(R)$ (\si{\ohm})\\
+\midrule
+Fit of $I(\Vbias)$, two sweeps & A & \SI{2.4}{\ohm} apart & half the difference & 1.2\\
+\RS{} reading & B & $\pm\SI{5}{\ohm}$ & taken as standard uncertainty & 12\\
+Gain mismatch AI0/AI1 & B & $\le\SI{0.39}{\percent}$ each & rectangular, $\times1.42$ & $\le23$\\
+Offsets of AI0, AI1 & -- & \SI{0.7}{\milli\volt} & absorbed by the intercept & 0\\
+TCR of \RS{} and SMD & B & \SI{100}{}\,ppm/K, $\pm\SI{3}{\kelvin}$ & rectangular & 1.3\\
+\midrule
+Combined & & & Eq.~\eqref{X2:eq:gum} & \textbf{26}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Result: $R=\SI{5.17+-0.03}{\kilo\ohm}$ (three significant digits). If the handheld meter is good only to \SI{1}{\percent}, \RS{} alone gives \SI{30}{\ohm} and $u_c\approx\SI{40}{\ohm}$.
+
+\paragraph{The \SI{470}{\ohm} above nominal.} What could add \SI{470}{\ohm}?
+\begin{itemize}
+\item \emph{Needle contacts and cables.} The same-pad pulse test puts both needles on one end cap of this resistor. $\eta=0.983$ corresponds to at most $2Z_0(1/\eta-1)=\SI{1.8}{\ohm}$ in series, if all the loss were resistance. The \SI{60}{\ohm} of the metallic \VO{} state (on Pt pads, a different surface) is a second, weaker bound. Contacts are excluded.
+\item \emph{Temperature.} At \SI{100}{}\,ppm/K a \SI{10}{\percent} change needs \SI{1000}{\kelvin} \cite{yageo2022rcl}. Excluded.
+\item \emph{The meter.} \RS{} and the needle reading of \SI{5.20}{\kilo\ohm} come from the same handheld meter, and the DC value is $2.3822\,\RS$. So ``DC agrees with the multimeter'' is not an independent check. The pulsed value does not use \RS{} or the meter. Requiring DC $=$ pulsed gives $\RS=5041/2.3822=\SI{2116}{\ohm}$, \SI{2.5}{\percent} below the reading, and the needle reading is \SI{3.2}{\percent} above the pulsed value. A common scale error of the handheld meter of about $+\SI{3}{\percent}$ would therefore reconcile all three values. This is a hypothesis at the $1\sigma$ level, not a finding. If instead \RS{} were exactly its nominal \SI{2.000}{\kilo\ohm}, DC would give \SI{4.76}{\kilo\ohm}, \SI{5.5}{\percent} below the pulsed value ($3.0\sigma$): disfavoured.
+\item \emph{The resistor itself.} Even the meter-independent pulsed value is $\SI{5.04+-0.09}{\kilo\ohm}$, \SI{7+-2}{\percent} above \SI{4.70}{\kilo\ohm}, while a four-digit marking means a \SI{1}{\percent} part \cite{yageo2022rcl}. The excess is in the resistor (wrong part, damage, or an earlier overload), as far as our data can tell. A four-wire reading with a calibrated meter would settle it.
+\end{itemize}
+
+\section{(3) Set and reset voltages}
+
+The four set points are 2.896, 2.797, 2.775 and \SI{2.673}{\volt}; the reset points 0.302, 0.300, 0.248 and \SI{0.297}{\volt}.
+
+\begin{table}[H]
+\centering\small
+\caption{Budget of \Vset{} and \Vreset.}
+\label{X2:tab:vset}
+\begin{tabular}{lccp{5.3cm}}
+\toprule
+Source & Type & $\Vset$ & Comment\\
+\midrule
+Loop-to-loop scatter, $s$ & A & \SI{91}{\milli\volt} & $\pm\SI{37}{\milli\volt}$ itself ($n=4$)\\
+Standard error of the mean, $s/\sqrt4$ & A & \SI{46}{\milli\volt} & 95\,\% interval $\pm t_{3}\,s/\sqrt4=\pm\SI{0.15}{\volt}$\\
+Step of the sweep (bias) & B & \SI{47}{}/\SI{19}{\milli\volt} & bias step $=\Delta V_{\mathrm{drive}}\,R/(R+\RS)$; reading the last point before the jump biases low by half a step\\
+myDAQ gain at $\approx\SI{3}{\volt}$ & B & $\le\SI{7}{\milli\volt}$ & bound, mostly common to both inputs\\
+Drift (trend) & -- & $-69\pm11$\,mV/loop & see text; makes the mean ill-defined\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Resolution.} The first loop used \SI{0.05}{\volt} drive steps, the three cycles \SI{0.02}{\volt}. With $R\approx\SI{31}{\kilo\ohm}$ at the set, one drive step is 47 or \SI{19}{\milli\volt} of bias. The true threshold lies between the last point before the jump and the next one, so the quoted values are low by half a step on average (\SI{24}{} and \SI{10}{\milli\volt}); $u=\text{step}/\sqrt{12}=14$ and \SI{5}{\milli\volt}. This is small against the scatter. The correction raises the first loop most, so it cannot create the downward trend.
+
+\paragraph{Drift: trend or scatter?} A straight line through the four values has slope $-69\pm11$\,mV/loop ($p=0.025$ with 2 degrees of freedom). This test is optimistic: four points, and the first loop came from a different file and step size. A distribution-free check: four values fall strictly in order with probability $1/24$ by chance; since we noticed the direction after the fact, the two-sided value $2/24=0.08$ is the honest one. The three like-for-like cycles alone give $p=0.23$. Verdict: suggestive, not established (Fig.~\ref{X2:fig:vset}a).
+
+\paragraph{s.d.\ or standard error?} Both are correct answers to different questions. The s.d.\ (\SI{0.09}{\volt}) describes how much the \emph{next} set will differ from the last; this is what an oscillator design needs. The standard error (\SI{0.05}{\volt}) is the uncertainty of the \emph{mean}, valid only if the loops are independent draws from one distribution. With a possible drift that assumption fails, so the s.d.\ is the safer number to quote, labelled as such. Neither supports more than two decimals.
+
+\paragraph{\Vreset.} The mean $0.287\pm0.026$\,V (s.d.) is pulled down by cycle~2, where the reset came at \SI{0.96}{\milli\ampere} instead of \SI{0.67}{\milli\ampere}. Without it, $0.300\pm0.003$\,V. In the LRS the bias hardly changes with the drive, so the bias resolution is a few millivolts; the myDAQ gain mismatch acting on $V_{\mathrm{AI0}}\approx\SI{1.74}{\volt}$ and $V_{\mathrm{AI1}}\approx\SI{1.45}{\volt}$ is at most \SI{5}{\milli\volt}. Better on a slide: ``$\Vreset=\SI{0.30}{\volt}$ (three loops within \SI{5}{\milli\volt}; one at \SI{0.25}{\volt})''.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/X2/x2_vset_pulsed.png}
+\caption{a) \Vset{} of the four loops (last point before the jump); the bar shows one bias step, within which the true threshold lies above the point. The dashed line is the fitted trend; its $p$ value overstates the evidence (see text), and the band is mean $\pm$ s.d. b) Standard-uncertainty budget of the pulsed resistance of the SMD resistor: the gain of CH1 on two different ranges dominates, then the throughput $\eta$; noise, quantisation and zero levels are below \SI{10}{\ohm}.\owncredit{raw files of Tasks 2 and 4, \file{x2_budgets.py}; specifications from \cite{owon2023xds3000}}}
+\label{X2:fig:vset}
+\end{figure}
+
+\section{(4) The transition temperature}
+
+The file gives $\TIMT=\SI{60.74}{\celsius}$ on heating and \SI{58.06}{\celsius} on cooling ($R=\SI{1}{\kilo\ohm}$ crossing, \SI{0.5}{\kelvin} bins). The sensor chain is: Pt1000 beside the chip, two wires, myDAQ DMM on the \SI{2}{\kilo\ohm} range, linear formula $T=(R_{\mathrm{PT}}-1000)/3.851$.
+
+\paragraph{Linear formula against IEC 60751.} At \SI{60}{\celsius} the true resistance is $1000(1+60A+3600B)=\SI{1232.42}{\ohm}$; the linear formula turns this into \SI{60.35}{\celsius}. The neglected quadratic term reads $+\SI{0.35}{\kelvin}$ too high at both 58 and \SI{60}{\celsius} \cite{tisbaa275rtd}. It is a known effect, so we correct it: $\TIMT=\SI{60.39}{\celsius}$ and \SI{57.70}{\celsius}. (Re-binning in the corrected scale shifted the cooling value by $-0.54$ instead; the extra \SI{0.2}{\kelvin} is a binning artefact, and we keep it as a binning term.)
+
+\paragraph{DMM accuracy, the largest term.} At $R_{\mathrm{PT}}=\SI{1234}{\ohm}$ the bound is $0.008\times1234+3=\SI{12.9}{\ohm}$ \cite{ni2019mydaq}. Divided by the local slope $R_0(A+2BT)=\SI{3.84}{\ohm\per\kelvin}$, this is $\pm\SI{3.35}{\kelvin}$, or $u=\SI{1.94}{\kelvin}$. About three quarters of it is the gain part (\SI{2.6}{\kelvin}), the rest the \SI{3}{\ohm} offset (\SI{0.8}{\kelvin}). It is the same for heating and cooling.
+
+\paragraph{The other terms.}
+\begin{itemize}
+\item \emph{Sensor tolerance:} class~B (assumed; the class is not documented) allows $\pm\SI{0.6}{\kelvin}$ at \SI{60}{\celsius}, $u=\SI{0.35}{\kelvin}$ \cite{tisbaa275rtd}.
+\item \emph{Two-wire leads:} not included in the DMM specification \cite{ni2019mydaq}; $\lesssim\SI{0.5}{\ohm}$ of leads would read $\lesssim\SI{0.13}{\kelvin}$ high \unverified{(lead resistance not measured)}.
+\item \emph{Resolution:} \SI{1}{\ohm} digit $=\SI{0.26}{\kelvin}$, $u=\SI{0.075}{\kelvin}$. \emph{Self-heating of the Pt1000:} the lab notes give \SI{1}{\milli\ampere} excitation, i.e.\ \SI{1.2}{\milli\watt} in the sensor \unverified{(test current not in the data sheet)}; it reads high.
+\item \emph{Ramp and lag:} measured near the transition, $+\SI{5.06}{\kelvin/\minute}$ on heating and $-\SI{4.68}{\kelvin/\minute}$ on cooling, one point per \SI{1.98}{\second} (\SI{0.17}{\kelvin} per point). A lag $\tau$ between sensor and device shifts the two branches by $\pm r\tau$ in opposite directions. If the whole measured hysteresis were lag, $\tau\le2.68/(r_h+r_c)=\SI{17}{\second}$, i.e.\ a shift of $\le\SI{1.4}{\kelvin}$ on one branch ($u=\SI{0.8}{\kelvin}$). This bound holds only if the device lags the sensor (lag widens the loop); a sensor that lags the chip narrows the loop (about \SI{0.17}{\kelvin} per second of lag) and is not bounded this way (Chapter~\ref{ch:W3}). The rates are equal within \SI{8}{\percent}, so the centre moves by $\le\SI{0.05}{\kelvin}$.
+\item \emph{Definition:} the steepest slope lies at 61.67 and \SI{58.30}{\celsius}; crossings of \SI{3}{\kilo\ohm} and \SI{300}{\ohm} give 59.8--61.7 (heating). With the \SI{1}{\kilo\ohm} convention fixed, $u\approx\SI{0.27}{\kelvin}$.
+\item \emph{Sensor beside the chip (gradient):} no number from our data. Its sign follows from the geometry if the sensor sits on the same plate as the chip: the device is on top of the chip, further from the heated plate and losing heat to the air, so it is cooler than the sensor and the reading at the transition is too \emph{high} (our inference). A sensor at the cooler edge of the plate would reverse the sign.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/X2/x2_T_budget.png}
+\caption{Standard-uncertainty budget of \TIMT{} on heating, after the $-\SI{0.35}{\kelvin}$ IEC~60751 correction. The myDAQ DMM specification dominates; the lag term applies to a single branch and almost cancels in the centre. The gradient between sensor and device is not included as a number (one-sided, see text).\owncredit{raw file \file{task_3_r5c5_RT.txt}, \file{x2_budgets.py}; specifications from \cite{ni2019mydaq,tisbaa275rtd}}}
+\label{X2:fig:T}
+\end{figure}
+
+\noindent Combined: $u_c=\SI{2.1}{\kelvin}$, so $\TIMT=\SI{60+-2}{\celsius}$ (heating) and \SI{58+-2}{\celsius} (cooling); one decimal is not supported. The settled quote (Chapter~\ref{ch:S1}) keeps the measured \SI{60.7}{} / \SI{58.1}{\celsius} as \SI{61+-1}{\celsius} / \SI{58+-1}{\celsius} for the reproducibility and adds that the absolute scale carries about \SI{2}{\kelvin} more (this budget; the $-\SI{0.35}{\kelvin}$ formula correction lies within it).
+
+\paragraph{Is ``below \SI{68}{\celsius}'' significant?} Compare like with like: heating with heating. Against \SI{340}{\kelvin} (\SI{66.9}{\celsius}) \cite{pouget2021basic} the shortfall is $6.5\pm2.1$\,K ($3.1\sigma$); against the report's \SI{68}{\celsius} it is $7.6\pm2.1$\,K. Worst case: DMM gain and offset at their limits ($+3.35$), class~B ($+0.6$) and lag ($+1.4$) all in the same direction give \SI{65.7}{\celsius}, still below. The other biases (leads, self-heating, gradient) can only make our reading too high. So the low \TIMT{} is significant for the \emph{reading} against \SI{340}{\kelvin}; against the lowest crystal value, \SI{65.0}{\celsius}, the worst case would reach it. Whether it belongs to the film or to the sensor position stays open. The report's ``about \SI{9}{\celsius}'' compares the centre of the hysteresis (\SI{59.4}{\celsius}) with a heating value and takes \SI{68}{\celsius} as the only reference: against the crystal range of \SIrange{65}{68}{\celsius} the loop centre is \SIrange{5.6}{8.5}{\kelvin} low, and against the group's published nanogap device about \SI{3}{\kelvin} (Chapter~\ref{ch:S1}).
+
+\begin{caution}
+Do not say ``\SI{11}{\percent} below \SI{68}{\celsius}''. A ratio of Celsius temperatures has no meaning, because the zero of the Celsius scale is arbitrary: $(68-60.4)/68=\SI{11}{\percent}$ in Celsius, but the same two temperatures in Fahrenheit (154.4 and $140.7\,^\circ$F) give \SI{9}{\percent}, and in kelvin \SI{2.2}{\percent}. Only the last is physical. Quote the \emph{difference} in kelvin (``\SI{7}{\kelvin} below'') or, if a ratio is wanted, use absolute temperatures: $333.5/340=0.981$, i.e.\ \SI{2}{\percent} below.
+\end{caution}
+
+\section{(5) The hysteresis width}
+
+$\Delta T=60.74-58.06=\SI{2.68}{\kelvin}$. In a difference all terms common to both branches cancel: the DMM offset, the class tolerance, the linear-formula correction (to \SI{0.006}{\kelvin}), the leads, a static gradient. The DMM gain survives only as \SI{0.8}{\percent} of \SI{2.7}{\kelvin}, \SI{0.02}{\kelvin}. What remains:
+\begin{itemize}
+\item \emph{Definition:} \SI{2.43}{\kelvin} (\SI{3}{\kilo\ohm} crossing), \SI{2.68}{\kelvin} (\SI{1}{\kilo\ohm}), \SI{3.21}{\kelvin} (\SI{300}{\ohm}), \SI{3.37}{\kelvin} (steepest slope); $u\approx\SI{0.3}{\kelvin}$ for a fixed convention.
+\item \emph{Binning:} up to \SI{0.2}{\kelvin} on the cooling branch.
+\item \emph{Lag:} it does \emph{not} cancel; it adds $\pm2r\tau$ to the width with a sign set by which of sensor and device lags. If the device lags the sensor, the measured width is an upper limit of the intrinsic one (the lab notes assume this); if the sensor lags the chip, the measured loop is narrowed (about \SI{0.17}{\kelvin} per second of lag) and its centre hardly moves.
+\item \emph{The device changed} during the cycle, so the cooling branch belongs to a slightly different device.
+\end{itemize}
+Quote: $\Delta T=\SI{2.7+-0.4}{\kelvin}$ for the \SI{1}{\kilo\ohm} definition, plus an unknown lag term; a slower ramp would measure $\tau$.
+
+\section{(6) The resistance ratio}
+
+In the metallic state the bias across the sample is only $\Vbias=\SI{8.11}{\milli\volt}$ at $I=\SI{0.134}{\milli\ampere}$, so $R_{\mathrm{met}}=\SI{59.4}{\ohm}$ (point-to-point spread \SI{2.4}{\ohm}). Two effects dominate here. An uncorrected input offset of 0.25 to \SI{0.7}{\milli\volt} in \Vbias{} changes $R_{\mathrm{met}}$ by \SIrange{2}{5}{\ohm} (\SIrange{3}{9}{\percent}). And the gain-mismatch amplification $(V_0/V_1)/(V_0/V_1-1)$ is 38 at $V_0/V_1=1.027$, so a \SI{0.1}{\percent} mismatch already gives \SI{4}{\percent}. The report corrected only the current offset. \RS{} cancels in the ratio.
+
+The \SI{59}{\ohm} is a two-wire value: needles, cables, the needle--Pt contacts, the Pt leads on the chip and the metallic \VO{} in the gap. Hence $54.3\,\mathrm{k\Omega}/59.4\,\Omega=914$, about 900 ($\ge800$ within the instrument bounds of \SIrange{5}{7}{\ohm} on the \SI{59}{\ohm}), is a lower bound of the intrinsic on/off ratio of the \VO{}. Quote: ``$R$ falls from \SI{54}{\kilo\ohm} to about \SI{60}{\ohm}, a factor of about 900''.
+
+\section{(7) Throughput and the pulsed resistance}
+
+The resistance follows from $R=2Z_0(\eta V_{\mathrm{in}}/V_{\mathrm{trans}}-1)$; every relative error of $\eta$, $V_{\mathrm{in}}$ or $V_{\mathrm{trans}}$ enters multiplied by $(R+2Z_0)=\SI{5.14}{\kilo\ohm}$.
+
+\paragraph{Throughput.} On the readout plateau of the same-pad shot (both channels on the \SI{4}{\volt} range) $\eta=0.9827\pm0.0015$ (statistical); on the short pre-pulse it is 0.993. The quoted $\pm0.01$ covers this level dependence and is the honest value.
+
+\paragraph{Quantisation.} The XDS3102A is a 12-bit instrument \cite{owon2023xds3000} (not 8 bit). In the files the smallest steps are \SI{1.25}{\milli\volt} on the \SI{4}{\volt} range and \SI{0.025}{\milli\volt} on the \SI{80}{\milli\volt} range, i.e.\ 3200 codes per range. On the \SI{80}{\milli\volt} range one step is \SI{0.5}{\percent} of $V_{\mathrm{trans}}=\SI{4.78}{\milli\volt}$; with 180 points averaged and noise of \SI{0.084}{\milli\volt} (three steps) the residual is about \SI{8}{\ohm}.
+
+\paragraph{Zero level.} The CH1 zero is $-\SI{0.258}{\milli\volt}$, \SI{5.4}{\percent} of the signal. Without the correction $R=\SI{5.19}{\kilo\ohm}$; with it \SI{5.04}{\kilo\ohm}. Is the correction right? The baseline after the pulse sequence (\SI{2}{\micro\second} of trace) gives $-\SI{0.239}{\milli\volt}$ and $R=\SI{5.03}{\kilo\ohm}$. The offset is real and stable to \SI{8}{\ohm}. The agreement of the uncorrected \SI{5.19}{\kilo\ohm} with DC is therefore a coincidence.
+
+\paragraph{Gain of two ranges.} $\eta$ was measured with CH1 on \SI{500}{\milli\volt}/div, the resistor with CH1 on \SI{10}{\milli\volt}/div. Each setting (both $\ge\SI{5}{\milli\volt}$/div) has a \SI{1.5}{\percent} DC gain specification \cite{owon2023xds3000}; their ratio is unknown to $u=\sqrt2\times\SI{1.5}{\percent}/\sqrt3=\SI{1.2}{\percent}$, i.e.\ \SI{63}{\ohm}. This is the dominant term.
+
+\paragraph{Terminations.} The XDS3102A has no internal \SI{50}{\ohm} input, so external feed-through terminators were used; their tolerance is not documented. $\eta$ absorbs channel differences at $R\approx0$ but not the prefactor $2Z_0$: \SI{1}{\ohm} error in $2Z_0$ gives about \SI{1}{\percent} in $R$. We assume \SI{30}{\ohm} \unverified{(terminator tolerance of $\pm\SI{2}{\percent}$ assumed)}.
+
+\begin{table}[H]
+\centering\small
+\caption{Budget of the pulsed SMD resistance (CH1 on \SI{80}{\milli\volt}).}
+\label{X2:tab:pulsed}
+\begin{tabular}{lccc}
+\toprule
+Source & Type & Size & $u(R)$ (\si{\ohm})\\
+\midrule
+CH1 gain, \SI{10}{} vs \SI{500}{\milli\volt}/div & B & \SI{1.5}{\percent} each & 63\\
+Throughput $\eta$ & A/B & $\pm0.01$ & 52\\
+Terminators (assumed) & B & $\pm\SI{2}{\percent}$, half absorbed & 30\\
+CH1 quantisation, noise, zero & A/B & 0.025, 0.084, \SI{0.01}{\milli\volt} & 8, 7, 7\\
+CH2 noise, zero; zero drift & A & & 6, 6, 5\\
+CH2 quantisation (\SI{1.25}{\milli\volt} on \SI{251}{\milli\volt}) & B & 1 step & 7\\
+\midrule
+Combined & & & \textbf{89}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Result: $R=\SI{5.04+-0.09}{\kilo\ohm}$. DC minus pulsed is $\SI{129}{\ohm}=\SI{2.5}{\percent}$, $z=129/\sqrt{89^2+26^2}=1.4$: explained by the budget. The report's $\pm\SI{0.06}{\kilo\ohm}$ omitted the range gain and made the gap look like $2\sigma$.
+
+\section{(8) Recovery time \texorpdfstring{$t_{50}$}{t50}}
+
+The relaxation data were recorded by the supervisor on device 2p2 (same chip and set-up); the evaluation is ours (Chapter~\ref{ch:S1}). The ``eight shots'' are eight readout levels (0.60--\SI{0.95}{\volt}, entered amplitudes), one shot each. Pooling them is justified only if $t_{50}$ does not depend on the level there: the slope is $67\pm79$\,ns/V ($p=0.43$), so it is acceptable. Recomputed variants of the mean over these eight:
+\begin{itemize}
+\item report definition ($\log R$, \SI{50}{\nano\second} average): $120\pm25$\,ns (s.d.); without average 120; \SI{30}{\nano\second} average 120; \SI{70}{\nano\second} average 116; linear instead of logarithmic $R$: 130; interpolated pulse end: \SI{117}{\nano\second}.
+\item time grid: \SI{10}{\nano\second} samples, $u=\SI{3}{\nano\second}$ per crossing; the reference edge (pulse end) itself takes about \SI{30}{\nano\second} (10--90\,\%, set by the \SI{33}{\nano\second} AWG sample). Placing $t=0$ at 10\,\% or 90\,\% of that edge instead of 50\,\% moves every $t_{50}$ by about $\pm\SI{15}{\nano\second}$, the largest definition term.
+\end{itemize}
+So the \SI{50}{\nano\second} average does not bias $t_{50}$ (by $\le\SI{5}{\nano\second}$); it only smooths features shorter than about \SI{50}{\nano\second}, which is what the report meant by time resolution. The uncertainty of the mean is set by the level-to-level scatter. Quote: $t_{50}=\SI{0.12+-0.01}{\micro\second}$ (standard error of eight, plus \SI{0.015}{\micro\second} from the definition of $t=0$), with a scatter of \SI{0.025}{\micro\second} between shots. The \SI{1.05}{\micro\second} at \SI{2.0}{\volt} is a single shot; its variants span 1.02--\SI{1.18}{\micro\second}, and the scatter seen at low levels (\SI{20}{\percent}) suggests ``about \SI{1.0+-0.2}{\micro\second}''.
+
+\section{(9) Delay and set time}
+
+Device 2p2 again (recorded by the supervisor, evaluation ours). The \SI{5}{\volt} shot, point by point (\SI{10}{\nano\second} apart): the input crosses half height at \SI{136}{\nano\second} and reaches the plateau (97\,\%) at \SI{156}{\nano\second}. $R$ stays at 20.5--\SI{22.2}{\kilo\ohm} until \SI{186}{\nano\second}, is \SI{10.7}{\kilo\ohm} at \SI{196}{\nano\second}, then 9.0, 7.7, 6.9, 6.3 and \SI{5.9}{\kilo\ohm} at \SI{246}{\nano\second}.
+\begin{itemize}
+\item \emph{Delay:} 30--\SI{40}{\nano\second} after the plateau starts, 50--\SI{60}{\nano\second} after the half-height of the edge. The edge itself lasts about \SI{30}{\nano\second}, so the delay depends on its definition at the \SI{20}{\nano\second} level. Quote ``a delay of a few tens of nanoseconds (\SIrange{30}{60}{\nano\second})''.
+\item \emph{``Set within \SI{10}{\nano\second}'':} only the first halving (21.8 to \SI{10.7}{\kilo\ohm}) happens between two samples. This sets an upper limit of one sampling interval on \emph{that} step; the scope's \SI{3.5}{\nano\second} rise time \cite{owon2023xds3000} is shorter, so the sampling interval is the limit. Any duration from far below a nanosecond up to \SI{10}{\nano\second} fits the data equally. The further fall to \SI{5.9}{\kilo\ohm} takes another \SI{50}{\nano\second} and is resolved.
+\end{itemize}
+
+\section{Synthesis}
+
+The honest budgets make the DC and pulsed resistances agree and show that the temperature scale (DMM accuracy, $\pm\SI{2}{\kelvin}$), not its \SI{0.26}{\kelvin} digit, is the weakest link. Several numbers carry more digits than they support; Table~\ref{X2:tab:summary} gives each one as it should be quoted.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{How each result should be quoted on a slide.}
+\label{X2:tab:summary}
+\begin{tabular}{p{2.6cm}p{2.9cm}p{3.3cm}p{4.6cm}}
+\toprule
+Quantity & On the slide & Dominant uncertainty & What would reduce it\\
+\midrule
+SMD, DC & \SI{5.17+-0.03}{\kilo\ohm} & AI0/AI1 gain mismatch (bound), \RS{} & calibrate \RS{} four-wire; swap AI0/AI1\\
+SMD, pulsed & \SI{5.04+-0.09}{\kilo\ohm} & CH1 gain on two ranges & measure $\eta$ on the \SI{80}{\milli\volt} range too\\
+\Vset{} (R5C5) & \SI{2.79}{\volt}, s.d.\ \SI{0.09}{\volt}; falls 2.90$\to$\SI{2.67}{\volt} & loop-to-loop scatter, drift & 20+ loops, same step, \SI{0.01}{\volt} steps\\
+\Vreset{} & \SI{0.30}{\volt} (one loop \SI{0.25}{\volt}) & one outlier loop & more loops\\
+\TIMT{} heat / cool & \SI{61+-1}{\celsius} / \SI{58+-1}{\celsius} (reproducibility); absolute scale about \SI{2}{\kelvin} more (budget \SI{60+-2}{} / \SI{58+-2}{\celsius}) & myDAQ DMM accuracy & one-point calibration of the Pt1000 at room T; four-wire\\
+Below bulk & loop centre \SIrange{5.6}{8.5}{\kelvin} below \SIrange{65}{68}{\celsius}; about \SI{3}{\kelvin} below the group's nanogap & as above & sensor on the chip; second run\\
+Hysteresis & \SI{2.7+-0.4}{\kelvin} + lag & definition; lag & two ramp rates\\
+On/off ratio & $\approx900$ ($\ge800$), lower bound for \VO & two-wire, \Vbias{} offset & four-wire; offset at zero drive\\
+$\eta$ & $0.98\pm0.01$ & level dependence & longer pre-pulse\\
+$t_{50}$ (device 2p2, \SIrange{0.6}{0.95}{\volt} entered) & \SI{0.12+-0.01}{\micro\second} & level-to-level scatter & repeat each level 10$\times$\\
+$t_{50}$ (\SI{2.0}{\volt}) & $\approx\SI{1.0+-0.2}{\micro\second}$ & single shot & repeats\\
+Set (device 2p2) & delay \SIrange{30}{60}{\nano\second}; first halving $\le\SI{10}{\nano\second}$ & sampling interval & faster scope\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{ourlab}
+\textbf{Where our budget disagrees with the report.}
+(i) DC: $\pm0.03$ instead of $\pm\SI{0.01}{\kilo\ohm}$; the report took the \RS{} display digit as the full uncertainty.
+(ii) Pulsed: $\pm0.09$ instead of $\pm\SI{0.06}{\kilo\ohm}$; the report itself named the range-gain effect but left it out of the number. With it the \SI{2.5}{\percent} gap is $1.4\sigma$, not $2\sigma$.
+(iii) \TIMT: $\pm\SI{2}{\kelvin}$ instead of $\pm\SI{1}{\celsius}$ for the absolute value; the DMM calibration term (\SI{1.9}{\kelvin}) and the linear-formula offset ($-\SI{0.35}{\kelvin}$) were missing. The $\pm\SI{1}{\celsius}$ stays right for the reproducibility (Chapter~\ref{ch:S1}).
+(iv) $t_{50}$ (device 2p2): the s.d.\ $\pm\SI{0.03}{\micro\second}$ is the spread over eight readout levels, the uncertainty of the mean is $\pm\SI{0.01}{\micro\second}$; the \SI{50}{\nano\second} average does not bias it.
+(v) ``Set within \SI{10}{\nano\second}'' covers only the first halving; contacts ($\le\SI{2}{\ohm}$) do not explain the \SI{470}{\ohm}.
+
+\textbf{One sentence for the talk:} ``Our transition is at $61\pm1$\,\si{\celsius} on heating and $58\pm1$\,\si{\celsius} on cooling, with about \SI{2}{\kelvin} more on the absolute scale, limited by the accuracy of the DMM that read the Pt1000; the loop centre is 5.6 to \SI{8.5}{\kelvin} below the crystal values of 65 to \SI{68}{\celsius} and about \SI{3}{\kelvin} below the group's published nanogap device.''
+
+\textbf{Small estimate (power at the set).} $P_{\mathrm{set}}=\Vbias I$ scales as $1/\RS$. With \RS{} uncertain by $\pm\SI{0.3}{\percent}$ and \Vbias{} by $<\SI{0.3}{\percent}$, $u(P)/P\approx\SI{0.4}{\percent}$ from the instruments (a \SI{3}{\percent} meter scale error would move $P$ by \SI{3}{\percent}); the loop-to-loop scatter of \SI{8}{\percent} ($0.26\pm0.02$\,mW) dominates.
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Your reference resistor is \SI{10}{\percent} high. Contact resistance?}{No. With both needles on one end cap the pulsed throughput was 0.983, which allows at most \SI{2}{\ohm} in series. The DC value depends on \RS, read with the same handheld meter as the \SI{5.20}{\kilo\ohm}; the pulsed value, independent of both, still gives \SI{5.04+-0.09}{\kilo\ohm}. So the resistor itself is about \SI{7}{\percent} high, and a \SI{3}{\percent} meter scale error may explain the rest.}
+
+\QA{How accurate is your temperature?}{About $\pm\SI{2}{\kelvin}$ (standard uncertainty). The \SI{0.26}{\kelvin} digit is not the limit; the myDAQ DMM is specified to \SI{0.8}{\percent}${}+\SI{3}{\ohm}$, \SI{3.4}{\kelvin} at \SI{60}{\celsius}. The linear formula reads \SI{0.35}{\kelvin} high, which we correct. A one-point calibration at room temperature would remove most of the DMM gain term.}
+
+\QA{What does ``set time $\le\SI{10}{\nano\second}$'' mean?}{The first halving of $R$ fell between two samples \SI{10}{\nano\second} apart; sampling, not the \SI{3.5}{\nano\second} scope rise time, limits us. It could be much faster.}

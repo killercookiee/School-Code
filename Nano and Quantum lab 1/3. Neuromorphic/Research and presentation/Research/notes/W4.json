@@ -1,0 +1,248 @@
+{
+ "id": "W4",
+ "title": "Low-frequency noise as a measurement tool: the group's second research line and what our set-up could have done",
+ "summary": "The BME group measures the relative current noise Delta I/I = sqrt(int (S_I - S_I0) df)/I on constant-voltage plateaus (Femto DLPCA-200 current amplifier, NI PXI/PCI-5922 digitiser, zero-bias background subtracted, usually 100 Hz-50 kHz); for steady-state resistance noise it is bias independent and scales as an inverse active volume (Hooge). In VO2 nanogaps with Ti/Pt electrodes the HRS level is about 1e-4 (4e-5 in a second device), independent of base temperature, and rises by about an order of magnitude just before Vset; the precursor (~8e-4) matches a 1 % Vset spread, so noise bounds the threshold variance (Schmid 2026). VO2 films across the thermal MIT show percolation exponents S_R/R^2 ~ R^-+2.6 (Topalian 2015), and NbO2 threshold switches show telegraph noise with S_I/I^2 rising up to 1e4 near NDR, even with a 512 S/s SMU (Kumar 2025). Our myDAQ chain (10 kS/s, 20-sample 2-ms averages, +-10 V range, 2.17 kOhm shunt) has a measured, current-independent floor of 195 uV rms, i.e. a relative resolution of 1.7e-2 at 0.3 V readout and 1.0-1.3e-3 near Vset: 170x too coarse for 1e-4 and 1.3-5x above the precursor, so a pre-set noise measurement could not have predicted our Vset spread (and noise cannot predict drift anyway). Our data do contain one large two-level event (loop 1: HRS 45 -> 33 kOhm at 1.87 V, back after 2.2 s), which the myDAQ resolves easily.",
+ "key_numbers": [
+  {
+   "quantity": "HRS relative noise far from Vset, VO2 nanogap (100 Hz-50 kHz)",
+   "value": "~1e-4 (Fig.1 device ~2e-4; Fig.2 device ~4e-5)",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "p.6-7 text; Fig.1d, Fig.2b"
+  },
+  {
+   "quantity": "precursor noise near Vset / Vreset",
+   "value": "8e-4 / 1e-3 (2 % / 4 % peak-to-peak)",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "p.7"
+  },
+  {
+   "quantity": "cycle-to-cycle Vset / Vreset spread",
+   "value": "1 % / 2 %",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "p.7"
+  },
+  {
+   "quantity": "relative increase of Delta I/I approaching Vset (HRS) vs R change",
+   "value": "3.24 vs 0.37",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "p.2"
+  },
+  {
+   "quantity": "noise exponents vs R: intrinsic / transition",
+   "value": "-0.82 / -12",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "p.5"
+  },
+  {
+   "quantity": "filamentary devices at 20-30 kOhm",
+   "value": "1e-3 to 1e-1",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "p.7"
+  },
+  {
+   "quantity": "S_R/R^2 scaling exponent across thermal MIT in VO2 films",
+   "value": "-2.6 below Tc, +2.6 above",
+   "source_key": "topalian2015resistance",
+   "where_in_source": "Sec. III B, Fig. 5"
+  },
+  {
+   "quantity": "Hooge parameter VO2 film semiconducting / metallic",
+   "value": "1.3e-4 / 3.8e-2",
+   "source_key": "topalian2015resistance",
+   "where_in_source": "Sec. V A"
+  },
+  {
+   "quantity": "Ag2S noise ratio ON/OFF",
+   "value": "0.0017 / 0.0029; gamma = -1.17 +- 0.07",
+   "source_key": "santa2019universal",
+   "where_in_source": "p.3-4"
+  },
+  {
+   "quantity": "band extension 0.01 Hz-1 GHz changes noise ratio by",
+   "value": "< factor 3",
+   "source_key": "santa2019universal",
+   "where_in_source": "p.4"
+  },
+  {
+   "quantity": "Ta2O5 / Nb2O5 quieter than Ag2S (diffusive)",
+   "value": "31x / 14x",
+   "source_key": "santa2021noise",
+   "where_in_source": "PMC full text"
+  },
+  {
+   "quantity": "NbO2 S_I/I^2 rise at first NDR (RTN)",
+   "value": "~4 orders of magnitude, SMU at 512 S/s",
+   "source_key": "kumar2025noise",
+   "where_in_source": "p.6-7, Fig.2"
+  },
+  {
+   "quantity": "our measured DC floor (loops 2-4 R5C5, residual of 20-sample averages)",
+   "value": "195 uV rms on RS (145-240 uV at all currents)",
+   "source_key": "own analysis",
+   "where_in_source": "notes/W4_work/fig_floor.py, scatter.py"
+  },
+  {
+   "quantity": "our relative resolution at 0.3 V / near Vset",
+   "value": "1.7e-2 / 1.0-1.3e-3",
+   "source_key": "own analysis",
+   "where_in_source": "Fig. W4 own"
+  },
+  {
+   "quantity": "myDAQ LSB +-10 V / +-2 V",
+   "value": "305 uV (141 nA on 2.17 kOhm) / 61 uV (28 nA)",
+   "source_key": "ni2019mydaq",
+   "where_in_source": "16 bit, ranges; data sheet gives no input noise"
+  },
+  {
+   "quantity": "loop-1 two-level event R5C5",
+   "value": "45.3 -> 33.2 kOhm at Vbias 1.87 V, back to 39.8 kOhm after 2.2 s",
+   "source_key": "own analysis",
+   "where_in_source": "task_2_switch_sweep_r5c5.txt rows drive 1.95-2.70 V"
+  }
+ ],
+ "sources": [
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The group's VO2 noise paper: method, 1e-4 HRS level, precursor rise, noise bounds Vset variance."
+  },
+  {
+   "key": "balogh20211",
+   "doi": "10.1088/2399-1984/ac14c8",
+   "title": "1/f noise spectroscopy and noise tailoring of nanoelectronic devices",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Group's tutorial review: definitions, Lorentzian vs 1/f, Hooge volume argument, apparatus."
+  },
+  {
+   "key": "santa2019universal",
+   "doi": "10.1039/c8nr09985e",
+   "title": "Universal 1/f type current noise of Ag filaments in redox-based memristive nanojunctions",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Noise ratio definition, cross-correlation chain, R^1/4 and R^3/2 scaling."
+  },
+  {
+   "key": "santa2021noise",
+   "doi": "10.1021/acsami.0c21156",
+   "title": "Noise Tailoring in Memristive Filaments",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Ta2O5/Nb2O5 vs Ag2S noise, chain with DLPCA-200; read in PMC HTML."
+  },
+  {
+   "key": "nyary2025benchmarking",
+   "doi": "10.1021/acsami.5c00257",
+   "title": "Benchmarking Stochasticity behind Reproducibility: Denoising Strategies in Ta2O5 Memristors",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Full-cycle noise protocol, order-of-magnitude cycle-to-cycle noise variation, subthreshold denoising."
+  },
+  {
+   "key": "topalian2015resistance",
+   "doi": "10.1063/1.4905739",
+   "title": "Resistance noise at the metal-insulator transition in thermochromic VO2 films",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VO2 film noise across thermal MIT, percolation exponents +-2.6, temperature-stability requirement."
+  },
+  {
+   "key": "singh2015proliferation",
+   "doi": "10.1103/PhysRevB.92.155121",
+   "title": "Proliferation of metallic domains caused by inhomogeneous heating near the electrically driven transition in VO2 nanobeams",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Harmonic (3f vs 2f) lock-in analysis: Joule heating, no Poole-Frenkel; average T below Tc at switching."
+  },
+  {
+   "key": "kumar2025noise",
+   "doi": "10.1002/aelm.202400877",
+   "title": "Noise Spectroscopy and Electrical Transport In NbO2 Memristors with Dual Resistive Switching",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "RTN near NDR in NbO2, 1e4 PSD rise, measured with a 512 S/s SMU (slow-band comparator for us)."
+  },
+  {
+   "key": "fehervari2024noise",
+   "doi": "10.1063/5.0173662",
+   "title": "Noise tailoring, noise annealing, and external perturbation injection strategies in memristive Hopfield neural networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Why the group benchmarks Delta G/G: optimum 13.8 % in Hopfield max-cut."
+  },
+  {
+   "key": "ni2019mydaq",
+   "doi": "",
+   "title": "NI myDAQ Device Specifications",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "16 bit, 200 kS/s, +-10/+-2 V, 400 kHz passband; no input-noise figure."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/W4/schmid2026_fig1.png",
+   "caption": "Schmid 2026 Fig.1: full-cycle noise method, PSDs and Delta I/I vs drive",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/W4/schmid2026_fig2.png",
+   "caption": "Schmid 2026 Fig.2: HRS noise vs drive at four temperatures, precursor rise near Vset (device close to R5C5)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/W4/kumar2025_fig2.png",
+   "caption": "Kumar 2025 Fig.2: telegraph noise near NDR in NbO2",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/W4/W4_own_noise_floor.png",
+   "caption": "Own: myDAQ relative resolution vs published VO2 noise levels; loop-1 two-level event",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide: 'what our set-up could resolve' = own figure panel a, floor 1.7e-2 at 0.3 V vs 1e-4 expected; list the 4 upgrades (current amplifier, plateaus + FFT, anti-alias filter, mK stage).",
+  "Show Schmid Fig. 2b next to our R5C5 numbers: same Vset (~2.8 V) and R (~40-50 kOhm); noise rises before the set.",
+  "Loop-1 two-level event (own figure panel b) as 'the one fluctuation we did see'."
+ ],
+ "exam_questions": [
+  {
+   "q": "How would you tell whether your Vset drift is noise?",
+   "a": "More cycles (>=13) and detrending; plus noise on plateaus near Vset. Schmid: 8e-4 precursor <-> 1 % Vset spread; if four values are split into trend and scatter (not established, rank p = 0.08) the random part 0.9 % fits; against the group's 1 %, most of our 8 % fall (-69 mV/loop) is likely a change of the device or its temperature, not noise."
+  },
+  {
+   "q": "Could you have measured the noise with the myDAQ?",
+   "a": "No: floor 195 uV on 2.17 kOhm = 1.7e-2 at 0.3 V vs 1e-4 (1.2 uV) expected, comparable to Johnson noise 1.3 uV; near Vset 1.0-1.3e-3 vs 2.5-8e-4. Need current amplifier, plateaus+FFT, anti-aliasing, mK-stable stage."
+  },
+  {
+   "q": "Why is Delta I/I constant in the ohmic regime?",
+   "a": "1/f noise is a resistance fluctuation read out by the bias: Delta I = Delta G V, so Delta I/I = Delta G/G."
+  },
+  {
+   "q": "What does the noise level say?",
+   "a": "Active volume (Hooge, 1/V). VO2 HRS 1e-4 vs 1e-3-1e-1 for broken filaments at 20-30 kOhm: bulk-like conduction."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Schmid 2026 HRS levels differ between devices (~2e-4 Fig.1, ~4e-5 Fig.2); the text quotes ~1e-4.",
+  "Mechanism near the transition differs by system: percolation exponents (films), Landau phase flipping in cells (nanogap), RTN/dimerisation (NbO2).",
+  "The cause of our 195 uV floor (about 2x q/sqrt12) is not established; mains pickup in a 2 ms window is a guess.",
+  "The loop-1 two-level event is a single occurrence; its physical origin (metallic domain forming and dissolving) is an interpretation.",
+  "The myDAQ data sheet gives no input noise number; the seed 'Alsaqqa et al. on noise in VO2/NbO2' could not be verified and was dropped.",
+  "Schmid figures are taken from the arXiv copy (arXiv licence); CC BY applies to the published ACS version."
+ ]
+}

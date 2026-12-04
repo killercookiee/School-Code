@@ -1,0 +1,228 @@
+% A2 : The memristor: concept, definitions and classes
+\chapter{The memristor: concept, definitions and classes}\label{ch:A2}
+
+\begin{takeaways}
+\begin{itemize}
+\item A \emph{memristive system} (Chua and Kang 1976) is any two-terminal element obeying a state-dependent Ohm's law $V=R(x,I)\,I$ with a state equation $\dot x=f(x,I)$; the 1971 ``ideal memristor'' is the special case $R=R(q)$, and the HP \ce{TiO2} model of 2008 has exactly that form~\cite{diventra2009circuit,strukov2008missing,chua1976memristive}.
+\item Because $V=0$ whenever $I=0$, every memristive system shows a hysteresis loop pinched at the origin under periodic drive; the loop shrinks towards a single-valued curve as the drive frequency rises~\cite{diventra2009circuit,chua2011resistance}.
+\item Whether these devices are ``the'' fourth fundamental element is disputed: a capacitor--memristor test on Cu--\ce{SiO2} cells ($R_\mathrm{on}\approx\SI{19.5}{\kilo\ohm}$, $R_\mathrm{off}\approx\SI{150}{\kilo\ohm}$) showed that they are \emph{not} ideal $R(q)$ memristors~\cite{kim2020experimental,vongehr2015missing,abraham2018case}. The broader term \emph{memristive system} is not disputed.
+\item A self-heating \VO\ device is a current-controlled \emph{thermal} memristive system: the state is the temperature (or the metallic fraction), set by $\Cth\dot T=I^2R-(T-T_0)/\Rth$. \VO\ was first reported as a memristive system in 2009, on a \VO\ film held at \SI{340}{\kelvin}~\cite{driscoll2009phase,yi2025nonlinear}.
+\item Volatile threshold switches with S-type negative differential resistance (NDR) are \emph{locally active}: they amplify small AC signals. In \NbO\ the two NDRs sit at about \SI{400}{\kelvin} (nonlinear transport) and about \SI{1000}{\kelvin} (Mott transition), and temperature is the state variable for both~\cite{kumar2017physical,yi2025nonlinear}.
+\item ``Order of complexity'' counts the state variables. Oscillation needs at least second order, so one \VO\ device plus a capacitor is enough. Chaos and bursting need third order, and Kumar et al.\ showed an isolated third-order \NbO\ element in 2020~\cite{kumar2022dynamical,kumar2020third}.
+\item For our R5C5 device: taking the HRS relaxation time of about \SI{0.12}{\micro\second} measured on the supervisor's device 2p2 of the same chip (not on R5C5) as the thermal time means the loop should collapse for drive frequencies above roughly \SI{1}{\mega\hertz}; the thermal time of R5C5 itself was not measured, and its DC heat path is slower (more than about 5 to \SI{12}{\micro\second}, an inference; Chapter~\ref{ch:S1}), which would move this limit below about \SI{30}{\kilo\hertz} (our arithmetic). Our DC loops are therefore quasi-static. In the LRS the device dissipates a nearly constant \SIrange{0.2}{0.4}{\milli\watt}, close to the set power of \SI{0.26+-0.02}{\milli\watt} (four loops; \SI{0.27}{\milli\watt} in the first), which is what a channel held at $\TIMT$ would show (our interpretation, not a tested result).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The exercise calls our \VO\ nanogap a ``memristor''. The examiners will expect us to know what the word means. They will also expect us to know why it is contested, and in which precise sense a volatile, temperature-driven switch fits the definition.
+
+\paragraph{The four circuit variables.} Circuit theory links the four quantities current $i$, voltage $v$, charge $q=\int i\,dt$ and flux linkage $\varphi=\int v\,dt$ in pairs. Resistor ($v$--$i$), capacitor ($q$--$v$) and inductor ($\varphi$--$i$) cover three pairs. In 1971 Chua argued from symmetry that a fourth element should link $\varphi$ and $q$ directly. He named it the \emph{memristor}~\cite{chua1971memristor,strukov2008missing}. For a charge-controlled memristor $\varphi=\varphi(q)$, so
+\begin{equation}
+v = M(q)\,i,\qquad M(q)=\frac{d\varphi}{dq}.
+\end{equation}
+Here the ``flux'' is simply $\int v\,dt$. It need not have a magnetic meaning~\cite{diventra2009circuit}.
+
+\paragraph{Memristive systems.} In 1976 Chua and Kang generalised this to \emph{memristive systems}. As restated by Di Ventra, Pershin and Chua, an $n$th-order current-controlled memristive system is
+\begin{equation}\label{A2:eq:memsys}
+V_M(t)=R(\mathbf{x},I,t)\,I(t),\qquad \dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},I,t),
+\end{equation}
+with $\mathbf{x}$ the $n$ internal state variables~\cite{diventra2009circuit,chua1976memristive}. A voltage-controlled version uses a memductance, $I=G(\mathbf{x},V)V$. Three properties follow~\cite{diventra2009circuit}:
+\begin{itemize}
+\item $V=0$ whenever $I=0$. The element stores no energy (the ``no energy discharge'' property), so under a periodic drive the $I$--$V$ loop is pinched at the origin.
+\item At very high frequency the state cannot follow, and the element acts as a linear resistor.
+\item At very low frequency the state follows the drive, and the element acts as a nonlinear (static) resistor, provided $\mathbf{f}=0$ has a steady state.
+\end{itemize}
+Di Ventra et al.\ name the \emph{thermistor} as a memristive system, since its internal state is its temperature, and they list \VO\ films alongside it~\cite{diventra2009circuit}.
+
+\paragraph{Why a self-heating \VO\ gap is a memristive system.} Take the hot spot between the electrodes as one lumped thermal body. It has temperature $T$, heat capacity $\Cth$, and thermal resistance $\Rth$ to the substrate at $T_0$. Then
+\begin{equation}\label{A2:eq:thermal}
+V=R(T)\,I,\qquad \Cth\frac{dT}{dt}=I^2R(T)-\frac{T-T_0}{\Rth}.
+\end{equation}
+This is exactly Eq.~\eqref{A2:eq:memsys} with $x=T$. Because Joule heating is driven by the current, the natural input is $I$: a ``current-controlled'' memristor~\cite{yi2025nonlinear}.
+\begin{itemize}
+\item The steep, nearly three-decade drop of $R(T)$ at the insulator--metal transition (IMT) makes the static $I$--$V$ curve S-shaped, with a negative slope: S-type NDR.
+\item The thermal hysteresis of the first-order IMT adds a second, rate-independent memory variable, the metallic fraction $m$. Yi's compact model uses a metallic fraction of this kind as its single state variable, with the metallic core pinned at $T_\mathrm{c}$~\cite{yi2025nonlinear}.
+\item The memory is \emph{volatile}. With no power, $\dot T<0$ and the device returns to the insulating state on the thermal time scale $\tau_\mathrm{th}=\Rth\Cth$.
+\end{itemize}
+
+\paragraph{Local activity.} A passive element can only absorb power. A two-terminal device biased on the negative-slope part of its DC curve, however, has a negative small-signal resistance there. It can deliver AC power to a load: it is \emph{locally active}, although it takes DC power from the source. Chua's local-activity principle says this is a necessary condition for oscillation, spiking and chaos in a circuit of otherwise passive parts. The ``edge of chaos'' is the subset of locally active operating points that are also locally stable~\cite{chua2013memristor,yi2025nonlinear}. This is why the volatile \VO\ switch is a neuron candidate, while a non-volatile switch is a synapse candidate~\cite{kumar2022dynamical,chua2013memristor}.
+
+\section{Findings by source}
+
+\subsection{Definitions and the 2008 rediscovery}
+
+\source{strukov2008missing}{Strukov, Snider, Stewart and Williams 2008, Nature}
+They proposed a simple analytical model in which memristance arises in nanoscale films where electronic and ionic transport are coupled under bias. They used it to explain the hysteretic $I$--$V$ curves of \ce{TiO2} cross-point switches, in which oxygen vacancies drift. The abstract presents the model as the first physical realisation of Chua's element~\cite{strukov2008missing}; \unverified{the exact wording ``no one has presented either a useful physical model or an example of a memristor'' was not confirmed against the abstract}. Di Ventra et al.\ note that the HP model has the ideal form $V=R(q)I$~\cite{diventra2009circuit}. \emph{Trust:} the paper is closed access, so only the abstract was read. Its central claim, that the device is the 1971 element, is the subject of the debate below.
+
+\source{diventra2009circuit}{Di Ventra, Pershin and Chua 2009, Proc.\ IEEE (arXiv 0901.3682)}
+This paper gives the cleanest statement of Eq.~\eqref{A2:eq:memsys} and of its properties: pinched loop, linear at infinite frequency, nonlinear at zero frequency. It extends the scheme to memcapacitors and meminductors. It lists thermistors, molecules, spintronic devices, \ce{TiO2} films and \VO\ films as memristive systems. It also warns that in nanoscale devices a small capacitive contribution can make the loop miss the origin at frequencies comparable to the charge-equilibration rate~\cite{diventra2009circuit}. \emph{Trust:} high. Its definitions are the ones in general use, and Chua is a co-author.
+
+\source{chua2011resistance}{Chua 2011, Appl.\ Phys.\ A}
+This paper makes the strong claim that ``all 2-terminal non-volatile memory devices based on resistance switching are memristors, regardless of the device material and physical operating mechanisms''. It names the fingerprint as a pinched loop in the first and third quadrants of the $v$--$i$ plane that ``shrinks and tends to a straight line as frequency increases''. It treats bipolar and unipolar switches, and spin-transfer magnetic tunnel junctions, as memristors~\cite{chua2011resistance}. \emph{Trust:} the abstract was read; the open-access PDF could not be fetched. This is the ``broad'' definition. It is a definition, not a measurement.
+
+\source{chua2013memristor}{Chua 2013, Nanotechnology (tutorial)}
+This tutorial defines the memristor as ``any 2-terminal device obeying a state-dependent Ohm's law''. Experimentally, it is any two-terminal device showing pinched loops. It argues that the \ce{Na+} and \ce{K+} channels of the Hodgkin--Huxley axon are memristors and that they generate the action potential. It states that synapses are locally \emph{passive} memristors and neurons are made of locally \emph{active} ones. It introduces the ``edge of chaos'' from the local-activity principle~\cite{chua2013memristor}. \emph{Trust:} only the abstract was read. It is a theory tutorial; its biological claims are the author's interpretation.
+
+\subsection{The debate: is anything a ``real'' memristor?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/A2/yi_passive_vs_locally_active}
+\caption{Two kinds of ``memristor'' in one figure. (a) A bipolar, non-volatile \ce{TaO_y}/\ce{Ta2O5} device: set at negative bias, reset at positive bias, and the state is kept at zero bias. The loop is pinched at the origin with open lobes. (b) A $50\times\SI{50}{\nano\metre}$ \VO\ crossbar: volatile threshold switching at either polarity. The hysteresis window sits at finite voltage and closes before $V=0$. In this $I$ versus device-voltage plot the set appears as a snapback (S-type NDR), as in our R5C5 data. The voltage was swept at about \SI{1}{\volt\per\second}.\credit{yi2025nonlinear}{Fig.~1}{CC BY 4.0, published version; cropped from the arXiv copy}}
+\label{A2:fig:yi}
+\end{figure}
+
+\source{vongehr2015missing}{Vongehr and Meng 2015, Sci.\ Rep.}
+They separate three ideas: the ideal memristor (a mathematical element, existing by definition), the ``perfect'' charge-only $M(q)$ device, and the ``real memristor device'' implied in 1971 by analogy with the inductor, which would require magnetic flux. They argue that the 2008 devices are analogue memories that ``would work in a world without magnetism''. In their view these are memristive systems, a category defined only in 1976, and they are not the missing device. Similar \ce{TiO2} switching films had been known since the 1960s~\cite{vongehr2015missing}. \emph{Trust:} a peer-reviewed opinion and analysis paper, open access. The argument is conceptual, not experimental.
+
+\source{abraham2018case}{Abraham 2018, Sci.\ Rep.}
+This paper builds a ``periodic table'' of elements in the charge--voltage domain. It concludes that the 2008 memristor is not the 1971 postulate and that neither is fundamental. In its words, ``the ideal memristor is an unphysical active device''. It describes any physically realisable memristor as ``a nonlinear composition of resistors with active hysteresis'', and finds only three fundamental passive elements~\cite{abraham2018case}. \emph{Trust:} open access, a single author from industry, conceptual.
+
+\source{kim2020experimental}{Kim, Pershin, Yin, Datta and Di Ventra 2020, Adv.\ Electron.\ Mater.\ (arXiv 1909.07238)}
+This is an \emph{experimental} test. An ideal memristor in series with a capacitor must return to its initial resistance whenever the capacitor charge returns to its initial value, because $R=R(q)$. They applied triangular pulses to Cu--\ce{SiO2} electrochemical metallisation cells ($R_\mathrm{on}\approx\SI{19.5}{\kilo\ohm}$, $R_\mathrm{off}\approx\SI{150}{\kilo\ohm}$, $V_{t+}\approx\SI{0.7}{\volt}$, $V_{t-}\approx\SI{-0.8}{\volt}$) through a \SI{10}{\micro\farad} capacitor. The cell started from $R_M=\SI{53}{\kilo\ohm}$. A \SI{0.4}{\volt} pulse left the state unchanged, but a \SI{1}{\volt} pulse switched it to $R_\mathrm{on}$ although the net charge was zero. So the cells are not ideal memristors. The paper also states that ``the property of pinched hysteresis loops alone \ldots\ cannot serve as a good indicator of memristors''~\cite{kim2020experimental}. \emph{Trust:} open preprint read in full. It is one device family, but the logic needs only one counterexample.
+
+\begin{caution}
+Two separate claims are often mixed up. (i) ``Our device is a memristive system'' (Chua--Kang 1976). This is uncontroversial for \VO: $V=R(T)I$ with a state equation for $T$. (ii) ``Our device is the fourth fundamental passive element'' (Chua 1971). This is disputed~\cite{vongehr2015missing,abraham2018case,kim2020experimental}. A thermal \VO\ device clearly is \emph{not} an $R(q)$ element: its state depends on dissipated power, $I^2R$, and not on net charge, so a positive and a negative pulse both heat it. In the talk, say ``volatile memristive device'' or ``threshold-switching memristor in the extended sense''.
+\end{caution}
+
+\subsection{\VO\ and other thermal (Mott) memristors}
+
+\source{driscoll2009phase}{Driscoll, Kim, Chae, Di Ventra and Basov 2009, Appl.\ Phys.\ Lett.\ (arXiv 0901.0899)}
+They report the first \VO\ ``phase-transition driven memristive system''. The sample was a sol-gel \VO\ film on sapphire, with up to $10^4$ change in conductivity across the IMT, held near the onset of the transition at \SI{340}{\kelvin}. Ramps of \SI{50}{\volt} over \SI{5}{\second} gave hysteretic $I$--$V$ curves through $(0,0)$, nonlinear above about \SI{20}{\volt}. Pulses of \SI{50}{\volt}, \SI{1}{\second} each, gave latched resistance steps of 0.5\,\%, stable for hours. That is non-volatile, multilevel memory, because the film was parked \emph{inside} the thermal hysteresis loop~\cite{driscoll2009phase}. \emph{Trust:} a macroscopic film, slow drive, preprint read in full. It shows that the same material is volatile or non-volatile depending on where $T_0$ sits relative to the hysteresis loop.
+
+\source{yi2025nonlinear}{Yi 2025, Front.\ Mater.\ (arXiv 2403.01036)}
+This paper gives a physics-based compact model of a one-dimensional \VO\ Mott memristor (after Pickett and Williams):
+\begin{itemize}
+\item $v=R_\mathrm{ch}(x)\,i$ and $\dot x=[i^2R_\mathrm{ch}(x)-\Gamma_\mathrm{th}(x)\Delta T]/H'(x)$, from the first law of thermodynamics.
+\item The state is $x=r_\mathrm{met}/r_\mathrm{ch}$: a metallic core held at $T_\mathrm{c}$ inside an insulating shell.
+\item For \VO, $T_\mathrm{c}\approx\SI{340}{\kelvin}$ and $\Delta T\approx\SI{43}{\kelvin}$. The midsize device has $r_\mathrm{ch}=\SI{36}{\nano\metre}$ and $L_\mathrm{ch}=\SI{50}{\nano\metre}$.
+\end{itemize}
+Results: an isolated device sits either in the locally passive region or at the edge of chaos, and the edge of chaos coincides with its NDR region. Small-signal, it behaves as a positive inductor in series with a resistor that turns negative in the NDR. An isolated one-dimensional device cannot oscillate. With a parallel capacitor and a series resistor it shows a supercritical Hopf-like bifurcation to a limit cycle (a Pearson--Anson oscillator). The paper classifies locally active memristors as S-type (current-controlled, ``normally off'') or $\lambda$-type (voltage-controlled, ``normally on''). It cites Brown et al.\ for the point that NDR and the edge of chaos need not coincide in general~\cite{yi2025nonlinear}. \emph{Trust:} a theory paper with a SPICE comparison, open, read in part. The model ignores heat flow into the electrodes, which matters for a planar Pt nanogap.
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.\ (the exercise group)}
+This group studied custom \VO\ devices with a V-shaped electrode that confines switching to one ultrasmall spot. They find that ``purely thermal or electronic effects fail to describe the device operation''. A combined electronic and thermal finite-element model fits the data~\cite{posa2023interplay}. \emph{Trust:} same device family as ours, read in part. For this chapter it means that the scalar $T$-state model of Eq.~\eqref{A2:eq:thermal} is a first approximation; the field also plays a role.
+
+\subsection{Local activity, NDR and order of complexity}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/A2/kumar_nbo2_ndr}
+\caption{Current-swept voltage of a sub-\SI{100}{\nano\metre} \NbO\ memristor. NDR-1 is a smooth, single-valued, current-controlled NDR caused by a $\sim\SI{400}{\kelvin}$ Poole--Frenkel thermal instability. NDR-2 is a rectangular hysteresis caused by the $\sim\SI{1000}{\kelvin}$ Mott transition, the type also seen in \VO. NDR-1 is single-valued under current drive (voltage is a function of current); NDR-2 stays hysteretic even under current drive. Under a voltage source the unstable parts appear as S-type jumps (Kumar et al.\ report a filament forming then).\credit{kumar2017physical}{Fig.~1c}{CC BY 4.0}}
+\label{A2:fig:nbo2}
+\end{figure}
+
+\source{kumar2017physical}{Kumar et al.\ 2017, Nat.\ Commun.}
+They studied \NbO\ crosspoint devices with in-operando thermoreflectance (\SI{290}{\nano\metre} resolution) and X-ray spectromicroscopy, and they settled a decade-long controversy. The current-controlled NDR comes from a $\sim\SI{400}{\kelvin}$ nonlinear-transport instability. The temperature-controlled NDR comes from the $\sim\SI{1000}{\kelvin}$ Mott transition ($T_\mathrm{MIT}$ \SIrange{1000}{1100}{\kelvin}). ``Temperature is the state variable for both types''. NDR is ``a manifestation of local activity''. Under a current source the current density stays uniform; under a voltage source in the unstable regime a filament forms~\cite{kumar2017physical}. \emph{Trust:} high, a direct thermal measurement, open access. It is \NbO, but the logic carries over to \VO\ with its much lower transition temperature ($\sim\SI{340}{\kelvin}$).
+
+\source{kumar2022dynamical}{Kumar, Wang, Strachan, Yang and Lu 2022, Nat.\ Rev.\ Mater.}
+This review defines the ``order of complexity'' as the number of first-order differential equations (state variables) needed to describe a system:
+\begin{itemize}
+\item a time delay needs first order;
+\item oscillation needs at least second order;
+\item chaos and multiperiod oscillation need third order;
+\item hyperchaos needs fourth order.
+\end{itemize}
+In neurons, integrate-and-fire is first order, a periodic action potential is second order, and bursting or chaos is third order. Every memristor has at least first-order complexity. Temperature-driven Mott transitions and field-driven defect processes give volatile or partly volatile memory. Electrochemical migration, spin injection, ferroelectric or ferromagnetic switching and crystalline--amorphous transitions give non-volatile memory. Volatile devices suit neurons and non-volatile devices suit synapses~\cite{kumar2022dynamical}. \emph{Trust:} a well-cited review; the open accepted manuscript was read (pp.~1--6).
+
+\source{kumar2020third}{Kumar, Williams and Wang 2020, Nature; with Pickett et al.\ 2013 and Kumar et al.\ 2017}
+\begin{itemize}
+\item Generating action potentials ``theoretically requires a minimum of third-order complexity''. Kumar et al.\ 2020 showed the first isolated third-order element, in which several electrophysical processes, Mott transition dynamics among them, combine. Networks of such elements performed Boolean operations and found analogue solutions to a graph-partitioning problem~\cite{kumar2020third}.
+\item Earlier, two \NbO\ Mott memristors (``transient memory and negative differential resistance \ldots\ driven by Joule heating'') with capacitors formed a scalable neuristor with all-or-nothing spiking and gain~\cite{pickett2013scalable}.
+\item \NbO\ memristors under \SI{100}{\nano\metre} in a relaxation oscillator gave periodic and chaotic oscillations, attributed to nonlinear transport coupled with thermal fluctuations. In a Hopfield network they improved convergence on hard optimisation problems~\cite{kumar2017chaotic}.
+\end{itemize}
+\emph{Trust:} only the abstracts were read (all closed access). Note the tension: Kumar 2022 lists the periodic action potential as second order, while the 2020 abstract states third order for neuromorphic action potentials. The difference lies in which spike features are counted.
+
+\section{Synthesis}
+
+The word ``memristor'' is used at three levels:
+\begin{itemize}
+\item the 1971 ideal $\varphi$--$q$ element;
+\item the 1976 memristive system;
+\item since 2011, the ``broad'' or ``extended'' memristor, meaning anything with a pinched loop~\cite{chua2011resistance,yi2025nonlinear}.
+\end{itemize}
+Experiments support the second level. The first level has no confirmed physical example~\cite{kim2020experimental}. The third is a convention that critics reject as a test~\cite{kim2020experimental,vongehr2015missing}. All real devices, \VO\ included, are best described as memristive systems with one or more physical state variables (vacancy profile, filament, temperature, metallic fraction, magnetisation, polarisation).
+
+Table~\ref{A2:tab:classes} sorts the switching mechanisms by what the state variable is and whether it survives at zero bias.
+
+\begin{table}[H]
+\centering\small
+\caption{Classes of resistive switching seen as memristive systems. Volatility follows Kumar et al.~\cite{kumar2022dynamical} unless noted.}
+\label{A2:tab:classes}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l l@{}}
+\toprule
+Class & State variable and mechanism & Memory & Example \\
+\midrule
+Valence change (VCM) & oxygen-vacancy profile or filament, drift under field & non-volatile & \ce{TiO2}~\cite{strukov2008missing}, \ce{Ta2O5}~\cite{yi2025nonlinear} \\
+Electrochem.\ metallisation (ECM) & metal (Cu, Ag) filament grown by cation migration & non-volatile & Cu--\ce{SiO2}~\cite{kim2020experimental} \\
+Phase change (PCM) & crystalline versus amorphous volume & non-volatile & chalcogenides~\cite{kumar2022dynamical} \\
+Magnetic (MTJ) & relative magnetisation, spin-transfer torque & non-volatile & spin-transfer MTJ~\cite{chua2011resistance} \\
+Ferroelectric & polarisation domain configuration & non-volatile & ferroelectric junctions~\cite{kumar2022dynamical} \\
+Mott / thermal & temperature, metallic fraction; Joule-heated IMT & volatile & \VO, \NbO~\cite{yi2025nonlinear,kumar2017physical} \\
+Threshold (OTS) & local temperature, metastable structure & volatile & ovonic switches~\cite{yi2025nonlinear} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two further distinctions apply.
+\begin{itemize}
+\item \emph{Bipolar or unipolar} refers to non-volatile switches. A bipolar switch sets and resets at opposite polarities (Fig.~\ref{A2:fig:yi}a); a unipolar switch does both at one polarity. A thermal \VO\ switch is \emph{non-polar}: it sets at either sign because $I^2R$ is even in $I$, and it resets when the power drops (Fig.~\ref{A2:fig:yi}b).
+\item \emph{Volatility is not a material constant.} The same \VO\ is non-volatile when held inside its thermal hysteresis~\cite{driscoll2009phase} and volatile when $T_0$ is well below it~\cite{yi2025nonlinear}.
+\end{itemize}
+
+\paragraph{Open debates.}
+\begin{itemize}
+\item The fundamental-element debate is about naming, not about physics~\cite{vongehr2015missing,abraham2018case}.
+\item Is the NDR of nanoscale \VO\ purely thermal, or does the field help? Our own group finds both are needed~\cite{posa2023interplay}.
+\item NDR is not a sufficient sign of the edge of chaos in every model (Brown et al., cited in~\cite{yi2025nonlinear}).
+\item How many state variables does a ``neuron'' need: second order~\cite{kumar2022dynamical} or third~\cite{kumar2020third}?
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/A2/thermal_memristor_sim}
+\caption[Lumped thermal memristor simulation]{Lumped thermal memristor, Eq.~\eqref{A2:eq:thermal}, with parameters estimated from our R5C5 device: $\Rth=\SI{1.3e5}{\kelvin\per\watt}$ (the value a purely thermal set at the set power would need, not the measured mean heating of \SI{60+-6}{\kelvin\per\milli\watt}; Chapter~\ref{ch:S1}) and $\tau_\mathrm{th}=\SI{0.12}{\micro\second}$ ($t_{50}$ of the supervisor's device 2p2; the thermal time of R5C5 was not measured); insulating $R(T)$ fitted to \SI{41.8}{\kilo\ohm} at \SI{33}{\celsius} and \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius}; metallic state \SI{60}{\ohm}, with IMT at \SI{60.7}{\celsius} on heating and \SI{58.1}{\celsius} on cooling; series resistance $\RS=\SI{2.17}{\kilo\ohm}$.
+(a) A slow 0--\SI{4}{\volt}--0 sweep plotted against the drive voltage: set and reset are vertical jumps. (b) The same data plotted against the bias across the device: the set becomes a snapback along the load line (S-type NDR). The LRS branch follows $IV\approx$ const. Both plots pass through the origin. (c) A $\pm\SI{4}{\volt}$ sine drive: the loop is pinched at the origin in both quadrants. At \SI{100}{\kilo\hertz} it is the quasi-static switching loop, at \SI{3}{\mega\hertz} the lag widens it, and at \SI{30}{\mega\hertz} ($\gg 1/2\pi\tau_\mathrm{th}$) it collapses to a near-linear HRS line. This is an order-of-magnitude illustration, not a fit: the simulated set occurs at about \SI{2.1}{\volt} bias against the measured \SI{2.8}{\volt}. Script: \file{Research/simulations/A2_thermal_memristor_sim.py}.\owncredit{simulation with parameters from our R5C5 data}}
+\label{A2:fig:sim}
+\end{figure}
+
+\begin{caution}
+A common misstatement says that the loop of a threshold switch is ``not pinched'' when plotted against the drive voltage and only ``pinched'' when plotted against the device bias. With a purely resistive series element, $\Vdrive=0$ forces $I=0$, so the loop passes through the origin in \emph{both} plots (Fig.~\ref{A2:fig:sim}a,b). The two plots differ in \emph{shape}: a jump at fixed drive versus a snapback with negative slope. For a volatile switch the loop is pinched only trivially. Its hysteresis window lies at finite voltage (for us, \SI{0.29}{\volt} to \SI{2.79}{\volt}) and closes below $\Vreset$, so both branches coincide near zero (Fig.~\ref{A2:fig:yi}b). A genuinely non-pinched loop needs stored energy, that is, parasitic capacitance or inductance in the device or the leads~\cite{diventra2009circuit}.
+\end{caution}
+
+\begin{ourlab}
+\textbf{What our device is, in these terms.} R5C5 is a first-order (in practice two-variable: $T$ and the metallic fraction), current-controlled, volatile, non-polar thermal memristive system with S-type NDR. It is the ``neuron-type'' class of Table~\ref{A2:tab:classes}, not the synapse type.
+
+\textbf{Thermal parameters from our numbers.}
+\begin{itemize}
+\item \emph{Thermal resistance.} Set at $P_\mathrm{set}\approx\SI{0.27}{\milli\watt}$ while the spot must rise from about \SI{25}{\celsius} to $\TIMT\approx\SI{60.7}{\celsius}$, so $\Delta T\approx\SI{36}{\kelvin}$:
+\[ \Rth\approx \frac{\Delta T}{P_\mathrm{set}}=\frac{\SI{36}{\kelvin}}{\SI{0.27e-3}{\watt}}\approx\SI{1.3e5}{\kelvin\per\watt}. \]
+This is an upper bound, because the field may lower the required temperature~\cite{posa2023interplay}. It is what a purely thermal set at the set power would need (\SIrange{130}{144}{\kelvin\per\milli\watt}, depending on the assumed room temperature), not a measurement: the measured mean heating of the current path, with the HRS as its own thermometer, is \SI{60+-6}{\kelvin\per\milli\watt} (Chapter~\ref{ch:G2a}), so a purely thermal set would need a local hot spot about 1.9 times hotter than the mean (inferred, not imaged; Chapter~\ref{ch:S1}).
+\item \emph{Thermal time and heat capacity.} The supervisor's relaxation data give $t_{50}=\SI{0.12}{\micro\second}$, on device 2p2 of the same chip, not on R5C5, whose thermal time was not measured (its DC heat path is slower, more than about 5 to \SI{12}{\micro\second}, an inference; Chapter~\ref{ch:S1}). Taking $\tau_\mathrm{th}\sim t_{50}$ as a 2p2-like stand-in:
+\[ \Cth\approx\frac{\tau_\mathrm{th}}{\Rth}\approx\SI{1e-12}{\joule\per\kelvin}. \]
+\item \emph{Frequency fingerprint.} The loop should shrink for $f\gg 1/(2\pi\tau_\mathrm{th})\approx\SI{1.3}{\mega\hertz}$ with that stand-in (below about \SI{30}{\kilo\hertz}, our arithmetic, if R5C5's slower DC heat path sets the scale). Our DC sweeps take seconds, so they are \emph{quasi-static}: the hysteresis we measured is the static bistability of the NDR curve with the load line, not a dynamic lag.
+\end{itemize}
+To show the textbook fingerprint, one would drive a sine through the device at \SIrange{0.1}{30}{\mega\hertz} and watch the lobe area collapse (Fig.~\ref{A2:fig:sim}c). This is the experiment Chua's definition asks for~\cite{chua2011resistance}.
+
+\textbf{The flat LRS voltage.} In the LRS the bias stayed at \SIrange{0.23}{0.30}{\volt} while $I$ varied over \SIrange{0.67}{1.7}{\milli\ampere}. The dissipated power is then $P=IV\approx 0.30\times0.67=\SI{0.20}{\milli\watt}$ to $0.23\times1.7=\SI{0.39}{\milli\watt}$, the same order as $P_\mathrm{set}=\SI{0.27}{\milli\watt}$. A channel whose hot core is pinned at $\TIMT$ must dissipate $\approx\Delta T/\Rth$ whatever its width, so a growing metallic channel at nearly constant power is what the biphasic picture implies~\cite{yi2025nonlinear}. An $\RLRS$ of \SI{0.13}{\kilo\ohm} to \SI{0.45}{\kilo\ohm} against \SI{60}{\ohm} for the fully metallic film fits a \emph{partial} channel. (This pairing of $I$ and $V$ end points is our arithmetic; the exact pairs are in the report data.)
+
+\textbf{Oscillation needs a second state.} Following Kumar et al., a lone device cannot oscillate~\cite{kumar2022dynamical,yi2025nonlinear}. Adding $C$ gives second order. Our DC circuit has $\RS=\SI{2.17}{\kilo\ohm}<\SI{4.3}{\kilo\ohm}$ and no deliberate capacitor, so no oscillation was expected there. The planned task 5 ($\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$) is the minimal second-order neuron.
+
+\textbf{A test the model fails.} The same lumped model predicts that \SI{1.6}{\milli\watt} for \SI{333}{\nano\second} ($\approx3\tau_\mathrm{th}$) should heat the spot by about $P\Rth(1-e^{-3})\approx\SI{200}{\kelvin}$, far beyond the transition. The device did not switch; its resistance during the pulse was only 12 to \SI{20}{\percent} lower than in longer low-voltage readings (Chapter~\ref{ch:S1}). The pulse did reach the device: \SI{9.0+-0.1}{\volt} and 1.5 to \SI{1.6}{\milli\watt}, below the only pulsed threshold measured on this chip (device 2p2: no set at 2.3 to \SI{2.9}{\milli\watt}, set at 3.8 to \SI{4.5}{\milli\watt}). So what fails is the model's $\tau_\mathrm{th}=\SI{0.12}{\micro\second}$, borrowed from 2p2: the DC heat path of R5C5 is much slower (more than about 5 to \SI{12}{\micro\second}). A single scalar $T$ is too simple here.
+
+\textbf{One sentence for the talk:} ``Our \VO\ nanogap is a memristor in Chua and Kang's sense: its state variable is the temperature of a nanoscale hot spot, which makes it volatile and locally active, the neuron-type memristor, rather than a non-volatile synapse.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Is your device really a memristor? It forgets its state.}{It is a memristive system: $V=R(T)I$ with a state equation for $T$ (Chua--Kang 1976). It is not the ideal 1971 $R(q)$ memristor; no physical device has been shown to be one~\cite{kim2020experimental}. ``Volatile'' means the state relaxes once power is removed (in $t_{50}=\SI{0.12}{\micro\second}$ on the supervisor's device 2p2 of the same chip; for R5C5 it was not measured), which is exactly what makes it useful as a neuron.}
+
+\QA{Where is the pinched hysteresis loop in your data?}{The loop passes through the origin, but because the memory is volatile and our sweep is quasi-static, the hysteresis window sits between \SI{0.29}{\volt} and \SI{2.79}{\volt}. To see the frequency-dependent lobe one would need a drive near $1/(2\pi\tau_\mathrm{th})$: about \SI{1}{\mega\hertz} with the \SI{0.12}{\micro\second} of device 2p2, lower (tens of \si{\kilo\hertz}) if the slower DC heat path of R5C5 (more than about 5 to \SI{12}{\micro\second}, Chapter~\ref{ch:S1}) sets it.}
+
+\QA{What does ``locally active'' mean, and why does it matter for neurons?}{On the NDR branch the small-signal resistance $dV/dI$ is negative, so the device can amplify AC signals while taking DC power. Chua's local-activity principle makes this a necessary condition for oscillation and spiking. Passive memristors cannot spike~\cite{chua2013memristor,yi2025nonlinear}.}
+
+\QA{Why can one \VO\ device alone not oscillate?}{It has one state variable (first order), and oscillation needs at least two~\cite{kumar2022dynamical}. A parallel capacitor adds the second state, giving the Pearson--Anson relaxation oscillator~\cite{yi2025nonlinear}.}
+
+\QA{Unipolar or bipolar?}{Neither in the usual non-volatile sense. It is a non-polar threshold switch. Joule heating $I^2R$ is even in $I$, so it sets at either polarity and resets when the current falls (we only measured positive bias).}
+
+\QA{Why is the NDR called S-type?}{Plotted as $I$ versus $V$, the static curve is multivalued in $V$ and single-valued in $I$, like the letter S. It is therefore current-controlled, and a voltage source makes it jump~\cite{yi2025nonlinear,kumar2017physical}.}

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "neurobench_scales.png",
+  "source_key": "yik2025neurobench",
+  "figure": "Fig. 6",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-025-56739-4",
+  "caption": "Types of neuromorphic systems at various integration scales"
+ },
+ {
+  "file": "bss2_overview.png",
+  "source_key": "pehle2022brainscales",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.3389/fnins.2022.795876",
+  "caption": "BrainScaleS-2 chip, test setup, floorplan and architecture"
+ },
+ {
+  "file": "energy_ladder.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "none",
+  "caption": "Energy ladder plotted from cited values and our lab estimate"
+ }
+]

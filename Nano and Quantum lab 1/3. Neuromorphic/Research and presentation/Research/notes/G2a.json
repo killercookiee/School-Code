@@ -1,0 +1,285 @@
+{
+ "id": "G2a",
+ "title": "Our DC data re-analysed: is the set transition thermal?",
+ "summary": "Original analysis of the raw DC data of device R5C5 (Tasks 2 and 3), not a literature survey. The insulating branch of R(T) is Arrhenius between 28 and 42 C with Ea = 243 +- 6 meV; used as a thermometer on the HRS branch of the I(V) loops it gives an effective temperature that rises linearly with dissipated power, Rth = 60 +- 6 K/mW, and the HRS non-linearity scales with P (rms 0.9 %), not with V or sqrt(V). At the last point before the set the resistance-weighted mean temperature is only 44.3 +- 0.8 C, 16 K below T_IMT = 60.7 C, so a purely thermal trigger needs a hot spot with about 1.9 times the mean rise (from the set power, 135 K/mW, inferred, not imaged; 2.6 in model B); a two-temperature fit (17 % of the path at 157 K/mW) is consistent with the whole curve (its T_IMT crossing at 2.69 V is fixed by the pre-set upturn it fits, not predicted), while a Zener-like field term of the size published by the group is excluded (Vc > 15 V fit-free, > 29 V offset-free fit, against 7.9-9.6 V), although a weak one is not. In the LRS the bias is constant at 230.6 mV (s.d. 1.2 mV) (a filament that widens with current) and the filament collapses at a holding power of 201 +- 1 uW, which equals within 20 % the power that keeps the hot spot at the cooling transition temperature. The predicted temperature coefficient of the set voltage is -2.2 %/K (about -60 mV/K); every number of the report for Tasks 2 and 3 is reproduced except one statement about a point at the early reset of cycle 2.",
+ "key_numbers": [
+  {
+   "quantity": "Activation energy of R(T), heating, 28-42 C",
+   "value": "243 +- 6 meV (stat 2, range 2, I0 2, T offset 5); dlnR/dT = -3.2 %/K at 25 C",
+   "source_key": "own",
+   "where_in_source": "g2a_01_arrhenius.py; results/arrhenius.json"
+  },
+  {
+   "quantity": "Activation energy, cooling, 31-42 C (no plateau, device changed)",
+   "value": "225 +- 21 meV",
+   "source_key": "own",
+   "where_in_source": "g2a_01_arrhenius.py"
+  },
+  {
+   "quantity": "Ea from the two table values of the report (33 and 55 C)",
+   "value": "292 meV (range artefact; fit 28-55 C gives 261 meV)",
+   "source_key": "own",
+   "where_in_source": "g2a_01_arrhenius.py"
+  },
+  {
+   "quantity": "Published Egap of the group's nanogap device",
+   "value": "565 meV, i.e. Egap/2 = 282 meV",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 1e inset and text of Section 2"
+  },
+  {
+   "quantity": "Effective (resistance-weighted mean) thermal resistance of R5C5 in the HRS",
+   "value": "60 +- 6 K/mW (loops 2.5, calibration map 0.4, fit range 3.9, 5 % for the single R(T) run); 1/Rth = 17 uW/K",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py; results/thermometer.json"
+  },
+  {
+   "quantity": "Ambient temperature from the intercept of T_eff(P)",
+   "value": "25.9 +- 0.5 C",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py"
+  },
+  {
+   "quantity": "Effective temperature at the last point before the set",
+   "value": "44.3 +- 0.8 C; T_IMT - T_eff = 16.4 K",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py"
+  },
+  {
+   "quantity": "Set power, four loops",
+   "value": "258 +- 18 uW (report: 0.27 mW = first loop)",
+   "source_key": "own",
+   "where_in_source": "g2a_04_recheck.py"
+  },
+  {
+   "quantity": "Hot-spot thermal resistance needed for a thermal set, (T_IMT - T_amb)/P_set",
+   "value": "135 K/mW (1.9 x the mean; 130-144 K/mW depending on the assumed room temperature; what a purely thermal set would need, inferred, not imaged; not the measured mean 60 K/mW)",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py"
+  },
+  {
+   "quantity": "Two-temperature fit of the HRS branch",
+   "value": "w = 0.17, theta_hot = 157 K/mW (135-170 acceptable), theta_cold = 42 K/mW; hot part reaches 60.7 C at 222 uW, 2.69 V; rms 1.1 % against 1.7 % for one temperature; NOT a prediction: refitted without the pre-set upturn (P < 0.8 P_set) theta_hot is unconstrained (80-250 K/mW) and T_IMT is reached at 2.58 V",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py, model (B)"
+  },
+  {
+   "quantity": "Runaway of the one-temperature electro-thermal model (no parameter fitted to the set)",
+   "value": "3.15 V, 139 uA, 437 uW, 52 C: 13 % above the measured V_set, 69 % above P_set",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py, model (C)"
+  },
+  {
+   "quantity": "Scaling of -ln(R/R0): rms deviation for x = P, V^2, V, sqrt(V)",
+   "value": "0.9 %, 2.1 %, 5.2 %, 7.4 %; exponent alpha about 2-3 above 0.5 V (2.2 pooled, single cycles 1.4-3.5 depending on the R0 definition)",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py; alpha sensitivity in g2a_05_checks.py"
+  },
+  {
+   "quantity": "Zener-like characteristic voltage of R5C5",
+   "value": "Vc > 15 V (fit-free, from the 3.2 +- 0.6 % drop at 1 V); Vc > 11 / 29 / 42 V (offset-free fit up to 0.5 / 0.7 / 1.0 V); best value below 0.5 V about 19 V (2.4 sigma). The lumped-fit limit Vc > 79 V is withdrawn (fit gives 1/Vc negative at 8 sigma: model misspecified)",
+   "source_key": "own",
+   "where_in_source": "g2a_05_checks.py; results/checks.json"
+  },
+  {
+   "quantity": "Published Vc and exponent of the group's device",
+   "value": "Vc = 7.9-9.6 V at 30-50 C, 5.7 V at 62 C, about 2.7 V at 66 C (Fig. 3b reading); alpha = 0.9-1.07 in 0.05-0.4 V; Ec = Vc/99.5 nm",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 3b and Section 2"
+  },
+  {
+   "quantity": "Poole-Frenkel reading of our curve",
+   "value": "slope 0.41 +- 0.01 V^-1/2 gives eps_r*d = 52 um, i.e. eps_r about 1700 for a 30 nm gap",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py"
+  },
+  {
+   "quantity": "Drift between the sessions as a temperature",
+   "value": "52.3 kOhm against 53.8 kOhm = 0.9 K",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py"
+  },
+  {
+   "quantity": "LRS voltage plateau (I > 1.2 mA)",
+   "value": "230.6 mV (s.d. of 223 points 1.2 mV), dV/dI = -2.4 +- 0.7 Ohm",
+   "source_key": "own",
+   "where_in_source": "g2a_03_lrs_vset.py; results/lrs_vset.json"
+  },
+  {
+   "quantity": "Reset point and holding power",
+   "value": "0.671 mA, 0.300 V, 201 +- 1 uW (three loops); P_reset/P_set = 0.78",
+   "source_key": "own",
+   "where_in_source": "g2a_03_lrs_vset.py"
+  },
+  {
+   "quantity": "Thermal holding power (T_MIT - T_amb)/theta",
+   "value": "540 uW for the mean 60 K/mW, 239 uW for 135 K/mW (robust), 205 uW for 157 K/mW (model B, not fixed by the data)",
+   "source_key": "own",
+   "where_in_source": "g2a_03_lrs_vset.py"
+  },
+  {
+   "quantity": "Predicted dV_set/dT0 near room temperature",
+   "value": "-2.2 %/K (range -2.0 to -2.6), about -60 +- 10 mV/K; dP_set/dT0 = -7.4 uW/K",
+   "source_key": "own",
+   "where_in_source": "g2a_03_lrs_vset.py"
+  },
+  {
+   "quantity": "Measured dV_set/dT0 of the group's device",
+   "value": "about -34 mV/K = -2.0 %/K (figure reading: 1.71 V at 30.4 C, line reaching zero near 80 C)",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 2b"
+  },
+  {
+   "quantity": "Thermal coupling of a VO2 nanowire",
+   "value": "about 45 uW/K",
+   "source_key": "kalcheim2020non",
+   "where_in_source": "Results, text after Eq. (2)"
+  },
+  {
+   "quantity": "DC set / reset voltage and HRS of the group's sapphire devices",
+   "value": "about 550 mV / 250 mV, R_HRS about 30 kOhm, LRS 100-1000 Ohm",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Device structure and DC characterization, Fig. 1e-f"
+  },
+  {
+   "quantity": "Non-switching devices: slope of ln R against P relative to R5C5",
+   "value": "12-25 %, i.e. Rth 7-14 K/mW if the same film; they would need 1.3-2.7 mW (8-12 V) for the same mean rise",
+   "source_key": "own",
+   "where_in_source": "g2a_02_thermometer.py, section 5"
+  },
+  {
+   "quantity": "Posa 2023 set power at 30.4 C and hot-spot (Tc-T0)/P_set",
+   "value": "about 67 uW (Fig. 2d; 1.7 V x 39 uA); about 540 K/mW",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 2b-d (figure reading)"
+  },
+  {
+   "quantity": "Pulse cross-check (caution box)",
+   "value": "9.0 V, 1.58 mW on R5C5; factor 2 confirmed on R2C5 (2.0 V entered -> 2.01 V reference into 50 Ohm); tau > 12 us for a plateau-averaged R with the report's 'no change' (> 5 us with the 12-20 % fall during the pulse found by G2b, so the DC heat path of R5C5 is slower than about 5 to 12 us; thermal time of R5C5 not measured), C > 0.2 nJ/K; the pulse (1.5-1.6 mW) was below the pulsed threshold of device 2p2 (no set at 2.3-2.9 mW, set at 3.8-4.5 mW); hypothesis only (R after pulse 67 kOhm vs 51 before)",
+   "source_key": "own",
+   "where_in_source": "g2a_05_checks.py"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The group's device paper: R(T) as thermometer, Egap 565 meV, Zener-like low-bias term (Vc 8-9.5 V), P_set(T) extrapolating to 80 C, combined electro-thermal FEM with a hot spot."
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Same device family: DC set 0.55 V, reset 0.25 V, tunable LRS, resistor-network model with exp(Eg/2kT) and field factor, sub-ns thermal relaxation."
+  },
+  {
+   "key": "kalcheim2020non",
+   "doi": "10.1038/s41467-020-16752-1",
+   "title": "Non-thermal resistive switching in Mott insulator nanowires",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Same thermometry (T = T0 + P/kappa): VO2 nanowire switching is purely Joule heating, a defect-rich V2O3 wire switches with 0.3 K of heating."
+  },
+  {
+   "key": "kumar2013local",
+   "doi": "10.1002/adma.201302046",
+   "title": "Local Temperature Redistribution and Structural Transition During Joule-Heating-Driven Conductance Switching in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Thermal maps: the hottest point is at the heating T_IMT before ON and at the cooling T_IMT before OFF; a filament that widens with current."
+  },
+  {
+   "key": "pergament2016vanadium",
+   "doi": "arXiv:1601.06246",
+   "title": "Vanadium Dioxide: Metal-Insulator Transition, Electrical Switching and Oscillations. A Review of State of the Art and Recent Progress",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Critical-temperature model: squared threshold voltage falls linearly to zero at the transition temperature; electronic alternative discussed."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/G2a/G2a_fig1_arrhenius.pdf",
+   "caption": "Arrhenius plot of R(T) of R5C5 with fits (243 +- 6 meV heating) and the local activation energy, which leaves its plateau above 42 C.",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/G2a/G2a_fig2_thermometer.pdf",
+   "caption": "The device as its own thermometer: T_eff rises linearly with power (60 K/mW); the set happens at 44 C, 16 K below T_IMT; a hot spot needs 135 K/mW.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G2a/G2a_fig3_mechanism.pdf",
+   "caption": "-ln(R/R0) is linear in the dissipated power (rms 0.9 %), not in V (5.2 %) or sqrt(V) (7.4 %): Joule heating, not field-assisted conduction.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G2a/G2a_fig4_lrs.pdf",
+   "caption": "LRS: constant 231 mV while the current varies, abrupt reset at 0.67 mA; holding power 201 uW equals the power that keeps a hot spot at the cooling transition temperature.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G2a/G2a_fig5_vset_T0.pdf",
+   "caption": "Predicted set voltage against stage temperature: four estimates agree on about -2 %/K (-60 mV/K). Two of the four curves pass through the measured point by construction; compare slopes only.",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'Is the set thermal?': Fig. 2 panel b with three numbers: Rth = 60 K/mW, T_eff(set) = 44 C, T_IMT = 60.7 C; spoken line: a resistance measures the mean, switching is decided by the hottest point.",
+  "Backup slide: Fig. 3 (P against V against sqrt(V)) to answer 'how do you know it is heating and not the field?'.",
+  "Backup slide: Fig. 4 with the sentence 'constant 231 mV = a filament that widens with current; it collapses at 0.20 mW, the power needed to hold the hot spot at 58 C'.",
+  "Outlook bullet: measure V_set at three or four stage temperatures; prediction -60 mV/K and P_set -> 0 at T_IMT if thermal (the group found +14 K offset on its device).",
+  "Honest-limits bullet: single R(T) run, sensor beside the chip, one stage temperature in Task 2; hot-spot temperature (60-69 C) is a model result."
+ ],
+ "exam_questions": [
+  {
+   "q": "Your thermometer gives 44 C at the set. Does that show the transition is not thermal?",
+   "a": "No. A two-terminal resistance gives the resistance-weighted mean temperature; the hottest point decides. A hot spot with about 1.9 times the mean rise (from the set power; 2.6 in the two-temperature model) is enough; a two-temperature fit puts it at 60-69 C at the set. The group's published device shows the same ratio R_set/R_0 of about 0.6."
+  },
+  {
+   "q": "How do you separate Joule heating from a field effect in one I(V) curve?",
+   "a": "By the scaling variable: heating depends on P = VI, a field effect on V. Our -ln(R/R0) is linear in P to 0.9 %, the exponent above 0.5 V is about 2-3 (R0-dependent) and not 1, and a Zener-like term has Vc > 15 V (model-free). The decisive experiment is a second stage temperature."
+  },
+  {
+   "q": "The group's paper finds a Zener-like low-bias non-linearity. Why not in your device?",
+   "a": "Their field scale is Ec = Vc/99.5 nm. If our film has a similar Ec, Vc > 15 V (model-free) means the voltage drops over about a few hundred nanometres or more. Our device also needs four times the set power. Both suggest a larger active region than nominal; no image confirms it."
+  },
+  {
+   "q": "Why is the voltage constant in the low resistance state?",
+   "a": "The metallic filament adjusts its width: if its heat loss is proportional to its area, V^2 G = b G fixes V and leaves G free to follow the current. We measure 230.6 +- 1.2 mV with zero differential resistance."
+  },
+  {
+   "q": "What sets the reset?",
+   "a": "A minimum holding power: 201 +- 1 uW in three of four loops, reached while the load line is still far from tangent to the LRS branch. It is within about 20 % of the power that keeps the hot spot at the cooling transition temperature (205-239 uW)."
+  },
+  {
+   "q": "How would V_set change if you warmed the stage by 10 K?",
+   "a": "By about -0.6 V (-2.2 %/K, range -2.0 to -2.6): the hot spot needs less power to reach T_IMT and the resistance is lower. The group measured -2.0 %/K on its device."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Contradicts the report: the point after the last LRS point of cycle 2 (V_bias 13.6 mV, I 1.063 mA, R 13 Ohm) is not an average across the reset transition; its current lies above both the LRS (0.964 mA) and the HRS (0.052 mA) value. The early reset followed a one-point collapse of the device voltage; cause unknown. The report's quoted values are unaffected.",
+  "Report wording: P_set = 0.27 mW is the first loop only; the four-loop value is 0.26 +- 0.02 mW. In the first loop the device once dissipated 254 uW on a transient low-resistance step without setting.",
+  "The two table values of the report (41.8 kOhm at 33 C, 19.9 kOhm at 55 C) would give Ea = 292 meV; the Arrhenius plateau is 243 +- 6 meV, because the curve bends towards the transition above about 43 C.",
+  "Briefing note said 31 kOhm corresponds to 45-50 C; the measured heating branch gives 44.3 +- 0.8 C.",
+  "Self-heating in the R(T) run is not negligible against the quoted +-1 C: 8.8 uW at the 1 kOhm crossing is 0.5 K (60 K/mW) to 1.4 K (160 K/mW). It cannot explain the 5.6-8.5 K between our loop centre and the 65-68 C of crystals (about 3 K below the group's nanogap device, 66.2 / 59.0 C).",
+  "Cannot be decided from the data: whether a field contribution acts in the last 0.1 V before the set (one stage temperature only); the true hot-spot temperature (60-69 C is model dependent); whether the shape of R(T) changed between 5 and 12 November (single R(T) run, sensor beside the chip); the lead resistance in the LRS (0 to 60 Ohm), which makes the filament loss model non-unique.",
+  "A series two-resistor model with a self-heated hot part and a cold rest does not describe the data (rms 2.4 % to 6.5 %); a loss model P = P_edge + bG for the LRS misplaces the reset by a factor of 3. Both failures are reported in the chapter.",
+  "Disagreement with the group's published device: a Zener-like low-bias term in R5C5 at least 2-3 times weaker (Vc > 15 V model-free against 7.9-9.6 V), four times the set power, Ea 14 % lower. Hypothesis (not proven): the active region of R5C5 is much larger than a 30 nm gap; the small heating in the 333 ns pulse of Task 4 (R 12-20 % lower during the pulse, no switch; G2b) points the same way.",
+  "Literature values read from figures (not stated in the text of the paper): Vc 7.9-9.6 V at 30-50 C (Posa Fig. 3b), P_set about 67 uW at 30 C (Fig. 2d), slope -34 mV/K (Fig. 2b), R_set/R_0 about 0.6 (Fig. 3a).",
+  "Checker 25 Nov: the earlier 'Vc > 79 V' came from a lumped fit whose field term was negative at 8 sigma; withdrawn. Model-free bounds are Vc > 15-29 V, a weak field term is allowed and slightly favoured below 0.5 V.",
+  "Checker: model B's T_IMT crossing at 2.69 V depends on fitting the pre-set upturn; without it 2.58 V and an unconstrained hot spot.",
+  "Checker: low-bias exponent alpha depends strongly on R0 (1.4-3.5); Posa's alpha comes from 0.05-0.4 V where our data are flat within noise.",
+  "Checker: Posa Fig. 3b gives Vc ~5.7 V at 62 C (not 3 V); P_set ~67 uW at 30 C (not 60)."
+ ]
+}

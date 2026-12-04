@@ -1,0 +1,36 @@
+== 1. Ideal formula of the report (open-circuit HRS, no discharge time)
+T = 10 us * ln(3.71/1.21) = 11.20 us -> f = 89 kHz
+
+== 2. Thevenin two-state model, Rl = 0.3 kOhm, no bench parasitics
+Rh = 31 k: Vth = 3.024 V, Rth = 7.56 k, tch = 18.57 us, tdis = 0.80 us, f = 51.6 kHz
+Rh = 40 k: Vth = 3.200 V, Rth = 8.00 k, tch = 15.68 us, tdis = 0.80 us, f = 60.7 kHz
+Rh = 52 k: Vth = 3.355 V, Rth = 8.39 k, tch = 14.18 us, tdis = 0.80 us, f = 66.8 kHz
+
+== 3. Vset drift (loops 2.90 -> 2.67 V), Rh = 31 / 40 / 52 kOhm
+Vset = 2.67 V: 61.6, 69.4, 74.9 kHz
+Vset = 2.79 V: 51.6, 60.7, 66.8 kHz
+Vset = 2.90 V: 41.4, 52.7, 59.5 kHz
+Rh = 40 k, Vset = 2.79 +- 0.09 V: 54.2 .. 67.2 kHz
+d ln T / d ln Vset at Rh = 40 k: 3.32
+
+== 4. Bench topology of the manual (Fig. III.5.1): 50 Ohm AWG source, 50 Ohm shunt
+Rh = 40 k: without 60.70 kHz, with source + shunt 60.28 kHz (-0.7 %)
+plus Cp = 100 pF (G3a's cable assumption): 54.80 kHz (-9.7 %)
+
+== 5. AWG amplitude convention: entered amplitude refers to a 50 Ohm load (awg_load_ohm=50)
+   EMF = 2 x entered.  Window (load line, report Eq.): Vset + Iset*Rt < EMF < Vreset + Ireset*Rt
+   Rt = RS + 50 = 10.05 k: 2.79 + 0.09 mA*10.05 k = 3.69 V  <  EMF  <  0.29 + 0.67 mA*(10.05+0.05) k = 7.06 V
+   entered amplitude window: 1.85 .. 3.53 V
+   entered 2.0 V -> EMF 4.0 V; LRS current (EMF-Vreset)/(Rt+50) = 0.37 mA (< Ireset: resets); ohmic-LRS model (0.3 k, NOT the measured clamp) would give f = 60.3 kHz
+   entered 4.0 V -> EMF 8.0 V; LRS current (EMF-Vreset)/(Rt+50) = 0.76 mA (> Ireset: stuck in LRS); ohmic-LRS model (0.3 k, NOT the measured clamp) would give f = 185.4 kHz
+
+== 6. Expected CH1 signal (50 Ohm shunt carries the DEVICE current only)
+   just before set: Iset*50 = 4.5 mV
+   spike peak, ohmic 0.30 k: 2.79/(300+50) = 8.0 mA -> 0.40 V on CH1; decay time (Rl+50)C = 0.35 us
+   spike peak, ohmic 0.13 k: 2.79/(130+50) = 15.5 mA -> 0.78 V on CH1; decay time (Rl+50)C = 0.18 us
+   spike peak, ohmic 0.45 k: 2.79/(450+50) = 5.6 mA -> 0.28 V on CH1; decay time (Rl+50)C = 0.50 us
+   spike peak, clamp 0.23 V + 90 Ohm (G3c): 18.3 mA -> 0.91 V on CH1
+
+== 7. consolidated centre: mean of [54.0, 51.6, 61.0, 62.0, 60.5, 60.0, 58.3] = 58.2 kHz, SD 3.9 kHz
+
+figure written: figures/C1/C1_consolidated.png

@@ -1,0 +1,7 @@
+f-I table done: rate range 0 ... 207 kHz
+accuracy linear : 0.876 +- 0.015 (mean +- SD, 10 seeds)
+accuracy ideal  : 0.984 +- 0.009 (mean +- SD, 10 seeds)
+accuracy count  : 0.972 +- 0.025 (mean +- SD, 10 seeds)
+accuracy 3 %    : 0.968 +- 0.034 (mean +- SD, 10 seeds)
+accuracy 10 %   : 0.929 +- 0.086 (mean +- SD, 10 seeds)
+  saved /Users/killercookie/Main file/School-Code/Nano and Quantum lab 1/3. Neuromorphic/Research and presentation/Research/figures/G3c/G3c_classifier.pdf/.png

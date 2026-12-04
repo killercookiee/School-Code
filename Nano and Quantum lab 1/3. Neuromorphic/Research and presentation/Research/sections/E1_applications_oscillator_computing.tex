@@ -1,0 +1,215 @@
+% E1: Problems where oscillator hardware does well: worked examples
+\chapter{Problems where oscillator hardware does well: worked examples}\label{ch:E1}
+
+\begin{takeaways}
+\begin{itemize}
+\item The best documented VO\textsubscript{2} task is combinatorial optimisation. Maher et al.\ coupled up to 9 crossbar \VO{} oscillators and solved graph colouring, Max-Cut and Max-3SAT instances. Stable phases appeared within 25 oscillation cycles. The measured time to solution was \SI{11500}{\micro\second} at about \SI{2}{\kilo\hertz} and \SI{180}{\micro\watt} per oscillator, with the devices cooled to \SI{220}{\kelvin} (the oscillator of Fig.~1d and, by the headers of their data files, the headline Max-cut runs), because cooling widens each device's oscillation window so that one supply fits all devices despite their spread (their SI)~\cite{maher2024cmos}.
+\item In absolute terms the measured \VO{} solvers are not yet faster than digital hardware. In the same benchmark table an FPGA solves a 16\,384-node problem in \SI{1200}{\micro\second}~\cite{maher2024cmos}. A 2022 review concludes that classical digital Ising hardware performs best on common benchmarks today~\cite{mohseni2022ising}.
+\item With injection-locking annealing, 8 \VO{} oscillators on a breadboard found the Max-Cut ground state in \SI{96}{\percent} of runs, against \SI{30}{\percent} without annealing. A calibrated simulation of 100 nodes projects $1.3\times10^{7}$ solutions per second per watt~\cite{dutta2020ising}.
+\item Four capacitively coupled \VO{}--transistor oscillators at \SI{12}{\hertz} produced the walk, trot and gallop/bound phase patterns of a quadruped. A gate-voltage offset of \SI{30}{\milli\volt} switched between gaits~\cite{dutta2019programmable}. This is the cleanest ``program'' to show.
+\item Three capacitively coupled \VO{} oscillators (up to \SI{2.6}{\mega\hertz}) turned stretch-sensor signals into phase patterns for rock--paper--scissors gesture recognition. They synchronised in about \SI{20}{\micro\second}, with a reported energy--delay product of \SI{3.07}{\pico\joule\second}~\cite{yang2024high}.
+\item The principle also works for speech with other nano-oscillators. A single spin-torque oscillator used as a time-multiplexed reservoir reached up to \SI{99.6}{\percent} on spoken digits~\cite{torrejon2017neuromorphic}. Four coupled ones recognised 7 vowels at \SI{89}{\percent} (training) and \SI{88}{\percent} (test)~\cite{romera2018vowel}.
+\item Our device R5C5 ($\Vset=\SI{2.79}{\volt}$, $\Vreset=\SI{0.29}{\volt}$) would oscillate at about \SIrange{50}{69}{\kilo\hertz} with $\RS=\SI{10}{\kilo\ohm}$ and $C=\SI{1}{\nano\farad}$ (settled value about \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift; a model prediction, nothing was measured; Chapter~\ref{ch:S1}). It would draw about \SI{14}{\nano\joule} per cycle from the supply (about \SI{6}{\nano\joule} of it dissipated in the device): the same order as published sensory \VO{} neurons (\SI{2.9}{\nano\joule} per spike~\cite{yuan2022calibratable}), but far from the sub-pJ projections (own estimate, Sec.~\ref{E1:sec:lab}).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A \VO{} threshold switch in series with a resistor $\RS$ and in parallel with a capacitor $C$ is a relaxation (Pearson--Anson) oscillator. The capacitor charges through $\RS$ until the device voltage reaches \Vset. The device then turns metallic and empties the capacitor until the voltage drops to \Vreset, and the cycle repeats. Oscillation requires the load line to cross the unstable (negative differential resistance) part of the $I(V)$ curve. Neither the insulating nor the metallic branch may hold a stable operating point~\cite{maher2024cmos}. With the device in the insulating state ($R_{\mathrm{HRS}}$), the charging phase follows the Th\'evenin equivalent $V_{\mathrm{th}}=V_0R_{\mathrm{HRS}}/(\RS+R_{\mathrm{HRS}})$, $R_{\mathrm{th}}=\RS\parallel R_{\mathrm{HRS}}$:
+\begin{equation}
+ t_{\uparrow}=R_{\mathrm{th}}C\ln\frac{V_{\mathrm{th}}-\Vreset}{V_{\mathrm{th}}-\Vset},\qquad
+ t_{\downarrow}\approx (\RS\parallel R_{\mathrm{LRS}})\,C\ln\frac{\Vset}{\Vreset},\qquad
+ f=\frac{1}{t_{\uparrow}+t_{\downarrow}} .
+ \label{E1:eq:f}
+\end{equation}
+One oscillator is a clock. A network of them computes, because coupled oscillators lock to a common frequency and settle into phase patterns. Capacitive coupling pushes neighbours towards anti-phase, and resistive coupling pulls them towards in-phase~\cite{dutta2019programmable,maher2024cmos}. In the weak-coupling limit, the phases $\phi_i$ follow a Kuramoto-type equation
+\begin{equation}
+ \dot\phi_i=\omega_i-\sum_j K_{ij}\sin(\phi_i-\phi_j)
+ -K_{\mathrm{s}}\sin(2\phi_i),
+ \label{E1:eq:kuramoto}
+\end{equation}
+which, for equal natural frequencies (or in the frame rotating with the common frequency), descends an energy function of the form $E=-\sum_{i<j}K_{ij}\cos(\phi_i-\phi_j)-\tfrac{K_s}{2}\sum_i\cos 2\phi_i$. The last term comes from a second-harmonic injection-locking (SHIL) signal. It forces every phase to $0$ or $\pi$, so each oscillator becomes an Ising spin $s_i=\pm1$, and $E$ becomes the Ising energy $H=-\sum J_{ij}s_is_j$. Many NP-hard problems map onto $H$ with only polynomial overhead~\cite{mohseni2022ising,maher2024cmos}. The network relaxes to a low-energy phase pattern, which is read out as the answer. All oscillators update at the same time, every cycle~\cite{dutta2020ising}. The same settling of phases does three other jobs:
+\begin{itemize}
+\item \emph{associative memory}: the minima of $E$ are stored patterns, and a noisy input relaxes to the nearest one (Hopfield-like);
+\item \emph{pattern generation}: the stable phase pattern drives the limbs of a robot;
+\item \emph{sensing}: a sensor that changes $R$ or $C$ shifts a frequency or a phase.
+\end{itemize}
+Speed and energy follow from Eq.~\eqref{E1:eq:f}. The answer appears after a fixed number of cycles (10--25 in the experiments below), so time to solution $\approx N_{\mathrm{cyc}}/f$, and energy $\approx N_{\mathrm{osc}}N_{\mathrm{cyc}}E_{\mathrm{cyc}}$. Small, fast devices win. Large external capacitors, like the \SI{1}{\nano\farad} assumed for our device below, lose.
+
+\section{Findings by source}
+
+\subsection{Combinatorial optimisation: colouring, Max-Cut, independent sets, SAT}
+
+\source{parihar2017vertex}{Parihar et al.\ 2017, Sci.\ Rep.}
+Parihar and co-workers coupled \VO{} relaxation oscillators with capacitors along the edges of a graph and read the steady-state \emph{order} of the phases. Nodes of the same colour cluster together in phase, so the phase order is a ``colour sorting'' of the graph. Experiments covered graphs of up to five vertices. Larger random graphs were simulated. They prove that the asymptotic phase order is set by the eigenvectors of the adjacency matrix with the most negative eigenvalues, the same vectors that spectral colouring algorithms use. The circuit is therefore an analogue spectral algorithm. It colours dense graphs better than sparse ones, as spectral algorithms do. The paper cites fault diagnosis, scheduling and resource allocation as applications of colouring. \emph{Trust:} sound theory and a convincing small experiment. Nothing beyond 5 nodes was built.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/E1/maher_fig2_mapping.png}
+\caption{How a problem becomes a circuit. Each graph node is a \VO{} oscillator (device, series resistor $R_S$, load capacitor $C_L$). Each edge is a coupling capacitor $C_c$, so the weight matrix $W$ copies the adjacency matrix $J$. Bottom: the oscillators start out of step, the network slides down an energy landscape and settles into two phase groups (0 and $\pi$) that encode the cut. This is the same circuit as the lab oscillator, multiplied and wired together.\credit{maher2024cmos}{Fig.~2}{CC BY 4.0}}
+\label{E1:fig:mapping}
+\end{figure}
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat.\ Commun.\ (course reference [5])}
+IBM Zurich made crossbar \VO{} devices on Si with an HfO$_2$ interlayer (active area down to $80\times80\times\SI{60}{\nano\meter\cubed}$) and coupled them with capacitors (Fig.~\ref{E1:fig:mapping}). A single oscillator ($\RS=\SI{50}{\kilo\ohm}$, $C_L=\SI{11.27}{\nano\farad}$, $V_{DD}=\SI{5}{\volt}$) was shown at \SI{220}{\kelvin}; their SI gives the reason for cooling (the range of supply voltages giving oscillation narrows on warming, and device spread then leaves no common supply voltage; the thresholds also fall, from \SI{2.60}{\volt}/\SI{0.46}{\volt} at \SI{220}{\kelvin} to \SI{1.12}{\volt}/\SI{0.29}{\volt} at \SI{300}{\kelvin}). Its amplitude varied by less than \SI{3.5}{\percent} from cycle to cycle. The networks solved:
+\begin{itemize}
+\item graph colouring with 3--6 nodes, stable within 10 cycles;
+\item Max-Cut with 4--9 nodes, using SHIL at $2f$; stable within 13--15 cycles, but only when the edge density $\eta>0.4$;
+\item Max-3SAT with 6--9 oscillators; the optimal solution was found in all reported instances.
+\end{itemize}
+In repeated Max-Cut runs the ground state was reached in over \SI{62}{\percent} of trials for the densest graph ($\eta>0.7$) and in over \SI{42}{\percent} for the 9-node graph. Their Table~1 is the key honest comparison (our Table~\ref{E1:tab:ising}). Measured: 9 nodes, \SI{11500}{\micro\second}, about \SI{2}{\kilo\hertz}, accuracy $\le0.75$ (the table's accuracy column, not defined further there and not the same as the per-graph ground-state rates above), \SI{180}{\micro\watt} per oscillator. ``Projected'' (from simulation papers): more than 64 nodes, about \SI{1}{\micro\second}, about \SI{30}{\mega\hertz}, \SI{13}{\micro\watt} per oscillator. The authors note that most of their graphs are planar or nearly planar, and Max-Cut on planar graphs can be solved in polynomial time. Annealing tricks gave no clear improvement; device noise and variability supplied enough randomness. \emph{Trust:} a careful, CMOS-compatible experiment, but small. The low temperature and the off-chip capacitors matter. The speed and power advantage is still a projection.
+
+\source{dutta2020ising}{Dutta et al.\ 2021, Nat.\ Electron.\ (read as Research Square preprint)}
+Notre Dame built eight phase-transition nano-oscillators. Each is a \VO{} device (length \SI{100}{\nano\meter}) in series with an NMOS transistor ($V_{DD}=\SI{2}{\volt}$, $V_{GS}=\SI{0.8}{\volt}$), and the devices were capacitively coupled on a breadboard. A $2f$ injection-locking signal across \SI{20}{\pico\farad} made each phase bistable. Ramping its amplitude worked like annealing, with the device noise as temperature. The bistable-phase dwell time followed an Arrhenius law in the injection amplitude. For one Max-Cut instance the success probability rose from \SI{30}{\percent} with no anneal to \SI{96}{\percent} with more than 600 anneal cycles. The ground truth came from an exact branch-and-bound solver. About \SI{22}{\pico\farad} of breadboard parasitics limited the result. Experimentally calibrated simulations of dense Max-Cut problems with up to 100 nodes give:
+\begin{itemize}
+\item an operating frequency of about \SI{500}{\mega\hertz} for small networks, falling to \SI{87}{\mega\hertz} at 100 nodes;
+\item success probabilities of \SI{15}{\percent}, \SI{44}{\percent} and \SI{86}{\percent} for 100, 500 and 1000 anneal cycles;
+\item $1.3\times10^{7}$ solutions\,s$^{-1}$\,W$^{-1}$, claimed to be 5 times better than a memristor Hopfield network and orders of magnitude better than CPU, GPU, quantum annealer and optical solvers.
+\end{itemize}
+The journal version is \cite{dutta2021ising}. \emph{Trust:} the 8-node experiment is solid. The energy figure is a simulation built on assumed on-chip parasitics. \unverified{Time to solution is generally expected to grow exponentially with problem size for heuristic solvers of NP-hard problems; this was not checked in the source.}
+
+\source{mallick2020synchronized}{Mallick et al.\ 2020, Nat.\ Commun.\ (CMOS, not \VO{})}
+Shukla and co-workers (Shukla is also a co-author of the \VO{} colouring work above) built 30 relaxation oscillators with reconfigurable capacitive coupling in \SI{65}{\nano\meter} CMOS. They used Schmitt-trigger oscillators, not \VO{}, because the larger size and better process control allowed a statistical study. The hardware computes the maximum independent set (MIS) from the circular phase order. It found the optimal MIS in \SI{71}{\percent} of tested graphs and was within one node in more than \SI{90}{\percent}. Sparse graphs were harder. Simulations up to 256 nodes, with a simple software expansion step, gave optimal results in \SI{64}{\percent} of graphs. Maximum clique, minimum vertex cover and colouring all reduce to MIS. \emph{Trust:} the best statistics of any oscillator solver here. It shows the \emph{principle}; it is not a \VO{} result.
+
+\subsection{Images, filters and associative memory}
+
+\source{corti2021coupled}{Corti et al.\ 2021, Front.\ Neurosci.}
+Crossbar \VO{} devices on Si, with an 80 nm film and devices down to $70\times\SI{70}{\nano\meter\squared}$, needed no burn-in. Compared with planar devices they cut threshold variability from \SI{20}{\percent} to \SI{10}{\percent} and resistance variability from \SI{10}{\percent} to about \SI{5}{\percent}, which made it possible to couple 4 oscillators. That 4-node network stored and recalled the 5 filter patterns of a CNN first layer, such as edge orientations. A \emph{simulated} $3\times3$ network that replaced the first layer of a VGG-13-like CNN reached about \SI{95}{\percent} on MNIST. The authors recall that a point-contact \VO{} crossbar on TiN had oscillated at \SI{9}{\mega\hertz}, and that the memory capacity of an $n$-oscillator Hopfield-type network is about $0.15n$ patterns. \emph{Trust:} a real 4-oscillator experiment. The accuracy number is a simulation.
+
+\source{abernot2023oscillatory}{Abernot et al.\ 2023, Front.\ Neurosci.\ (digital ONN on FPGA)}
+The Montpellier/Eindhoven group runs \emph{digital} oscillatory networks on an FPGA. Earlier work by the same group used them for obstacle avoidance on a mobile robot, for edge detection in place of convolution filters, and to speed up SIFT feature detection. This paper adds on-chip unsupervised learning with Hebbian and Storkey rules. It reaches hundreds of microseconds per learning step for up to 35 fully connected oscillators. \emph{Trust:} working systems, but the oscillators are digital counters. It shows which tasks the algorithm suits, not \VO{} performance.
+
+\source{delacour2024energy}{Delacour et al.\ 2024, IEEE TNNLS (abstract only)}
+These are circuit- and TCAD-level simulations of \VO{} oscillatory neural networks. According to the abstract, ONN energy grows \emph{linearly} with network size, and \VO{} ONNs are a competitive, energy-efficient solution for scaled devices oscillating \emph{above \SI{100}{\mega\hertz}}. The authors demonstrate edge detection, compared with Sobel and Canny. \emph{Trust:} only the abstract could be read (the full text was paywalled or bot-blocked), so no numbers beyond these two claims are used here.
+
+\subsection{Locomotion: central pattern generators}
+
+\source{dutta2019programmable}{Dutta et al.\ 2019, Nat.\ Commun.}
+\VO{} devices ($L=\SI{200}{\nano\meter}$, $W=$~\SIrange{0.1}{2}{\micro\meter}) in series with a MOSFET (1T--1R) oscillated at $V_{DD}=\SI{0.7}{\volt}$, $V_G=\SI{1.19}{\volt}$. An external capacitor slowed them on purpose to \SI{12}{\hertz}, a frequency usable for walking. Four oscillators were coupled in a ring with \SI{200}{\nano\farad} capacitors. Strong capacitive coupling made neighbours anti-phase. Changing the gate voltages (a difference of \SI{15}{\milli\volt} to \SI{30}{\milli\volt}) produced the walk, trot and gallop/bound phase patterns of a quadruped (Fig.~\ref{E1:fig:gaits}). A \SI{30}{\milli\volt} ramp switched smoothly from trot to gallop and back. SPICE simulations added a sensory-feedback loop that corrects the gait. The authors note that the charging is almost instantaneous and the discharge slow, resembling a FitzHugh--Nagumo neuron. \emph{Trust:} clean experiment, 4 oscillators, and it is the most visual result. Speed and energy are not the point here; the advantage claimed is circuit compactness compared with CMOS neuron models.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/E1/dutta2019_gaits.png}
+\caption{A \VO{} oscillator ring as a central pattern generator. Top: footstep sequences of walk, trot and gallop/bound (LH, RH, RF, LF = the four legs). Bottom: measured waveforms of the four coupled oscillators and their phase circles. Each gait is a different stable phase pattern of the same circuit, selected by millivolt changes of the transistor gate voltages. Note the time axis: \SI{12}{\hertz}, set by an external capacitor.\credit{dutta2019programmable}{Fig.~4a--f}{CC BY 4.0}}
+\label{E1:fig:gaits}
+\end{figure}
+
+\subsection{Sensor front ends}
+
+\source{yuan2022calibratable}{Yuan et al.\ 2022, Nat.\ Commun.}
+Epitaxial \VO{} (\SI{20}{\nano\meter} film, \SI{400}{\nano\meter} channel) gave very uniform threshold switching. Over 1000 cycles the minimum cycle-to-cycle variability of the threshold and hold voltages was \SIrange{0.5}{0.73}{\percent} (the best case quoted); device to device it was \SIrange{5.1}{7.2}{\percent}. A series ``calibration'' resistor equalises devices, and a ``scaling'' resistor matches the neuron to the resistance of a sensor. With light, temperature, pressure and curvature sensors, each stimulus becomes a spike rate, and finger-curvature sensors classified hand gestures. A simulated 3-layer SNN fed by these neurons reached \SI{90.33}{\percent} on MNIST-based pressure images. The energy is about \SI{2.9}{\nano\joule} per spike. The authors call this high compared with the few pJ per spike of the best reports and blame the low device resistance and high threshold voltage. \emph{Trust:} thorough device statistics. The classification is simulated.
+
+\source{yang2024high}{Yang et al.\ 2024, Nat.\ Commun.}
+The same Peking group coupled three \VO{} oscillators (up to \SI{2.6}{\mega\hertz}) with capacitors and connected capacitive stretch sensors on three fingers to them. Each gesture shifts the natural frequencies, and the network falls into one of 8 synchronisation modes. A software decision layer reads the phase pattern as rock, paper or scissors (Fig.~\ref{E1:fig:gesture}). Synchronisation takes about \SI{20}{\micro\second}. The authors report an energy--delay product of \SI{3.07}{\pico\joule\second} (unit as given in the paper), ``reduced by 1000\,$\times$ compared to classic CMOS methods''. They argue that coupling makes the result tolerant to device-to-device variation. \emph{Trust:} a real end-to-end sensing demonstration with \VO{}. The CMOS comparison depends on the reference they chose (their Supplementary Table 2, not checked here).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/E1/yang2024_gesture.png}
+\caption{A \VO{} oscillator network as a sensor front end. (a) Capacitive stretch sensors on three fingers set the natural frequencies of three capacitively coupled \VO{} oscillators. (b) Measured waveforms: unsynchronised at first, phase-locked after about \SI{20}{\micro\second}; the phase pattern (circle) encodes the gesture. (c) A software decision layer picks ``paper''. The oscillators work at kHz--MHz with threshold voltages of \SIrange{3.55}{4.10}{\volt} (supply pulses of \SI{10}{\volt}, \SI{300}{\micro\second}), a regime not far from ours (\Vset{} = \SI{2.79}{\volt}).\credit{yang2024high}{Fig.~4a--c}{CC BY 4.0}}
+\label{E1:fig:gesture}
+\end{figure}
+
+\subsection{Time series and speech (spin-torque oscillators: the principle transfers)}
+
+\source{torrejon2017neuromorphic}{Torrejon et al.\ 2017, Nature}
+One magnetic-tunnel-junction vortex oscillator (diameter about \SI{375}{\nano\meter}, frequency \SIrange{250}{400}{\mega\hertz}) served as a reservoir computer. Time multiplexing turned it into $N_\theta=400$ virtual neurons with $\theta=\SI{100}{\nano\second}$, using its amplitude relaxation as fading memory. The task was spoken digits from the TI-46 corpus (five female speakers). With cochlear pre-processing the recognition rate reached up to \SI{99.6}{\percent}, and the oscillator cut the error rate by a factor of up to 15 compared with a control without it. With plain spectrograms the oscillator lifted the rate by \SI{70}{\percent} to up to \SI{80}{\percent}. \emph{Trust:} a landmark experiment (numbers taken verbatim from the PMC full text). A \VO{} oscillator offers the same ingredients, nonlinearity and short-term memory, but no \VO{} speech result was opened for this chapter.
+
+\source{romera2018vowel}{Romera et al.\ 2018, Nature (read as arXiv accepted manuscript)}
+Four coupled spin-torque oscillators were trained by tuning their DC currents so that their synchronisation pattern to two input frequencies classifies 7 vowels (Hillenbrand data, 37 female speakers). Recognition reached \SI{89}{\percent} on training and \SI{88}{\percent} on test data, with a mean of \SI{84.3}{\percent} over repeated trainings. Ideal noiseless oscillators would give \SI{94}{\percent}. A software perceptron needs many more parameters to do better: it reaches \SI{97}{\percent} with many weights but falls below \SI{65}{\percent} with 27 trained parameters, while the oscillator network used only 30. \emph{Trust:} the strongest ``classification by synchronisation'' experiment. The physics (frequency locking ranges) is the same as for \VO{} oscillators.
+
+\subsection{Where the field stands}
+
+\source{mohseni2022ising}{Mohseni, McMahon and Byrnes 2022, review (arXiv version)}
+This review compares Ising machines: classical annealers, dynamical-system solvers (including coupled oscillators and coherent Ising machines) and quantum annealers. Its key point: ``Today, Ising hardware based on classical digital technologies are the best performing for common benchmark problems.'' Performance depends on the problem, and quantum approaches have shown an advantage only on specially crafted instances. Applications listed include planning, logistics, manufacturing and portfolio management. \emph{Trust:} a broad, balanced review. It is the right reference for any claim about being ``faster than a computer''.
+
+Beam steering with phase-locked oscillator arrays was not covered: no open \VO{}-specific source was found within the time budget.
+
+\section{Synthesis}
+
+\paragraph{What is really demonstrated with \VO{}.} Every \VO{} network experiment among these sources is small: 3 to 9 oscillators~\cite{parihar2017vertex,dutta2019programmable,corti2021coupled,dutta2020ising,maher2024cmos,yang2024high}. Larger networks exist only in CMOS~\cite{mallick2020synchronized}, as digital FPGA versions~\cite{abernot2023oscillatory} or in simulation~\cite{dutta2020ising,corti2021coupled}. The main obstacle the groups report is device-to-device variability~\cite{corti2021coupled,yuan2022calibratable,yang2024high}. A second is the number of coupling elements, which grows with the square of the network size~\cite{maher2024cmos}.
+
+\paragraph{Points of agreement.} Three independent oscillator solvers find that dense graphs are easier than sparse ones~\cite{parihar2017vertex,mallick2020synchronized,maher2024cmos}. Parihar explains this by the spectral connection, Maher by the spectral radius of the adjacency matrix. Every solver reaches a stable phase pattern within roughly 10--25 cycles~\cite{maher2024cmos}. Noise is useful as an annealing temperature~\cite{dutta2020ising,maher2024cmos}.
+
+\paragraph{Open debate: is it faster or more efficient?} The measured \VO{} figures (\SI{2}{\kilo\hertz}, \SI{11.5}{\milli\second}, \SI{180}{\micro\watt} per oscillator) are worse than the CMOS and FPGA entries in the same table~\cite{maher2024cmos}. The advantage appears only in projections for scaled devices at tens of MHz or more~\cite{maher2024cmos,dutta2020ising}. Delacour et al.\ put the break-even above \SI{100}{\mega\hertz}~\cite{delacour2024energy}. The fair statement is: \emph{a physics-based heuristic with potential energy advantages, not yet shown at a useful size}~\cite{mohseni2022ising}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Oscillator demonstrations compared (M = measured, S = simulated or projected). ``Accuracy'' is the fraction of runs that reach the optimum, or the recognition rate.}
+\label{E1:tab:ising}
+\begin{tabular}{@{}p{3.3cm}p{1.8cm}rp{2.0cm}p{2.7cm}p{2.6cm}@{}}
+\toprule
+Work (hardware) & Task & Nodes & Frequency & Result & Power / energy \\
+\midrule
+\cite{maher2024cmos} \VO{}, low T (M) & Max-Cut, 3SAT & 9 & $\sim$\SI{2}{\kilo\hertz} & TTS \SI{11500}{\micro\second}, acc.\ $\le0.75$ & \SI{180}{\micro\watt}/osc \\
+\cite{maher2024cmos} \VO{} (S, projected) & Ising & $>64$ & $\sim$\SI{30}{\mega\hertz} & TTS $\sim$\SI{1}{\micro\second}, $>0.9$ & \SI{13}{\micro\watt}/osc \\
+\cite{maher2024cmos} FPGA, 8 proc.\ (M) & Ising & 16\,384 & \SI{262}{\mega\hertz} & TTS \SI{1200}{\micro\second} & n.r. \\
+\cite{maher2024cmos} CMOS LC (M) & Ising & 240 & \SI{5}{\mega\hertz} & TTS \SI{3500}{\micro\second} & \SI{21}{\milli\watt}/osc \\
+\cite{dutta2020ising} \VO{}+NMOS (M) & Max-Cut & 8 & n.r. & \SI{96}{\percent} with anneal & n.r. \\
+\cite{dutta2020ising} \VO{}+NMOS (S) & Max-Cut & 100 & \SI{87}{\mega\hertz} & \SI{86}{\percent} (1000 cyc.) & $1.3\times10^7$ sol./(s\,W) \\
+\cite{mallick2020synchronized} 65 nm CMOS (M) & MIS & 30 & n.r. & \SI{71}{\percent} optimal & n.r. \\
+\cite{dutta2019programmable} \VO{}+MOSFET (M) & gaits & 4 & \SI{12}{\hertz} & 3 gaits & n.r. \\
+\cite{yang2024high} \VO{} (M) & gestures & 3 & $\le$\SI{2.6}{\mega\hertz} & sync.\ \SI{20}{\micro\second} & EDP \SI{3.07}{\pico\joule\second} \\
+\cite{yuan2022calibratable} \VO{} (M) & sensor neuron & 1 & \SIrange{0.44}{1.16}{\mega\hertz}\textsuperscript{a} & 4 senses & \SI{2.9}{\nano\joule}/spike \\
+\cite{torrejon2017neuromorphic} spin-torque (M) & digits & 1 (400 virt.) & \SIrange{250}{400}{\mega\hertz} & \SI{99.6}{\percent} & n.r. \\
+\cite{romera2018vowel} spin-torque (M) & vowels & 4 & n.r. & \SI{88}{\percent} test & n.r. \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize n.r.: not reported in the part read. TTS: time to solution. \textsuperscript{a}Spike frequencies printed in Fig.~2 of \cite{yuan2022calibratable} for different load resistances and supply voltages; with the sensors the text gives \SIrange{105}{283}{\kilo\hertz} (pressure, light) and \SIrange{576}{656}{\kilo\hertz} (temperature).}
+\end{table}
+
+\begin{ourlab}
+\label{E1:sec:lab}
+\textbf{What our oscillator would have done.} The lab report's design rule is that oscillation needs $\RS>(\Vset-\Vreset)/(I_{\mathrm{reset}}-I_{\mathrm{set}})=\SI{4.3}{\kilo\ohm}$. I solved the piecewise-linear circuit (Eq.~\ref{E1:eq:f}) with the R5C5 values: $\Vset=\SI{2.79}{\volt}$, $\Vreset=\SI{0.29}{\volt}$, $\RHRS=$~\SIrange{31}{52}{\kilo\ohm}, $\RLRS=$~\SIrange{0.13}{0.45}{\kilo\ohm}, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$. For $\RHRS=\SI{40}{\kilo\ohm}$: $V_{\mathrm{th}}=4\times40/50=\SI{3.20}{\volt}$ and $R_{\mathrm{th}}=\SI{8}{\kilo\ohm}$, so
+\[
+t_\uparrow=\SI{8}{\micro\second}\times\ln\frac{3.20-0.29}{3.20-2.79}=\SI{8}{\micro\second}\times1.96=\SI{15.7}{\micro\second},\quad
+t_\downarrow\approx\SI{0.5}{\micro\second},\quad f\approx\SI{62}{\kilo\hertz}.
+\]
+Over the full parameter range, $f=$~\SIrange{50}{69}{\kilo\hertz} for all combinations of the quoted $\RHRS$ and $\RLRS$ ranges (\SIrange{53}{64}{\kilo\hertz} if the low-resistance pair $\RHRS=\SI{31}{\kilo\ohm}$, $\RLRS=\SI{0.13}{\kilo\ohm}$ and the high pair $\SI{52}{\kilo\ohm}$, $\SI{0.45}{\kilo\ohm}$ are taken together). That is the same order as the ``about \SI{100}{\kilo\hertz}'' estimate in the report, a little lower because $\RHRS$ loads the capacitor. The settled value for the talk (Chapter~\ref{ch:S1}) is about \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift: the report's \SI{11}{\micro\second} (about 90 to \SI{100}{\kilo\hertz}) neglects the current through the HRS, so \SI{100}{\kilo\hertz} is not our prediction. It is a model prediction, nothing was measured, and scenarios outside the range (\SI{27}{\kilo\hertz} with a slow thermal reset, no oscillation below \SI{4.5}{\volt} with a purely thermal set rule) cannot be excluded from one DC loop. In the metallic state the Th\'evenin voltage is $4\times0.2/10.2\approx\SI{0.08}{\volt}<\Vreset$, so the device resets and the cycle closes.
+
+\textbf{Energy per cycle.} The capacitor dumps $\tfrac12C(\Vset^2-\Vreset^2)=\tfrac12\times\SI{1}{\nano\farad}\times(7.78-0.08)\,\si{\volt\squared}=\SI{3.9}{\nano\joule}$ each cycle (the capacitor energy; the device itself dissipates about \SI{6}{\nano\joule} per period, Chapter~\ref{ch:S1}). The supply delivers about \SI{0.84}{\milli\watt}, or about \SI{14}{\nano\joule} per cycle including the loss in $\RS$ (\SIrange{14}{15}{\nano\joule} in Chapter~\ref{ch:S1}). For comparison:
+\begin{itemize}
+\item Yuan's sensory neuron: \SI{2.9}{\nano\joule} per spike~\cite{yuan2022calibratable};
+\item Maher's measured network: \SI{180}{\micro\watt}/\SI{2}{\kilo\hertz}$\approx$\SI{90}{\nano\joule} per oscillator per cycle;
+\item Maher's projected network: \SI{13}{\micro\watt}/\SI{30}{\mega\hertz}$\approx$\SI{0.4}{\pico\joule}~\cite{maher2024cmos}.
+\end{itemize}
+Our circuit sits with the measured devices, about $3\times10^{4}$ times above the projection ($\SI{14}{\nano\joule}/\SI{0.4}{\pico\joule}$, our energy drawn from the supply). The cause is the external \si{\nano\farad} capacitor and the large active volume.
+
+\textbf{Speed ceiling from our pulse data.} The supervisor's data show a set delay of about \SI{30}{\nano\second} and a relaxation to the HRS with $t_{50}=\SI{0.12}{\micro\second}$. One cycle therefore needs at least about \SIrange{0.2}{0.3}{\micro\second} even with no external capacitor, so this device geometry tops out at a few MHz. These times were recorded on device 2p2 (same chip and set-up, by the supervisor; evaluation ours); the relaxation of R5C5 itself was not measured, and its DC heat path is slower than about \SIrange{5}{12}{\micro\second} (inference, Chapter~\ref{ch:S1}), so for R5C5 the ceiling may be lower. That agrees with the \SI{2.6}{\mega\hertz} of Yang et al.~\cite{yang2024high} and falls well short of the \SI{100}{\mega\hertz} break-even of Delacour et al.~\cite{delacour2024energy}. (Assumption: the cycle cannot be shorter than set delay plus thermal relaxation; capacitance and field effects are ignored.)
+
+\textbf{As a sensor.} On our $R(T)$ curve the insulating resistance falls from \SI{41.8}{\kilo\ohm} at \SI{33}{\celsius} to \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius}. At \SI{33}{\celsius} the circuit gives $t_\uparrow\approx\SI{15.4}{\micro\second}$. At \SI{55}{\celsius} the Th\'evenin voltage would be $4\times19.9/29.9=\SI{2.66}{\volt}<\Vset$, and the oscillator \emph{stops} if \Vset{} stays fixed. In reality \Vset{} also falls with temperature, which this estimate ignores. The circuit is therefore strongly temperature sensitive. That is good for a sensor (Yuan and Yang build exactly this) but bad for a network that needs equal frequencies.
+
+\textbf{How others would have measured it:} on-chip or crossbar devices with small load capacitors (\si{\pico\farad} range), a transistor instead of $\RS$ to tune the load line, and several devices coupled through \si{\pico\farad}--\si{\nano\farad} capacitors, with the phase read relative to a reference oscillator~\cite{dutta2019programmable,maher2024cmos}.
+
+\textbf{One sentence for the talk:} ``Our R5C5 device with \SI{10}{\kilo\ohm} and \SI{1}{\nano\farad} would oscillate at about \SIrange{55}{60}{\kilo\hertz} (a model prediction, not measured) for about \SI{14}{\nano\joule} per cycle drawn from the supply. Couple a few of these with capacitors and the phase pattern solves small graph problems, drives a walking gait or reads a sensor, which is exactly what Maher, Dutta and Yang demonstrated with 3--9 oscillators.''
+\end{ourlab}
+
+\subsection*{Three example programs to name in the talk (ranked)}
+\begin{enumerate}
+\item \textbf{Max-Cut / graph colouring on a \VO{} Ising machine}~\cite{maher2024cmos}. Each node is an oscillator and each edge a coupling capacitor. A $2f$ injection signal makes every phase 0 or $\pi$, and the two phase groups are the two sides of the cut, found within about 25 cycles for 9 \VO{} oscillators. It is the course reference, uses CMOS-compatible devices, and comes with an honest benchmark table (still slower than an FPGA today).
+\item \textbf{Central pattern generator for a walking robot}~\cite{dutta2019programmable}. Four coupled \VO{} oscillators in a ring settle into the phase patterns of walk, trot and gallop. A gate-voltage offset of \SI{30}{\milli\volt} switches the gait. It is easy to show, measured on real \VO{} devices, and needs no claim of beating a computer.
+\item \textbf{Sensor-to-phase gesture recognition}~\cite{yang2024high}. Finger stretch sensors detune three coupled \VO{} oscillators, and the phase pattern after about \SI{20}{\micro\second} tells rock, paper or scissors. It is the closest to our circuit (kHz--MHz, a few volts) and shows computing \emph{at} the sensor, before any digitisation.
+\end{enumerate}
+For speech, mention the spin-torque results~\cite{torrejon2017neuromorphic,romera2018vowel} as proof that oscillator synchronisation can classify; they were not made with \VO{}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/E1/E1_own_oscillator_estimate.png}
+\caption{Left: piecewise-linear simulation of an R5C5-based relaxation oscillator ($\RHRS=\SI{40}{\kilo\ohm}$, $\RLRS=\SI{0.2}{\kilo\ohm}$, fixed resistances, instantaneous switching). It gives $f\approx\SI{62}{\kilo\hertz}$; sweeping $\RHRS$ over \SIrange{31}{52}{\kilo\ohm} gives \SIrange{52}{68}{\kilo\hertz} (settled value about \SIrange{55}{60}{\kilo\hertz}, model, Chapter~\ref{ch:S1}). Right: where this sits among published oscillator frequencies. Dutta 2019 was slowed on purpose by an external capacitor; Maher 2024 ran at \SI{220}{\kelvin} to cope with device spread (SI; a pair ran at \SI{4.9}{\kilo\hertz} at \SI{300}{\kelvin}); the \SI{100}{\mega\hertz} bar is the claimed energy break-even from the Delacour abstract, not a device.\owncredit{script \file{Research/simulations/E1/E1_oscillator_estimate.py}, values from the lab data and \cite{dutta2019programmable,maher2024cmos,yang2024high,delacour2024energy}}}
+\label{E1:fig:own}
+\end{figure}
+
+\section{Likely questions}
+
+\QA{Is a \VO{} oscillator network faster than a normal computer at Max-Cut?}{Not yet. The best measured \VO{} solver (9 nodes) needed \SI{11.5}{\milli\second} at \SI{2}{\kilo\hertz}. An FPGA solver handles 16\,384 nodes in \SI{1.2}{\milli\second}~\cite{maher2024cmos}, and digital hardware leads on standard benchmarks~\cite{mohseni2022ising}. The promise is energy and parallelism once devices run at tens to hundreds of MHz~\cite{dutta2020ising,delacour2024energy}.}
+
+\QA{How does a phase become a binary spin?}{A second-harmonic injection-locking signal at $2f$ adds a term $-K_s\sin 2\phi$ to the phase dynamics, which has stable points only at 0 and $\pi$. Its strength can be ramped like an annealing temperature~\cite{dutta2020ising,maher2024cmos}.}
+
+\QA{Why are sparse graphs harder for these circuits?}{The phase order follows the extreme eigenvectors of the adjacency matrix, as in spectral algorithms. Maher et al.\ state that sparse graphs have a larger spectral radius (their adjacency matrix has widely spread eigenvalues), which makes it hard for the SHIL signal to divide the nodes into two groups; Parihar et al.\ show that the eigenvector components of one colour class are nearly equal for dense graphs and disperse for sparse ones. Three groups report the same trend~\cite{parihar2017vertex,mallick2020synchronized,maher2024cmos}.}
+
+\QA{What limits the size of a \VO{} network?}{Device-to-device variability of the thresholds (\SIrange{5}{20}{\percent}), which detunes the natural frequencies~\cite{corti2021coupled,yuan2022calibratable}. Also the $N^2$ coupling elements and the parasitic capacitances, which lower the frequency as the network grows~\cite{maher2024cmos,dutta2020ising}.}
+
+\QA{Your device did not oscillate in the lab. What frequency would it give and what would limit it?}{With $\RS=\SI{10}{\kilo\ohm}$ and $C=\SI{1}{\nano\farad}$: about \SIrange{55}{60}{\kilo\hertz} (consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the \Vset{} drift; a model prediction, not measured), set by the $RC$ charging time (Sec.~\ref{E1:sec:lab}). Without the capacitor, the set delay (about \SI{30}{\nano\second}) and the thermal relaxation (\SI{0.12}{\micro\second}), both measured on the sister device 2p2, cap it at a few MHz; the relaxation of R5C5 was not measured and may be slower.}
+
+\QA{Is any of this related to quantum computing?}{The Ising formulation is shared. The same Max-Cut problems run on quantum annealers and on optical coherent Ising machines, and a review finds quantum advantage only on crafted instances so far~\cite{mohseni2022ising}. \VO{} oscillators are classical, room-temperature (in principle) analogue solvers: a benchmark that quantum hardware has to beat, not a quantum device.}

@@ -1,0 +1,436 @@
+% C2: VO2 artificial neurons (course reference [4], Yi et al. 2018) and their neighbours.
+\chapter{VO$_2$ artificial neurons (course reference 4: Yi et al.\ 2018)}\label{ch:C2}
+
+\begin{takeaways}
+\begin{itemize}
+\item Yi et al.\ built a spiking neuron from only two electroforming-free \VO{} nano-crossbar memristors
+  ($100\times100$\,\si{\nano\metre\squared}, \SI{100}{\nano\metre} film) and 4--5 passive R, C parts, and
+  measured 23 of the known biological spiking behaviours with it, including all three Hodgkin
+  excitability classes~\cite{yi2018biological}.
+\item The two devices are DC biased with opposite polarity ($-E_{\mathrm{Na}}$, $+E_{\mathrm{K}}$) and act as the
+  Na$^+$ and K$^+$ channels; each one is a Pearson--Anson relaxation oscillator, so the neuron is two coupled
+  copies of the oscillator the lab manual asks us to build~\cite{yi2018biological}.
+\item Measured spikes are \SIrange{20}{30}{\micro\second} scale (tonic ISI median \SI{29.3}{\micro\second},
+  i.e.\ about \SI{34}{\kilo\hertz}) because nF discrete capacitors were used; the often quoted
+  \SI{<0.1}{\pico\joule}/spike and ``better than the brain below \SI{3}{\micro\metre\squared}'' are SPICE
+  projections with fF capacitors, not measurements~\cite{yi2018biological}.
+\item Measured spike energies of Mott neurons span more than three orders of magnitude (the papers define ``energy'' differently, so the numbers are not like for like): \SI{1.3}{\pico\joule}
+  (VO$_2$ with a carbon-nanotube heater, \SI{0.5}{\mega\hertz})~\cite{bohaichuk2019fast},
+  \SI{18}{\pico\joule} (2026 monolithic 1T--1VO$_2$ neuron on CMOS-compatible SOI)~\cite{bersano2026monolithically},
+  \SI{38}{\pico\joule} (NbO$_x$ afferent nerve)~\cite{zhang2020artificial}, \SI{2.9}{\nano\joule}
+  (epitaxial VO$_2$ sensory neuron)~\cite{yuan2022calibratable}.
+\item Firing is intrinsically stochastic: with \SIrange{5}{50}{\micro\ampere} peak-to-peak noise on an
+  \SI{82.5}{\micro\ampere} drive the VO$_2$ neuron skips spikes at integer multiples of the base
+  interval~\cite{yi2018biological}; in the VO$_2$ relaxation-oscillator neurons of Parihar et al.\ the cycle-to-cycle spread of the threshold voltage accounts for most of the stochasticity, compared with the (only estimated) thermal noise~\cite{parihar2018stochastic}.
+\item Our R5C5 loop (\Vset{} = \SI{2.79}{\volt}, \Vreset{} = \SI{0.29}{\volt}) is the raw material of
+  one such ``channel''; in the manual's oscillator (\RS{} = \SI{10}{\kilo\ohm}, \SI{1}{\nano\farad},
+  \SI{4}{\volt} at the circuit) it would fire at about \SIrange{55}{60}{\kilo\hertz} (consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift; a model prediction, nothing was measured; Chapter~\ref{ch:S1}) and draw about \SIrange{14}{15}{\nano\joule} per period from the supply
+  (own simulation: \SI{17}{\nano\joule}; about \SI{6}{\nano\joule} are dissipated in the device, and the capacitor itself cycles only about \SI{3.9}{\nano\joule}, Fig.~\ref{C2:fig:own}); its set time ($>$\SI{333}{\nano\second} at \SIrange{1.5}{1.6}{\milli\watt}) and the \SI{0.12}{\micro\second} relaxation measured on device 2p2 cap the rate below
+  about \SI{2}{\mega\hertz} (it did not set within a \SI{333}{\nano\second}, \SI{9}{\volt} pulse, which stayed below the only pulsed threshold measured on this chip; the relaxation of R5C5 itself was not measured), while the group's own optimised
+devices reached \SI{167}{\mega\hertz}~\cite{pollner2026vo}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A biological neuron fires an action potential when its membrane potential crosses a threshold. In the
+Hodgkin--Huxley (HH) picture two voltage-gated ion channels do the work: Na$^+$ channels open first and
+let Na$^+$ flow in (the membrane potential jumps), K$^+$ channels open with a delay and pull the potential
+back. The membrane is a capacitor $C_m$, and the channels are nonlinear, time-dependent conductances:
+\begin{equation}
+  C_m\frac{dV}{dt} = I_{\mathrm{in}} - g_{\mathrm{Na}}(V,t)\,(V-E_{\mathrm{Na}}) - g_{\mathrm{K}}(V,t)\,(V-E_{\mathrm{K}}) - g_L (V-E_L).
+\end{equation}
+The key property of the channels is \emph{local activity}: in some range they behave like a negative
+differential resistance (NDR) and can amplify a small signal.
+
+A \VO{} threshold switch has exactly this property. Under current control its $I$--$V$ curve is
+S-shaped: above a threshold the device heats past the insulator--metal transition (IMT, about
+\SI{340}{\kelvin}), the voltage across it collapses while the current grows, i.e.\ $dV/dI<0$. The memory is
+volatile: once the current drops, the device cools and returns to the insulating state. Yi et al.\ call this
+a \emph{locally active memristor}: its $I$--$V$ loop is pinched at the origin (a memristor fingerprint),
+but in the NDR regime it gives a.c.\ gain above 1 and can excite oscillations~\cite{yi2018biological}.
+
+The simplest circuit that turns this into spikes is the Pearson--Anson relaxation oscillator: a source
+$V_0$ charges a capacitor $C$ through a series resistor \RS; the switch sits in parallel with $C$. The
+capacitor charges with time constant $\tau_c\approx \RS C$ until the device voltage reaches \Vset, the
+device turns metallic and discharges $C$ with $\tau_d\approx(\RS\parallel\RLRS)C$ down to \Vreset, and the
+cycle repeats. The charging phase is a \emph{leaky integrate} step and the discharge is the \emph{fire}
+step, so one such circuit is a leaky integrate-and-fire (LIF) neuron. In the limit $\RHRS\gg\RS$,
+\begin{equation}
+  t_c \approx \RS C\,\ln\frac{V_0-\Vreset}{V_0-\Vset},\qquad
+  t_d \approx (\RS\parallel\RLRS)\,C\,\ln\frac{\Vset-V_\infty}{\Vreset-V_\infty},\qquad
+  f\approx\frac{1}{t_c+t_d},
+  \label{C2:eq:pa}
+\end{equation}
+with $V_\infty = V_0\RLRS/(\RS+\RLRS)$. Oscillation requires that the load line cross the NDR branch, i.e.\
+that neither the HRS nor the LRS has a stable operating point; the lab manual's condition
+$\RS>(\Vset-\Vreset)/(I_{\mathrm{reset}}-I_{\mathrm{set}})$ is this statement.
+
+An LIF neuron has only two state variables and shows only a few of the behaviours of real neurons. The point
+of reference~\cite{yi2018biological} is that \emph{two} coupled Pearson--Anson stages with opposite DC
+bias give a four-variable system (two capacitor voltages, two metallic-channel radii), the same
+dimensionality as HH, and with that a large part of the HH repertoire. Earlier, Pickett et al.\ had shown
+the same idea, the ``neuristor'' of Crane (1960), with two NbO$_2$ Mott memristors~\cite{pickett2013scalable}.
+The motivation is density and energy: a CMOS neuron that reproduces 11 of these behaviours needed about
+1300 logic gates, while a memristor neuron uses two devices~\cite{yi2018biological}.
+
+\section{Findings by source}
+
+\subsection{The course reference: Yi et al.\ 2018}
+
+\source{yi2018biological}{Yi, Tsang, Lam, Bai, Crowell, Flores 2018, Nat.\ Commun.\ 9, 4661 (HRL Laboratories)}
+\textbf{Device.} Pt/\VO/Pt nano-crossbars on SiN$_x$-coated Si: bottom electrodes \SI{5}{\nano\metre} Ti /
+\SI{25}{\nano\metre} Pt, a blanket \SI{100}{\nano\metre} polycrystalline \VO{} film made by reactive sputtering,
+perpendicular top electrodes \SI{5}{\nano\metre} Ti / \SI{70}{\nano\metre} Pt; junctions from
+$50\times50$\,\si{\nano\metre\squared} to $600\times600$\,\si{\nano\metre\squared} (Methods). The neurons used
+$100\times100$\,\si{\nano\metre\squared} devices. The films need \emph{no electroforming}: every tested device
+switched in its first sweep. The authors had tried to electroform \VO{} from V$_2$O$_5$ (as is done for
+NbO$_2$ from Nb$_2$O$_5$) and report voids, electrode damage, poor yield and large spread. Yield was
+\SIrange{98}{100}{\percent} over 576 devices on a 3-inch wafer; the coefficient of variation of the switching
+threshold was \SIrange{7}{13}{\percent} for sizes \SIrange{50}{600}{\nano\metre}; thresholds ranged
+\SIrange{0.4}{1.3}{\volt} and depend on size and film process; endurance $>26.6$ million pulsed cycles
+(instrument limited). Zero-bias conductance is thermally activated with $E_a\approx\SI{0.2}{\electronvolt}$
+below \SI{60}{\celsius} and ``surges up'' above \SI{60}{\celsius}; elsewhere they quote the transition as ``near
+\SI{67}{\celsius}''.
+
+\textbf{Circuit and mechanism (Figs.~\ref{C2:fig:yi1},~\ref{C2:fig:yi2}).} Each channel is a \VO{} device
+$X_i$ with a DC source in series ($-E_{\mathrm{Na}}$ for $X_1$, $+E_{\mathrm{K}}$ for $X_2$), a grounded
+membrane capacitor $C_i$ and a load resistor $R_{\mathrm{L}i}$. At rest both devices are insulating and a
+leakage current sets a resting potential of \SIrange{0.2}{0.3}{\volt}. A supra-threshold input switches $X_1$;
+$V_{\mathrm{Na}}$ is pulled towards $-E_{\mathrm{Na}}$ at the rate set by $C_1$ (``hyperpolarisation'' in their
+sign convention), this drags $V_{\mathrm{K}}$ down through $R_{\mathrm{L}2}$ until $X_2$ exceeds its threshold,
+$X_2$ switches and pulls the output up towards $+E_{\mathrm{K}}$ (the spike), and the recovery while $C_1,C_2$
+recharge is the refractory undershoot. The device switching itself is too fast to see; all visible time scales
+are $RC$ times. Typical experimental values (their Supplementary Table of circuit parameters, tonic spiking):
+$R_{\mathrm{L}1}=R_{\mathrm{L}2}=\SI{5}{\kilo\ohm}$, $C_1=\SI{5}{\nano\farad}$, $C_2=\SI{2}{\nano\farad}$,
+$\pm\SI{1.5}{\volt}$ bias, plus about \SI{1}{\nano\farad} stray capacitance of the cabling. The neurons were
+discrete circuits: two devices on one wafer wired to external R and C through coaxial cables.
+
+\textbf{The 23 behaviours (Fig.~4 of the paper).} Tonic neurons (resistive input) show tonic spiking and
+bursting, Class 1 and Class 2 excitability, subthreshold oscillations, integrator, bistability,
+inhibition-induced spiking and bursting and excitation block. Phasic neurons (input through a capacitor
+$C_{\mathrm{in}}$) show phasic spiking (Class 3), phasic bursting, rebound spike and burst, resonator, threshold
+variability, depolarising after-potential and accommodation. Shared: all-or-nothing firing, refractory
+period, spike-frequency adaptation and spike latency; a parallel $R_{\mathrm{L}1}\parallel C_{\mathrm{in}}$
+input gives mixed-mode firing. The excitability class is set by the capacitor ratio: $C_2<C_1$ (fast K$^+$)
+gives Class 1 (tonic spiking for $0.35C_1<C_2<C_1$, bursting for $C_2<0.35C_1$), $C_2>C_1$ gives Class 2 with
+subthreshold sawtooth oscillations. Excitation block in a Class 2 neuron suggests a supercritical
+Andronov--Hopf bifurcation, which the authors state as possible, not proven.
+
+\textbf{Stochasticity (Fig.~\ref{C2:fig:yi6}).} A tonic neuron driven by \SI{82.5}{\micro\ampere} DC plus white
+noise of \SI{5}{}, \SI{15}{}, \SI{25}{} and \SI{50}{\micro\ampere} peak to peak: at low noise the interspike
+intervals cluster at a median of \SI{29.3}{\micro\second}; with more noise spikes drop out and the joint ISI
+return map shows clusters at integer multiples of the base interval (``skipping'', as in mammalian cold
+receptors). The base interval itself does not move. Note that this is noise \emph{added to the input}; the paper
+does not separate intrinsic device noise from it.
+
+\textbf{Energy and area: what is simulation.} The biologically competitive targets they set are
+$>10^{13}$ spikes/J ($<\SI{0.1}{\pico\joule}$/spike) and $<\SI{100}{\micro\metre\squared}$ per neuron. All
+energy numbers are SPICE results (model of Pickett and Williams, cylindrical metallic channel of radius
+\SI{56}{\nano\metre} and length \SI{100}{\nano\metre} for the experimental devices): the dynamic spike energy
+scales almost linearly with the membrane capacitance (power-law slope 0.92--0.96); with \SI{20}{\femto\farad}
+capacitors (about \SI{1}{\micro\metre\squared} of MIM capacitor) the energy is below \SI{0.1}{\pico\joule};
+at \SI{1}{\femto\farad\per\micro\metre\squared} the neurons would pass the brain's estimated
+\SI{1.8e14}{} spikes/J (\SI{5.6}{\femto\joule}/spike) below \SI{3}{\micro\metre\squared}. Shrinking the \VO{}
+volume 18 times (r/L from 36/50 to 10/10 nm) lowers the spike energy by only about \SI{24}{\percent}, because
+the capacitors, not the device, dominate; the switching energy of a 10/10 nm device is
+\SI{1.15}{\femto\joule}. At \SI{100}{\mega\hertz} spike rate a simulated neuron draws \SIrange{11}{14}{\micro\watt};
+static leakage through the insulating \VO{} dominates at low rates and falls below \SI{10}{\percent} only above
+\SIrange{100}{400}{\mega\hertz} (Supplementary Notes, read in the arXiv version 1809.07867). The same
+supplement claims, also from simulation, that the IMT in \VO{} is 100 times faster and needs about one-sixth
+of the energy of NbO$_2$, because \VO{} needs a temperature rise of about \SI{40}{\kelvin} instead of
+\SI{800}{\kelvin}.
+
+\textbf{Limits the authors admit.} The \SI{67}{\celsius} transition requires careful thermal management next to
+CMOS (they point to Ge doping, which raised $T_C$ to about \SI{96}{\celsius} in sputtered films); the neuron
+is not adaptive unless R, C are replaced by memristive elements; the neuron--synapse link (\VO{} neuron
+driving a TaO$_x$ synapse) is simulation only; no integrated (on-chip capacitor) neuron was built.
+\emph{Trust:} the behaviour catalogue is experimental and well documented in 30+ supplementary figures;
+energy and area scaling are model projections; one group, one wafer.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/C2/yi_fig1.png}
+\caption{The building block. (e) Quasi-DC $I$--$V$ of one \VO{} nano-crossbar: under voltage control (blue) a
+wide hysteresis, threshold about \SI{1.25}{\volt}, hold about \SI{0.4}{\volt}; under current control (red) the
+S-shaped NDR branch (cyan). The green load lines show rest (outside NDR) and a stimulated state (inside NDR).
+(c) The two-channel neuron: $X_1$ biased $-E_{\mathrm{Na}}$, $X_2$ biased $+E_{\mathrm{K}}$, each with a
+membrane capacitor and a load resistor. (d) SEM of a crossbar (scale bar \SI{100}{\nano\metre}). Compare (e)
+with our R5C5 loop: same shape, but our threshold is \SI{2.79}{\volt}.
+\credit{yi2018biological}{Fig.~1c--e}{CC BY 4.0}}
+\label{C2:fig:yi1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/C2/yi_fig2.png}
+\caption{One action potential of the \VO{} neuron, experiment (solid) against SPICE (dotted). Top: output
+$V_{\mathrm{K}}$, a spike of about \SI{1}{\volt} lasting about \SI{20}{\micro\second} with a refractory
+undershoot that recovers over about \SI{100}{\micro\second}. Middle: $V_{\mathrm{Na}}$. Bottom: simulated
+device currents, which are short (up to \SI{10}{\milli\ampere}, a few \si{\micro\second} at most) pulses: the switching is fast, the waveform is set
+by the nF capacitors. The cartoons give the biological analogy (Na$^+$ in, K$^+$ out).
+\credit{yi2018biological}{Fig.~2}{CC BY 4.0}}
+\label{C2:fig:yi2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/C2/yi_fig6.png}
+\caption{Noise-induced skipping. Tonic neuron with \SI{82.5}{\micro\ampere} DC input plus white noise of
+\SI{5}{}, \SI{15}{} and \SI{25}{\micro\ampere} peak to peak (a--c, first \SI{3}{\milli\second}); right, joint
+interspike-interval maps ($\mathrm{ISI}_{i+1}$ against $\mathrm{ISI}_i$). The base interval stays at about
+\SI{30}{\micro\second}; extra noise only adds missed spikes, so clusters appear at 60 and \SI{90}{\micro\second}.
+\credit{yi2018biological}{Fig.~6a--c, e--g}{CC BY 4.0}}
+\label{C2:fig:yi6}
+\end{figure}
+
+\subsection{The predecessor: Mott neuristor}
+
+\source{pickett2013scalable}{Pickett, Medeiros-Ribeiro, Williams 2013, Nat.\ Mater.\ 12, 114 (abstract read)}
+Two nanoscale NbO$_2$ Mott memristors, each a relaxation oscillator, coupled into Crane's neuristor; they show
+all-or-nothing spiking with signal gain and diverse periodic spiking. \unverified{The switching is described as an
+insulating-to-conducting transition driven by Joule heating.} Yi et al.\ cite this work as the starting point (Crane's neuristor idea, made scalable by Mott memristors) and replace electroformed NbO$_2$ by
+forming-free \VO~\cite{yi2018biological}; \unverified{that they also ground the
+capacitors is the chapter author's reading}. Paywalled: the paper itself was not opened here, the content above rests on the
+citation in Yi et al.
+
+\subsection{Stochastic \VO{} neurons}
+
+\source{parihar2018stochastic}{Parihar, Jerry, Datta, Raychowdhury 2018, Front.\ Neurosci.\ 12, 210}
+\VO{} IMT device in series with a transistor (Pearson--Anson type, transistor as tunable load). Spiking is
+spontaneous and stochastic, and the \emph{firing probability} can be set electrically, giving a sigmoid-like
+transfer function (a stochastic neuron for sampling and Bayesian-type networks). Model: the discharge phase is
+an Ornstein--Uhlenbeck process with a fluctuating boundary; the two noise sources are thermal noise and
+cycle-to-cycle threshold fluctuations, and the analysis of the ISI variance shows that, for the range of thermal noise present in their experiments, \emph{threshold fluctuations account for most of the stochasticity}; the thermal noise is not measured directly but estimated. Threshold fluctuations were seen in all $>10$ devices tested. The earlier
+conference version is Jerry et al., VLSI Symposium 2017, cited by this paper (not opened here).
+\emph{Trust:} good model fit, small device count.
+
+\subsection{Faster and cheaper spikes: shrink the heated volume}
+
+\source{bohaichuk2019fast}{Bohaichuk, Kumar et al.\ 2019, Nano Lett.\ 19, 6751}
+Planar \VO{} devices (\SI{5}{\micro\metre} long, \SI{4}{\micro\metre} wide, about \SI{5}{\nano\metre} thick film,
+Pd contacts) with and without a single metallic carbon nanotube on top as a nanoscale heater; DC current
+bias in the NDR region with the electrode capacitance forming the oscillator. Without the CNT: a
+\SI{28.5}{\nano\second} FWHM spike followed by a \SI{0.68}{\milli\second} thermal tail, \SI{0.3}{\kilo\hertz},
+\SI{100}{\pico\joule} per pulse. With the CNT: \SI{36.5}{\nano\second} spike, no tail, about
+\SI{0.5}{\mega\hertz}, \SI{1.3}{\pico\joule}; in another device (CNT-VO$_2$, \SI{300}{\nano\metre} long) pulses down to \SI{14}{\nano\second} FWHM with about \SI{93}{\femto\joule} delivered to the \SI{50}{\ohm} oscilloscope load. Note that the pJ figures are the energy of the output pulse into that load, not the energy drawn from the supply.
+Finite-element simulation: the heated volume and thermal capacitance drop by three orders of magnitude, and
+a lumped model reproduces the data by changing only the thermal capacitance.
+\emph{Message for us:} the neuron's speed and energy are set by the \emph{heated volume} (thermal
+capacitance), not by the IMT itself.
+
+\source{pollner2026vo}{Pollner, T\"or\"ok, P\'osa, Csontos, Schmid, \ldots, Halbritter 2026, Adv.\ Electron.\ Mater.\ 12, e00433}
+From the group that built our exercise: planar \VO{} devices with \SIrange{30}{60}{\nano\metre} gaps, a
+V-shaped electrode facing a rectangular one, epitaxial \VO{} on insulating Al$_2$O$_3$ to cut stray
+capacitance, and a transmission-line oscillator layout. A single \VO{} oscillator reached \SI{167}{\mega\hertz};
+the previous record they cite for single \VO{} oscillators was \SI{9}{\mega\hertz}, and \VO{} oscillator networks
+had run at \SI{2}{\kilo\hertz} to \SI{3}{\mega\hertz}. They also compare set and reset times in oscillation with
+those under single pulses to find the physical limit. This is the same device family as ours.
+
+\subsection{From neuron to system}
+
+\source{oh2021energy}{Oh, Kuzum et al.\ 2021, Nat.\ Nanotechnol.\ 16, 680}
+A different use of \VO: a four-terminal ``Mott activation neuron''. A Ti/Au nanowire heater, insulated by
+\SI{70}{\nano\metre} Al$_2$O$_3$, sits over a \SI{50}{\nano\metre} lateral \VO{} gap; the weighted-sum current of
+a synapse column heats the gap, and the gradual, domain-by-domain thermal IMT gives a ReLU-like output in a
+voltage divider. Latency \SI{61.4}{\nano\second}, \SI{199.5}{\pico\joule} for a \SI{65}{\nano\second} pulse,
+power dominated by the heater; no degradation over 5000 cycles. Integrated with a CBRAM crossbar for edge
+detection; a simulated LeNet-5 with these neurons reached \SI{98.38}{\percent} on MNIST. Not a spiking neuron:
+it shows that the same transition can serve as an analogue activation function in deep-network hardware.
+
+\source{yuan2022calibratable}{Yuan, Duan, \ldots, Huang, Yang 2022, Nat.\ Commun.\ 13, 3973}
+Epitaxial \VO{} (\SI{20}{\nano\metre}, pulsed laser deposition on c-Al$_2$O$_3$) lateral devices; threshold
+about $\pm\SI{1.35}{\volt}$, hold about $\pm\SI{0.85}{\volt}$, stable over 1000 sweeps (low cycle-to-cycle spread,
+attributed to crystal quality). A series calibration resistor removes much of the device-to-device spread.
+With a parallel \SI{2000}{\pico\farad} capacitor and \SI{5}{\volt} bias the neuron turns sensor resistance into
+spike rate: \SIrange{104.8}{253.5}{\kilo\hertz} for \SIrange{0}{0.98}{\newton} pressure, \SIrange{111.2}{282.69}{\kilo\hertz}
+for \SIrange{0}{1275}{lux}; about \SI{2.9}{\nano\joule} per spike (total energy divided by spike number), which is far above the few-pJ state of
+the art they cite (their text says ``lower'', evidently a slip). Reasons they give: low device resistance and high $V_{\mathrm{th}}$. Hand-gesture classification from finger curvature; a \emph{simulated} 3-layer SNN reached
+\SI{90.33}{\percent}. About two to five times the frequency expected for our oscillator (\SIrange{55}{60}{\kilo\hertz}, model; Chapter~\ref{ch:S1}).
+
+\source{bersano2026monolithically}{Bersano, Masserey, Conti, \ldots, Ionescu 2026, arXiv preprint (EPFL)}
+First monolithic one-transistor--one-\VO{} (1T--1MR) spiking neurons in a back-end-of-line process on
+silicon-on-insulator junctionless FETs: \VO{} by PLD below \SI{430}{\celsius}, \SI{60}{\nano\metre} thick nanosheets,
+\SI{6}{\micro\metre\squared} active area. The transistor replaces the series resistor and makes the neuron
+gate-tunable: \SIrange{40}{410}{\kilo\hertz}, \SI{18}{\pico\joule} per spike (memristor energy, from voltage integration), \SI{8}{\micro\watt} at room
+temperature; median threshold power \SI{12.4}{\micro\watt}, lowest about \SI{2.5}{\micro\watt}. Period
+histograms follow exponential, Gaussian or Gamma shapes depending on bias; two oscillators were coupled on chip.
+\emph{Trust:} preprint, not yet peer reviewed.
+
+\subsection{The NbO$_x$ cousins}
+
+\source{zhang2020artificial}{Zhang, Zhuo, \ldots, Yang 2020, Nat.\ Commun.\ 11, 51}
+A single NbO$_x$ Mott memristor plus resistor and capacitor as an ``artificial spiking afferent nerve''
+(threshold about \SI{2.05}{\volt}). Spike rate rises quasi-linearly with input and then \emph{falls} for
+noxious inputs (protective inhibition, a behaviour Yi et al.\ call excitation block). Driven by a piezoelectric
+sensor without external supply; minimum about \SI{38}{\pico\joule} per spike.
+
+\source{duan2020spiking}{Duan, Jing, \ldots, Huang, Yang 2020, Nat.\ Commun.\ 11, 3399}
+NbO$_x$ threshold switch (about $\pm\SI{0.8}{\volt}$ / hold $\pm\SI{0.6}{\volt}$, $>10^9$ cycles, $<\SI{50}{\nano\second}$
+on, $<\SI{25}{\nano\second}$ off) as an LIF neuron with spatiotemporal integration, XOR-type dynamic logic and
+gain modulation. A 4\,$\times$\,4 network of NbO$_x$ neurons and TaO$_x$ synapses \emph{in one crossbar} learned
+patterns online; a simulated 3-layer SNN reached \SI{83.24}{\percent} on MNIST. They also note that recent work
+explains NbO$_x$ switching by trap-assisted (Poole--Frenkel) conduction with moderate Joule heating rather than
+by the high-temperature IMT of NbO$_2$ (Yi's supplement: a temperature rise of about \SI{800}{\kelvin}), which contradicts the Mott picture used by Pickett and Yi for
+NbO$_2$.
+
+\section{Synthesis}
+
+\textbf{What the sources agree on.} (i) A volatile threshold switch plus R and C is a LIF neuron; two
+oppositely biased ones give HH-like dynamics~\cite{pickett2013scalable,yi2018biological}. (ii) Spike energy and
+rate are set by the capacitance and by the heated volume, not by the switching physics: the
+intrinsic switching energy is fJ while measured spikes cost pJ to nJ~\cite{yi2018biological,bohaichuk2019fast}.
+(iii) Variability is the main obstacle and the main resource: thresholds scatter by
+\SIrange{7}{13}{\percent}~\cite{yi2018biological}, threshold fluctuations account for most of the firing randomness~\cite{parihar2018stochastic},
+and epitaxial films plus calibration resistors reduce it~\cite{yuan2022calibratable}. (iv) Networks remain
+small: 4\,$\times$\,4 in hardware~\cite{duan2020spiking}; MNIST-scale results are simulations
+\cite{yuan2022calibratable,duan2020spiking,oh2021energy}.
+
+\begin{table}[H]
+\centering\small
+\caption{Mott-memristor neurons compared. ``Exp.'' = measured; ``Sim.'' = simulated.}
+\label{C2:tab:cmp}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}p{2.7cm}>{\raggedright}p{2.3cm}>{\raggedright}p{2.1cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Source & Device & Circuit & Energy/spike & Rate / width & Shown \\
+\midrule
+\cite{yi2018biological} & \VO{} crossbar, \SI{100}{nm}, sputtered & 2 devices + nF R, C & Sim.\ $<$\SI{0.1}{pJ} at fF & Exp.\ $\sim$\SI{34}{kHz}, $\sim$\SI{20}{\micro s} & 23 behaviours, skipping; synapse link Sim. \\
+\cite{pickett2013scalable} & NbO$_2$ crossbar & 2 devices + R, C & -- & -- & all-or-nothing, gain \\
+\cite{parihar2018stochastic} & \VO{} & 1 device + FET & -- & -- & tunable firing probability \\
+\cite{bohaichuk2019fast} & \VO{} film + CNT heater & 1 device, parasitic C & Exp.\ \SI{1.3}{pJ} & \SI{0.5}{MHz}, \SI{14}{}--\SI{37}{ns} & thermal scaling \\
+\cite{pollner2026vo} & \VO{} nanogap, epitaxial & 1 device + R, C & -- & Exp.\ \SI{167}{MHz} & oscillator record \\
+\cite{bersano2026monolithically} & \VO{} on SOI, BEOL & 1T--1MR monolithic & Exp.\ \SI{18}{pJ} & \SIrange{40}{410}{kHz} & gate tuning, coupling \\
+\cite{yuan2022calibratable} & epitaxial \VO{}, \SI{20}{nm} & 1 device + R$_c$, \SI{2}{nF} & Exp.\ \SI{2.9}{nJ} & \SIrange{105}{283}{kHz} & multisensory; SNN Sim.\ \SI{90.3}{\%} \\
+\cite{oh2021energy} & \VO{} gap + heater & 4-terminal ReLU & Exp.\ \SI{199.5}{pJ}/op & \SI{61.4}{ns} latency & CBRAM edge detection \\
+\cite{zhang2020artificial} & NbO$_x$ & 1 device + R, C & Exp.\ \SI{38}{pJ} & -- & afferent nerve, piezo \\
+\cite{duan2020spiking} & NbO$_x$ & 1 device + R, C & -- & $<$\SI{50}{ns} switch & 4$\times$4 HW SNN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Open debates.} (1) \emph{Mott or thermal?} Yi et al.\ call the devices Mott memristors and argue for
+robustness from the absence of redox; their own model and Bohaichuk et al.\ treat the switching as thermally
+driven, and for NbO$_x$ Duan et al.\ cite a trap-assisted electronic mechanism. (2) \emph{Energy claims.} The
+sub-pJ, ``brain-competitive'' figures of~\cite{yi2018biological} are simulations; measured values run from
+\SI{1.3}{\pico\joule} to \SI{2.9}{\nano\joule}, but with different definitions (pulse energy into a \SI{50}{\ohm} load, memristor energy, total supply energy). (3) \emph{Is HH fidelity needed?} Yi argues LIF neurons lack the
+richness needed for advanced networks; the network demonstrations that exist~\cite{duan2020spiking,yuan2022calibratable}
+use simple LIF-type neurons. (4) \emph{Thermal crosstalk and temperature}: the \SI{67}{\celsius} transition is
+an operating limit next to hot CMOS~\cite{yi2018biological}.
+
+\begin{caution}
+Do not say ``Yi et al.\ measured \SI{0.1}{\pico\joule} per spike''. The measured neurons used nF capacitors and
+\si{\micro\second} spikes; the fJ--pJ numbers are SPICE projections for fF capacitors. Also, Yi's ``Na$^+$''
+device is the one that produces \emph{hyperpolarisation} in their sign convention, the reverse of biology;
+the analogy is functional, not literal.
+\end{caution}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/C2/own_pa_neuron.png}
+\caption{What our device would do as a one-device LIF neuron: a two-state model of R5C5
+(HRS \SI{31}{\kilo\ohm} until \SI{2.79}{\volt}, LRS \SI{0.3}{\kilo\ohm} until \SI{0.29}{\volt}) in the manual's
+oscillator, \RS{} = \SI{10}{\kilo\ohm}, $C$ = \SI{1}{\nano\farad}, $V_0$ = \SI{4}{\volt}. Top: sawtooth voltage
+(integrate, then fire). Bottom: device current spikes of about \SI{9}{\milli\ampere} for under a microsecond
+(capacitor discharge). Period about \SI{19}{\micro\second}. The model ignores the set delay and the thermal relaxation (\SI{0.12}{\micro\second} measured on device 2p2; not measured on R5C5), so it is only valid for periods well above a microsecond.
+\owncredit{simulation \file{Research/simulations/C2_pa_neuron.py} with the R5C5 numbers of our lab report}}
+\label{C2:fig:own}
+\end{figure}
+
+\begin{ourlab}
+\textbf{Our loop is one ion channel.} R5C5 switched at \Vset{} = \SI{2.79 \pm 0.09}{\volt} and released at
+\Vreset{} = \SI{0.29 \pm 0.03}{\volt}, with $I_{\mathrm{set}}=\SI{0.09}{\milli\ampere}$ and
+$I_{\mathrm{reset}}=\SI{0.67}{\milli\ampere}$. This is the same volatile, same-polarity loop as Yi's force-V
+curve (Fig.~\ref{C2:fig:yi1}e: about \SI{1.25}{\volt} / \SI{0.4}{\volt}). Their thresholds of
+\SIrange{0.4}{1.3}{\volt} come from \SI{100}{\nano\metre} vertical crossbars; ours, \SI{2.8}{\volt} for a
+\SI{30}{\nano\metre} planar gap, would need larger DC biases $E_{\mathrm{Na}},E_{\mathrm{K}}$. Set power:
+ours \SI{0.26 \pm 0.02}{\milli\watt} (four loops; \SI{0.27}{\milli\watt} in the first); Yi's, read off their Fig.~1e, about \SI{1.25}{\volt}$\times$\SI{0.1}{\milli\ampere}
+$\approx$ \SI{0.13}{\milli\watt}; the 2026 CMOS-integrated devices need \SI{12}{\micro\watt}
+median~\cite{bersano2026monolithically}.
+
+\textbf{One-device neuron (LIF), our numbers.} Oscillation needs $\RS > (2.79-0.29)/(0.67-0.09)\,\mathrm{mA} =
+\SI{4.3}{\kilo\ohm}$. With \RS{} = \SI{10}{\kilo\ohm}, $C$ = \SI{1}{\nano\farad}, $V_0$ = \SI{4}{\volt} and
+$\RHRS\gg\RS$, Eq.~\eqref{C2:eq:pa} gives $t_c = \SI{10}{\micro\second}\times\ln(3.71/1.21) = \SI{11.2}{\micro\second}$
+and $t_d\approx\SI{0.29}{\micro\second}\times\ln(2.67/0.17)=\SI{0.8}{\micro\second}$, so $f\approx\SI{83}{\kilo\hertz}$.
+The HRS of \SI{31}{\kilo\ohm} at the set point is \emph{not} $\gg\RS$: the Thevenin source is
+$\SI{4}{\volt}\times 31/41 = \SI{3.02}{\volt}$ behind \SI{7.6}{\kilo\ohm}, so
+$t_c = \SI{7.6}{\micro\second}\times\ln(2.73/0.23) = \SI{18.7}{\micro\second}$ and $f\approx\SI{51}{\kilo\hertz}$, which
+the numerical model reproduces (\SI{51.6}{\kilo\hertz}, Fig.~\ref{C2:fig:own}). Because \SI{3.02}{\volt} is only
+\SI{0.23}{\volt} above \Vset, the rate is very sensitive to $V_0$ and to the drifting \Vset{} (\SIrange{2.90}{2.67}{\volt}
+over our four loops): the same kind of threshold variation that Parihar et al.\ find to dominate the randomness of \VO{} neurons~\cite{parihar2018stochastic}, although ours is a one-way drift over four loops, not shown to be random cycle-to-cycle noise.
+Our report's estimate of about \SI{100}{\kilo\hertz} is therefore about twice too high: it neglects the HRS current.
+The true value lies between about \SI{51}{\kilo\hertz} (HRS fixed at \SI{31}{\kilo\ohm}) and \SI{83}{\kilo\hertz}
+($\RHRS\to\infty$), since the HRS is \SI{52}{\kilo\ohm} at low bias and charging starts faster.
+The settled value for the talk (Chapter~\ref{ch:S1}) is about \SIrange{55}{60}{\kilo\hertz}, consolidated
+\SI{58}{\kilo\hertz}, and \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift: several independent models
+with slightly different HRS values and cable capacitance agree on it, our \SI{51}{\kilo\hertz} lies at its lower edge
+because it holds the HRS at its value at the set point. It is a model prediction; nothing was measured, and scenarios
+outside the range (\SI{27}{\kilo\hertz} with a slow thermal reset, no oscillation below \SI{4.5}{\volt} with a purely
+thermal set rule) cannot be excluded from one DC loop.
+Energy drawn from the source per spike: about \SI{17}{\nano\joule} (simulated; roughly $C\,V_0(\Vset-\Vreset)
+= \SI{10}{\nano\joule}$ plus loss in \RS); the consolidated estimate of Chapter~\ref{ch:S1} is about
+\SIrange{14}{15}{\nano\joule} drawn from the supply per period, of which about \SI{6}{\nano\joule} are dissipated in
+the device, while the capacitor energy $C(\Vset^2-\Vreset^2)/2$ is \SI{3.85}{\nano\joule}. This supply energy is in the nJ range of Yuan's \SI{2.9}{\nano\joule} with \SI{2}{\nano\farad} (a factor 6 lower than our simulated \SI{17}{\nano\joule}, about 5 against the settled \SIrange{14}{15}{\nano\joule}; the same supply-energy definition, but their device sets at \SI{1.35}{\volt})
+~\cite{yuan2022calibratable}. Energy scales with $C$: \SI{160}{\pico\joule} drawn from the supply at \SI{10}{\pico\farad} (model).
+
+\textbf{Speed limit from our pulses.} Reducing $C$ raises $f\propto 1/C$ until the device's own times take over:
+the supervisor's device 2p2 (same chip) set after a \SI{30}{\nano\second} delay at \SI{5}{\volt} and relaxed back to the
+HRS with $t_{50}=\SI{0.12 \pm 0.03}{\micro\second}$; for 2p2 a cycle cannot be shorter than about delay + relaxation
+$\approx\SI{0.15}{\micro\second}$, i.e.\ at most a few MHz. Our own R5C5 is slower: it did \emph{not} switch during a
+\SI{333}{\nano\second} pulse with \SI{9.0 \pm 0.1}{\volt} on the device (three times its DC \Vset), so its incubation time exceeds
+\SI{333}{\nano\second} at that pulse, which delivered only \SIrange{1.5}{1.6}{\milli\watt}, below the only pulsed threshold measured on this chip (device 2p2: no set at \SIrange{2.3}{2.9}{\milli\watt}, set at \SIrange{3.8}{4.5}{\milli\watt}; Chapter~\ref{ch:S1}). Its ceiling is about $1/(0.33+0.12)\,\si{\micro\second} \approx
+\SI{2}{\mega\hertz}$ at best, probably lower: the \SI{0.12}{\micro\second} belong to 2p2, the thermal time of R5C5 was not measured, and its DC heat path is slower than about \SIrange{5}{12}{\micro\second} (inference, Chapter~\ref{ch:S1}). One \emph{possible} reading of the report's open point 4 is that the heated volume of
+R5C5 needs longer than \SI{333}{\nano\second} to reach the transition; this is a hypothesis, not a result, and it is the reading Chapter~\ref{ch:S1} supports: the pulse did reach the device, but below the pulsed threshold, and the slow DC heat path does not act within \SI{333}{\nano\second}. The device did respond: its resistance during the pulse was \SIrange{12}{20}{\percent} lower than in longer low-voltage readings. In the neuron picture, the refractory period is set by the
+thermal relaxation (Yi's refractory undershoot is instead the $RC$ recovery of nF capacitors). The physical limit of
+the same nanogap family is far lower: the group set \VO{} nanogaps with \SI{20}{\pico\second} pulses of
+\SI{<1.7}{\volt} after \SI{15}{\pico\second} incubation, at switching energies from a few fJ, with relaxation to the
+insulating state on the \SI{100}{\pico\second} scale~\cite{schmid2024picosecond}; the fJ intrinsic cost agrees with Yi's
+simulated \SI{1.15}{\femto\joule}.
+The same group reached \SI{167}{\mega\hertz} with optimised gap geometry and layout~\cite{pollner2026vo}, and
+Bohaichuk et al.\ showed that cutting the heated volume removes the slow thermal tail~\cite{bohaichuk2019fast}:
+the non-exponential, readout-dependent relaxation of device 2p2 is \unverified{plausibly such a thermal tail (not shown by our data)}.
+
+\textbf{Temperature.} Our $T_{\mathrm{IMT}}$ of \SI{60.7}{\celsius} (heating) is close to where Yi's sputtered
+polycrystalline films start their conductance surge (above \SI{60}{\celsius}), although they quote ``near
+\SI{67}{\celsius}'' for the transition~\cite{yi2018biological}.
+
+\textbf{How others would measure it.} Yi et al.\ used source-measure units in both force-V and force-I mode;
+force-I shows the S-shaped NDR branch directly, which our voltage-driven series-resistor loop jumps over.
+
+\textbf{One sentence for the talk:} ``Our device's \SI{2.8}{\volt}/\SI{0.3}{\volt} hysteresis is one ion channel of the
+Yi neuron: in the manual's oscillator it would spike at about \SIrange{55}{60}{\kilo\hertz} (model, not measured) for about \SI{15}{\nano\joule} per period from the supply; because it
+did not set within \SI{333}{\nano\second} at about \SI{1.5}{\milli\watt} and a sister device relaxed in \SI{0.12}{\micro\second}, the device's own set and relaxation times, not the circuit $RC$, would limit it to about \SI{2}{\mega\hertz} or less.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Why does a Yi neuron need two devices with opposite bias, when one oscillator already spikes?}
+{One Pearson--Anson stage is a two-variable LIF neuron: it integrates and fires, nothing more. Two oppositely
+biased, resistively coupled stages give four state variables, like HH, and with them Class 1/2/3 excitability,
+bursting, rebound and the other behaviours; the opposite bias makes one stage pull the membrane down and the
+other pull it up, like Na$^+$ and K$^+$ currents~\cite{yi2018biological}.}
+
+\QA{Where does the energy per spike go, and why can it not reach the fJ switching energy of \VO?}
+{Mostly into charging and discharging the membrane capacitors ($\propto CV^2$) and into leakage through the
+insulating devices; the IMT of a 10\,nm channel itself costs about \SI{1}{\femto\joule}. Yi's simulations show that
+shrinking the \VO{} 18-fold lowers the spike energy only by \SI{24}{\percent}~\cite{yi2018biological}; in practice the
+heated volume sets the energy~\cite{bohaichuk2019fast}.}
+
+\QA{Is the stochasticity a bug or a feature?}
+{Both. It limits deterministic computing, but probabilistic networks (sampling, Bayesian inference) need noisy
+neurons; the \VO{} neuron's firing probability can be tuned electrically and follows a sigmoid~\cite{parihar2018stochastic}.
+Threshold fluctuation is the main source in the cited work; our \Vset{} drift from \SI{2.90}{} to \SI{2.67}{\volt} over four loops is a related effect, but one drift is not a noise measurement.}
+
+\QA{Are these neurons in real networks yet?}
+{Small ones: a 4$\times$4 NbO$_x$/TaO$_x$ network in one crossbar~\cite{duan2020spiking}; \VO{} neurons on
+CMOS-compatible SOI in 2026~\cite{bersano2026monolithically}. MNIST-level accuracies (83--98\%) are simulations
+\cite{duan2020spiking,yuan2022calibratable,oh2021energy}.}
+
+\QA{What firing rate could your device reach?}
+{About \SIrange{55}{60}{\kilo\hertz} in the manual's circuit (consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the \Vset{} drift; a model prediction, not measured). With smaller $C$ at most about \SI{2}{\mega\hertz}: R5C5 did not set
+within a \SI{333}{\nano\second}, \SI{9}{\volt} pulse (\SIrange{1.5}{1.6}{\milli\watt}, below the pulsed threshold of this chip), and device 2p2 relaxed with $t_{50}=\SI{0.12}{\micro\second}$ (the relaxation of R5C5 was not measured). Optimised nanogaps of
+the same group oscillate at \SI{167}{\mega\hertz}~\cite{pollner2026vo} and set in \SI{15}{\pico\second}~\cite{schmid2024picosecond}.}
+
+\QA{How does this relate to quantum neural networks?}
+{Not directly: these are classical, thermally driven nonlinear oscillators at room temperature. What carries over
+is the idea of computing with the dynamics of a physical nonlinearity (spikes, oscillator phases) instead of
+digital logic; the hardware, energy scales and noise (thermal vs.\ quantum) are different.}

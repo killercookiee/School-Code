@@ -1,0 +1,73 @@
+== design point: entered 2.0 V (EMF 4.0 V), RS 10 kOhm, C 1 nF, CP 0.1 nF, 15000 samples (500 us)
+  Ve                         2.0
+  E0                         4.0
+  n_spikes                   26
+  oscillates                 True
+  first_set_us               18.944
+  T1_us                      18.624000000000002
+  T_us                       18.624000000000002
+  f_kHz                      53.694158075601365
+  T_sd_ns                    1.8350208515962457e-11
+  I_peak_mA                  18.341803754183253
+  CH1_peak_mV                917.0901877091627
+  t_LRS_us                   0.62
+  duty_pct                   3.329037800687285
+  FWHM_ns                    110.0
+  Q_spike_nC                 2.922805806057459
+  E_dev_spike_nJ             3.0763950753657
+  E_shunt_spike_nJ           1.3423169381513047
+  E_dev_period_nJ            5.146803466574336
+  E_src_period_nJ            15.234294834195891
+  CH1_leak_after_reset_mV    0.34615556076001336
+  CH1_leak_before_set_mV     4.367440479216495
+  VA_min_V                   0.3234062739993199
+  VA_max_V                   2.7896397776360202
+  E_C_nJ                     4.222624158998862
+  E_C_1nF_nominal_nJ         3.85
+  periods_in_burst           26
+== same, CP = 0 (to compare with G3c's 60 kHz)
+  f_kHz 59.05976848570753
+== ohmic LRS variant (C1): V_H = 0, r_on = 300 Ohm
+  f_kHz                      51.292572835453434
+  I_peak_mA                  7.970438494836878
+  CH1_peak_mV                398.5219247418439
+  FWHM_ns                    278.0
+  duty_pct                   6.26795240049241
+  E_dev_spike_nJ             3.906944379187783
+  E_shunt_spike_nJ           0.651157396531297
+== V_set drift 2.67 / 2.90 V
+  V_set 2.673: oscillates True f_kHz 63.57279084551812 spikes 12
+  V_set 2.896: oscillates True f_kHz 40.016006402561025 spikes 7
+== drive sweep (entered amplitude V_e; EMF = 2 V_e)
+   {'Ve': np.float64(1.7), 'E0': np.float64(3.4), 'f_kHz': None, 'osc': False, 'n': 0, 'CH1_end_mV': np.float64(3.753111127798391)}
+   {'Ve': np.float64(1.8), 'E0': np.float64(3.6), 'f_kHz': None, 'osc': False, 'n': 0, 'CH1_end_mV': np.float64(4.205199146044255)}
+   {'Ve': np.float64(1.9), 'E0': np.float64(3.8), 'f_kHz': np.float64(41.23371268349001), 'osc': True, 'n': 4, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.0), 'E0': np.float64(4.0), 'f_kHz': np.float64(53.69415807560138), 'osc': True, 'n': 5, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.1), 'E0': np.float64(4.2), 'f_kHz': np.float64(63.43567622430855), 'osc': True, 'n': 6, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.2), 'E0': np.float64(4.4), 'f_kHz': np.float64(72.0876585928489), 'osc': True, 'n': 7, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.3), 'E0': np.float64(4.6), 'f_kHz': np.float64(80.10253123998717), 'osc': True, 'n': 7, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.4), 'E0': np.float64(4.8), 'f_kHz': np.float64(87.6885303402315), 'osc': True, 'n': 8, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.5), 'E0': np.float64(5.0), 'f_kHz': np.float64(94.98480243161093), 'osc': True, 'n': 9, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.6), 'E0': np.float64(5.2), 'f_kHz': np.float64(101.9160211985324), 'osc': True, 'n': 10, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.7), 'E0': np.float64(5.4), 'f_kHz': np.float64(108.69565217391305), 'osc': True, 'n': 10, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.8), 'E0': np.float64(5.6), 'f_kHz': np.float64(115.15430677107324), 'osc': True, 'n': 11, 'CH1_end_mV': None}
+   {'Ve': np.float64(2.9), 'E0': np.float64(5.8), 'f_kHz': np.float64(121.3592233009709), 'osc': True, 'n': 12, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.0), 'E0': np.float64(6.0), 'f_kHz': np.float64(127.420998980632), 'osc': True, 'n': 12, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.1), 'E0': np.float64(6.2), 'f_kHz': np.float64(133.1203407880724), 'osc': True, 'n': 13, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.2), 'E0': np.float64(6.4), 'f_kHz': np.float64(138.42746400885935), 'osc': True, 'n': 13, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.3), 'E0': np.float64(6.6), 'f_kHz': np.float64(143.184421534937), 'osc': True, 'n': 14, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.4), 'E0': np.float64(6.8), 'f_kHz': np.float64(147.05882352941177), 'osc': True, 'n': 14, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.5), 'E0': np.float64(7.0), 'f_kHz': np.float64(147.4056603773585), 'osc': True, 'n': 14, 'CH1_end_mV': None}
+   {'Ve': np.float64(3.6), 'E0': np.float64(7.2), 'f_kHz': None, 'osc': False, 'n': 1, 'CH1_end_mV': np.float64(34.20169913578478)}
+   {'Ve': np.float64(3.7), 'E0': np.float64(7.4), 'f_kHz': None, 'osc': False, 'n': 1, 'CH1_end_mV': np.float64(35.183096528490225)}
+   {'Ve': np.float64(3.8), 'E0': np.float64(7.6), 'f_kHz': None, 'osc': False, 'n': 1, 'CH1_end_mV': np.float64(36.16449392119565)}
+== entered 4.0 V by mistake (EMF 8 V), I_hold 0.67 mA and 0.96 mA (loop 2)
+  I_hold 0.67 mA: {'oscillates': False, 'n_spikes': 1, 'f_kHz': None, 'CH1_end_mV': np.float64(38.12728870660687)}
+  I_hold 0.96 mA: {'oscillates': True, 'n_spikes': 19, 'f_kHz': np.float64(191.8649270913277), 'CH1_end_mV': None}
+== capacitance: C = 0.47, 2.2 nF at design point
+  C 0.47 nF: f_kHz 103.60547036883546 I_peak 18.342299671871036
+  C 2.20 nF: f_kHz 25.679215243182167 I_peak 18.34169858356977
+== budget {'max_samples': 16384, 'max_burst_us': 546.1333333333333, 'periods_in_max_burst': np.float64(29.324169530355093), 'samples_per_period': np.float64(558.72), 'rel_err_of_SD_N29': np.float64(0.1336306209562122)}
+  760 points over 100 us: one point every 132 ns
+  760 points over 300 us: one point every 395 ns
+saved w1_results.json

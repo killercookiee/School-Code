@@ -1,0 +1,13 @@
+HRS fit: R(V_set) = 33.7 kOhm, rms 0.068 in ln R, n = 487
+  waveform fast: f = 53.3 kHz, E_dev = 6.41 nJ, E_src = 15.65 nJ, LRS duty 0.04, I_peak 126 mA, steps 3080
+  waveform slow: f = 27.1 kHz, E_dev = 6.75 nJ, E_src = 42.66 nJ, LRS duty 0.51, I_peak 84 mA, steps 3950
+  analytic: T = 12.3 us, f = 81 kHz (C + Cp); without Cp 89 kHz
+  C (Vset^2 - Vh^2)/2 = 4.24 nJ
+  saved /Users/killercookie/neuro_ws/Research/figures/G3a/G3a_waveforms.pdf
+  f vs C (fast): 0 nF: 493 kHz (E_dev 0.597 nJ, Tmax 735 C), 0.1 nF: 267 kHz (E_dev 1.18 nJ, Tmax 1358 C), 1 nF: 53.3 kHz (E_dev 6.41 nJ, Tmax 5836 C), 10 nF: 5.98 kHz (E_dev 58.4 nJ, Tmax 24751 C), 100 nF: 0.607 kHz (E_dev 577 nJ, Tmax 50650 C), 1000 nF: 0.0607 kHz (E_dev 5.77e+03 nJ, Tmax 62073 C)
+  f vs C (slow): 0 nF: 65.6 kHz (E_dev 2.26 nJ, Tmax 106 C), 0.1 nF: 59.4 kHz (E_dev 2.22 nJ, Tmax 105 C), 1 nF: 27.1 kHz (E_dev 6.75 nJ, Tmax 146 C), 10 nF: 4.89 kHz (E_dev 60.3 nJ, Tmax 741 C), 100 nF: 0.583 kHz (E_dev 584 nJ, Tmax 5420 C), 1000 nF: 0.0607 kHz (E_dev 5.76e+03 nJ, Tmax 24580 C)
+  sensor (B2-T, V0 = 6.0 V): f(T) = [100.0, 108.4, 117.3, 126.2, nan, nan, nan, nan, nan] kHz; df/dT = 2184 Hz/K = 1.86 %/K
+  saved /Users/killercookie/neuro_ws/Research/figures/G3a/G3a_freq_vs_C.pdf
+  convergence: f = 53.27 kHz (step limits) vs 53.19 kHz (halved)
+done in 68 s
+/Users/killercookie/neuro_venv/bin/python   13.84s user 0.89s system 20% cpu 1:12.88 total

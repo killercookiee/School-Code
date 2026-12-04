@@ -1,0 +1,35 @@
+{
+ "c_DC": [
+  1.951906333285554,
+  1.951906333285554,
+  2.5857949338686375
+ ],
+ "x_set_DC": 0.5339292513287033,
+ "P_set_DC_mW": 0.27354245550808004,
+ "V_set_first": 2.896156,
+ "c_R5C5_pulse": [
+  0.08784322557765058,
+  0.01875120629098682
+ ],
+ "tau_s_min_us": 5.02222044896006,
+ "tau_s_bounds": {
+  "c_DC from the end points": [
+   5.02222044896006,
+   8.481468724129023,
+   19.565019677545074
+  ],
+  "lower c_DC": [
+   5.02222044896006,
+   8.481468724129023,
+   19.565019677545074
+  ]
+ },
+ "t_need_min_us": 1.0173553484160422,
+ "ratio_cDC_cpulse": 22.220339934581883,
+ "needed_V_device": {
+  "same voltage on the device as 2p2 at its set": 10.11117799049407,
+  "same fractional resistance drop before the set (x = 0.21)": 10.87935817222892,
+  "same power as 2p2 before its set (3.8 mW)": 13.005612032306207,
+  "runaway of the one-node model, V = sqrt(R0/(e c))": 16.127521570769485
+ }
+}

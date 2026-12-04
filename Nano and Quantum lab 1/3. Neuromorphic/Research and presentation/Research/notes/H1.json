@@ -1,0 +1,318 @@
+{
+ "id": "H1",
+ "title": "Hopfield networks, Boltzmann machines and energy-based computing: the physics behind it and its hardware",
+ "summary": "The 2024 Physics Nobel (Hopfield, Hinton) rests on the identity of the Hopfield network with an Ising spin system: symmetric couplings make E = -1/2 sum w_ij s_i s_j a Lyapunov function, so the network relaxes to stored patterns (capacity alpha_c >~ 0.14 N for Hebbian storage), and the Boltzmann machine is the same energy at finite temperature. Coupled oscillators minimise -sum J_ij cos(phi_i - phi_j); a second-harmonic (SHIL) injection pins phases to 0/pi so this becomes the Ising energy, which is why a resistively coupled VO2 oscillator network is a physical Hopfield/Ising network. Memristor Hopfield networks solve max-cut and use noise as a resource: Cai et al. reached the global optimum of a 60-node problem in 10 cycles and forecast >1e4 x throughput per watt; the BME group's simulations put the optimum noise at Delta G/G ~ 13.8 % (11-16 %), raising convergence from 1.5 % to 40-50 %. Equilibrium propagation lets such systems learn by relaxing twice (free and nudged) with a local rule; it trained a D-Wave annealer to 88.8 % on MNIST/100 and has been proposed for resistor and phase-oscillator networks. For our devices, the V_set spread (3.2 %, mostly monotonic drift over four loops, so an upper bound on random jitter) maps to at most about 7 % period jitter (own estimate), while the -8 % V_set drift and device-to-device spread exceed the +-4 % V_H tolerance that already shifts coupling resistances by -20/+40 % in VO2 oscillator simulations.",
+ "key_numbers": [
+  {
+   "quantity": "Hopfield (Hebb) critical storage load",
+   "value": "alpha_c >~ 0.14 (ground states only for alpha < 0.05)",
+   "source_key": "amit1985storing",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "memristor HNN experiment",
+   "value": "60-node max-cut on 60x60 sub-array of 128x64 memristor crossbar; global optimum within 10 annealing cycles",
+   "source_key": "cai2020power",
+   "where_in_source": "experimental section, Fig. 3 (preprint arXiv 1903.07163)"
+  },
+  {
+   "quantity": "mem-HNN projected advantage",
+   "value": ">1e4 x solution throughput per power; >=10x time-, >=1e4x energy-to-solution vs CPU/GPU (projection)",
+   "source_key": "cai2020power",
+   "where_in_source": "abstract; Table 1 discussion"
+  },
+  {
+   "quantity": "optimal relative synaptic noise in memristive HNN",
+   "value": "Delta G/G ~ 13.8 % (range 11-16 %, mean 13.2 +- 2.6 %); P_conv 1.5 % -> 40-50 %",
+   "source_key": "fehervari2024noise",
+   "where_in_source": "Sec. IV B, Fig. 3; conclusions"
+  },
+  {
+   "quantity": "EP-trained D-Wave Ising machine accuracy",
+   "value": "98.8 +- 0.8 % train, 88.8 +- 1.5 % test on MNIST/100, 784-120-40 network",
+   "source_key": "laydevant2024training",
+   "where_in_source": "p. 4, Fig. 2"
+  },
+  {
+   "quantity": "EP resistor network (SPICE)",
+   "value": "3.43 % MNIST test error, 100 hidden neurons, 10 epochs",
+   "source_key": "kendall2020training",
+   "where_in_source": "contributions list, p. 2"
+  },
+  {
+   "quantity": "EP software MNIST",
+   "value": "0.00 % train, 2-3 % test error, 1-3 hidden layers of 500",
+   "source_key": "scellier2017equilibrium",
+   "where_in_source": "results section"
+  },
+  {
+   "quantity": "VO2 oscillator Ising solver efficiency (simulation)",
+   "value": "1.3e7 solutions/s/W for 100-node dense max-cut, 5x memristor HNN",
+   "source_key": "dutta2021ising",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2 crossbar oscillator Ising machine",
+   "value": "up to 9 oscillators, stable within 25 oscillation cycles",
+   "source_key": "maher2024cmos",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2 oscillator sensitivity to switching voltage V_H",
+   "value": "+-4 % V_H -> -20/+40 % neutral coupling resistance R0, period almost doubles; 60-oscillator HNN simulated",
+   "source_key": "delacour2021mapping",
+   "where_in_source": "Sec. 2.1.8, Fig. 7"
+  },
+  {
+   "quantity": "our V_set spread -> period jitter (upper bound)",
+   "value": "V_set 2.90, 2.80, 2.78, 2.67 V (monotonic drift); 0.09/2.79 = 3.2 % is an upper bound on random jitter -> delta t/t = 0.09/(1.21 x 1.12) = 6.6 % for ideal charging (neglecting the HRS current; with it 9-16 %); rank test p = 0.08, Pt/Ti intrinsic spread ~1 % (Schmid 2026), so most of the 8 % fall is device or temperature change, not noise",
+   "source_key": "own estimate",
+   "where_in_source": "ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "nobel2024scientific",
+   "doi": "",
+   "title": "Scientific Background to the Nobel Prize in Physics 2024",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Committee's own framing: Hopfield = Weiss field + magnetic energy; Boltzmann machine; RBM/CD."
+  },
+  {
+   "key": "hopfield1982neural",
+   "doi": "10.1073/pnas.79.8.2554",
+   "title": "Neural networks and physical systems with emergent collective computational abilities",
+   "year": 1982,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "Founding paper; abstract read on PMC."
+  },
+  {
+   "key": "amit1985storing",
+   "doi": "10.1103/PhysRevLett.55.1530",
+   "title": "Storing infinite numbers of patterns in a spin-glass model of neural networks",
+   "year": 1985,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "alpha_c >~ 0.14."
+  },
+  {
+   "key": "hopfield1985neural",
+   "doi": "10.1007/BF00339943",
+   "title": "Neural computation of decisions in optimization problems",
+   "year": 1985,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Analog Hopfield circuit for TSP (abstract only)."
+  },
+  {
+   "key": "krotov2016dense",
+   "doi": "arXiv:1606.01164",
+   "title": "Dense associative memory for pattern recognition",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Higher-order energies store more patterns than neurons."
+  },
+  {
+   "key": "ramsauer2020hopfield",
+   "doi": "arXiv:2008.02217",
+   "title": "Hopfield networks is all you need",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Modern Hopfield update = transformer attention."
+  },
+  {
+   "key": "hu2015associative",
+   "doi": "10.1038/ncomms8522",
+   "title": "Associative memory realized by a reconfigurable memristive Hopfield neural network",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "3-neuron HfO2 memristor Hopfield net."
+  },
+  {
+   "key": "cai2020power",
+   "doi": "10.1038/s41928-020-0436-6",
+   "title": "Power-efficient combinatorial optimization using intrinsic noise in memristor Hopfield neural networks",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Noise as resource in memristor HNN max-cut (preprint read)."
+  },
+  {
+   "key": "fehervari2024noise",
+   "doi": "10.1063/5.0173662",
+   "title": "Noise tailoring, noise annealing, and external perturbation injection strategies in memristive Hopfield neural networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "BME group: optimal Delta G/G ~ 13.8 %."
+  },
+  {
+   "key": "hoppensteadt1999oscillatory",
+   "doi": "10.1103/PhysRevLett.82.2983",
+   "title": "Oscillatory neurocomputers with dynamic connectivity",
+   "year": 1999,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Oscillatory associative memory via Kuramoto model."
+  },
+  {
+   "key": "nikonov2015coupled",
+   "doi": "10.1109/JXCDC.2015.2504049",
+   "title": "Coupled-oscillator associative memory array operation for pattern recognition",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Simulated oscillator associative memories (abstract)."
+  },
+  {
+   "key": "wang2019oim",
+   "doi": "10.1007/978-3-030-19311-9_19",
+   "title": "OIM: Oscillator-based Ising machines",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Lyapunov function of coupled oscillators under SHIL = Ising energy."
+  },
+  {
+   "key": "dutta2021ising",
+   "doi": "10.1038/s41928-021-00616-7",
+   "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VO2 oscillator Ising solver, 1.3e7 sol/s/W (sim)."
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Up to 9 VO2 crossbar oscillators, 25 cycles."
+  },
+  {
+   "key": "delacour2021mapping",
+   "doi": "10.3389/fnins.2021.694549",
+   "title": "Mapping Hebbian learning rules to coupling resistances for oscillatory neural networks",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Hebb weights -> resistors; V_H sensitivity."
+  },
+  {
+   "key": "scellier2017equilibrium",
+   "doi": "10.3389/fncom.2017.00024",
+   "title": "Equilibrium propagation",
+   "year": 2017,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Free + nudged relaxation, local learning rule."
+  },
+  {
+   "key": "kendall2020training",
+   "doi": "arXiv:2006.01981",
+   "title": "Training end-to-end analog neural networks with equilibrium propagation",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Kirchhoff pseudo-power as energy; 3.43 % MNIST (SPICE)."
+  },
+  {
+   "key": "laydevant2024training",
+   "doi": "10.1038/s41467-024-46879-4",
+   "title": "Training an Ising machine with equilibrium propagation",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "EP on D-Wave, 88.8 % MNIST/100 test."
+  },
+  {
+   "key": "wang2024training",
+   "doi": "arXiv:2402.08579",
+   "title": "Training coupled phase oscillators as a neuromorphic platform using equilibrium propagation",
+   "year": 2024,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "EP for Kuramoto/XY oscillators (sim)."
+  },
+  {
+   "key": "dillavou2022demonstration",
+   "doi": "10.1103/PhysRevApplied.18.014040",
+   "title": "Demonstration of decentralized physics-driven learning",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Self-learning resistor network in the lab."
+  },
+  {
+   "key": "stern2023learning",
+   "doi": "10.1146/annurev-conmatphys-040821-113439",
+   "title": "Learning without neurons in physical systems",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Review of physical learning."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/H1/own_oim_energy.png",
+   "caption": "Oscillator Lyapunov function with/without second-harmonic injection; SHIL binarises phases of a frustrated triangle.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/H1/laydevant_fig1.png",
+   "caption": "Equilibrium propagation on a D-Wave Ising machine: free/nudge phases and annealing schedule (CC BY 4.0).",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/H1/own_hopfield_capacity.png",
+   "caption": "Hopfield recall vs load alpha, collapse near 0.14; noise lowers capacity.",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "One slide: 'From our oscillator to the 2024 Physics Nobel' - Hopfield energy, Ising energy, oscillator Lyapunov function side by side.",
+  "Noise as a resource: Cai 2020 + Fehervari 2024 (BME) optimum Delta G/G ~ 14 % vs our <= 3 % V_set spread (mostly drift, not established noise; different quantities, caution).",
+  "Own estimate: V_set spread <= 3.2 % (mostly drift) -> <= 6.6 % period jitter; device spread and -8 % drift are the real obstacle (Delacour +-4 % V_H)."
+ ],
+ "exam_questions": [
+  {
+   "q": "Why does a Hopfield network converge?",
+   "a": "Symmetric weights, zero diagonal: Delta E = -Delta s_i h_i <= 0, E bounded -> fixed point."
+  },
+  {
+   "q": "How do oscillator phases solve an Ising problem?",
+   "a": "Phase dynamics minimise -sum J cos(dphi); SHIL term -K_s sum cos 2phi pins phases to 0/pi where this equals the Ising energy (Wang & Roychowdhury)."
+  },
+  {
+   "q": "Is device noise good or bad?",
+   "a": "Bad for memory recall, good for optimisation: BME simulations optimum Delta G/G ~ 13.8 %, Cai et al. needed noise to reach the global max-cut."
+  },
+  {
+   "q": "What is equilibrium propagation?",
+   "a": "Relax free, relax again with outputs nudged by beta; weight update from local correlation difference / beta approximates the gradient."
+  },
+  {
+   "q": "Capacity of a Hopfield net?",
+   "a": "~0.14 N random patterns with Hebb rule (Amit, Gutfreund, Sompolinsky 1985)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Seed value 0.138 N not verified from an opened source; chapter uses alpha_c >~ 0.14 (Amit 1985 abstract).",
+  "Ackley-Hinton-Sejnowski 1985 and Hinton 2002 abstracts could not be opened (paywall/403); their content is cited through the Nobel background document only.",
+  "Cai 2020: the version read is the arXiv preprint; in the experiment noise was added in software; the 1e4 factors are projections.",
+  "Wang & Roychowdhury say frequency spread barely matters (weak-coupling phase model), Delacour & Todri-Sanial find VO2 relaxation oscillators very sensitive to V_H (circuit simulation): model difference.",
+  "Fehervari's Delta G/G (synaptic noise) is not the same quantity as our V_set spread (neuron threshold noise); no source maps them.",
+  "Thermodynamic computing mentioned only as unverified one-liner; no primary source checked.",
+  "Our four V_set values fall monotonically (2.90 -> 2.67 V): jitter and drift cannot be separated from four loops.",
+  "Dutta 2021 read as preprint; Cai 2020 crossbar material not stated in the text read (TaOx only in Fig. 1 device data)."
+ ]
+}

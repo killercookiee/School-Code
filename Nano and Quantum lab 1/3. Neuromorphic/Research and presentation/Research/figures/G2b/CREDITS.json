@@ -1,0 +1,34 @@
+[
+ {
+  "file": "G2b_fig1_r5c5_pulse.pdf",
+  "source_key": "own",
+  "figure": "own plot (g2b_01_resistance.py)",
+  "licence": "own work, raw data of measurement pair 11",
+  "url": "Research/analysis/G2b/g2b_01_resistance.py",
+  "caption": "R5C5 under the 4.5 V, 333 ns pulse: transmitted signal with resistive plus parasitic fit, and R during the pulse (54.5 kOhm) against the low-voltage value (62 kOhm)"
+ },
+ {
+  "file": "G2b_fig2_set_transition.pdf",
+  "source_key": "own",
+  "figure": "own plot (g2b_02_set_thermal.py)",
+  "licence": "own work, data of the lab supervisor (device 2p2)",
+  "url": "Research/analysis/G2b/g2b_02_set_thermal.py",
+  "caption": "Device 2p2 during 3, 4 and 5 V pulses with heating model and field law; x = ln(R0/R) against device voltage with the runaway limit of the one-node model"
+ },
+ {
+  "file": "G2b_fig3_relaxation.pdf",
+  "source_key": "own",
+  "figure": "own plot (g2b_03_relaxation.py)",
+  "licence": "own work, data of the lab supervisor (device 2p2)",
+  "url": "Research/analysis/G2b/g2b_03_relaxation.py",
+  "caption": "Relaxation of device 2p2 for five readout levels with the one-node heat-balance fit; t50 against readout level with the rate law 1 - (V/Vh)^2"
+ },
+ {
+  "file": "G2b_fig4_outcome.pdf",
+  "source_key": "own",
+  "figure": "own plot (g2b_04_r5c5_outcome.py), literature points from schmid2024picosecond and posa2023interplay",
+  "licence": "own work with published numbers",
+  "url": "Research/analysis/G2b/g2b_04_r5c5_outcome.py",
+  "caption": "Power in the device, duration and outcome of all pulsed and DC experiments, with two literature points"
+ }
+]

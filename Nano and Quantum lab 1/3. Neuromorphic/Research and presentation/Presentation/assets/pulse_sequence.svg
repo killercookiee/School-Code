@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1488" height="1104" viewBox="0 0 1488 1104">
+<title>pulse_sequence</title>
+<rect width="1488" height="1104" fill="#FFFFFF"/>
+<text xml:space="preserve" x="40" y="66" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Drive: entered amplitude</tspan></text>
+<text xml:space="preserve" x="601.469" y="66" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>(values of our shot on R5C5)</tspan></text>
+<line x1="524" y1="96" x2="524" y2="480" stroke="#CBD2DC" stroke-width="3" stroke-linecap="butt" stroke-dasharray="10 9"/>
+<line x1="524" y1="604" x2="524" y2="1000" stroke="#CBD2DC" stroke-width="3" stroke-linecap="butt" stroke-dasharray="10 9"/>
+<line x1="920" y1="96" x2="920" y2="480" stroke="#CBD2DC" stroke-width="3" stroke-linecap="butt" stroke-dasharray="10 9"/>
+<line x1="920" y1="604" x2="920" y2="1000" stroke="#CBD2DC" stroke-width="3" stroke-linecap="butt" stroke-dasharray="10 9"/>
+<polygon points="150,480 200,480 200,448 524,448 524,120 920,120 920,460 1390,460 1390,480 1440,480" fill="#F3F5F8" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="150" y1="480" x2="1440" y2="480" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<line x1="150" y1="480" x2="150" y2="111.2" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="150,92 159,116 141,116" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150,480 200,480 200,448 524,448 524,120 920,120 920,460 1390,460 1390,480 1440,480" fill="none" stroke="#13233A" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text xml:space="preserve" x="130" y="496" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="end"><tspan>0</tspan></text>
+<text xml:space="preserve" x="362" y="290" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>pre-pulse</tspan></text>
+<text xml:space="preserve" x="362" y="344" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>(readout)</tspan></text>
+<text xml:space="preserve" x="362" y="400" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>0.4 V, 133 ns</tspan></text>
+<text xml:space="preserve" x="722" y="236" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>programming</tspan></text>
+<text xml:space="preserve" x="722" y="290" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>pulse</tspan></text>
+<text xml:space="preserve" x="722" y="352" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>4.5 V, 333 ns</tspan></text>
+<text xml:space="preserve" x="950" y="172" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>a device with </tspan><tspan font-style="italic">R</tspan><tspan> ≫ 100 Ω</tspan></text>
+<text xml:space="preserve" x="950" y="226" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>sees about twice this</tspan></text>
+<text xml:space="preserve" x="950" y="362" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>after-pulse</tspan></text>
+<text xml:space="preserve" x="1206.88" y="362" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>(readout)</tspan></text>
+<text xml:space="preserve" x="950" y="418" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>0.25 V, 2 µs</tspan></text>
+<text xml:space="preserve" x="40" y="566" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>Resistance of a device that switches</tspan></text>
+<text xml:space="preserve" x="862.906" y="566" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>(sketch)</tspan></text>
+<line x1="150" y1="930" x2="1440" y2="930" stroke="#CBD2DC" stroke-width="3" stroke-linecap="butt" stroke-dasharray="10 9"/>
+<line x1="150" y1="1000" x2="1434" y2="1000" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="1446,1000 1422,1009 1422,991" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="150" y1="1000" x2="150" y2="615.2" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="150,596 159,620 141,620" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="130" y="686" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600" fill="#0072B2" text-anchor="end"><tspan>HRS</tspan></text>
+<text xml:space="preserve" x="130" y="946" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600" fill="#D55E00" text-anchor="end"><tspan>LRS</tspan></text>
+<path d="M150,670 L524,670 C574,676 636,686 670,692 C678,700 682,740 686,800" fill="none" stroke="#0072B2" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt" />
+<path d="M686,800 C692,845 698,872 714,888 C740,910 830,921 920,925 C975,922 1025,905 1058,875 C1080,853 1096,830 1110,800" fill="none" stroke="#D55E00" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt" />
+<path d="M1110,800 C1125,768 1138,700 1170,678 C1185,671 1200,670 1220,670 L1440,670" fill="none" stroke="#0072B2" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt" />
+<line x1="546.6" y1="750" x2="660.4" y2="750" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="678,750 656,759 656,741" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="529,750 551,741 551,759" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="601" y="806" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>delay</tspan></text>
+<text xml:space="preserve" x="732" y="760" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>set time</tspan></text>
+<line x1="724" y1="752" x2="698" y2="784" stroke="#13233A" stroke-width="3" stroke-linecap="round"/>
+<line x1="942.6" y1="800" x2="1080.4" y2="800" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="1098,800 1076,809 1076,791" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="925,800 947,791 947,809" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="1012" y="780" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">t</tspan><tspan dy="12.0" font-size="33.1">50</tspan></text>
+<circle cx="1110" cy="800" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<text xml:space="preserve" x="1200" y="790" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>relaxation</tspan></text>
+<text xml:space="preserve" x="1200" y="844" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>time</tspan></text>
+<text xml:space="preserve" x="1440" y="1062" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="end"><tspan>time (not to scale; 1 generator sample = 33 ns)</tspan></text>
+</svg>

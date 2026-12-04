@@ -1,0 +1,291 @@
+{
+ "id": "F4",
+ "title": "VO2 as a quantum material: correlated electrons in neuromorphic devices",
+ "summary": "VO2 is a 'quantum material' because its insulating M1 state is a many-body effect: band theory with the dimerised structure gives a metal, and so does single-site DMFT with the realistic U = 4 eV (a pure Mott gap would need U_d about 21-25 eV). Cluster DMFT treating the V-V dimer and U together gives the measured ~0.6 eV gap (Biermann 2005, Weber 2012); Brito 2016 calls it a Mott transition with strong intra-dimer exchange, adiabatically connected to a Peierls state, whose 0.55 eV gap collapses when only the electron temperature is raised. Photoemission and O K XAS see a ~0.6 eV gap closing at a transition whose thermal scale is ~30 meV, plus a spectral-weight transfer that neither the Peierls nor the single-band Hubbard model explains (Koethe 2006). The 'quantum materials for neuromorphic computing' programme (Hoffmann 2022, del Valle 2018, Zhou and Ramanathan 2015) uses the universal volatile threshold switching of VO2, V2O3, NbO2, and the ionic filling control of nickelates and even YBCO, while admitting the field-versus-heat trigger is unresolved. Our R5C5 data (three decades in R, 2.7 C hysteresis, E_a = 0.29 eV i.e. E_g ~ 0.58 eV) are fingerprints of this first-order correlated transition, but the device computes classically: no superposition or entanglement.",
+ "key_numbers": [
+  {
+   "quantity": "screened U and Hund J used in DMFT",
+   "value": "4 eV, 0.68 eV",
+   "source_key": "weber2012vanadium",
+   "where_in_source": "p.1"
+  },
+  {
+   "quantity": "U_d needed for a gap with single-site DMFT (Mott alone)",
+   "value": "21-25 eV (insulator at 25 eV)",
+   "source_key": "weber2012vanadium",
+   "where_in_source": "p.2, Fig. 1"
+  },
+  {
+   "quantity": "M1 gap from cluster DMFT; with 0.1 A disorder",
+   "value": "~0.6 eV; ~0.3 eV",
+   "source_key": "weber2012vanadium",
+   "where_in_source": "p.3"
+  },
+  {
+   "quantity": "M1 gap DFT+eDMFT at 332 K; collapses at electron temperature",
+   "value": "0.55 eV; 900 K",
+   "source_key": "brito2016metal",
+   "where_in_source": "p.2-4, Fig. 3"
+  },
+  {
+   "quantity": "R-phase lower/upper Hubbard bands",
+   "value": "-1.09 eV / 2.54 eV",
+   "source_key": "brito2016metal",
+   "where_in_source": "p.2"
+  },
+  {
+   "quantity": "gap closed at MIT (PES 0.4 eV + XAS 0.2 eV shifts)",
+   "value": "~0.6 eV vs thermal scale ~30 meV",
+   "source_key": "koethe2006transfer",
+   "where_in_source": "p.3"
+  },
+  {
+   "quantity": "V 3d peak insulator; metal satellite",
+   "value": "0.9 eV; 1.3 eV binding energy",
+   "source_key": "koethe2006transfer",
+   "where_in_source": "p.2, Fig. 1"
+  },
+  {
+   "quantity": "Mott criterion; n_c for VO2",
+   "value": "a_H n_c^(1/3) ~ 0.25; n_c ~ 3e18 cm^-3",
+   "source_key": "pergament2016vanadium",
+   "where_in_source": "p.6-7, Eq. 3"
+  },
+  {
+   "quantity": "write energy per Mott transition (2015)",
+   "value": "sub-100 fJ",
+   "source_key": "youzhou2015mott",
+   "where_in_source": "p.1-2"
+  },
+  {
+   "quantity": "H-NdNiO3 dynamic network accuracy gain (simulated)",
+   "value": "up to 250 %",
+   "source_key": "zhang2022reconfigurable",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2 nanogap switching",
+   "value": "20 ps pulses <1.7 V, 15 ps incubation, few fJ",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "our E_a (two points 33/55 C) and kB*T_IMT",
+   "value": "0.29 eV; 28.8 meV",
+   "source_key": "own",
+   "where_in_source": "LAB_CONTEXT R(T)"
+  }
+ ],
+ "sources": [
+  {
+   "key": "imada1998metal",
+   "doi": "10.1103/RevModPhys.70.1039",
+   "title": "Metal-insulator transitions",
+   "year": 1998,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "standard review; Mott insulator definition, control parameters"
+  },
+  {
+   "key": "biermann2005dynamical",
+   "doi": "10.1103/PhysRevLett.94.026404",
+   "title": "Dynamical singlets and correlation-assisted Peierls transition in VO2",
+   "year": 2005,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "cluster DMFT: dynamical V-V singlets needed to open the Peierls gap"
+  },
+  {
+   "key": "weber2012vanadium",
+   "doi": "10.1103/PhysRevLett.108.256402",
+   "title": "Vanadium Dioxide: A Peierls-Mott Insulator Stable against Disorder",
+   "year": 2012,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "U alone needs 21-25 eV; dimer+U gives 0.6 eV gap, robust to 0.1 A disorder"
+  },
+  {
+   "key": "brito2016metal",
+   "doi": "10.1103/PhysRevLett.117.056402",
+   "title": "Metal-Insulator Transition in VO2: A DFT+DMFT Perspective",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Mott with strong intersite exchange; gap 0.55 eV collapses with electron temperature"
+  },
+  {
+   "key": "koethe2006transfer",
+   "doi": "10.1103/PhysRevLett.97.116402",
+   "title": "Transfer of Spectral Weight and Symmetry across the Metal-Insulator Transition in VO2",
+   "year": 2006,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "bulk PES/XAS: 0.6 eV gap, beyond Peierls and single-band Hubbard"
+  },
+  {
+   "key": "qazilbash2007mott",
+   "doi": "10.1126/science.1150124",
+   "title": "Mott Transition in VO2 Revealed by Infrared Spectroscopy and Nano-Imaging",
+   "year": 2007,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "correlated-metal puddles at the onset"
+  },
+  {
+   "key": "pergament2016vanadium",
+   "doi": "arXiv:1601.06246",
+   "title": "Vanadium Dioxide: MIT, Electrical Switching and Oscillations",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Mott criterion, n_c ~ 3e18 cm^-3, field-induced carrier switching model"
+  },
+  {
+   "key": "hoffmann2022quantum",
+   "doi": "10.1063/5.0094205",
+   "title": "Quantum materials for energy-efficient neuromorphic computing",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Q-MEEN-C perspective; Mott neurons, mechanisms still unclear"
+  },
+  {
+   "key": "delvalle2018challenges",
+   "doi": "10.1063/1.5047800",
+   "title": "Challenges in materials and devices for resistive-switching-based neuromorphic computing",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "universal volatile switching in Mott insulators; Joule vs field hard to separate"
+  },
+  {
+   "key": "youzhou2015mott",
+   "doi": "10.1109/JPROC.2015.2431914",
+   "title": "Mott Memory and Neuromorphic Devices",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "review; Hubbard U vs W figure; sub-100 fJ writes"
+  },
+  {
+   "key": "basov2017towards",
+   "doi": "10.1038/nmat5017",
+   "title": "Towards properties on demand in quantum materials",
+   "year": 2017,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "defines quantum-materials control programme"
+  },
+  {
+   "key": "shi2013correlated",
+   "doi": "10.1038/ncomms3676",
+   "title": "A correlated nickelate synaptic transistor",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "SmNiO3 synaptic transistor, STDP"
+  },
+  {
+   "key": "zhang2022reconfigurable",
+   "doi": "10.1126/science.abj7943",
+   "title": "Reconfigurable perovskite nickelate electronics for artificial intelligence",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "H-NdNiO3: one device -> neuron/synapse/memcapacitor"
+  },
+  {
+   "key": "alcala2024tuning",
+   "doi": "10.1038/s41598-024-52051-1",
+   "title": "Tuning the superconducting performance of YBCO films through field-induced oxygen doping",
+   "year": 2024,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "superconducting cuprate as oxygen-vacancy resistive switch"
+  },
+  {
+   "key": "kalcheim2020non",
+   "doi": "10.1038/s41467-020-16752-1",
+   "title": "Non-thermal resistive switching in Mott insulator nanowires",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "purely non-thermal field-driven IMT in VO2 and V2O3 nanowires"
+  },
+  {
+   "key": "liu2012terahertz",
+   "doi": "10.1038/nature11231",
+   "title": "Terahertz-field-induced insulator-to-metal transition in vanadium dioxide metamaterial",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "ps THz field triggers the IMT"
+  },
+  {
+   "key": "sood2021universal",
+   "doi": "10.1126/science.abc0652",
+   "title": "Universal phase dynamics in VO2 switches revealed by ultrafast operando diffraction",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "electrically triggered transient isostructural state"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "examiners' group: 20 ps, fJ switching"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/F4/zhou2015_fig3_mott_mechanisms.png",
+   "caption": "Hubbard picture: U vs t/W, bandwidth- and filling-controlled metallisation",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/F4/koethe2006_fig1_pes.png",
+   "caption": "Photoemission of VO2 below/above T_MIT with cluster DMFT (APS, private study only)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/F4/own_energy_scales.png",
+   "caption": "Energy ladder: Mott-only U, U, gap, our E_a, kB T_IMT (own)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'Why is VO2 a quantum material?': Hubbard H, U vs W cartoon, then 'dimer + U together' with the 4 eV / 21-25 eV / 0.6 eV numbers.",
+  "Energy-ladder plot: 0.6 eV gap vs 29 meV thermal energy (ratio ~21) and our E_a = 0.29 eV ~ E_g/2.",
+  "Honesty box: quantum origin, classical operation - no superposition, no entanglement; link to QNN interest via superconducting hardware instead.",
+  "Material zoo: VO2/V2O3 (volatile, electronic) vs nickelates/YBCO (ionic, non-volatile)."
+ ],
+ "exam_questions": [
+  {
+   "q": "Is VO2 a Mott or a Peierls insulator?",
+   "a": "Both needed: band theory and single-site DMFT with U=4 eV give a metal; Mott alone needs 21-25 eV; cluster DMFT (dimer + U) gives the 0.6 eV gap (Weber 2012, Biermann 2005). Brito 2016: Mott transition with strong intra-dimer exchange, adiabatically connected to Peierls."
+  },
+  {
+   "q": "Which experiment shows correlations?",
+   "a": "Bulk PES + O K XAS: 0.6 eV gap vs ~30 meV thermal scale, spectral-weight transfer to a quasiparticle peak + 1.3 eV Hubbard satellite; LDA gives a metal for M1 (Koethe 2006)."
+  },
+  {
+   "q": "State the Mott criterion for VO2.",
+   "a": "a_H n_c^(1/3) ~ 0.25, n_c ~ 3e18 cm^-3 -> a_H ~ 1.7 nm (Pergament 2016)."
+  },
+  {
+   "q": "Does the device do quantum computing?",
+   "a": "No: quantum many-body origin of the transition, but the state is a classical resistance; no superposition or entanglement."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Biermann 2005 finds non-local correlations reduce the a1g bonding-antibonding splitting; Brito 2016 finds they enhance it. The label (correlation-assisted Peierls vs Peierls-Mott vs Mott with intersite exchange) differs between the DMFT papers.",
+  "Weber 2012 finds ~3 (DFT) / ~2 (cluster DMFT) d electrons per V, challenging the d1 ionic picture of Goodenough used by Biermann.",
+  "Field-vs-heat: proven non-thermal in nanowires (Kalcheim 2020) but considered hard to separate in general (del Valle 2018) and unresolved for filamentary nanogaps (Hoffmann 2022).",
+  "Our E_a from two points only, sensor beside chip; E_g = 2 E_a assumes intrinsic conduction.",
+  "Stefanovich 2000 (original Mott-criterion paper for VO2) PDF not accessible; the criterion is cited through Pergament et al. 2016. Tokura 2017 Nat. Phys. not opened, omitted. Liu 2012 THz field values not read (closed access)."
+ ]
+}

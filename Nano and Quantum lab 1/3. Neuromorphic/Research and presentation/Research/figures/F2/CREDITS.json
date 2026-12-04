@@ -1,0 +1,34 @@
+[
+ {
+  "file": "mouny_fig1.png",
+  "source_key": "mouny2023memristor",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1109/ted.2023.3244133",
+  "caption": "Wiring bottleneck and memristor-based cryogenic dc source for quantum dots"
+ },
+ {
+  "file": "battistel_fig2.png",
+  "source_key": "battistel2023real",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1088/2399-1984/aceba6",
+  "caption": "Decoding time per QEC cycle of published decoders versus the 1 us transmon budget"
+ },
+ {
+  "file": "toomey2019_fig1.png",
+  "source_key": "toomey2019design",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.3389/fnins.2019.00933",
+  "caption": "Relaxation oscillations in a shunted superconducting nanowire"
+ },
+ {
+  "file": "energy_per_spike.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work from cited values",
+  "url": "",
+  "caption": "Energy per spike or event on a log scale"
+ }
+]

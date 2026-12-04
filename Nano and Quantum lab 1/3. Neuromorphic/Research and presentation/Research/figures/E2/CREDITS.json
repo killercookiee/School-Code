@@ -1,0 +1,42 @@
+[
+ {
+  "file": "torok2026_fig7.png",
+  "source_key": "torok2026memristor",
+  "figure": "Fig. 7",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1016/j.bspc.2026.110761",
+  "caption": "VO2 nanogap oscillator driven by piezo-MEMS cantilever: spike rate encodes vibration amplitude"
+ },
+ {
+  "file": "torok2026_fig8.png",
+  "source_key": "torok2026memristor",
+  "figure": "Fig. 8",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1016/j.bspc.2026.110761",
+  "caption": "Same VO2 oscillator at 26 and 37 C: 467 vs 481 Hz"
+ },
+ {
+  "file": "yuan2022_fig4.png",
+  "source_key": "yuan2022calibratable",
+  "figure": "Fig. 4a-i",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-022-31747-w",
+  "caption": "Epitaxial VO2 sensory neurons for pressure, light and temperature"
+ },
+ {
+  "file": "zhang2020_fig1.png",
+  "source_key": "zhang2020artificial",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-019-13827-6",
+  "caption": "Biological vs artificial NbOx spiking afferent nerve with protective inhibition"
+ },
+ {
+  "file": "E2_osc_tempco.png",
+  "source_key": "posa2023interplay",
+  "figure": "own model plot",
+  "licence": "own plot (model with lab numbers of R5C5)",
+  "url": "Research/analysis/E2/E2_osc_tempco.py",
+  "caption": "Model frequency of an R5C5 relaxation oscillator versus ambient temperature"
+ }
+]

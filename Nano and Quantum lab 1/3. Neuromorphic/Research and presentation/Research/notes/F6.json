@@ -1,0 +1,343 @@
+{
+ "id": "F6",
+ "title": "From the parametron to Kerr parametric oscillators: the quantum descendants of oscillator computing",
+ "summary": "Von Neumann's 1954 patent (US 2,815,488, granted 1957) and Goto's parametron (invented 1954) store a bit in the phase 0 or pi of a nonlinear resonator pumped at 2f, with majority logic; parametron computers such as the PC-1 (4200 parametrons, 1958) ran at 10-30 kHz and lost to transistors by the mid-1960s. The same two-phase trick returns in oscillator Ising machines, where second-harmonic (sub-harmonic) injection locking binarizes the phase of self-sustained oscillators, including the 9-oscillator VO2 machine of Maher et al. 2024, and in optical coherent Ising machines built from degenerate OPOs (up to 2000 spins). In the quantum limit the parametron becomes the Kerr parametric oscillator, whose two phase states |+alpha>, |-alpha> are degenerate and whose superpositions are cat qubits (Grimm 2020: 6 GHz, K/2pi = 6.7 MHz, n = 2.6 photons). Cat qubits have extremely stable classical phase bits (well-switching > 10 s, Reglade 2024) but short superposition lifetimes (~0.5-3 us) and are now used in error-correcting codes (AWS 2025, d=5, 1.65% logical error per cycle). A VO2 relaxation oscillator shares the phase-bit architecture but is hot and strongly dissipative (~1e12 kBT per cycle) with no quantum coherence.",
+ "key_numbers": [
+  {
+   "quantity": "von Neumann patent filing / grant",
+   "value": "filed 28 Apr 1954, granted 3 Dec 1957, US 2,815,488",
+   "source_key": "vonneumann1957nonlinear",
+   "where_in_source": "patent front page (Google Patents)"
+  },
+  {
+   "quantity": "PC-1 parametron count and first run",
+   "value": "4200 parametrons, first computation 26 Mar 1958",
+   "source_key": "ethw2024parametron",
+   "where_in_source": "milestone citation and history text"
+  },
+  {
+   "quantity": "parametron computer clock",
+   "value": "at most 10-30 kHz (transistor machines ~1 MHz)",
+   "source_key": "ethw2024parametron",
+   "where_in_source": "Goto quote on milestone page"
+  },
+  {
+   "quantity": "VO2 Ising machine size and settling",
+   "value": "up to 9 VO2 oscillators, stable within 25 oscillation cycles",
+   "source_key": "maher2024cmos",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "CIM size",
+   "value": "100 spins/10,000 connections (McMahon); 2000 spins all-to-all (Inagaki)",
+   "source_key": "mcmahon2016fully; inagaki2016coherent",
+   "where_in_source": "abstracts"
+  },
+  {
+   "quantity": "simulated bifurcation speed",
+   "value": "2000-node Max-cut in 0.5 ms on one FPGA, ~10x faster than CIM (authors' claim)",
+   "source_key": "goto2019combinatorial",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Kerr-cat parameters",
+   "value": "6 GHz, K/2pi = 6.7 MHz, n ~ 2.6, well lifetime 105 us, superposition ~2.6 us, X(pi/2) gate 24 ns",
+   "source_key": "grimm2020stabilization",
+   "where_in_source": "pp. 2-5, Fig. 4"
+  },
+  {
+   "quantity": "squeezed Kerr oscillator",
+   "value": "K/2pi = 320 kHz, T_X = 485 us, QND readout > 99%",
+   "source_key": "frattini2024observation",
+   "where_in_source": "arXiv v1 abstract and Fig. 3"
+  },
+  {
+   "quantity": "KPO in Iyama",
+   "value": "K/2pi = 3.1 MHz, cat size alpha_c 1.0-1.7",
+   "source_key": "iyama2024observation",
+   "where_in_source": "text and Fig. 2c"
+  },
+  {
+   "quantity": "dissipative cat qubit",
+   "value": "bit-flip > 10 s, phase-flip > 490 ns, 10 mK",
+   "source_key": "reglade2024quantum",
+   "where_in_source": "abstract, methods"
+  },
+  {
+   "quantity": "concatenated cat code",
+   "value": "d=5: 1.65(3)% logical error per cycle; d=3: 1.75(2)%",
+   "source_key": "putterman2025hardware",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2 oscillator energy per cycle (own)",
+   "value": ">= 3.8 nJ capacitor energy = ~9e11 kBT at 300 K (1 nF, Vset 2.79 V, Vreset 0.29 V); ~6 nJ dissipated in the device, ~14-15 nJ drawn from the supply per period; predicted f ~58 kHz (45-70 kHz)",
+   "source_key": "own",
+   "where_in_source": "ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "vonneumann1957nonlinear",
+   "doi": "",
+   "title": "Non-linear capacitance or inductance switching, amplifying, and memory organs",
+   "year": 1957,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "The patent behind the lab manual's ref. 7: subharmonic phase bit and majority organ."
+  },
+  {
+   "key": "wigington1959new",
+   "doi": "10.1109/JRPROC.1959.287311",
+   "title": "A New Concept in Computing",
+   "year": 1959,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Explains von Neumann's phase-bit scheme; abstract only."
+  },
+  {
+   "key": "goto1959parametron",
+   "doi": "10.1109/JRPROC.1959.287195",
+   "title": "The Parametron, a Digital Computing Element Which Utilizes Parametric Oscillation",
+   "year": 1959,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "Goto's parametron: half-frequency oscillation, two phases as a bit."
+  },
+  {
+   "key": "ethw2024parametron",
+   "doi": "",
+   "title": "Milestones: Parametron, 1954",
+   "year": 2024,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "PC-1 history, 4200 parametrons, 10-30 kHz clock, why transistors won."
+  },
+  {
+   "key": "wang2019oim",
+   "doi": "arXiv:1903.07163",
+   "title": "OIM: Oscillator-based Ising Machines",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "SHIL with a second-harmonic SYNC binarizes oscillator phases."
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Course ref 5; 9 coupled VO2 oscillators with SHIL."
+  },
+  {
+   "key": "marandi2014network",
+   "doi": "10.1038/nphoton.2014.249",
+   "title": "Network of time-multiplexed optical parametric oscillators as a coherent Ising machine",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Optical parametron network: 4 DOPOs, binary phases."
+  },
+  {
+   "key": "wang2013coherent",
+   "doi": "10.1103/PhysRevA.88.063853",
+   "title": "Coherent Ising machine based on degenerate optical parametric oscillators",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "CIM proposal (title-level citation only)."
+  },
+  {
+   "key": "mcmahon2016fully",
+   "doi": "10.1126/science.aah5178",
+   "title": "A fully programmable 100-spin coherent Ising machine with all-to-all connections",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "100 spins, 10,000 couplings, measurement feedback."
+  },
+  {
+   "key": "inagaki2016coherent",
+   "doi": "10.1126/science.aah4243",
+   "title": "A coherent Ising machine for 2000-node optimization problems",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "2000-spin all-to-all CIM vs simulated annealing."
+  },
+  {
+   "key": "goto2019combinatorial",
+   "doi": "10.1126/sciadv.aav2372",
+   "title": "Combinatorial optimization by simulating adiabatic bifurcations in nonlinear Hamiltonian systems",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Simulated bifurcation: classical algorithm from the KPO proposal."
+  },
+  {
+   "key": "goto2016bifurcation",
+   "doi": "10.1038/srep21686",
+   "title": "Bifurcation-based adiabatic quantum computation with a nonlinear oscillator network",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "KPO quantum computing proposal; bifurcation creates cat state."
+  },
+  {
+   "key": "puri2017engineering",
+   "doi": "10.1038/s41534-017-0019-1",
+   "title": "Engineering the quantum states of light in a Kerr-nonlinear resonator by two-photon driving",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Degenerate |+-alpha> eigenstates, robust to single-photon loss."
+  },
+  {
+   "key": "puri2017quantum",
+   "doi": "10.1038/ncomms15785",
+   "title": "Quantum annealing with all-to-all connected nonlinear oscillators",
+   "year": 2017,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "KPO quantum annealer with four-body couplers (abstract)."
+  },
+  {
+   "key": "wang2019quantum",
+   "doi": "10.1103/PhysRevX.9.021049",
+   "title": "Quantum Dynamics of a Few-Photon Parametric Oscillator",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "A quantum parametron: few photons, 0 or pi, brief superposition."
+  },
+  {
+   "key": "grimm2020stabilization",
+   "doi": "10.1038/s41586-020-2587-z",
+   "title": "Stabilization and operation of a Kerr-cat qubit",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "First Kerr-cat qubit with gates and readout."
+  },
+  {
+   "key": "frattini2024observation",
+   "doi": "10.1103/PhysRevX.14.031040",
+   "title": "Observation of Pairwise Level Degeneracies and the Quantum Regime of the Arrhenius Law in a Double-Well Parametric Oscillator",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Staircase of well-switching lifetime; arXiv v1 read."
+  },
+  {
+   "key": "iyama2024observation",
+   "doi": "10.1038/s41467-023-44496-1",
+   "title": "Observation and manipulation of quantum interference in a superconducting Kerr parametric oscillator",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Wigner tomography of KPO cat states, CC BY figure."
+  },
+  {
+   "key": "yamaji2022spectroscopic",
+   "doi": "10.1103/PhysRevA.105.023519",
+   "title": "Spectroscopic observation of the crossover from a classical Duffing oscillator to a Kerr parametric oscillator",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Classical-to-quantum crossover; injected signal sets 0/pi probability."
+  },
+  {
+   "key": "kano2026change",
+   "doi": "arXiv:2603.29308",
+   "title": "Change in bit-flip times of Kerr parametric oscillators caused by their interactions",
+   "year": 2026,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Preprint: KPO crosstalk cuts bit-flip time 10x."
+  },
+  {
+   "key": "lescanne2020exponential",
+   "doi": "10.1038/s41567-020-0824-x",
+   "title": "Exponential suppression of bit-flips in a qubit encoded in an oscillator",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Two-photon-dissipation cat; exponential bit-flip suppression."
+  },
+  {
+   "key": "reglade2024quantum",
+   "doi": "10.1038/s41586-024-07294-3",
+   "title": "Quantum control of a cat qubit with bit-flip times exceeding ten seconds",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": ">10 s bit flip, >490 ns phase flip."
+  },
+  {
+   "key": "putterman2025hardware",
+   "doi": "10.1038/s41586-025-08642-7",
+   "title": "Hardware-efficient quantum error correction via concatenated bosonic qubits",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "AWS d=5 cat repetition code, 1.65%/cycle."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/F6/goto2016_fig1.png",
+   "caption": "Single KPO: classical pitchfork bifurcation (two phases) and quantum Wigner function of the cat state (Goto 2016, CC BY).",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/F6/iyama2024_fig2.png",
+   "caption": "Measured Wigner tomography of a superconducting KPO: Fock states mapped to cat states (Iyama 2024, CC BY).",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/F6/own_energy_scale.png",
+   "caption": "Energy per oscillation over kBT: VO2 oscillator ~1e12 vs KPO cat ~75 (own).",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Family tree slide: von Neumann patent 1954 / Goto parametron 1954 -> oscillator Ising machines (VO2, Maher 2024) and OPO CIM -> Kerr parametric oscillator cat qubit (Grimm 2020) -> cat-qubit error correction (AWS 2025).",
+  "One slide with Goto 2016 Fig. 1: the pitchfork = the parametron's two phases; the Wigner fringes = what only the quantum version has.",
+  "Energy bar chart: 1e12 kBT per VO2 cycle (capacitor energy) vs 75 kBT per KPO cat state - why ours is classical.",
+  "Answer to 'how does this relate to QC': same architecture (phase bit, Ising mapping), different physics (no coherence)."
+ ],
+ "exam_questions": [
+  {
+   "q": "How does the VO2 oscillator relate to quantum computing?",
+   "a": "Through the phase bit (0 or pi) introduced by von Neumann and Goto; its quantum version is the Kerr parametric oscillator cat qubit; VO2 shares the architecture but has no quantum coherence."
+  },
+  {
+   "q": "Why exactly two phases?",
+   "a": "A pump at 2f is invariant under a time shift that flips the f oscillation by pi: Z2 symmetry, pitchfork bifurcation; self-sustained oscillators need SHIL to get it."
+  },
+  {
+   "q": "Could a cooled VO2 oscillator be a qubit?",
+   "a": "No: switching needs Joule heating to ~340 K and dissipates nJ per cycle; a qubit needs loss << nonlinearity and hf >> kBT."
+  },
+  {
+   "q": "Is Eiichi Goto the same as Hayato Goto?",
+   "a": "No: Eiichi Goto (U. Tokyo) invented the parametron; Hayato Goto (Toshiba) proposed KPO computing and simulated bifurcation."
+  },
+  {
+   "q": "Why did parametrons die out?",
+   "a": "10-30 kHz clocks vs ~1 MHz transistors, ferrite heating and poor miniaturisation; gone by mid-1960s."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Bit-flip vs phase-flip naming is opposite between Yale (Grimm, Frattini) and Alice&Bob/AWS/NEC papers; compare well-switching time and superposition lifetime instead.",
+  "Frattini numbers were read from the 2022 arXiv preprint (titled 'The squeezed Kerr oscillator: spectral kissing...'); the PRX 2024 version is retitled and may have updated numbers.",
+  "The lab manual titles the patent '...memory devices'; the granted title ends '...memory organs'.",
+  "Goto 1959, Wigington 1959, McMahon, Inagaki, Puri NC, Lescanne, Yamaji: only abstracts/records opened; Wigington full text (NSA scan) refused automated download.",
+  "Maher's 13 uW/oscillator and <1 us time to solution are projections from their refs, not measured on the 9-oscillator chip.",
+  "Simulated-bifurcation-vs-CIM and CIM-vs-simulated-annealing speedups are the authors' own benchmarks.",
+  "Parametron and OPO energy per oscillation not found in opened sources; table says n.g.",
+  "Kano 2026 is an arXiv preprint."
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "id": "A1",
+ "title": "Why neuromorphic hardware: the energy and architecture problem",
+ "summary": "Data centres used about 415 TWh (1.5 % of world electricity) in 2024 and the IEA Base Case projects about 945 TWh (just under 3 %) by 2030; the lab manual's '20 % of world energy by 2030' is not in the Koomey et al. 2025 report it cites, which is a US study (data centres up to ~8 % of US electricity in 2030 in EPRI's highest case), and such high shares only appear in Andrae & Edler's 2015 pessimistic scenarios (8-51 % for all communication technology). The architecture problem is data movement: an operand from DRAM costs ~200x the energy of the multiply-accumulate it feeds, and the end of voltage (Dennard) scaling made power the main limit on performance. The brain runs on ~20 W with 86.1 +- 8.1 billion neurons, versus 7.9 MW for a digital simulation of a similar-sized network; GPT-3 has 175 billion (not million) parameters. Neuromorphic hardware has three families: non-volatile memristor crossbars for in-memory matrix-vector products, spiking chips, and oscillator/physical computing; volatile VO2 belongs to the neuron/oscillator side. The group's nanoscale VO2 devices switch with a few fJ in 20 ps, comparable with the brain's estimated 5.6 fJ per spike, while our DC set point dissipated ~0.25 mW.",
+ "key_numbers": [
+  {
+   "quantity": "Data centre electricity, world 2024",
+   "value": "415 TWh, ~1.5 % of world electricity",
+   "source_key": "iea2025energy",
+   "where_in_source": "Executive summary; 'Energy demand from AI' chapter"
+  },
+  {
+   "quantity": "Data centre electricity, world 2030 Base Case",
+   "value": "~945 TWh, just under 3 %",
+   "source_key": "iea2025energy",
+   "where_in_source": "Executive summary; 'Energy demand from AI'"
+  },
+  {
+   "quantity": "Data centre demand 2035 range across cases",
+   "value": "700-1700 TWh",
+   "source_key": "iea2025energy",
+   "where_in_source": "Executive summary"
+  },
+  {
+   "quantity": "Data centres share of US electricity 2030, EPRI highest case",
+   "value": "~8 % (2 % in 2020); 25 % of US load growth 2020-2030",
+   "source_key": "koomey2025electricity",
+   "where_in_source": "p. 12, Fig. 7 text"
+  },
+  {
+   "quantity": "Communication technology share of world electricity 2030",
+   "value": "8-51 % (best-worst); data centres 3-13 %",
+   "source_key": "andrae2015global",
+   "where_in_source": "pp. 133, 137 (Fig. 8 text); abstract"
+  },
+  {
+   "quantity": "World energy spent on data manipulation",
+   "value": "5-15 %",
+   "source_key": "christensen20222022",
+   "where_in_source": "Introduction, article p. 3"
+  },
+  {
+   "quantity": "DRAM operand fetch vs MAC energy",
+   "value": "~200x",
+   "source_key": "sze2017efficient",
+   "where_in_source": "Fig. 22"
+  },
+  {
+   "quantity": "Human brain power",
+   "value": "~20 W",
+   "source_key": "mehonic2022brain",
+   "where_in_source": "arXiv version p. 3, 'Biological inspiration'"
+  },
+  {
+   "quantity": "Digital simulation of brain-sized network",
+   "value": "7.9 MW",
+   "source_key": "mehonic2022brain",
+   "where_in_source": "p. 3 (their ref. 9, IBM)"
+  },
+  {
+   "quantity": "AI training compute doubling time after 2012",
+   "value": "~2 months (24 months before)",
+   "source_key": "mehonic2022brain",
+   "where_in_source": "p. 1-2, Fig. 1a"
+  },
+  {
+   "quantity": "Neurons in adult male human brain",
+   "value": "86.1 +- 8.1 billion",
+   "source_key": "azevedo2009equal",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Brain energy efficiency estimate",
+   "value": "1.8e14 spikes/J = 5.6 fJ/spike; target for artificial neuron < 0.1 pJ/spike",
+   "source_key": "yi2018biological",
+   "where_in_source": "Discussion, p. 9"
+  },
+  {
+   "quantity": "VO2 nanoscale switching",
+   "value": "20 ps, <1.7 V pulses, 15 ps incubation, a few fJ",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "GPT-3 parameters",
+   "value": "175 billion",
+   "source_key": "brown2020language",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Energy of 1000 text-generation inferences (open models, mean)",
+   "value": "0.047 kWh (~170 J per query)",
+   "source_key": "luccioni2023power",
+   "where_in_source": "Results section"
+  },
+  {
+   "quantity": "Data centre electricity 2025 and 2030 (IEA 2026 update)",
+   "value": "485 TWh (2025) -> 950 TWh, ~3 % (2030)",
+   "source_key": "iea2026key",
+   "where_in_source": "Key Questions on Energy and AI, executive summary"
+  },
+  {
+   "quantity": "Estimated energy of one pulsed set event, supervisor device 2p2 (own estimate)",
+   "value": "~(10 V)^2/22 kOhm x 30-40 ns = 0.14-0.18 nJ",
+   "source_key": "LAB_CONTEXT",
+   "where_in_source": "Task 4 supervisor data; arithmetic in ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "iea2025energy",
+   "doi": "",
+   "title": "Energy and AI",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "Authoritative data-centre electricity numbers and 2030/2035 scenarios (web pages read)."
+  },
+  {
+   "key": "koomey2025electricity",
+   "doi": "",
+   "title": "Electricity Demand Growth and Data Centers: A Guide for the Perplexed",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "The manual's cited report; US-only, sceptical of explosive growth, no 20 % claim."
+  },
+  {
+   "key": "andrae2015global",
+   "doi": "10.3390/challe6010117",
+   "title": "On Global Electricity Usage of Communication Technology: Trends to 2030",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Scenario study; 8-51 % for CT in 2030, likely origin of large-share headlines."
+  },
+  {
+   "key": "mehonic2022brain",
+   "doi": "10.1038/s41586-021-04362-w",
+   "title": "Brain-inspired computing needs a master plan",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "20 W brain vs 7.9 MW simulation; compute doubling every 2 months; definitions."
+  },
+  {
+   "key": "christensen20222022",
+   "doi": "10.1088/2634-4386/ac4a83",
+   "title": "2022 roadmap on neuromorphic computing and engineering",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "CC BY roadmap; families of devices; Fig. 1 used."
+  },
+  {
+   "key": "sze2017efficient",
+   "doi": "10.1109/JPROC.2017.2761740",
+   "title": "Efficient Processing of Deep Neural Networks: A Tutorial and Survey",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "DRAM 200x MAC energy figure."
+  },
+  {
+   "key": "sebastian2020memory",
+   "doi": "10.1038/s41565-020-0655-z",
+   "title": "Memory devices and applications for in-memory computing",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Memory wall, Ohm-Kirchhoff MVM, in-memory family."
+  },
+  {
+   "key": "horowitz201411",
+   "doi": "10.1109/ISSCC.2014.6757323",
+   "title": "Computing's energy problem (and what we can do about it)",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "End of voltage scaling makes power the limit (abstract only)."
+  },
+  {
+   "key": "dennard1974design",
+   "doi": "10.1109/JSSC.1974.1050511",
+   "title": "Design of ion-implanted MOSFET's with very small physical dimensions",
+   "year": 1974,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Original scaling rules (abstract)."
+  },
+  {
+   "key": "leiserson2020theres",
+   "doi": "10.1126/science.aam9744",
+   "title": "There's plenty of room at the Top",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Post-Moore gains from software/algorithms/architecture (abstract)."
+  },
+  {
+   "key": "mead1990neuromorphic",
+   "doi": "10.1109/5.58356",
+   "title": "Neuromorphic electronic systems",
+   "year": 1990,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Founding definition (abstract)."
+  },
+  {
+   "key": "schuman2022opportunities",
+   "doi": "10.1038/s43588-021-00184-y",
+   "title": "Opportunities for neuromorphic computing algorithms and applications",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Algorithms/applications are the next bottleneck (abstract)."
+  },
+  {
+   "key": "kudithipudi2025neuromorphic",
+   "doi": "10.1038/s41586-024-08253-8",
+   "title": "Neuromorphic computing at scale",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Scaling neuromorphic systems; ecosystem (abstract)."
+  },
+  {
+   "key": "csaba2020coupled",
+   "doi": "10.1063/1.5120412",
+   "title": "Coupled oscillators for computing: A review and perspective",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Oscillator computing family (abstract)."
+  },
+  {
+   "key": "azevedo2009equal",
+   "doi": "10.1002/cne.21974",
+   "title": "Equal numbers of neuronal and nonneuronal cells ...",
+   "year": 2009,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "86.1 +- 8.1 billion neurons (abstract)."
+  },
+  {
+   "key": "lezmy2021optimising",
+   "doi": "10.1016/j.neuropharm.2021.108727",
+   "title": "Optimising the energetic cost of the glutamatergic synapse",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "Brain 20 % of resting energy; synapses 40 % of signalling ATP."
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 neurons; brain 5.6 fJ/spike estimate."
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Group's fJ, 20 ps switching."
+  },
+  {
+   "key": "brown2020language",
+   "doi": "arXiv:2005.14165",
+   "title": "Language Models are Few-Shot Learners",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "GPT-3 = 175 billion parameters (abstract)."
+  },
+  {
+   "key": "luccioni2023power",
+   "doi": "arXiv:2311.16863",
+   "title": "Power Hungry Processing: Watts Driving the Cost of AI Deployment?",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Measured inference energy per 1000 queries."
+  },
+  {
+   "key": "mohseni2022ising",
+   "doi": "10.1038/s42254-022-00440-8",
+   "title": "Ising machines as hardware solvers of combinatorial optimization problems",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Reviews coupled VO2 oscillator Ising machines alongside quantum annealers; bridge to quantum."
+  },
+  {
+   "key": "iea2026key",
+   "doi": "",
+   "title": "Key Questions on Energy and AI",
+   "year": 2026,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Update: 485 TWh in 2025, 950 TWh (~3 %) in 2030."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/A1/electricity_share_estimates.png",
+   "caption": "Estimates of computing's share of electricity: IEA 1.5 % (2024) and <3 % (2030), US 8 % (EPRI high), Andrae 2015 ranges, vs manual's 20 %.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A1/power_ladder.png",
+   "caption": "Power on a log scale: average neuron 0.23 nW, brain 20 W, our VO2 device at set 0.25 mW, brain-sized digital simulation 7.9 MW.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A1/data_movement_energy.png",
+   "caption": "Own redraw of Sze et al. Fig. 22 numbers: operand from DRAM = 200x the MAC energy, buffer 6x, neighbouring PE 2x, register file 1x.",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A1/roadmap_fig1.png",
+   "caption": "Non-volatile memristive attributes: in-memory logic, analog MVM crossbar, accumulative learning (Christensen roadmap Fig. 1, CC BY).",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Motivation slide: 415 TWh / 1.5 % (2024) -> 945 TWh / <3 % (2030, IEA); brain 20 W vs 7.9 MW digital simulation; DRAM fetch = 200x MAC.",
+  "Von Neumann vs in-memory: Sze Fig. 22 bar next to a crossbar I_j = sum G_ji V_i.",
+  "Three families table with our volatile VO2 marked on the neuron/oscillator side.",
+  "Energy ladder: brain 5.6 fJ/spike, group's VO2 a few fJ (20 ps), our DC set 0.25 mW."
+ ],
+ "exam_questions": [
+  {
+   "q": "Will IT use 20 % of world energy by 2030?",
+   "a": "No serious estimate supports that for data centres: IEA 1.5 % (2024) and just under 3 % (2030) of electricity; US up to ~8 %; 20-51 % only in 2015 pessimistic scenarios for all communication technology."
+  },
+  {
+   "q": "What is the von Neumann bottleneck?",
+   "a": "Separate memory and processor; every weight must be moved; DRAM fetch ~200x energy of the MAC; in-memory computing does the MAC with Ohm and Kirchhoff in place."
+  },
+  {
+   "q": "Why can't transistor scaling solve it?",
+   "a": "Dennard scaling needed falling supply voltage; voltage scaling ended, so power became the limit (Horowitz 2014)."
+  },
+  {
+   "q": "How can a volatile device be useful?",
+   "a": "As a neuron or oscillator (threshold + leak), not as a weight; VO2 neurons show all three excitability classes (Yi 2018)."
+  },
+  {
+   "q": "How does VO2 switching energy compare with the brain?",
+   "a": "Group's nanoscale devices: a few fJ in 20 ps; brain estimate 5.6 fJ per spike; supervisor's pulsed set on our chip ~0.1-0.2 nJ (10 V on 22 kOhm for 30-40 ns), i.e. 1e4 above the brain."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Lab manual: '20 % of world energy by 2030' citing Koomey et al. 2025; that report has no such claim (US-only, max ~8 % of US electricity in 2030). Origin possibly Andrae & Edler 2015 (unverified).",
+  "Lab manual: 'ChatGPT has 175 million parameters' - GPT-3 has 175 billion.",
+  "Lab manual: brain 30 W; sources give ~20 W.",
+  "Mehonic & Kenyon arXiv text: 1e10 neurons; Azevedo 2009 measured 8.6e10.",
+  "Date of the term 'neuromorphic': late 1980s (Mehonic & Kenyon) vs 1990s (Christensen roadmap).",
+  "Horowitz 2014 per-operation pJ table not opened (paywalled), so specific pJ values were not used; Kudithipudi 2025, Schuman 2022, Mead 1990 read at abstract level only.",
+  "Christensen roadmap says 5-15 % of world energy goes to data manipulation - a much broader and higher estimate than IEA's data-centre figure."
+ ]
+}

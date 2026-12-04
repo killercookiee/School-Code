@@ -1,0 +1,163 @@
+{
+ "id": "G3a",
+ "title": "Simulating the oscillator we did not measure: an electro-thermal model of our device",
+ "summary": "A compact electro-thermal model of R5C5 (Arrhenius HRS from the measured R(T), one thermal node, a constant-voltage filament for the LRS) was calibrated on the Task 2 DC loop. Reproducing V_set = 2.79 V needs Rth = 83 K/mW (78-91), not the 143 K/mW of (T_IMT - T0)/P_set; the uniform model heats quasi-statically to T_IMT (no early runaway), where it has only 16 kOhm against the measured 29-31 kOhm, so it matches V_set only with twice the measured set current: neither Rth value is a measured property (83 and 184 K/mW are model fit parameters, 143 K/mW is what a purely thermal set would need; the measured mean heating of the current path is 60 +- 6 K/mW, G2a) and the mismatch points to non-uniform heating or a field effect. A stable LRS and a reset at 0.67 mA need a second thermal resistance of 184 K/mW (fixed by the measured reset power); the ratio to the tuned HRS value does not establish a geometry. The predicted Task 5 oscillator (10 kOhm, 1 nF, 4 V) runs at about 53 kHz in this model (tau_th 0.1 us, like device 2p2; 45-60 kHz for V_set +-0.09 V) or 27 kHz (10 us), below the report's 89 kHz charging-time estimate because of the HRS leakage, the cable capacitance and the reset time; the value to quote is the consolidated one (S1, C1): about 55-60 kHz (58 kHz), 45-70 kHz over the measured V_set drift, a model prediction, nothing measured; the report is high by about 1.5-1.7; 27 kHz (slow thermal reset) and no oscillation below 4.5 V (purely thermal set) are scenarios outside that range that one DC loop cannot exclude; the window starts near 3.6-3.75 V for a voltage-threshold set and at 4.5 V for a purely thermal set (tuned model). f scales as 1/C from 1 nF to 1 uF, saturates near 0.6/tau_th at small C, and the device dissipates about 6 nJ per period at 1 nF, two thirds of it the capacitor energy.",
+ "key_numbers": [
+  {
+   "quantity": "Rth (HRS) reproducing V_set = 2.79 V",
+   "value": "83 K/mW (78-91 for V_set +-0.09 V); a fit parameter: the model then draws 0.17 mA (0.46 mW) at the set vs measured 0.09 mA (0.26 mW)",
+   "source_key": "own:run_dc.py",
+   "where_in_source": "results/dc.json Rth_cal"
+  },
+  {
+   "quantity": "Rth from (T_IMT - T0)/P_set and the V_set it gives",
+   "value": "143 K/mW -> V_set 2.1 V in the model",
+   "source_key": "own:run_dc.py",
+   "where_in_source": "final_B_brief"
+  },
+  {
+   "quantity": "Rth of the switched volume in the LRS (from P_reset = 0.194 mW)",
+   "value": "184 K/mW",
+   "source_key": "own:run_dc.py",
+   "where_in_source": "Rth_on"
+  },
+  {
+   "quantity": "Insulating activation energy of R5C5 (heating branch, 25-55 C)",
+   "value": "0.26 +- 0.03 eV (stat. 0.001; sub-ranges 0.244 and 0.298); a = 0.034 /K at 22 C",
+   "source_key": "own:vo2model.fit_rt",
+   "where_in_source": "rt_fit"
+  },
+  {
+   "quantity": "Predicted f at RS 10 kOhm, C 1 nF (+100 pF), V0 4 V",
+   "value": "53 kHz in this model (tau_th 0.1 us; 45-60 kHz for V_set 2.70-2.88 V), 27 kHz (10 us; +-8 %); analytic charging-only 81 kHz (89 kHz without Cp); consolidated value to quote: about 55-60 kHz (58 kHz), 45-70 kHz over the V_set drift (model, not measured; S1)",
+   "source_key": "own:run_osc.py",
+   "where_in_source": "results/osc.json"
+  },
+  {
+   "quantity": "Oscillation window at 10 kOhm",
+   "value": "3.75-7.0 V on a 0.25 V grid (formula 3.6 V; voltage-threshold set), 4.5-7.0 V (thermal set, tuned Rth); report 3.7-7.0 V",
+   "source_key": "own:run_map.py",
+   "where_in_source": "results/map.json"
+  },
+  {
+   "quantity": "Energy dissipated in the device per period",
+   "value": "6.4 nJ dissipated in the device at 1 nF (drawn from the source 15.6 nJ; capacitor energy 4.2 nJ with the cable, C (V_set^2 - V_reset^2)/2 = 3.85 nJ for C alone); 0.6 nJ cable only; 5.8 uJ at 1 uF",
+   "source_key": "own:run_osc.py",
+   "where_in_source": "f_vs_C"
+  },
+  {
+   "quantity": "Temperature sensitivity (thermal set only, V0 6 V)",
+   "value": "+1.9 %/K between 14 and 26 C, no oscillation above ~28 C",
+   "source_key": "own:run_osc.py",
+   "where_in_source": "sensor"
+  },
+  {
+   "quantity": "R5C5 pulse: transmitted ratio pulse/pre-pulse vs entered",
+   "value": "10.9 +- 0.6 (plateau 0.17-0.45 us) vs 11.25 -> R fell < ~10 % against the 9-point pre-pulse, tau_th >~ 15 us; superseded (G2b, S1): the pre-pulse sits on an edge overshoot, R was 12-20 % lower during the pulse (no switch), 9.0 V and 1.5-1.6 mW were below the pulsed threshold of 2p2 (2.3-2.9 mW no set, 3.8-4.5 mW set); DC heat path of R5C5 slower than about 5-12 us (inference, not measured)",
+   "source_key": "own:task4 data",
+   "where_in_source": "task4_vo2_r5c5_pulse.txt (checker recomputation)"
+  },
+  {
+   "quantity": "Posa nanogap: V_set, I_set, Tc, hysteresis",
+   "value": "1.71 V, ~40 uA, 66.22 C, 7.2 C",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Results, Fig. 1-2"
+  },
+  {
+   "quantity": "Schmid nanogap: set energy, return to HRS",
+   "value": "~5 fJ, within 600 ps",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Figs. 3 and 5"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "same group/devices: purely thermal model fails, Rth fitted to V_set, field term needed"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "15 ps set, ~5 fJ, HRS restored within 600 ps: sets the thermal speed scale"
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "same RS-C relaxation oscillator used in coupled oscillator networks"
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "energy per spike scales with capacitance; fJ needs um2-scale neurons"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/G3a/G3a_dc_loop.pdf",
+   "caption": "Calibration: R(T) fit, measured vs simulated DC loop, HRS resistance before the set",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3a/G3a_waveforms.pdf",
+   "caption": "Predicted oscillator waveforms at 10 kOhm, 1 nF, 4 V for fast and slow thermal time",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3a/G3a_freq_map.pdf",
+   "caption": "Oscillation window in (V0, RS) vs report's load-line limits; f vs V0",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G3a/G3a_freq_vs_C.pdf",
+   "caption": "f vs C with analytic line and thermal saturation; f vs stage temperature",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'What Task 5 would have done': waveform panel a + the corrected period T = R_th C ln((V_th - V_h)/(V_th - V_set)) = 19 us -> ~50 kHz in this model; quote the consolidated 55-60 kHz (45-70 kHz over the V_set drift), model, not measured",
+  "Backup slide: why Rth from (T_IMT - T0)/P_set fails (runaway at 1/a = 29 K) and why the LRS needs a larger Rth (filament)",
+  "Backup slide: f vs C showing 1/C scaling and the thermal speed limit"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why is the oscillation frequency lower than RS C ln((V0-Vreset)/(V0-Vset))?",
+   "a": "HRS leakage (34 kOhm in parallel) lowers the Thevenin voltage and resistance seen by C; the LRS lasts until the switched volume cools; cable capacitance adds to C."
+  },
+  {
+   "q": "What limits the maximum oscillation frequency?",
+   "a": "The thermal relaxation time of the switched volume and the parasitic capacitance; f_max ~ 0.6/tau_th in the model."
+  },
+  {
+   "q": "Is the set thermal?",
+   "a": "The calibrated thermal model reproduces V_set, V_reset and the pinned LRS, but only with twice the measured set current: a uniform device at T_IMT has 16 kOhm, the measured device 29-31 kOhm just before the set (non-uniform heating and/or a field effect, Posa 2023)."
+  },
+  {
+   "q": "How would you decide between a voltage threshold and a thermal runaway?",
+   "a": "Measure V_set with several series resistors: a thermal set depends on the load; then the oscillator window at 10 kOhm starts at 3.7 V or 4.5 V."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "The report's 'order 100 kHz' (89 kHz charging time) for 10 kOhm/1 nF/4 V is too high by a factor 1.7-3.3 (model 27-53 kHz); against the consolidated 55-60 kHz (58 kHz; 45-70 kHz over the V_set drift; model, not measured; S1) it is high by about 1.5-1.7.",
+  "Rth = (T_IMT - T0)/P_set = 143 K/mW puts the uniform model's set at 2.1 V; 83 K/mW reproduces V_set but doubles the set current. The model sets at T_IMT (no runaway: fold factor 0.79 < 1), so the earlier 'runaway 29 K above the stage' statement was wrong and was removed by the checker.",
+  "A uniform single-node model cannot give both the measured set voltage and set current (16 vs 29-31 kOhm at the set); non-uniform heating or a field effect is indicated. Loop 1 shows two discrete HRS jumps.",
+  "Superseded (G2b, S1): R5C5's resistance during the 9.0 V, 1.5-1.6 mW, 333 ns pulse was not unchanged but 12-20 % lower than in longer low-voltage readings (the report's 9-point pre-pulse sits on an edge overshoot); it did not switch because the pulse was below the pulsed threshold of device 2p2 (no set at 2.3-2.9 mW, set at 3.8-4.5 mW), so 'the pulse did not reach the active region' is no longer needed (not excluded). The DC heat path of R5C5 is slower than about 5-12 us (inference); its thermal time was not measured, the 0.12 us belongs to 2p2.",
+  "Whether 4 V at 10 kOhm oscillates depends on the set rule (voltage threshold: yes; thermal runaway: no, needs >= 4.5 V in the tuned model); 4 V is only ~0.4 V above the lower window edge, so f is sensitive to V_set."
+ ]
+}

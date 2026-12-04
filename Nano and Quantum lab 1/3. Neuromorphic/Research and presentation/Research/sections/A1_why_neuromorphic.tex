@@ -1,0 +1,212 @@
+% A1 : Why neuromorphic hardware: the energy and architecture problem
+\chapter{Why neuromorphic hardware: the energy and architecture problem}\label{ch:A1}
+
+\begin{takeaways}
+\begin{itemize}
+\item Data centres used about \SI{415}{\tera\watt\hour} in 2024, around \SI{1.5}{\percent} of world electricity; the IEA Base Case has them at about \SI{945}{\tera\watt\hour}, just under \SI{3}{\percent}, in 2030 \cite{iea2025energy}. This, not ``\SI{20}{\percent} of world energy'', is the defensible headline number.
+\item The report the lab manual cites for ``\SI{20}{\percent} by 2030'' (Koomey, Schmidt and Das 2025) does \emph{not} make that claim: it is a US study that finds no explosive national growth so far and puts data centres at about \SI{8}{\percent} of US electricity in 2030 even in EPRI's highest projection \cite{koomey2025electricity}. Large shares (8--\SI{51}{\percent} for all communication technology in 2030) come from the 2015 scenario study of Andrae and Edler \cite{andrae2015global}.
+\item The cost is in moving data, not in arithmetic: fetching an operand from off-chip DRAM costs about $200\times$ the energy of the multiply--accumulate it feeds \cite{sze2017efficient}, and the end of voltage (Dennard) scaling made power the main limit on computing performance \cite{horowitz201411}.
+\item The brain runs on about \SI{20}{\watt} with $86.1\pm8.1$ billion neurons \cite{mehonic2022brain,azevedo2009equal}; a digital simulation of a network of similar size was quoted at \SI{7.9}{\mega\watt}, a factor of about $4\times10^{5}$ ($7.9\,\mathrm{MW}/20\,\mathrm{W}$) \cite{mehonic2022brain}. The manual's ``\SI{30}{\watt}'' is too high.
+\item GPT-3 has 175 \emph{billion} parameters \cite{brown2020language}, not 175 million as the manual writes; a single text-generation query (only 10 new tokens in that benchmark) costs of the order of \SI{0.05}{\watt\hour} (\SI{170}{\joule}) in measured open models \cite{luccioni2023power}.
+\item Neuromorphic hardware falls into three families: in-memory computing with non-volatile memristor crossbars (Ohm and Kirchhoff do the matrix--vector product) \cite{sebastian2020memory,christensen20222022}, spiking neuromorphic chips \cite{schuman2022opportunities,kudithipudi2025neuromorphic}, and oscillator/physical computing \cite{csaba2020coupled}. Our volatile \VO\ devices belong to the neuron and oscillator side, not to the synapse (weight-storage) side \cite{yi2018biological}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A neural-network layer is, at its core, a matrix--vector product $y_j=f\big(\sum_i W_{ji}x_i + b_j\big)$. For a layer with $N$ inputs and $M$ outputs a digital processor does $NM$ multiply--accumulate (MAC) operations and has to bring all $NM$ weights $W_{ji}$ from memory to the arithmetic unit. In the von Neumann architecture memory and processor are separate blocks, so every weight travels across a bus. The energy per inference is then roughly
+\begin{equation}
+E \approx N M \left(E_{\mathrm{MAC}} + E_{\mathrm{fetch}}\right), \qquad E_{\mathrm{fetch}}\gg E_{\mathrm{MAC}}\ \text{when the weights sit in off-chip DRAM.}
+\end{equation}
+Sze et al.\ give normalised numbers for a typical accelerator: one MAC $=1\times$, an operand from a small register file $1\times$, from a neighbouring processing element $2\times$, from an on-chip buffer $6\times$ and from DRAM $200\times$ \cite{sze2017efficient} (Fig.~\ref{A1:fig:sze}). This ``memory wall'' is the architecture problem \cite{sebastian2020memory}.
+
+The second part is the end of easy scaling. Dennard's 1974 constant-field rules shrink all dimensions and voltages of a MOSFET by the same factor $\kappa$ \cite{dennard1974design}; \unverified{with voltages scaled too, the power density stays constant while the speed rises}. Once the supply voltage could no longer be lowered (\unverified{the sub-threshold swing is fixed by the thermal voltage $\kB T/e$}), power, not the number of transistors, became the main limit on performance \cite{horowitz201411}. Performance gains must now come from architecture, algorithms and software rather than from smaller transistors alone \cite{leiserson2020theres}.
+
+Biology does it differently: synapses store the weight \emph{and} do the multiplication in the same place, the network is massively parallel, the signals are sparse spikes, and the whole organ runs on about \SI{20}{\watt} \cite{mehonic2022brain}. Carver Mead's 1990 paper argued that analog circuits which use ``elementary physical phenomena as computational primitives'' and represent information by relative values of analog signals can be many orders of magnitude more efficient than digital ones for ill-conditioned problems, and use far less power \cite{mead1990neuromorphic}. The memristor crossbar is the device version of this idea: with conductances $G_{ji}$ as weights and voltages $V_i$ as inputs, Ohm's law gives the products and Kirchhoff's current law sums them in one step \cite{sebastian2020memory},
+\begin{equation}
+I_j=\sum_i G_{ji}V_i .
+\end{equation}
+A volatile threshold switch such as our \VO\ nanogap device does a different job: its sudden resistance drop at \Vset\ and return at \Vreset\ is a built-in non-linearity with a threshold, the ingredient of a neuron or relaxation oscillator \cite{yi2018biological}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/A1/data_movement_energy}
+\caption{Where the energy goes in a digital neural-network accelerator. The bar length is the energy to bring one operand to the arithmetic unit, normalised to the multiply--accumulate (MAC) itself: an off-chip DRAM access costs about $200\times$ the operation. Computing where the data are stored removes the last bar. Numbers from Sze et al., Fig.~22 \cite{sze2017efficient}.\owncredit{redrawn from the cited numbers}}
+\label{A1:fig:sze}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{How much electricity do computing and AI really use?}
+
+\source{iea2025energy}{IEA 2025, Energy and AI (report)}
+The International Energy Agency combined server shipment data with models of utilisation and cooling. Findings: data centres used ``around \SI{1.5}{\percent} of the world's electricity consumption in 2024, or \SI{415}{\tera\watt\hour}''; consumption ``is set to more than double to around \SI{945}{\tera\watt\hour} by 2030'', ``just under \SI{3}{\percent} of total global electricity consumption in 2030''. Accelerated (mostly AI) servers grow by about \SI{30}{\percent} per year in the Base Case and give almost half of the net increase. Across the scenarios the 2035 demand spans \SIrange{700}{1700}{\tera\watt\hour}. Data centres account for around one tenth of global electricity demand growth to 2030, but nearly half of US growth. The 2026 update (``Key questions on energy and AI'') revises the numbers to \SI{485}{\tera\watt\hour} in 2025 and \SI{950}{\tera\watt\hour}, around \SI{3}{\percent}, in 2030 \cite{iea2026key}. Trust: the most authoritative public estimate; it is a projection with explicit scenarios, read from the executive summary and the ``Energy demand from AI'' chapter on the IEA web site.
+
+\source{koomey2025electricity}{Koomey, Schmidt, Das 2025, Bipartisan Policy Center report}
+This is the report the lab manual cites. It is a US study (funded by NVIDIA, as its acknowledgements state). It finds ``no strong evidence'' of explosive growth in national US electricity demand in recent data, but strong regional growth (Virginia, Georgia; Dominion Energy expects \SI{50}{\percent} higher peak load by 2033). Even with EPRI's highest projection, data centres would be about \SI{8}{\percent} of US electricity in 2030, up from about \SI{2}{\percent} in 2020, and only \SI{25}{\percent} of the expected US load growth 2020--2030; world-wide the share around 2020 was about \SI{1}{\percent}. The authors stress deep uncertainty and that efficiency gains (they mention DeepSeek) can cut future demand. Trust: careful, data-driven, but limited to the USA. It contains no ``\SI{20}{\percent} of world energy'' claim (checked by full-text search).
+
+\source{andrae2015global}{Andrae and Edler 2015, Challenges}
+Scenario model (best, expected, worst) of the electricity of consumer devices, networks and data centres from 2010 to 2030, by two authors at Huawei Sweden. The share of all communication technology (CT) in world electricity is 8--\SI{14}{\percent} in 2010, 6--\SI{21}{\percent} in 2020 and 8--\SI{51}{\percent} in 2030 depending on the scenario; data centres alone \unverified{3--\SI{13}{\percent} in 2030 (only the upper end, about a quarter of the \SI{51}{\percent}, could be reconstructed from the text)}. The worst case (\SI{51}{\percent}) assumes that the efficiency of networks and data centres stops improving. Trust: widely cited and the likely root of ``\SI{20}{\percent} by 2030'' headlines, but it is a scenario study of all communication technology (devices, networks, data centres), not a measurement, and its authors call the worst case for data centres ``exorbitant'' and expect economics to prevent it; that the manual's figure comes from this study is \unverified{our guess}.
+
+\source{christensen20222022}{Christensen et al.\ 2022, roadmap, Neuromorph.\ Comput.\ Eng.}
+The introduction states that ``about 5\%--15\% of the world's energy is spent in some form of data manipulation, such as transmission or processing'' (p.\,3 of the article). This is a broad, older estimate (it counts all ICT, energy not electricity) and shows how much the numbers in the literature differ with the definition.
+
+\source{luccioni2023power}{Luccioni, Jernite, Strubell 2024, ACM FAccT (arXiv)}
+Measured energy of 1000 inferences for many open models on one GPU. Text classification needs about \SI{0.002}{\kilo\watt\hour} per 1000 inferences, text generation on average \SI{0.047}{\kilo\watt\hour}, image generation on average \SI{2.9}{\kilo\watt\hour}. So one generated text output costs about $\SI{0.047}{\watt\hour}=\SI{170}{\joule}$, and general-purpose generative models are orders of magnitude more expensive than task-specific ones. Caution: the text-generation task produced only 10 new tokens per input, so a long chat answer costs much more than \SI{170}{\joule}. Trust: real measurements, but on small open models; commercial chat models are larger and not measured here.
+
+\subsection{Why digital hardware is the bottleneck}
+
+\source{horowitz201411}{Horowitz 2014, ISSCC keynote}
+Abstract (the full paper is not open): ``the drive for performance and the end of voltage scaling have made power, and not the number of transistors, the principal factor limiting further improvements in computing performance''; the remedy is specialised compute engines. We could not open the full paper, so no individual picojoule values from it are quoted here; Sebastian et al.\ cite it for the statement that at \SI{45}{\nano\meter} a multiplication costs orders of magnitude less than fetching its operands from memory \cite{sebastian2020memory}. Sze et al.\ quote from it that an 8-bit fixed-point add uses $30\times$ less energy than a 32-bit floating-point add \cite{sze2017efficient}.
+
+\source{sze2017efficient}{Sze et al.\ 2017, Proc.\ IEEE (arXiv)}
+Tutorial on deep-neural-network accelerators. Key numbers: the DRAM-to-MAC energy ratio of about $200\times$ (Fig.~\ref{A1:fig:sze}); data reuse in local memory can cut the DRAM accesses of AlexNet from 3000\,M to 61\,M. Trust: standard, much-cited tutorial.
+
+\source{sebastian2020memory}{Sebastian et al.\ 2020, Nat.\ Nanotechnol.\ (open manuscript)}
+Review of in-memory computing from IBM Zurich. It defines the memory wall and notes that ``even at the relatively old \SI{45}{\nano\meter} CMOS node, the cost of multiplying two numbers is orders of magnitude lower than that of accessing them from memory''. Analog matrix--vector multiplication with non-volatile conductances uses Ohm's and Kirchhoff's laws; the main weaknesses are limited precision, drift and noise. Trust: high; reference review for the in-memory family.
+
+\source{dennard1974design}{Dennard et al.\ 1974, IEEE J.\ Solid-State Circuits}
+The original scaling relations for MOSFETs down to \SI{1}{\micro\meter} (channels as short as \SI{0.5}{\micro\meter} made). It is the basis of ``Dennard scaling''; the paper itself of course does not discuss its end (abstract read).
+
+\source{leiserson2020theres}{Leiserson et al.\ 2020, Science}
+As miniaturisation approaches its limits, performance gains ``will need to come from software, algorithms, and hardware'' (the ``Top'' of the stack), and will be ``opportunistic, uneven, and sporadic''. Abstract read only (the open copy was rate-limited). It supports the argument for specialised hardware.
+
+\subsection{The brain as the benchmark}
+
+\source{mehonic2022brain}{Mehonic and Kenyon 2022, Nature (arXiv version)}
+Perspective calling for a coordinated programme like the one for quantum technologies. Numbers: data centres used about \SI{200}{\tera\watt\hour} per year; compute demand for AI training doubled every 24 months until 2012 and since then about every two months; NVIDIA GPU performance grew by a factor of 317 since 2012. The brain ``expend[s] approximately \SI{20}{\watt}'', while a digital simulation of a network of about the same size consumed \SI{7.9}{\mega\watt} (an IBM study, their ref.\,9). Box 1 separates three communities: neuromorphic engineering (emulate neurons with device physics), neuromorphic computing (brain-inspired data processing), and neuromorphic devices (memristors and other new elements). Trust: high; note that the arXiv text says $10^{10}$ neurons and $10^{14}$ synapses, while the measured neuron number is $8.6\times10^{10}$ \cite{azevedo2009equal}.
+
+\source{azevedo2009equal}{Azevedo et al.\ 2009, J.\ Comp.\ Neurol.}
+Isotropic fractionator counts in adult male brains: $86.1\pm8.1$ billion neurons and $84.6\pm9.8$ billion non-neuronal cells; only \SI{19}{\percent} of the neurons are in the cerebral cortex. This replaces the folklore ``100 billion neurons, ten times more glia''. Abstract read.
+
+\source{lezmy2021optimising}{Lezmy, Harris, Attwell 2021, Neuropharmacology (UCL repository)}
+The brain is \SI{2}{\percent} of the body mass but uses about \SI{20}{\percent} of its resting energy; in the classic grey-matter budget synaptic processes take \SI{40}{\percent} of the ATP spent on signalling, and the release probability of a vesicle per action potential is often only about 0.25. This explains why a ``joules per synaptic event'' figure is model dependent.
+
+\source{yi2018biological}{Yi et al.\ 2018, Nat.\ Commun.}
+\VO\ active memristor neurons (HRL Laboratories) reproduce the three classes of excitability and most known neuronal dynamics, and are intrinsically stochastic. In the discussion they set the target for a ``biologically competitive'' artificial neuron: more than $10^{13}$ spikes per joule (below \SI{0.1}{\pico\joule} per spike), and they quote an estimated human-brain efficiency of $1.8\times10^{14}$ spikes per joule (\SI{5.6}{\femto\joule} per spike); SPICE simulations say \VO\ neurons smaller than about \SI{3}{\micro\meter\squared} could beat it. Trust: the device data are measured, the scaling claim is simulated.
+
+\subsection{What ``neuromorphic'' means today}
+
+\source{mead1990neuromorphic}{Mead 1990, Proc.\ IEEE}
+The founding paper (abstract read; not open). Biological solutions are ``many orders of magnitude more effective than those using digital methods'' for ill-conditioned problems, because they use elementary physical phenomena as computational primitives and relative analog values instead of absolute digital ones; adaptation compensates device mismatch and leads to learning systems that use far less power. Sources disagree on the date of the term: Mehonic and Kenyon say the late 1980s \cite{mehonic2022brain}, the roadmap ``the 1990s'' \cite{christensen20222022}.
+
+\source{christensen20222022}{Christensen et al.\ 2022, roadmap (CC BY)}
+113-page roadmap by many groups covering materials (phase change, ferroelectric, valence-change and electrochemical memristors, 2D materials, spintronics, photonics), circuits, algorithms and applications. Its Fig.~1 (reproduced as Fig.~\ref{A1:fig:roadmap}) shows how non-volatile devices give in-memory logic, analog matrix--vector multiplication and accumulative (learning) updates. It notes that spiking networks need volatile devices with ``a large distribution of time scales, ranging from micro-seconds to hours and days'' and cites Mott activation neurons.
+
+\source{schuman2022opportunities}{Schuman et al.\ 2022, Nat.\ Comput.\ Sci.}
+Review of algorithms and applications for neuromorphic computers (abstract read): much of the field has focused on hardware, and the authors argue that algorithm and application development is now the limiting step. The full text (not opened) describes the characteristics that make neuromorphic computers attractive; we do not quote them here.
+
+\source{kudithipudi2025neuromorphic}{Kudithipudi et al.\ 2025, Nature}
+Review by 23 authors from an NSF workshop (abstract read; not open). Neuromorphic computing is ``a brain-inspired approach to hardware and algorithm design''; the paper describes how to build \emph{scalable} neuromorphic architectures, which applications benefit from scale, the main challenges, and the software and community ecosystem needed. It marks the field's move from single chips to large systems.
+
+\source{csaba2020coupled}{Csaba and Porod 2020, Appl.\ Phys.\ Rev.}
+Review of computing with coupled oscillators (abstract read): an old idea revived in the search for beyond-Moore devices, motivated by the oscillatory signals of neural systems; it focuses on the physics of nanoscale oscillators. This is the family where \VO\ relaxation oscillators sit.
+
+\source{mohseni2022ising}{Mohseni, McMahon, Byrnes 2022, Nat.\ Rev.\ Phys.\ (arXiv)}
+Review of Ising machines: classical thermal annealers (spintronics, optics, memristors, digital), dynamical-systems solvers (optics, electronics, among them coupled \VO\ electrical oscillators) and superconducting quantum annealers, compared by success probability and time to solution. Its key points name the end of Moore's law as one motivation. It is the natural bridge from our oscillator task to quantum hardware.
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano (the BME--HUN-REN group)}
+The group that built our exercise set low-resistance states in nanoscale \VO\ devices with \SI{20}{\pico\second}, $<\SI{1.7}{\volt}$ pulses at \SI{15}{\pico\second} incubation time and switching energies ``starting from a few femtojoule'', with the metal-to-insulator return in hundreds of picoseconds. These energies are in the same range as the brain's estimated \SI{5.6}{\femto\joule} \cite{yi2018biological}, which is the scale of one synaptic event, not of an action potential (pJ, the energy-definitions table of Chapter~\ref{ch:A3}).
+
+\subsection{Language-model size}
+
+\source{brown2020language}{Brown et al.\ 2020, arXiv (GPT-3)}
+GPT-3 is ``an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model''. The lab manual's ``ChatGPT has 175 million parameters'' is wrong by a factor of 1000; the parameter counts of later commercial models are not published by their makers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/A1/roadmap_fig1}
+\caption{The in-memory computing family. (a) Non-volatile binary resistance states for logic in the memory; (b) analog states give the matrix--vector product in a crossbar (presynaptic voltages $v_i$, conductances $G_{ij}$, summed currents $I_j$); (c) gradual (accumulative) change under repeated pulses for learning. Our volatile \VO\ devices do not hold a state like this: they forget within about a microsecond.\credit{christensen20222022}{Fig. 1}{CC BY}}
+\label{A1:fig:roadmap}
+\end{figure}
+
+\section{Synthesis}
+
+The case for neuromorphic hardware rests on two facts that all sources agree on: moving data costs far more than computing on it \cite{sze2017efficient,sebastian2020memory}, and transistor scaling no longer lowers the energy per operation fast enough \cite{horowitz201411,leiserson2020theres}. The size of the energy problem is where they disagree, mainly because they count different things (data centres or all ICT, electricity or primary energy, world or USA) and because of scenario assumptions (Fig.~\ref{A1:fig:share}). Measured data centre use is \SIrange{1}{1.5}{\percent} of world electricity; the serious 2030 projection is about \SI{3}{\percent} worldwide \cite{iea2025energy} and up to about \SI{8}{\percent} for the USA \cite{koomey2025electricity}. A \SI{20}{\percent} share needs the pessimistic scenarios of a 2015 model \cite{andrae2015global}. The honest version of the motivation is therefore: AI is the fastest-growing part of a still small but locally critical load, and the efficiency gap to the brain is enormous.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/A1/electricity_share_estimates}
+\caption{How large is computing's share of electricity? Points are single estimates, bars are scenario ranges. The measured and projected data centre shares (blue) lie between 1.5 and \SI{8}{\percent}; only the 2015 scenario study (grey) reaches the lab manual's \SI{20}{\percent} (red), and only for all communication technology. The 3--13\,\% bar is \unverified{not fully confirmed}. Sources: \cite{iea2025energy,koomey2025electricity,andrae2015global}.\owncredit{plot of the cited numbers}}
+\label{A1:fig:share}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Numbers for the motivation slide, with sources.}
+\label{A1:tab:numbers}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l l}
+\toprule
+Quantity & Value & Source \\
+\midrule
+Data centre electricity, world 2024 & \SI{415}{\tera\watt\hour} (\SI{1.5}{\percent}) & \cite{iea2025energy} \\
+Data centre electricity, world 2030 (Base Case) & \SI{945}{\tera\watt\hour} ($<\SI{3}{\percent}$) & \cite{iea2025energy} \\
+Data centres, USA 2030 (highest EPRI case) & \SI{8}{\percent} of US electricity & \cite{koomey2025electricity} \\
+Energy of an operand from DRAM vs.\ one MAC & $\approx200\times$ & \cite{sze2017efficient} \\
+AI training compute doubling time after 2012 & $\approx$ 2 months & \cite{mehonic2022brain} \\
+Human brain power & $\approx\SI{20}{\watt}$ & \cite{mehonic2022brain} \\
+Neurons in the human brain & $(86.1\pm8.1)\times10^{9}$ & \cite{azevedo2009equal} \\
+Digital simulation of a brain-sized network & \SI{7.9}{\mega\watt} & \cite{mehonic2022brain} \\
+Brain, per synaptic event (Yi's ``per spike''; an action potential costs pJ, the energy-definitions table of Chapter~\ref{ch:A3}) & \SI{5.6}{\femto\joule} & \cite{yi2018biological} \\
+\VO\ switching energy, nanoscale device & a few \si{\femto\joule} & \cite{schmid2024picosecond} \\
+GPT-3 parameters & $175\times10^{9}$ & \cite{brown2020language} \\
+One text-generation query (open models, mean) & $\approx\SI{0.047}{\watt\hour}=\SI{170}{\joule}$ & \cite{luccioni2023power} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{The three families of neuromorphic hardware and where volatile \VO\ sits.}
+\label{A1:tab:families}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Family & Principle and typical devices & Role of a volatile \VO\ threshold switch \\
+\midrule
+In-memory computing & Non-volatile conductances as weights; $I_j=\sum_i G_{ji}V_i$ in a crossbar; PCM, \ce{Ta2O5}/\ce{HfO_x} memristors \cite{sebastian2020memory,christensen20222022} & None as a weight (it forgets); possible as selector or activation function \\
+Spiking chips & Brain-inspired hardware and algorithms built to scale \cite{schuman2022opportunities,kudithipudi2025neuromorphic} & Spiking neuron without transistors (``transistorless'' networks) \cite{yi2018biological} \\
+Oscillator / physical computing & Dynamics of coupled oscillators does the computing \cite{csaba2020coupled}; Ising machines, including coupled \VO\ oscillators \cite{mohseni2022ising} & Relaxation-oscillator element (our task 5) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Open debates: (i) how much of the brain's \SI{20}{\watt} is ``computation'' and what one synaptic event costs depends on the model (release probability, firing rate) \cite{lezmy2021optimising}; (ii) whether efficiency gains (better algorithms, task-specific models \cite{luccioni2023power}) will flatten the AI load curve as happened for data centres in 2010--2018 \cite{koomey2025electricity}; (iii) whether the field is ready to scale, which needs algorithms and software as much as devices \cite{schuman2022opportunities,kudithipudi2025neuromorphic}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/A1/power_ladder}
+\caption{Power on a logarithmic scale: an average neuron (\SI{20}{\watt} shared by $8.6\times10^{10}$ neurons) runs on \SI{0.23}{\nano\watt}, our \VO\ device while held at the DC set point dissipates about \SI{0.25}{\milli\watt}, six orders of magnitude more. The comparison is fair only as a scale: the device was driven quasi-statically, not in pulses, and the neuron value is an average over mostly idle cells. Sources: \cite{mehonic2022brain,azevedo2009equal} and LAB\_CONTEXT.\owncredit{plot of cited and measured numbers}}
+\label{A1:fig:ladder}
+\end{figure}
+
+\begin{ourlab}
+\textbf{What our numbers mean in this light.} The R5C5 device set at $\Vset=\SI{2.79\pm0.09}{\volt}$ with $I\approx\SI{0.09}{\milli\ampere}$ just before the switch, so
+\[
+P_{\mathrm{set}} \approx \SI{2.79}{\volt}\times\SI{0.09}{\milli\ampere}\approx\SI{0.25}{\milli\watt}
+\]
+(our report gives about \SI{0.27}{\milli\watt}, the value of the first loop; the four loops give \SI{0.26+-0.02}{\milli\watt}, Chapter~\ref{ch:S1}). An average neuron uses $\SI{20}{\watt}/(8.6\times10^{10})\approx\SI{0.23}{\nano\watt}$ \cite{mehonic2022brain,azevedo2009equal}, a factor of about $10^{6}$ less. This is not a fair figure of merit, because a neuron is idle most of the time and our device was held at the threshold in a slow DC sweep. The relevant number is the energy per switching event under pulses. In the supervisor's 5\,V trace (device 2p2 of the same chip, recorded by the supervisor; evaluation ours) the device sat at about \SI{22}{\kilo\ohm} for about \SI{30}{\nano\second} before it switched. A 50-ohm generator whose amplitude is entered for a matched load has an EMF of twice that value, so with $R\gg2Z_0$ nearly all of it falls on the device: $V_{\mathrm{dev}}\approx2\times\SI{5}{\volt}\times\frac{\SI{22}{\kilo\ohm}}{\SI{22.1}{\kilo\ohm}}\approx\SI{10}{\volt}$ (consistent with the \SI{9.0+-0.1}{\volt} across R5C5 in our own pulse test, Chapter~\ref{ch:S1}). Then
+\[
+E\approx\frac{V_{\mathrm{dev}}^2}{R}\,t_{\mathrm{delay}}\approx\frac{(\SI{10}{\volt})^2}{\SI{22}{\kilo\ohm}}\times(30\text{--}40)\,\si{\nano\second}\approx(0.14\text{--}0.18)\,\si{\nano\joule}
+\]
+per set event (the program sets the generator's load to \SI{50}{\ohm}, file headers \file{awg_load_ohm=50}, so the entered \SI{5}{\volt} is the level into \SI{50}{\ohm} and the factor of two holds; Chapter~\ref{ch:S1}). So a device of our chip (2p2) needs of the order of \SI{0.1}{\nano\joule}, about $10^{4}$ times the brain's estimated \SI{5.6}{\femto\joule} \cite{yi2018biological} (a per-synaptic-event figure; against the roughly \SI{4}{\pico\joule} of a cortical action potential, the energy-definitions table of Chapter~\ref{ch:A3}, it is about 35 to 45 times), and $10^{3}$ times the target of \SI{0.1}{\pico\joule} per spike for a competitive artificial neuron. The group's best devices switch with a few femtojoules in \SI{20}{\pico\second} pulses \cite{schmid2024picosecond}, comparable with the brain's estimated \SI{5.6}{\femto\joule} per synaptic event \cite{yi2018biological}. The road from our nanojoule regime to the femtojoule regime is shrinking the heated volume: smaller gaps and thinner films.
+
+\textbf{Where our device sits.} It is volatile: on device 2p2 of the same chip the low-resistance state decays in $t_{50}\approx\SI{0.12}{\micro\second}$ (supervisor's data, evaluation ours); the thermal time of R5C5 itself was not measured, and its DC heat path is slower (more than about 5 to \SI{12}{\micro\second}, an inference; Chapter~\ref{ch:S1}). It cannot store a weight like the \ce{Ta2O5} memristors in the manual's Fig.~I.2.1, so it belongs to the neuron and oscillator families (Table~\ref{A1:tab:families}): a threshold element with built-in leakage, the basis of a leaky integrate-and-fire neuron or a relaxation oscillator (with $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$ and \SI{4}{\volt} at the circuit about \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift; a model prediction, nothing was measured; the report's ``about \SI{100}{\kilo\hertz}'' neglects the current through the HRS; Chapter~\ref{ch:S1}).
+
+\textbf{One sentence for the talk.} ``Data centres use about \SI{1.5}{\percent} of the world's electricity today and could reach about \SI{3}{\percent} by 2030, AI being the fastest-growing part; the brain does its computing on \SI{20}{\watt}, and devices like our \VO\ switch, which in the best nanoscale versions switch with a few femtojoules, are one way to close that gap.''
+
+\textbf{Corrections to the manual to have ready.} GPT-3 has 175 billion parameters, not 175 million \cite{brown2020language}; the brain uses about \SI{20}{\watt}, not \SI{30}{\watt} \cite{mehonic2022brain}; the cited Koomey report does not say that IT will use \SI{20}{\percent} of world energy by 2030 \cite{koomey2025electricity}.
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Is it really true that IT will use 20\,\% of the world's energy by 2030?}{No serious current estimate supports that for data centres. The IEA puts data centres at \SI{1.5}{\percent} of world electricity in 2024 and just under \SI{3}{\percent} in 2030 \cite{iea2025energy}; even for the USA the highest projection is about \SI{8}{\percent} \cite{koomey2025electricity}. Shares of 20--\SI{50}{\percent} appear only in pessimistic 2015 scenarios for all communication technology \cite{andrae2015global}. The growth is real and locally severe (e.g.\ Virginia), which is the real motivation.}
+
+\QA{What exactly is the von Neumann bottleneck?}{Memory and processor are separate units connected by a bus, so every weight has to be transported for every multiplication. Fetching an operand from DRAM costs about $200\times$ the energy of the MAC itself \cite{sze2017efficient}, and the bus bandwidth limits speed (the memory wall) \cite{sebastian2020memory}. In-memory computing does the multiply--add where the weights are stored, with Ohm's and Kirchhoff's laws.}
+
+\QA{Why can't we just keep scaling transistors?}{Dennard scaling kept power density constant only while the supply voltage could shrink with the dimensions \cite{dennard1974design}; \unverified{it cannot go much lower because of the thermal voltage and leakage}, so power became the limiting factor \cite{horowitz201411}, and further gains must come from architecture and algorithms \cite{leiserson2020theres}.}
+
+\QA{Your device is volatile. How can it be useful for a neural network?}{Not as a synapse (weight memory), but as a neuron: the abrupt threshold and spontaneous return are a non-linear, leaky threshold element. \VO\ neurons have shown all three classes of neuronal excitability \cite{yi2018biological}, and in an RC circuit the same device is a relaxation oscillator used in oscillator networks and Ising solvers \cite{csaba2020coupled}.}
+
+\QA{How does the energy of a \VO\ switching event compare with the brain?}{The group's nanoscale devices switch with a few femtojoules \cite{schmid2024picosecond}; the brain's estimated cost is about \SI{5.6}{\femto\joule} \cite{yi2018biological}, the scale of one synaptic event (an action potential costs pJ, the energy-definitions table of Chapter~\ref{ch:A3}). Our own DC measurement is not an energy per event (we held about \SI{0.25}{\milli\watt} at the set point); from the supervisor's pulsed trace (device 2p2), about \SI{10}{\volt} on \SI{22}{\kilo\ohm} for \SIrange{30}{40}{\nano\second} before the set gives about \SI{0.1}{\nano\joule} per event, four orders of magnitude above the brain. Smaller heated volume is the way down.}
+
+\QA{What is the link to quantum computing?}{Both are answers to the end of easy CMOS scaling, and both are ``physics does the computing'' approaches in Mead's sense \cite{mead1990neuromorphic}. Coupled-oscillator Ising machines (including \VO\ ones) and superconducting quantum annealers are reviewed side by side as solvers of the same Ising optimisation problems \cite{mohseni2022ising}. But a \VO\ memristor is a classical, dissipative, room-temperature device; it has no quantum coherence, and it should not be presented as quantum hardware.}

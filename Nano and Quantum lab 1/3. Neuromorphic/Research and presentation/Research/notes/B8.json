@@ -1,0 +1,342 @@
+{
+ "id": "B8",
+ "title": "Heat in VO2 devices: thermal time constants, scaling, and thermal neuristors",
+ "summary": "VO2 has c_V about 3.0 MJ/m3K, k about 2-6 W/mK and a latent heat of 5.0 kJ/mol (about 2.6e8 J/m3, twice the sensible heat for 40 K); in the metal the electrons carry almost no heat (L = 0.11 L0). For a hot region of size r, Rth ~ 1/(k r), Cth ~ r^3 and tau ~ r^2/D, and reported thermal times follow this from 600 ps in 30 nm gaps to 0.24 ms tails in micrometre devices. R5C5 has two thermal resistances that must not be mixed: the measured mean of the current path, 60 +- 6 K/mW (HRS as its own thermometer, G2a), and the value the hottest point needs for a thermal set, (T_IMT - T_amb)/P_set = 135 +- 9 K/mW (144 with an assumed T0 = 22 C; G3a's 83 K/mW is a uniform-model fit, not a device property); the factor of about two between them, and a reset power (0.19-0.20 mW) that matches the hot-spot holding power (0.24 mW) rather than the mean one (0.54 mW), are the evidence for a hot spot. Both values are 4-10 times below the 550 K/mW of the group's 30 nm devices: R5C5 heats a micrometre-scale region (hot core radius 0.3-1.2 um, warm path 0.8-2.7 um) whose time constant is not determined (0.03-7 us over the plausible k from geometry alone; not measured). The 9 V, 333 ns pulse (1.5-1.6 mW) lowered R by 12-20 % without a set: it was below the only pulsed threshold on the chip (2p2: no set at 2.3-2.9 mW, set at 3.8-4.5 mW), and the small heating puts the DC heat path of R5C5 above about 5-12 us; t50 = 0.12 us belongs to device 2p2. Heat also couples devices: 0.1 K at 500 nm per 45 uW suffices to synchronise VO2 oscillators and to build excitatory/inhibitory thermal neuristors and arrays with long-range order.",
+ "key_numbers": [
+  {
+   "quantity": "volumetric heat capacity of VO2",
+   "value": "690 J/kgK x 4340 kg/m3 = 3.0 MJ/m3K (3.07 at 336 K; 3.6 used by Sood)",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "SI Table 1"
+  },
+  {
+   "quantity": "thermal conductivity VO2 crystal, insulating; change across MIT",
+   "value": "5.8 W/mK; delta k about 0.2 W/mK; kappa_e(M)=0.72 W/mK, L=0.11 L0",
+   "source_key": "lee2017anomalously",
+   "where_in_source": "main text p.1-2, Fig. 1B"
+  },
+  {
+   "quantity": "thermal conductivity rise in thin films at MIT",
+   "value": "up to 60%",
+   "source_key": "oh2010thermal",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "latent heat",
+   "value": "5.0 +- 0.8 kJ/mol (1200 +- 200 cal/mol)",
+   "source_key": "liu2018recent",
+   "where_in_source": "section on phase diagram, Eq. (1)"
+  },
+  {
+   "quantity": "VO2/Ti boundary resistance (fit)",
+   "value": "about 0.6e-8 m2K/W (combined model); lit. about 1.2e-8",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 5a"
+  },
+  {
+   "quantity": "set power of 30 nm nanogap",
+   "value": "about 65 uW at 30 C, Iset about 40 uA",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 5b,c"
+  },
+  {
+   "quantity": "Joule heat at set ignition; reset time",
+   "value": "about 1 fJ (5 fJ incl. capacitive); HRS back within 600 ps",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 3, Fig. 5"
+  },
+  {
+   "quantity": "lumped thermal fit of 100x500x100 nm neuristor",
+   "value": "Cth 49.6 pJ/K (3000x VO2 alone 15.2 fJ/K), Sth 0.206 mW/K, tau 0.24 us",
+   "source_key": "qiu2024reconfigurable",
+   "where_in_source": "SI, numerical model"
+  },
+  {
+   "quantity": "thermal coupling at distance",
+   "value": "0.1 K at 500 nm, 0.06 K at 1500 nm, 0.03 K at 2500 nm for 45 uW",
+   "source_key": "qiu2023stochastic",
+   "where_in_source": "Fig. 1B text"
+  },
+  {
+   "quantity": "spike and tail times, 5x4 um VO2 vs CNT gap",
+   "value": "17 ns + 0.24 ms tail, 0.3 kHz, 100 pJ vs 27 ns, 0.5 MHz, 1.3 pJ",
+   "source_key": "bohaichuk2019fast",
+   "where_in_source": "Fig. 3 text"
+  },
+  {
+   "quantity": "warm-up time of 50 nm gap with heater",
+   "value": "10-100 ns",
+   "source_key": "delvalle2020caloritronics",
+   "where_in_source": "Fig. 3a text"
+  },
+  {
+   "quantity": "substrate conductivities",
+   "value": "SiO2 about 1, Si about 100, Al2O3 about 25, TiO2 about 5 W/mK",
+   "source_key": "rocco2022exponential",
+   "where_in_source": "Discussion"
+  },
+  {
+   "quantity": "our Rth (own)",
+   "value": "38.7 K / 0.27 mW = 144 K/mW (hot-spot value a purely thermal set would need, T0 = 22 C assumed; inferred, not measured) -> r = 0.3-1.7 um, tau about 0.03-few us (central 0.15-0.46 us; geometric estimate only: R5C5's thermal time was not measured, its DC heat path is slower than about 5-12 us)",
+   "source_key": "own",
+   "where_in_source": "chapter ourlab"
+  },
+  {
+   "quantity": "R5C5 mean thermal resistance of the current path (measured)",
+   "value": "60 +- 6 K/mW (56-61 per loop), T_amb 25.9 +- 0.5 C",
+   "source_key": "own data (chapter G2a)",
+   "where_in_source": "Research/analysis/G2a/results/thermometer.json; B8 Table B8:tab:rth"
+  },
+  {
+   "quantity": "R5C5 hot-spot value needed for a thermal set (definition)",
+   "value": "(60.7 - T_amb)/P_set per loop 127, 134, 133, 148 -> 135 +- 9 K/mW; 143-144 with T0 = 22 C assumed; 129 with 27 C (B3)",
+   "source_key": "own data",
+   "where_in_source": "Research/analysis/B8/b8_rth_reconcile.py"
+  },
+  {
+   "quantity": "R5C5 uniform-model Rth tuned to V_set; LRS holding Rth",
+   "value": "83 (78-91) K/mW, needs I_set 0.17 mA vs 0.09 measured; LRS 184 K/mW (160 with T_amb 25.9 C and 0.201 mW); both model parameters, not measurements",
+   "source_key": "own simulation (chapter G3a)",
+   "where_in_source": "G3a Step 2"
+  },
+  {
+   "quantity": "holding power at T_MIT = 58.1 C: mean vs hot-spot Rth vs measured reset",
+   "value": "32.2/60 = 0.54 mW; 32.2/135 = 0.24 mW; measured 0.19-0.20 mW",
+   "source_key": "own arithmetic",
+   "where_in_source": "B8 Section B8:rth"
+  },
+  {
+   "quantity": "hot-region radius and tau = r^2/3D for kappa 3.5/2/1 W/mK (hemisphere)",
+   "value": "60 K/mW: 0.76/1.33/2.65 um, 0.16/0.88/7.0 us; 135 K/mW: 0.34/0.59/1.18 um, 0.03/0.17/1.4 us; 144 K/mW: 0.32/0.55/1.11 um, 0.03/0.15/1.2 us",
+   "source_key": "own estimate",
+   "where_in_source": "B8 Table B8:tab:rthsize"
+  }
+ ],
+ "sources": [
+  {
+   "key": "lee2017anomalously",
+   "doi": "10.1126/science.aag0410",
+   "title": "Anomalously low electronic thermal conductivity in metallic vanadium dioxide",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "WF law fails 10x in metallic VO2; k nearly constant across MIT in crystals"
+  },
+  {
+   "key": "oh2010thermal",
+   "doi": "10.1063/1.3394016",
+   "title": "Thermal conductivity and dynamic heat capacity across the MIT in thin film VO2",
+   "year": 2010,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "TDTR: k up to +60% in metal; dynamic heat capacity peak"
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-driven transition from steady-state fluctuations to phase-transition noise in nanoscale VO2 devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "model parameter table: c, rho, kappa HRS/LRS/substrate"
+  },
+  {
+   "key": "liu2018recent",
+   "doi": "10.1016/j.mattod.2018.03.029",
+   "title": "Recent progresses on physics and applications of vanadium dioxide",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "latent heat 5.0 kJ/mol"
+  },
+  {
+   "key": "rocco2022exponential",
+   "doi": "10.1103/PhysRevApplied.17.024028",
+   "title": "Exponential escape rate of filamentary incubation in Mott spiking neurons",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "substrate conductivities; deterministic vs stochastic switching"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2 PCM devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "FEM of the 30 nm gap; boundary resistance; Pset 65 uW"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "1 fJ Joule heat, 600 ps thermal reset"
+  },
+  {
+   "key": "pickett2012sub",
+   "doi": "10.1088/0957-4484/23/21/215202",
+   "title": "Sub-100 fJ and sub-nanosecond thermally driven threshold switching in NbO2 crosspoint nanodevices",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "110 nm NbO2: 0.7 ns on, 2.3 ns off, about 100 fJ"
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast spiking of a Mott VO2-carbon nanotube composite device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "1000x smaller Cth -> 1000x frequency"
+  },
+  {
+   "key": "bohaichuk2023intrinsic",
+   "doi": "10.1103/PhysRevApplied.19.044028",
+   "title": "Intrinsic and extrinsic factors influencing the dynamics of VO2 Mott oscillators",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Rth 2.5e8 K/W, Cth range; size alone not sufficient (bifurcation)"
+  },
+  {
+   "key": "delvalle2020caloritronics",
+   "doi": "10.1038/s41598-020-61176-y",
+   "title": "A caloritronics-based Mott neuristor",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "heat as integrating variable; 10-100 ns warm-up"
+  },
+  {
+   "key": "delvalle2019subthreshold",
+   "doi": "10.1038/s41586-019-1159-6",
+   "title": "Subthreshold firing in Mott nanodevices",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "memory for ms after resistance recovery"
+  },
+  {
+   "key": "sood2021universal",
+   "doi": "10.1126/science.abc0652",
+   "title": "Universal phase dynamics in VO2 switches revealed by ultrafast operando diffraction",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "thermal incubation in 20 um channels about 20 us"
+  },
+  {
+   "key": "pofelski2026switching",
+   "doi": "10.1038/s41467-026-69904-0",
+   "title": "Switching speed limits in electrically driven VO2 structural Mott-Peierls transition",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "phase front 4.54 nm/ns; GHz structural recovery limit"
+  },
+  {
+   "key": "qiu2023stochastic",
+   "doi": "10.1073/pnas.2303765120",
+   "title": "Stochastic transition in synchronized spiking nanooscillators",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "thermal coupling 0.1 K at 500 nm synchronises oscillators"
+  },
+  {
+   "key": "qiu2024reconfigurable",
+   "doi": "10.1002/adma.202306818",
+   "title": "Reconfigurable cascaded thermal neuristors for neuromorphic computing",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "excitatory/inhibitory neurons via heat; Cth 49.6 pJ/K fit"
+  },
+  {
+   "key": "zhang2024collective",
+   "doi": "10.1038/s41467-024-51254-4",
+   "title": "Collective dynamics and long-range order in thermal neuristor networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "arrays with long-range order without criticality; reservoir computing"
+  },
+  {
+   "key": "carapezzi2023how",
+   "doi": "10.1088/2634-4386/acf2bf",
+   "title": "How fast can vanadium dioxide neuron-mimicking devices oscillate?",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "C = 3 J/cm3K, K = 0.06 W/cmK used in model"
+  },
+  {
+   "key": "kumar2013local",
+   "doi": "10.1002/adma.201302046",
+   "title": "Local Temperature Redistribution and Structural Transition During Joule-Heating-Driven Conductance Switching in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "IR maps of micrometre VO2 devices: spatially averaged temperatures could grossly underestimate the switching temperature (p.5)."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B8/b8_scaling.png",
+   "caption": "Own: spreading Rth vs hot-region radius with our 144 K/mW and Posa 550 K/mW; r^2/D vs reported thermal times",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B8/posa2023_fig5_rth_pset.png",
+   "caption": "Posa 2023 Fig. 5: boundary resistance, Iset about 40 uA, Pset 65 uW vs base temperature",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B8/zhang2024_fig1_neuristor.png",
+   "caption": "Zhang 2024 Fig. 1: thermal neuristor, hysteretic R(T), spiking window",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide: 'what our 0.27 mW means' - 30 nm spot needs ~10 uW; 144 K/mW = region ~0.5 um; tau ~0.15 us = our t50",
+  "Table of thermal times vs size on a log axis (Fig. b)",
+  "Reset needs P_read*Rth < T_MIT - T0: 0.25 mW for R5C5; DC reset at 0.19 mW",
+  "Neurons that talk through heat: Qiu/Zhang thermal neuristors"
+ ],
+ "exam_questions": [
+  {
+   "q": "How does the thermal time constant scale with size?",
+   "a": "tau = Rth*Cth ~ r^2/D, D = k/c_V ~ 1e-6 m2/s: 600 ps at 30 nm, ~0.2 us at 0.5 um, ms tails at 5 um."
+  },
+  {
+   "q": "Why does a 9 V, 333 ns pulse not switch R5C5?",
+   "a": "9.0 +- 0.1 V gave 1.5-1.6 mW, below the only pulsed threshold on this chip (2p2: no set at 2.3-2.9 mW, set at 3.8-4.5 mW); R fell 12-20 % during the pulse, so the pulse did reach the device; the DC heat path of R5C5 is slow (> about 5-12 us), so the DC set power is the wrong yardstick. (The early lumped estimate, 0.19 tau at 5.9x Pset, assumed the report's 'no change'.)"
+  },
+  {
+   "q": "Why does a higher readout slow the reset?",
+   "a": "It keeps dissipating V^2/R; reset needs P_read*Rth < T_MIT - T0 (about 0.25 mW for R5C5); near this bound net cooling vanishes."
+  },
+  {
+   "q": "Why is k of VO2 nearly constant across the MIT?",
+   "a": "Electrons in metallic VO2 carry ~10x less heat than WF predicts (L = 0.11 L0); phonons dominate (Lee 2017)."
+  },
+  {
+   "q": "Your file gives 60, 83, 135 and 144 K/mW for the same device. Which is the thermal resistance?",
+   "a": "60 +- 6 K/mW is measured (resistance-weighted mean of the current path); 135 K/mW is what the hottest point needs for a thermal set (144 with an assumed 22 C); 83 is a uniform-model fit. The factor of two is the evidence for a hot spot, confirmed by the reset power (0.19-0.20 mW measured vs 0.24 mW hot-spot and 0.54 mW mean prediction)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Lee 2017 (crystals): delta k ~0.2 W/mK across MIT; Oh 2010 (films): up to +60%.",
+  "c_V: 3.0 (Schmid 2026, Qiu) vs 3.6 MJ/m3K (Sood); B4 chapter used 3.6.",
+  "Seed latent heat values (235 J/cm3, 51 J/g; Berglund 1969, Cook 1986) not verified; used 5.0 kJ/mol from Liu 2018 review -> 2.6e8 J/m3.",
+  "No open source for SiO2 heat capacity; diffusivity computed with VO2 c_V.",
+  "Gopalakrishnan 2009 and Velichko thermal-coupling papers not opened; left out.",
+  "Device-level Rth = dT/P is an upper bound when the field assists switching (Posa 2023).",
+  "Fitted lumped Cth/Rth (Qiu, Zhang, Bohaichuk) are phenomenological; include electrodes and substrate."
+ ]
+}

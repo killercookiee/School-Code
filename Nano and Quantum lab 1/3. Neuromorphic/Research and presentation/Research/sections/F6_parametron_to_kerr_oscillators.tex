@@ -1,0 +1,427 @@
+% F6: from the parametron to Kerr parametric oscillators (quantum descendants of oscillator computing).
+\chapter{From the parametron to Kerr parametric oscillators: the quantum descendants of oscillator computing}\label{ch:F6}
+
+\begin{takeaways}
+\begin{itemize}
+\item The idea the lab manual credits to von Neumann is a \emph{phase} bit: a nonlinear resonator pumped at
+  $2f$ oscillates at $f$ with one of two phases, $0$ or $\pi$, and three such signals feed a majority
+  ``organ''. The patent (US 2,815,488) was filed on 28 April 1954 and granted on 3 December
+  1957~\cite{vonneumann1957nonlinear}; Wigington explained it in 1959~\cite{wigington1959new}; Eiichi Goto
+  had invented the same element, the parametron, independently in 1954~\cite{goto1959parametron,ethw2024parametron}.
+\item Parametrons were real computers: the PC-1 (first computation 26 March 1958) used 4\,200 parametrons,
+  but parametron machines ran at only \SIrange{10}{30}{\kilo\hertz}, and transistors (about
+  \SI{1}{\mega\hertz}) had replaced them by the mid-1960s~\cite{ethw2024parametron}.
+\item The same two-phase trick is used today in oscillator Ising machines: a second-harmonic injection
+  (SHIL) forces each oscillator phase to $0$ or $\pi$~\cite{wang2019oim}; the \VO{} Ising machine of the
+  course reference uses sub-harmonic injection locking to binarize up to nine coupled \VO{} oscillators and
+  settles within 25 oscillation cycles~\cite{maher2024cmos}. Optical parametric oscillators do it with light:
+  coherent Ising machines reached 100 spins with \num{10000} connections~\cite{mcmahon2016fully} and 2000
+  all-to-all coupled spins~\cite{inagaki2016coherent}.
+\item In the quantum limit the parametron becomes the Kerr parametric oscillator (KPO): with
+  $\hat H/\hbar=-K\hat a^{\dagger2}\hat a^2+\epsilon_2(\hat a^{\dagger2}+\hat a^2)$ the two phase states
+  $|\pm\alpha\rangle$, $\alpha=\sqrt{\epsilon_2/K}$, are degenerate, and their superpositions are
+  Schr\"odinger cat states~\cite{puri2017engineering,grimm2020stabilization}. Grimm et al.\ ran one at
+  \SI{6}{\giga\hertz} with $K/2\pi=\SI{6.7}{\mega\hertz}$ and $\bar n\approx2.6$ photons~\cite{grimm2020stabilization}.
+\item The classical $0/\pi$ bit of a cat qubit can be very stable while the superposition is fragile:
+  Reglade et al.\ measured a well-switching (``bit-flip'') time above \SI{10}{\second} but a superposition
+  (phase-flip) time of only \SI{>490}{\nano\second}~\cite{reglade2024quantum}; AWS concatenated such cat qubits in a
+  distance-5 repetition code with 1.65(3)\,\% logical error per cycle~\cite{putterman2025hardware}.
+\item Our \VO{} oscillator shares the $0/\pi$ phase logic but nothing quantum: one cycle with the manual's
+  \SI{1}{\nano\farad} capacitor moves at least \SI{3.85}{\nano\joule} of capacitor energy (about \SI{6}{\nano\joule} is dissipated in the device and 14--\SI{15}{\nano\joule} drawn from the supply per period, Chapter~\ref{ch:S1}), about $10^{12}\,\kB T$ at room temperature, while
+  a KPO cat state holds about $75\,\kB T$ at \SI{10}{\milli\kelvin} (own estimate, Fig.~\ref{F6:fig:energy}). A strongly
+  dissipative relaxation oscillator has no phase coherence in the quantum sense.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+\paragraph{A bit stored in a phase.} Take a resonator of natural angular frequency $\omega_0$ whose
+reactance ($L$ or $C$) is modulated at $\omega_p\approx2\omega_0$. This is a parametric drive: the
+equation of motion becomes a Mathieu equation,
+\begin{equation}
+  \ddot x+\gamma\dot x+\omega_0^2\left[1+h\cos(\omega_p t)\right]x=0,
+\end{equation}
+and above a threshold modulation depth $h$ the amplitude at $\omega_p/2$ grows exponentially. A
+nonlinearity (saturating ferrite, a nonlinear capacitor, a Josephson junction, a $\chi^{(2)}$ crystal) caps
+the growth. The steady oscillation $x(t)=A\cos(\omega_p t/2+\varphi)$ has two equally good solutions,
+$\varphi=0$ and $\varphi=\pi$, because shifting the time by one pump period $2\pi/\omega_p$ changes the phase
+of the half-frequency signal by $\pi$ but leaves the pump unchanged. Which phase is chosen at start-up is
+decided by noise or by a small seed signal. That is a binary digit: Goto describes the parametron as
+``a resonant circuit with a nonlinear reactive element which oscillates at one-half the driving
+frequency'', with its two stable phases as the bit~\cite{goto1959parametron}. Logic follows from the fact
+that a resonator seeded by the sum of three phase signals takes the phase of the majority, which is
+von Neumann's ``majority organ''~\cite{vonneumann1957nonlinear,wigington1959new}.
+
+\paragraph{The quantum version.} Write the resonator in a frame rotating at $\omega_p/2$, keep the
+lowest nonlinearity (the Kerr term, i.e.\ the frequency shift per added quantum) and the two-photon
+(parametric) pump $p$. Goto's Hamiltonian is~\cite{goto2016bifurcation}
+\begin{equation}
+  \hat H_1/\hbar=\Delta\,\hat a^\dagger\hat a+\frac{K}{2}\hat a^{\dagger2}\hat a^2-\frac{p}{2}\left(\hat a^{\dagger2}+\hat a^2\right),
+  \label{F6:eq:goto}
+\end{equation}
+with $\Delta$ the detuning from $\omega_p/2$ and $K$ the Kerr coefficient. Treated classically
+($\hat a\to x+iy$), the zero-amplitude state is stable for $p<\Delta$ and becomes unstable at $p=\Delta$,
+where a pitchfork bifurcation creates two stable fixed points $x=\pm\sqrt{(p-\Delta)/K}$ (Fig.~\ref{F6:fig:goto}a):
+the parametron's two phases. Quantum mechanically, a slow ramp of $p$ through the bifurcation takes the
+vacuum to the superposition of both, a cat state (Fig.~\ref{F6:fig:goto}d)~\cite{goto2016bifurcation}. In the
+convention of Puri et al.\ and Grimm et al.\ ($\Delta=0$),
+\begin{equation}
+  \hat H/\hbar=-K\hat a^{\dagger2}\hat a^2+\epsilon_2\left(\hat a^{\dagger2}+\hat a^2\right)
+  =-K\left(\hat a^{\dagger2}-\tfrac{\epsilon_2}{K}\right)\left(\hat a^{2}-\tfrac{\epsilon_2}{K}\right)+\tfrac{\epsilon_2^2}{K},
+\end{equation}
+so the coherent states $|\pm\alpha\rangle$ with $\alpha=\sqrt{\epsilon_2/K}$ (eigenstates of $\hat a$) and
+their even and odd superpositions $|C^\pm_\alpha\rangle\propto|\alpha\rangle\pm|-\alpha\rangle$ are exactly
+degenerate~\cite{puri2017engineering,grimm2020stabilization}. The pair $\{|C^+_\alpha\rangle,|C^-_\alpha\rangle\}$ is a
+qubit. Losing one photon maps $|C^\pm_\alpha\rangle$ to $|C^\mp_\alpha\rangle$ but cannot move
+$|+\alpha\rangle$ to $|-\alpha\rangle$, so jumps between the two wells (between ``phase 0'' and
+``phase $\pi$'') are exponentially suppressed in $|\alpha|^2$, while errors that scramble the superposition grow
+only linearly in $\bar n$~\cite{grimm2020stabilization,lescanne2020exponential,reglade2024quantum}. This
+\emph{biased noise} is why cat qubits are attractive for error correction~\cite{putterman2025hardware}.
+
+\paragraph{What it takes.} The quantum regime needs (i) a Kerr shift per photon larger than the
+damping rate, so that single quanta matter~\cite{goto2016bifurcation,frattini2024observation}, and (ii)
+$\hbar\omega\gg\kB T$, so that the resonator is not filled with thermal photons. A \SI{6}{\giga\hertz}
+photon has $\hbar\omega/\kB T\approx29$ at \SI{10}{\milli\kelvin} but $\approx10^{-3}$ at \SI{300}{\kelvin}
+(Fig.~\ref{F6:fig:energy}). None of this applies to a room-temperature \VO{} relaxation oscillator.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/F6/goto2016_fig1}
+  \caption{One Kerr parametric oscillator (simulation, $\Delta=K$). Top: the classical model has a pitchfork
+  bifurcation at $p=\Delta$; the amplitude $x$ (thin blue line: time-domain simulation) chooses one of two
+  branches, the parametron's phases $0$ and $\pi$ (left), while $y$ stays zero (b). (c,d) The quantum
+  Wigner function below threshold ($p=0.9\Delta$, c) and after an adiabatic ramp to $p=5\Delta$ (d):
+  two blobs at the classical fixed points (filled circles) plus interference fringes with negative values,
+  i.e.\ a superposition of both phases.
+  \credit{goto2016bifurcation}{Fig.~1}{CC BY 4.0}}
+  \label{F6:fig:goto}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{The roots: von Neumann, Wigington, Goto}
+
+\source{vonneumann1957nonlinear}{von Neumann, US Patent 2,815,488 (filed 1954, granted 1957)}
+Title as granted: ``Non-linear capacitance or inductance switching, amplifying, and memory
+\emph{organs}'' (the lab manual's reference list says ``devices''). Filed 28 April 1954, granted 3 December
+1957, assigned to IBM. The patent describes a nonlinear reactive circuit whose output is a subharmonic of the
+impressed (pump) frequency; the phase of that subharmonic ``lock[s] in on either one of 2 distinct'' values,
+and the device remembers this ``2-way alternative''. Three inputs combined give an element that
+``performs the logical function of sensing a majority (of three)''~\cite{vonneumann1957nonlinear}.
+Trust: primary document, read through the OCR text of Google Patents; the equations were not legible in
+that text.
+
+\source{wigington1959new}{Wigington 1959, Proc.\ IRE 47, 516}
+The abstract opens: ``A new computing scheme was proposed by von Neumann in a patent submitted in 1954 and
+granted posthumously last December.'' The paper explains the use of the phase of a sine-wave signal as the
+carrier of information, combined with majority logic, and builds simple logic aggregates from
+it~\cite{wigington1959new}. Trust: abstract and bibliographic record only; an NSA-hosted scan of the full text
+exists but refused automated download.
+
+\source{goto1959parametron}{Goto 1959, Proc.\ IRE 47, 1304}
+Eiichi Goto (University of Tokyo) invented the parametron in 1954. His review defines it as ``a resonant
+circuit with a nonlinear reactive element which oscillates at one-half the driving frequency''; the two
+stable phases, $\pi$ apart, encode a binary digit, and the paper covers parametron logic circuits and their
+use in Japan~\cite{goto1959parametron}. Trust: abstract only (the full text is behind IEEE's paywall).
+
+\source{ethw2024parametron}{IEEE Milestone ``Parametron, 1954'' (ETHW)}
+The milestone page records that the parametron used ferrite cores and parametric oscillation, and that
+4\,200 parametrons went into the PC-1, Japan's first university-built stored-program computer, whose
+first computation was on 26 March 1958. NTT's MUSASINO-1 ran a year earlier (March 1957). Commercial
+NEAC-1201/1210 machines sold in the hundreds. Goto is quoted that parametron computers ran at ``at most 10
+to 30 kilohertz'' against about \SI{1}{\mega\hertz} for transistor machines; the faster, smaller, cheaper
+transistor had displaced the parametron by the mid-1960s~\cite{ethw2024parametron}. Trust: a curated history
+page (IEEE History Center), secondary; memory sizes quoted there disagree between sources (256 vs 512 words).
+
+\subsection{Classical descendants: oscillator and optical Ising machines}
+
+\source{wang2019oim}{Wang and Roychowdhury 2019, arXiv (OIM)}
+Coupled self-sustained oscillators settle to phases that minimise a Lyapunov function equivalent to an
+Ising energy, but ``in general, however, oscillator phases do not settle to the discrete values 0/$\pi$''.
+To binarize them, each oscillator is injected with a second-harmonic signal (SYNC) that ``induces
+sub-harmonic injection locking (SHIL), which makes the phase of each oscillator settle to a value near
+either 0 or $\pi$''~\cite{wang2019oim}. This is the parametron's $2f$ pump applied to a free-running
+oscillator. Trust: preprint, widely followed; theory with circuit simulations.
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat.\ Commun.\ (course reference 5)}
+Nanoscale \VO{} crossbar oscillators on a Si platform, capacitively coupled, up to nine oscillators,
+solving graph colouring, Max-cut and Max-3SAT mapped onto Ising Hamiltonians. Sub-harmonic injection locking
+is used to ``binarize the solution space''; the networks reach stability within 25 oscillation cycles, and
+dense graphs (connection density $\eta>0.4$) converge more easily~\cite{maher2024cmos}. Two coupled oscillators
+tend to the out-of-phase configuration ($0$ and $\pi$) when the coupling capacitance is large enough. The
+experiments were run at low frequencies; the quoted \SI{13}{\micro\watt} per oscillator and $<\SI{1}{\micro\second}$
+time to solution are projections for scaled devices from the authors' references, not measurements on this
+chip~\cite{maher2024cmos}. Trust: primary, open access; small networks.
+
+\source{marandi2014network}{Marandi et al.\ 2014, Nat.\ Photonics}
+Degenerate optical parametric oscillators (OPOs) represent Ising spins by ``above-threshold binary
+phases'', and couplings are made by mutual injection. Four OPOs were time-multiplexed as pulse trains in
+one fibre ring cavity (round trip $=4$ pump periods), pumped by a femtosecond laser at
+\SI{1045}{\nano\metre}, with delay lines providing all couplings; the paper reports that the four-spin
+NP-hard Ising instance was implemented, and in 1000 runs of the machine no computational error was detected~\cite{marandi2014network}. This is the parametron in optics: a
+degenerate OPO is a parametric oscillator pumped at $2\omega$. The concept had been proposed by the same
+group a year earlier~\cite{wang2013coherent}. Trust: primary (arXiv version read).
+
+\source{mcmahon2016fully}{McMahon et al.\ 2016 and Inagaki et al.\ 2016, Science}
+Two scaled coherent Ising machines replaced optical delay lines by measurement and electronic feedback.
+McMahon et al.\ solved, or sampled good solutions of, Ising instances with up to 100 spins and
+\num{10000} spin--spin connections~\cite{mcmahon2016fully}; Inagaki et al.\ built a 2000-spin network with
+all-to-all couplings and report that it beat simulated annealing in accuracy and computation time on a
+2000-node complete graph~\cite{inagaki2016coherent}. Trust: abstracts; the comparison with simulated
+annealing is the authors' own benchmark. These machines run at room temperature and,
+above threshold, behave classically.
+
+\source{goto2019combinatorial}{Goto, Tatsumura, Dixon 2019, Sci.\ Adv.}
+``Simulated bifurcation'' (SB) integrates the \emph{classical} equations of a network of KPOs,
+$\dot x_i=\Delta y_i$, $\dot y_i=-[Kx_i^2-p(t)+\Delta]x_i+\xi_0\sum_j J_{ij}x_j$, on digital hardware; the
+spin is the sign of $x_i$ at the end of the pump ramp. On one FPGA it found good approximate solutions of an
+all-to-all connected 2000-node Max-cut in \SI{0.5}{\milli\second}, which the authors state is about 10 times
+faster than a coherent Ising machine~\cite{goto2019combinatorial}. Trust: open access (abstract and key
+results read on PubMed Central); the comparison is the authors' own. The point for us: an algorithm born from
+a \emph{quantum} oscillator proposal~\cite{goto2016bifurcation} now runs as a classical simulation.
+
+\subsection{The quantum parametric oscillator: theory}
+
+\source{goto2016bifurcation}{H.\ Goto 2016, Sci.\ Rep.}
+Proposes a quantum computer made of KPOs instead of qubits: the Hamiltonian of Eq.~\eqref{F6:eq:goto}, an
+adiabatic ramp of $p$ through the bifurcation to generate a cat state, and coupled KPOs whose final phases
+give the ground state of an Ising problem (``bifurcation-based adiabatic quantum computation'')~\cite{goto2016bifurcation}.
+The paper notes the key requirement: a Kerr coefficient large compared with the loss rate, which
+superconducting resonators with Josephson junctions can meet. (Hayato Goto, Toshiba Corporation, is not Eiichi Goto of
+the parametron.) Trust: theory, open access, highly cited.
+
+\source{puri2017engineering}{Puri, Boutin, Blais 2017, npj Quantum Inf.}
+Shows that under a two-photon drive $E_p$ the Kerr-nonlinear resonator has $|\pm\alpha\rangle$, $\alpha=(E_p/K)^{1/2}$,
+and their parity cats as degenerate eigenstates with energy $|E_p|^2/K$; ``this property holds true even
+in the presence of single-photon loss'', which makes cat preparation robust~\cite{puri2017engineering}. The
+companion proposal maps all-to-all Ising problems onto a network of such resonators for quantum annealing,
+with only local four-body couplers~\cite{puri2017quantum}. Trust: theory, open access.
+
+\subsection{Experiments: the Kerr cat and its phase space}
+
+\source{wang2019quantum}{Wang et al.\ 2019, PRX}
+A flux-tunable superconducting resonator (tunable from \SI{8}{\giga\hertz} to below \SI{4}{\giga\hertz})
+with Kerr shift $\chi/2\pi=\SI{17.3}{\mega\hertz}$ and loss $\kappa/2\pi\approx\SI{1.1}{\mega\hertz}$, pumped near
+twice its frequency. Above threshold it ``settles into a coherent oscillating state with a well-defined phase
+of either 0 or $\pi$'' with only a few photons, and briefly oscillates in a superposition of both
+phases~\cite{wang2019quantum}. This is, literally, a quantum parametron. Trust: primary (arXiv full text).
+
+\source{grimm2020stabilization}{Grimm et al.\ 2020, Nature}
+A SNAIL-based nonlinear resonator at $\omega_a/2\pi=\SI{6}{\giga\hertz}$, $K/2\pi=\SI{6.7}{\mega\hertz}$, squeezing
+drive at $2\omega_a$ ($\epsilon_2/2\pi=\SI{15.5}{\mega\hertz}$ in the coherence data), cat size $\bar n\approx2.6$. Without the
+drive the same mode (``Fock qubit'') has $T_1=\SI{15.5}{\micro\second}$, $T_2=\SI{3.4}{\micro\second}$. With it,
+the coherent-state (well) lifetime is $\tau_{\pm X}=\SI{105(1)}{\micro\second}$ and \SI{106(1)}{\micro\second},
+while the superposition components decay in $\tau_{Y}\approx\tau_Z\approx\SI{2.6}{\micro\second}$; an $X(\pi/2)$
+gate takes \SI{24}{\nano\second}; single-shot cat-quadrature readout fidelity 0.74~\cite{grimm2020stabilization}.
+Trust: primary (arXiv full text). Note the naming convention in the caution box below.
+
+\source{frattini2024observation}{Frattini et al.\ 2024, PRX (arXiv 2022 version read)}
+A squeezed Kerr oscillator with $K/2\pi=\SI{320}{\kilo\hertz}$: spectroscopy up to the tenth excited state
+confirms the static effective double-well Hamiltonian, and the lifetime of the coherent-state components
+grows \emph{in steps} with squeezing amplitude, which the authors explain by pairwise level degeneracies
+(``spectral kissing''); they report a QND single-shot readout fidelity of 98.5\,\% in the published abstract (the arXiv version said above 99\,\%) and, in the arXiv version, a well-switching time of
+$T_X=\unverified{\SI{485(1)}{\micro\second}}$ (Yale convention)~\cite{frattini2024observation}. The published PRX title
+names this the ``quantum regime of the Arrhenius law''. Trust: primary; numbers taken from the arXiv v1
+preprint, which was later retitled; check against the PRX before quoting on a slide.
+
+\source{iyama2024observation}{Iyama et al.\ 2024, Nat.\ Commun.}
+A planar superconducting KPO with $K/2\pi=\SI{3.1}{\mega\hertz}$ and pump
+amplitude $P/2\pi=\SI{3.13}{\mega\hertz}$. Wigner tomography shows directly the interference fringes between
+the two phase states that tunnelling creates, a one-to-one mapping of Fock states to cat states, Rabi
+oscillations and Ramsey fringes, and gates as manipulations of this interference; the measured cat size
+$\alpha_c=\sqrt{(P+\Delta)/K}$ grows from about 1.0 to 1.7 as the detuning $\Delta/2\pi$ goes from 0 to
+\SI{6}{\mega\hertz} (Fig.~\ref{F6:fig:iyama})~\cite{iyama2024observation}. Trust: primary, open access (CC BY).
+
+\source{yamaji2022spectroscopic}{Yamaji et al.\ 2022, PRA, and Kano et al.\ 2026 (preprint)}
+In one Josephson parametric oscillator whose Kerr nonlinearity is tuned by a DC-SQUID, spectroscopy shows the
+crossover from a classical Duffing oscillator to a KPO; in the single-photon Kerr regime the oscillation has
+a phase of either 0 or $\pi$, ``whose probability can be controlled by an externally injected
+signal''~\cite{yamaji2022spectroscopic}: the parametron's seed input, one photon deep. The same NEC group
+reports in a 2026 preprint that a weak signal injected into one KPO, emulating its neighbour, can lower its
+well-switching time by an order of magnitude, a scaling problem for coupled-KPO machines~\cite{kano2026change}.
+Trust: PRA abstract; the 2026 work is not yet peer reviewed.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/F6/iyama2024_fig2}
+  \caption{Measured phase space of a superconducting KPO. (a) The pump ramp maps the Fock-state Bloch sphere
+  (left) onto the cat-state Bloch sphere (right). (b) Wigner tomography before (left) and after (right) the
+  ramp: $|0\rangle\to|{+}\mathrm{Cat}\rangle$ shows two blobs (phases $0$ and $\pi$) with blue negative
+  fringes between them, the signature of a superposition; $|0\rangle+|1\rangle\to|{+}\mathrm{Coh}\rangle$ is one
+  phase only. (c) Cat size $\alpha_c$ versus pump detuning; after relaxation only the two classical blobs
+  remain, i.e.\ a classical parametron bit.
+  \credit{iyama2024observation}{Fig.~2}{CC BY 4.0}}
+  \label{F6:fig:iyama}
+\end{figure}
+
+\subsection{Cat qubits for error correction}
+
+\source{lescanne2020exponential}{Lescanne et al.\ 2020, Nat.\ Phys.}
+A cat qubit stabilised by \emph{two-photon dissipation} (a reservoir that removes photons in pairs) instead
+of a Kerr Hamiltonian. They measure ``an exponential decrease of the bit-flip rate while only linearly
+increasing the phase-flip rate'' as the cat size grows~\cite{lescanne2020exponential}. Trust: abstract only
+(numbers not extracted).
+
+\source{reglade2024quantum}{R\'eglade et al.\ 2024, Nature (Alice \& Bob, ENS)}
+Dissipative cat qubit at \SI{10}{\milli\kelvin}: bit-flip (well-switching) times above \SI{10}{\second}, ``a four
+order of magnitude improvement over previous cat-qubit implementations'', phase-flip times above
+\SI{490}{\nano\second}, and phase control of the superposition without breaking the bit-flip protection; from
+$|\alpha|^2\approx10$ on, bit-flip times exceed seconds, while the phase-flip rate grows as $2\kappa_a|\alpha|^2$~\cite{reglade2024quantum}.
+They recall that driven nonlinear oscillators with a handful of photons have shown classical switching times
+of seconds and were proposed for ultra-low-power classical logic. Trust: primary (arXiv full text).
+
+\source{putterman2025hardware}{Putterman et al.\ 2025, Nature (AWS)}
+Five cat qubits, passively protected against bit flips by a stabilising circuit, concatenated with an outer
+repetition code of distance $d=5$ (ancilla transmons) that corrects phase flips. Logical error per cycle
+1.75(2)\,\% for the $d=3$ sections and 1.65(3)\,\% for $d=5$; the phase-flip code operates below threshold and the
+logical bit-flip error falls with cat photon number, thanks to a noise-biased cat--transmon CX
+gate~\cite{putterman2025hardware}. Trust: primary, open access.
+
+\begin{caution}
+\textbf{``Bit flip'' means opposite things in different papers.} Grimm et al.\ and Frattini et al.\ (Yale)
+take the cat states $|C^\pm_\alpha\rangle$ as the $Z$ basis, so a jump between the wells $|+\alpha\rangle\leftrightarrow|-\alpha\rangle$
+is a \emph{phase} flip and their \SI{105}{\micro\second} / \SI{485}{\micro\second} are well-switching
+times~\cite{grimm2020stabilization,frattini2024observation}. Lescanne, R\'eglade, Putterman and the NEC group
+call the same jump a \emph{bit} flip~\cite{lescanne2020exponential,reglade2024quantum,putterman2025hardware,kano2026change}.
+Compare ``well-switching time ($0\leftrightarrow\pi$)'' with ``superposition lifetime'', never the words.
+\end{caution}
+
+\section{Synthesis}
+
+All four systems in Table~\ref{F6:tab:compare} store a bit in the phase of an oscillation and make that phase
+binary with a drive at twice the oscillation frequency. They differ in what oscillates, how much energy the
+oscillation carries compared with $\kB T$, and whether the two phases can exist in superposition. The
+parametron and the degenerate OPO are parametric oscillators: the pump itself creates the two-phase
+symmetry~\cite{goto1959parametron,marandi2014network}. A \VO{} relaxation oscillator is self-sustained (a DC
+source and negative differential resistance) and has a continuous phase; the two-phase structure has to be
+imposed from outside by sub-harmonic injection locking~\cite{wang2019oim,maher2024cmos}. The KPO is the
+parametron with so few photons and so little loss that the two phases are quantum states and their
+superposition is a qubit~\cite{wang2019quantum,grimm2020stabilization,iyama2024observation}.
+
+Two lines of descent run in opposite directions. The coherent Ising machine and the oscillator Ising machine
+took the classical idea to large networks; the KPO took it to the quantum limit, and simulated bifurcation
+brought the KPO idea back to classical digital hardware~\cite{goto2019combinatorial}. The quantum path pays
+with a dilution refrigerator, small networks and a new error (neighbours can drive one another out of the
+qubit subspace~\cite{kano2026change}); in return a protected phase bit can be extremely stable
+(\SI{>10}{\second}~\cite{reglade2024quantum}) and supports error correction with fewer components~\cite{putterman2025hardware}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Four oscillators that compute with a phase. ``Energy'' is the energy stored in or moved by one
+oscillation, compared with $\kB T$ at the operating temperature; ``n.g.''\ = not given in the sources opened.}
+\label{F6:tab:compare}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}*{4}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+ & \VO{} relaxation oscillator (ours) & Parametron (1954--60s) & Degenerate OPO (CIM) & KPO / cat qubit \\
+\midrule
+What oscillates & capacitor voltage, charged through \RS, discharged by the \VO{} IMT switch & $LC$ circuit with ferrite-core inductors~\cite{ethw2024parametron} & optical field in a $\chi^{(2)}$ ring cavity, fs pulses~\cite{marandi2014network} & microwave mode of a Josephson (SNAIL/SQUID) resonator, 4--\SI{8}{\giga\hertz}~\cite{grimm2020stabilization,wang2019quantum} \\
+Bit & phase relative to a reference, binarized to $0/\pi$~\cite{maher2024cmos} & phase $0$ or $\pi$ of the $f/2$ oscillation~\cite{goto1959parametron} & phase $0$ or $\pi$ above threshold~\cite{marandi2014network} & $|{+}\alpha\rangle$ or $|{-}\alpha\rangle$ (and superpositions)~\cite{puri2017engineering} \\
+Bistability from & external SHIL at $2f$~\cite{wang2019oim,maher2024cmos} & pump at $2f$ modulating $L$~\cite{goto1959parametron} & pump at $2\omega$~\cite{marandi2014network} & two-photon pump at $2\omega$ + Kerr~\cite{grimm2020stabilization} \\
+Coupling & capacitors between oscillators~\cite{maher2024cmos} & inputs summed; majority of three decides~\cite{vonneumann1957nonlinear} & optical delay lines or measurement--feedback (FPGA)~\cite{marandi2014network,mcmahon2016fully} & proposed: local four-body couplers~\cite{puri2017quantum}; crosstalk between KPOs measured~\cite{kano2026change} \\
+Temperature & room T (\SI{300}{\kelvin}) & room T & room T & \SI{10}{\milli\kelvin}~\cite{reglade2024quantum} \\
+Clock / frequency & \si{\kilo\hertz}--\si{\mega\hertz} (ours: \SI{\sim58}{\kilo\hertz}, 45--\SI{70}{\kilo\hertz}, model prediction, not measured) & 10--\SI{30}{\kilo\hertz} logic clock~\cite{ethw2024parametron} & optical carrier, pulsed & 4--\SI{8}{\giga\hertz}~\cite{wang2019quantum} \\
+Energy / $\kB T$ & $\sim10^{12}$ (own est., Fig.~\ref{F6:fig:energy}) & n.g. & n.g.\ (macroscopic pulses) & $\sim75$ ($\bar n=2.6$, \SI{6}{\giga\hertz}, \SI{10}{\milli\kelvin}) \\
+Superposition of $0$ and $\pi$? & no & no & no (classical above threshold) & yes: \SI{2.6}{\micro\second}~\cite{grimm2020stabilization}, \SI{>490}{\nano\second}~\cite{reglade2024quantum} \\
+Well-switching time & not relevant (phase is continuous) & n.g. & n.g. & \SI{105}{\micro\second}~\cite{grimm2020stabilization} to \SI{>10}{\second}~\cite{reglade2024quantum} \\
+Largest network & 9 oscillators~\cite{maher2024cmos} & 4\,200 elements (PC-1)~\cite{ethw2024parametron} & 2000 spins~\cite{inagaki2016coherent} & a few coupled KPOs; 5 cats in a code~\cite{putterman2025hardware} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{What differs, honestly.} A \VO{} oscillator is a strongly dissipative relaxation oscillator: each
+cycle charges a capacitor and dumps it through a hot metallic filament. Its phase carries no quantum coherence;
+it is a classical variable that diffuses with thermal and switching noise. Its two-phase logic is borrowed,
+by injection locking, from the parametron. Nothing in our device can be put into a superposition of
+``phase 0'' and ``phase $\pi$''. The link to quantum computing is therefore one of \emph{architecture and
+mathematics} (Ising mapping, bifurcation, phase bits), not of physics.
+
+\paragraph{Open debates.} (i) Whether oscillator and coherent Ising machines beat good classical heuristics at
+scale: the CIM papers compare with simulated annealing, and simulated bifurcation, a classical algorithm, reports
+itself faster than the CIM~\cite{inagaki2016coherent,goto2019combinatorial}. (ii) Whether KPO quantum annealing
+keeps its advantage once coupled KPOs disturb one another~\cite{kano2026change}. (iii) Which cat-qubit route wins:
+Kerr (Hamiltonian) confinement~\cite{grimm2020stabilization,frattini2024observation} or two-photon dissipation~\cite{lescanne2020exponential,reglade2024quantum,putterman2025hardware}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/F6/own_energy_scale}
+  \caption{Energy scales on a log axis, in units of $\kB T$ at each system's temperature. Top bar: one cycle of
+  the manual's \VO{} oscillator, taken as the capacitor swing $\tfrac12C(\Vset^2-\Vreset^2)$ with
+  $C=\SI{1}{\nano\farad}$ and our R5C5 values (a lower bound; Joule loss in \RS{} adds to it). Red bars: single
+  quanta at room temperature are buried in thermal noise. Bottom bars: a \SI{6}{\giga\hertz} photon and a
+  Kerr cat with $\bar n=2.6$~\cite{grimm2020stabilization} at \SI{10}{\milli\kelvin} (the temperature reported by
+  R\'eglade et al.~\cite{reglade2024quantum}). Dashed line: $E=\kB T$.
+  \owncredit{arithmetic from LAB\_CONTEXT values and the cited parameters; script in figures/F6/own\_energy\_scale.py}}
+  \label{F6:fig:energy}
+\end{figure}
+
+\begin{ourlab}
+\textbf{Where our device sits.} The manual's oscillator task is the classical end of this family tree. With the
+R5C5 loop (\Vset{} = \SI{2.79}{\volt}, \Vreset{} = \SI{0.29}{\volt}) and $C=\SI{1}{\nano\farad}$ the capacitor
+swing per cycle is
+\[
+  E_C=\tfrac12 C(\Vset^2-\Vreset^2)=\tfrac12(\SI{1e-9}{\farad})(7.78-0.08)\,\si{\volt\squared}\approx\SI{3.85}{\nano\joule},
+\]
+a lower bound (Chapter~\ref{ch:C2} estimates about \SI{17}{\nano\joule} per spike including the loss in \RS; the settled values are about \SI{6}{\nano\joule} dissipated in the device and about 14--\SI{15}{\nano\joule} drawn from the supply per period, Chapter~\ref{ch:S1}). With
+$\kB T=\SI{4.1e-21}{\joule}$ at \SI{300}{\kelvin}, $E_C/\kB T\approx9\times10^{11}$. One quantum at the expected
+$f\approx\SI{100}{\kilo\hertz}$ is $hf=\SI{6.6e-29}{\joule}=1.6\times10^{-8}\,\kB T$: the oscillator holds about
+$10^{20}$ quanta. (The settled prediction is about \SI{58}{\kilo\hertz}, 45--\SI{70}{\kilo\hertz} over the measured \Vset{} drift, because the \SI{100}{\kilo\hertz} estimate neglects the current through the high resistance state, Chapter~\ref{ch:S1}; then $hf\approx\SI{3.8e-29}{\joule}$ and the order of magnitude, $10^{20}$ quanta, is unchanged.) A KPO holds 2--10 photons of $hf/\kB T\approx29$
+(\SI{6}{\giga\hertz}, \SI{10}{\milli\kelvin})~\cite{grimm2020stabilization,reglade2024quantum}.
+
+\textbf{What we did measure that matters here.} The two-phase logic of Maher et al.\ needs oscillators that lock
+reliably to an injected $2f$ signal. Our data show why that is hard with these devices: only one of five
+devices switched below \SI{4}{\volt}, and \Vset{} drifted from \SI{2.90}{\volt} to \SI{2.67}{\volt} over four loops,
+i.e.\ about 8\,\% in four cycles. In a network each oscillator's frequency follows $(\Vset,\Vreset)$
+(Chapter~\ref{ch:C2}, the equation for $t_c$), so such drift and spread detune the oscillators against one another, the same
+``minor variability'' that Maher et al.\ compensate with external load capacitors~\cite{maher2024cmos}. The
+\SI{0.12}{\micro\second} relaxation from the supervisor's pulsed data (device 2p2; the thermal time of R5C5 was not measured, and its DC heat path is slower, more than about 5--\SI{12}{\micro\second}, Chapter~\ref{ch:S1}) limits how fast a \VO{} phase bit could be
+clocked; parametrons were clocked at 10--\SI{30}{\kilo\hertz}~\cite{ethw2024parametron}, and our \SI{\sim60}{\kilo\hertz}
+estimate (55--\SI{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, 45--\SI{70}{\kilo\hertz} over the \Vset{} drift; a model prediction; the report's order-of-magnitude \SI{100}{\kilo\hertz} neglects the HRS leakage) is in the same range.
+
+\textbf{How a KPO group would ``measure'' our quantities.} They would not record $I(V)$; they would record the
+phase of the emitted field (homodyne detection), histogram it to see the two blobs at $0$ and $\pi$ (as in
+Fig.~\ref{F6:fig:iyama}), and measure the switching time between them versus pump
+strength~\cite{grimm2020stabilization,frattini2024observation}. The analogue for us would be to record the phase of
+a \VO{} oscillator relative to an injected $2f$ reference and count phase slips.
+
+\textbf{One sentence for the talk.} ``Our \VO{} oscillator computes with the same idea von Neumann patented in
+1954, a bit stored in the phase $0$ or $\pi$ of an oscillation, and the quantum version of that idea is the Kerr
+parametric oscillator, whose two phases can be in superposition as a cat qubit; but our oscillator is a hot,
+dissipative relaxation oscillator with about $10^{12}\,\kB T$ per cycle, so it shares the architecture, not
+the quantum physics.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{How does this exercise relate to quantum computing?}{Through the phase bit. A parametric oscillator pumped at
+$2f$ has two stable phases, $0$ and $\pi$ (von Neumann 1954, Goto's parametron). Oscillator Ising machines,
+including the \VO{} one of the course reference, impose the same two phases by second-harmonic injection.
+Made quantum (few photons, Kerr shift larger than the loss, \SI{10}{\milli\kelvin}), the same oscillator is a
+Kerr parametric oscillator whose superposition of the two phases is a cat qubit; AWS and Alice \& Bob use these
+for error correction~\cite{putterman2025hardware,reglade2024quantum}. Our device has no quantum coherence.}
+
+\QA{Could a \VO{} oscillator be a qubit if cooled?}{No. Its switching is the insulator--metal transition
+reached largely by Joule self-heating (the lab manual, after Posa et al.\ 2023), so it needs the device to heat to
+about \SI{340}{\kelvin} in every cycle, and every cycle dissipates nanojoules. A qubit needs the opposite: a loss
+rate well below the nonlinearity (for KPOs $K/2\pi$ of \SI{0.32}{}--\SI{6.7}{\mega\hertz}, against
+$\kappa/2\pi\approx\SI{1.1}{\mega\hertz}$ in Wang et al.)~\cite{grimm2020stabilization,frattini2024observation,wang2019quantum}
+and $hf\gg\kB T$ (Fig.~\ref{F6:fig:energy}).}
+
+\QA{Why are the two phases $0$ and $\pi$, not any phase?}{The pump at $2\omega$ is unchanged by a time shift of
+one pump period, which shifts the $\omega$ oscillation by $\pi$. So the equations have a $\mathbb{Z}_2$ symmetry
+$x\to-x$, and above threshold exactly two solutions exist (pitchfork bifurcation, Fig.~\ref{F6:fig:goto}). A
+free-running relaxation oscillator has a continuous phase symmetry instead, which is why SHIL is
+needed~\cite{wang2019oim}.}
+
+\QA{Is the Goto of the parametron the Goto of the KPO?}{No. Eiichi Goto (University of Tokyo) invented the
+parametron in 1954~\cite{goto1959parametron}; Hayato Goto (Toshiba) proposed KPO quantum computing in 2016 and
+simulated bifurcation in 2019~\cite{goto2016bifurcation,goto2019combinatorial}.}
+
+\QA{Why did the parametron lose to the transistor?}{Speed and size: parametron computers clocked at
+10--\SI{30}{\kilo\hertz} against about \SI{1}{\mega\hertz} for transistor machines, \unverified{the ferrite cores heated at
+higher frequency and could not be miniaturised as well}; by the mid-1960s transistors had replaced
+them~\cite{ethw2024parametron}. The same question now faces oscillator computing against CMOS.}
+
+\QA{What is ``biased noise'' and why does it matter?}{In a cat qubit, single-photon loss cannot move
+$|+\alpha\rangle$ to $|-\alpha\rangle$, so the well-switching error falls exponentially with $|\alpha|^2$ while the
+other error rises only linearly. One error type then dominates, and a simple repetition code is enough for the
+other, which cuts the hardware overhead~\cite{grimm2020stabilization,reglade2024quantum,putterman2025hardware}.}

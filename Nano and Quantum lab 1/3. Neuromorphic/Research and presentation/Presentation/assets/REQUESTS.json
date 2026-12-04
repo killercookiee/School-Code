@@ -1,0 +1,65 @@
+[
+  {
+    "file": "thermometer_teff_power.png",
+    "size": "half",
+    "kind": "data",
+    "used_on": "main slide 13 (the key own-analysis slide) and tile 3 of the summary slide 18",
+    "what": "ONE panel (panel b of the chapter figure, restyled). x: 'Dissipated power, P = V_bias I (µW)', 0 to 300. y: 'Effective temperature of the device, T_eff (°C)', 24 to 64. Points: the HRS up-sweeps of the four switching loops of R5C5 (first loop without its transient step between 2.00 and 2.65 V drive; cycles 1-3), each resistance V_bias/(I - I_0) converted into T_eff with the measured HEATING branch of R(T) (interpolation of ln R in 1 K bins); small open markers in Cold (it is the high resistance state), the four loops need no separate legend. Green solid line (Green = model): T_eff = T_amb + R_th P with R_th = 60 ± 6 K/mW and T_amb = 25.9 ± 0.5 °C, fitted up to 0.8 P_set, direct label 'mean heating: R_th = 60 ± 6 K/mW'. Hot dashed line from (0, T_amb) with 135 K/mW, direct label 'hot spot: about twice the rise'. Hot dotted horizontal line at T_IMT = 61 ± 1 °C with label 'T_IMT (heating) = 61 ± 1 °C'. Light grey vertical band at P_set = 0.26 ± 0.02 mW (240-276 µW) labelled 'set'. A labelled dot at the last point before the set: 'T_eff ≈ 44 °C'. A double arrow between the dot and the T_IMT line labelled '16 K'. No panel letter, no title. Message: the device warms linearly with power (Joule heating); at the set its mean temperature is only about 44 °C, so the transition must start in a hot spot. All numbers must be recomputed by the script; if R_th or T_eff at the set differ from 60 ± 6 K/mW and 44.3 ± 0.8 °C, report it in the ASSETS.json entry so the slide text can follow.",
+    "from": "Research/analysis/G2a/g2a_02_thermometer.py (and g2a_common.py); chapter figure Research/figures/G2a/G2a_fig2_thermometer.png, panel b; raw data task_2_measurement/task_2_switch_sweep_r5c5.txt, task_2_switch_sweep_r5c5_3cyc.txt, task_3_measurement/task_3_r5c5_RT.txt",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 13 and 18); the slide text was aligned with the numbers of its ASSETS.json entry"
+  },
+  {
+    "file": "time_scales_ladder.png",
+    "size": "half",
+    "kind": "data",
+    "used_on": "main slide 15 (right half), next to relax_2p2_recovery.png",
+    "what": "A horizontal LOGARITHMIC time axis 'Time' from 10 ps to 10 µs with ticks written as 10 ps, 100 ps, 1 ns, 10 ns, 100 ns, 1 µs, 10 µs. Two lanes, each with a bold lane label on the left. Upper lane 'Device 2p2, our set-up (supervisor's data)': (1) a marker with error bar at 30 ± 10 ns, label 'delay before the set'; (2) a Hot bar that ends at 10 ns with an arrow pointing left and the label 'main drop: within one 10 ns sample (upper bound)'; (3) a Cold bar from 0.12 µs to 1.05 µs, label 'recovery t50: 0.12 ± 0.03 µs (readout ≤ 0.95 V) to 1.05 µs (2.0 V)'. Lower lane 'Published 30 nm gap devices of the group': (4) a Hot bar from 15 ps to 30 ps, label 'set: incubation 15-30 ps (20 ps pulses)'; (5) a Cold marker at 600 ps with an arrow to the left, label 'HRS back within 600 ps (weak probe)'; (6) a Cold bar from 4.4 ns to 29 ns, label 'reset with voltage left on the device: 4.4-29 ns', optionally an arrow continuing to the right labelled '≫ 100 ns at 0.64 V'. A vertical Ink dashed line across both lanes at 10 ns, label 'our sampling: 10 ns per point'. Colours: Hot = set, Cold = reset / recovery. Small source tags inside the lower lane: '(Schmid 2024)' at items 4 and 5, '(Pollner 2026)' at item 6. Message: we resolve the recovery and only bound the set; the less voltage stays on the device, the faster it recovers.",
+    "from": "Own numbers: Presentation/build/figures/figs.py (relax_2p2_set, relax_2p2_recovery: delay 30 ns, drop within 10 ns, t50 0.12 ± 0.03 µs and 1.05 µs). Literature: schmid2024picosecond Fig. 3d (incubation 27 ps at about 1 V to 15 ps at 1.7 V) and Fig. 5 (HRS within 600 ps); pollner2026vo Fig. 5e-g (reset 4.4 ns at 0.31 V offset, 9.6 ns at 0.53 V, 28.8 ns at 0.59 V, ≫ 100 ns at 0.64 V). Chapters Research/sections/B4_vo2_switching_dynamics.tex and B6_the_supervising_group.tex (both with a checker's report).",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 15); the slide text was aligned with the numbers of its ASSETS.json entry"
+  },
+  {
+    "file": "oscillator_waveform_sim.png",
+    "size": "half",
+    "kind": "data",
+    "used_on": "main slide 16 (right half), next to loadline_design.png; until it exists the deck shows circuit_oscillator.png in its place",
+    "what": "Simulated waveform of the oscillator that was NOT measured: R_S = 10 kΩ, C = 1 nF, V_0 = 4 V, with the measured loop of R5C5 (measured non-ohmic HRS branch as the leak, set at V_set = 2.79 V, reset at V_reset = 0.29 V). Upper panel (about two thirds of the height): 'Voltage on the device, V_bias (V)' against 'Time, t (µs)' over about three periods (0 to 60 µs): slow charging in Cold, fast discharge in Hot, dashed horizontal lines at V_set = 2.79 V (Hot) and V_reset = 0.29 V (Cold) with direct labels, a double arrow over one period labelled with the computed period and frequency ('T ≈ 18 µs, f ≈ 55 kHz'). Lower panel (one third): 'Current through the device, I (mA)' on a logarithmic axis with the short discharge spikes. A small inset or corner sketch of the circuit is welcome if it stays legible (V_0, R_S, node V_bias, C parallel to the VO2 device), otherwise leave it out. An annotation inside the plot: 'simulated from our measured loop: not measured'. The numbers on the figure must be the ones the script gives. The checked simulations give 53 kHz (G3a, with 100 pF of cable capacitance) to 60 kHz (G3c, 1 nF only); the slide says 'period ≈ 18 µs, f ≈ 55 kHz (45-65 kHz)'. Use C = 1 nF plus the stated parasitic of the chosen script and write the computed value into the ASSETS.json entry; if it lies outside 50-60 kHz, say so there.",
+    "from": "Research/simulations/G3a/run_osc.py (fast thermal case, tau_th = 0.1 µs: 53 kHz; chapter G3a has a checker's report) or Research/simulations/G3c/g3c_1_lif.py (60 kHz); chapter figures Research/figures/G3a/G3a_waveforms.png (panel a) and Research/figures/C1/C1_model_waveform.png (left panel) show the content, in another style",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 16); the slide text was aligned with the numbers of its ASSETS.json entry"
+  },
+  {
+    "file": "mechanism_power_vs_voltage.png",
+    "size": "wide",
+    "kind": "data",
+    "used_on": "backup slide 20 (thermal or field?)",
+    "what": "Two panels side by side with the same y axis '−ln(R / R_0)' (R_0: low-bias resistance of each cycle), HRS points of cycles 1-3 of R5C5 up to the last point before the set. Left panel, x: 'Dissipated power, P = V_bias I (µW)' (0 to 280): points and a Green line through the origin fitted for P < 0.8 P_set, direct label 'linear in the power: Joule heating (rms deviation 0.9 %)'. Right panel, x: 'Bias voltage on the device, V_bias (V)' (0 to 3): the same points and the best line through the origin, direct label 'not linear in the voltage (rms deviation 5.2 %)', and a Hot dashed line showing what a field term exp(−V/V_c) with the published V_c = 9 V would add on top of heating (optional, only if it stays clear). Points in Cold (HRS); the three cycles may share one marker. No panel letters; a short heading above each panel instead ('against power', 'against voltage'). Message: the bending of the I(V) curve before the set scales with power, not with voltage.",
+    "from": "Research/analysis/G2a/g2a_02_thermometer.py; chapter figure Research/figures/G2a/G2a_fig3_mechanism.png (panels a and b); raw data task_2_measurement/task_2_switch_sweep_r5c5_3cyc.txt",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 20); the slide text was aligned with the numbers of its ASSETS.json entry"
+  },
+  {
+    "file": "lrs_filament.png",
+    "size": "wide",
+    "kind": "data",
+    "used_on": "backup slide 21 (the filament in the low resistance state)",
+    "what": "Two panels. Left, 'Bias voltage on the device in the LRS, V_bias (mV)' (200 to 320) against 'Current, I (mA)' (0.5 to 1.8): all LRS points of the four loops of R5C5 in Hot; a dotted horizontal line at the plateau with the label 'plateau 231 ± 1 mV: the filament widens with the current'; a labelled dot at the reset point 'reset: 0.67 mA, 0.30 V'. Right, 'Power in the LRS, V_bias I (µW)' (100 to 600) against the same current axis: the LRS points; a shaded Hot band at P_set = 0.26 ± 0.02 mW labelled 'set power (HRS)'; a Green dash-dotted horizontal line at 205-239 µW (draw the band or the line at 0.22 mW) labelled 'holds a hot spot at the cooling transition'; a Green dashed line at 540 µW labelled 'would hold the whole heated zone'; a labelled dot at the reset 'reset: 0.201 ± 0.001 mW'. No panel letters, no loss-model curve, no load line. Message: constant voltage means a filament whose width follows the current; it collapses at the power that holds a hot spot at the cooling transition.",
+    "from": "Research/analysis/G2a/g2a_03_lrs_vset.py; chapter figure Research/figures/G2a/G2a_fig4_lrs_vset.png (panels a and b); raw data task_2_measurement/task_2_switch_sweep_r5c5.txt and task_2_switch_sweep_r5c5_3cyc.txt",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 21); the slide text was aligned with the numbers of its ASSETS.json entry"
+  },
+  {
+    "file": "pulse_power_ladder.png",
+    "size": "half",
+    "kind": "data",
+    "used_on": "backup slide 22 (why R5C5 did not switch under the pulse)",
+    "what": "Horizontal bar chart on a LOGARITHMIC axis 'Power on the device, P = V²/R (mW)' from 0.1 to 10. Four bars from top to bottom, each with its label on the left and the value at the bar end: (1) 'R5C5, DC sweep (150 ms per point)': 0.26 ± 0.02 mW, Hot, tag 'sets'; (2) 'R5C5, 333 ns pulse, ≈ 9 V': 1.6 mW, Slate, tag 'no switch'; (3) 'Device 2p2, 133 ns pulse, ≈ 8 V': the computed value (2.4 mW in the re-analysis with the edge spikes removed, 2.9 mW with the raw 22 kΩ), Slate, tag 'no switch'; (4) 'Device 2p2, 133 ns pulse, ≈ 10 V': the computed value (3.8 mW re-analysed, 4.5 mW raw), Hot, tag 'sets after 30 ns'. State under the axis which resistance was used. A thin bracket between bar 1 and bar 2 with the label 'DC needs 6 times less power: slow heat paths help'. Message: a short pulse needs several milliwatts; our pulse was below the power at which the neighbouring device also stays off.",
+    "from": "Research/analysis/G2b/g2b_01_resistance.py and g2b_02_set_thermal.py with results_01.json and results_02.json (chapter Research/sections/G2b_analysis_pulsed_dynamics.tex); LAB_CONTEXT.md (1.6 mW, 0.27 mW first loop); raw data task_4_measurement/task4_vo2_r5c5_pulse.txt and teacher data/lab2/chip4_2p2_*.txt",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 22); the slide text was aligned with the numbers of its ASSETS.json entry"
+  },
+  {
+    "file": "timt_in_context.png",
+    "size": "half",
+    "kind": "data",
+    "used_on": "backup slide 24 (left half), next to rt_arrhenius.png",
+    "what": "Our R(T) loop of R5C5 again (as rt_r5c5.png: 'Resistance of R5C5, R' on a logarithmic axis against 'Temperature of the stage, T (°C)', 20 to 72 °C, heating in Hot, cooling in Cold, thinner than on the main slide), with the published transition temperatures drawn in: (1) a vertical dashed Ink line at 66.9 °C, label 'bulk VO2: 340 K'; (2) a vertical dotted Ink line at 65.0 °C, label 'stress-free crystal: 65.0 °C'; (3) a Green horizontal double arrow at the 1 kΩ level from 59.0 to 66.2 °C, label 'published nanogap device of the group: 66.2 / 59.0 °C'; (4) a Green shaded vertical band from 42 to 56 °C (49 ± 7 °C), label 'the group's oxidised V films: 49 ± 7 °C'; (5) our two crossings of 1 kΩ as dots with the labels 'ours: 61 ± 1 °C' and '58 ± 1 °C'. Green = reference values. Small source tags in the labels: (Pouget 2021), (Park 2013), (Pósa 2023), (Pósa 2021). Message: our transition lies inside the spread of films made this way.",
+    "from": "Presentation/build/figures/figs.py (function of rt_r5c5) for our data; chapter figure Research/figures/B2/own_rt_vs_literature.png (panel a) for the content; values: pouget2021basic (340 K), park2013measurement (65.0 ± 0.1 °C), posa2023interplay (66.22 °C heating, 7.2 °C lower on cooling), posa2021rational (49 ± 7 °C); chapter Research/sections/B2_vo2_transition_temperature.tex (with a checker's report)",
+    "status": "delivered on 25 Nov 2026 and in the deck (slide 24); the slide text was aligned with the numbers of its ASSETS.json entry"
+  }
+]

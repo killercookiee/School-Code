@@ -1,0 +1,50 @@
+[
+ {
+  "file": "pollner_fig1.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 1",
+  "licence": "CC BY (Wiley OA, version not stated)",
+  "url": "https://doi.org/10.1002/aelm.202500433",
+  "caption": "Conventional 406 kHz and in-line 167 MHz VO2 oscillators, device stack, SEM, I(V)"
+ },
+ {
+  "file": "pollner_fig4.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 4",
+  "licence": "CC BY (Wiley OA, version not stated)",
+  "url": "https://doi.org/10.1002/aelm.202500433",
+  "caption": "Measured ultrafast oscillations vs resistor distance d and V0; meander resistor needs C = 1 pF"
+ },
+ {
+  "file": "pollner_fig5.png",
+  "source_key": "pollner2026vo",
+  "figure": "Fig. 5",
+  "licence": "CC BY (Wiley OA, version not stated)",
+  "url": "https://doi.org/10.1002/aelm.202500433",
+  "caption": "Pulsed set and reset times vs amplitude, offset and pulse number"
+ },
+ {
+  "file": "torok_fig7.png",
+  "source_key": "torok2026memristor",
+  "figure": "Fig. 7",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1016/j.bspc.2026.110761",
+  "caption": "MEMS-driven VO2 oscillator: spike train and linear rate coding of displacement"
+ },
+ {
+  "file": "molnar_fig2.png",
+  "source_key": "molnar2026neural",
+  "figure": "Fig. 2",
+  "licence": "CC BY (Wiley OA, version not stated)",
+  "url": "https://doi.org/10.1002/aelm.202500353",
+  "caption": "Ta2O5 and VO2 I(V), single VO2 spike, neural circuit schematic"
+ },
+ {
+  "file": "molnar_fig5.png",
+  "source_key": "molnar2026neural",
+  "figure": "Fig. 5",
+  "licence": "CC BY (Wiley OA, version not stated)",
+  "url": "https://doi.org/10.1002/aelm.202500353",
+  "caption": "Coupled Ta2O5 detector and VO2 oscillator: tonic firing and self-reset"
+ }
+]

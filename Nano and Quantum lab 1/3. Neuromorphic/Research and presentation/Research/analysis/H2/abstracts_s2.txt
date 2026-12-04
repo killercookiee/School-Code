@@ -1,0 +1,68 @@
+== 10.1038/nature14441
+Training and operation of an integrated neuromorphic network based on metal-oxide memristors 2014
+(memristors) have been developed. In such circuits, the usual CMOS stack is augmented with one or several crossbar layers, with memristors at each crosspoint. There have recently been notable improvements in the fabrication of such memristive crossbars and their integration with CMOS circuits, including first demonstrations of their vertical integration. Separately, discrete memristors have been used as artificial synapses in neuromorphic networks. Very recently, such experiments have been extended to crossbar arrays of phase-change memristive devices. The adjustment of such devices, however, requires an additional transistor at each crosspoint, and hence these devices are much harder to scale than metal-oxide memristors, whose nonlinear current–voltage curves enable transistor-free operation. Here we report the experimental implementation of transistor-free metal-oxide memristor crossbars, with device variability sufficiently low to allow operation of integrated neural networks, in a simple network: a single-layer perceptron (an algorithm for linear classification). The network can be taught in situ using a coarse-grain variety of the delta rule algorithm to perform the perfect classification of 3 × 3-pixel black/white images into three classes (representing letters). This demonstration is an important step towards much larger and more complex memristive neuromorphic networks.
+TLDR: The experimental implementation of transistor-free metal-oxide memristor crossbars, with device variability sufficiently low to allow operation of integrated neural networks, in a simple network: a single-layer perceptron (an algorithm for linear classification).
+== 10.1038/323533a0
+Learning representations by back-propagating errors 1986
+NO ABSTRACT
+TLDR: Back-propagation repeatedly adjusts the weights of the connections in the network so as to minimize a measure of the difference between the actual output vector of the net and the desired output vector, which helps to represent important features of the task domain.
+== 10.1109/MM.2018.112130359
+Loihi: A Neuromorphic Manycore Processor with On-Chip Learning 2018
+NO ABSTRACT
+TLDR: Loihi is a 60-mm2 chip fabricated in Intels 14-nm process that advances the state-of-the-art modeling of spiking neural networks in silicon, and can solve LASSO optimization problems with over three orders of magnitude superior energy-delay-product compared to conventional solvers running on a CPU iso-process/voltage/area.
+== 10.1016/S0893-6080(97)00011-7
+Networks of spiking neurons: the third generation of neural network models 1997
+NO ABSTRACT
+TLDR: It is shown that networks of spiking neurons are, with regard to the number of neurons that are needed, computationally more powerful than other neural network models based on McCulloch Pitts neurons and sigmoidal gates.
+== 10.1109/5.58356
+Neuromorphic electronic systems 1990
+NO ABSTRACT
+TLDR: It is shown that for many problems, particularly those in which the input data are ill-conditioned and the computation can be specified in a relative manner, biological solutions are many orders of magnitude more effective than those using digital methods.
+== 10.1103/PhysRevLett.3.34
+Oxides Which Show a Metal-to-Insulator Transition at the Neel Temperature 1959
+NO ABSTRACT
+TLDR: None
+== 10.1109/JPROC.2014.2304638
+The SpiNNaker Project 2014
+NO ABSTRACT
+TLDR: None
+== 10.1063/1.88432
+New oscillation phenomena in VO2 crystals 1975
+NO ABSTRACT
+TLDR: None
+== 10.1063/1.2911745
+Metal-insulator transition-induced electrical oscillation in vanadium dioxide thin film 2008
+NO ABSTRACT
+TLDR: None
+== 10.1109/JRPROC.1959.287195
+The Parametron, a Digital Computing Element Which Utilizes Parametric Oscillation 1959
+NO ABSTRACT
+TLDR: None
+== 10.1109/JRPROC.1962.288234
+Neuristor-A Novel Device and System Concept 1962
+NO ABSTRACT
+TLDR: None
+== 10.1109/JRPROC.1962.288235
+An Active Pulse Transmission Line Simulating Nerve Axon 1962
+NO ABSTRACT
+TLDR: None
+== 10.1109/PROC.1976.10092
+Memristive devices and systems 1976
+NO ABSTRACT
+TLDR: None
+== 10.1109/TCT.1971.1083337
+Memristor-The missing circuit element 1971
+NO ABSTRACT
+TLDR: None
+== 10.1007/BF02478259
+None None
+NO ABSTRACT
+TLDR: None
+== 10.1037/h0042519
+The perceptron: a probabilistic model for information storage and organization in the brain. 1958
+NO ABSTRACT
+TLDR: This article will be concerned primarily with the second and third questions, which are still subject to a vast amount of speculation, and where the few relevant facts currently supplied by neurophysiology have not yet been integrated into an acceptable theory.
+== 10.1109/jrproc.1959.287311
+A New Concept in Computing 1959
+NO ABSTRACT
+TLDR: None

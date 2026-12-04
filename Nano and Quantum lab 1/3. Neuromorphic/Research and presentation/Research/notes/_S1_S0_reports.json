@@ -1,0 +1,134 @@
+{
+ "S0_result": {
+  "id": "S0",
+  "summary": "Synthesis chapter \"The whole story in brief\" is written and builds. Files: /Users/killercookie/neuro_ws/Research/sections/S0_the_story_in_brief.tex, /Users/killercookie/neuro_ws/Research/bib/S0.bib (97 entries copied unchanged from the topic chapters' .bib files), /Users/killercookie/neuro_ws/Research/notes/S0.json; built PDF at /Users/killercookie/neuro_ws/Research/_build/S0/test.pdf. The chapter text is 9 pages (20 pages in the single-chapter build because the bibliography adds 11). check_chapter.sh S0 reports only the expected undefined cross-chapter references; all nine text pages were viewed as images.\n\nContent: a takeaways box, then nine sections as the task lists them: the problem and the idea; the two device roles and where VO2 sits; the physics of the transition and of voltage-driven switching with what is settled and what is not; one paragraph per task with our number and the literature value beside it; oscillator and neuron from the simulation chapters; networks and other hardware; the synapse side and industry; the connection to quantum computing (what does not transfer, what does, parametron to Kerr-cat, Ising on quantum and classical machines); and a table of fifteen numbers with source and chapter. A caution box explains three apparent contradictions between chapters (thermal resistance 60 / 83 / 135-144 K/mW, temperature at the set, oscillator frequency). Two own-work figures are reused with their original credit: figures/G2a/G2a_fig2_thermometer.pdf and figures/G3a/G3a_freq_map.\n\nCorrected values used: mean device temperature 44 C at the set with R_th = 60 +- 6 K/mW, so a thermal set needs a hot spot; oscillator 55-60 kHz, not 100 kHz; activation energy 0.24 eV; T_IMT offset 6 K against bulk 340 K, not 9 C; Schmid 2024 as 20 ps pulses with about 5 fJ injected, 1 fJ of it Joule heat; Maher's single-oscillator trace at 220 K and its projections marked as such; D-Wave 12.5 kW. Sources: the checkers' reports for G2a, G3a, G3b and G3c, about twenty topic-chapter checker reports, notes/_consistency.md and the LAB_CONTEXT addendum. Spot checks in the source PDFs covered Schmid, Posa, Maher, Pollner, Yi, Fang, Park and Dutta.\n\nChapter G2b had no checker's report, so its results appear in one sentence marked as unchecked.",
+  "problems": [
+   "Chapter G2b (pulsed re-analysis) had no checker's report when S0 was written (only G2b.json exists). Its results contradict the lab report: R5C5 fell by 12 +- 3 % during the 9 V pulse, the report's 51 kOhm pre-pulse value is biased by a parasitic edge transient, and the delay of device 2p2 is 78 +- 3 ns from the start of the edge at 3.8 mW. S0 names them in one sentence with that reservation; the Task 4 paragraph and row 8 of the table should be revisited once G2b is checked.",
+   "check_chapter.sh S0 ends with 'CHAPTER HAS PROBLEMS' only because of the 38 cross-chapter references \\ref{ch:<ID>}, which resolve in the full build. There are no undefined citations, missing files or missing characters. The one overfull line (17.8 pt) is the URL of the Koomey entry in the bibliography, copied unchanged.",
+   "The single-chapter build is 20 pages: 9 pages of chapter text plus 11 pages of bibliography (97 entries). Only the 9 pages count in the full build.",
+   "Dutta et al. 2021 (8 VO2 oscillators, Max-cut success 30 % to 96 % with annealing): the topic chapters disagree on whether this is hardware or simulation. The open preprint's abstract says 'in silico' for the Max-cut demonstration, while its single-oscillator and pair data are measured. S0 states the ambiguity and does not resolve it.",
+   "The electrode metal and substrate of chip VO2_Sp_150804_chip4 are not documented; LAB_CONTEXT says Pt/Ti, and notes/_consistency.md finds no document that supports it. S0 says 'not documented' and compares with the published devices as similar, not identical. The student should ask the supervisor before naming a metal or substrate in the talk.",
+   "All circuit and network numbers for our device are untested models: 55-60 kHz, 3.85 / 6.4 / 14-16 nJ per cycle, threshold current 92 uA, map colouring 96.5 %, Max-cut 99.9 % to 6 %. The lower end of the 45-70 kHz range may mean no oscillation at V_set = 2.90 V.",
+   "D-Wave power: S0 uses 12.5 kW average electrical from the D-Wave specification (key dwave2026system). There is no local PDF, so it was read only through chapter F3 and its checker; another source quotes 15 kW for cryogenic cooling. Energy per biological spike differs by about 1000 between sources (5.6 fJ whole-brain estimate against picojoules from ATP use); S0 states both.",
+   "The hot spot at the set (two to three times the mean temperature rise) is an inference from the thermometer analysis and was not imaged. A weak field term (characteristic voltage above 15 V) is not excluded."
+  ],
+  "chapter_ok": true,
+  "pages": 9,
+  "conflicts_found": [
+   "Task-5 oscillator frequency: the report says order of 100 kHz (89 kHz from the formula without leak); the chapters give 51-61 kHz (C1 54, C2 51, G3a 53, G3b 60.5, G3c 60). S0 uses 55-60 kHz, 45-70 kHz over the V_set drift, and says 100 kHz needs V0 of about 5 V.",
+   "Thermal resistance of R5C5: 60 +- 6 K/mW (G2a, measured mean), 83 K/mW (G3a, fit parameter of a uniform model), 135-144 K/mW (G2a, B8 and others, (T_IMT - T0)/P_set). These are different definitions; S0 explains them in a caution box.",
+   "Temperature of the HRS at the set point: 45-50 C (old LAB_CONTEXT wording in several chapters), 43-44 C (B3), 44.3 +- 0.8 C (G2a), 38-43 C (G3a). S0 uses 44 C and gives the range 38-44 C.",
+   "Activation energy of the insulating branch: 0.243 eV (G2a, 28-42 C), 0.252 eV (B1), 0.26 +- 0.03 eV (G3a), 0.29 eV (two-point value in B1, B3, F4). S0 uses 0.24 +- 0.01 eV and calls 0.29 eV a range artefact.",
+   "Reference transition temperature: 68 C (manual), 340 K = 66.9 C (Pouget), 65.0 +- 0.1 C stress-free (Park), 68 +- 6 C (Posa 2021). S0 states there is no single literature value and gives our offset as 6 K against 340 K, not 9 C.",
+   "R5C5 under the 9 V / 333 ns pulse: the report says no change, the G3a checker bounds the fall at about 10 %, and G2b (unchecked) finds a 12 +- 3 % fall. S0 gives the bound and names the G2b value with reservation.",
+   "Device 2p2 pulse: delay about 30 ns and 4.5 mW (report, B4) against 78 +- 3 ns from the start of the edge and 3.8 mW (G2b, unchecked). The 'set within 10 ns' is the sampling interval; S0 words it as 'between two 10 ns samples'.",
+   "The t50 = 0.12 us relaxation was attributed to 'our device' in several chapters; it belongs to the supervisor's device 2p2. S0 says so everywhere.",
+   "Non-switching devices: B5 says they heat 4-10 times less per mW than R5C5; G2a (checked) gives 12-25 % of R5C5's slope, i.e. 4-8 times. S0 uses 4-8 times.",
+   "Posa 2023 set power at 30 C: 65 uW (B3, B8 plot reading), 67 uW (G2a checker), 68-70 uW (B6, G3a product). S0 uses about 67 uW.",
+   "Dutta 2021 Max-cut 30 % to 96 %: hardware in C5, E1 and F3, ambiguous per the C4 checker, and 'in silico' in the preprint abstract (checked in the PDF). S0 states the ambiguity.",
+   "D-Wave system power: 15 kW cryogenic cooling (C5, from Cilasun) against 12.5 kW average electrical (F3, D-Wave specification). S0 uses 12.5 kW.",
+   "Energy per biological spike: 5.6 fJ (Yi 2018, a whole-brain estimate) against about 4-10 pJ from ATP use (A3, D5). S0 gives both and says the definitions differ.",
+   "Energy per oscillator cycle: 3.85 nJ in the capacitor, 6.3-6.4 nJ in the device (G3a, G3c), 14-17 nJ from the supply (A3, C1, C2, G3a, G3b). S0 gives all three with their meaning.",
+   "The manual's 'primarily self-heating' against Posa 2023 (only a combined thermal and field model fits). For our R5C5, G2a finds mostly Joule heating with a weak field term not excluded. S0 states both.",
+   "Maher 2024: several chapters implied room-temperature operation and measured efficiency. The single-oscillator trace was taken at 220 K, and the 13 uW / 30 MHz / >64 nodes row is a projection from simulation papers. S0 lists these caveats.",
+   "IBM analog chip: '12.4 TOPS/W on 35 million devices' (D1, R5) against the D2 checker (12.4 TOPS/W is the best single chip; the speech model used five chips). S0 words it accordingly.",
+   "Our chip's electrodes: Pt/Ti in LAB_CONTEXT and several chapters, against 'not documented' in notes/_consistency.md. S0 says not documented."
+  ]
+ },
+ "S1_result": {
+  "id": "S1",
+  "summary": "The synthesis chapter is written: 11 pages of text (15 in the test build with its bibliography), seven sections with the fixed five-part structure, a takeaways box with seven one-line answers, one summary table and a caution box per open point. The build is clean except for the 23 cross-chapter references, which resolve only in the full build.\n\nFiles: /Users/killercookie/neuro_ws/Research/sections/S1_open_points_answered.tex, /Users/killercookie/neuro_ws/Research/bib/S1.bib (33 entries copied unchanged), /Users/killercookie/neuro_ws/Research/notes/S1.json.\n\nThe seven answers, as the student can defend them:\n1. **Transition at 60.7 / 58.1 C.** The loop centre is 5.6-8.5 C below the crystal range (65.0-67.9 C), but inside the 43-66 C spread of the group's own films and devices. Readout heating is about 1 K and the myDAQ thermometer tolerance is +-3.3 K, so at most 4-5 K is instrumental. The narrow 2.7 C loop stays unexplained. Confidence medium.\n2. **One device of five.** The four silent devices got at most 0.20 mW at 4 V (R5C5 set at 0.26 +- 0.02 mW) and respond 4-8 times less per mW. They needed at least 4.8 V, probably 8-12 V. Forming is not the reason; the cause is unknown. Confidence high for the fact, low for the cause.\n3. **Thermal or field.** The bending before the set is Joule heating (60 +- 6 K/mW). The mean temperature at the set is 44.3 +- 0.8 C, so the trigger is a hot spot (about twice the mean rise, not imaged) or field assisted. The field bound is V_c > 15 V; the earlier V_c > 79 V was withdrawn by the G2a checker. Confidence high for the heating, medium for the hot spot.\n4. **The 9 V, 333 ns pulse.** It delivered 9.0 V and about 1.5 mW, below the only pulsed threshold measured on the chip (device 2p2: no set at 2.3-2.9 mW, set at 3.8-4.5 mW). The report's \"did not change\" does not hold: the resistance fell by 12-20 %. The DC heat path is slower than about 5 us. Confidence medium.\n5. **Relaxation.** The data are the supervisor's device 2p2, not ours. The readout keeps the conducting region warm (t50 from 0.12 to 1.05 us); a holding level is not shown by the data. Confidence medium.\n6. **Oscillator.** R_S > 4.3 kOhm; about 50-60 kHz (45-70 kHz over the V_set drift) at 10 kOhm, 1 nF and 4 V, not 100 kHz. The 4 V are an EMF: with the program's 50-ohm load setting that means entering 2 V. Confidence medium.\n7. **Drifts.** V_set fell 8 % in four loops; warming explains at most a quarter. The +32 % after the thermal cycle scaled with the VO2 resistance (factor 1.41-1.52 from 32 to 50 C) and was still about half there 70-80 min later. That points to the film path, not an added contact resistance. Confidence low for the cause.\n\nAll ten weak claims of the gaps review are handled inside the sections. The repair notes for B2, B3, B4, B8, C1, C5 and G1 and the G2b checker's report (arrived 10:17) were read before sections 4 and 5 were finalised. Chapters W1-W4, X1, X1b and X2 are referenced.",
+  "problems": [
+   "check_chapter.sh S1 ends with 'CHAPTER HAS PROBLEMS' only because of the 23 cross-chapter references (ch:B1 ... ch:X2). There is no undefined citation, missing file, overfull box or LaTeX error. One BibTeX warning (empty year) comes from the entry tisbaa275rtd, copied unchanged from R5.bib.",
+   "Other chapters still carry statements that S1 contradicts, and I did not edit them. B5 and W3 say the +32 % rise was gone after about 70 min. B8 and G3a say the pulse probably did not reach the gap, and B8 and LAB_CONTEXT give R5C5 a thermal time of about 0.1 us. B1 and G1 have the sign of the sensor-lag effect reversed. Several chapters (the gaps review names C1, D4 and F5) call t50 = 0.12 us 'our device'.",
+   "Chip identity (deposition route, age, Pt/Ti versus Ti/Au, V2O5 underlayer) is documented nowhere. Every comparison with Posa 2023 and Schmid 2024 assumes the same device family; only the supervisor can settle it.",
+   "My own spot checks of the raw files are crude (fixed time windows, no model of the edge current). They cover the R5C5 pulse file, the R(T) ramp rates, the cooling/heating branch ratio and a refit of the 13 t50 values. They are used as ranges and to settle conflicts, not as new results.",
+   "One R(T) run cannot separate a sensor lag from a relaxing resistance change. A sensor trailing the chip by roughly 15-30 s would explain both the narrow 2.7 C loop and the gap between the branch ratio (1.41-1.52) and the value at rest (1.32). W3's turning-point timing argues against it but is biased.",
+   "Two literature numbers are weaker than the rest. The V_set range 1.7-4.8 V of Posa 2023 Fig. 6a is my own reading of the figure. The 300 K threshold window of Maher 2024 (1.12/0.29 V) is taken from the C5 repair; I verified only the 220 K row and the stated reason in the supplement.",
+   "The new chapters W1-W4, X1, X1b and X2 had no checker's reports when S1 was closed. I used from them only what I could re-derive or verify, plus two numbers quoted with their chapter (X2: T_IMT 60.4 +- 2.1 C and the rank test p = 0.08).",
+   "Three statements rest on DC data taken a week before the pulses, on a device that changed in between (54.3 -> 71.5 -> about 62 kOhm): the slow-heat-path bound (> 5 us), the 'below the pulsed threshold' comparison (threshold from device 2p2) and the oscillator estimate. Whether R5C5 still set in DC on 12 November was not tested."
+  ],
+  "chapter_ok": true,
+  "pages": 15,
+  "conflicts_found": [
+   "B5 and W3 ('+32 % rise gone after about 70 min', from the 51 kOhm pulsed value) against G2b (62.1 +- 1.5 kOhm). Settled on the raw file task4_vo2_r5c5_pulse.txt: 51 kOhm is the 9-point pre-pulse on the edge overshoot, the 1 us readouts give 60-67 kOhm, so about half of the rise was still there.",
+   "The report, G2a, G3a, B4 and B8 ('R5C5 did not change during the 9 V pulse') against G2b (fall of 12 +- 3 %). Settled for G2b: the fall is in the raw data (own spot check; the G2b checker finds 12-20 % without any model).",
+   "'About 9 V across R5C5' was doubted because CH2 clipped and the HiZ/50-ohm setting was open. Settled: the file header records awg_load_ohm=50, and the unclipped R2C5 shot gives 2.01 V for 2.0 V entered. The G1 repair gives 9.0 +- 0.1 V, with hard bounds 5.1-10.1 V.",
+   "Thermal resistance of R5C5: B8 144 K/mW, G2a 60 +- 6, B5 56, B3 53, G3a 83/184. Settled as three different quantities: the measured mean of the current path (60 +- 6), the hot-spot requirement (129-144, depending on the assumed room temperature) and model fit parameters (83, 184). The factor of two is the evidence for a local trigger.",
+   "G2a's earlier 'V_c > 79 V' against Posa 2023 (V_c about 8-9.6 V). The 79 V was withdrawn by the G2a checker; the bound is V_c > 15 V, from a higher bias window, and it does not touch Posa's 80 C extrapolation argument.",
+   "Temperature equivalent of the HRS at the set: 44.3 +- 0.8 C (G2a), 38-43 C (G3a), 45-50 C (B8, R5, an older lab context). Settled: 44.3 C if the R(T) curve applies unscaled, 38 C if a 22 C room is assumed; the gap to T_IMT is 16-23 K either way.",
+   "Oscillator frequency for 10 kOhm / 1 nF / 4 V: report about 100 kHz (89), G3a 53 or 27, C1 54, C2 51.5, G3b 60.7, G3c 59.7 (45-70). Settled: 50-60 kHz central, 45-70 kHz over the V_set drift (C1 consolidated 58 kHz). 27 kHz and 'no oscillation below 4.5 V' are scenarios outside the range.",
+   "The oscillator's '4 V' convention (C1 doubt): the program's amplitude is the level into 50 ohm, so 4 V EMF means entering 2 V, and entering 4 V gives 8 V, above the 7.0 V window edge. Confirmed by the header and by the C1 and W1 repairs.",
+   "Sign of the sensor-lag effect on the loop width: B1 and G1 say a lagging sensor widens the loop; B2 and W3 say it narrows it. B2 and W3 are right. With rates of 6.0 and 4.4 K/min the width changes by 0.17 K per second of lag.",
+   "Reference transition temperature: 341 K (Muraoka, Cao), 340 K (Pouget), 65.0 +- 0.1 C (Park 2013) and 65.7 +- 0.2 C (Wei 2009, verified in the PDF; same group as Park). Stated as an open disagreement: quote 65-68 C.",
+   "Loop width: Kepic 2026 (fine, defect-rich grains narrow the loop) against Paul 2026 in W3 (wider loop for the finer-grained oxidised film), and B1 calls our 2.7 C unexplained. Left as unexplained, with sensor lag and a slightly minor loop as further candidates.",
+   "Pulsed threshold powers of device 2p2: B4's first version 2.9 / 4.5 mW (raw 22 kOhm) against G2b and the B4 repair 2.3-2.4 / 3.8 mW. Given as ranges; R5C5's 1.5 mW lies below both.",
+   "Relaxation law: G2b's first version claimed a holding level at 2.12 V entered. Its checker shows that a law without a holding level fits almost as well (chi2 12.2 against 10.6 for 11 degrees of freedom); my own refit agrees that the data do not single out one law. S1 states that a holding level is not shown.",
+   "Thermal time of R5C5: B8 and LAB_CONTEXT give about 0.1 us (from device 2p2's t50); G2b and the G2a checker give more than 5-12 us for the DC heat path. S1 keeps 0.12 us for device 2p2 only.",
+   "The '9 C below 68 C' of the report against R5 (6.2 K against 340 K), B2 (5.6-8.5 C) and G1 (3 K midpoint against the published device). Settled as: loop centre 5.6-8.5 C below the crystal range, 3 C below the published nanogap device.",
+   "Report and manual ('triggered mainly/primarily by self-heating', citing Posa 2023) against Posa 2023 itself (neither pure model fits). Flagged in a caution box."
+  ]
+ },
+ "S0_check": {
+  "id": "S0",
+  "verdict": "S0 holds up: about 60 cited sources were checked in their PDFs (all numbers matched) and the rest against their topic chapters, the arithmetic is right and the bib is clean; the 15 fixes are listed under corrected; CHAPTER OK, 20 pages.",
+  "chapter_ok": true,
+  "corrected": [
+   "Cooling overhead 400-1000 W/W was cited to toomey2020superconducting, which does not contain it; now cited to toomey2019design (400 W/W) and schneider2022supermind (<1000 W/W). The toomey2019design entry was copied unchanged from F2.bib.",
+   "The 0.24 us thermal time was cited to qiu2024reconfigurable, which does not contain it; it is a model parameter in zhang2024collective (241 ns). Re-cited and reworded to 'used in simulations of'; the qiu entry was removed from S0.bib.",
+   "Task 1: 'all lie 10 % above nominal' was false for the pulsed value (5.04/4.7 = +7 %); now '7 to 11 % above'.",
+   "Task 3: '+32 % rise was gone about 70 minutes later' is now stated as open. The report reads 67 kOhm after the pulse, G2b puts the pre-pulse reading low (62 kOhm at low voltage that hour), and a contact change is not excluded.",
+   "Our device stack: 'electrode metal and substrate not documented' was wrong (coordinator correction 10:25). The manual's Fig. I.3.1b shows Pt 60 nm / Ti 5 nm, a ~30 nm gap and 50 nm VO2 on SiO2; the film route is still not stated.",
+   "The group's published stacks now also name Pollner 2026 (epitaxial PLD VO2 on sapphire, Ti/Au), which S0 uses for 167 MHz and 4.5 kOhm.",
+   "Energy per spike: 'set entirely by the 1 nF capacitor' contradicted G3a/G3c. The takeaway, paragraph and table row 11 now give >= 3.85 nJ in C and about 6.3 nJ dissipated in the model.",
+   "Hot spot: 'two to three times the mean' is now 'about twice (1.9 from the set power, robust; up to 2.6 in one fitted model)', as the G2a checker states.",
+   "Silent devices '4-8x less heating': added G2a's condition that their film has the same temperature coefficient.",
+   "Oscillator ceiling: 'a few MHz with t50 = 0.12 us' is now 'roughly 1-10 MHz for t50 = 0.12-1.05 us', as in C1.",
+   "Task 4, R5C5 pulse: 'checkers bound any fall to about 10 %' now gives both references: under 10 % against the pre-pulse reading (G3a), 12-20 % against the same-hour low-voltage readings (G2b checker). The report's 67 kOhm after the pulse was added.",
+   "Device 2p2 powers: added G2b's 2.4 / 3.8 mW (measured R) next to S0's 2.9 / 4.5 mW (cold 22 kOhm); the conclusion holds either way.",
+   "G2b results now quoted as its checker's report (which appeared mid-check) confirmed them, with its caveats: the energy before the set depends on the parasitic correction, and the holding level is not shown. The intro now names G2b among the checked chapters.",
+   "Fixed two rendering faults: a math-mode SIrange that printed '0.12 - -1.05 us' and a double parenthesis '((35 +- 6) ns'.",
+   "Bib re-verified after the edits: all 97 cite keys are in S0.bib, none is unused, and every entry is an unchanged copy of a topic-chapter entry."
+  ],
+  "still_doubtful": [
+   "Whether the +32 % rise after the thermal cycle relaxed or was a needle-contact change.",
+   "R5C5 during its 9 V pulse: under 10 % or 12-20 % fall depending on the reference reading; either way far from the set.",
+   "How our chip's VO2 film was made (oxidised V or sputtered) and what lies under its SiO2: the manual does not say.",
+   "The 45 kHz lower end of the oscillator range depends on extrapolating the leak and could mean no oscillation.",
+   "All circuit, neuron and network numbers for R5C5 come from idealised models (ohmic or clamped LRS, instant switching, a ~9 mA discharge never measured).",
+   "'Best measured Mott neuron 0.34 pJ' comes from a review table (Fang 2026); papers define energy per spike differently.",
+   "About 20 sources without an open PDF (IEA, Azevedo, Honjo, Inagaki, Intel Hala Point, Merolla, ETHW, D-Wave spec, lee2008metal, among others) were checked only against their topic chapters.",
+   "One overfull box (17.8 pt) comes from the unbreakable URL of the koomey2025electricity bib entry, which was copied unchanged; it is not in the chapter text."
+  ]
+ },
+ "S1_check": {
+  "id": "S1",
+  "verdict": "S1 holds after small corrections: all 33 cite keys are in S1.bib and copied unchanged, the 15 key statements match their PDFs, and the lab numbers match LAB_CONTEXT and the report. check_chapter.sh S1 gives CHAPTER OK (16 pages); only the expected cross-chapter refs are undefined, and the summary table renders cleanly.",
+  "chapter_ok": true,
+  "corrected": [
+   "R5C5 pulse power 1.5 mW -> 1.5-1.6 mW everywhere (report's 51 kOhm vs G2b's 54.5 kOhm), to match _consistency.md",
+   "Oscillator 50-60 kHz -> 55-60 kHz (consolidated 58, seven estimates 51-62) in takeaway, table and statement, per _consistency.md",
+   "Energy per cycle: 6 nJ is what the device dissipates; about 15 nJ is drawn from the supply (G3a, C1)",
+   "Field term: 'at least two to three times weaker' replaced by the fit-free 1 V comparison; Vc>29 V marked as conditional (G2a 2nd pass)",
+   "Cooling ramp 4.4 K/min (50-63 C) not reproduced: now 4.6-4.8 across the transition, 3.5 with the turn-around; lag 0.16-0.18 tau, 25-28 s",
+   "Vset drift: 'warming explains at most a quarter' -> a tenth (net) to at most a third (warming steps); 'constant' -> 'nearly constant' current",
+   "Removed the unsourced 'pulsed method good to 5%'; the hour-later residue of the 32% rise is now 'likely, not proven' (G1 ~12%)",
+   "Kalcheim 2020: non-thermal switching occurs in both VO2 and V2O3 with defects, in VO2 only at higher doses",
+   "Posa 2023 'no forming step' -> 'none described'; statement now says 'operated without electroforming' (Yi 2018)",
+   "Hot spot 1.9x stated as a ratio of temperature rises (34.8/18.4 K), not 135/60",
+   "Pollner '(stuck on)' replaced by the paper's '>>100 ns'",
+   "8 V entered latches the LRS only for I_reset 0.67 mA (three loops), not for 0.96 mA (C1)",
+   "Branch ratio 1.41-1.52 -> about 1.4-1.55; series-resistance comparison about 1.4-1.65 (own raw-file interpolation)",
+   "notes/S1.json summary/problems updated with the same values; S1_check.md written"
+  ],
+  "still_doubtful": [
+   "55-60 kHz follows _consistency.md; G3a's own model gives 52-53 kHz (both inside the 45-70 kHz drift band, all model)",
+   "Whether about half of the 32% rise remained an hour later depends on the pulsed-method error at 60 kOhm (2.5% stat vs ~12%)",
+   "1.5 vs 1.6 mW for the R5C5 pulse depends on which in-pulse resistance is used; both are below 2p2's 2.3 mW",
+   "Readings of Posa 2023 Figs 3a/3b/6a remain figure readings (Fig 6a range checked by eye)",
+   "Muraoka 2002 not read (no PDF); its 341 K is backed by Cao 2009",
+   "Hot spot, field term near threshold and cause of the Vset drift stay inferences from one device",
+   "B1 and G1 still give the lag sign the wrong way round (S1 is right by physics); not edited"
+  ]
+ }
+}

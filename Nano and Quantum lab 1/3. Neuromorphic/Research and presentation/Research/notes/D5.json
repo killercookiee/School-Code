@@ -1,0 +1,424 @@
+{
+ "id": "D5",
+ "title": "Neuromorphic chips and systems today: the CMOS baseline and the industry",
+ "summary": "CMOS neuromorphic systems already operate at scale: TrueNorth (1e6 neurons, 63 mW, 28 nm), Loihi/Pohoiki Springs (1e8 neurons, <300 W) and Intel's Hala Point (1.15e9 neurons, <=2600 W, company figures). Digital chips spend about 1.5-26 pJ per synaptic operation, and the best single CMOS neuron circuit spends 4 fJ per spike in 35 um2 (65 nm, measured). VO2 nanogaps switch with a few fJ intrinsically, but complete measured VO2 neurons cost 0.1 pJ to ~3 nJ per spike because of external capacitors and heated volume; our planned 1 nF oscillator would cost ~3.9 nJ of capacitor energy per spike (about 6 nJ dissipated in the device, about 14-15 nJ drawn from the supply). Benchmarks (Loihi survey, NeuroBench) show neuromorphic chips win only on sparse, recurrent, temporal, batch-1 tasks; feed-forward deep learning moved to non-spiking near-memory chips like NorthPole. Commercial products are small CMOS edge chips (Speck, Xylo, Akida, Innatera Pulsar); memristive neurons are not in any product and memristor-CMOS co-integration is 'at an early stage'.",
+ "key_numbers": [
+  {
+   "quantity": "TrueNorth neurons / synapses / cores / power",
+   "value": "1e6 / 2.56e8 / 4096 / 63 mW (400x240 video, 30 fps), 5.4e9 transistors",
+   "source_key": "merolla2014million",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "TrueNorth global energy per SOP",
+   "value": "26 pJ at 0.775 V",
+   "source_key": "frenkel2023bottom",
+   "where_in_source": "Table IV and footnote, p.13"
+  },
+  {
+   "quantity": "Loihi neurons / cores; minimum SOP energy",
+   "value": "131072 / 128; >=23.6 pJ at 0.75 V (pre-silicon lower bound), 14 nm",
+   "source_key": "davies2021advancing; frenkel2023bottom",
+   "where_in_source": "Sec. II-A; Table IV"
+  },
+  {
+   "quantity": "Pohoiki Springs",
+   "value": "768 Loihi chips, 1e8 neurons, typically <300 W",
+   "source_key": "davies2021advancing",
+   "where_in_source": "Sec. II-B"
+  },
+  {
+   "quantity": "Hala Point",
+   "value": "1152 Loihi 2, 1.15e9 neurons, 1.28e11 synapses, 140544 cores, max 2600 W, >15 TOPS/W (8-bit), Apr 2024",
+   "source_key": "intel2024halapoint",
+   "where_in_source": "press release text"
+  },
+  {
+   "quantity": "NorthPole vs 12 nm GPU on ResNet50",
+   "value": "25x FPS/W, 5x FPS/transistor, 22x lower latency",
+   "source_key": "modha2023neural",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Darwin3",
+   "value": "22 nm, 2.35e6 neurons, 575 cores, 358.5 mm2, 5.47 pJ/SOP at 0.8 V",
+   "source_key": "ma2024darwin3",
+   "where_in_source": "abstract; Table 6"
+  },
+  {
+   "quantity": "SpiNNaker2",
+   "value": "152 ARM M4F cores/chip, >35k chips, ~5e6 PEs; 22 nm, 10 pJ/SOP",
+   "source_key": "gonzalez2024spinnaker2; ma2024darwin3",
+   "where_in_source": "Sec. 1-2; Table 6"
+  },
+  {
+   "quantity": "BrainScaleS-2",
+   "value": "65 nm, 512 AdEx neurons, 131072 synapses, 1000x accelerated; 0.78 pJ/SOP best case",
+   "source_key": "pehle2022brainscales; frenkel2023bottom",
+   "where_in_source": "Sec. 2.2, Sec. 5; Table IV"
+  },
+  {
+   "quantity": "DYNAP-SE spike generation energy",
+   "value": "883 pJ at 1.8 V, 260 pJ at 1.3 V; 0.18 um, 43.79 mm2, 1024 neurons",
+   "source_key": "moradi2018scalable",
+   "where_in_source": "Table III; Sec. IV"
+  },
+  {
+   "quantity": "Best CMOS neuron",
+   "value": "4 fJ/spike, 35 um2, 4 fF, up to ~25 kHz, 100 pW (65 nm, measured)",
+   "source_key": "sourikopoulos20174",
+   "where_in_source": "abstract; Table 3 p.12"
+  },
+  {
+   "quantity": "FDSOI 22 nm neuron (simulated)",
+   "value": "16 pJ at 30 Hz; 1 pJ at 2.1 kHz",
+   "source_key": "rubino2021ultra",
+   "where_in_source": "Sec. IV, Table III"
+  },
+  {
+   "quantity": "VO2 neuron spike energies",
+   "value": "VO2-only 100 pJ; CNT-VO2 1.3 pJ; shortest 93 fJ; epitaxial VO2 with 2 nF 2.9 nJ",
+   "source_key": "bohaichuk2019fast; yuan2022calibratable",
+   "where_in_source": "main text Fig. 3-4; main text p.~5"
+  },
+  {
+   "quantity": "Competitive memristor neuron target",
+   "value": "<0.1 pJ/spike and <100 um2; brain 5.6 fJ/spike (1.8e14 spikes/J)",
+   "source_key": "yi2018biological",
+   "where_in_source": "Discussion, p.9"
+  },
+  {
+   "quantity": "NeuroBench Xylo vs Arduino (acoustic scene classification, system track)",
+   "value": "0.028 vs 0.934 mJ/inference dynamic; 60.9x less dynamic power, 33.4x less dynamic energy; but 84 vs 45 ms latency; Xylo ASIC-only vs whole Arduino board",
+   "source_key": "yik2025neurobench",
+   "where_in_source": "Table 6, p.11-12"
+  },
+  {
+   "quantity": "NeuroBench Loihi 2 QUBO",
+   "value": "37.24x less power than best CPU; CPU tabu better at >=10 s timeouts",
+   "source_key": "yik2025neurobench",
+   "where_in_source": "p.12, Figs. 7-8"
+  },
+  {
+   "quantity": "SynSense Speck",
+   "value": "0.42 mW processor resting power; 0.70 mW lowest real-time",
+   "source_key": "yao2024spike",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Our oscillator energy per spike (estimate)",
+   "value": "0.5*1nF*(2.79^2-0.29^2) = 3.9 nJ (capacitor energy, lower bound; C2 simulation ~17 nJ drawn; settled: about 6 nJ dissipated in the device, about 14-15 nJ drawn from the supply per period); C for 4 fJ ~1 fF",
+   "source_key": "own",
+   "where_in_source": "chapter Eq. D5:eq:ours"
+  },
+  {
+   "quantity": "Incremental vs global SOP energy spread for one chip",
+   "value": "~2.4x (SpiNNaker 11.3 vs 26.6 nJ) to ~200x (DYNAP-SE 134 fJ vs 30 pJ)",
+   "source_key": "frenkel2023bottom",
+   "where_in_source": "Table IV footnotes"
+  }
+ ],
+ "sources": [
+  {
+   "key": "merolla2014million",
+   "doi": "10.1126/science.1254642",
+   "title": "A million spiking-neuron integrated circuit with a scalable communication network and interface",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "TrueNorth specs (abstract)"
+  },
+  {
+   "key": "akopyan2015truenorth",
+   "doi": "10.1109/TCAD.2015.2474396",
+   "title": "TrueNorth: Design and Tool Flow of a 65 mW 1 Million Neuron Programmable Neurosynaptic Chip",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "title-level corroboration of 65 mW"
+  },
+  {
+   "key": "davies2018loihi",
+   "doi": "10.1109/MM.2018.112130359",
+   "title": "Loihi: A Neuromorphic Manycore Processor with On-Chip Learning",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "original Loihi paper (numbers taken via survey/Frenkel)"
+  },
+  {
+   "key": "davies2021advancing",
+   "doi": "10.1109/JPROC.2021.3067593",
+   "title": "Advancing Neuromorphic Computing With Loihi: A Survey of Results and Outlook",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Loihi specs, Pohoiki Springs, where neuromorphic wins"
+  },
+  {
+   "key": "intel2024halapoint",
+   "doi": "",
+   "title": "Intel Builds World's Largest Neuromorphic System (Hala Point)",
+   "year": 2024,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "company press release, 1.15e9 neurons, 2600 W"
+  },
+  {
+   "key": "modha2023neural",
+   "doi": "10.1126/science.adh1174",
+   "title": "Neural inference at the frontier of energy, space, and time",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "NorthPole, non-spiking near-memory"
+  },
+  {
+   "key": "furber2014spinnaker",
+   "doi": "10.1109/JPROC.2014.2304638",
+   "title": "The SpiNNaker Project",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "ARM-core SNN simulator, 1 W/package, 75 kW machine"
+  },
+  {
+   "key": "gonzalez2024spinnaker2",
+   "doi": "arXiv:2401.04491",
+   "title": "SpiNNaker2: A Large-Scale Neuromorphic System for Event-Based and Asynchronous Machine Learning",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "152 cores/chip, >35k chips"
+  },
+  {
+   "key": "pei2019towards",
+   "doi": "10.1038/s41586-019-1424-8",
+   "title": "Towards artificial general intelligence with hybrid Tianjic chip architecture",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "hybrid ANN/SNN chip, bicycle demo"
+  },
+  {
+   "key": "ma2024darwin3",
+   "doi": "10.1093/nsr/nwae102",
+   "title": "Darwin3: a large-scale neuromorphic chip with a novel ISA and on-chip learning",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "2.35M neurons, 5.47 pJ/SOP; Table 6 comparison of 14 chips"
+  },
+  {
+   "key": "pehle2022brainscales",
+   "doi": "10.3389/fnins.2022.795876",
+   "title": "The BrainScaleS-2 Accelerated Neuromorphic System With Hybrid Plasticity",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "analog accelerated AdEx neurons, calibration"
+  },
+  {
+   "key": "moradi2018scalable",
+   "doi": "10.1109/TBCAS.2017.2759700",
+   "title": "A Scalable Multicore Architecture With Heterogeneous Memory Structures for DYNAPs",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "measured spike and routing energies, routing dominates"
+  },
+  {
+   "key": "indiveri2011neuromorphic",
+   "doi": "10.3389/fnins.2011.00073",
+   "title": "Neuromorphic Silicon Neuron Circuits",
+   "year": 2011,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "review of CMOS neuron circuits, mismatch"
+  },
+  {
+   "key": "sourikopoulos20174",
+   "doi": "10.3389/fnins.2017.00123",
+   "title": "A 4-fJ/Spike Artificial Neuron in 65 nm CMOS Technology",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "4 fJ, 35 um2 CMOS neuron benchmark"
+  },
+  {
+   "key": "rubino2021ultra",
+   "doi": "10.1109/TCSI.2020.3035575",
+   "title": "Ultra-Low-Power FDSOI Neural Circuits for Extreme-Edge Neuromorphic Intelligence",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "22 nm FDSOI neuron, energy vs rate (simulated)"
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VO2 neuron targets <0.1 pJ, <100 um2"
+  },
+  {
+   "key": "pickett2013scalable",
+   "doi": "10.1038/nmat3510",
+   "title": "A scalable neuristor built with Mott memristors",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "NbO2 neuristor (abstract)"
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VO2 spike energies 100 pJ to 93 fJ"
+  },
+  {
+   "key": "yuan2022calibratable",
+   "doi": "10.1038/s41467-022-31747-w",
+   "title": "Calibratable sensing neuron based on epitaxial VO2",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "2.9 nJ/spike with 2 nF"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "few-fJ intrinsic switching of our device family"
+  },
+  {
+   "key": "yik2025neurobench",
+   "doi": "10.1038/s41467-025-56739-4",
+   "title": "The neurobench framework for benchmarking neuromorphic computing algorithms and systems",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "fair system benchmarks: Xylo, Loihi 2"
+  },
+  {
+   "key": "yao2024spike",
+   "doi": "10.1038/s41467-024-47811-6",
+   "title": "Spike-based dynamic computing with asynchronous sensing-computing neuromorphic chip",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "SynSense Speck, 0.42 mW resting"
+  },
+  {
+   "key": "brainchip2025akd1000",
+   "doi": "",
+   "title": "Akida AKD1000 SoC Product Brief V2.3",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "commercial 28 nm digital edge chip"
+  },
+  {
+   "key": "innatera2025pulsar",
+   "doi": "",
+   "title": "Innatera unveils Pulsar (press release)",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "commercial neuromorphic MCU, sub-mW claims"
+  },
+  {
+   "key": "frenkel2023bottom",
+   "doi": "10.1109/JPROC.2023.3273520",
+   "title": "Bottom-Up and Top-Down Approaches for the Design of Neuromorphic Processing Systems",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Table IV chip comparison, memristor co-integration early stage"
+  },
+  {
+   "key": "christensen20222022",
+   "doi": "10.1088/2634-4386/ac4a83",
+   "title": "2022 roadmap on neuromorphic computing and engineering",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "market projection, need for demonstrated advantage"
+  },
+  {
+   "key": "kudithipudi2025neuromorphic",
+   "doi": "10.1038/s41586-024-08253-8",
+   "title": "Neuromorphic computing at scale",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "perspective on scaling (abstract)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/D5/energy_ladder.png",
+   "caption": "Energy per spike / SOP / switch on one log axis: biology, CMOS neurons, CMOS systems, VO2 devices, our estimate",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D5/bss2_overview.png",
+   "caption": "BrainScaleS-2 chip, setup, floorplan and crossbar architecture (Pehle 2022 Fig. 1, CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D5/neurobench_scales.png",
+   "caption": "Neuromorphic system scales: edge device, accelerator board, multi-board (Yik 2025 Fig. 6, CC BY)",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'The benchmark we must beat': table TrueNorth / Loihi / Hala Point / Darwin3 with neurons, node, pJ/SOP",
+  "Energy ladder figure: 4 fJ CMOS neuron and few-fJ VO2 switching vs our 3.9 nJ oscillator; the gap is the capacitor",
+  "Power per neuron: our device 0.27 mW (first loop; 0.26 +- 0.02 mW over four loops) vs TrueNorth 63 nW/neuron (4300x) vs Hala Point 2.3 uW/neuron (120x)",
+  "Where neuromorphic wins: sparse, recurrent, batch-1 (Loihi survey, NeuroBench Xylo 33x)",
+  "Realistic role of VO2 neurons: dynamics/oscillator computing and density, not energy (yet)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why do we need memristive neurons if CMOS neurons cost 4 fJ?",
+   "a": "The neuron is not the bottleneck; synapse memory and routing dominate. VO2 offers density, native dynamics with two devices and synapse-neuron co-integration; on energy today's VO2 neurons do not beat CMOS."
+  },
+  {
+   "q": "Largest neuromorphic system?",
+   "a": "Intel Hala Point, 1.15e9 neurons, 1.28e11 synapses, <=2600 W (company figures, April 2024)."
+  },
+  {
+   "q": "Is pJ/SOP comparable across chips?",
+   "a": "Roughly only: incremental vs global (1.5x to >200x for one chip), biological vs accelerated time, chip vs board; Loihi's 23.6 pJ is a simulated lower bound."
+  },
+  {
+   "q": "Do neuromorphic chips beat GPUs?",
+   "a": "Not on dense batched feed-forward DNNs (Loihi 'modest if any'); yes by orders of magnitude on sparse recurrent batch-1 tasks; NeuroBench Xylo 33x less dynamic energy on acoustic scene classification vs Arduino at ~2x latency; NorthPole wins on ResNet50 without spikes."
+  },
+  {
+   "q": "Energy per spike of our oscillator?",
+   "a": "Capacitor energy 0.5 C (Vset^2 - Vreset^2) = 3.9 nJ at 1 nF (about 6 nJ dissipated in the device, about 14-15 nJ drawn from the supply); ~1e6 times the best CMOS neuron; needs ~1 fF to reach 4 fJ."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Biological energy per spike: 10 pJ (Sourikopoulos, ATP estimate) vs 5.6 fJ (Yi, whole-brain efficiency) - factor ~2000, different definitions.",
+  "TrueNorth power quoted as 63 mW (Science abstract), 65 mW (TCAD title) and 70 mW (Davies 2021): workload-dependent.",
+  "Loihi 23.6 pJ/SOP is a pre-silicon lower bound; Hala Point TOPS/W is a company figure on a specific sparse network.",
+  "Syndicated 2026 news on 'Loihi 3' and NorthPole production found no Intel/IBM primary source; excluded.",
+  "Akida neuron/synapse counts (1.2M/10B) appear only in secondary sources; excluded.",
+  "Mehonic 2024 APL Mater. roadmap and Gallego event-vision survey could not be opened in time; not cited.",
+  "Tianjic: Pei abstract says one chip steered the bicycle; Frenkel describes multi-chip setups.",
+  "DYNAP-SE SOP energy: 134 fJ (Frenkel) vs 417 fJ (Darwin3 Table 6).",
+  "No 2026 primary source on industry status found; latest items are May 2025 (Pulsar) and 2025 product brief (Akida).",
+  "Checker D5: Yuan 2022 gives ~2.9 nJ/spike without stating the capacitor; Pickett Joule-heating detail, Kudithipudi 'critical juncture', Tianjic 'SNN mode' and the TrueNorth 63/65/70 mW reason are marked \\unverified in the chapter."
+ ]
+}

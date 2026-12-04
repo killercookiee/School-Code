@@ -1,0 +1,138 @@
+=== Slide 1 [Motivation]: Neuromorphic electronics: VO₂ nanogap memristors
+Subtitle: A volatile vanadium dioxide (VO₂) switch as the firing element of an artificial neuron
+Speaker says: Good morning. With my lab partner, I measured vanadium dioxide memristors: tiny switches that behave like the firing part of a neuron. The photo shows our set-up. First: why would anyone want such a device?
+
+=== Slide 2 [Motivation]: Computers move data; brains compute where they store
+On the slide:
+  - 415 TWh - data centres in 2024: 1.5 % of the world's electricity
+  - ≈ 200 × - energy: one memory access against one multiply-add
+  - ≈ 20 W - the human brain, with 86 billion neurons
+Source line: IEA, Energy and AI (2025) · Sze et al., Proc. IEEE 105, 2295 (2017) · Mehonic and Kenyon, Nature 604, 255 (2022) · Azevedo et al., J. Comp. Neurol. 513, 532 (2009)
+Speaker says: A conventional computer computes in one place and stores in another. Moving the data between the two costs more energy than the computing itself. On the left of the picture you see this architecture: a processor, a memory, and a narrow bus between them. Every number that a neural network multiplies has to travel over this bus. The middle card says what that costs: fetching one number from the main memory takes about two hundred times the energy of the multiply-and-add step that uses it. The top card is from the International Energy Agency: in 2024, data centres used four hundred and fifteen terawatt hours, one and a half percent of the world's electricity. The brain works differently, on the right of the picture. Neurons compute and the synapses between them store, in the same place. The whole brain, with eighty-six billion neurons, runs on about twenty watts. Neuromorphic electronics copies this idea in hardware. So which devices does such hardware need?
+
+=== Slide 3 [Motivation]: A neural network needs two devices: one stores, one fires
+Takeaway: Our VO₂ device is the second kind, volatile: it has a set voltage V_set and a reset voltage V_reset
+Source line: Sketches, not data: own drawing after the lab manual · Aguirre 2024, Huang 2024, Liu 2023: course references [1]–[3], listed on the last slide
+Speaker says: A neural network in hardware needs two kinds of device: one that stores and one that fires. Both sketches show current against voltage. On the left is a non-volatile memristor. It switches to low resistance at a positive voltage and back at a negative one. At zero voltage it keeps its state: a synapse that stores a weight. On the right is a volatile memristor. It switches on at the set voltage and falls back by itself at a smaller reset voltage. It has a threshold and a reset, like a neuron. Our vanadium dioxide device is this second kind. Here is the plan.
+
+=== Slide 4 [Motivation]: Contents
+On the slide:
+  - Motivation - Why computing needs new hardware
+  - Background - Why VO₂ switches
+  - Methods - A slow exact sweep and a fast pulse
+  - Results - Threshold, transition temperature, heat, switching times
+  - Outlook - From our loop to an oscillator and a network
+  - Summary - What we measured and what comes next
+Source line: Own drawing: three families of neuromorphic hardware; a volatile VO₂ switch serves the two marked ones · CMOS: standard silicon transistor technology
+Speaker says: The picture shows where our device sits: of the three families of neuromorphic hardware, a volatile switch serves the spiking neurons and the oscillator computing. Next come the material, then our two set-ups, a slow exact one and a fast one. Then the results: threshold, transition temperature, heat and switching times. I end with the oscillator that our numbers predict.
+
+=== Slide 5 [Background]: VO₂ turns from an insulator into a metal near 67 °C
+On the slide:
+  - Below: insulator - V–V pairs and electron repulsion open a gap of about 0.6 eV
+  - Above: metal - evenly spaced V chain, free electrons
+  - First-order transition - resistance jump of about 10^3 in thin films, with hysteresis
+Takeaway: Insulator–metal transition (IMT): a resistance switch driven by the temperature
+Source line: Own drawing · bulk transition 340 K ≈ 67 °C: Pouget, C. R. Phys. 22, 37 (2021) · gap: Biermann et al., Phys. Rev. Lett. 94, 026404 (2005) · thin films: Pósa et al. 2023 [6]
+Speaker says: [pause] Now the material. Vanadium dioxide turns from an insulator into a metal when it is heated above about sixty-seven degrees. The top of the sketch shows why. In the cold phase, on the left, the vanadium atoms sit in tilted pairs. Pairing and the repulsion between the electrons together open a gap of about zero point six electron volts: an insulator. In the hot phase, on the right, the atoms are evenly spaced and the electrons move freely: a metal. The bottom of the sketch shows the resistance against the temperature. At the transition it jumps, in thin films by about a factor of a thousand. Heating and cooling follow different curves: a hysteresis. Now we want to trigger this transition with a voltage.
+
+=== Slide 6 [Background]: In a 30 nm gap the current heats the VO₂ to its transition
+On the slide:
+  - Two electrodes, gap ≈ 30 nm - Pt on Ti, on a VO₂ film 50 nm thick
+  - The current heats the gap - mainly Joule heating; in the group's published devices field-assisted conduction contributes
+  - Volatile - less power: the volume cools and is insulating again
+Takeaway: High resistance state (HRS) at low voltage · low resistance state (LRS) while the gap is hot
+Source line: Own drawing (schematic); layer stack as in the lab manual, Fig. I.3.1b · mechanism: Pósa et al., ACS Appl. Nano Mater. 6, 9137 (2023)
+Speaker says: In our devices, a current through a gap of thirty nanometres heats a small volume of vanadium dioxide until it turns metallic. The top view shows two platinum electrodes on the film, one flat and one pointed, facing each other across the gap. The cross-section shows the layers as the lab manual gives them: the film is fifty nanometres thick. At low voltage the gap is insulating: the high resistance state. With more voltage, the current heats the orange volume, and a metallic path forms: the low resistance state. The trigger is mainly Joule heating; in the published devices of this group, field-assisted conduction contributes as well. When the power drops, the volume cools and is insulating again. That is why the switch is volatile.
+
+=== Slide 7 [Methods]: DC set-up: two voltage readings give the bias and the current
+On the slide:
+  - A 5 × 5 array of devices on the chip - needle probes on the pads of R5C5 (row 5, column 5)
+  - Series resistor R_S = 2.170 ± 0.005 kΩ - limits the current; the two inputs give V_bias and I
+  - For R(T): a Peltier stage - T from a PT-1000 platinum sensor beside the chip
+Source line: Own photo and own drawing after the lab manual (Figs. II.7.1, III.1.2) · AO0: analogue output; AI0, AI1: analogue inputs of the data acquisition card · one point per 150 ms
+Speaker says: [pause] Now the methods. For the slow measurement, we put the device in series with a known resistor and read two voltages. On the left is our chip under the microscope: a five by five array of devices. The two needle probes sit on the pads of device R five C five, row five, column five. On the right is the circuit. A data acquisition card steps the drive voltage. Its input A I zero reads it, and A I one reads the voltage on the series resistor of two point one seven kilo-ohms. The difference of the two is the bias on the device. The second voltage, divided by the series resistor, is the current. The resistor also limits the current once the device switches. For the temperature run, the chip sits on a Peltier stage with a platinum sensor beside it. This set-up is exact but slow. For nanoseconds we need pulses.
+
+=== Slide 8 [Methods]: Pulsed set-up: the transmitted pulse measures R(t) every 10 ns
+Takeaway: A resistor in a 50 Ω line lets a part of the pulse through: the larger R, the smaller the part
+Source line: Own drawing after the lab manual (Fig. III.4.1a, Eqs. III.4.1–2) · V_in: reference pulse · V_trans: transmitted pulse · R(t): resistance of the device
+Speaker says: For fast changes, we send a voltage pulse through the device and measure how much of it is transmitted. The generator sends the same pulse into two fifty ohm lines. The lower one goes directly to the oscilloscope: the reference, V in. The upper one passes the needle probes and the device. What arrives is the transmitted pulse, V trans. A resistor in such a line lets only a part of the wave through: the larger the resistance, the smaller that part. The formula at the bottom turns the ratio of the two signals into the resistance of the device, every ten nanoseconds. Eta is the throughput of the probes, measured with both needles on one pad: zero point nine eight. Can we trust the result?
+
+=== Slide 9 [Methods]: On a resistor the pulsed method reproduces DC to 2.5 %
+On the slide:
+  - Three pulses per shot: read, switch, read again - Defined here for the result slides: delay, set time and t_50, the time to recover half-way in log R
+  - Check on a reference resistor (nominal 4.7 kΩ) - Pulsed 5.04 ± 0.06 kΩ, DC 5.17 ± 0.01 kΩ: 2.5 % apart (2σ). Both read 10 % above the nominal value (open).
+Source line: Left: own drawing after the lab manual (Fig. III.4.1b–d) · right: own measurements on the SMD (surface-mount) reference resistor, 5 and 12 Nov 2026
+Speaker says: Each shot has three pulses, and on a reference resistor the pulsed method reproduces the DC value to two and a half percent. On the left is the sequence. A small pre-pulse reads the resistance. A short, high programming pulse switches the device. A long after-pulse reads how it returns. The sketch below defines three times that I use later: the delay before the device switches, the set time, and t fifty, the time after which the resistance has recovered half-way on a logarithmic scale. On the right is the test on a resistor. With the oscilloscope range at four volts, the points scatter by forty percent. With the eighty millivolt range, the scatter falls to two percent. The mean is five point zero four kilo-ohms, against five point one seven from the DC sweep, the green line. That is two and a half percent apart, about twice our estimated error.
+
+=== Slide 10 [Results]: The device switches on at 2.8 V and off at 0.3 V
+On the slide:
+  - 2.79 ± 0.09 V - set voltage V_set: here the device switches on
+  - 0.29 ± 0.03 V - reset voltage V_reset: here it falls back
+  - The jump follows the load line - I = (V_drive − V_bias) / R_S; V_drive: source voltage
+  - LRS: the bias stays at 0.23–0.30 V - while the current changes by a factor of 2.5
+  - Volatile - back to the HRS without reversing the bias
+Source line: Own measurement, device R5C5, 5 Nov 2026 · values: mean ± standard deviation of four loops
+Speaker says: [pause] Now the results. Our device switches on at about two point eight volts and off at about zero point three. The plot shows the current against the bias on the device, for the first loop of device R five C five. Start at zero, on the blue branch: the high resistance state. At the orange dot, the set point, the device switches. The bias collapses and the current jumps above one milliampere. The jump runs along the dashed line, the load line of the series resistor. The orange branch is the low resistance state. It is almost vertical: the bias stays between zero point two three and zero point three volts, while the current changes by a factor of two and a half. On the way down, the device holds on until the blue dot, the reset point. Then it falls back by itself, without reversing the voltage. So the switch is volatile. Over all four loops, the set voltage is two point seven nine volts, plus or minus zero point zero nine; the reset voltage is zero point two nine, plus or minus zero point zero three. Not every device did this.
+
+=== Slide 11 [Results]: Only the lowest-resistance device switched below 4 V
+On the slide:
+  - 0.26 ± 0.02 mW - power P_set = V_bias · I in R5C5 just before the set
+  - ≤ 0.20 mW - reached by the four other devices at the 4 V limit
+  - R5C5: 52.3 ± 0.4 kΩ, visibly the cleanest - our supervisor's choice; the other four: 83–91 kΩ
+  - A first hint of heat - R5C5 also warmed most per milliwatt; the others four to eight times less (backup 28)
+Source line: Own measurement, five devices of the same chip, 5 Nov 2026 · resistances: slope of I(V_bias) at low voltage
+Speaker says: Of the five devices we measured, only one switched below our limit of four volts: the one with the lowest resistance. The plot shows the up-sweeps on a logarithmic current scale. Four devices, with eighty-three to ninety-one kilo-ohms, stay smooth. Device R five C five, with fifty-two kilo-ohms, jumps at two point nine volts in this first loop. Just before its set it dissipated zero point two six milliwatts; the others reached at most zero point two. A first hint that heat matters. Next: the temperature.
+
+=== Slide 12 [Results]: The resistance falls about a thousandfold at 61 °C
+On the slide:
+  - 61 ± 1 °C - transition on heating, T_IMT: where R crosses 1 kΩ
+  - 58 ± 1 °C - on cooling; hysteresis 2.7 K (by slope: 3.4 K)
+  - ≈ 10^3 - 54.3 ± 0.3 kΩ at 24 °C → 60 Ω as a metal
+Takeaway: 5.5 K below the group's nanogap device on heating, 0.9 K on cooling; above its oxidised films
+Source line: Own measurement, R5C5, 12 Nov 2026 (one run, sensor beside the chip) · bulk: Pouget, C. R. Phys. 22, 37 (2021) · Pósa et al. 2023 [6]; Pósa et al., Nanomaterials 11, 212 (2021)
+Speaker says: When we heat the chip, the resistance of the same device falls about a thousandfold at sixty-one degrees Celsius. The plot shows the resistance, on a logarithmic scale, against the temperature of the stage. Start at the black diamond at room temperature, fifty-four kilo-ohms, and follow the orange heating curve. The resistance first falls slowly, as in a semiconductor. Then, within about four degrees, it drops to sixty ohms: the film between the electrodes is now a metal. We define the transition temperature where the resistance crosses one kilo-ohm, the dotted line: sixty-one degrees, plus or minus one, on heating, and fifty-eight on the blue cooling curve. The dashed line marks the bulk value, three hundred and forty kelvin. Our transition is six kelvin lower. Compared with the group's published nanogap device, it is five and a half kelvin lower on heating, and within our error on cooling. This was a single run, with the sensor beside the chip. Afterwards the resistance was a third higher: the open diamond. With this curve we have a thermometer.
+
+=== Slide 13 [Results]: The device as thermometer: a thermal set needs a hot spot
+On the slide:
+  - 60 ± 6 K/mW - thermal resistance R_th: mean heating per power
+  - 44 ± 1 °C - T_eff at the set (38–44 °C with other calibrations)
+  - 0.201 ± 0.001 mW - at the reset (hot spot at 58 °C: 0.24 ± 0.02 mW)
+Takeaway: Consistent with a thermal set in a hot spot (inferred); a field contribution is not excluded
+Source line: Own analysis: four loops (5 Nov) read with our R(T) curve (12 Nov); ±: scatter of the loops · method: Pósa 2023 [6] · hot spot imaged: Kumar et al., Adv. Mater. 25, 6128 (2013)
+Speaker says: The device can be its own thermometer, and what it shows is that a thermal set needs a hot spot. Before the set, the resistance falls. With the heating curve of the last slide, I turn each resistance into an effective temperature. The plot shows this temperature against the power, for all four loops. The points lie on a straight line. Its slope is the thermal resistance: sixty kelvin per milliwatt, plus or minus six. So the bending of the curve is mostly Joule heating. Now look at the grey band: the set. There the effective temperature is only forty-four degrees, sixteen kelvin below the transition. But a resistance measures an average over the current path, and the switch is decided at the hottest point. A hot spot about twice as hot as the average, the dashed line, would reach the transition at our set power. We infer it; we have not imaged it. The reset fits too. The device falls back at zero point two milliwatts; a hot spot at the cooling transition needs zero point two four. So our data are consistent with a thermal set in a hot spot. They do not exclude a part played by the electric field, which the group found in its own devices. How fast is the switching?
+
+=== Slide 14 [Results]: Short pulses need more power: 1.6 mW failed, 4–5 mW switched
+On the slide:
+  - Our device R5C5: 1.58 ± 0.04 mW for 333 ns - No switch; R fell by about 12 % (green: a constant 51 kΩ, for comparison; backup 22). Device R2C5 (≈ 4 V, 667 ns): no switch either.
+  - Device 2p2 (supervisor's data): 133 ns pulses - 5 V entered, 4.7 ± 0.1 mW: R halves within one 10 ns sample after 30 ns (15 shots: delay 37 ± 5 ns). 4 V, 2.7 ± 0.2 mW: no switch.
+Source line: Left: own measurement, 12 Nov 2026 · right: supervisor's data, device 2p2, same chip and set-up, 22 Oct 2026; own evaluation · powers: V²/R on the device
+Speaker says: With short pulses, switching needs much more power than in DC. On the left is our device R five C five, under a pulse of three hundred and thirty-three nanoseconds. The black transmitted signal stays close to the green dashed curve, which assumes a constant fifty-one kilo-ohms. The resistance fell by about a tenth, but the device did not switch. It saw about nine volts, twice the entered amplitude, because the generator refers its amplitude to a fifty ohm load. That is one point six milliwatts, six times the DC set power. So for the dynamics, we evaluated data that our supervisor recorded on a neighbouring device, two p two: same chip, same set-up. On the right is its resistance during the pulse. At about eight volts, the grey curve, it does not switch either. At about ten volts and four to five milliwatts, the orange curve, it waits thirty nanoseconds on the plateau. Then its resistance halves between two points. Over fifteen shots, the delay on the plateau is thirty-seven nanoseconds, plus or minus five, and the halving takes one to three points. So our sampling only gives an upper limit for the set: thirty nanoseconds. The lesson: a short pulse needs several milliwatts. And after the pulse?
+
+=== Slide 15 [Results]: Device 2p2 recovers in 0.1–1 µs, slower at a higher readout
+On the slide:
+  - Device 2p2 (supervisor's data): back to the HRS - t_50 = 0.12 ± 0.03 µs at 0.6–0.95 V entered readout (8 shots; about 2× on the device), 1.05 µs at 2.0 V (one shot). Our reading: readout heating.
+  - Where these times stand - One point per 10 ns, R(t) averaged over 50 ns: the recovery is just resolved, the set only bounded.
+Source line: Left: supervisor's data, device 2p2, same chip and set-up, 22 Oct 2026; own evaluation · right: Schmid et al. 2024 [7]; the supervisor's group 2026 [8] (arXiv version)
+Speaker says: After the pulse, device two p two is back in the high resistance state within a tenth of a microsecond to one microsecond. It is slower at a higher readout voltage. The left plot shows the resistance after the pulse, from a readout of zero point six volts in blue to two volts in orange. These are entered values; the device sees about twice as much. I use t fifty, the time to get half-way back. Up to zero point nine five volts, t fifty is zero point one two microseconds. At two volts it is about one microsecond, from a single shot. The curves are not exponential. The resistance first creeps up, then jumps back. Our reading: the readout power keeps the conducting filament warm. The right picture puts our times on one scale with the literature. With ten nanoseconds per point and a fifty nanosecond average, we just resolve the recovery; the set we can only bound. With twenty picosecond pulses, the group's thirty nanometre gaps set within fifteen to thirty picoseconds and are back within six hundred. One task was left.
+
+=== Slide 16 [Outlook]: Our measured loop predicts an oscillator near 55 kHz (model)
+On the slide:
+  - Task 5 as the lab manual prescribes it - Oscillation needs R_S > 4.3 ± 0.2 kΩ and, for 10 kΩ, an EMF E of 3.7–7.0 V: enter V_e = 2.0 V (4 V entered would hold the device in the LRS).
+  - Predicted CH1 trace (model, not measured) - 2.0 V entered, 10 kΩ, 1 nF: ≈ 54 kHz with 0.1 nF of cable, 59 kHz without; 40–64 kHz over the drift of V_set. The report's 90 kHz left out the leak.
+Source line: Own model from our loop; assumed: DC thresholds on the µs scale, LRS as below 2 mA, no thermal memory · circuit: lab manual, Fig. III.5.1 · burst, 50 Ω read-out: as the supervisor's group 2026 [8]
+Speaker says: [pause] Now the outlook. From our measured loop we can predict the oscillator that we had no time to build. On the left is the circuit as the lab manual prescribes it. The generator sends one burst through a series resistor to the device, with a capacitor to ground. Channel one reads a fifty ohm resistor behind the device: the device current. The capacitor charges to the set voltage; then the device switches on and discharges it to the reset voltage, again and again. This needs a series resistor above four point three kilo-ohms; I take ten. I would type two volts: the generator is set to a fifty ohm load, so our circuit sees twice that. On the right is the predicted trace: a current spike every eighteen point six microseconds, about fifty-five kilohertz. Our report said about ninety; it left out the leak through the device while the capacitor charges. This is a model, not a measurement. What is one oscillator good for?
+
+=== Slide 17 [Outlook]: Coupled oscillators settle into phases that encode the answer
+Takeaway: Up to nine coupled VO₂ oscillators (injection-locked; device characterised at 220 K) coloured maps and solved Max-Cut (Maher 2024)
+Source line: Own drawing; all waveforms are sketches · C_c: coupling capacitor · Max-Cut: split a graph into two groups that cut the most edges · Maher et al., Nat. Commun. 15, 3334 (2024)
+Speaker says: Oscillators become a computer when they are coupled: their phases settle into a pattern that encodes the answer. From left to right: our device, a threshold switch; one oscillator made of it; two oscillators joined by a capacitor, which lock half a period apart; and a network, where every node is an oscillator and every edge a capacitor. Neighbours push their phases apart, so the phases colour the graph. Maher and co-workers coupled up to nine vanadium dioxide oscillators. They coloured maps and solved Max-Cut problems within twenty-five cycles. Let me sum up.
+
+=== Slide 18 [Summary]: Summary: a VO₂ threshold switch; 2p2 recovers in 0.1–1 µs
+On the slide:
+  - A volatile threshold switch - on at 2.79 ± 0.09 V, off at 0.29 ± 0.03 V, in all four loops
+  - Transition at 61 ± 1 °C - the resistance falls about 10^3-fold; 58 ± 1 °C on cooling
+  - A thermal set needs a hot spot (inferred) - Joule heating 60 ± 6 K/mW; mean only 44 ± 1 °C at the set
+  - Fast dynamics (device 2p2) - set within 30 ns, recovery in 0.1–1 µs (supervisor's data, our evaluation)
+Takeaway: Next: Task 5 (10 kΩ, 1 nF, 2.0 V entered), predicted ≈ 55 kHz (40–64 kHz); then couple two
+Source line: Own measurements, device R5C5, 5 and 12 Nov 2026 · dynamics: supervisor's data, device 2p2, same chip and set-up, 22 Oct 2026; own evaluation
+Speaker says: To sum up: a vanadium dioxide nanogap switch has what the firing part of a neuron needs: a threshold, and a reset of its own. First, the loop: on at two point eight volts, off at zero point three, in all four loops. Second, the transition: the resistance falls a thousandfold at sixty-one degrees. Third, the heat: the device is its own thermometer, and a thermal set needs a hot spot. Fourth, the dynamics, on the neighbouring device two p two, from our evaluation of our supervisor's data: the set within thirty nanoseconds, the recovery in a tenth of a microsecond at low readout. Next, we will build the oscillator, predicted near fifty-five kilohertz, and then couple two of them.

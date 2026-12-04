@@ -1,0 +1,414 @@
+% H2: a sourced timeline of neuron models, memristive/VO2 devices and neuromorphic machines (1943-2026).
+\chapter{A short history: from the first neuron models to today's neuromorphic hardware}\label{ch:H2}
+
+\begin{takeaways}
+\begin{itemize}
+\item Three threads that started separately in the 1940s--1970s meet in our lab exercise: the
+  threshold neuron (McCulloch and Pitts 1943) and the Hodgkin--Huxley axon (1952)
+  \cite{mcculloch1943logical,hodgkin1952quantitative,nobel2024background}; the metal--insulator
+  transition of \VO{} (first reported by Morin in 1959, at about \SI{340}{\kelvin})
+  \cite{morin1959oxides,shao2018recent,pergament2016vanadium}; and computing with nonlinear oscillators
+  (von Neumann's patent, filed 28 April 1954; Goto's parametron, 1959)
+  \cite{vonneumann1957nonlinear,goto1959parametron}.
+\item The word ``neuromorphic'' comes from Carver Mead (book 1989, paper 1990). His motivating estimate:
+  a chip of 1990 spent about \SI{e-7}{\joule} per operation and a whole computer about
+  \SI{e-5}{\joule}, while the brain does about $10^{16}$ operations per second on a few watts,
+  ``a factor of 1 billion more efficient'' \cite{mead1990neuromorphic,mead1989analog}.
+\item Electrical self-oscillation of \VO{} in a simple source--resistor circuit is old: Taketa et al.\
+  reported it in \VO{} crystals in 1975 \cite{taketa1975new}; it was rediscovered in thin films in 2008
+  (up to more than \SI{0.5}{\mega\hertz}) \cite{lee2008metal} and about \SI{1}{\mega\hertz} in 2010
+  \cite{kim2010electrical}; the Budapest group reached \SI{167}{\mega\hertz} with planar \SI{30}{\nano\metre}-gap devices of the
+  same family (epitaxial film on sapphire with Au electrodes; our chip has Pt/Ti electrodes on \VO{} over \ce{SiO2}, manual Fig.~I.3.1b) \cite{pollner2026vo}.
+\item The memristor was postulated by Chua in 1971 and generalised to memristive systems in 1976
+  \cite{chua1971memristor,chua1976memristive}; HP linked it to a real \ce{TiO2} device in 2008
+  \cite{strukov2008missing}. Mott memristors then gave the 1960s neuristor idea (Crane) a scalable form:
+  Pickett et al.\ 2013 (two Mott memristors), Yi et al.\ 2018 (two \VO{} memristors, 23 biological
+  spiking behaviours) \cite{crane1962neuristor,pickett2013scalable,yi2018biological}.
+\item Machines grew from TrueNorth (2014: \num{e6} neurons, \num{256e6} synapses, \SI{63}{\milli\watt}
+  on a video task) \cite{merolla2014million} to Hala Point (2024: \num{1.15e9} neurons on 1152 Loihi~2
+  chips, at most \SI{2600}{\watt}, vendor figures) \cite{intel2024halapoint,sandia2024halapoint};
+  memristor crossbars went from a 3-class perceptron (2015) to full CNN and multi-task chips
+  (2020, 2022) \cite{prezioso2015training,yao2020fully,wan2022compute}.
+\item The device frontier of 2024 is our own sample family: nanogap \VO{} memristors set by
+  \SI{20}{\pico\second} pulses below \SI{1.7}{\volt} with a few fJ \cite{schmid2024picosecond}, and
+  coupled \VO{} oscillators solving Max-cut and colouring problems \cite{maher2024cmos}. In the same year
+  the physics Nobel Prize went to Hopfield and Hinton for the foundations of neural-network machine
+  learning \cite{nobel2024background}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A talk on a \VO{} memristor lab is a talk at the meeting point of three histories. The first is
+\emph{models}: how a neuron computes and how networks of them learn. The second is \emph{devices and
+materials}: which physical element can act as a synapse (a programmable resistance) or as a neuron (a
+threshold element that fires and recovers). The third is \emph{machines}: how many of these elements are
+wired into a computer, and at what energy cost. Fig.~\ref{H2:fig:timeline} places 19 dated milestones of
+the three threads on one time axis; it is the motivation slide of the talk.
+
+Two equations are enough to follow the models thread. The McCulloch--Pitts neuron forms a weighted sum
+of binary inputs and fires if it crosses a threshold \cite{mcculloch1943logical,nobel2024background},
+\begin{equation}
+  s_i = \Theta\Bigl(\sum_j w_{ij}s_j - \theta_i\Bigr),\qquad s\in\{0,1\},
+\end{equation}
+and the Hopfield network (1982) adds symmetric couplings and an energy function (thresholds set to zero, as in the Nobel Committee's presentation)
+\begin{equation}
+  E = -\sum_{i<j} w_{ij}\,s_i s_j ,
+\end{equation}
+which decreases under the asynchronous update, so stored patterns are minima of $E$
+\cite{hopfield1982neural,nobel2024background}. The same Ising-type energy is what coupled \VO{}
+oscillators minimise in an ``Ising machine'' \cite{maher2024cmos}: the 1982 model and the 2024 device
+paper are about the same mathematical object. The Hodgkin--Huxley model (1952) is the other root: a
+membrane capacitance charged by nonlinear, time-dependent ion conductances \cite{hodgkin1952quantitative}.
+A \VO{} threshold switch with a capacitor and a series resistor reproduces this structure in
+electronics: charge (integrate), switch to the metallic state (fire), cool back (recover)
+\cite{yi2018biological,pickett2013scalable}.
+
+The devices thread runs in parallel. The insulator--metal transition of \VO{} was reported in 1959
+\cite{morin1959oxides,shao2018recent}; in single crystals it lies at $T_t=\SI{340}{\kelvin}$ with a
+resistivity change of up to $10^5$ and about \SI{2}{\kelvin} hysteresis \cite{pergament2016vanadium}.
+\VO{} switches show an S-shaped (current-controlled) negative differential resistance, and a resistor
+plus this element relaxes into oscillation when the load line crosses the negative-slope branch
+\cite{pergament2016vanadium}. \emph{Sources disagree on the trigger:} Pickett et al.\ describe the
+transition in their Mott memristors as driven by Joule heating \cite{pickett2013scalable}, Kim et al.\
+explain \VO{} oscillations by a percolative MIT with coexisting metallic and insulating regions
+\cite{kim2010electrical}, and the host group's nanogap study is titled ``interplay of thermal and
+electronic effects'' \cite{posa2023interplay}. This is open point~3 of our report (thermal or field
+assisted set). The memristor concept supplies the language: a
+two-terminal element whose resistance depends on its history \cite{chua1971memristor,chua1976memristive}.
+A volatile \VO{} switch is a memristive \emph{system} with temperature (or metallic fraction) as its state
+variable, not a non-volatile memory; this is why it is used for neurons and oscillators, not for synaptic
+weights \cite{yi2018biological}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/H2/timeline}
+  \caption{Timeline of the three threads, 1940--2026. Each dot is a dated paper, patent or announcement
+  cited in this chapter. See the long empty gap in the devices lane between the first \VO{} oscillations
+  (1975) and their rediscovery (2008), and the crowding of all three lanes after 2008, when memristors,
+  deep learning and large spiking chips arrived within a few years of each other. Year of the patent
+  filing is used for von Neumann (1954), of the book for Mead (1989).
+  \owncredit{drawn with \file{Research/analysis/H2/timeline.py} from the sources of this chapter}}
+  \label{H2:fig:timeline}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Models and algorithms}
+
+\source{mcculloch1943logical}{McCulloch and Pitts 1943, Bull.\ Math.\ Biophys.}
+A neuroscientist and a logician proposed a neuron that forms a weighted sum of binary inputs and emits a
+binary output; this became ``a launch pad for later research into both biological and artificial neural
+networks'' \cite{nobel2024background}. Date and venue (vol.~5, pp.~115--133) are confirmed by the
+Crossref record. We did not open the original text; the content statement relies on the Nobel Committee's
+background document.
+
+\source{hebb1949organization}{Hebb 1949, book (Wiley)}
+Hebb proposed that the simultaneous and repeated activation of two neurons strengthens the synapse between
+them \cite{nobel2024background}. Hopfield's 1982 couplings are set by exactly this rule (pairwise
+correlations of the stored patterns) \cite{nobel2024background}. A memristor synapse whose conductance
+changes when pre- and post-synaptic pulses overlap is the hardware form of the same idea.
+
+\source{hodgkin1952quantitative}{Hodgkin and Huxley 1952, J.\ Physiol.}
+The quantitative model of membrane current and nerve conduction (vol.~117, pp.~500--544, confirmed by
+Crossref). Its structure (membrane capacitor, \ce{Na+} and \ce{K+} conductances with their own dynamics)
+is the template that Yi et al.\ copy with two oppositely biased \VO{} memristors, and their circuit has
+``the same dimensionality as the HH model'' \cite{yi2018biological}.
+
+\source{rosenblatt1958perceptron}{Rosenblatt 1958, Psychol.\ Rev.}
+The perceptron: a feedforward network for image interpretation, also built in hardware, with adjustable
+weights between the middle and the output layer \cite{nobel2024background}.
+\emph{Dates disagree:} the Nobel background dates the proposal to 1957 (it cites Rosenblatt's 1962 book) while the
+journal paper is 1958 \cite{rosenblatt1958perceptron,nobel2024background}; on a slide ``1957/58'' is safe.
+
+\source{minsky1969perceptrons}{Minsky and Papert 1969, book (MIT Press)}
+The book pointed out that single-layer perceptrons cannot solve non-linear problems such as XOR, which
+``led to a hiatus funding-wise for ANN research'' \cite{nobel2024background}.
+
+\source{hopfield1982neural}{Hopfield 1982, PNAS}
+A network of simple equivalent elements with an emergent content-addressable memory ``which correctly
+yields an entire memory from any subpart of sufficient size''; the collective properties are ``only weakly
+sensitive to details of the modeling or the failure of individual devices'' and the model is ``readily
+adapted to integrated circuits'' \cite{hopfield1982neural}. The robustness argument is the one that makes
+imperfect analogue devices (such as our device-to-device spread) acceptable in such networks.
+
+\source{rumelhart1986learning}{Rumelhart, Hinton and Williams 1986, Nature}
+Showed that networks with one or more hidden layers can be trained by gradient descent on the output
+error (backpropagation), and that hidden layers solve tasks known to be unsolvable without them. The
+Nobel Committee notes that the scheme had been used before by others and was ``reinvented'' here
+\cite{nobel2024background}. The paper itself was not opened (Nature, paywalled).
+
+\source{maass1997networks}{Maass 1997, Neural Networks}
+Classified networks of spiking neurons as the ``third generation'' of neural network models (title
+confirmed by Crossref) \cite{maass1997networks}. Only the bibliographic record was checked, so no result of the paper is quoted here.
+
+\source{krizhevsky2017imagenet}{Krizhevsky, Sutskever and Hinton, NIPS 2012 (journal version CACM 2017)}
+A five-convolutional-layer network with 60 million parameters and \num{650000} neurons (the model
+of the paper, tested on ILSVRC-2010), trained on GPUs; a variant of it (an ensemble of seven CNNs, partly
+pre-trained) won ILSVRC-2012 with a top-5 test error of \SI{15.3}{\percent} against \SI{26.2}{\percent}
+for the second-best entry \cite{krizhevsky2017imagenet}. Deep networks on GPUs became the dominant approach after this result.
+
+\source{nobel2024background}{Nobel Committee for Physics 2024, scientific background}
+The 2024 physics prize went to John J.\ Hopfield and Geoffrey Hinton ``for foundational discoveries and
+inventions that enable machine learning with artificial neural networks''. The background document
+(8 October 2024) links Hopfield's equations to the Weiss molecular field and the energy of a magnet, and
+describes Hinton's Boltzmann machine (1983--1985) as a stochastic extension of the 1982 model
+\cite{nobel2024background}. Useful in the talk: physicists see neural networks as spin systems, which is
+also the language of \VO{} oscillator Ising machines \cite{maher2024cmos}.
+
+\subsection{Devices and materials}
+
+\source{morin1959oxides}{Morin 1959, Phys.\ Rev.\ Lett.}
+``Oxides which show a metal-to-insulator transition at the N\'eel temperature'' (Bell Labs); the review
+of Shao et al.\ states that the MIT of \VO{} ``was first reported by Morin in 1959''
+\cite{morin1959oxides,shao2018recent}. The transition temperature used today, \SI{340}{\kelvin} in single
+crystals (resistivity change up to $10^5$ within \SI{0.1}{\kelvin}, hysteresis about \SI{2}{\kelvin}), is
+quoted from the review of Pergament et al.\ \cite{pergament2016vanadium}; the group's own nanogap paper
+writes $T\approx\SI{68}{\celsius}$ \cite{posa2023interplay}. The original PRL is paywalled and was not
+opened.
+
+\source{crane1962neuristor}{Crane 1962, Proc.\ IRE}
+``Neuristor---a novel device and system concept'' \cite{crane1962neuristor}. Yi et al.\ summarise: the
+neuristor axon was first proposed by H.~Crane in the early 1960s, ``but the scalability of these early
+proposals were poor due to the needs of either inductors or bipolar thyristors''; Mott memristors remove
+that obstacle \cite{yi2018biological}. In the same issue Nagumo, Arimoto and Yoshizawa described ``an
+active pulse transmission line simulating nerve axon'' \cite{nagumo1962active} (title-level only here).
+
+\source{chua1971memristor}{Chua 1971, IEEE Trans.\ Circuit Theory; Chua and Kang 1976, Proc.\ IEEE}
+Chua ``reasoned from symmetry arguments that there should be a fourth fundamental element, which he
+called a memristor'' \cite{chua1971memristor,strukov2008missing}; Chua and Kang generalised it to
+memristive devices and systems \cite{chua1976memristive}, the class that includes volatile threshold
+switches with an internal state variable.
+
+\source{taketa1975new}{Taketa et al.\ 1975, Appl.\ Phys.\ Lett.}
+``New oscillation phenomena in \VO{} crystals'' (vol.~27, pp.~212--214): according to the abstract
+record, electrical oscillations with a rectangular-pulse waveform appear in \VO{} crystals in the
+temperature region of the phase transition, with voltage and frequency depending on ambient temperature
+\cite{taketa1975new}. Only the abstract record was available; the frequencies are not quoted here.
+
+\source{strukov2008missing}{Strukov et al.\ 2008, Nature (HP Labs)}
+Showed with a simple analytical model that memristance arises in nanoscale systems where electronic and
+ionic transport are coupled, and identified it in \ce{TiO2} cross-point switches \cite{strukov2008missing}.
+This paper started the present memristor field; note that HP's device is a non-volatile, ionic memristor,
+while \VO{} is a volatile, thermally driven (Mott) one.
+
+\source{lee2008metal}{Lee et al.\ 2008, Appl.\ Phys.\ Lett.; Kim et al.\ 2010, J.\ Appl.\ Phys.}
+Room-temperature oscillation of a two-terminal \VO{} thin-film device in a circuit of only a DC source,
+the device and a series resistor; the frequency is tuned by the voltage and reaches more than
+\SI{0.5}{\mega\hertz} \cite{lee2008metal}. Kim et al.\ (same ETRI group with Basov's group) studied the
+oscillations systematically and attributed them to the percolative MIT and coexisting metal and insulator
+regions \cite{kim2010electrical}; they report frequencies up to about \SI{1}{\mega\hertz}. Thirty-three
+years separate this ``rediscovery'' from Taketa's report.
+
+\source{pickett2013scalable}{Pickett, Medeiros-Ribeiro and Williams 2013, Nature Mater.}
+A neuristor ``built using two nanoscale Mott memristors'' that show transient memory and negative
+differential resistance from a Joule-heating-driven insulator--conductor transition; it shows
+``all-or-nothing spiking with signal gain and diverse periodic spiking'' \cite{pickett2013scalable}. Yi et al.\ cite Pickett and Williams 2012 for niobium-oxide Mott memristors (\NbO{} electroformed from
+\ce{Nb2O5}) \cite{yi2018biological}, not \VO{}; that the 2013 neuristor used the same \NbO{} devices is
+\unverified{very likely, but the material is not named in the abstract and the 2013 text was not read}.
+
+\source{yi2018biological}{Yi et al.\ 2018, Nat.\ Commun.\ (course reference 4)}
+Electroforming-free \VO{} nano-crossbar memristors (yield above \SI{98}{\percent}, below
+\SI{13}{\percent} coefficient of variation of the threshold voltage for 50--\SI{600}{\nano\metre}
+devices, more than 26.6 million cycles) built into a two-memristor neuron that showed 23 types of
+biological spiking behaviour \cite{yi2018biological}. They argue \VO{} is better than \NbO{}: in
+simulation its Mott transition is 100 times faster at about \SI{16}{\percent} of the energy
+\cite{yi2018biological} (a simulation, not a measurement). Fig.~\ref{H2:fig:yi} shows the circuit.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\linewidth]{figures/H2/yi2018_fig1}
+  \caption{The 1952 Hodgkin--Huxley picture rebuilt with two \VO{} memristors. (a, b) Neuron and its
+  \ce{Na+}/\ce{K+} channels; (c) the circuit: two oppositely biased memristors $X_1$, $X_2$ with membrane
+  capacitors $C_1$, $C_2$ and load resistors; (d) the Pt/\VO/Pt crossbar device; (e) its volatile,
+  hysteretic $I$--$V$ curve under voltage and current forcing. Compare (e) with our R5C5 loop: same shape,
+  thresholds of about \SI{1.2}{\volt}/\SI{0.4}{\volt} here against \SI{2.79}{\volt}/\SI{0.29}{\volt} in ours.
+  \credit{yi2018biological}{Fig.~1}{CC BY 4.0}}
+  \label{H2:fig:yi}
+\end{figure}
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano (the host group)}
+Nanoscale \VO{} devices in a broadband test circuit: low-resistance states set by \SI{20}{\pico\second}
+pulses of less than \SI{1.7}{\volt} amplitude, with \SI{15}{\pico\second} incubation time and switching
+energies ``starting from a few femtojoule''; the metal-to-insulator return also happens within hundreds
+of picoseconds at these sizes \cite{schmid2024picosecond}. Earlier electrical work had needed
+$\geq\SI{300}{\pico\second}$ set times and $\geq\SI{100}{\femto\joule}$ \cite{schmid2024picosecond}.
+
+\source{pollner2026vo}{Pollner et al.\ 2026, Adv.\ Electron.\ Mater.\ (the host group)}
+By optimising the sample and circuit layout of the same family of planar \VO{} nanogap device (on sapphire, Au electrodes; gap about
+\SI{30}{\nano\metre}, V-shaped electrode facing a straight one), the oscillation frequency was raised by
+more than an order of magnitude into the \SI{100}{\mega\hertz} range, with a record of
+\SI{167}{\mega\hertz} \cite{pollner2026vo}.
+
+\subsection{Machines}
+
+\source{vonneumann1957nonlinear}{von Neumann, US Patent 2,815,488 (filed 1954, granted 1957)}
+A nonlinear capacitance or inductance driven at twice its resonance oscillates at the subharmonic with one
+of two phases that differ by $\pi$; a weak input selects the phase, so the element amplifies, stores a
+two-way alternative, and can be combined into majority and other logic \cite{vonneumann1957nonlinear}.
+Goto's parametron is the same principle; his 1959 Proc.\ IRE paper describes it as a digital computing
+element using parametric oscillation \cite{goto1959parametron}, and Wigington's ``A new concept in
+computing'' (1959) is the US counterpart cited by the lab manual \cite{wigington1959new}. The
+timeline in the review of Todri-Sanial et al.\ lists von Neumann 1954 and Goto 1959 as the start of
+computing with oscillators \cite{todrisanial2024computing}. A phase-binarised \VO{} Ising machine (sub-harmonic injection locking) \cite{maher2024cmos}
+is a direct descendant.
+
+\source{mead1990neuromorphic}{Mead 1990, Proc.\ IEEE; Mead 1989, book}
+Mead argued that biological solutions are ``many orders of magnitude more effective'' for ill-conditioned
+problems. His numbers: a microprocessor does about $10^7$ operations/s at about \SI{1}{\watt}, i.e.\ about
+\SI{e-7}{\joule} per operation on a chip and \SI{e-5}{\joule} at box level; the ultimate silicon would
+reach about \SI{e-9}{\joule}; the brain does about $10^{16}$ operations/s at a few watts, ``a factor of 1
+billion more efficient than our present digital technology'' \cite{mead1990neuromorphic}. The paper notes
+the book \emph{Analog VLSI and Neural Systems} (Addison-Wesley) \cite{mead1989analog}. That the term was
+coined by Mead in the late 1980s is also stated by the master-plan perspective of Mehonic and Kenyon
+(Nature 2022) \cite{mehonic2022brain}.
+
+\source{merolla2014million}{Merolla et al.\ 2014, Science (IBM TrueNorth)}
+A 5.4-billion-transistor chip with 4096 neurosynaptic cores, 1 million programmable spiking neurons and
+256 million synapses; on $400\times240$-pixel video at 30 frames/s it consumes \SI{63}{\milli\watt}
+\cite{merolla2014million}. In the same year the SpiNNaker project (Manchester) was described in Proc.\ IEEE
+\cite{furber2014spinnaker} (title-level here).
+
+\source{prezioso2015training}{Prezioso et al.\ 2015, Nature}
+Transistor-free metal-oxide memristor crossbar operated as a single-layer perceptron, trained in situ
+with a delta rule to classify $3\times3$-pixel black-and-white images into three classes perfectly
+\cite{prezioso2015training}. Tiny, but the start of the memristor-crossbar line of this chapter.
+
+\source{davies2021advancing}{Davies et al.\ 2018, IEEE Micro; Davies et al.\ 2021, Proc.\ IEEE (Intel Loihi)}
+Loihi implements \num{131072} leaky integrate-and-fire neurons, digital and discrete-time, on 128 cores
+in an asynchronous mesh with on-chip learning rules \cite{davies2018loihi,davies2021advancing}. The 2018
+paper is paywalled; the numbers come from the open 2021 survey.
+
+\source{yao2020fully}{Yao et al.\ 2020, Nature}
+Eight 2048-cell memristor arrays implement a five-layer CNN with a hybrid training method that adapts to
+device imperfections; MNIST accuracy above \SI{96}{\percent}, energy efficiency ``more than two orders of
+magnitude greater'' than state-of-the-art GPUs \cite{yao2020fully}.
+
+\source{wan2022compute}{Wan et al.\ 2022, Nature (NeuRRAM)}
+An RRAM compute-in-memory chip with reconfigurable cores: \SI{99.0}{\percent} on MNIST,
+\SI{85.7}{\percent} on CIFAR-10, \SI{84.7}{\percent} on Google speech commands, at an energy efficiency
+two times better than previous RRAM-CIM chips \cite{wan2022compute}.
+
+\source{modha2023neural}{Modha et al.\ 2023, Science (IBM NorthPole)}
+A digital, memory-intertwined inference architecture: on ResNet50, relative to a GPU in a comparable
+\SI{12}{\nano\metre} process, 25 times higher frames/s per watt and 22 times lower latency
+\cite{modha2023neural}. A reminder that ``brain-inspired'' today often means architecture (memory next to
+compute), not spiking devices.
+
+\source{intel2024halapoint}{Intel press release 17 April 2024; Sandia Lab News 18 April 2024 (Hala Point)}
+1152 Loihi~2 processors (Intel~4 process), 1.15 billion neurons, 128 billion synapses on \num{140544}
+cores, at most \SI{2600}{\watt}; Intel quotes up to 20 petaops and above 15 TOPS/W for 8-bit deep networks
+\cite{intel2024halapoint}. Sandia received it on 1 February 2024 and calls it ``believed to be the biggest
+brain-based computing system in the world'' \cite{sandia2024halapoint}. These are vendor figures, not
+peer-reviewed benchmarks.
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat.\ Commun.\ (course reference 5)}
+Up to nine crossbar \VO{} oscillators integrated on silicon solve graph colouring, Max-cut and Max-3SAT by
+mapping them on an Ising Hamiltonian; sub-harmonic injection locking binarises the phases, and the
+network settles within 25 oscillation cycles \cite{maher2024cmos}.
+
+\section{Synthesis}
+
+Read together, the sources show three things. First, almost every idea in the lab exercise is old:
+the threshold neuron (1943) and the conductance-based membrane model (1952), oscillator logic (1954/1959), the \VO{} transition (1959),
+the neuristor (early 1960s), the memristor (1971) and \VO{} self-oscillation (1975). What is new since
+2008 is \emph{scale and speed}: nanometre devices that switch in picoseconds with femtojoules, and the
+lithography to make many of them \cite{schmid2024picosecond,yi2018biological}. Second, the two device
+families play different roles: non-volatile, ionic memristors (HP's \ce{TiO2}, RRAM crossbars) store
+weights and do matrix--vector products \cite{strukov2008missing,prezioso2015training,yao2020fully,wan2022compute};
+volatile Mott devices (\NbO, \VO) are neurons and oscillators
+\cite{pickett2013scalable,yi2018biological,maher2024cmos}. Third, the largest working neuromorphic
+machines (TrueNorth, Loihi, Hala Point) are digital CMOS; memristive and Mott hardware is still at the
+chip or few-device level \cite{merolla2014million,davies2021advancing,intel2024halapoint}.
+
+\begin{table}[H]
+\centering\small
+\caption{Scale and energy markers along the timeline (as given by each source).}
+\label{H2:tab:scale}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Year & System & Scale & Energy or power \\
+\midrule
+1990 & chip / brain (Mead) & $10^{7}$ / $10^{16}$ op/s & \SI{e-7}{\joule}/op / ``$10^9$ times better'' \cite{mead1990neuromorphic} \\
+2014 & TrueNorth & \num{e6} neurons, \num{256e6} synapses & \SI{63}{\milli\watt} (video task) \cite{merolla2014million} \\
+2015 & memristor crossbar & single-layer perceptron, 3 classes & -- \cite{prezioso2015training} \\
+2018 & Loihi & \num{131072} neurons, 128 cores & -- \cite{davies2021advancing} \\
+2018 & \VO{} neuron & 2 memristors & -- (23 behaviours) \cite{yi2018biological} \\
+2020 & memristor CNN & $8\times2048$ cells & $>100\times$ GPU efficiency \cite{yao2020fully} \\
+2024 & Hala Point & \num{1.15e9} neurons & $\leq\SI{2600}{\watt}$ \cite{intel2024halapoint} \\
+2024 & \VO{} nanogap switch & 1 device & a few fJ per set, \SI{20}{\pico\second} \cite{schmid2024picosecond} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{caution}
+Two common slips. (1) Pickett and Williams' Mott memristors of 2012 were niobium oxide, not \VO{} \cite{yi2018biological}; \unverified{the 2013 neuristor most likely too}.
+(2) ``Neuromorphic'' was coined for \emph{analogue} VLSI circuits exploiting transistor physics
+\cite{mead1990neuromorphic}; the big machines called neuromorphic today are mostly digital. Dates also
+vary between sources: Rosenblatt 1957 or 1958, von Neumann 1954 (filing) or 1957 (grant), Mead 1989
+(book) or 1990 (paper).
+\end{caution}
+
+\begin{ourlab}
+\textbf{Where our measurement sits.} Our R5C5 device is a direct descendant of the devices lane: the
+Morin transition (we measured \TIMT{} = \SI{60.7}{\celsius} on heating against the \SI{340}{\kelvin}
+(\SI{67}{\celsius}) single-crystal value \cite{pergament2016vanadium} and the \SI{68}{\celsius} the group
+quotes \cite{posa2023interplay}; our loop centre, \SI{59.4}{\celsius}, lies \SIrange{5.6}{8.5}{\kelvin} below the
+\SIrange{65}{68}{\celsius} of crystals and about \SI{3}{\kelvin} below the group's published nanogap device, 66.2/\SI{59.0}{\celsius},
+with about \SI{2}{\kelvin} of absolute-scale uncertainty, Chapter~\ref{ch:S1}), turned into a volatile threshold switch (\Vset{} = \SI{2.79(9)}{\volt},
+\Vreset{} = \SI{0.29(3)}{\volt}) of the kind Pickett and Yi used for neurons.
+
+\textbf{Energy, against the timeline.} Our failed pulse delivered about
+$P\,t = \SI{1.6}{\milli\watt}\times\SI{333}{\nano\second}\approx\SI{0.53}{\nano\joule}$ without switching
+(\SIrange{1.5}{1.6}{\milli\watt}, below the only pulsed threshold measured on this chip: device 2p2 did not set at
+\SIrange{2.3}{2.9}{\milli\watt} and set at \SIrange{3.8}{4.5}{\milli\watt}; Chapter~\ref{ch:S1}).
+The same group set devices of this family with a few fJ in \SI{20}{\pico\second}
+\cite{schmid2024picosecond}: a ratio of about $\SI{0.5}{\nano\joule}/\SI{5}{\femto\joule}=10^5$. This
+is not a failure of the method but a statement that our devices (larger effective gap or heated volume,
+ageing) are far from the optimised ones; the DC set power of \SI{0.26(2)}{\milli\watt} (four loops) points the same way.
+For scale: Mead's brain estimate is a few watts over $10^{16}$ operations/s, i.e.\ about
+\SI{e-16}{\joule} per synaptic event \cite{mead1990neuromorphic}; one fJ switching is \SI{e-15}{\joule}.
+
+\textbf{Oscillator.} We did not build the oscillator; the settled design estimate is about
+55 to \SI{60}{\kilo\hertz} (consolidated \SI{58}{\kilo\hertz}; 45 to \SI{70}{\kilo\hertz} over the measured \Vset{} drift) with
+\RS{} = \SI{10}{\kilo\ohm}, $C$ = \SI{1}{\nano\farad}, $V_0=\SI{4}{\volt}$: a model prediction, nothing was measured; the
+report's about 90 to \SI{100}{\kilo\hertz} neglects the current through the high resistance state (Chapter~\ref{ch:S1}). This is a factor of
+about 9 to 17 below what was reported in 2008--2010 (\SIrange{0.5}{1}{\mega\hertz} with a standard series
+resistor, plus an added capacitor in the tuning experiments) \cite{lee2008metal,kim2010electrical}; by optimising the sample and circuit layout and minimising
+stray capacitance, the host group reached \SI{167}{\mega\hertz} \cite{pollner2026vo}. In the kHz--MHz
+range the external $RC$ sets the frequency; near \SI{100}{\mega\hertz} the device's own set and reset
+times become the limit, which is what Pollner et al.\ study \cite{pollner2026vo}. The ratio of the
+2026 record to the 2008--2010 values is thus more than 100.
+
+\textbf{One sentence for the talk.} ``The physics we used is 67 years old, the circuit idea 64, but only
+in the last few years have \VO{} devices become small enough to switch in picoseconds with femtojoules,
+and that is what makes them interesting for neuromorphic and Ising-type computing.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Who coined ``neuromorphic'', and what did it mean originally?}{Carver Mead, late 1980s (book 1989,
+Proc.\ IEEE paper 1990): analogue VLSI circuits that use device physics to compute like neural systems,
+motivated by an estimated factor of about $10^9$ energy advantage of the brain over digital electronics
+\cite{mead1990neuromorphic,mead1989analog}.}
+
+\QA{Is the memristor in your lab the same as HP's 2008 memristor?}{No. HP's \ce{TiO2} device is a
+non-volatile ionic switch \cite{strukov2008missing}; \VO{} is a volatile switch driven by the
+insulator--metal transition, a memristive \emph{system} in Chua and Kang's sense
+\cite{chua1976memristive}, used as a neuron or oscillator rather than as a weight.}
+
+\QA{When were \VO{} oscillators first observed?}{Taketa et al.\ reported electrical oscillations in \VO{}
+crystals in 1975 \cite{taketa1975new}; thin-film devices in a source--resistor circuit were shown in 2008
+(above \SI{0.5}{\mega\hertz}) \cite{lee2008metal}; the record is now \SI{167}{\mega\hertz}
+\cite{pollner2026vo}.}
+
+\QA{What links Hopfield's 1982 network and a \VO{} Ising machine?}{Both minimise an Ising energy
+$E=-\sum w_{ij}s_is_j$; in the Ising machine the spins are the binarised phases of coupled \VO{}
+oscillators \cite{hopfield1982neural,nobel2024background,maher2024cmos}. The phase-encoding idea itself goes
+back to von Neumann's 1954 patent and Goto's parametron \cite{vonneumann1957nonlinear,goto1959parametron}.}
+
+\QA{Why are the biggest neuromorphic systems still digital CMOS?}{Because CMOS is mature: TrueNorth
+(\num{e6} neurons) and Hala Point (\num{1.15e9} neurons) are built from standard processes
+\cite{merolla2014million,intel2024halapoint}, while memristive and Mott devices still suffer from
+variability (as our one-in-five switching yield illustrates) and are demonstrated at the level of single
+chips or a few devices \cite{yao2020fully,maher2024cmos}.}

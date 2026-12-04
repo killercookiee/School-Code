@@ -1,0 +1,241 @@
+{
+ "id": "W2",
+ "title": "Current filaments and S-type negative differential resistance: why the low resistance state holds a constant voltage",
+ "summary": "Oxides whose conductivity rises with temperature show a thermal, current-controlled (S-type) NDR in which a uniform current constricts into a hot channel (Gibson 2016, Goodwill 2019, Brown 2023). Once the channel is metallic it widens with current, so its resistance falls as 1/I while the voltage stays fixed (Kumar 2013 imaging; Karpov 2011 theory); the group's own 30 nm nanogap shows the same pinned LRS bias of 0.2-0.3 V (Schmid 2024 Fig. 1e), and our R5C5 holds 230.6 mV while R_LRS falls 452 -> 133 Ohm and the power rises 201 -> 400 uW. For a gap cooled through ideal electrodes the peak temperature rise is V^2/(8 kappa rho), independent of geometry, so a constant V means a constant peak temperature; our data give an effective kappa*rho = 2.1e-4 V^2/K, but a film resistivity read from Kumar 2013 predicts only 0.06-0.10 V, so the electrodes are not ideal sinks and the inferred rho (5.6e-3 Ohm cm) is an effective parameter. Because the device pins V, the series resistor sets the LRS current (a property of the circuit; our I is computed from V on RS, so the landing current is not an independent test); the reset is neither a load-line tangency (model 0.17-0.27 mA) nor Karpov's R_L/2 holding point (1.09 kOhm vs 447 Ohm): the filament collapses at a minimum size at 201 uW. The holding current sets the upper edge of the oscillator window: 3.72 V < V0 < 7.01 V at 10 kOhm, no window at 2.17 kOhm, opening above RS = 4.30 kOhm.",
+ "key_numbers": [
+  {
+   "quantity": "LRS plateau voltage of R5C5 (I > 1.2 mA)",
+   "value": "230.6 +- 1.2 mV (s.d., n=223)",
+   "source_key": "own (G2a, W2 script)",
+   "where_in_source": "analysis/W2/run_output.txt"
+  },
+  {
+   "quantity": "LRS current set by circuit (not an independent test: I computed from V on RS)",
+   "value": "(3.10-0.231)/2170 = 1.32 mA after set; 1.74 mA at 4 V drive",
+   "source_key": "own",
+   "where_in_source": "analysis/W2/run_output.txt"
+  },
+  {
+   "quantity": "Oscillator V0 window, RS = 10 kOhm",
+   "value": "3.72-7.01 V; none for 2.17 kOhm; opens at RS > 4.30 kOhm",
+   "source_key": "own",
+   "where_in_source": "analysis/W2/run_output.txt"
+  },
+  {
+   "quantity": "kappa*rho from electrode-sunk limit",
+   "value": "2.07e-4 V^2/K (lead 0); 1.39e-4 (30 Ohm); 0.84e-4 (60 Ohm)",
+   "source_key": "own",
+   "where_in_source": "analysis/W2/results.json"
+  },
+  {
+   "quantity": "Filament thermal resistance dT/P (inferred for the LRS hot region; not the measured 60 K/mW HRS mean heating)",
+   "value": "160 K/mW at reset, 80 K/mW at top of sweep (lead 60 Ohm: 185/146)",
+   "source_key": "own",
+   "where_in_source": "analysis/W2/results.json"
+  },
+  {
+   "quantity": "Model load-line tangency (edge+area model)",
+   "value": "0.17-0.27 mA vs measured reset 0.67 mA",
+   "source_key": "own",
+   "where_in_source": "analysis/W2/run_output.txt"
+  },
+  {
+   "quantity": "Hot channel width in 10 um VO2 device",
+   "value": "~3 um; 2.6+-0.1 um below 336.5 K, 1.7+-0.1 um above",
+   "source_key": "brown2023electrothermal",
+   "where_in_source": "p. 13-15, Table 1 (accepted manuscript)"
+  },
+  {
+   "quantity": "Current-density FWHM narrowing in TaOx NDR (simulation)",
+   "value": "2.26 -> 0.84 um, factor 2.7",
+   "source_key": "goodwill2019spontaneous",
+   "where_in_source": "Fig. 3b text"
+  },
+  {
+   "quantity": "VO2 filament width vs current, 16 um gap",
+   "value": "0 to ~22 um between ~6 and 25 mA (read from plot)",
+   "source_key": "kumar2013local",
+   "where_in_source": "Fig. 2b"
+  },
+  {
+   "quantity": "V_OFF, I_OFF of 16 um VO2 device",
+   "value": "~4.2 V, ~3.6 mA (read from plot)",
+   "source_key": "kumar2013local",
+   "where_in_source": "Fig. 1b"
+  },
+  {
+   "quantity": "LRS bias of the group's 30 nm nanogap",
+   "value": "~0.2-0.3 V up to 3 mA (read); set/reset ~550/250 mV",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 1e and text p. 2"
+  },
+  {
+   "quantity": "Holding point in thermodynamic filament theory",
+   "value": "R_max = R_L/2; V_h_inf = V_h/sqrt(3); r ~ sqrt(I)",
+   "source_key": "karpov2011thermodynamics",
+   "where_in_source": "Eqs. 9-12, p. 3"
+  },
+  {
+   "quantity": "NbO2 thermal resistance below/above MIT",
+   "value": "1.4e6 -> 1.9e6 K/W",
+   "source_key": "kumar2017physical",
+   "where_in_source": "Results, thermoreflectance and modeling"
+  },
+  {
+   "quantity": "Sub-threshold activation energy of polycrystalline VO2 filament devices",
+   "value": "~0.25 eV (ours 0.24 eV, G2a)",
+   "source_key": "nandi2020understanding",
+   "where_in_source": "Section 3.3, Fig. 6b"
+  },
+  {
+   "quantity": "Electrode-sunk V_h with film resistivity from Kumar 2013 (rho 4-10e-4 Ohm cm read from Fig. 1a)",
+   "value": "0.06-0.10 V vs measured 0.231 V",
+   "source_key": "own / kumar2013local",
+   "where_in_source": "chapter ourlab item 4"
+  }
+ ],
+ "sources": [
+  {
+   "key": "gibson2016accurate",
+   "doi": "10.1063/1.4939913",
+   "title": "An accurate locally active memristor model for S-type negative differential resistance in NbOx",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "S-type NDR of NbOx is thermal feedback (abstract only; CC BY but PDF not fetchable)"
+  },
+  {
+   "key": "karpov2011thermodynamics",
+   "doi": "10.1063/1.3592983",
+   "title": "Thermodynamics of second phase conductive filaments",
+   "year": 2011,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "theory: r ~ sqrt(I), constant voltage at high current, holding at R_L/2"
+  },
+  {
+   "key": "goodwill2019spontaneous",
+   "doi": "10.1038/s41467-019-09679-9",
+   "title": "Spontaneous current constriction in threshold switching devices",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "SJEM imaging of constriction in NDR; load-line tangency criterion"
+  },
+  {
+   "key": "brown2023electrothermal",
+   "doi": "10.1002/adma.202205451",
+   "title": "Electro-Thermal Characterization of Dynamical VO2 Memristors via Local Activity Modeling",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "thermoreflectance: ~3 um hot channel in VO2, narrowing at threshold; cites Ridley"
+  },
+  {
+   "key": "nandi2019current",
+   "doi": "10.1002/adfm.201906731",
+   "title": "Current localization and redistribution as the basis of discontinuous current controlled NDR in NbOx",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "core-shell model: S-type vs snap-back set by shell resistance"
+  },
+  {
+   "key": "nandi2020understanding",
+   "doi": "10.1063/5.0027875",
+   "title": "Understanding modes of negative differential resistance in amorphous and polycrystalline vanadium oxides",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VOx filaments: S-type vs snap-back, Ea 0.25 eV, Vth and Vh fall with T"
+  },
+  {
+   "key": "kumar2013local",
+   "doi": "10.1002/adma.201302046",
+   "title": "Local Temperature Redistribution and Structural Transition During Joule-Heating-Driven Conductance Switching in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "imaged LRS filament widening with current; T_max at cooling T_IMT before OFF"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "group's nanogap: pinned LRS bias 0.2-0.3 V, R_LRS tuned by RS"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "V-shaped tip focuses switching to a single metallic spot"
+  },
+  {
+   "key": "kumar2017physical",
+   "doi": "10.1038/s41467-017-00773-4",
+   "title": "Physical origins of current and temperature controlled negative differential resistances in NbO2",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "uniform-current alternative: Rth rises 1.4e6 -> 1.9e6 K/W in metallic state"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/W2/W2_fig_lrs_model.pdf",
+   "caption": "Our LRS points with the filament model, lead-resistance band, constant-power hyperbola and load line; inferred thermal resistance and filament fraction vs current",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/W2/kumar2013_fig2.png",
+   "caption": "Kumar 2013: VO2 filament widening with current (private study only)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/W2/schmid2024_fig1ef.png",
+   "caption": "Schmid 2024: pinned LRS bias in the group's nanogap (CC BY)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One plot: our LRS plateau at 0.23 V with the 2.17 kOhm load lines through set landing and reset; annotate 1.32 predicted vs 1.345 mA measured",
+  "Side by side: Schmid Fig. 1e (group's nanogap) and our LRS branch: same pinned voltage",
+  "Cartoon: filament width grows with I at fixed V (Kumar 2013 micrographs)",
+  "Oscillator window: V_set+I_set RS < V0 < V_reset+I_reset RS, 3.72-7.01 V at 10 kOhm"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why is the LRS voltage constant?",
+   "a": "A metallic channel widens with current (our inference from the constant voltage); resistance ~1/w and heat loss ~w, so the heat balance fixes V, not w. Such filaments were imaged in larger VO2 devices (Kumar 2013)."
+  },
+  {
+   "q": "Why does the sweep jump at set?",
+   "a": "The NDR is steeper than the -RS load line; the state jumps along the load line onto the 0.23 V plateau, where RS fixes the current, about (3.10-0.23)/2.17 kOhm = 1.3 mA."
+  },
+  {
+   "q": "Why reset at 0.67 mA?",
+   "a": "Not a load-line tangency (branch slope -300 vs -2170 Ohm); the filament collapses at a minimum size/power of 201 uW, hot spot at the cooling transition."
+  },
+  {
+   "q": "Filament or uniform current?",
+   "a": "DC cannot decide; Kumar 2017 NbO2 shows uniform current with larger metallic Rth; VO2 imaging favours filaments."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Lead resistance unknown (0 to ~57 Ohm, bounded by metallic R(T)); a 60 Ohm lead turns the plateau into a falling branch and changes kappa*rho by 2.5x",
+  "kappa_LRS = 3.67 W/mK and kappa_sub = 2.13 W/mK are taken from chapter B8's quotation of Posa's supplement, not re-checked",
+  "Readings from Schmid Fig. 1e and Kumar 2013 Figs. 1b/2b are by eye",
+  "Karpov's holding condition R_L/2 predicts 1.09 kOhm at reset; measured 447 Ohm: theory (vertical chalcogenide filament) does not fit",
+  "G3a's single LRS thermal resistance 184 K/mW (a model fit parameter, not a measurement; from reset power with assumed T0 = 22 C) is a value at the reset; distinct from the measured mean heating of the current path in the HRS (60 +- 6 K/mW) and from what a purely thermal set would need (130-144 K/mW, local hot spot inferred, not imaged); with a pinned edge temperature it halves at the top of the sweep",
+  "Ridley 1963 not opened (paywall); the prediction is cited through Brown 2023",
+  "Gibson 2016 read as abstract only",
+  "Inferred rho = 5.6e-3 Ohm cm is an effective parameter: with a film resistivity the ideal-electrode model gives 0.06-0.10 V, 2.4-4x below the measured plateau",
+  "The load-line landing match (1.32 vs 1.345 mA) is by construction of the measurement (I = V_AI1/RS), not evidence"
+ ]
+}

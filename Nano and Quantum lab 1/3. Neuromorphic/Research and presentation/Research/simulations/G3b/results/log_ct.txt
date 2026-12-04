@@ -1,0 +1,14 @@
+{'kind': 'C', 'value': 2e-12, 'in': 0, 'anti': 1, 'other': 9, 'f_kHz_mean': 60.3683908631874}
+{'kind': 'C', 'value': 5e-12, 'in': 0, 'anti': 3, 'other': 7, 'f_kHz_mean': 60.266763418375284}
+{'kind': 'C', 'value': 1e-11, 'in': 0, 'anti': 1, 'other': 9, 'f_kHz_mean': 60.019829692682634}
+{'kind': 'C', 'value': 2e-11, 'in': 0, 'anti': 8, 'other': 2, 'f_kHz_mean': 59.68024582462281}
+{'kind': 'C', 'value': 5e-11, 'in': 0, 'anti': 10, 'other': 0, 'f_kHz_mean': 58.58588042635565}
+{'kind': 'C', 'value': 1e-10, 'in': 0, 'anti': 10, 'other': 0, 'f_kHz_mean': 56.90764121429504}
+{'kind': 'R', 'value': 2000.0, 'in': 10, 'anti': 0, 'other': 0, 'f_kHz_mean': 60.45949214026601}
+{'kind': 'R', 'value': 5000.0, 'in': 5, 'anti': 5, 'other': 0, 'f_kHz_mean': 49.30789014827709}
+{'kind': 'R', 'value': 10000.0, 'in': 0, 'anti': 10, 'other': 0, 'f_kHz_mean': 41.918175720992615}
+{'kind': 'R', 'value': 20000.0, 'in': 0, 'anti': 10, 'other': 0, 'f_kHz_mean': 47.746371275783034}
+{'kind': 'R', 'value': 50000.0, 'in': 0, 'anti': 10, 'other': 0, 'f_kHz_mean': 54.86065393899496}
+{'kind': 'R', 'value': 200000.0, 'in': 0, 'anti': 6, 'other': 4, 'f_kHz_mean': 59.0453925617988}
+wrote /Users/killercookie/Main file/School-Code/Nano and Quantum lab 1/3. Neuromorphic/Research and presentation/Research/figures/G3b/G3b_coupling_type.pdf
+$PY $D/l1_coupling_type.py  8.89s user 0.50s system 21% cpu 44.572 total

@@ -1,0 +1,292 @@
+{
+ "id": "D1",
+ "title": "Memristor crossbars as neural-network hardware (course reference 1: Aguirre et al. 2024)",
+ "summary": "A memristor crossbar computes a vector-matrix product in one analogue step: Ohm's law multiplies (I=GV) and Kirchhoff's current law sums each column, I_j = sum_i G_ij V_i, with signed weights as G+ - G- pairs. The cost moves to the periphery: DACs, TIAs and above all ADCs, whose lossless resolution ceil(log2[(2^K-1)(2^M-1)N]) grows with rows and precision (8 bit for 256 rows binary, 13 bit with 5-bit weights); Aguirre et al. quote up to 70-90% of area and 80-88% of energy in the ADCs. Fully integrated chips now reach near-software accuracy (NeuRRAM 99.0% MNIST / 85.7% CIFAR-10; IBM 64-core PCM 92.81% vs 93.67% CIFAR-10 at 9.76 TOPS/W; IBM 35M-PCM speech chip 12.4 TOPS/W peak) with 4-8 bit weights, and single devices reach 2048 levels (Rao 2023, RTN-limited). In every chip the long-term weight is stored in a non-volatile device; our VO2 nanogap is volatile (device 2p2 of the same chip relaxes to the HRS in ~0.12 us, supervisor's data; not measured on R5C5), drifts ~3.4%/K in the HRS and is the neuron/oscillator half, as in Wang 2018 (diffusive neuron + drift synapses) and the host group's Ta2O5 detector + VO2 oscillator circuit (Molnar et al. 2025/26). Aguirre et al. warn against claiming network performance from single-device figures, so the talk should present our work as device characterisation.",
+ "key_numbers": [
+  {
+   "quantity": "ADC bits, 256 rows, 1-bit input, 1-bit weight / 5-bit weight",
+   "value": "8 / 13 bit",
+   "source_key": "aguirre2024hardware",
+   "where_in_source": "p.15, ADC section"
+  },
+  {
+   "quantity": "ADC share of crossbar compute unit (quoted, upper bounds)",
+   "value": "up to 70-90% area, up to 80-88% energy",
+   "source_key": "aguirre2024hardware",
+   "where_in_source": "p.15"
+  },
+  {
+   "quantity": "+1 ADC bit or 2x sampling rate",
+   "value": "~4x power",
+   "source_key": "aguirre2024hardware",
+   "where_in_source": "p.15"
+  },
+  {
+   "quantity": "target energy per operation for brain-like hardware",
+   "value": "<10 fJ",
+   "source_key": "aguirre2024hardware",
+   "where_in_source": "p.3"
+  },
+  {
+   "quantity": "NeuRRAM accuracy MNIST / CIFAR-10 / speech commands",
+   "value": "99.0% / 85.7% / 84.7%, 48 cores, 3e6 RRAM, 130 nm",
+   "source_key": "wan2022compute",
+   "where_in_source": "abstract, p.1-2"
+  },
+  {
+   "quantity": "IBM 64-core PCM chip CIFAR-10 hw vs sw; throughput; efficiency",
+   "value": "92.81% vs 93.67%; 63.1 TOPS; 9.76 TOPS/W",
+   "source_key": "legallo202364",
+   "where_in_source": "arXiv 2212.02872 abstract and results"
+  },
+  {
+   "quantity": "IBM speech chip peak efficiency; RNNT WER vs baseline; system efficiency",
+   "value": "12.4 TOPS/W; 9.258% vs 7.452%; 6.704 TOPS/W at 3.57 W",
+   "source_key": "ambrogio2023analog",
+   "where_in_source": "abstract; p.6-7"
+  },
+  {
+   "quantity": "levels on one foundry memristor (off-chip driver) / on-chip",
+   "value": "2048 levels, 50-4144 uS, 2 uS step / 64 levels",
+   "source_key": "rao2023thousands",
+   "where_in_source": "abstract, Fig.1 caption"
+  },
+  {
+   "quantity": "Yao CNN MNIST accuracy",
+   "value": ">96%, 8 x 2048-cell arrays",
+   "source_key": "yao2020fully",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Our VO2 HRS temperature coefficient (own estimate from lab data)",
+   "value": "ln(41.8/19.9)/22 K = 3.4 %/K",
+   "source_key": "LAB_CONTEXT",
+   "where_in_source": "task 3"
+  },
+  {
+   "quantity": "Our HRS read energy per MAC at 0.2 V, 10 ns (own estimate)",
+   "value": "7.7 fJ",
+   "source_key": "LAB_CONTEXT",
+   "where_in_source": "R_HRS = 52 kOhm"
+  }
+ ],
+ "sources": [
+  {
+   "key": "aguirre2024hardware",
+   "doi": "10.1038/s41467-024-45670-9",
+   "title": "Hardware implementation of memristor-based artificial neural networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Course ref [1]: block-by-block protocol, ADC cost, training, SPICE flow"
+  },
+  {
+   "key": "wan2022compute",
+   "doi": "10.1038/s41586-022-04992-8",
+   "title": "A compute-in-memory chip based on resistive random-access memory",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "NeuRRAM: 48-core RRAM CIM, fully measured accuracy"
+  },
+  {
+   "key": "legallo202364",
+   "doi": "10.1038/s41928-023-01010-1",
+   "title": "A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "IBM 64x256x256 PCM chip, 92.81% CIFAR-10 (arXiv version)"
+  },
+  {
+   "key": "ambrogio2023analog",
+   "doi": "10.1038/s41586-023-06337-5",
+   "title": "An analog-AI chip for energy-efficient speech recognition and transcription",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "35M PCM, 12.4 TOPS/W, RNNT near software accuracy"
+  },
+  {
+   "key": "rao2023thousands",
+   "doi": "10.1038/s41586-023-05759-5",
+   "title": "Thousands of conductance levels in memristors integrated on CMOS",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "2048 levels, RTN as precision limit"
+  },
+  {
+   "key": "yao2020fully",
+   "doi": "10.1038/s41586-020-1942-4",
+   "title": "Fully hardware-implemented memristor convolutional neural network",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "5-layer memristor CNN, >96% MNIST, hybrid training"
+  },
+  {
+   "key": "prezioso2015training",
+   "doi": "10.1038/nature14441",
+   "title": "Training and operation of an integrated neuromorphic network based on metal-oxide memristors",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "First passive crossbar perceptron, in-situ trained"
+  },
+  {
+   "key": "wang2018fully",
+   "doi": "10.1038/s41928-018-0023-2",
+   "title": "Fully memristive neural networks for pattern classification with unsupervised learning",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Volatile diffusive-memristor neurons + non-volatile synapses"
+  },
+  {
+   "key": "ambrogio2018equivalent",
+   "doi": "10.1038/s41586-018-0180-5",
+   "title": "Equivalent-accuracy accelerated neural-network training using analogue memory",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "PCM + capacitor in-situ training, software-equivalent"
+  },
+  {
+   "key": "song2024programming",
+   "doi": "10.1126/science.adi9405",
+   "title": "Programming memristor arrays with arbitrarily high precision for analog computing",
+   "year": 2024,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Multi-device weights cancel errors, PDE error <1e-15"
+  },
+  {
+   "key": "zhang2023edge",
+   "doi": "10.1126/science.ade3483",
+   "title": "Edge learning using a fully integrated neuro-inspired memristor chip",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "STELLAR on-chip learning (abstract only)"
+  },
+  {
+   "key": "rasch2023hardware",
+   "doi": "10.1038/s41467-023-40770-4",
+   "title": "Hardware-aware training for large-scale and diverse deep learning inference workloads using in-memory computing-based accelerators",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Hardware-aware retraining; I/O noise matters most"
+  },
+  {
+   "key": "molnar2026neural",
+   "doi": "10.1002/aelm.202500353",
+   "title": "Neural Information Processing and Time-Series Prediction with Only Two Dynamical Memristors",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Host group: Ta2O5 detector + VO2 ~30 nm nanogap oscillator neural circuit"
+  },
+  {
+   "key": "csontos2023picosecond",
+   "doi": "10.1002/aelm.202201104",
+   "title": "Picosecond Time-Scale Resistive Switching Monitored in Real-Time",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Ta2O5 multilevel switching with 20 ps pulses; reset thermal"
+  },
+  {
+   "key": "molnar2018situ",
+   "doi": "10.1039/C8NR06226A",
+   "title": "In situ impedance matching in Nb/Nb2O5/PtIr memristive nanojunctions for ultra-fast neuromorphic operation",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Nb2O5 multilevel ns switching, impedance matched ~50 Ohm"
+  },
+  {
+   "key": "lanza2022memristive",
+   "doi": "10.1126/science.abj9979",
+   "title": "Memristive technologies for data storage, computation, encryption, and radio-frequency communication",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Broad review of applications and reliability challenges"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Same group's VO2: 20 ps <1.7 V set, 15 ps incubation, few-fJ energy; used to contrast with nJ external-capacitor oscillator"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/D1/aguirre_fig2_blocks.png",
+   "caption": "Block diagram of a full-hardware memristive ANN (16 blocks; crossbar is one)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D1/aguirre_fig6_crossbar.png",
+   "caption": "Crossbar with sneak path, TIA readout, signed weight schemes",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D1/aguirre_fig18_irdrop.png",
+   "caption": "IR drop read-margin maps, single vs dual side drive",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/D1/molnar_fig2_ta2o5_vo2.png",
+   "caption": "Host group's Ta2O5 synapse/detector + VO2 nanogap oscillator circuit",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/D1/own_adc_bits.png",
+   "caption": "ADC bits needed vs rows for several input/weight precisions (own plot of Aguirre formula)",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'Where our device sits': crossbar of non-volatile synapses (Aguirre Fig. 6b) + VO2 oscillator neurons at the columns (Molnar Fig. 2d); I_j = sum G_ij V_i",
+  "One slide 'The crossbar is cheap, the converters are not': Aguirre Fig. 2 with ADC numbers",
+  "Table of chips (NeuRRAM, IBM 64-core, IBM speech, Rao 2048 levels) as a 'state of the world' slide",
+  "Honest slide: why VO2 cannot be a weight (t50 0.12 us on device 2p2, 3.4 %/K, 32% shift after a thermal cycle, 1/5 yield)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why does a crossbar do a matrix-vector product in one step?",
+   "a": "Ohm's law multiplies at each cell, Kirchhoff sums each column; all MACs in parallel in the settling time; weights stay in place."
+  },
+  {
+   "q": "Where does the energy go in a crossbar accelerator?",
+   "a": "Periphery, mostly ADCs: lossless bits ceil(log2[(2^K-1)(2^M-1)N]); up to 70-90% area and 80-88% energy quoted."
+  },
+  {
+   "q": "Could your VO2 devices be synapses?",
+   "a": "No: volatile (t50 ~0.12 us, measured on device 2p2 of the same chip by the supervisor, not on R5C5), HRS drifts ~3.4 %/K and 32% after one cycle; they fit the neuron/oscillator role."
+  },
+  {
+   "q": "Ex-situ vs in-situ training?",
+   "a": "Ex-situ: software training + write-verify; in-situ: updates in devices, needs linear symmetric high-endurance updates; mixed precision relaxes."
+  },
+  {
+   "q": "How many levels per synapse are needed?",
+   "a": "4-8 bits for inference (NeuRRAM 4-bit, IBM RNNT fails below ~5.4 bit); 2048 levels shown on one device."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "The task seed said Aguirre et al. have a device-requirements table; the review has none with numerical targets (requirements discussed in text; Table 1 lists prototypes, Table 5 accuracies).",
+  "Seed DOI 10.1038/s41928-018-0023-2 is Wang et al. 2018 (fully memristive NN), not Li et al. 'Analogue signal and image processing' (that is 10.1038/s41928-017-0002-z, Nat. Electron. 1, 52 (2018)); Li 2018 abstract could not be opened directly, so it is not used in the chapter (bib entry li2017analogue kept but uncited).",
+  "Le Gallo 2023 numbers are from the arXiv preprint, not the published version.",
+  "Ambrogio 2018 GOPS/W is calculated, not measured; Yao 2020 GPU comparison is an estimate.",
+  "Molnar et al. describe their VO2 device as Au/VO2/Au with ~30 nm gap; our chip has Pt/Ti electrodes, so the devices are similar, not identical. Year: online 2025, vol. 12 (2026).",
+  "VO2 oscillator as a current-controlled-oscillator ADC/neuron is our own interpretation, not a claim from a source.",
+  "Rao 2023 switching oxide not stated in the abstract, Fig. 1 caption or preprint landing page (Pt bottom, Ta top electrode only); written as Ta/oxide/Pt."
+ ]
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "file": "posa2023_fig1e_RT.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 1e",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1021/acsanm.3c00150",
+  "caption": "R(T) of a VO2 nanogap device of the same group, with Arrhenius inset (565 meV)"
+ },
+ {
+  "file": "pouget2021_fig6_phasediagram.png",
+  "source_key": "pouget2021basic",
+  "figure": "Fig. 6",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.5802/crphys.74",
+  "caption": "Schematic phase diagram of doped, reduced/oxidised and strained VO2"
+ },
+ {
+  "file": "pouget2021_fig2_M1.png",
+  "source_key": "pouget2021basic",
+  "figure": "Fig. 2",
+  "licence": "adapted by Pouget from Wiley-VCH (c), reproduced with permission; private study only",
+  "url": "https://doi.org/10.5802/crphys.74",
+  "caption": "M1 structure with tilted V-V pairs"
+ },
+ {
+  "file": "qazilbash2007_fig2_puddles.png",
+  "source_key": "qazilbash2007mott",
+  "figure": "Fig. 2 (arXiv:0801.1171 version)",
+  "licence": "(c) AAAS, private study only",
+  "url": "https://arxiv.org/abs/0801.1171",
+  "caption": "Near-field IR images of metallic puddles nucleating and percolating at 341-343.6 K"
+ },
+ {
+  "file": "B1_arrhenius_r5c5.png",
+  "source_key": "own",
+  "figure": "own",
+  "licence": "own work",
+  "url": "Research/analysis/B1_arrhenius.py",
+  "caption": "Arrhenius plot of the R5C5 R(T) run"
+ }
+]

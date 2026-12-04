@@ -1,0 +1,380 @@
+{
+ "id": "F3",
+ "title": "Solving Ising problems: quantum annealers, optical machines and classical oscillators compared",
+ "summary": "Quantum annealers, QAOA circuits, coherent Ising machines and coupled VO2 oscillator networks all minimise the same Ising energy, so a problem mapped for a VO2 network can be run on quantum hardware unchanged. Maher et al. 2024 solved Max-cut, colouring and Max-3SAT with up to 9 coupled VO2 oscillators (2 kHz, 180 uW/oscillator, settled within 25 cycles, 11.5 ms measured TTS), and Dutta et al. 2021 did 8-node Max-cut with VO2 nano-oscillators at room temperature. D-Wave annealers reach 5627 qubits (Pegasus) at 12 mK with 12.5 kW average system power, but sparse connectivity costs them heavily on dense problems (Hamerly 2019: several orders of magnitude behind CIMs above 50 vertices). No practical quantum advantage for optimisation is accepted: Ronnow 2014 found none, Mohseni 2022 found classical digital solvers best on SK/Max-cut, and the 2025 claims (King, Science; Munoz-Bauza & Lidar, PRL) are each contested by classical tensor-network or simulated-bifurcation work. An oscillator network replaces tunnelling and superposition by classical phase dynamics plus noise: a cheap room-temperature heuristic, not a quantum computer.",
+ "key_numbers": [
+  {
+   "quantity": "VO2 ONN size / frequency / power / TTS (measured)",
+   "value": "9 oscillators, ~2 kHz, 180 uW per oscillator, 11,500 us, accuracy <=0.75",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Table 1, p. 9"
+  },
+  {
+   "quantity": "VO2 ONN projected scaled",
+   "value": ">64 spins, ~1 us, ~30 MHz, >0.9, 13 uW/osc",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Table 1, p. 9; discussion p. 8"
+  },
+  {
+   "quantity": "VO2 ONN convergence",
+   "value": "stable within 25 oscillation cycles; Max-cut ground state >62% (densest graph), >42% (9 nodes); Max-3SAT up to 75%",
+   "source_key": "maher2024cmos",
+   "where_in_source": "abstract; pp. 7-8"
+  },
+  {
+   "quantity": "D-Wave qubits and temperature",
+   "value": "Advantage 5627 qubits (Pegasus), Advantage2 prototype 1222 qubits (Zephyr), 12 mK set point",
+   "source_key": "king2025beyond",
+   "where_in_source": "SM section I.A, Fig. S1"
+  },
+  {
+   "quantity": "D-Wave Advantage system power",
+   "value": "12.5 kW average electrical, 15 kW coolant, 5 kW HVAC (normal)",
+   "source_key": "dwave2026system",
+   "where_in_source": "electrical and cooling requirements"
+  },
+  {
+   "quantity": "CIM vs D-Wave 2000Q on dense problems",
+   "value": "success prob. exp(-a N^2) vs exp(-a N); several orders of magnitude TTS gap above 50 vertices",
+   "source_key": "hamerly2019experimental",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "TTS scaling across Ising machines",
+   "value": "T_sol ~ exp(c sqrt(N)); T_sol = tau ln0.01/ln(1-p_suc)",
+   "source_key": "mohseni2022ising",
+   "where_in_source": "eqs. 9 and 11, pp. 10-11"
+  },
+  {
+   "quantity": "VO2 PTNO energy efficiency (simulated)",
+   "value": "1.3e7 solutions/s/W for 100-node dense Max-cut; ~20 uW per oscillator; 87 MHz at 100 nodes",
+   "source_key": "dutta2021ising",
+   "where_in_source": "abstract; energy-to-solution section"
+  },
+  {
+   "quantity": "D-Wave 2X crafted-problem speed-up",
+   "value": "~1e8 vs single-core SA at 945 variables",
+   "source_key": "denchev2016what",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "CIM scale",
+   "value": "100,512 DOPO spins",
+   "source_key": "honjo2021100000",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Simulated bifurcation FPGA",
+   "value": "2000-node all-to-all Max-cut in 0.5 ms, ~10x faster than CIM",
+   "source_key": "goto2019combinatorial",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Our R5C5 oscillator estimate",
+   "value": "~1 mW supply power at V0=4 V, RS=10 kOhm; ~0.42 ms and ~0.4 uJ per spin per solution at the predicted ~58 kHz (55-60 kHz, 45-70 kHz over the V_set drift; a model prediction, not 100 kHz, which neglects the HRS current) and 25 cycles",
+   "source_key": "own estimate (LAB_CONTEXT + maher2024cmos)",
+   "where_in_source": "chapter ourlab box"
+  },
+  {
+   "quantity": "Oscillator frequency cap from our chip pulsed data",
+   "value": "set <=10 ns after ~30 ns delay + t50 = 0.12 us relaxation (device 2p2, supervisor's recording) -> cycle >= ~0.15 us -> <= ~7 MHz; R5C5 thermal time not measured, its DC heat path is slower (> ~5-12 us)",
+   "source_key": "LAB_CONTEXT (supervisor data) + schmid2024picosecond",
+   "where_in_source": "chapter ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "9 coupled VO2 oscillators solve Max-cut/colouring/Max-3SAT; benchmark table."
+  },
+  {
+   "key": "dutta2021ising",
+   "doi": "10.1038/s41928-021-00616-7",
+   "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "8 VO2 PTNOs Max-cut; simulated 1.3e7 solutions/s/W."
+  },
+  {
+   "key": "mohseni2022ising",
+   "doi": "10.1038/s42254-022-00440-8",
+   "title": "Ising machines as hardware solvers of combinatorial optimization problems",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Review with common TTS comparison; e^{c sqrt N}; no unqualified quantum speedup."
+  },
+  {
+   "key": "hamerly2019experimental",
+   "doi": "10.1126/sciadv.aau0823",
+   "title": "Experimental investigation of performance differences between coherent Ising machines and a quantum annealer",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "CIM vs D-Wave 2000Q: connectivity decides on dense problems."
+  },
+  {
+   "key": "king2023quantum",
+   "doi": "10.1038/s41586-023-05867-2",
+   "title": "Quantum critical dynamics in a 5,000-qubit programmable spin glass",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Coherent QA dynamics on 5374 spins at 12 mK; KZ exponents vs SA/SQA."
+  },
+  {
+   "key": "king2025beyond",
+   "doi": "10.1126/science.ado6285",
+   "title": "Beyond-classical computation in quantum simulation",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Beyond-classical claim for spin-glass quench simulation; hardware details."
+  },
+  {
+   "key": "tindall2026dynamics",
+   "doi": "10.1126/science.adx2728",
+   "title": "Dynamics of disordered quantum systems with two- and three-dimensional tensor networks",
+   "year": 2026,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Tensor-network rebuttal of King 2025 (abstract read)."
+  },
+  {
+   "key": "king2025comment",
+   "doi": "arXiv:2504.06283",
+   "title": "Comment on Tindall et al.",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "D-Wave reply: classical advance narrows but does not overturn the claim."
+  },
+  {
+   "key": "rnnow2014defining",
+   "doi": "10.1126/science.1252319",
+   "title": "Defining and detecting quantum speedup",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "No speedup on D-Wave Two (503 qubits) random spin glasses."
+  },
+  {
+   "key": "denchev2016what",
+   "doi": "10.1103/PhysRevX.6.031015",
+   "title": "What is the computational value of finite-range tunneling?",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "1e8 vs single-core SA on crafted problems."
+  },
+  {
+   "key": "munozbauza2025scaling",
+   "doi": "10.1103/PhysRevLett.134.160601",
+   "title": "Scaling advantage in approximate optimization with quantum annealing",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "QAC scaling advantage vs PT-ICM at >=1% optimality gap."
+  },
+  {
+   "key": "pawowski2025toward",
+   "doi": "arXiv:2505.22514",
+   "title": "Toward quantum scaling advantage in approximate optimization",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "SBM matches/beats the QA scaling; counter-claim (preprint)."
+  },
+  {
+   "key": "abbas2024challenges",
+   "doi": "10.1038/s42254-024-00770-9",
+   "title": "Challenges and opportunities in quantum optimization",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Community perspective; benchmarking rules."
+  },
+  {
+   "key": "goto2019combinatorial",
+   "doi": "10.1126/sciadv.aav2372",
+   "title": "Combinatorial optimization by simulating adiabatic bifurcations in nonlinear Hamiltonian systems",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Simulated bifurcation: classical baseline, 0.5 ms for 2000 nodes."
+  },
+  {
+   "key": "inagaki2016coherent",
+   "doi": "10.1126/science.aah4243",
+   "title": "A coherent Ising machine for 2000-node optimization problems",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "2000-spin all-to-all CIM."
+  },
+  {
+   "key": "honjo2021100000",
+   "doi": "10.1126/sciadv.abh0952",
+   "title": "100,000-spin coherent Ising machine",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "100,512 spins."
+  },
+  {
+   "key": "harrigan2021quantum",
+   "doi": "10.1038/s41567-020-01105-y",
+   "title": "Quantum approximate optimization of non-planar graph problems on a planar superconducting processor",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "QAOA on 23 qubits; compilation kills performance."
+  },
+  {
+   "key": "ebadi2022quantum",
+   "doi": "10.1126/science.abo6587",
+   "title": "Quantum optimization of maximum independent set using Rydberg atom arrays",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "289 atoms; superlinear speedup vs SA only."
+  },
+  {
+   "key": "wang2019oim",
+   "doi": "arXiv:1903.07163",
+   "title": "OIM: Oscillator-based Ising machines",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "SHIL Lyapunov theory behind oscillator Ising machines."
+  },
+  {
+   "key": "kadowaki1998quantum",
+   "doi": "10.1103/PhysRevE.58.5355",
+   "title": "Quantum annealing in the transverse Ising model",
+   "year": 1998,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Origin of QA."
+  },
+  {
+   "key": "farhi2001quantum",
+   "doi": "10.1126/science.1057726",
+   "title": "A quantum adiabatic evolution algorithm applied to random instances of an NP-complete problem",
+   "year": 2001,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Adiabatic algorithm."
+  },
+  {
+   "key": "johnson2011quantum",
+   "doi": "10.1038/nature10012",
+   "title": "Quantum annealing with manufactured spins",
+   "year": 2011,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "8 flux qubits, quantum annealing signature."
+  },
+  {
+   "key": "farhi2014quantum",
+   "doi": "arXiv:1411.4028",
+   "title": "A quantum approximate optimization algorithm",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "QAOA; 0.6924 for p=1 on 3-regular Max-cut."
+  },
+  {
+   "key": "lucas2014ising",
+   "doi": "10.3389/fphy.2014.00005",
+   "title": "Ising formulations of many NP problems",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Karp's 21 problems as Ising."
+  },
+  {
+   "key": "dwave2026system",
+   "doi": "",
+   "title": "System Hosting Specifications for D-Wave Quantum Computers 09-1313B-D",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "12.5 kW average, 15 kW coolant."
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Same group: 20 ps set pulses <1.7 V, fJ energies; intrinsic speed is not the oscillator limit."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/F3/mohseni_fig1d_landscape.png",
+   "caption": "Thermal hopping vs tunnelling vs CIM minimum gain vs attractors on an Ising energy landscape",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/F3/maher_fig2_onn.png",
+   "caption": "Graph -> capacitively coupled VO2 oscillators -> phase-locked spins",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/F3/mohseni_fig4_tts.png",
+   "caption": "Time to solution vs N for CIM, D-Wave, SA, PT, digital annealers",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/F3/F3_power_per_spin.png",
+   "caption": "Power per spin: D-Wave system 2.2 W/qubit vs VO2 oscillators 13-180 uW and our ~1 mW estimate",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One Hamiltonian, four machines: Ising energy at centre, arrows to D-Wave (12 mK, 5627 qubits), QAOA (Sycamore 23 qubits), CIM (100,512 optical spins), VO2 oscillators (9 spins, room temp).",
+  "Our device as a spin: R5C5 DC loop -> load-line check (3.0 V > V_set, 0.37 mA < I_reset) -> oscillator -> Maher's network figure.",
+  "Power per spin bar chart (log scale) with the caveat that D-Wave includes the cryostat.",
+  "Sober status slide: no accepted quantum advantage in optimisation; King 2025 vs Tindall 2026; Munoz-Bauza 2025 vs Pawlowski 2025.",
+  "Bridge to the student's interest: quantum hardware brings tunnelling/superposition; VO2 networks bring room-temperature parallel analog dynamics; both share benchmarks (TTS, success probability)."
+ ],
+ "exam_questions": [
+  {
+   "q": "Is a VO2 oscillator Ising machine quantum?",
+   "a": "No: classical phases, Lyapunov descent, noise instead of tunnelling (Wang 2019)."
+  },
+  {
+   "q": "Has quantum annealing shown advantage in optimisation?",
+   "a": "Not accepted: Ronnow 2014 none; crafted-problem wins vs weak baselines (Denchev 2016); 2025 PRL claim contested by SBM preprint."
+  },
+  {
+   "q": "Why did CIMs beat D-Wave on dense graphs?",
+   "a": "All-to-all coupling vs embedding into sparse Chimera, exp(-aN^2) vs exp(-aN) (Hamerly 2019)."
+  },
+  {
+   "q": "What does SHIL do?",
+   "a": "Locks phases to 0 or pi so they read as spins (Maher 2024, Wang 2019)."
+  },
+  {
+   "q": "What limits scaling of VO2 networks?",
+   "a": "N^2 couplers, device variability, sparse-graph convergence, slow devices (Maher 2024)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Brief's '25 kW' for D-Wave is not supported by the current spec sheet (12.5 kW average + 15 kW coolant); 25 kW appears only in an older IEEE Spectrum piece (not cited).",
+  "King 2025 beyond-classical claim vs Tindall et al. (Science 2026) tensor-network simulations; D-Wave comment says the parameter space is only narrowed.",
+  "Munoz-Bauza & Lidar 2025 scaling advantage vs Pawlowski et al. 2025 (preprint) showing SBM matches it.",
+  "Maher 2024 operating temperature only in SI (not checked); their graphs are mostly planar, where Max-cut is polynomial.",
+  "Dutta 2021 large-network energy numbers are simulations, not hardware.",
+  "Johnson 2011 and several older papers read at abstract level only."
+ ]
+}

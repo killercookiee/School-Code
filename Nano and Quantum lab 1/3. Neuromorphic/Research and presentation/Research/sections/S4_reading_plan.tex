@@ -1,0 +1,662 @@
+\chapter{Reading plan and annotated reading list}\label{ch:S4}
+
+\begin{takeaways}
+\begin{itemize}
+\item This file has 55 chapters, about \num{270000} words by a rough count of the sources. At a careful reading speed for
+  dense physics prose (about 120 words per minute, the rate used for every time estimate below) the 54 takeaway boxes
+  alone (about \num{19000} words) take about two and a half hours. One evening therefore means choosing what to read.
+  This chapter does the choosing.
+\item The supervisor of our measurement is the first author of the group's 2026 oscillator
+  paper~\cite{pollner2026vo} and a co-author of the picosecond-switching paper~\cite{schmid2024picosecond}. So after
+  the overview (Chapter~\ref{ch:S0}) and the open points (Chapter~\ref{ch:S1}) every plan reads the group's circuit papers
+  (Chapter~\ref{ch:X1b}) and Task~5 as the manual prescribes it (Chapter~\ref{ch:W1}), then the group's device papers
+  (Chapter~\ref{ch:X1}), the uncertainty budgets (Chapter~\ref{ch:X2}), our own re-analysis (Chapters~\ref{ch:G2a}
+  and~\ref{ch:G2b}), the LRS filament and the $R(T)$ loop (Chapters~\ref{ch:W2}, \ref{ch:W3}), and then rehearses with
+  the question bank (Chapter~\ref{ch:S2}).
+\item The 1-hour plan is these ten takeaway boxes (about 3800 words, 32 minutes) plus the fifteen questions most likely
+  from this audience in Chapter~\ref{ch:S2} (about 2100 words, 18 minutes). The 3-hour plan adds the orange boxes of the
+  same chapters, the switching physics and the five course references; the 5-hour plan adds the group's papers
+  themselves.
+\item In the reading list the group's own papers come first, led by Pollner et al.\ 2026: the conventional
+  $\RS C$ oscillator of our Task~5 needs $\RS>\SI{4.5}{\kilo\ohm}$ with their devices (ours: \SI{4.3}{\kilo\ohm}), runs at
+  \SI{406}{\kilo\hertz} in their example, and an in-line variant reaches \SI{167}{\mega\hertz}~\cite{pollner2026vo}
+  (Chapter~\ref{ch:X1b}). All 27 listed sources are in \file{Research/papers}.
+\item Several numbers differ from chapter to chapter, mostly by definition: the thermal resistance of R5C5 (60 measured mean, 83 and 184 model fits, or about
+  130 to \SI{144}{\kelvin\per\milli\watt} that a purely thermal set would need at a hot spot), the Task~5 frequency (central values of \SIrange{50}{61}{\kilo\hertz} across the leak-corrected models; consolidated \SI{58}{\kilo\hertz}, 45 to \SI{70}{\kilo\hertz}), \TIMT{}
+  (\SI{60.7}{\celsius} read, \SI{60.4(21)}{\celsius} after the sensor correction; quote \SI{61(1)}{\celsius} for the reproducibility plus about \SI{2}{\kelvin} on the absolute scale). Read the box ``Where chapters
+  differ'' (Section~\ref{S4:sec:differ}) before quoting any of them.
+\item Chapter~\ref{ch:G2b} now has its checker's report: the fall of R5C5's resistance during the \SI{9}{\volt} pulse,
+  \SI{12(3)}{\percent} (12 to \SI{20}{\percent} in the raw traces; no switching), survived an independent re-analysis of the raw traces. Chapters~\ref{ch:S1} and~\ref{ch:S5} also
+  have their checkers' reports; Chapter~\ref{ch:S5} came last and is outside the time budgets.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The examiners built the exercise and wrote the papers on our device type. The supervisor of our measurement, who recorded
+the relaxation data of device 2p2 himself, wrote the group's oscillator paper~\cite{pollner2026vo}. He is the person most
+likely to ask about Task~5, the oscillator we designed but did not build, and about the pulsed data. The examiners will
+ask about physics they know in detail: why the transition sits at \SI{60.7}{\celsius} and not at the 65 to \SI{68}{\celsius} of the reference values,
+whether the set is thermal, why a \SI{9}{\volt} pulse did not switch the device, and what the unmeasured oscillator would have shown on
+the oscilloscope. They will not ask for a survey of quantum machine learning. A reading plan for tonight therefore starts
+from the group's papers and our own data, covers the five course references at the level of ``what does this paper show
+and how does it relate to our device'', and leaves the wider field for the time that remains.
+
+Three rules guided the plan.
+\begin{enumerate}
+\item \textbf{Boxes before text.} Every topic chapter opens with \emph{Key takeaways} and has a box
+  \emph{Connection to our measurement} (orange). The takeaways carry the numbers with their sources. The orange box
+  turns them into sentences about R5C5 and device 2p2. Read these first; read the \emph{Findings by source} only where
+  a question is likely.
+\item \textbf{Own analysis with its caveats.} Chapters~\ref{ch:G2a}, \ref{ch:G2b}, \ref{ch:G3a}, \ref{ch:G3b},
+  \ref{ch:G3c}, \ref{ch:W1}, \ref{ch:W2}, \ref{ch:W3} and~\ref{ch:X2} contain our own analysis, models and simulations.
+  Each has a checker's report. The checkers of Chapters~\ref{ch:G2a} and~\ref{ch:G2b} re-derived the main numbers with
+  independent scripts; the checker of Chapter~\ref{ch:G2b} confirmed the resistance fall during the pulse in the raw
+  data and corrected one ratio. Quote all of them as ``our re-analysis gives'', never as established facts.
+  Chapter~\ref{ch:S1} (the open points answered) is a synthesis with its own checker's report: use it as a map to the
+  chapters it cites and quote the numbers from those.
+\item \textbf{The questions are the rehearsal.} Each topic chapter ends with model answers, and Chapter~\ref{ch:S2}
+  merges them; its first section holds the fifteen questions most likely from this audience. Every plan ends with them.
+\end{enumerate}
+
+The time estimates count words in the chapter sources (takeaways, orange boxes, caution boxes, question sections and
+whole chapters) and divide by 120 words per minute. Looking at the figures named in the plan adds about 10 minutes per
+hour of reading. The estimates are a guide, not a measurement.
+
+\section{Reading plan for tonight}\label{S4:sec:plan}
+
+\subsection{One hour: the priority list, from the boxes}\label{S4:sec:1h}
+
+Read the \emph{Key takeaways} box of each chapter in this order. The ten boxes are about 3800 words (32 minutes); the
+fifteen questions of Chapter~\ref{ch:S2} are about 2100 words (18 minutes); five figures take a few minutes more. After
+each item stands what you should be able to say afterwards.
+
+\begin{enumerate}
+\item \textbf{The story in brief}, Chapter~\ref{ch:S0} (2 min). \emph{Afterwards:} the problem (data movement), the two
+  device roles (non-volatile synapse, volatile neuron), where \VO{} sits, and what our device did, in one minute.
+\item \textbf{The open points of our report}, Chapter~\ref{ch:S1} (3 min; a synthesis, so take the numbers
+  from the chapters it names). \emph{Afterwards:} for each of the seven open points, which chapter holds the answer and
+  whether the answer is settled, likely or open.
+\item \textbf{The group's circuit papers}, Chapter~\ref{ch:X1b}, and look at its reproduction of Pollner's Fig.~1 (4 min).
+  \emph{Afterwards:} the conventional oscillator needs $\RS>\SI{4.5}{\kilo\ohm}$ with their devices and ran at
+  \SI{406}{\kilo\hertz}; the record \SI{167}{\mega\hertz} comes from moving $C$ and the cables off the oscillating node;
+  the top frequency is set by the device's reset, which slows from \SI{4.4}{\nano\second} to
+  $\gg\SI{100}{\nano\second}$ as the voltage left on the device rises from 0.31 to \SI{0.64}{\volt}~\cite{pollner2026vo};
+  the group also uses the oscillator as the firing stage of a two-memristor neuron~\cite{molnar2026neural} and as the spike
+  encoder of a cochlear implant~\cite{torok2026memristor}.
+\item \textbf{Task~5 on the bench as the manual prescribes it}, Chapter~\ref{ch:W1}, and look at
+  its figure of the predicted CH1 trace (4 min). \emph{Afterwards:} CH1 sits on a \SI{50}{\ohm} shunt in series with the device and
+  reads the device current only; the generator's entered amplitude is the voltage into \SI{50}{\ohm}, so the report's
+  $V_0=\SI{4}{\volt}$ means entering \SI{2.0}{\volt}, and entering \SI{4}{\volt} may leave the device stuck in the LRS;
+  the predicted trace is a spike every \SI{18.6}{\micro\second} (\SI{54}{\kilo\hertz}) on a small leak ramp (own model).
+\item \textbf{The group's device papers}, Chapter~\ref{ch:X1}, and look at its reproduction of P\'osa 2023 Fig.~2 (4 min).
+  \emph{Afterwards:} how the group makes its films (oxidised vanadium, $T_c=49\pm\SI{7}{\celsius}$~\cite{posa2021rational};
+  how our chip's film was made is not documented); why P\'osa et al.\ fit $R(V)$ only with a combined thermal and field
+  model, and that their $P_\mathrm{set}$ extrapolates to zero near \SI{80}{\celsius}, not at \SI{66.22}{\celsius}, which
+  they read as either temperature-dependent thermal parameters or a field term~\cite{posa2023interplay}; that our \SI{2.79}{\volt} lies inside the group's spread of \Vset{};
+  the picosecond, femtojoule set~\cite{schmid2024picosecond}; noise as a precursor of switching~\cite{schmid2026voltage}.
+\item \textbf{Uncertainty budgets}, Chapter~\ref{ch:X2} (3 min). \emph{Afterwards:} each of our results with an honest
+  uncertainty: reference resistor \SI{5.17(3)}{\kilo\ohm} (DC) against \SI{5.04(9)}{\kilo\ohm} (pulsed), $1.4\sigma$
+  apart; \TIMT{} $=\SI{61(1)}{\celsius}$ on heating for the reproducibility, with about \SI{2}{\kelvin} more on the absolute scale (\SI{60.4(21)}{\celsius} after the sensor correction), significantly below \SI{340}{\kelvin}; the fall of \Vset{} over four loops is
+  suggestive, not proven.
+\item \textbf{Our DC data re-analysed}, Chapter~\ref{ch:G2a}, and look at its thermometer figure (4 min).
+  \emph{Afterwards:} on the HRS branch R5C5 heats like a resistor with $\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$ (the mean heating of the current path), but its
+  mean temperature at the set is only \SI{44.3(8)}{\celsius}, \SI{16}{\kelvin} below \TIMT{} (16 to \SI{23}{\kelvin} in any reading): the trigger is local or field
+  assisted.
+\item \textbf{Our pulsed data re-analysed}, Chapter~\ref{ch:G2b}, and look at its map of power, duration and outcome (4 min).
+  \emph{Afterwards:} R5C5 received \SI{1.5}{\milli\watt} where device 2p2 needed \SI{3.8}{\milli\watt}, so the DC set
+  power is not a pulse threshold; it did not switch, but its resistance fell by \SI{12(3)}{\percent} during the pulse (12 to \SI{20}{\percent} below longer low-voltage readings), against the report's ``no
+  change'', whose reference sits on an edge overshoot; 2p2 set after \SI{78(3)}{\nano\second}; energy alone is not the criterion.
+\item \textbf{The filament and the constant LRS voltage}, Chapter~\ref{ch:W2} (4 min). \emph{Afterwards:} above
+  \SI{1.2}{\milli\ampere} R5C5 holds \SI{230.6(12)}{\milli\volt}, which we read as a metallic channel that widens with
+  current instead of heating further (our inference; such filaments were imaged in larger devices~\cite{kumar2013local}); therefore the series resistor, not the device, sets the LRS current.
+\item \textbf{The $R(T)$ loop}, Chapter~\ref{ch:W3} (2 min). \emph{Afterwards:} our loop is \SI{2.7}{\kelvin} wide against
+  the published \SI{7.2}{\kelvin}~\cite{posa2023interplay}, the difference sits in the heating branch, a sensor lag of
+  about half a minute would be needed to explain it, and the insulating branch came back 1.41 to 1.53 times more
+  resistive after one excursion (real; it scales with the film resistance, so it points to the film path, not an added
+  contact resistance; cause not identified).
+\item \textbf{Self-test}: the section ``The fifteen questions most likely from this audience'' of Chapter~\ref{ch:S2}
+  (18 min). Cover the answer, say yours aloud, then read. \emph{Afterwards:} a spoken answer of two or three sentences
+  to each.
+\end{enumerate}
+
+\subsection{Three hours: the boxes in depth, the physics and the course references}\label{S4:sec:3h}
+
+First do the 1-hour plan. Then spend the two extra hours (about \num{12200} words, 102 minutes, plus figures) in this
+order:
+\begin{enumerate}
+\item Chapters~\ref{ch:X1b} and~\ref{ch:W1}: orange boxes and \emph{Likely questions}; Pollner's Fig.~5 in
+  Chapter~\ref{ch:X1b} and the circuit figure of Chapter~\ref{ch:W1} (14 min).
+\item Chapter~\ref{ch:X1}: orange box; its copies of P\'osa 2023 Fig.~1 and Schmid 2024 Figs.~3 and~5 (8 min).
+\item Chapters~\ref{ch:G2a} and~\ref{ch:G2b}: orange boxes, caution boxes and \emph{Likely questions};
+  the relaxation figure of Chapter~\ref{ch:G2b} (19 min).
+\item Chapters~\ref{ch:X2}, \ref{ch:W2} and~\ref{ch:W3}: orange boxes and the \emph{Likely questions} of
+  Chapter~\ref{ch:X2}; the loop overlay of Chapter~\ref{ch:W3} (14 min).
+\item The group that built the exercise, Chapter~\ref{ch:B6}: takeaways and orange box (8 min); the fact check of manual
+  and report, Chapter~\ref{ch:R5}: takeaways (3 min).
+\item The physics of the switch: takeaways of Chapters~\ref{ch:B2} (transition temperature), \ref{ch:B3} (thermal
+  versus field), \ref{ch:B4} (speed, delay, relaxation) and~\ref{ch:B8} (heat, thermal resistance) (12 min).
+\item The oscillator models: takeaways of Chapters~\ref{ch:C1} and~\ref{ch:G3a}; the consolidated-estimate figure of Chapter~\ref{ch:C1}
+  (7 min).
+\item The five course references: takeaways of Chapters~\ref{ch:C2} (Yi 2018), \ref{ch:C5} (Maher 2024),
+  \ref{ch:D1} (Aguirre 2024), \ref{ch:D2} (Huang 2024) and~\ref{ch:C3} (Liu 2023) (16 min).
+\item The group's second research line, noise: takeaways of Chapter~\ref{ch:W4} (3 min).
+\end{enumerate}
+
+\noindent\textbf{After three hours you should also be able to:}
+\begin{itemize}
+\item read the Task~5 trace aloud: where the leak ramp, the spike and its decay come from, why the spike heights look
+  irregular when a \SI{10}{\nano\second} grid samples a spike about \SI{110}{\nano\second} wide, and how the spike charge
+  gives $\Vset-\Vreset$ on the bench (Chapter~\ref{ch:W1}; own model);
+\item explain the evidence for and against a field contribution. In the group's devices the set power extrapolates to zero
+  near \SI{80}{\celsius}, not at $T_c$~\cite{posa2023interplay}. In our device the HRS non-linearity follows the power,
+  not the voltage, so a strong field term is not needed and a weak one is not excluded (Chapters~\ref{ch:B3},
+  \ref{ch:G2a}). In 2p2 under pulses heating and a field law fit the resistance decrease equally well
+  (Chapter~\ref{ch:G2b});
+\item explain the delay before the set and why it depends on the heated volume: a lumped heat balance gives
+  $t_d=\tau_{\mathrm{th}}\ln[P/(P-P_{\mathrm{th}})]$~\cite{sood2021universal}, and a smaller heated volume makes a
+  device faster~\cite{bohaichuk2019fast} (Chapters~\ref{ch:B4}, \ref{ch:B8});
+\item explain the slow, non-exponential relaxation of device 2p2 (supervisor's data) at high readout and connect it to Pollner's Fig.~5: the reset takes
+  \SI{9.6}{\nano\second} at a \SI{0.53}{\volt} offset, \SI{28.8}{\nano\second} at \SI{0.59}{\volt} and far longer than
+  \SI{100}{\nano\second} at \SI{0.64}{\volt}~\cite{pollner2026vo} (Chapters~\ref{ch:X1b}, \ref{ch:G2b});
+\item explain the oscillator estimate: \SI{89}{\kilo\hertz} from the ideal formula, about \SI{58}{\kilo\hertz}
+  (\SIrange{45}{70}{\kilo\hertz}) once the HRS leakage is included, not the report's order-of-magnitude
+  \SI{100}{\kilo\hertz}; a model, nothing was measured (Chapters~\ref{ch:C1}, \ref{ch:G3a});
+\item say what is measured and what is projected in the course references: Yi's sub-\SI{0.1}{\pico\joule} per spike is a
+  SPICE projection~\cite{yi2018biological}; Maher's network runs at about \SI{2}{\kilo\hertz}, settles within 25 cycles,
+  and its single oscillator and headline Max-cut runs were at \SI{220}{\kelvin}~\cite{maher2024cmos} (Chapters~\ref{ch:C2}, \ref{ch:C5});
+\item say what the group's noise measurements add: in Pt/Ti nanogaps like ours the relative current noise rises by a
+  factor of about 4 just before the set, a precursor of switching~\cite{schmid2026voltage} (Chapter~\ref{ch:W4}).
+\end{itemize}
+
+\subsection{Five hours: the group's papers themselves and the wider picture}\label{S4:sec:5h}
+
+First do the 3-hour plan. Then spend the two extra hours on three blocks.
+\begin{enumerate}
+\item \textbf{The group's papers themselves} (60 min), with the digest of Chapters~\ref{ch:X1b} and~\ref{ch:X1} beside
+  them. Pollner et al.\ 2026: Figs.~1, 4, 5 and~6 and their captions~\cite{pollner2026vo} (25 min). P\'osa et al.\ 2023:
+  Figs.~1, 2 and~6 and the discussion of the field term~\cite{posa2023interplay} (20 min). Schmid et al.\ 2024:
+  abstract, Figs.~3 and~5~\cite{schmid2024picosecond} (15 min). Reading them gives you the examiners' own words.
+\item \textbf{The reconciliations} (30 min): the consolidated oscillator estimate of Chapter~\ref{ch:C1}
+  (its subsection ``Consolidated estimate for the Task-5 design''), the reconciliation of the thermal resistances in
+  Chapter~\ref{ch:B8} (subsection ``Which thermal resistance does R5C5 have?''), and the \emph{Likely questions} of Chapters~\ref{ch:B3} and~\ref{ch:B4}.
+\item \textbf{The wider picture} (30 min): takeaways of Chapters~\ref{ch:G1} (methods), \ref{ch:B1} (the transition),
+  \ref{ch:B5} (fabrication and ageing), \ref{ch:C4} (coupled oscillators), \ref{ch:F1} and~\ref{ch:F3} (the honest quantum
+  link), and the question-bank sections ``Our device and its switching mechanism'' and ``Things that did not work'' of
+  Chapter~\ref{ch:S2}. Optional, outside the budget: the takeaways of Chapter~\ref{ch:S5} (checked synthesis).
+\end{enumerate}
+
+\noindent\textbf{After five hours you should also be able to:}
+\begin{itemize}
+\item quote the oscillator paper in its own terms: the \SI{406}{\kilo\hertz} conventional trace, the
+  \SI{167}{\mega\hertz} record, the $f\,d/v$ collapse that fails above \SI{75}{\mega\hertz} where the device's own speed
+  takes over, and the statistics (of more than 50 devices about \SI{35}{\percent} have $\Vset<\SI{2.5}{\volt}$; more than
+  $2\times10^{13}$ cycles)~\cite{pollner2026vo} (Chapter~\ref{ch:X1b});
+\item explain which thermal resistance of R5C5 you mean and why the ratio of the definitions argues for a hot spot
+  (Chapter~\ref{ch:B8});
+\item place the device among the alternatives and applications (Chapters~\ref{ch:B7}, \ref{ch:E2}, \ref{ch:E3}), and say in
+  two sentences where the lab meets quantum hardware: coupled-oscillator Ising machines, quantum annealers and coherent
+  Ising machines minimise the same Ising energy, and quantum approaches have shown superior time to solution only on
+  particular crafted instances~\cite{mohseni2022ising}; quantum neuromorphic computing splits into a digital and an analog
+  route~\cite{markovic2020quantum} (Chapters~\ref{ch:F1}, \ref{ch:F3}).
+\end{itemize}
+
+\begin{ourlab}
+\textbf{The six sentences to have ready, whatever the budget.} Each comes from the chapter named, with its caveats.
+\begin{enumerate}
+\item ``Our device switched in DC at \SI{2.79}{\volt} and \SI{0.26(2)}{\milli\watt} (four loops); the group's published nanogap
+  set at \SI{1.71}{\volt} and about \SI{40}{\micro\ampere}, i.e.\ about \SI{68}{\micro\watt}~\cite{posa2023interplay}, and the group's devices with
+  20--\SI{40}{\nano\metre} gaps span about 1.7 to \SI{3.5}{\volt}, so ours lies inside their spread''
+  (Chapters~\ref{ch:X1}, \ref{ch:B6}).
+\item ``Our \TIMT{} of \SI{60.7}{\celsius} lies between the \SI{49}{\celsius} of the group's films (which span 43 to \SI{66}{\celsius}) and the
+  \SI{66.2}{\celsius} of its nanogap device, our loop centre about \SI{3}{\kelvin} below that device's~\cite{posa2021rational,posa2023interplay}'' (Chapters~\ref{ch:B2},
+  \ref{ch:X2}).
+\item ``Up to the set, our HRS heats like a resistor with $\Rth\approx\SI{60}{\kelvin\per\milli\watt}$ (mean over the current path), but its mean
+  temperature at the set is \SI{16}{\kelvin} short of \TIMT{} (16 to \SI{23}{\kelvin} in any reading): the trigger is a local hot spot or field assisted, and one
+  device cannot decide'' (Chapter~\ref{ch:G2a}; our analysis,
+  re-derived by its checker).
+\item ``The DC set power is not a pulse threshold: 2p2 needed about \SI{3.8}{\milli\watt} within
+  \SI{100}{\nano\second}, and R5C5 received about 1.5 to \SI{1.6}{\milli\watt}'' (Chapter~\ref{ch:G2b}; our analysis,
+  checked; why R5C5 stayed off, slow heat path or changed contact, remains a hypothesis).
+\item ``With the HRS leakage included, the planned oscillator would have run near 55 to \SI{60}{\kilo\hertz} (45 to \SI{70}{\kilo\hertz} over the \Vset{} drift), not
+  \SI{100}{\kilo\hertz}'' (Chapters~\ref{ch:C1}, \ref{ch:G3a}; a model, nothing was measured).
+\item ``On the manual's circuit, channel~1 would have shown the device current alone: current spikes every
+  \SI{19}{\micro\second} or so on a small leak, like the \SI{4}{\milli\ampere} spikes of Pollner et al.'s Fig.~1c at
+  \SI{406}{\kilo\hertz}~\cite{pollner2026vo}'' (Chapters~\ref{ch:W1}, \ref{ch:X1b}; own model).
+\end{enumerate}
+\end{ourlab}
+
+\section{Where chapters differ}\label{S4:sec:differ}
+
+\begin{caution}
+Read this before quoting a number. ``Prefer'' names the chapter whose wording is better supported.
+\begin{itemize}
+\item \textbf{Thermal resistance of R5C5.} Chapter~\ref{ch:G2a} gives \SI{60(6)}{\kelvin\per\milli\watt}: the slope of
+  the effective temperature against power on the HRS branch, i.e.\ a resistance-weighted mean. Chapter~\ref{ch:G3a}
+  fits 83 (HRS) and \SI{184}{\kelvin\per\milli\watt} (LRS) in a one-node model (fit parameters, not measurements). Chapters~\ref{ch:B3}, \ref{ch:B6}
+  and~\ref{ch:B8} give about 130 to \SI{144}{\kelvin\per\milli\watt} from $(\TIMT-T_0)/P_{\mathrm{set}}$, with $T_0$
+  assumed: what a purely thermal set would need, i.e.\ a local hot spot about 1.9 times hotter than the mean (inferred, not imaged). These are different definitions, not a contradiction; Chapter~\ref{ch:B8} (``Which thermal resistance does R5C5 have?'') tabulates them
+  all. Their ratio is itself the argument for a hot spot. Always say which one you quote.
+\item \textbf{Thermal time constant of R5C5.} Not measured. The $t_{50}=\SI{0.12}{\micro\second}$ belongs to device 2p2,
+  not to R5C5. Chapter~\ref{ch:B8} estimates the order of 0.1 to \SI{1}{\micro\second} for the heated region but calls it
+  not determined (about 0.03 to \SI{7}{\micro\second} over the plausible thermal conductivities).
+  Chapter~\ref{ch:G2b} infers from the failed pulse that the heat path that sets R5C5 in DC has a time constant above
+  \SI{5}{\micro\second} (Chapter~\ref{ch:G2a}: above \SI{12}{\micro\second}). The checker of Chapter~\ref{ch:G2b} flags the conflict: with a
+  time of about \SI{0.1}{\micro\second} the pulse should have set the device. The bound of Chapter~\ref{ch:G2b} rests on a DC self-heating
+  measured a week earlier and is an inference. Settled (Chapter~\ref{ch:S1}): the thermal time of R5C5 is not measured; its DC heat path is slower than
+  about 5 to \SI{12}{\micro\second} (inference from the pulse response and the DC calibration); never quote \SI{0.1}{\micro\second} as R5C5's.
+\item \textbf{R5C5 during the \SI{9}{\volt} pulse.} The report says the resistance did not change; Chapter~\ref{ch:B4}
+  now follows the re-analysis. Chapter~\ref{ch:G2b} finds a fall of \SI{12(3)}{\percent} against the low-voltage value of
+  the same hour (\SI{62.1}{\kilo\ohm}), and its checker found a 12 to \SI{20}{\percent} drop in the raw traces without
+  any correction. Prefer Chapter~\ref{ch:G2b}. Settled: it did not switch, but its resistance during the pulse was 12 to
+  \SI{20}{\percent} lower than in longer low-voltage readings; the report's 9-point pre-pulse reference sits on an edge overshoot. The pulse power is \SI{1.6}{\milli\watt} with the report's
+  \SI{51}{\kilo\ohm} and \SI{1.5}{\milli\watt} with the resistance during the pulse; the voltage on the device is
+  \SI{9.0}{\volt} (Chapter~\ref{ch:G2b}) or \SI{9.05}{\volt} (Chapter~\ref{ch:G1}), within the \SI{1}{\percent}
+  uncertainty.
+\item \textbf{Set of device 2p2.} The lab context quotes a delay of about \SI{30}{\nano\second} and a fall
+  within one \SI{10}{\nano\second} sample. Chapter~\ref{ch:G2b} gives
+  \SI{78(3)}{\nano\second} from the pulse start, \SI{35(6)}{\nano\second} of it on the flat top; Chapter~\ref{ch:X2}
+  gives 30 to \SI{40}{\nano\second} from the plateau and 50 to \SI{60}{\nano\second} from the half-height of the edge.
+  Same traces, different reference points: name yours.
+\item \textbf{Drift of \Vset.} Chapter~\ref{ch:X1} attributes most of the \SI{8}{\percent} fall from \SI{2.90}{} to
+  \SI{2.67}{\volt} to a change of the device or its temperature, because it exceeds the cycle-to-cycle spread of about
+  \SI{1}{\percent} that transition noise sets in the group's Pt/Ti devices~\cite{schmid2026voltage}. Chapters~\ref{ch:X2}
+  and~\ref{ch:X1} both add that with four loops a monotonic fall is only suggestive (two-sided rank test $p=0.08$).
+  Reconciled: the loop-to-loop spread of R5C5 is larger than the noise floor of the group's devices; that it is a steady
+  drift is not proven.
+\item \textbf{Transition temperature of R5C5.} \SI{60.7}{\celsius} is the heating crossing as read; Chapter~\ref{ch:X2}
+  gives \SI{60.4(21)}{\celsius} after the sensor-standard correction, with the myDAQ accuracy as the largest term. Quote
+  60.7 as the reading and, when asked for the uncertainty, \SI{61(1)}{\celsius} heating and \SI{58(1)}{\celsius} cooling for the reproducibility, with about \SI{2}{\kelvin} more on the absolute scale (settled list).
+\item \textbf{Activation energy of the insulating branch.} Chapter~\ref{ch:G2a} fits \SI{0.243(6)}{\electronvolt}
+  between 28 and \SI{42}{\celsius}; Chapters~\ref{ch:B3} and~\ref{ch:G1} give \SI{0.29}{\electronvolt} from wider
+  windows or two points. The local slope grows towards the transition. Prefer the narrow-window value and name the window.
+\item \textbf{Oscillator frequency for Task~5} ($\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$,
+  $V_0=\SI{4}{\volt}$). The report says of the order of \SI{100}{\kilo\hertz}; the ideal formula gives
+  \SI{89}{\kilo\hertz}. With the HRS leakage: Chapter~\ref{ch:G3a} \SI{53}{\kilo\hertz}, Chapter~\ref{ch:G3b}
+  \SI{61}{\kilo\hertz}, Chapter~\ref{ch:X1b} about \SI{50}{\kilo\hertz}, Chapter~\ref{ch:W1} \SI{54}{\kilo\hertz} with an
+  assumed \SI{0.1}{\nano\farad} of cable (\SI{59}{\kilo\hertz} without). Chapter~\ref{ch:C1}'s consolidated estimate is
+  \SI{58}{\kilo\hertz} (45 to \SI{70}{\kilo\hertz}). Prefer Chapter~\ref{ch:C1}'s; all are models.
+\item \textbf{The temperature at which the HRS at the set ``sits'' on the $R(T)$ curve.} An earlier lab-context wording
+  said 45--\SI{50}{\celsius}. Chapters~\ref{ch:B3} and~\ref{ch:G2a} find about 43 to \SI{44}{\celsius};
+  Chapter~\ref{ch:G3a} gives 38 to \SI{43}{\celsius}. Prefer \SI{44.3(8)}{\celsius} (Chapter~\ref{ch:G2a}; mean, if the $R(T)$ curve of 12~Nov applies unscaled), 16 to \SI{23}{\kelvin} below \TIMT{} in any reading.
+\item \textbf{The reference transition temperature.} The manual gives about \SI{68}{\celsius}. The file has
+  \SI{340}{\kelvin} for bulk~\cite{pouget2021basic}, \SI{65.0(1)}{\celsius} for a stress-free
+  nanobeam~\cite{park2013measurement} and \SI{66.22}{\celsius} for the group's nanogap device~\cite{posa2023interplay};
+  Chapter~\ref{ch:B2} discusses why they differ. Say which pair you compare.
+\item \textbf{Electrodes and substrate of our chip.} The manual's Fig.~I.3.1b shows Pt (\SI{60}{\nano\metre}) on Ti
+  (\SI{5}{\nano\metre}) electrodes, a gap of about \SI{30}{\nano\metre} and \SI{50}{\nano\metre} \VO{} on \ce{SiO2}. The
+  group's 2023 device has Ti/Au on Si/\ce{SiO2}~\cite{posa2023interplay}, its 2024 device Au/Ti on sapphire (Fig.~1a and
+  Methods give different thicknesses)~\cite{schmid2024picosecond}, its 2026 noise devices Ti/Pt~\cite{schmid2026voltage},
+  and the oscillator paper epitaxial \VO{} on \ce{Al2O3} with Au electrodes~\cite{pollner2026vo}. Not documented for our
+  chip: how the film was made, what lies under the \ce{SiO2}, the chip's age. Ask the supervisor.
+\item \textbf{Maher's convergence.} The abstract says ``within 25 oscillation cycles''; the Max-3SAT result in the text
+  says 23~\cite{maher2024cmos}. Quote 25 as the bound (Chapters~\ref{ch:C4}, \ref{ch:C5}).
+\end{itemize}
+\end{caution}
+
+\section{The chapters in one line each}\label{S4:sec:lines}
+
+All 55 chapters in the order of the file. ``When'' gives the budget in which the chapter's boxes are read: 1h, 3h or 5h;
+``Q'' means its \emph{Likely questions} are part of the plan; ``later'' means after five hours. Chapters~\ref{ch:S1}
+and~\ref{ch:S5} have their checkers' reports; Chapter~\ref{ch:S5} arrived after the budgets were set. The build script also
+reserves the identifiers W5 to W8 in the third part; no such chapters have been written.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{12.2cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+Ch. & What it contains & When \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textit{Orientation}}\\
+\ref{ch:S0} & The whole story in brief: problem, device roles, physics, our results, circuits, networks, the quantum link; fifteen numbers to know. & 1h \\
+\ref{ch:A1} & Why neuromorphic hardware: energy use of data centres and AI, the data-movement problem; corrects the manual's energy forecast. & later \\
+\ref{ch:H2} & History from neuron models, Morin's transition and Chua's memristor to the \VO{} neuron and picosecond switching. & later \\
+\ref{ch:A2} & The memristor: Chua's definitions, memristive systems, the pinched loop, whether a \VO{} threshold switch is a memristor. & later \\
+\ref{ch:A3} & Biological neurons and neuron models; energy per spike, now split into three different quantities in a definitions table. & later \\
+\multicolumn{3}{@{}l}{\textit{Vanadium dioxide: the material and the device}}\\
+\ref{ch:B1} & The physics of the insulator--metal transition: structures, gap, Peierls versus Mott, latent heat. & 5h \\
+\ref{ch:B2} & What sets and shifts \TIMT{} (strain, doping, oxygen, grains); why ours is \SI{60.7}{\celsius}; the reference value as an open disagreement. & 3h \\
+\ref{ch:B3} & How a voltage triggers the transition; our data against the group's combined thermal and field model. & 3h, Q \\
+\ref{ch:B4} & Switching speed, incubation delay and relaxation; our three pulse outcomes on the delay law. & 3h, Q \\
+\ref{ch:B8} & Thermal constants, thermal resistance versus hot-spot size, time constants; which thermal resistance R5C5 has. & 3h \\
+\ref{ch:B5} & Fabrication routes, variability, endurance and ageing; our drift and the one switching device. & 5h \\
+\ref{ch:B7} & \VO{} against \NbO{} and other threshold switches. & 5h \\
+\ref{ch:E5} & Other uses of the same transition: RF switches, smart windows, photonics, actuators. & later \\
+\ref{ch:B6} & The work of the group that built the exercise: nanogap devices, picosecond switching, oscillators, noise. & 3h \\
+\ref{ch:X1} & The group's device papers figure by figure: P\'osa 2021, P\'osa 2023, Schmid 2024, Schmid 2026. & 1h, 3h \\
+\ref{ch:X1b} & The group's circuit papers figure by figure: Pollner 2026 oscillators, Moln\'ar 2026 (two papers), T\"or\"ok 2026. & 1h, 3h, Q \\
+\multicolumn{3}{@{}l}{\textit{Our measurement in the light of the literature}}\\
+\ref{ch:S1} & The seven open points of our report, each answered from the literature and our data (checked synthesis). & 1h \\
+\ref{ch:G1} & Our set-up against the state of the art; the voltage actually delivered to R5C5 in its pulse. & 5h \\
+\ref{ch:X2} & Uncertainty budgets of our results: reference resistor, \TIMT, \Vset{} drift, $t_{50}$. & 1h, 3h, Q \\
+\ref{ch:G2a} & Our DC data re-analysed: activation energy, the device as its own thermometer, the hot spot, the LRS filament. & 1h, 3h, Q \\
+\ref{ch:G2b} & Our pulsed data re-analysed: edge parasitics, the set of 2p2, the relaxation law, why R5C5 did not switch. & 1h, 3h, Q \\
+\ref{ch:R5} & Fact check of the manual and the report, statement by statement. & 3h \\
+\ref{ch:W1} & Task~5 on the bench exactly as the manual prescribes it, and the predicted oscilloscope trace. & 1h, 3h, Q \\
+\ref{ch:W2} & Current filaments and S-type NDR: why the LRS holds a constant voltage. & 1h, 3h \\
+\ref{ch:W3} & The $R(T)$ loop: hysteresis width, sensor lag, the change after one thermal cycle. & 1h, 3h \\
+\ref{ch:W4} & Low-frequency noise as a measurement, the group's second research line, and what our set-up could have done. & 3h \\
+\multicolumn{3}{@{}l}{\textit{From one device to computing}}\\
+\ref{ch:C1} & The \VO{} relaxation oscillator: condition, frequency, published oscillators; the consolidated Task~5 estimate. & 3h \\
+\ref{ch:G3a} & Electro-thermal simulation of the oscillator we did not measure, with its uncertainties. & 3h \\
+\ref{ch:C2} & \VO{} neurons, built around course reference [4] (Yi 2018). & 3h \\
+\ref{ch:G3c} & Simulated spiking neurons built from R5C5 (own simulation). & later \\
+\ref{ch:C3} & Neuronal devices from emerging materials, built around course reference [2] (Liu 2023). & 3h \\
+\ref{ch:C4} & Coupled \VO{} oscillators and oscillatory neural networks: phase locking, Hopfield energy. & 5h \\
+\ref{ch:C5} & Oscillator Ising machines, built around course reference [5] (Maher 2024); why [5] ran at \SI{220}{\kelvin}. & 3h \\
+\ref{ch:G3b} & Simulated coupled oscillators with R5C5 parameters: synchronisation, map colouring, Max-cut. & later \\
+\ref{ch:H1} & Hopfield networks, Boltzmann machines and energy-based computing in hardware. & later \\
+\ref{ch:E1} & Problems where oscillator hardware does well: worked examples. & later \\
+\ref{ch:E2} & Spiking sensors and edge intelligence with volatile memristors. & 5h \\
+\ref{ch:E3} & Noise as a resource: stochastic neurons, random numbers, probabilistic bits. & 5h \\
+\ref{ch:E4} & Reservoir and physical computing with dynamic devices. & later \\
+\multicolumn{3}{@{}l}{\textit{Memristive neural-network hardware}}\\
+\ref{ch:D1} & Memristor crossbars as neural-network hardware, built around course reference [1] (Aguirre 2024). & 3h \\
+\ref{ch:D2} & Memristor AI accelerators, built around course reference [3] (Huang 2024, read in full); its benchmark table. & 3h \\
+\ref{ch:D3} & Non-volatile memristors (\ce{Ta2O5}, \ce{HfO2}, PCM); the group's \ce{Ta2O5} work. & later \\
+\ref{ch:D4} & Spiking networks and learning rules in hardware. & later \\
+\ref{ch:D5} & Today's neuromorphic chips: the CMOS baseline. & later \\
+\multicolumn{3}{@{}l}{\textit{Connections to quantum computing}}\\
+\ref{ch:F1} & Quantum neuromorphic computing: where memristors and qubits meet, and where they do not. & 5h \\
+\ref{ch:F2} & Superconducting and cryogenic neuromorphic hardware; neural decoders for quantum computers. & later \\
+\ref{ch:F3} & Ising problems on quantum annealers, optical machines and classical oscillators compared. & 5h \\
+\ref{ch:F4} & \VO{} as a quantum material: correlated electrons. & later \\
+\ref{ch:F5} & Neural networks on real quantum hardware, platform by platform. & later \\
+\ref{ch:F6} & From the parametron to Kerr parametric oscillators. & later \\
+\ref{ch:S5} & From this lab to neural networks on quantum hardware (synthesis, checked; optional). & later \\
+\multicolumn{3}{@{}l}{\textit{For the talk}}\\
+\ref{ch:S2} & Question bank: about 150 questions with checked answers; the fifteen most likely first. & 1h, 5h \\
+\ref{ch:S6} & Mock examination: 49 questions from four examiners who saw only the slides (the supervisor, the group leader, a professor from another field, the lab instructor), each with a checked answer and a follow-up; the five hardest first. & 1h, 5h \\
+\ref{ch:S3} & Numbers, formulas and glossary. & as needed \\
+\ref{ch:S4} & This reading plan and reading list. & first \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Annotated reading list}\label{S4:sec:list}
+
+The group's own papers first (the oscillator paper of the supervisor of our measurement before all others), then the five course
+references, then the rest by how often and how highly the topic chapters rated them. Figure numbers for the group's papers
+are those of the digests in Chapters~\ref{ch:X1} and~\ref{ch:X1b}. Every PDF name was checked against
+\file{Research/papers}. The reading time covers the pages named, not the whole file.
+
+\subsection*{The group's own papers}
+
+\begin{enumerate}[leftmargin=2em,label=\textbf{\arabic*.},itemsep=4pt]
+\item \textbf{Pollner et al., Adv.\ Electron.\ Mater.\ 12, e00433 (2026)}~\cite{pollner2026vo}.
+  Why: the paper of the supervisor of our measurement on the circuit type of our Task~5: the conventional $\RS C$ oscillator, its
+  condition $\RS>\SI{4.5}{\kilo\ohm}$ and a \SI{406}{\kilo\hertz} example, and an in-line variant that reaches
+  \SI{167}{\mega\hertz} with passive elements only. Its pulsed switching times, measured with the transmission method of
+  our Task~4, show the reset slowing from \SI{4.4}{\nano\second} to $\gg\SI{100}{\nano\second}$ as the voltage left on
+  the device rises from 0.31 to \SI{0.64}{\volt}, the trend of the supervisor's 2p2 relaxation data.
+  Look at: Fig.~1 (circuits; c, the \SI{406}{\kilo\hertz} trace our Task~5 should have shown; d, the record),
+  Fig.~2a (simulated $f$ against $C$), Fig.~4 (frequency against drive and resistor distance; 4e, the on-chip resistor),
+  Fig.~5 (pulsed set and reset times), Fig.~6 (\SI{103}{\mega\hertz} trace) (Figs.~1, 4 and 5 are reproduced in
+  Chapter~\ref{ch:X1b}).
+  PDF: \file{pollner2026vo.pdf} (22 pages). The local file is the arXiv preprint; Chapter~\ref{ch:X1b}'s page numbers
+  follow the published open-access version, so pages differ. Time: 40 min.
+  Chapters~\ref{ch:X1b}, \ref{ch:C1}, \ref{ch:W1}, \ref{ch:B6}.
+\item \textbf{Schmid et al., ACS Nano 18, 21966 (2024)}~\cite{schmid2024picosecond}.
+  Why: the group's nanogaps set with \SI{20}{\pico\second} pulses of at most \SI{1.7}{\volt}, after an incubation down to
+  \SI{15}{\pico\second} and about \SI{5}{\femto\joule}, and recover within \SI{600}{\pico\second}; the supervisor of our
+  measurement is a co-author. It uses the transmission method of our Task~4 with a detection chain of about \SI{60}{\giga\hertz}, so every
+  pulsed result of ours (one point per \SI{10}{\nano\second}) is judged against it.
+  Look at: Fig.~3 (set with \SI{20}{\pico\second} pulses, incubation, ignition energy) and Fig.~5 (pump--probe recovery)
+  (both reproduced in Chapter~\ref{ch:X1}); Fig.~1e for the LRS holding voltage of 0.2--\SI{0.3}{\volt} (Chapter~\ref{ch:W2}).
+  PDF: \file{schmid2024picosecond.pdf} (11 pages, arXiv v1). Time: 30 min.
+  Chapters~\ref{ch:X1}, \ref{ch:B4}, \ref{ch:B6}, \ref{ch:G1}.
+\item \textbf{P\'osa et al., ACS Appl.\ Nano Mater.\ 6, 9137 (2023)}~\cite{posa2023interplay}.
+  Why: the device paper behind the exercise; the manual cites it and reproduces its $R(T)$ ($T_c=\SI{66.22}{\celsius}$,
+  \SI{7.2}{\celsius} hysteresis). It sets at \SI{1.71}{\volt} and about \SI{40}{\micro\ampere}, and its temperature test
+  ($P_\mathrm{set}\to0$ near \SI{80}{\celsius}) is the basis of every thermal-versus-field question.
+  Look at: Fig.~1 (device and $R(T)$), Fig.~2 (\Vset, $I_\mathrm{set}$, $P_\mathrm{set}$ against
+  base temperature; both reproduced in Chapter~\ref{ch:X1}), Figs.~3--4 ($R(V)$ and the field term), Fig.~6a (\Vset{} against gap).
+  PDF: \file{posa2023interplay.pdf} (11 pages). Time: 40 min.
+  Chapters~\ref{ch:X1}, \ref{ch:B3}, \ref{ch:G2a}, \ref{ch:W3}.
+\item \textbf{Schmid et al., ACS Appl.\ Mater.\ Interfaces 18, 64202 (2026)}~\cite{schmid2026voltage}.
+  Why: the group's Pt/Ti nanogaps, the electrode metal the manual shows for our chip, studied by low-frequency noise. The
+  relative noise rises about 4 times before the set and about 25 times before the reset, and transition noise bounds how
+  reproducible \Vset{} can be, which bears on our \Vset{} drift.
+  Look at: Fig.~1 (device, $I(V)$, noise protocol, the precursor; reproduced in Chapter~\ref{ch:X1}) and Fig.~2 (noise against base
+  temperature, Chapter~\ref{ch:W4}); the Methods for the stack.
+  PDF: \file{schmid2026voltage.pdf} (27 pages with the supplement, arXiv). Time: 25 min.
+  Chapters~\ref{ch:X1}, \ref{ch:W4}, \ref{ch:B5}.
+\item \textbf{P\'osa et al., Nanomaterials 11, 212 (2021)}~\cite{posa2021rational}.
+  Why: the group's film recipe, oxidation of about \SI{100}{\nano\metre} of evaporated V at \SI{400}{\celsius} in a
+  \SIrange{3.0}{3.5}{\hour} window. Its films switch at $49\pm\SI{7}{\celsius}$, a likely answer to ``why not
+  \SI{68}{\celsius}'' if our film was made this way (not documented for our chip; ask).
+  Look at: Fig.~1 ($R(T)$ and the process window; reproduced in Chapter~\ref{ch:X1}).
+  PDF: \file{posa2021rational.pdf} (9 pages). Time: 15 min.
+  Chapters~\ref{ch:X1}, \ref{ch:B2}, \ref{ch:B5}.
+\item \textbf{Moln\'ar et al., Adv.\ Electron.\ Mater.\ 12, e00353 (2026)}~\cite{molnar2026neural}.
+  Why: a \VO{} oscillator ($R_\mathrm{L}=\SI{50}{\kilo\ohm}$, $C=\SI{4.4}{\nano\farad}$) is the firing stage behind a
+  \ce{Ta2O5} spike detector, and the complete self-resetting neuron detects a noisy neural spike with \SI{98}{\percent}
+  accuracy over 100 input streams. It shows where the group takes the device we measured: into circuits with a
+  non-volatile partner.
+  Look at: Fig.~2 (devices and circuit), Fig.~5 (the neuron at work; both reproduced in Chapter~\ref{ch:X1b}),
+  Fig.~6 (time-series prediction).
+  PDF: \file{molnar2026neural.pdf} (12 pages). Time: 20 min.
+  Chapters~\ref{ch:X1b}, \ref{ch:D1}, \ref{ch:E4}.
+\item \textbf{Moln\'ar et al., arXiv:2608.04856 (2026), preprint}~\cite{molnar2026high}.
+  Why: a reservoir of nine \ce{Ta2O5} channels whose clock rises 1000 times when the pulses are shortened from
+  \SI{1}{\milli\second} to \SI{1}{\micro\second}, with similar accuracy; it contains no \VO{}. It matters only as the
+  non-volatile counterpart of the speed story: the operating voltage sets the time constant.
+  Look at: Fig.~4 (accuracy at the faster clock).
+  PDF: \file{molnar2026high.pdf} (14 pages). Time: 10 min.
+  Chapter~\ref{ch:X1b}.
+\item \textbf{T\"or\"ok et al., Biomed.\ Signal Process.\ Control 125, 110761 (2026)}~\cite{torok2026memristor}.
+  Why: the same kind of \VO{} oscillator ($R=\SI{15}{\kilo\ohm}$, $C=\SI{611}{\nano\farad}$) turns the vibration of a
+  piezo cantilever into a spike rate, \SIrange{26}{60}{\nano\metre} amplitude onto \SIrange{100}{800}{\hertz}, as the
+  encoder of a cochlear implant; the supervisor of our measurement is a co-author. It is the group's application of the
+  oscillator type of Task~5.
+  Look at: Fig.~7 (rate coding; reproduced in Chapter~\ref{ch:X1b}), Fig.~8 (temperature dependence).
+  PDF: \file{torok2026memristor.pdf} (9 pages). Time: 15 min.
+  Chapter~\ref{ch:X1b}.
+\item \textbf{Csontos et al., Adv.\ Electron.\ Mater.\ 9, 2201104 (2023)}~\cite{csontos2023picosecond}.
+  Why: the origin of the group's picosecond transmission method, here on \ce{Ta2O5}, with the formula
+  $V_\mathrm{trans}/V_\mathrm{in}=2Z_0/(Z_\mathrm{MEM}+2Z_0)$ we used. It states that the method resolves only
+  $R\lesssim\SI{20}{\kilo\ohm}$, which explains why our HRS reads were noisy.
+  Look at: Fig.~1 (set-up), Fig.~2 (read pulses), Fig.~6 (thermally delayed reset).
+  PDF: \file{csontos2023picosecond.pdf} (13 pages). Time: 20 min.
+  Chapters~\ref{ch:G1}, \ref{ch:D3}.
+\end{enumerate}
+
+\subsection*{The five course references}
+
+\begin{enumerate}[leftmargin=2em,label=\textbf{\arabic*.},itemsep=4pt,resume]
+\item \textbf{Aguirre et al., Nat.\ Commun.\ 15, 1974 (2024)} (course reference [1])~\cite{aguirre2024hardware}.
+  Why: a block-by-block guide to building a memristive neural network, from input conversion to crossbar, readout and
+  training. Its point for the talk: the crossbar is cheap, and the converters around it (up to 70--90\,\% of area and
+  80--88\,\% of energy in the ADCs) are not.
+  Look at: Fig.~2 (the blocks), Fig.~6 (crossbar and sneak paths), Fig.~18 (IR drop); the ADC section (p.~15).
+  PDF: \file{aguirre2024hardware.pdf} (40 pages). Time: 30 min.
+  Chapter~\ref{ch:D1}.
+\item \textbf{Liu et al., Adv.\ Mater.\ 35, 2205047 (2023)} (course reference [2])~\cite{liu2023artificial}.
+  Why: the review that classifies neuronal devices by the neuron model they realise, with \VO{} among the main materials.
+  Its benchmark tables let you place R5C5's voltages and currents among published devices.
+  Look at: Fig.~1 (map of the field), Fig.~3 (oscillator neurons), Fig.~4 (stochastic \VO{} oscillators), Fig.~8 (\VO{}
+  Ising solver), Table~3 (LIF neurons).
+  PDF: \file{liu2023artificial.pdf} (32 pages). Time: 30 min.
+  Chapter~\ref{ch:C3}.
+\item \textbf{Huang et al., Nat.\ Rev.\ Electr.\ Eng.\ 1, 286 (2024)} (course reference [3])~\cite{huang2024memristor}.
+  Why: the course's review of memristive AI accelerators, the non-volatile synapse side that complements our volatile
+  neuron. Its benchmark spans 2.2 to 718 TOPS/W over 21 macros and chips (read in full from a free repository copy;
+  private study only).
+  Look at: Table~1 (benchmark) and Fig.~4 (performance and the area and energy breakdown).
+  PDF: \file{huang2024memristor.pdf} (14 pages). Time: 20 min.
+  Chapter~\ref{ch:D2}.
+\item \textbf{Yi et al., Nat.\ Commun.\ 9, 4661 (2018)} (course reference [4])~\cite{yi2018biological}.
+  Why: two \VO{} devices with a few passive elements reproduce 23 biological spiking behaviours, the standard citation for
+  \VO{} neurons. Know that its sub-\SI{0.1}{\pico\joule} figures are SPICE projections, not measurements.
+  Look at: Fig.~1c--e (device, NDR, two-channel neuron), Fig.~2 (one action potential), Fig.~4 (the behaviours), Fig.~6
+  (stochastic spiking); the supplement is \file{yi2018biologicalSI.pdf}.
+  PDF: \file{yi2018biological.pdf} (10 pages). Time: 35 min.
+  Chapter~\ref{ch:C2}.
+\item \textbf{Maher et al., Nat.\ Commun.\ 15, 3334 (2024)} (course reference [5])~\cite{maher2024cmos}.
+  Why: up to nine coupled \VO{} oscillators at about \SI{2}{\kilo\hertz} solve colouring, Max-cut and Max-3SAT within 25
+  cycles, the network our Task~5 oscillator is a building block of. Its oscillators were run at \SI{220}{\kelvin} because
+  the window of supply voltages that makes all devices oscillate narrows on warming; no network result is documented at
+  room temperature, where R5C5 was measured.
+  Look at: Fig.~1 (device and load line), Fig.~2 (problem-to-network mapping), Fig.~3 (colouring), Figs.~5--6 (Max-cut),
+  Table~1; SI Table~S1 for the temperature scan (\file{maher2024cmos_si.pdf}).
+  PDF: \file{maher2024cmos.pdf} (11 pages). Time: 30 min.
+  Chapters~\ref{ch:C5}, \ref{ch:C4}.
+\end{enumerate}
+
+\subsection*{The rest, by relevance}
+
+\begin{enumerate}[leftmargin=2em,label=\textbf{\arabic*.},itemsep=4pt,resume]
+\item \textbf{Kumar et al., Adv.\ Mater.\ 25, 6128 (2013)}~\cite{kumar2013local}.
+  Why: thermal maps of a switching \VO{} device show the hottest point at \TIMT{} at the set and a filament that widens
+  with current. It is the imaging evidence behind our ``local hot spot'' and constant-LRS-voltage readings.
+  Look at: Fig.~2 (filaments at different currents), Fig.~3 (temperature maps).
+  PDF: \file{kumar2013local.pdf} (8 pages). Time: 15 min. Chapters~\ref{ch:W2}, \ref{ch:B3}, \ref{ch:G2a}.
+\item \textbf{Kalcheim et al., Nat.\ Commun.\ 11, 2985 (2020)}~\cite{kalcheim2020non}.
+  Why: a clean test of thermal versus non-thermal switching by collapsing $R(P)$ onto $R(T)$: \VO{} nanowires switch
+  thermally, defect-rich \ce{V2O3} does not. Our own collapse test (Chapter~\ref{ch:B3}) follows its logic.
+  Look at: Fig.~2 (the collapse test).
+  PDF: \file{kalcheim2020non.pdf} (9 pages). Time: 20 min. Chapters~\ref{ch:B3}, \ref{ch:B7}.
+\item \textbf{Sood et al., Science 373, 352 (2021)}~\cite{sood2021universal}.
+  Why: ultrafast operando diffraction shows that the incubation delay of an electrically driven \VO{} switch is thermal
+  and follows a lumped heat balance. This gives the formula behind open point 4 (why a short pulse can fail).
+  Look at: Fig.~1 (set-up), Fig.~3 (transient phase); supplementary equations S14--S16 for the delay.
+  PDF: \file{sood2021universal.pdf} (29 pages with the supplement; main text pp.~1--8). Time: 20 min.
+  Chapters~\ref{ch:B4}, \ref{ch:B8}.
+\item \textbf{Bohaichuk et al., Nano Lett.\ 19, 6751 (2019)}~\cite{bohaichuk2019fast}.
+  Why: a carbon-nanotube heater shrinks the switched volume of a \VO{} device and makes it spike faster with less energy.
+  It is the clearest demonstration that the heated volume sets speed and energy.
+  Look at: Fig.~1 (devices), Fig.~3 (spiking), Fig.~4.
+  PDF: \file{bohaichuk2019fast.pdf} (25 pages, preprint layout). Time: 15 min. Chapters~\ref{ch:B4}, \ref{ch:B8},
+  \ref{ch:C2}.
+\item \textbf{Cheng et al., PNAS 118, e2105895118 (2021)}~\cite{cheng2021inherent}.
+  Why: operando TEM shows random monoclinic domain variants after each cycle, a physical source of cycle-to-cycle spread
+  of the threshold. It helps with open points 2 and 7 (spread and drift).
+  Look at: Fig.~1 (threshold histogram), Fig.~3 (domain evolution).
+  PDF: \file{cheng2021inherent.pdf} (6 pages). Time: 15 min. Chapters~\ref{ch:E3}, \ref{ch:B5}.
+\item \textbf{Kumar et al., Nat.\ Commun.\ 8, 658 (2017)}~\cite{kumar2017physical}.
+  Why: in \NbO{}, a current source gives a uniform current distribution across the S-shaped NDR and a voltage source a
+  filament. It explains why our voltage-driven loop jumps and why the drive circuit matters.
+  Look at: Fig.~1 (NDR under current and voltage control).
+  PDF: \file{kumar2017physical.pdf} (6 pages). Time: 15 min. Chapters~\ref{ch:G1}, \ref{ch:B7}, \ref{ch:W2}.
+\item \textbf{Maher et al., arXiv:2403.02822 (2024), preprint}~\cite{maher2024highly}.
+  Why: the device process behind course reference [5] (\VO{} on a \ce{HfO2} interlayer) and its reproducibility. Its
+  device spread is below \SIrange{7}{10}{\percent} (the text states both), against our one switching device out of
+  five.
+  Look at: Fig.~3 (films on interlayers), Fig.~7 (seven oscillators).
+  PDF: \file{maher2024highly.pdf} (51 pages; read pp.~19--30). Time: 15 min. Chapters~\ref{ch:B5}, \ref{ch:C5}.
+\item \textbf{Dutta et al., Nat.\ Electron.\ 4, 502 (2021)}~\cite{dutta2021ising}.
+  Why: an eight-node \VO{} oscillator Ising solver at room temperature in which the device's own noise acts as an
+  annealing temperature. It is the second \VO{} Ising machine beside Maher's.
+  Look at: Fig.~1 (overview), Fig.~2 (second-harmonic locking), Fig.~4 (Max-cut with annealing).
+  PDF: \file{dutta2021ising.pdf} (23 pages, preprint layout). Time: 20 min. Chapters~\ref{ch:C5}, \ref{ch:E3}.
+\item \textbf{Wang and Roychowdhury, arXiv:1903.07163 (2019), preprint}~\cite{wang2019oim}.
+  Why: the theory of oscillator Ising machines: under second-harmonic injection locking the phase dynamics descend a
+  Lyapunov function equal to the Ising energy. With it, ``the oscillators solve Max-cut'' is a derivation, not a claim.
+  Look at: Fig.~1 (mechanism), Fig.~2 (injection locking), Figs.~5--6 (Max-cut phases).
+  PDF: \file{wang2019oim.pdf} (20 pages). Time: 20 min. Chapters~\ref{ch:C4}, \ref{ch:C5}, \ref{ch:H1}.
+\item \textbf{Mohseni et al., Nat.\ Rev.\ Phys.\ 4, 363 (2022)}~\cite{mohseni2022ising}.
+  Why: the review that compares Ising machines of all kinds on a common time-to-solution measure. It is the honest
+  bridge from our oscillator to quantum annealers, where the student's quantum interest can enter the talk.
+  Look at: Fig.~1 (Ising model), Fig.~2 (technologies), Figs.~3--4 (success probability, time to solution).
+  PDF: \file{mohseni2022ising.pdf} (23 pages, arXiv version). Time: 25 min. Chapters~\ref{ch:C5}, \ref{ch:F3}.
+\item \textbf{Yuan et al., Nat.\ Commun.\ 13, 3973 (2022)}~\cite{yuan2022calibratable}.
+  Why: an epitaxial \VO{} oscillator neuron turns pressure, light and temperature into spike frequency. It is the
+  sensing use of the temperature dependence of the threshold that P\'osa et al.\ measured~\cite{posa2023interplay}.
+  Look at: Fig.~2 (neuron), Fig.~4 (sensor responses).
+  PDF: \file{yuan2022calibratable.pdf} (12 pages). Time: 15 min. Chapters~\ref{ch:E2}, \ref{ch:C2}.
+\item \textbf{Pouget, C.\ R.\ Phys.\ 22, 37 (2021)}~\cite{pouget2021basic}.
+  Why: the reference review of the \VO{} transition (structures, phase diagram, Peierls and Mott), with the bulk
+  \SI{340}{\kelvin}. You need it if an examiner asks about the mechanism rather than the device.
+  Look at: Fig.~2 (M1 structure), Fig.~6 (phase diagram), Fig.~10 (\TIMT{} against strain).
+  PDF: \file{pouget2021basic.pdf} (52 pages; read pp.~6--18). Time: 30 min. Chapters~\ref{ch:B1}, \ref{ch:B2}.
+\item \textbf{Markovi\'c and Grollier, Appl.\ Phys.\ Lett.\ 117, 150501 (2020)}~\cite{markovic2020quantum}.
+  Why: a short map of quantum neuromorphic computing that separates the digital route (parametrised circuits) from the
+  analog one (annealers, reservoirs, oscillators). It is the one quantum source to read if asked how the lab relates to
+  quantum hardware.
+  Look at: Fig.~1 (analog versus digital), Fig.~3 (quantum reservoir).
+  PDF: \file{markovic2020quantum.pdf} (7 pages). Time: 15 min. Chapter~\ref{ch:F1}.
+\end{enumerate}
+
+\noindent Reading all 27 at the times given takes about ten hours. That is not for tonight: the 5-hour plan takes the
+figures of entries 1 to 3 only.
+
+\section{Figures worth knowing}\label{S4:sec:figs}
+
+These are the figures of the file that explain the most, in the order of a talk. Each is named by its chapter and by
+what it shows (source figures by their number in the paper). Where the same source figure appears in two chapters, the
+digest of Chapter~\ref{ch:X1} or~\ref{ch:X1b} is listed and the other chapter named.
+
+\begin{enumerate}[label=\textbf{F\arabic*.},leftmargin=2.4em]
+\item P\'osa 2023, Fig.~1, in Chapter~\ref{ch:X1}~\cite{posa2023interplay}: the group's published nanogap, its $R(T)$
+  with $T_c=\SI{66.22}{\celsius}$ (the curve the manual reproduces) and its volatile $I(V)$.
+\item Our $R(T)$ of R5C5 with the reference temperatures marked (Chapter~\ref{ch:B2}); with the overlay of our loop on
+  the group's in Chapter~\ref{ch:W3}: the difference sits in the heating branch.
+\item P\'osa 2021, Fig.~1, in Chapter~\ref{ch:X1}~\cite{posa2021rational}: the oxidation process window and the low
+  $T_c$ of the group's films.
+\item P\'osa 2023, Fig.~2, in Chapter~\ref{ch:X1} (also in Chapter~\ref{ch:B3})~\cite{posa2023interplay}: \Vset,
+  $I_\mathrm{set}$ and $P_\mathrm{set}$ against base temperature, the core of the thermal-versus-field question.
+\item The device as its own thermometer (Chapter~\ref{ch:G2a}): the mean temperature at the set is \SI{16}{\kelvin}
+  short of \TIMT{} (16 to \SI{23}{\kelvin} in any reading).
+\item Thermal resistance against hot-spot radius, with the group's devices and R5C5 placed on it
+  (Chapter~\ref{ch:B8}).
+\item The constant LRS voltage of R5C5 while its resistance falls (Chapter~\ref{ch:W2}).
+\item Schmid 2024, Figs.~3 and~5, in Chapter~\ref{ch:X1} (Fig.~3 also in Chapter~\ref{ch:B4})~\cite{schmid2024picosecond}:
+  \SI{20}{\pico\second} set pulses, incubation, \SI{5}{\femto\joule} ignition, and the pump--probe recovery within
+  \SI{600}{\pico\second}.
+\item Schmid 2026, Fig.~1, in Chapter~\ref{ch:X1}~\cite{schmid2026voltage}: noise rising before set and reset in a
+  Pt-contact nanogap.
+\item Power, duration and outcome of all our DC and pulsed experiments (Chapter~\ref{ch:G2b}): why the \SI{9}{\volt}
+  pulse failed.
+\item Pollner 2026, Fig.~5, in Chapter~\ref{ch:X1b} (also in Chapter~\ref{ch:B6})~\cite{pollner2026vo}: pulsed set and
+  reset measured as in our Task~4; the reset slows as the voltage left on the device rises.
+\item Pollner 2026, Fig.~1, in Chapter~\ref{ch:X1b} (also in Chapters~\ref{ch:C1} and~\ref{ch:B6})~\cite{pollner2026vo}:
+  the conventional circuit at \SI{406}{\kilo\hertz} and the \SI{167}{\mega\hertz} record.
+\item Pollner 2026, Fig.~4, in Chapter~\ref{ch:X1b}~\cite{pollner2026vo}: frequency against drive and resistor
+  distance; the delay model holds up to about \SI{75}{\mega\hertz}, then the device's own speed takes over.
+\item The predicted CH1 trace of Task~5 on the manual's circuit, the whole burst and one spike (Chapter~\ref{ch:W1}, own
+  model), with the figure of the circuit element by element in the same chapter.
+\item Every Task~5 frequency estimate of the file with its range, against the report's \SI{100}{\kilo\hertz}
+  (Chapter~\ref{ch:C1}, consolidated estimate).
+\item Moln\'ar 2026, Figs.~2 and~5, in Chapter~\ref{ch:X1b}~\cite{molnar2026neural}: the \ce{Ta2O5} detector and the
+  \VO{} firing stage, and the neuron at work.
+\item T\"or\"ok 2026, Fig.~7, in Chapter~\ref{ch:X1b}~\cite{torok2026memristor}: vibration amplitude coded as the spike
+  rate of a \VO{} oscillator.
+\item Yi 2018, Fig.~1, in Chapter~\ref{ch:C2}~\cite{yi2018biological}: a \VO{} device under voltage and current control,
+  and the two-channel neuron.
+\item Maher 2024, Fig.~1, in Chapter~\ref{ch:C5} (also in Chapter~\ref{ch:C4})~\cite{maher2024cmos}: the load line that
+  makes a \VO{} device oscillate; with Chapter~\ref{ch:C5}'s plot of the temperature scan of [5], why [5] ran cold.
+\end{enumerate}
+
+\noindent Runners-up, if a slide needs them: the crossbar and its sneak paths (Chapter~\ref{ch:D1}), why the HRS is hard
+to read at \SI{50}{\ohm} (Chapter~\ref{ch:G1}), the relaxation of device 2p2 (Chapter~\ref{ch:G2b}), the simulated
+Task~5 waveforms (Chapter~\ref{ch:G3a}) and the time scales of \VO{} against quantum hardware (Chapter~\ref{ch:F1}).
+
+\section{Likely questions}
+
+\QA{You cite a thermal resistance of R5C5. Which value, and how was it obtained?}{Say which definition you use. The
+slope of the effective HRS temperature against power gives about \SI{60}{\kelvin\per\milli\watt}, a mean over the
+current path (Chapter~\ref{ch:G2a}). $(\TIMT-T_0)/P_\mathrm{set}$ gives about 130 to \SI{144}{\kelvin\per\milli\watt}, depending on the assumed
+$T_0$ (Chapter~\ref{ch:B8}): what a purely thermal set would need. That the second is about 1.9 times the first is the reason for inferring a local hot spot (not imaged); 83 and \SI{184}{\kelvin\per\milli\watt} are model fit parameters (Chapter~\ref{ch:G3a}), not measurements.
+The first is measured (the device as its own thermometer); the second is a definition, not a measurement.}
+
+\QA{Is your device the same as the one in P\'osa et al.\ 2023?}{Same concept and the same group: a nanogap of about
+\SI{30}{\nano\metre} in a \VO{} film. The published device is oxidised V, a \VO{} layer on \ce{V2O5}, with Ti/Au
+electrodes on Si/\ce{SiO2}~\cite{posa2023interplay}. For our chip the manual's Fig.~I.3.1b shows Pt/Ti on
+\SI{50}{\nano\metre} \VO{} on \ce{SiO2}, a metal the group used in 2026~\cite{schmid2026voltage}; how our film was made is
+not documented, so ask rather than assert. Our \SI{2.79}{\volt} is higher than their \SI{1.71}{\volt} but inside the
+spread of the group's devices at similar gaps (Chapter~\ref{ch:X1}).}
+
+\QA{What would Task~5 have shown on the oscilloscope?}{On the manual's circuit channel~1 reads the device current through
+a \SI{50}{\ohm} shunt: a small leak between spikes and a current spike at each discharge, about every
+\SI{19}{\micro\second}, like the spikes of Pollner et al.'s Fig.~1c~\cite{pollner2026vo}. Our design point
+$V_0=\SI{4}{\volt}$ means entering \SI{2.0}{\volt}, because the generator's amplitude is defined into \SI{50}{\ohm}
+(Chapter~\ref{ch:W1}; own model).}
+
+\QA{Which of the course references did you read in full?}{Answer honestly. The open ones are in the folder: Yi 2018,
+Maher 2024, Aguirre 2024 and Liu 2023. Huang 2024 is closed at the publisher; Chapter~\ref{ch:D2} read a free
+repository copy in full. Say which ones you yourself read, not only what this file read.}
+
+\QA{What would you measure next?}{The oscillator of Task~5, to test the predicted 55 to \SI{60}{\kilo\hertz} (45 to \SI{70}{\kilo\hertz} over the \Vset{} drift; a model)
+(Chapters~\ref{ch:C1}, \ref{ch:W1}). Then pulse amplitude against delay on R5C5, to find the pulsed threshold
+(Chapter~\ref{ch:G2b}), and an $R(T)$ with the slower recommended ramp, to separate film from sensor in the \TIMT{} offset
+and the loop width (Chapters~\ref{ch:B2}, \ref{ch:W3}).}

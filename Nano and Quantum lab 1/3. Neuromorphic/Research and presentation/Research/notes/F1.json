@@ -1,0 +1,77 @@
+{
+ "id": "F1",
+ "title": "Quantum neuromorphic computing: where memristors and qubits meet",
+ "summary": "Quantum neuromorphic computing splits into a digital route (parametrised quantum circuits trained like neural networks) and an analog route (annealers, quantum reservoirs, oscillators) (Markovic and Grollier 2020). The core obstacle is that neurons are nonlinear and dissipative while quantum evolution is linear and unitary; all quantum neurons so far take their nonlinearity from measurement or engineered open-system dynamics (Schuld 2014, Tacchino 2019). Trainable circuits suffer barren plateaus whose gradient variance falls exponentially with qubit number (McClean 2018, Larocca 2025), and the known cures often make the model classically simulable (Cerezo 2025); data can make classical learners competitive (Huang 2021). Quantum reservoirs avoid gradient training: a 10 mK cavity-transmon reservoir classified ~0.3-photon microwave signals at >97 % (Senanian 2024) and a neutral-atom reservoir ran with 108 qubits (Kornjaca 2024), with no proven computational advantage. The only experimental quantum memristor is photonic with a classical feedback memory (Spagnolo 2022); the VO2 device and a qubit sit at opposite energy and temperature scales, but Ising mapping, reservoirs, hardware-aware training and noise-as-resource carry over.",
+ "key_numbers": [
+  {"quantity": "Analog QRC spiral classification accuracy", "value": ">97 % at 10^3 shots (linear on raw input 67 %)", "source_key": "senanian2024microwave", "where_in_source": "p. 3-4, Fig. 2b"},
+  {"quantity": "Analog QRC operating temperature / cavity", "value": "10 mK; 6 GHz cavity, 2 kHz linewidth, transmon", "source_key": "senanian2024microwave", "where_in_source": "Fig. 1b; p. 3"},
+  {"quantity": "QRC input strength", "value": "~0.3 photons per ~1 us input round; 60 dB attenuation", "source_key": "senanian2024microwave", "where_in_source": "p. 3"},
+  {"quantity": "QRC noise classification", "value": "93 % after ~2000 shots (~10 ms); linear baseline 20 %", "source_key": "senanian2024microwave", "where_in_source": "Fig. 4"},
+  {"quantity": "Neutral-atom quantum reservoir size", "value": "up to 108 qubits", "source_key": "kornjaca2024large", "where_in_source": "abstract"},
+  {"quantity": "Photonic quantum memristor coherence", "value": "fidelity 99.7 %, purity 0.66 (theory 0.67); mean fidelity 98.8 % over 16 states", "source_key": "spagnolo2022experimental", "where_in_source": "arXiv v2 p. 4"},
+  {"quantity": "Photonic quantum memristor timescales", "value": "<n_in> window ~100 ms; phase-shifter cutoff ~5 Hz; T_osc = 10 s", "source_key": "spagnolo2022experimental", "where_in_source": "arXiv v2 p. 3-4, Fig. 3"},
+  {"quantity": "Quantum perceptron on hardware", "value": "2 qubits (4-bit patterns) on IBM; 4+1 qubits on simulator; m = 2^N inputs in N qubits", "source_key": "tacchino2019artificial", "where_in_source": "p. 2"},
+  {"quantity": "Barren plateau scaling", "value": "gradient variance decreases exponentially with qubit number for 2-design circuits", "source_key": "mcclean2018barren", "where_in_source": "p. 2-3"},
+  {"quantity": "QRC numerical capacity", "value": "<=7 qubits comparable to 500-node RNN (simulation)", "source_key": "fujii2017harnessing", "where_in_source": "abstract"},
+  {"quantity": "VO2 Ising machine", "value": "up to 9 coupled VO2 oscillators: graph colouring, Max-cut, Max-3SAT", "source_key": "maher2024cmos", "where_in_source": "abstract"},
+  {"quantity": "Own estimate: photon energy and temperature", "value": "0.3 h 6 GHz = 1.2e-24 J; hf/kB = 0.29 K; VO2 set energy few fJ (Schmid) to ~pJ", "source_key": "senanian2024microwave", "where_in_source": "chapter F1 lab box"}
+ ],
+ "sources": [
+  {"key": "markovic2020quantum", "doi": "10.1063/5.0020014", "title": "Quantum neuromorphic computing", "year": 2020, "open_pdf": true, "relevance": 5, "one_line": "Map of the field: digital PQC vs analog quantum dynamics."},
+  {"key": "schuld2014quest", "doi": "10.1007/s11128-014-0809-8", "title": "The quest for a Quantum Neural Network", "year": 2014, "open_pdf": false, "relevance": 4, "one_line": "Nonlinear dissipative neurons vs linear unitary QM; no proposal satisfies both."},
+  {"key": "cao2017quantum", "doi": "arXiv:1711.11240", "title": "Quantum Neuron", "year": 2017, "open_pdf": false, "relevance": 3, "one_line": "Repeat-until-success threshold neuron (theory)."},
+  {"key": "tacchino2019artificial", "doi": "10.1038/s41534-019-0140-4", "title": "An artificial neuron implemented on an actual quantum processor", "year": 2019, "open_pdf": true, "relevance": 5, "one_line": "Perceptron on IBM hardware; nonlinearity from measurement."},
+  {"key": "farhi2018classification", "doi": "arXiv:1802.06002", "title": "Classification with Quantum Neural Networks on Near Term Processors", "year": 2018, "open_pdf": false, "relevance": 3, "one_line": "Defines the standard QNN."},
+  {"key": "benedetti2019parameterized", "doi": "10.1088/2058-9565/ab4eb5", "title": "Parameterized quantum circuits as machine learning models", "year": 2019, "open_pdf": false, "relevance": 3, "one_line": "Review of PQCs as ML models."},
+  {"key": "cerezo2021variational", "doi": "10.1038/s42254-021-00348-9", "title": "Variational quantum algorithms", "year": 2021, "open_pdf": false, "relevance": 3, "one_line": "VQA review."},
+  {"key": "abbas2021power", "doi": "10.1038/s43588-021-00084-1", "title": "The power of quantum neural networks", "year": 2021, "open_pdf": false, "relevance": 3, "one_line": "Effective dimension; favourable trainability of some QNNs."},
+  {"key": "mcclean2018barren", "doi": "10.1038/s41467-018-07090-4", "title": "Barren plateaus in quantum neural network training landscapes", "year": 2018, "open_pdf": true, "relevance": 5, "one_line": "Gradient variance exponentially small in qubit number."},
+  {"key": "larocca2025barren", "doi": "10.1038/s42254-025-00813-9", "title": "Barren plateaus in variational quantum computing", "year": 2025, "open_pdf": true, "relevance": 4, "one_line": "Review: all algorithm pieces and noise can cause BPs."},
+  {"key": "cerezo2025does", "doi": "10.1038/s41467-025-63099-6", "title": "Does provable absence of barren plateaus imply classical simulability?", "year": 2025, "open_pdf": true, "relevance": 5, "one_line": "BP-free models often classically simulable."},
+  {"key": "huang2021power", "doi": "10.1038/s41467-021-22539-9", "title": "Power of data in quantum machine learning", "year": 2021, "open_pdf": true, "relevance": 4, "one_line": "Data makes classical ML competitive; advantage on engineered data up to 30 qubits."},
+  {"key": "havlicek2019supervised", "doi": "10.1038/s41586-019-0980-2", "title": "Supervised learning with quantum-enhanced feature spaces", "year": 2019, "open_pdf": false, "relevance": 3, "one_line": "Quantum kernel and variational classifiers on superconducting hardware."},
+  {"key": "cong2019quantum", "doi": "10.1038/s41567-019-0648-8", "title": "Quantum convolutional neural networks", "year": 2019, "open_pdf": false, "relevance": 2, "one_line": "QCNN with O(log N) parameters."},
+  {"key": "fujii2017harnessing", "doi": "10.1103/PhysRevApplied.8.024030", "title": "Harnessing disordered-ensemble quantum dynamics for machine learning", "year": 2017, "open_pdf": false, "relevance": 4, "one_line": "Introduces QRC; 7 qubits ~ 500-node RNN numerically."},
+  {"key": "ghosh2019quantum", "doi": "10.1038/s41534-019-0149-8", "title": "Quantum reservoir processing", "year": 2019, "open_pdf": true, "relevance": 3, "one_line": "Reservoir on quantum inputs: entanglement recognition."},
+  {"key": "mujal2021opportunities", "doi": "10.1002/qute.202100027", "title": "Opportunities in Quantum Reservoir Computing and Extreme Learning Machines", "year": 2021, "open_pdf": false, "relevance": 3, "one_line": "QRC/QELM review."},
+  {"key": "senanian2024microwave", "doi": "10.1038/s41467-024-51161-8", "title": "Microwave signal processing using an analog quantum reservoir computer", "year": 2024, "open_pdf": true, "relevance": 5, "one_line": "Analog cavity-transmon reservoir at 10 mK, >97 % / 93 % accuracy."},
+  {"key": "kornjaca2024large", "doi": "arXiv:2407.02553", "title": "Large-scale quantum reservoir learning with an analog quantum computer", "year": 2024, "open_pdf": true, "relevance": 4, "one_line": "Neutral-atom reservoir up to 108 qubits."},
+  {"key": "pfeiffer2016quantum", "doi": "10.1038/srep29507", "title": "Quantum memristors", "year": 2016, "open_pdf": true, "relevance": 4, "one_line": "Quantum memristor = measurement-feedback controlled dissipation (theory)."},
+  {"key": "salmilehto2017quantum", "doi": "10.1038/srep42044", "title": "Quantum memristors with superconducting circuits", "year": 2017, "open_pdf": false, "relevance": 3, "one_line": "Superconducting proposal via quasiparticle tunnelling."},
+  {"key": "sanz2018invited", "doi": "10.1063/1.5036596", "title": "Invited Article: Quantum memristors in quantum photonics", "year": 2018, "open_pdf": false, "relevance": 3, "one_line": "Photonic proposal: tunable BS + weak measurement + feedback."},
+  {"key": "spagnolo2022experimental", "doi": "10.1038/s41566-022-00973-5", "title": "Experimental photonic quantum memristor", "year": 2022, "open_pdf": true, "relevance": 5, "one_line": "Only experimental quantum memristor; classical feedback memory."},
+  {"key": "amin2018quantum", "doi": "10.1103/PhysRevX.8.021050", "title": "Quantum Boltzmann Machine", "year": 2018, "open_pdf": false, "relevance": 3, "one_line": "Boltzmann machine with transverse-field Ising distribution."},
+  {"key": "rebentrost2018quantum", "doi": "10.1103/PhysRevA.98.042308", "title": "Quantum Hopfield neural network", "year": 2018, "open_pdf": false, "relevance": 3, "one_line": "Hopfield memory in qubit amplitudes, log complexity."},
+  {"key": "king2023quantum", "doi": "10.1038/s41586-023-05867-2", "title": "Quantum critical dynamics in a 5,000-qubit programmable spin glass", "year": 2023, "open_pdf": true, "relevance": 3, "one_line": "Annealer Ising dynamics on thousands of qubits."},
+  {"key": "maher2024cmos", "doi": "10.1038/s41467-024-47642-5", "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver", "year": 2024, "open_pdf": true, "relevance": 4, "one_line": "Up to 9 VO2 oscillators solve Ising problems."},
+  {"key": "torok2023quantum", "doi": "10.1021/acsanm.3c04769", "title": "Quantum transport properties of tantalum-oxide resistive switching filaments", "year": 2023, "open_pdf": true, "relevance": 3, "one_line": "3-8 atom Ta2O5 filaments; quantum transport inside a classical memristor."},
+  {"key": "schmid2024picosecond", "doi": "10.1021/acsnano.4c03840", "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors", "year": 2024, "open_pdf": true, "relevance": 4, "one_line": "20 ps pulses, 15 ps incubation, few fJ."}
+ ],
+ "figures": [
+  {"file": "figures/F1/senanian_qrc.png", "caption": "Analog quantum reservoir: cavity+transmon at 10 mK, measurement records, linear readout (CC BY 4.0).", "slide_worthy": true},
+  {"file": "figures/F1/spagnolo_memristor.png", "caption": "Classical vs quantum memristor: symbol, device, pinched hysteresis (CC BY 4.0 arXiv).", "slide_worthy": true},
+  {"file": "figures/F1/tacchino_perceptron.png", "caption": "Classical perceptron vs quantum circuit; nonlinearity = ancilla measurement (CC BY 4.0).", "slide_worthy": true},
+  {"file": "figures/F1/timescales.png", "caption": "Own plot: characteristic times of VO2 devices vs quantum demonstrations (log scale).", "slide_worthy": false}
+ ],
+ "slide_ideas": [
+  "Outlook slide: 'hot and dissipative vs cold and unitary' contrast table (VO2 neuron vs qubit node).",
+  "One-line energy estimate: 0.3 photons at 6 GHz = 1.2e-24 J and hf/kB = 0.29 K, vs VO2 T_IMT = 334 K.",
+  "Ising bridge: 9 VO2 oscillators (Maher 2024) vs 5000-qubit annealer (King 2023) minimise the same Hamiltonian.",
+  "Quantum reservoir = the quantum cousin of a VO2 reservoir: only the linear readout is trained (Senanian 2024 Fig. 1)."
+ ],
+ "exam_questions": [
+  {"q": "Can a cooled VO2 memristor be a quantum neuron?", "a": "No: its switching is the thermally driven IMT at ~60 C; its state variable is classical and dissipative; qubits need kBT << hf (0.29 K at 6 GHz)."},
+  {"q": "Where does a QNN get its nonlinearity?", "a": "Measurement (Born rule), repeat-until-success circuits, measurement back-action in open systems, angle encoding."},
+  {"q": "What is a barren plateau?", "a": "Gradient variance decays exponentially with qubit number for deep random circuits; reservoirs avoid it by training only a linear layer."},
+  {"q": "Does a quantum memristor exist?", "a": "Photonic, Spagnolo 2022: classical feedback memory, coherent single-photon output (F = 99.7 %, purity 0.66)."},
+  {"q": "Has QML shown an advantage?", "a": "Not on practical tasks; Senanian device classically simulable; advantages on engineered data; BP-free models often simulable (Cerezo 2025)."}
+ ],
+ "contradictions_or_doubts": [
+  "Abbas 2021 reports favourable QNN trainability; Cerezo 2025 argues such favourable structure often implies classical simulability.",
+  "Spagnolo 2022 calls the earlier photonic proposal (Sanz 2018) conceptually and technically flawed.",
+  "Kornjaca 2024 is a preprint (as checked); its kernel advantage is on synthetic, purpose-built data.",
+  "Cao 2017 quantum neuron: only the arXiv version was checked.",
+  "Rebentrost 2018 caveat about fault-tolerant subroutines marked unverified in the chapter.",
+  "Schuld 2014, Abbas, Havlicek, Amin, Fujii, Mujal, Salmilehto, Sanz read at abstract level only."
+ ]
+}

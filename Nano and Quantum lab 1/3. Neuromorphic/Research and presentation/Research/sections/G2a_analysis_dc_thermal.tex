@@ -1,0 +1,727 @@
+% G2a : original analysis of the DC data of device R5C5 (Tasks 2 and 3). Scripts: Research/analysis/G2a/
+\chapter{Our DC data re-analysed: is the set transition thermal?}\label{ch:G2a}
+
+\begin{takeaways}
+\begin{itemize}
+\item \textbf{Activation energy.} The insulating branch of our $R(T)$ run follows an Arrhenius law between
+  \SI{28}{\celsius} and \SI{42}{\celsius} with $E_a=\SI{243(6)}{\milli\electronvolt}$ on heating
+  ($\mathrm{d}\ln R/\mathrm{d}T=\SI{-3.2}{\percent\per\kelvin}$ at \SI{25}{\celsius}). The group's published
+  nanogap device has $E_\mathrm{gap}/2=\SI{282}{\milli\electronvolt}$ \cite{posa2023interplay}; our local slope
+  reaches that value only above \SI{45}{\celsius}, where the curve already bends towards the transition.
+\item \textbf{The device as a thermometer.} On the HRS branch of the $I(V)$ loops the effective temperature rises
+  linearly with the dissipated power: $R_\mathrm{th}=\SI{60(6)}{\kelvin\per\milli\watt}$, intercept
+  $T_\mathrm{amb}=\SI{25.9(5)}{\celsius}$. The non-linearity of the HRS scales with $P$ (rms deviation
+  \SI{0.9}{\percent}), not with $V$ (\SI{5.2}{\percent}) or $\sqrt{V}$ (\SI{7.4}{\percent}): it is mostly Joule heating.
+\item \textbf{The set comes early for the mean temperature.} At the last point before the set
+  $T_\mathrm{eff}=\SI{44.3(8)}{\celsius}$, which is \SI{16}{\kelvin} below $\TIMT=\SI{60.7}{\celsius}$. A purely
+  thermal trigger therefore needs a hot spot whose temperature rise is about 1.9 times the resistance-weighted
+  mean rise (2.6 in model B below;$\theta_\mathrm{max}=\SI{135}{\kelvin\per\milli\watt}$ from the set power, the thermal resistance a purely
+  thermal set would need, \SIrange{130}{144}{\kelvin\per\milli\watt} depending on the assumed room temperature, inferred
+  and not imaged; a two-temperature fit of the
+  curve gives \SI{157}{\kelvin\per\milli\watt} for \SI{17}{\percent} of the current path, but only because the
+  fit includes the pre-set upturn: without it the data do not fix the hot-spot value).
+\item \textbf{No strong field term.} A Zener-like factor $\exp(-V/V_c)$ of the size found by P\'osa et al.
+  ($V_c\approx8$ to \SI{9.5}{\volt} \cite{posa2023interplay}) would lower $R$ at \SI{1}{\volt} by
+  \SI{10.5}{\percent} on top of heating; we see \SI{3.2(6)}{\percent} in total. Hence $V_c>\SI{15}{\volt}$ without any
+  model, $V_c>\SI{29}{\volt}$ from an offset-free fit up to \SI{0.7}{\volt}. A weak field term ($V_c$ of a few tens of
+  volts) is not excluded. A Poole--Frenkel reading of the curve would need $\varepsilon_r\approx1700$ for a
+  \SI{30}{\nano\metre} gap. A drift between the two sessions explains \SI{0.9}{\kelvin}, not \SI{16}{\kelvin}.
+\item \textbf{The LRS is a filament at constant voltage.} For $I>\SI{1.2}{\milli\ampere}$ the bias is
+  \SI{230.6}{\milli\volt} (s.d.\ of the points \SI{1.2}{\milli\volt}) with a differential resistance of
+  $\SI{-2.4(7)}{\ohm}$. The filament collapses at a holding power of $\SI{201(1)}{\micro\watt}$, within about \SI{20}{\percent} of the power that keeps a hot
+  spot at the cooling transition temperature (\SI{239}{\micro\watt} with $\theta_\mathrm{max}$; \SI{205}{\micro\watt}
+  with the model-dependent $\theta_\mathrm{hot}$), and far below the
+  \SI{540}{\micro\watt} that the mean thermal resistance would require.
+\item \textbf{Number for sensor use.} All four estimates give
+  $\mathrm{d}\Vset/\mathrm{d}T_0=\SI{-2.2}{\percent\per\kelvin}$ (range $-2.0$ to $-2.6$), i.e.\ about
+  \SI{-60}{\milli\volt\per\kelvin} at room temperature; P\'osa et al.\ measured \SI{-2.0}{\percent\per\kelvin}
+  on their device (read from Fig.~2b of \cite{posa2023interplay}).
+\item \textbf{Report check.} Every number of Tasks 2 and 3 is reproduced from the raw files. One statement is
+  wrong: the point at the early reset of cycle 2 is not ``an average across the transition''; its current
+  (\SI{1.06}{\milli\ampere}) lies above both states and corresponds to a \SI{13}{\ohm} device for one point.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}\label{G2a:sec:why}
+
+The lab report states that the strong decrease of the HRS resistance before the set ``is consistent with a
+transition driven by self-heating''. The open point is quantitative: the HRS resistance just before the set,
+\SI{31}{\kilo\ohm}, corresponds on the measured $R(T)$ curve to a temperature well below the transition. This
+chapter does the estimate properly, with the raw data of device R5C5, and tests the three explanations that an
+examiner can propose: a hot spot, field-assisted conduction, or drift between the two sessions.
+
+The method is the one the group uses in its own paper: the low-bias $R(T)$ of the insulating state serves as a
+thermometer for the same device under bias \cite{posa2023interplay}; Kalcheim et al.\ use the identical
+construction, $T=T_0+P/\kappa$, to separate thermal from non-thermal switching in nanowires
+\cite{kalcheim2020non}. The steps are:
+\begin{align}
+R(T)&=R_\infty\exp\!\left(\frac{E_a}{\kB T}\right) &&\text{(insulating branch, Task 3)}\label{G2a:eq:arr}\\
+T_\mathrm{eff}(V)&=R^{-1}\!\left[\frac{\Vbias}{I-I_0}\right] &&\text{(inverse of the measured heating branch)}\label{G2a:eq:teff}\\
+T_\mathrm{eff}&=T_\mathrm{amb}+\Rth\,P,\qquad P=\Vbias\,(I-I_0) &&\text{(steady-state heat balance)}\label{G2a:eq:rth}
+\end{align}
+$I_0=\SI{-0.33(5)}{\micro\ampere}$ is the current offset of the set-up (zero offset of the input AI1), as in the
+report. Two properties of Eq.~\eqref{G2a:eq:teff} must be kept in mind. First, a resistance measures a
+\emph{weighted mean}: for a current path made of elements with resistance shares $w_i$ and temperature rises
+$\Delta T_i$, the small-signal result is $T_\mathrm{eff}-T_\mathrm{amb}=\sum_i w_i\,\Delta T_i$, so $\Rth$ is the
+resistance-weighted mean of the local thermal resistances and says nothing about the hottest point. Second, any
+non-thermal decrease of $R$ with voltage is read as heat, so $T_\mathrm{eff}$ is an upper limit for the mean
+temperature. Both effects are tested below.
+
+All scripts are in \file{Research/analysis/G2a/}, and \file{run_all.sh} runs the five of them. They read the raw
+files only and print every number quoted here. The checks added by the independent checker are in
+\file{g2a_05_checks.py}.
+
+\section{Step 1: the insulating branch of \texorpdfstring{$R(T)$}{R(T)}}\label{G2a:sec:arr}
+
+\textbf{Data.} File \file{task_3_r5c5_RT.txt}: 509 points, drive \SI{0.3}{\volt}, $R=\Vbias/(I-I_0)$, split into
+heating and cooling at the temperature maximum, as in the report. The ramp rate is \SI{5.0}{\kelvin\per\minute}
+on heating and \SI{4.9}{\kelvin\per\minute} on cooling.
+
+\textbf{Choice of the range.} A straight line in $\ln R$ against $1/T$ is only meaningful where the local slope
+is constant. Figure~\ref{G2a:fig:arr}b shows the slope in a sliding \SI{8}{\kelvin} window. On heating it is
+constant, \SIrange{242}{246}{\milli\electronvolt}, between \SI{29}{\celsius} and \SI{41}{\celsius}; above that
+it grows steadily (\SI{271}{\milli\electronvolt} at \SI{44}{\celsius}, \SI{312}{\milli\electronvolt} at
+\SI{50}{\celsius}, \SI{533}{\milli\electronvolt} at \SI{53}{\celsius}) because the curve bends towards the
+transition. The fit range is therefore \SIrange{28}{42}{\celsius}.
+
+\textbf{Result.}
+\begin{equation}
+\begin{aligned}
+E_a^\mathrm{heat}&=243\pm2\,(\mathrm{stat})\pm2\,(\mathrm{range})\pm2\,(I_0)\pm5\,(T\ \mathrm{offset})\ \si{\milli\electronvolt}
+=\SI{243(6)}{\milli\electronvolt},\\
+E_a^\mathrm{cool}&=\SI{225(21)}{\milli\electronvolt}.
+\end{aligned}
+\end{equation}
+The four terms are the fit error, the spread over all windows of at least \SI{8}{\kelvin} between \SI{26}{\celsius}
+and \SI{46}{\celsius}, the offset uncertainty, and a constant \SI{3}{\kelvin} difference between sensor and device
+(it enters as $2\,\delta T/T$). The residuals of $\ln R$ scatter by \SI{0.9}{\percent}. The temperature
+coefficient at \SI{25}{\celsius} is $-E_a/(\kB T^2)=\SI{-3.2}{\percent\per\kelvin}$.
+
+\textbf{What it means, and what it does not.}
+\begin{itemize}
+\item The cooling branch is not a clean Arrhenius line: its local slope rises monotonically from
+  \SI{207}{\milli\electronvolt} at \SI{35}{\celsius} to \SI{302}{\milli\electronvolt} at \SI{44}{\celsius} and has
+  no plateau, and the device resistance changed during this cycle (\SI{54.3}{\kilo\ohm} before,
+  \SI{71.5}{\kilo\ohm} after). The cooling value is given for completeness only; it agrees with the heating value
+  within its error.
+\item The result depends on the range, and the report's table hides this: its two points (\SI{41.8}{\kilo\ohm}
+  at \SI{33}{\celsius}, \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius}) give \SI{292}{\milli\electronvolt}, a fit over
+  \SIrange{28}{55}{\celsius} gives \SI{261}{\milli\electronvolt}. The plateau value is the one to quote.
+\item Written as a gap, $2E_a=\SI{0.49(1)}{\electronvolt}$. P\'osa et al.\ report
+  $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$ for their nanogap device from the heating trace below $T_c$
+  \cite{posa2023interplay}, and the group's network model uses $R\propto\exp(E_g/2\kB T)$
+  \cite{schmid2024picosecond}, i.e.\ $E_a=\SI{282}{\milli\electronvolt}$. P\'osa et al.\ do not state their
+  convention, but the zero-bias resistances of their Fig.~3a (about \SI{70}{\kilo\ohm} at \SI{30.4}{\celsius},
+  about \SI{30}{\kilo\ohm} at \SI{56.1}{\celsius}, figure reading) give $E_a\approx\SI{0.28}{\electronvolt}$, which
+  confirms $E_a=E_\mathrm{gap}/2$. Our plateau is \SI{14}{\percent} lower;
+  our curve reaches \SI{282}{\milli\electronvolt} only at about \SI{47}{\celsius}. The fit range of the published
+  value is not stated, so the difference may be one of range as much as of material.
+\item A single run with the sensor beside the chip cannot give the run-to-run error. A constant lag between sensor
+  and chip does not change the slope; the flat local slope between \SI{29}{\celsius} and \SI{41}{\celsius} shows
+  that the lag was steady there.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G2a/G2a_fig1_arrhenius.pdf}
+\caption{Arrhenius analysis of the $R(T)$ run of R5C5. (a) $R$ on a logarithmic scale against $1000/T$
+(circles: heating, squares: cooling). Black lines: fits in their fit ranges, with the resulting $E_a$; dashed:
+their continuation. The heating data leave the line above about \SI{45}{\celsius}, long before the jump.
+(b) Local activation energy in a sliding \SI{8}{\kelvin} window: a plateau on heating (shaded: fit range), none
+on cooling. Dashed grey line: $E_\mathrm{gap}/2=\SI{282}{\milli\electronvolt}$ of the published nanogap device
+\cite{posa2023interplay}.\owncredit{g2a\_01\_arrhenius.py, raw file task\_3\_r5c5\_RT.txt}}
+\label{G2a:fig:arr}
+\end{figure}
+
+\section{Step 2: the device as its own thermometer}\label{G2a:sec:thermo}
+
+\textbf{Data.} The HRS up-sweeps of the four switching loops of 5 November (first loop with \SI{0.05}{\volt}
+steps, three cycles with \SI{0.02}{\volt} steps), for $\Vbias>\SI{0.3}{\volt}$, up to the last point before the
+set. In the first loop the points between \SI{2.00}{\volt} and \SI{2.65}{\volt} drive are left out: there the
+device sat on a transient low-resistance step (Section~\ref{G2a:sec:check}).
+
+\textbf{Calibration.} $T_\mathrm{eff}$ is read from the heating branch of 12 November in \SI{1}{\kelvin} bins,
+by interpolation of $\ln R$ (model free). Using the Arrhenius fit instead changes $\Rth$ by
+\SI{0.4}{\kelvin\per\milli\watt} and $T_\mathrm{eff}$ at the set by \SI{0.2}{\kelvin}.
+
+\textbf{Assumptions.} (i) The $R(T)$ curve of 12 November describes the device of 5 November. (ii) Thermal steady
+state at every point: the sweep waits \SI{150}{\milli\second} per step. (iii) The lead resistance
+($\le\SI{60}{\ohm}$, the value of the whole circuit with the film metallic) is neglected against
+\SI{30}{\kilo\ohm}.
+
+\textbf{Result.} The points fall on a straight line up to about \SI{80}{\percent} of the set power
+(Fig.~\ref{G2a:fig:thermo}b, rms deviation \SIrange{0.21}{0.26}{\kelvin}):
+\begin{equation}
+\begin{aligned}
+\Rth&=59.6\pm2.5\,(\text{loops})\pm0.4\,(\text{calibration map})\pm3.9\,(\text{fit range})\ \si{\kelvin\per\milli\watt}
+=\SI{60(6)}{\kelvin\per\milli\watt},\\
+T_\mathrm{amb}&=\SI{25.9(5)}{\celsius}.
+\end{aligned}
+\label{G2a:eq:rthres}
+\end{equation}
+The total error includes \SI{5}{\percent} for the reproducibility of the $R(T)$ slope, which one run cannot
+give. In conductance form this is $\kappa=1/\Rth=\SI{17}{\micro\watt\per\kelvin}$. The intercept is a plausible
+laboratory temperature (the stage sensor read \SIrange{24.9}{26.5}{\celsius} at rest in the second session),
+which supports assumption (i). The temperature of the first session was not recorded.
+
+\textbf{The set point.} Over the four loops $P_\mathrm{set}=\SI{258(18)}{\micro\watt}$ and
+\begin{equation}
+T_\mathrm{eff}(\text{last point before the set})=\SI{44.3(8)}{\celsius},\qquad
+\TIMT-T_\mathrm{eff}=\SI{16.4}{\kelvin}.
+\end{equation}
+The mean rise is \SI{18.4}{\kelvin}; the transition needs \SI{34.8}{\kelvin}. The last \SI{0.1}{\volt} before the
+set leave the straight line upwards (the line alone gives \SI{41}{\celsius} at $P_\mathrm{set}$): the resistance
+falls faster than the linear law, a precursor of the instability.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G2a/G2a_fig2_thermometer.pdf}
+\caption{(a) HRS resistance of R5C5 against bias for the four loops (crosses: first loop; circles, squares,
+triangles: cycles 1 to 3); the right-hand scale converts it into an effective temperature with the measured
+heating branch of $R(T)$. Plus signs: the transient step of the first loop, not used. (b) The same points
+against dissipated power: a straight line with $\Rth=\SI{60}{\kelvin\per\milli\watt}$ (solid) up to about
+\SI{200}{\micro\watt}, then an upturn. The set (grey band) happens at \SI{44}{\celsius}, far below
+$\TIMT=\SI{60.7}{\celsius}$ (dotted); the dashed line is the thermal resistance a hot spot must have to reach
+$\TIMT$ at the same power.\owncredit{g2a\_02\_thermometer.py, raw files task\_2\_switch\_sweep\_r5c5*.txt}}
+\label{G2a:fig:thermo}
+\end{figure}
+
+\section{Step 3: why \SI{16}{\kelvin} early? Three candidates}\label{G2a:sec:cand}
+
+\subsection{Drift between the two sessions}
+The low-bias resistance was \SI{52.3}{\kilo\ohm} in Task 2 and \SI{53.8}{\kilo\ohm} at the start of the $R(T)$ run
+(\SI{24.9}{\celsius}): a ratio of 0.971. With \SI{3.2}{\percent\per\kelvin} this is \SI{0.9}{\kelvin}, and it is
+already absorbed in the intercept $T_\mathrm{amb}$. A drift that only rescales $R$ cannot produce a
+\SI{16}{\kelvin} deficit: that would need a factor of 1.7 in resistance. A change of the \emph{shape} of $R(T)$
+between the sessions cannot be tested with one run; the slope enters $\Rth$ linearly.
+
+\subsection{Field-assisted conduction}
+A non-thermal conduction law makes $R$ a function of the voltage, a thermal one a function of the power. With
+$y=-\ln(R/R_0)$ and $R_0$ the low-bias value of each cycle, the candidates are $y\propto P$ (Joule heating with a
+constant temperature coefficient), $y\propto V$ (the Zener-like law of the group's paper, $\alpha=1$ in
+$R=R_0\exp[-(V/V_c)^\alpha]$), and $y\propto\sqrt V$ (Poole--Frenkel, $\alpha=0.5$) \cite{posa2023interplay}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G2a/G2a_fig3_mechanism.pdf}
+\caption{Which variable linearises the HRS non-linearity $-\ln(R/R_0)$ of cycles 1 to 3 (markers as in
+Fig.~\ref{G2a:fig:thermo})? (a) The dissipated power does, up to the pre-switching upturn; (b) the voltage and
+(c) its square root do not. Lines: least-squares lines through the origin for $P<0.8\,P_\mathrm{set}$, with their
+rms deviation in per cent of $R$.\owncredit{g2a\_02\_thermometer.py}}
+\label{G2a:fig:mech}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{One-parameter laws $y=kx$ fitted to the 420 HRS points of cycles 1--3 ($P<0.8\,P_\mathrm{set}$); the rms
+deviation is in per cent of $R$.}
+\label{G2a:tab:scaling}
+\begin{tabular}{llcc}
+\toprule
+$x$ & physical picture & rms deviation & largest deviation \\
+\midrule
+$P$ & Joule heating & \SI{0.9}{\percent} & \SI{3.7}{\percent} \\
+$V^2$ & heating at fixed $R$, or $\alpha=2$ & \SI{2.1}{\percent} & \SI{9.7}{\percent} \\
+$V$ & Zener-like, $\alpha=1$ & \SI{5.2}{\percent} & \SI{17}{\percent} \\
+$\sqrt V$ & Poole--Frenkel, $\alpha=0.5$ & \SI{7.4}{\percent} & \SI{22}{\percent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Exponent.} The slope of $\ln y$ against $\ln V$ of the pooled cycles gives $\alpha=2.2$ between
+\SI{0.5}{\volt} and \SI{1.2}{\volt} and 2.24 up to \SI{2.0}{\volt}. The statistical errors ($\pm0.1$,
+$\pm0.04$) are not the real uncertainty: $y$ is a small difference at low bias, and a \SI{0.2}{\percent} change of
+$R_0$ or another $R_0$ window moves the single-cycle values between 1.4 and 3.5 (\file{g2a_05_checks.py}). Read it
+as ``about 2 to 3, clearly not 0.5''. P\'osa et al.\ find $\alpha=0.9$ to $1.07$ between \SI{0.05}{\volt} and
+\SI{0.4}{\volt} \cite{posa2023interplay}; in that range our $R$ is flat within the noise, so the two exponents do
+not come from the same bias window. An exponent of 2 at low bias is what heating gives ($P\approx V^2/R_0$); the
+better fit with $P$ than with $V^2$ at higher bias, where $R$ has changed, separates heating from a true
+$\alpha=2$ law.
+
+\textbf{Zener-like term.} A lumped version of the group's law, $\ln R=\ln R(T_\mathrm{amb}+\Rth P)-V/V_c$, fitted
+with $\Rth$ and $1/V_c$ free, gives $1/V_c=\SI{-0.017(2)}{\per\volt}$, eight standard deviations on the
+unphysical side. This does not show that the field term is absent; it shows that the one-temperature heating law
+is not exact (the data bend upwards faster than it, which a negative $1/V_c$ imitates). A one-sided limit from this
+fit (the script prints $V_c>\SI{79}{\volt}$) is therefore \emph{not} quoted. Two tests that do not depend on that
+law (\file{g2a_05_checks.py}):
+\begin{itemize}
+\item \emph{Fit-free.} At \SI{1.0}{\volt} our resistance is \SI{3.2(6)}{\percent} below its low-bias value $R_0$
+  (taken at a mean bias of about \SI{0.3}{\volt}); heating alone predicts \SI{3.5}{\percent}, a term with
+  $V_c=\SI{9}{\volt}$ would add \SI{7.5}{\percent} between \SI{0.3}{\volt} and \SI{1}{\volt} (\SI{10.5}{\percent}
+  from zero). Even if the whole drop (plus two standard deviations) were field, $V_c>\SI{15}{\volt}$.
+\item \emph{Offset-free.} The raw current fitted as $I=a+V/R_0+cV^2+k_hV^3/R_0^2$ ($a$ free absorbs the
+  current offset, $k_h$ is the measured heating term) gives $c=1/(R_0V_c)$: $V_c>\SI{11}{\volt}$ for
+  $V<\SI{0.5}{\volt}$, $>\SI{29}{\volt}$ for $V<\SI{0.7}{\volt}$, $>\SI{42}{\volt}$ for $V<\SI{1.0}{\volt}$
+  (\SI{95}{\percent} one-sided). Below \SI{0.5}{\volt} the best value is $c>0$ at $2.4\sigma$ ($V_c\approx\SI{19}{\volt}$):
+  a weak field term is even hinted at, and the data cannot rule it out.
+\end{itemize}
+The published device has $V_c\approx7.9$ to \SI{9.6}{\volt} between \SI{30}{\celsius} and \SI{50}{\celsius},
+\SI{5.7}{\volt} at \SI{62}{\celsius} and about \SI{2.7}{\volt} at \SI{66}{\celsius} (read from Fig.~3b of
+\cite{posa2023interplay}). So the field term of R5C5 is at least two to three times weaker than theirs, not
+necessarily zero. Field only, without heating, fits four times worse than heating only (\SI{3.3}{\percent}
+against \SI{0.8}{\percent}).
+
+\textbf{Poole--Frenkel.} $\ln(I/V)$ against $\sqrt V$ is not a straight line (Fig.~\ref{G2a:fig:mech}c). Forcing
+one through the points above \SI{0.5}{\volt} gives a slope $S=\SI{0.41(1)}{\volt^{-1/2}}$. In the Poole--Frenkel
+law the slope is $S=(q/\kB T)\sqrt{q/(\pi\varepsilon_0\varepsilon_r d)}$, so
+$\varepsilon_r d=\SI{52}{\micro\metre}$: for $d=\SI{30}{\nano\metre}$ this needs $\varepsilon_r\approx1700$.
+Conversely, if the whole set voltage dropped over \SI{30}{\nano\metre}, the field would be
+\SI{0.93}{\mega\volt\per\centi\metre} and the barrier lowering
+$\sqrt{qE/(\pi\varepsilon_0\varepsilon_r)}=\SI{0.73}{\electronvolt}/\sqrt{\varepsilon_r}$; even for
+$\varepsilon_r=100$ this is \SI{73}{\milli\electronvolt}, or $2.8\,\kB T$, while the observed rise of $\ln G$
+up to the set is only 0.54 in total, and that part is already accounted for by heating. Either the field in the
+conducting region is far below $V/d$, or the mechanism does not operate.
+
+\textbf{What this teaches.} In our device the voltage does not act through a field as strong as the nominal one of a
+\SI{30}{\nano\metre} region. With the published characteristic field $E_c=V_c/\SI{99.5}{\nano\metre}$
+\cite{posa2023interplay} (about \SI{0.9}{\mega\volt\per\centi\metre} for $V_c=\SI{9}{\volt}$), our limits mean an
+effective length above about \SI{170}{\nano\metre} (fit-free) or \SI{320}{\nano\metre} (offset-free fit), against
+their own $d_\mathrm{eff}=\SI{99.5}{\nano\metre}$. If our film had the same $E_c$, R5C5 would behave electrically like
+a device at least 1.7 (fit-free) to 3 (offset-free fit) times longer than theirs. This is an inference from the $I(V)$ curve with an assumed
+$E_c$; only an SEM image can confirm it.
+
+\subsection{Non-uniform heating}
+Three lumped models were compared on all HRS points of cycles 1--3, upturn included
+(Table~\ref{G2a:tab:models}). All use the measured heating branch $a(T)=R(T)/R(T_\mathrm{amb})$, continued
+through the transition, and no adjusted $\TIMT$.
+
+\textbf{(C) One temperature, carried to its instability.} With $\theta=\SI{60.4}{\kelvin\per\milli\watt}$ from
+the low-power slope the steady states are $P=(T-T_\mathrm{amb})/\theta$, $V=\sqrt{PR(T)}$, $I=\sqrt{P/R(T)}$.
+A resistor with a negative temperature coefficient under voltage bias heats itself with positive feedback; the
+steady state is lost where the drive voltage $V+I\RS$ has its maximum. No parameter is fitted to the set. The
+model loses its steady state at
+\begin{equation}
+V=\SI{3.15}{\volt},\quad I=\SI{139}{\micro\ampere},\quad P=\SI{437}{\micro\watt},\quad T=\SI{52.3}{\celsius},
+\end{equation}
+that is \SI{13}{\percent} above the measured $\Vset=\SI{2.79(9)}{\volt}$ and \SI{69}{\percent} above the measured
+power. Uniform heating alone therefore gives a thermal runaway close to the observed set, but not at it.
+
+\textbf{(A) A self-heated hot part in series with a cold rest} (the simplest two-resistor picture):
+$R=(1-f)R_0+fR_0\,a(T_h)$, $T_h=T_\mathrm{amb}+\theta_h I^2R_h$. This model fails. The best description is $f=1$
+(no cold rest); the rms deviation grows from \SI{2.4}{\percent} to \SI{6.5}{\percent} when $f$ is lowered to 0.3,
+and only there does the hot part come near the transition (\SI{58}{\celsius}). The reason is instructive: a cold
+series resistor is a ballast. As the hot part loses resistance, its share of the power falls, so the heating
+saturates, while the data show $T_\mathrm{eff}$ rising linearly and then faster than linearly with $P$. The hot
+region cannot be a separate element that is fed only by its own dissipation.
+
+\textbf{(B) Two temperatures driven by the total power.} For a fixed shape of the temperature field every region
+warms in proportion to the total power: $R/R_0=w\,a(T_\mathrm{amb}+\theta_\mathrm{hot}P)+(1-w)\,a(T_\mathrm{amb}+\theta_\mathrm{cold}P)$.
+The fit gives
+\begin{equation}
+w=0.17,\qquad\theta_\mathrm{hot}=\SI{157}{\kelvin\per\milli\watt},\qquad\theta_\mathrm{cold}=\SI{42}{\kelvin\per\milli\watt}
+\quad(\text{weighted mean }\SI{61}{\kelvin\per\milli\watt}),
+\end{equation}
+with an rms deviation of \SI{1.1}{\percent} against \SI{1.7}{\percent} for one temperature on the same points.
+The hot part reaches \SI{60.7}{\celsius} at $P=\SI{222}{\micro\watt}$ and $V=\SI{2.69}{\volt}$, i.e.\ within
+\SI{4}{\percent} of the measured set voltage, and stands at \SI{66}{\celsius} at the measured set power while the
+rest of the path is at \SI{36}{\celsius}. This agreement is \emph{not} a prediction: the fit includes the upturn of
+the last \SI{0.1}{\volt}, and it is this upturn that places the hot part's transition near the set. Refitted on
+$P<0.8\,P_\mathrm{set}$ only, model B no longer fixes the hot spot: every $\theta_\mathrm{hot}$ between 80 and
+\SI{250}{\kelvin\per\milli\watt} fits within \SI{20}{\percent} of the best rms, and the best refit
+($\theta_\mathrm{hot}=\SI{194}{\kelvin\per\milli\watt}$, $w=0.08$) would reach $\TIMT$ at \SI{2.58}{\volt}
+(\file{g2a_02_thermometer.py}, lines marked ``checker''). Model B is a consistency check: a hot spot of the
+required size is compatible with the whole curve. The profile of the full fit is shallow: $\theta_\mathrm{hot}$ between 135 and
+\SI{170}{\kelvin\per\milli\watt} (hot part at \SIrange{60}{69}{\celsius} at the set) is within \SI{20}{\percent}
+of the best rms, while 100 or \SI{250}{\kelvin\per\milli\watt} are no better than one temperature. In this model
+the upturn of the last \SI{0.1}{\volt} is the hot region passing through its own transition. It holds only
+\SI{8}{\percent} of the device resistance at that moment, so its transition alone is a small step; the full set
+is the growth of the metallic region afterwards, which the model does not contain.
+
+\begin{table}[H]
+\centering
+\caption{Lumped thermal models of the HRS branch (cycles 1--3, 420 points including the upturn).}
+\label{G2a:tab:models}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm}c>{\raggedright\arraybackslash}X}
+\toprule
+Model & rms of $\ln R$ & Statement about the set \\
+\midrule
+(C) one temperature, $\theta=\SI{60}{\kelvin\per\milli\watt}$ & \SI{1.7}{\percent} & runaway at \SI{3.15}{\volt},
+\SI{437}{\micro\watt}, \SI{52}{\celsius}: \SI{13}{\percent} too high in voltage \\
+(A) self-heated hot part, cold rest in series & \SIrange{2.4}{6.5}{\percent} & fails; best fit has no cold rest \\
+(B) two temperatures, total power & \SI{1.1}{\percent} & hot \SI{17}{\percent} of the path reaches $\TIMT$ at
+\SI{2.69}{\volt}, \SI{222}{\micro\watt}; set by the upturn in the fit, not predicted (\SI{2.58}{\volt} without it) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Conclusion of Step 3.} The DC data are compatible with a purely thermal set, provided a small part of
+the current path has about twice the mean temperature rise (a factor 1.9 from the set power, the robust number; a
+factor 2.6 from model B). The transition of the whole device is itself spread over \SIrange{56}{62}{\celsius}, so
+``reaching $\TIMT$'' is not sharper than a few kelvin.
+They do not prove it: model B has three parameters, improves the fit only from \SI{1.7}{\percent} to
+\SI{1.1}{\percent}, and its hot-spot value is fixed by the pre-set upturn alone; the robust number is the ratio
+1.9 from the set power, which is a definition, not a fit. A field contribution that appears only in the last \SI{0.1}{\volt} cannot be excluded with one
+stage temperature; the group's simulation attributes exactly this region to effects it could not model
+\cite{posa2023interplay}.
+
+\textbf{The other four devices.} The same slope $k=-\mathrm{d}\ln R/\mathrm{d}P$ is \SI{1.77}{\per\milli\watt}
+for R5C5 and only \SIrange{0.22}{0.45}{\per\milli\watt} for R1C1, R1C2, R1C3 and R3C2, i.e.\ \SIrange{12}{25}{\percent}.
+If their film has the same temperature coefficient (an assumption), their mean thermal resistance is
+\SIrange{7}{14}{\kelvin\per\milli\watt} and the \SI{4}{\volt} sweep warmed them by \SIrange{1.2}{2.8}{\kelvin}
+only. To reach the mean rise that R5C5 has at its set they would need \SIrange{1.3}{2.7}{\milli\watt}, of the
+order of \SIrange{8}{12}{\volt}. This is a consistent reason why they did not switch below \SI{4}{\volt}; a
+temperature-independent contact resistance in series would have a similar signature and cannot be told apart.
+
+\section{Step 4: the low resistance state}\label{G2a:sec:lrs}
+
+\textbf{Data.} All 378 LRS points of the four loops, from the first point after the set to the last point before
+the reset: $I=0.67$ to \SI{1.74}{\milli\ampere}, $\Vbias=0.228$ to \SI{0.302}{\volt},
+$R=133$ to \SI{452}{\ohm}.
+
+\textbf{Constant voltage.} For $I>\SI{1.2}{\milli\ampere}$ (223 points)
+\begin{equation}
+\Vbias=\SI{230.6(12)}{\milli\volt},\qquad \frac{\mathrm{d}\Vbias}{\mathrm{d}I}=\SI{-2.4(7)}{\ohm}.
+\end{equation}
+The conductance is proportional to the current: more current does not raise the voltage, it widens the
+conducting channel. Up- and down-sweep agree within \SI{1.4}{\milli\volt}, so the channel width follows the
+current reversibly. Below \SI{1.2}{\milli\ampere} the voltage rises towards \SI{0.30}{\volt}: a negative
+differential resistance of about $-200$ to \SI{-300}{\ohm} just before the reset (over the whole branch
+$G\propto I^{1.27}$). A lead resistance of up to \SI{60}{\ohm} would make the true filament voltage fall even
+faster with current; it cannot be separated with a two-wire measurement.
+
+\textbf{A minimal argument for the plateau.} Assume a metallic strip of conductance $G$ across the gap, kept
+metallic by its own dissipation $V^2G$, and a heat loss proportional to its area, hence to $G$. Then
+$V^2G=bG$ and $V=\sqrt b$ is independent of the current. This is the same picture that thermal imaging of
+\SI{16}{\micro\metre} devices shows directly: a filament that exists only in the low resistance state and grows
+in width with the current \cite{kumar2013local}; the group describes its tunable LRS
+($10^2$ to $10^3\,\si{\ohm}$) as a metallic volume that depends on the power \cite{schmid2024picosecond}.
+
+\textbf{A model that fails.} Adding an edge loss, $P=P_\mathrm{edge}+bG$, fits the branch above
+\SI{0.9}{\milli\ampere} to \SI{6}{\micro\watt}. But (i) it places the reset, defined as the tangency of the load
+line with the branch, at \SIrange{0.20}{0.27}{\milli\ampere}, a factor of three below the measured
+\SI{0.67}{\milli\ampere}, and (ii) its parameters swing from $P_\mathrm{edge}=\SI{74}{\micro\watt}$,
+$\sqrt b=\SI{203}{\milli\volt}$ to \SI{161}{\micro\watt}, \SI{68}{\milli\volt} when the unknown lead resistance
+goes from 0 to \SI{60}{\ohm}. The lesson: the reset is not a smooth load-line tangency. The slope of the branch
+at the reset ($\approx\SI{-300}{\ohm}$) is far from $-\RS=\SI{-2170}{\ohm}$, so the operating point was still
+stable; the filament collapses abruptly at a minimum size (Fig.~\ref{G2a:fig:lrs}a).
+
+\textbf{Holding power.} In three loops the reset comes at the same point to better than \SI{1}{\percent}:
+$I=\SI{0.671}{\milli\ampere}$, $\Vbias=\SI{0.300}{\volt}$,
+\begin{equation}
+P_\mathrm{reset}=\SI{201(1)}{\micro\watt}\quad(\text{up to }\SI{27}{\micro\watt}\text{ of it in the leads}),\qquad
+\frac{P_\mathrm{reset}}{P_\mathrm{set}}=0.78 .
+\end{equation}
+The thermal expectation for an unchanged thermal resistance is the ratio of the temperature steps,
+$(T_\mathrm{MIT}-T_\mathrm{amb})/(\TIMT-T_\mathrm{amb})=(58.1-25.9)/(60.7-25.9)=0.93$. The power that keeps a
+region at the cooling transition temperature is $(T_\mathrm{MIT}-T_\mathrm{amb})/\theta$:
+\SI{540}{\micro\watt} with the mean $\Rth$, \SI{239}{\micro\watt} with $\theta_\mathrm{max}$ and
+\SI{205}{\micro\watt} with $\theta_\mathrm{hot}$ of model B (a model-dependent value, see Step 3; the robust
+comparison is with $\theta_\mathrm{max}$, \SI{16}{\percent} above the measured \SI{201}{\micro\watt}). So the answer
+to the question is: yes, within about \SI{20}{\percent}, if the region is the hot spot; no, by a factor 2.7, if it were the whole heated zone. Read the
+other way, the smallest filament has $\theta=160$ to \SI{185}{\kelvin\per\milli\watt}, more concentrated than
+the heating before the set. Kumar et al.\ measured this directly: a more concentrated thermal profile in the low
+resistance state, a maximum temperature just below the heating transition before switching on and just above the
+cooling transition before switching off \cite{kumar2013local}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G2a/G2a_fig4_lrs.pdf}
+\caption{The low resistance state, all four loops (markers as in Fig.~\ref{G2a:fig:thermo}). (a) A voltage
+plateau at \SI{231}{\milli\volt} (dotted), a rise towards the reset, and an abrupt end at
+\SI{0.67}{\milli\ampere}. The load line through the reset point (red) is much steeper than the branch, so the
+reset is not a tangency; the loss model fitted above \SI{0.9}{\milli\ampere} (dashed) misses the low-current
+part. (b) Power in the LRS compared with the set power (band, mean $\pm$ s.d.) and with the thermal holding
+power $(T_\mathrm{MIT}-T_\mathrm{amb})/\theta$ for the mean thermal resistance (dashed, \SI{540}{\micro\watt})
+and for the hot spot of model B (dash-dotted, \SI{205}{\micro\watt}; model dependent, the value for
+$\theta_\mathrm{max}=\SI{135}{\kelvin\per\milli\watt}$ is \SI{239}{\micro\watt}).\owncredit{g2a\_03\_lrs\_vset.py}}
+\label{G2a:fig:lrs}
+\end{figure}
+
+\section{Step 5: how \texorpdfstring{$\Vset$}{Vset} should change with the stage temperature}\label{G2a:sec:vset}
+
+In the thermal picture the set comes when the hot spot reaches $\TIMT$, so
+$P_\mathrm{set}(T_0)=(\TIMT-T_0)/\theta_\mathrm{max}$ and
+\begin{equation}
+\Vset(T_0)=\sqrt{\frac{(\TIMT-T_0)\,R_\mathrm{set}(T_0)}{\theta_\mathrm{max}}},\qquad
+R_\mathrm{set}(T_0)=R\big(T_0+\rho\,(\TIMT-T_0)\big),
+\label{G2a:eq:vset}
+\end{equation}
+where $\rho=0.53$ is the measured ratio of mean to hot-spot rise at the set and $R(T)$ the measured heating
+branch. This is the ``critical temperature'' model of the older literature, in which the squared threshold
+voltage falls linearly to zero at the transition temperature \cite{pergament2016vanadium}. Its logarithmic
+derivative is
+\begin{equation}
+\frac{1}{\Vset}\frac{\mathrm{d}\Vset}{\mathrm{d}T_0}
+=-\frac12\left[\frac{1}{\TIMT-T_0}+(1-\rho)\frac{E_a}{\kB T_\mathrm{eff}^2}\right]
+\approx-\frac12\left[\SI{2.9}{\percent\per\kelvin}+\SI{1.4}{\percent\per\kelvin}\right]
+=\SI{-2.2}{\percent\per\kelvin},
+\end{equation}
+with the local slope of the measured curve at $T_\mathrm{eff}=\SI{44}{\celsius}$ (\SI{271}{\milli\electronvolt})
+in the second term.
+
+\begin{table}[H]
+\centering
+\caption{Predicted set voltage and temperature coefficient at $T_0=\SI{25.9}{\celsius}$. The measured value is
+$\Vset=\SI{2.79(9)}{\volt}$; the last column scales the relative slope to it. The third and fourth rows are
+pinned to the measured point by construction, so only their slopes are predictions; the second row is fitted
+including the pre-set upturn.}
+\label{G2a:tab:vset}
+\small
+\begin{tabular}{lccc}
+\toprule
+Estimate & $\Vset$ (V) & slope (\si{\percent\per\kelvin}) & slope (\si{\milli\volt\per\kelvin}) \\
+\midrule
+Runaway of the one-temperature model (C) & 3.15 & $-2.0$ & $-56$ \\
+Hot part of model (B) reaches $\TIMT$ & 2.69 & $-2.6$ & $-71$ \\
+Eq.~\eqref{G2a:eq:vset}, $\theta_\mathrm{max}$ from our $P_\mathrm{set}$ & 2.78 & $-2.2$ & $-61$ \\
+Linear law of P\'osa et al., zero at $\TIMT+\SI{14}{\kelvin}$ & 2.79 & $-2.1$ & $-57$ \\
+\midrule
+Adopted & & $-2.2$ ($-2.0$ to $-2.6$) & $-60\pm10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.77\linewidth]{figures/G2a/G2a_fig5_vset_T0.pdf}
+\caption{Predicted set voltage of R5C5 against stage temperature. ``One temperature'': runaway of model C;
+``two temperatures'': the hot part of model B reaches $\TIMT$; ``closed form'': Eq.~\eqref{G2a:eq:vset};
+``linear law (ref.)'': the empirical scaling of \cite{posa2023interplay} applied to our device. Diamond: our
+only measured point. ``Closed form'' and ``linear law'' pass through it by construction; the comparison is in the
+slopes, which are nearly the same for all four estimates at room temperature.\owncredit{g2a\_03\_lrs\_vset.py}}
+\label{G2a:fig:vset}
+\end{figure}
+
+The fourth line uses the empirical result of the group: $\Vset$ and $P_\mathrm{set}$ fall linearly with the base
+temperature and extrapolate to zero near \SI{80}{\celsius}, not at $T_c=\SI{66.2}{\celsius}$, with a nearly
+constant set current of about \SI{40}{\micro\ampere} \cite{posa2023interplay}. From their Fig.~2b
+(about \SI{1.7}{\volt} at \SI{30.4}{\celsius}) the slope is about \SI{-34}{\milli\volt\per\kelvin}, i.e.\
+\SI{-2.0}{\percent\per\kelvin} (figure reading). Our prediction is therefore
+\begin{equation}
+\frac{\mathrm{d}\Vset}{\mathrm{d}T_0}\approx\SI{-60(10)}{\milli\volt\per\kelvin}\quad\text{near room temperature},\qquad
+\frac{\mathrm{d}P_\mathrm{set}}{\mathrm{d}T_0}=-\frac{1}{\theta_\mathrm{max}}=\SI{-7.4}{\micro\watt\per\kelvin}.
+\end{equation}
+
+\textbf{As a sensor.} The s.d.\ of the four $\Vset$ values is \SI{92}{\milli\volt}; they fall monotonically by
+\SI{8}{\percent}, and four values cannot separate drift from scatter (Chapter~\ref{ch:S1}). If it were scatter, one
+switching event would resolve about \SI{1.5}{\kelvin}. The low-bias resistance itself (\SI{3.2}{\percent\per\kelvin}, scatter
+\SI{0.3}{\percent}) resolves \SI{0.1}{\kelvin}: as a plain thermometer the resistance is better. The set voltage
+is the useful quantity where the device is a spiking element, because the oscillator frequency depends on
+$\Vset$ and so encodes temperature in a spike rate.
+
+\textbf{The measurement that would decide.} $\Vset$ and $P_\mathrm{set}$ at three or four stage temperatures.
+A thermal set predicts $P_\mathrm{set}\to0$ at $\TIMT$; the published device extrapolates \SI{14}{\kelvin}
+higher, which the group reads as the electronic contribution \cite{posa2023interplay}.
+
+\section{Step 6: re-check of the report's numbers}\label{G2a:sec:check}
+
+\begin{table}[H]
+\centering\small
+\caption{Numbers of Tasks 2 and 3 recomputed from the raw files (\file{g2a_04_recheck.py}).}
+\label{G2a:tab:check}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X}
+\toprule
+Quantity & Report & Re-check \\
+\midrule
+$\Vset$, four loops & $2.79\pm0.09$ V & $2.785\pm0.092$ V; confirmed \\
+$\Vreset$ & $0.29\pm0.03$ V & $0.287\pm0.026$ V; confirmed \\
+$I$ before set, before reset & 0.094 / 0.67 mA & confirmed for every loop \\
+$P_\mathrm{set}$ & 0.27 mW & 0.274 mW is the first loop; the four-loop value is $0.26\pm0.02$ mW \\
+$\RHRS$ low bias, at the set & 52.3 / 31 \si{\kilo\ohm} & $52.3\pm0.4$ / $30.1$ (29.2 to 30.8) \si{\kilo\ohm} \\
+LRS: bias, current, $R$ & 0.23--0.30 V, 0.67--1.7 mA, 0.13--0.45 \si{\kilo\ohm} & 0.228--0.302 V, 0.67--1.74 mA, 0.133--0.452 \si{\kilo\ohm}; confirmed \\
+Minimum $\RS$ for oscillation & 4.3 \si{\kilo\ohm} & 4.30 \si{\kilo\ohm}; confirmed \\
+$\TIMT$ heating / cooling & 60.7 / 58.1 \si{\celsius} & 60.74 / 58.06 \si{\celsius}; confirmed \\
+Hysteresis & 2.7 \si{\celsius} & 2.68 \si{\celsius} (the rounded values differ by 2.6) \\
+$R$ at 33 and 55 \si{\celsius}, metallic $R$ & table of the report & confirmed; metallic 59 \si{\ohm} \\
+DC checks before / after & $54.3\pm0.3$ / $71.5\pm0.5$ \si{\kilo\ohm} & confirmed \\
+Self-heating in the $R(T)$ run & ``small'' ($\le10$ \si{\micro\watt}) & 10.3 \si{\micro\watt} at most;
+8.8 \si{\micro\watt} at the 1 \si{\kilo\ohm} crossing, i.e.\ 0.5 to 1.4 K: of the order of the quoted $\pm1$ K \\
+Cycle 2, point at the early reset & ``averaged across the transition'' & \textbf{not an average}, see text \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The one contradiction.} In cycle 2 the reset came early, at \SI{2.34}{\volt} drive. The next point reads
+$\Vbias=\SI{13.6}{\milli\volt}$, $I=\SI{1.063}{\milli\ampere}$. An average over samples taken partly in the LRS
+(\SI{0.964}{\milli\ampere}) and partly in the HRS (\SI{0.052}{\milli\ampere}) must lie between the two currents;
+this one lies above both. For that \SI{150}{\milli\second} point the device had about \SI{13}{\ohm}, less than the
+\SI{59}{\ohm} of the fully metallic circuit a week later, and dissipated only \SI{14}{\micro\watt}, far below the
+holding power; the following point is in the HRS. So the early reset was caused by a short collapse of the device
+voltage, not by the averaging. The cause (a wide metallic bridge, a change at the needle contact) cannot be
+decided from one point. The values the report uses are not affected, because the point was excluded.
+
+\textbf{Two further observations.} (i) The transient step of the first loop: at \SI{2.00}{\volt} drive the
+resistance jumped from \SI{44.9}{\kilo\ohm} to \SI{33.0}{\kilo\ohm}, went down to \SI{23.1}{\kilo\ohm} at
+\SI{2.65}{\volt}, where the device dissipated \SI{254}{\micro\watt}, and returned to \SI{39.6}{\kilo\ohm} at
+\SI{2.70}{\volt}. The device therefore dissipated the later set power without setting. If the step was a second
+current path in parallel, its heat was not delivered to the gap, and this is consistent with a threshold in the
+local temperature rather than in the total power. (ii) The fall of $\Vset$ from loop to loop is only partly a
+warming of the stage: the thermometer gives $T_\mathrm{amb}=26.1$, 25.4, 25.7 and \SI{26.5}{\celsius} for the four
+loops. The \SI{0.8}{\kelvin} between cycles 2 and 3 predicts \SI{-50}{\milli\volt} of the observed
+\SI{-102}{\milli\volt}; the \SI{-99}{\milli\volt} between the first loop and cycle 1 has no thermal counterpart.
+
+\section{Comparison with literature}\label{G2a:sec:lit}
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.\ (the group's device paper)}
+VO$_2$ nanogap devices (gap about \SI{30}{\nano\metre}, V-shaped Au electrode, VO$_2$ of
+\SIrange{30}{50}{\nano\metre} on V$_2$O$_5$), series resistor \SI{380}{\ohm}. $E_\mathrm{gap}=\SI{565}{\milli\electronvolt}$,
+$T_c=\SI{66.22}{\celsius}$ with \SI{7.2}{\kelvin} hysteresis, $\Vset=\SI{1.71}{\volt}$ (first loop at room
+temperature), set current about \SI{40}{\micro\ampere}. They use $R(T)$ as a thermometer exactly as here and conclude that neither a purely
+thermal nor a purely electronic model fits: the $R(V)$ curve has a finite slope at zero bias ($\alpha\approx1$,
+$V_c\approx7.9$ to \SI{9.6}{\volt} below \SI{50}{\celsius}, $E_c=V_c/\SI{99.5}{\nano\metre}$), and $P_\mathrm{set}(T_0)$ extrapolates to zero
+near \SI{80}{\celsius} instead of $T_c$. In their finite-element model the thermal boundary resistance is tuned
+so that the hottest point reaches $T_c$ at the measured $\Vset$, i.e.\ a hot spot is built in. Trust: high for
+their device; our chip is a different film and electrode stack.
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano}
+Same device family on sapphire: $\RHRS\approx\SI{30}{\kilo\ohm}$, LRS tunable between $10^2$ and
+$10^3\,\si{\ohm}$ by series resistor and power, DC set and reset near \SI{550}{\milli\volt} and
+\SI{250}{\milli\volt}. The resistor-network model uses $R\propto\exp(E_g/2\kB T)$ with a field factor and
+thermally activated transition probabilities, and reproduces \SI{15}{\pico\second} incubation; the HRS returns
+within \SI{600}{\pico\second}. Their reset voltage is close to our \SI{0.29}{\volt}; their set voltage is five
+times lower than ours.
+
+\source{kalcheim2020non}{Kalcheim et al.\ 2020, Nat.\ Commun.}
+Nanowires (width about \SI{100}{\nano\metre}) of VO$_2$ and V$_2$O$_3$, same thermometry, $T=T_0+P/\kappa$ with
+$\kappa\approx\SI{45}{\micro\watt\per\kelvin}$ for the VO$_2$ wire. In VO$_2$ the $R(P)$ curves collapse onto the
+equilibrium $R(T)$: switching ``can be accounted for solely by Joule heating''. In a V$_2$O$_3$ wire the
+switching power is nearly independent of $T_0$ and heats the wire by only about \SI{0.3}{\kelvin}: non-thermal,
+attributed to field-assisted carrier generation at defects. This is the clean test of ``thermal or not'', and it
+shows that both answers exist.
+
+\source{kumar2013local}{Kumar et al.\ 2013, Adv.\ Mater.}
+Planar Pt/VO$_2$/Pt devices with a \SI{16}{\micro\metre} gap, thermal maps with about \SI{1}{\kelvin}
+resolution. The maximum temperature is just below the heating transition before switching on and just above the
+cooling transition before switching off; a filament appears in the low resistance state and widens with current;
+``it is only the maximum temperature portion of the device that dictates switching''. This is the direct image
+of what our lumped numbers imply.
+
+\source{pergament2016vanadium}{Pergament et al.\ 2016, review (arXiv)}
+Critical-temperature model of switching: the channel is heated to the transition temperature, and the squared
+threshold voltage falls linearly with temperature to zero at $T_t$; field-induced carrier generation is discussed
+as the electronic alternative. Review, older devices; used here for the form of Eq.~\eqref{G2a:eq:vset}.
+
+\begin{table}[H]
+\centering\small
+\caption{Our device against published ones. Values marked * are derived here from numbers of the cited paper.}
+\label{G2a:tab:lit}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+Quantity & R5C5 (this work) & Literature \\
+\midrule
+$E_a$ of the insulating state & \SI{243(6)}{\milli\electronvolt} & \SI{282}{\milli\electronvolt} ($E_\mathrm{gap}/2$) \cite{posa2023interplay} \\
+$\Vset$, $I_\mathrm{set}$, $P_\mathrm{set}$ at room temperature & \SI{2.79}{\volt}, \SI{93}{\micro\ampere}, \SI{258}{\micro\watt} &
+about \SI{1.7}{\volt}, \SI{39}{\micro\ampere}, about \SI{67}{\micro\watt} at \SI{30}{\celsius} (read from Fig.~2b--d) \cite{posa2023interplay}; \SI{0.55}{\volt} \cite{schmid2024picosecond} \\
+$R_\mathrm{set}/R_0$ & 0.58 & about 0.6 (\SI{70}{\kilo\ohm} to \SI{40}{\kilo\ohm} at \SI{30.4}{\celsius}, read from Fig.~3a) \cite{posa2023interplay} \\
+Zener voltage $V_c$ & $>\SI{15}{\volt}$ (fit-free), $>\SI{29}{\volt}$ (offset-free fit) & \SIrange{7.9}{9.6}{\volt} at \SIrange{30}{50}{\celsius} (read from Fig.~3b) \cite{posa2023interplay} \\
+Mean thermal conductance $1/\Rth$ & \SI{17}{\micro\watt\per\kelvin} & \SI{45}{\micro\watt\per\kelvin} (VO$_2$ nanowire) \cite{kalcheim2020non} \\
+Hot-spot $(T_c-T_0)/P_\mathrm{set}$ & \SI{135}{\kelvin\per\milli\watt} & about \SI{540}{\kelvin\per\milli\watt}* \cite{posa2023interplay} \\
+$\Vreset$ & \SI{0.29}{\volt} & about \SI{0.25}{\volt} \cite{schmid2024picosecond} \\
+$\mathrm{d}\Vset/\mathrm{d}T_0$ & \SI{-2.2}{\percent\per\kelvin} (predicted) & \SI{-2.0}{\percent\per\kelvin}* (measured) \cite{posa2023interplay} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Where we agree and where not.} The ratio $R_\mathrm{set}/R_0\approx0.6$ is the same in both devices, so
+the published device also sets with a mean temperature far below $T_c$. The difference is in the low-bias
+behaviour: theirs has a clear field term, ours at most a two to three times weaker one, and ours needs four times
+the power and has a four times smaller hot-spot thermal resistance. Both facts point the same way: in R5C5 the voltage and the heat are
+spread over a larger region than in a clean \SI{30}{\nano\metre} gap.
+
+\begin{caution}
+\textbf{A cross-check with the pulsed result of the report.} With $\Rth=\SI{60}{\kelvin\per\milli\watt}$ the
+\SI{1.6}{\milli\watt} of the \SI{333}{\nano\second} pulse would give a mean rise of \SI{96}{\kelvin} in steady
+state, far above the transition. The report finds the resistance during the pulse equal to the one before it
+within its error (about \SI{4}{\percent}), i.e.\ a mean rise below about \SI{1.3}{\kelvin}. That comparison uses a
+9-point pre-pulse reading that sits on an edge overshoot; against longer low-voltage readings the resistance during
+the pulse was \SIrange{12}{20}{\percent} lower (Chapter~\ref{ch:G2b}, confirmed by its checker without a model): the
+device did not switch, but it was heated (or field-driven) a little. The \SI{9}{\volt} is
+right in the factor of two: the AWG amplitude is the level into \SI{50}{\ohm} (for R2C5, whose reference channel
+was not clipped, \SI{2.0}{\volt} entered gave a \SI{2.01}{\volt} reference), so a \SI{51}{\kilo\ohm} device sees
+almost twice the entered \SI{4.5}{\volt}; for R5C5 itself the reference was clipped and the entered value is used.
+The ``during'' value is an average over the plateau; for a slow, linear rise that average is half the end value.
+For an exponential approach this gives a thermal time constant above roughly
+$\SI{333}{\nano\second}\times94/(2\times1.3)\approx\SI{12}{\micro\second}$ and a heat capacity $\tau/\Rth$ above
+\SI{0.2}{\nano\joule\per\kelvin} (\file{g2a_05_checks.py}). With the measured fall of \SIrange{12}{20}{\percent}
+instead of ``no change'' the same arithmetic gives more than about \SI{5}{\micro\second} (Chapter~\ref{ch:G2b}), so
+the DC heat path of R5C5 is slower than about 5 to \SI{12}{\micro\second} (an inference; the thermal time of R5C5 was
+not measured, Chapter~\ref{ch:S1}). The pulse (\SI{9.0(1)}{\volt}, \SIrange{1.5}{1.6}{\milli\watt}) was also below
+the only pulsed threshold measured on this chip (device 2p2: no set at \SIrange{2.3}{2.9}{\milli\watt}, set at
+\SIrange{3.8}{4.5}{\milli\watt}). A single exponential is the most lenient description;
+real heat diffusion warms the nearest region faster, which makes the small size of the heating even harder to explain.
+The volume that sets the DC thermal resistance of R5C5 would then be large and slow, far from the sub-nanosecond
+thermal relaxation of a true nanogap \cite{schmid2024picosecond}. This inference combines two sessions: the device
+had changed after the thermal cycle, and its resistance after the pulse was \SI{67}{\kilo\ohm} against
+\SI{51}{\kilo\ohm} before (report, Table of Task 4), so a changed contact or device is an equally good explanation.
+State it as a hypothesis only.
+\end{caution}
+
+\begin{ourlab}
+\textbf{What to say in the talk.}
+\begin{itemize}
+\item ``We used the device as its own thermometer. The HRS non-linearity scales with the dissipated power, with a
+  mean thermal resistance of the current path of \SI{60(6)}{\kelvin\per\milli\watt}. So the bending of the $I(V)$ curve before the set is
+  Joule heating.''
+\item ``At the set the resistance-weighted mean temperature is \SI{44}{\celsius}, \SI{16}{\kelvin} below our
+  transition at \SI{60.7}{\celsius}. A resistance measures a mean, so this is what a hot spot looks like: about a
+  sixth of the current path heated 2.6 times more than the mean is consistent with the whole curve, including
+  the upturn just before the set. The data do not fix the size of the hot spot; they only require one.''
+\item ``In the low resistance state the voltage stays at \SI{231}{\milli\volt} while the current changes: a
+  metallic filament that widens with current. It collapses at a holding power of \SI{0.20}{\milli\watt}, within about
+  \SI{20}{\percent} of the power needed to keep the hot spot at the cooling transition temperature.''
+\item The arithmetic to have ready: $(60.7-25.9)\,\si{\kelvin}/\SI{0.258}{\milli\watt}=\SI{135}{\kelvin\per\milli\watt}$
+  for the hot spot; $(58.1-25.9)\,\si{\kelvin}/\SI{135}{\kelvin\per\milli\watt}=\SI{0.24}{\milli\watt}$ holding
+  power; measured \SI{0.20}{\milli\watt}.
+\item ``Prediction: the set voltage falls by about \SI{2}{\percent} per kelvin of stage temperature,
+  \SI{60}{\milli\volt\per\kelvin}. Measuring that is the decisive test, and it is what the group did in its 2023 paper.''
+\end{itemize}
+\textbf{What not to claim.}
+\begin{itemize}
+\item Not ``the set is proven to be purely thermal''. The data are compatible with it and do not need a field
+  effect; one stage temperature cannot exclude a field contribution close to threshold. The group's own
+  conclusion for its device is ``combined electronic and thermal'' \cite{posa2023interplay}.
+\item Not ``there is no field effect''. The field term is at least two to three times weaker than in the published
+  device ($V_c>\SI{15}{\volt}$ fit-free); a weak one is allowed and even hinted at below \SI{0.5}{\volt}.
+\item Not ``the two-temperature model predicts the set voltage''. Its \SI{2.69}{\volt} comes from fitting the
+  upturn just before the set; without the upturn the same model gives \SI{2.58}{\volt} and an unconstrained hot spot.
+\item Not a low-bias exponent ``$\alpha=2.2\pm0.1$'': it depends on the choice of $R_0$ (1.4 to 3.5).
+\item Not ``the film reaches \SI{60}{\celsius}''. The mean is \SI{44}{\celsius}; the hot-spot temperature is a
+  model result (\SIrange{60}{69}{\celsius} in the full two-temperature fit) that the data alone do not fix.
+\item Not $E_a=\SI{0.29}{\electronvolt}$ from the two table values: the plateau value is \SI{0.24}{\electronvolt}.
+\item Not ``$P_\mathrm{set}=\SI{0.27}{\milli\watt}$ is a sharp threshold'': it is \SI{0.26(2)}{\milli\watt} over four
+  loops, and in the first loop the device once dissipated \SI{0.25}{\milli\watt} without setting.
+\item Do not present the hypothesis of a large active region in R5C5 as a fact; it rests on $I(V)$ and pulse
+  data, not on an image.
+\end{itemize}
+\end{ourlab}
+
+\section{Likely questions}\label{G2a:sec:qa}
+
+\QA{Your thermometer gives \SI{44}{\celsius} at the set. Does that not show that the transition is not thermal?}
+{No. A two-terminal resistance gives the resistance-weighted mean temperature of the current path. Switching is
+decided by the hottest point \cite{kumar2013local}. A hot spot with about twice the mean rise is enough, and a
+two-temperature model with such a hot spot is consistent with our whole curve (it cannot fix the hot-spot size by
+itself). The published device of the
+group shows the same ratio $R_\mathrm{set}/R_0\approx0.6$ \cite{posa2023interplay}.}
+
+\QA{How do you separate heating from a field effect in one $I(V)$ curve?}
+{By the scaling variable. Heating depends on $P=VI$, a field effect on $V$. Our $-\ln(R/R_0)$ is linear in $P$
+to \SI{0.9}{\percent} and not in $V$ or $\sqrt V$; the exponent above \SI{0.5}{\volt} is about 2 to 3, not 1;
+at \SI{1}{\volt} the total drop is \SI{3.2}{\percent}, less than a \SI{9}{\volt} Zener term alone would give, so
+$V_c>\SI{15}{\volt}$. A weak field term is still allowed. The decisive experiment is a second stage temperature: the thermal set power must go to
+zero at $\TIMT$ \cite{posa2023interplay,kalcheim2020non}.}
+
+\QA{P\'osa et al.\ find a Zener-like non-linearity at low bias. Why do you not see it?}
+{We see at most a weaker one: $V_c>\SI{15}{\volt}$ without any model, against about \SI{9}{\volt}. Their field
+scale is $E_c=V_c/\SI{99.5}{\nano\metre}$ \cite{posa2023interplay}. If our film has a similar $E_c$, the voltage
+drops over at least a few hundred nanometres, two to three times their effective length. Our device also needs
+four times the set power. Both suggest that the active region of R5C5 is larger than nominal; we have no image to
+confirm it, and our lowest-bias data are too noisy to exclude a weak field term.}
+
+\QA{Why is the voltage constant in the low resistance state?}
+{Because the metallic filament adjusts its width. If the heat loss of the filament is proportional to its area,
+the balance $V^2G=bG$ fixes the voltage and leaves the conductance free to follow the current. We measure
+\SI{230.6(12)}{\milli\volt} with zero differential resistance. Filaments that widen with current have been
+imaged in larger VO$_2$ devices \cite{kumar2013local}.}
+
+\QA{What sets the reset, and is $\Vreset$ a device constant?}
+{In our data the filament collapses at a fixed power, \SI{201(1)}{\micro\watt} in three of four loops, at a point
+where the load line is still far from tangent to the branch. So it is a minimum-size effect of the filament, and
+the reset voltage belongs to that point. With another series resistor the operating points differ; the report's
+oscillator estimate should use the reset current and voltage as a pair.}
+
+\QA{How large is the error of your (mean) thermal resistance, and what dominates it?}
+{\SI{10}{\percent}: \SI{4}{\percent} scatter between loops, \SI{7}{\percent} from the choice of the fitted power
+range (the curve is slightly super-linear), and \SI{5}{\percent} assumed for the reproducibility of a single
+$R(T)$ run with the sensor beside the chip. A constant offset between sensor and chip cancels, because only
+temperature differences enter.}

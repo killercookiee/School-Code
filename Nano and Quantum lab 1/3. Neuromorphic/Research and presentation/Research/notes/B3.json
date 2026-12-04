@@ -1,0 +1,326 @@
+{
+ "id": "B3",
+ "title": "How a voltage triggers the transition: Joule heating, field effects and filaments",
+ "summary": "In VO2 thin-film and micrometre devices the DC set is electrothermal: local thermometry (fluorescence, IR maps) finds the hottest spot at T_IMT when the device switches, and the set power falls linearly with base temperature and with better substrate heat sinking. In the group's own 30 nm nanogaps (Posa 2023) only a combined model works, in which Joule heating plus a field-dependent resistivity rho0(T)exp(-E/Ec) fits R(V) at all temperatures; the field shows up as a finite low-bias slope of R(V) (alpha 0.9-1.07, Vc 7.9-9.6 V below 50 C) and as a Pset(T) line that extrapolates to zero near 80 C instead of Tc = 66 C. A purely non-thermal set has been demonstrated with calibrated uniform temperature only in defect-rich V2O3 nanowires (Kalcheim 2020); the VO2 nanowire there switched thermally. For our R5C5 the effective hot-spot thermal resistance that a purely thermal set would need is about 1.3e5 K/W (inferred; the measured mean heating of the current path is 60 +- 6 K/mW) and the resistance just before the set maps to only about 44 C of uniform heating (44.3 +- 0.8 C), so a thermal trigger needs a small hot spot (inferred, not imaged); this is not evidence of a non-thermal switch, and one device cannot decide between a hot spot and a field-assisted trigger. Our own re-analysis (G2a, checked) finds the HRS non-linearity scaling with power, not voltage, and a Zener term weaker than published by a factor of at least 1.6-1.9 (15/9.6 to 15/7.9; about 3 only with the model-dependent 29 V bound) (Vc > 15 V fit-free, > 29 V offset-free fit, a weak term near 19 V hinted at); one device at one stage temperature, so it cannot test Posa's Pset(T0) argument and does not contradict the paper.",
+ "key_numbers": [
+  {
+   "quantity": "Vset of 30 nm V-gap nanogap at room T",
+   "value": "1.71 V",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.3 text, Fig.1f"
+  },
+  {
+   "quantity": "Iset nearly constant vs base T",
+   "value": "about 40 uA (30.4-66 C)",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.4, Fig.2c"
+  },
+  {
+   "quantity": "Pset at 30 C",
+   "value": "about 65 uW (read off plot)",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig.2d"
+  },
+  {
+   "quantity": "Pset(T) linear extrapolation to zero",
+   "value": "about 80 C vs Tc 66.22 C",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.4"
+  },
+  {
+   "quantity": "field before set",
+   "value": ">0.5 MV/cm; d_eff = 99.5 nm",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.4, p.7"
+  },
+  {
+   "quantity": "R(V) exponent alpha",
+   "value": "0.9-1.07 (Zener-type form)",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.5"
+  },
+  {
+   "quantity": "thermal coupling of VO2 nanowire",
+   "value": "kappa about 45 uW/K",
+   "source_key": "kalcheim2020non",
+   "where_in_source": "p.2"
+  },
+  {
+   "quantity": "non-thermal V2O3 set",
+   "value": "5-8 uW, Delta T about 0.3 K",
+   "source_key": "kalcheim2020non",
+   "where_in_source": "p.4, Fig.2c"
+  },
+  {
+   "quantity": "field needed for Zener tunnelling",
+   "value": "70-400 MV/m",
+   "source_key": "kalcheim2020non",
+   "where_in_source": "p.5 Discussion"
+  },
+  {
+   "quantity": "local temperature jump at switching",
+   "value": "up to 45 K, IR resolution about 1 K / 2 um",
+   "source_key": "kumar2013local",
+   "where_in_source": "arXiv pp.4-6"
+  },
+  {
+   "quantity": "switching power sapphire vs mica",
+   "value": "5-10 times lower on mica",
+   "source_key": "rischau2024resistive",
+   "where_in_source": "p.3, Fig.2c"
+  },
+  {
+   "quantity": "structural phase front speed",
+   "value": "4.54 nm/ns",
+   "source_key": "pofelski2026switching",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "our R5C5 effective Rth that a purely thermal set would need (hot spot, inferred; not the measured mean of 60 +- 6 K/mW)",
+   "value": "about 1.3e5 K/W = (60.7-27 C)/0.262 mW",
+   "source_key": "own",
+   "where_in_source": "analysis/B3/b3_thermal_test.py"
+  },
+  {
+   "quantity": "our R5C5 uniform-equivalent T at the set",
+   "value": "43-44 C (R about 30 kOhm, Ea = 0.29 eV fit)",
+   "source_key": "own",
+   "where_in_source": "analysis/B3/b3_thermal_test.py"
+  },
+  {
+   "quantity": "Zener voltage Vc of the group's device (Fig. 3b reading)",
+   "value": "7.9-9.6 V at 30-50 C (Ec 0.79-0.96 MV/cm), 5.7 V at 62 C (0.57 MV/cm), about 2.7 V at 66 C (0.27 MV/cm); Ec = Vc/99.5 nm",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 3b, p.4"
+  },
+  {
+   "quantity": "alpha convention",
+   "value": "Poole-Frenkel 0.5, Zener 1, phonon-assisted tunnelling 2 (main text p.5); Methods 4.2 (p.8) swaps 0.5 and 2; Fig. 6 caption names no mechanism except Zener and Ohmic",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.5; Methods 4.2 p.8; Fig. 6 caption"
+  },
+  {
+   "quantity": "alpha at low bias in Fig. 6 devices",
+   "value": "about 0 (Ohmic) below about 100 mV, 1 at higher bias, Joule heating above about 400 mV",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Methods 4.2, p.8"
+  },
+  {
+   "quantity": "Scaling of R5C5 HRS non-linearity, rms deviation for x = P, V^2, V, sqrt(V)",
+   "value": "0.9 %, 2.1 %, 5.2 %, 7.4 %",
+   "source_key": "own (G2a, checked)",
+   "where_in_source": "G2a Step 3, Table G2a:tab:scaling"
+  },
+  {
+   "quantity": "Zener voltage of R5C5",
+   "value": "Vc > 15 V fit-free (0.7 V / -ln(1-0.044) = 15.6 V); > 11 / 29 / 42 V offset-free fit to 0.5 / 0.7 / 1.0 V; best about 19 V below 0.5 V (2.4 sigma). Vc > 79 V withdrawn",
+   "source_key": "own (G2a, checked)",
+   "where_in_source": "G2a Step 3; G2a_check.md section 3"
+  },
+  {
+   "quantity": "Drop of R at 1 V that a Vc = 9 V term would cause",
+   "value": "1-exp(-1/9) = 10.5 % (7.5 % between 0.3 and 1 V); measured 3.2 +- 0.6 % total, heating alone predicts 3.5 %",
+   "source_key": "own (G2a, checked) / posa2023interplay",
+   "where_in_source": "B3 Section B3:ourdata"
+  },
+  {
+   "quantity": "R_set/R0",
+   "value": "0.58 (R5C5) vs about 0.6 (Posa, 70 -> 40 kOhm at 30.4 C)",
+   "source_key": "own (G2a) / posa2023interplay",
+   "where_in_source": "G2a Table G2a:tab:lit; Posa Fig. 3a"
+  },
+  {
+   "quantity": "Hot spot needed for a thermal set in R5C5",
+   "value": "(60.7-25.9) K / 0.258 mW = 135 K/mW, rise 34.8 K = 1.9 x the mean rise of 18.4 K at the set (135/60 = 2.25 against the slope 60 +- 6 K/mW of the mean); T_eff at set 44.3 +- 0.8 C",
+   "source_key": "own (G2a, checked)",
+   "where_in_source": "G2a Step 2"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "the group's own nanogaps; only combined electrothermal + field model fits"
+  },
+  {
+   "key": "kalcheim2020non",
+   "doi": "10.1038/s41467-020-16752-1",
+   "title": "Non-thermal resistive switching in Mott insulator nanowires",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "R(P)->R(T) collapse test; VO2 thermal, defect-rich V2O3 non-thermal"
+  },
+  {
+   "key": "kumar2013local",
+   "doi": "10.1002/adma.201302046",
+   "title": "Local Temperature Redistribution and Structural Transition During Joule-Heating-Driven Conductance Switching in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "IR+STXM: Tmax=TIMT at set, filament widens with current, averages underestimate T"
+  },
+  {
+   "key": "zimmers2013role",
+   "doi": "10.1103/PhysRevLett.110.056601",
+   "title": "Role of thermal heating on the voltage induced insulator-metal transition in VO2",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "fluorescent micro-thermometers: local T reaches TIMT (abstract only)"
+  },
+  {
+   "key": "rischau2024resistive",
+   "doi": "10.1103/PhysRevApplied.22.014021",
+   "title": "Resistive switching of VO2 films grown on a thermal insulator",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "mica vs sapphire: 5-10x lower switching power"
+  },
+  {
+   "key": "li2016joule",
+   "doi": "10.1021/acsami.6b03501",
+   "title": "Joule Heating-Induced Metal-Insulator Transition in Epitaxial VO2/TiO2 Devices",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Pset linear in stage T, incubation over 6 decades, thermal (abstract only)"
+  },
+  {
+   "key": "delvalle2021spatiotemporal",
+   "doi": "10.1126/science.abd9088",
+   "title": "Spatiotemporal characterization of the field-induced insulator-to-metal transition",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "filaments nucleate at hot spots (abstract only)"
+  },
+  {
+   "key": "goodwill2019spontaneous",
+   "doi": "10.1038/s41467-019-09679-9",
+   "title": "Spontaneous current constriction in threshold switching devices",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "TaOx: thermal current constriction imaged; general filament physics"
+  },
+  {
+   "key": "kim2004mechanism",
+   "doi": "10.1088/1367-2630/6/1/052",
+   "title": "Mechanism and observation of Mott transition in VO2-based two- and three-terminal devices",
+   "year": 2004,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "hole-driven Mott transition claim (0.018% holes)"
+  },
+  {
+   "key": "pergament2016vanadium",
+   "doi": "arXiv:1601.06246",
+   "title": "Vanadium Dioxide: Metal-Insulator Transition, Electrical Switching and Oscillations. A Review",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "critical temperature model, PF carrier generation, Mott criterion nc about 3e18 cm-3"
+  },
+  {
+   "key": "kisiel2025high",
+   "doi": "10.1021/acsnano.4c14696",
+   "title": "High-Resolution Full-Field Structural Microscopy of the Voltage-Induced Filament Formation in VO2-Based Neuromorphic Devices",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "DFXM: rutile forms under electrodes first, monoclinic islands in filament (abstract)"
+  },
+  {
+   "key": "pofelski2026switching",
+   "doi": "10.1038/s41467-026-69904-0",
+   "title": "Switching speed limits in electrically driven VO2 structural Mott-Peierls transition",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "pulsed TEM: nuclei under electrodes, front 4.54 nm/ns, GHz limit"
+  },
+  {
+   "key": "brockman2014subnanosecond",
+   "doi": "10.1038/nnano.2014.71",
+   "title": "Subnanosecond incubation times for electric-field-induced metallization of a correlated electron oxide",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "V2O3 incubation 150 ps to ns, thermal (abstract only)"
+  },
+  {
+   "key": "delvalle2019subthreshold",
+   "doi": "10.1038/s41586-019-1159-6",
+   "title": "Subthreshold firing in Mott nanodevices",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "memory of switching for ms after 50-150 ns recovery (abstract only)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B3/b3_thermal_test.png",
+   "caption": "Own: R5C5 up-sweep mapped onto R(T); equivalent uniform T at the set about 44 C, below TIMT 60.7 C",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B3/kalcheim2020_fig2.png",
+   "caption": "R(P)->R(Twire) collapse: VO2 thermal, V2O3 non-thermal",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B3/posa2023_fig4_fem.png",
+   "caption": "Group's FEM: hot spot at V-tip; only combined model fits R(V)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B3/posa2023_fig2_vset.png",
+   "caption": "Vset, Iset, Pset vs base T; Pset extrapolates to 80 C not Tc",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "Two stories (Joule vs field) side by side, with the verdict 'Joule heating bends the HRS; trigger a hot spot or field-assisted, undecided for one device'",
+  "Own collapse plot: 30 kOhm at the set = 44 C uniform, so a thermal switch needs a hot spot (inferred, not imaged)",
+  "Rth needed by a thermal set = (60.7-27)/0.26 mW = 1.3e5 K/W (measured mean 6e4 K/W) compared with nanowire 2e4 and V-gap 5e5 K/W",
+  "LRS: flat 0.25 V because the filament widens with current (Kumar IR images)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Thermal or electronic?",
+   "a": "Electrothermal; finite Pset 0.26 +- 0.02 mW (four loops), local T = TIMT in imaging; field adds nonlinear conduction (Posa). In R5C5 the HRS bending follows power (Joule heating); the trigger is a hot spot or field-assisted, which one device cannot decide."
+  },
+  {
+   "q": "R at the set implies only 44 C: non-thermal?",
+   "a": "No; the average R underestimates the hot-spot T; a field effect would raise the apparent T, not lower it."
+  },
+  {
+   "q": "Why is the LRS voltage constant?",
+   "a": "A filament widening with current at fixed current density gives V = rho j L constant and R proportional to 1/I."
+  },
+  {
+   "q": "How to prove a non-thermal switch?",
+   "a": "Use a uniform calibrated geometry: switching at fixed power with negligible Delta T, independent of T0 (Kalcheim)."
+  },
+  {
+   "q": "Posa et al. found a Zener-like term; do you see it?",
+   "a": "At most a weaker one: Vc > 15 V fit-free against about 9 V; the non-linearity scales with power. One device at one temperature in a higher bias window, so not a disagreement; their Pset(T0) argument needs a temperature sweep we did not make."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Posa's Methods and Fig.6 caption swap the alpha values of Poole-Frenkel and phonon-assisted tunnelling relative to the main text",
+  "Posa fit a Zener form at about 0.3 MV/cm, while Kalcheim says Zener needs 70-400 MV/m; alpha is a shape fit, not a proven mechanism",
+  "Kim 2004 claims a Mott transition without the structural one; STXM (Kumar 2013) finds rutile in the filament",
+  "Earlier open-point estimate 45-50 C at the set (not in the report itself); our recomputation gives 43-44 C, settled value 44.3 +- 0.8 C, 16-23 K below T_IMT",
+  "The first-ever loop of R5C5 shows reversible R jumps before the set (local switching or contact noise)",
+  "Posa's devices have Ti/Au electrodes on a V2O5 underlayer; our chip has Pt/Ti (manual Fig. I.3.1b), so numbers transfer only qualitatively",
+  "Our R5C5 shows a field term at least 1.6-1.9x weaker than Posa 2023 (Vc > 15 V vs 7.9-9.6 V); one device, one stage temperature, different bias window (theirs 0.05-0.4 V, ours flat within noise there), different electrode metal (Pt/Ti vs Ti/Au) and possibly film; Pset(T0) not measured, so Posa's main argument is untested, not contradicted."
+ ]
+}

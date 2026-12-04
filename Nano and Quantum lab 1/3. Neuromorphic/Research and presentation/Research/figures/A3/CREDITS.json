@@ -1,0 +1,18 @@
+[
+ {
+  "file": "yi2018_fig2_NaK.png",
+  "source_key": "yi2018biological",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-018-07052-w",
+  "caption": "Two-channel VO2 neuron: Na+ and K+ channel analogy and measured spike"
+ },
+ {
+  "file": "delvalle2020_fig3_LIF.png",
+  "source_key": "delvalle2020caloritronics",
+  "figure": "Fig. 3",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41598-020-61176-y",
+  "caption": "Thermal leaky integrate-and-fire in a VO2 nanogap neuristor"
+ }
+]

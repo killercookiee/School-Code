@@ -1,0 +1,217 @@
+{
+ "id": "W1",
+ "title": "Task 5 on the bench: the VO2 oscillator as the manual specifies it",
+ "summary": "The manual's Task 5 circuit (Fig. III.5.1) drives RS and C (BNC box) from the AWG with a single manually triggered burst (the pre-pulse), and reads the device current on the 50-ohm T-piece termination of OSC CH1; the capacitor current never passes the shunt, so CH1 shows a few-mV HRS leak ramp between narrow discharge spikes. The relaxation program sets the AWG load to 50 ohm, so the entered amplitude is the voltage into 50 ohm and the circuit sees an EMF of twice that (checked on our CH2 data; same 2V0 as Pollner 2026): V0 = 4 V means entering 2.0 V, and entering 4 V would likely latch the device in the LRS. With the G3c model of R5C5, RS = 10 kOhm, C = 1 nF + 0.1 nF cable, the predicted trace has spikes every 18.6 us (54 kHz; 40-64 kHz over the Vset drift; the file's consolidated cable-free prediction is about 55-60 kHz, 58 kHz, 45-70 kHz over the drift, chapter C1, a model prediction since nothing was measured; the difference is the assumed cable capacitance), 0.4-0.9 V peaks (8-18 mA), ~2.9 nC and ~3 nJ into the device per spike (spike only; about 6 nJ per period including the leak heating). The 16 kpt AWG memory caps a burst at 546 us (~29 periods), close to the ~50 periods per run of the group's own oscillator work, and the program's 760-point records under-sample the 110-280 ns spikes at long windows. The chapter ends with five sentences to say aloud and a bench checklist.",
+ "key_numbers": [
+  {
+   "quantity": "AWG load setting in program",
+   "value": "awg_load_ohm=50; entered 5.0 V -> 5.05 V on CH2 (50 ohm)",
+   "source_key": "own data",
+   "where_in_source": "teacher data lab2 switchingbestdata files, header + CH2"
+  },
+  {
+   "quantity": "EMF seen by 10 kOhm circuit",
+   "value": "2 x entered amplitude",
+   "source_key": "pollner2026vo",
+   "where_in_source": "p. 4, '2V0 DC voltage in the coaxial line'"
+  },
+  {
+   "quantity": "Predicted f (E=4 V, RS 10k, C 1 nF + 0.1 nF)",
+   "value": "54 kHz (59 kHz with no cable C); consolidated cable-free 58 kHz (55-60), 45-70 kHz over the Vset drift (C1); model prediction, not measured",
+   "source_key": "own model",
+   "where_in_source": "simulations/W1/w1_task5_trace.out"
+  },
+  {
+   "quantity": "Predicted f over Vset drift",
+   "value": "64 kHz (2.67 V) to 40 kHz (2.90 V) with 0.1 nF cable; cable-free consolidated range 45-70 kHz (C1)",
+   "source_key": "own model",
+   "where_in_source": "w1_task5_trace.out"
+  },
+  {
+   "quantity": "Oscillation window (EMF)",
+   "value": "3.7-7.0 V (entered 1.85-3.5 V)",
+   "source_key": "own model",
+   "where_in_source": "w1_task5_trace.out sweep"
+  },
+  {
+   "quantity": "CH1 spike peak",
+   "value": "0.9 V (18 mA, clamp LRS) / 0.4 V (8 mA, ohmic 300 ohm LRS)",
+   "source_key": "own model",
+   "where_in_source": "w1_task5_trace.out"
+  },
+  {
+   "quantity": "CH1 between spikes",
+   "value": "0.3-4.4 mV (HRS leak up to 87 uA)",
+   "source_key": "own model",
+   "where_in_source": "w1_task5_trace.out"
+  },
+  {
+   "quantity": "Charge / energy per spike",
+   "value": "2.9 nC; 3.1 nJ device during the spike (about 6 nJ per period including leak heating), 1.3 nJ shunt; capacitor energy 3.85 nJ; 15 nJ from AWG per period (0.82 mW)",
+   "source_key": "own model",
+   "where_in_source": "w1_task5_trace.out"
+  },
+  {
+   "quantity": "AWG arbitrary waveform length",
+   "value": "16 kpts -> 546 us at 30 MSa/s, ~29 periods",
+   "source_key": "siglent2017sdg1000x",
+   "where_in_source": "Arbitrary wave characteristics table"
+  },
+  {
+   "quantity": "Group's periods per run",
+   "value": "~50",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Methods, Measurement scheme (p. 10)"
+  },
+  {
+   "quantity": "Scope record in program",
+   "value": "760 points (10 ns -> 7.6 us)",
+   "source_key": "own data",
+   "where_in_source": "all task_4 files header"
+  },
+  {
+   "quantity": "CH1 LSB",
+   "value": "25 uV at 80 mV range; 1.25 mV at 4 V range",
+   "source_key": "own data",
+   "where_in_source": "task4_vo2_r5c5_pulse.txt"
+  }
+ ],
+ "sources": [
+  {
+   "key": "bme2026neuromorphic",
+   "doi": "",
+   "title": "Neuromorphic Electronics: VO2 memristors (lab manual)",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Task 5 circuit Fig. III.5.1, burst via pre-pulse, 50-ohm shunt on CH1, instructor approval"
+  },
+  {
+   "key": "pollner2026vo",
+   "doi": "10.1002/aelm.202500433",
+   "title": "VO2 Oscillator Circuits Optimized for Ultrafast, 100 MHz-Range Operation",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Group's own oscillators: in-line 50-ohm current read-out, 2V0, ~50 periods per run, RS>4.5 kOhm"
+  },
+  {
+   "key": "siglent2017sdg1000x",
+   "doi": "",
+   "title": "SDG1000X data sheet",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "50 ohm output, HiZ vs 50-ohm amplitude, 16 kpt arb memory"
+  },
+  {
+   "key": "owon2023xds3000",
+   "doi": "",
+   "title": "XDS3000 specifications",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "1 MOhm||15 pF input only, hence external 50-ohm T; 40 M record"
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "SI Fig. 3: device current read on a 50-ohm scope channel, RL 10 kOhm, 3 V"
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "50-ohm scope in series with device; 93 fJ is energy into the 50-ohm load"
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "RS 50 kOhm, 11.27 nF, 5 V, 220 K; read-out not found in main text"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2 PCM devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Vset 1.71 V, falls with base temperature; symmetric polarity"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond femtojoule resistive switching in nanoscale VO2 memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "Incident amplitudes in 50-ohm line, device far faster than the bench RC"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/W1/circuit_task5_manual.png",
+   "caption": "Manual's Task-5 circuit element by element, with added source R, cable C, reference path",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/W1/task5_predicted_trace_wide.png",
+   "caption": "Predicted CH1 trace: whole burst and one spike",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/W1/task5_predicted_trace.png",
+   "caption": "Predicted CH1 trace with zoom on the leak ramp (slide half)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/W1/pollner_fig2bc.png",
+   "caption": "Pollner Fig 2b,c: node vs in-line scope arrangement",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Circuit as the manual draws it + 'CH1 = 50 ohm x I_dev' + predicted trace side by side",
+  "'Enter 2 V, not 4 V': the 50-ohm amplitude convention, with our CH2 evidence",
+  "Bench checklist slide as a backup for questions"
+ ],
+ "exam_questions": [
+  {
+   "q": "What does CH1 measure?",
+   "a": "Device current x 50 ohm; capacitor current goes to ground through C."
+  },
+  {
+   "q": "What amplitude would you enter for V0 = 4 V?",
+   "a": "2 V: the program sets load = 50 ohm, the circuit sees twice the entered value."
+  },
+  {
+   "q": "Why a burst?",
+   "a": "Each spike carries 8-18 mA and ~3 nJ into the device (about 6 nJ per period with the leak); burst limits degradation; group uses ~50 periods; AWG memory allows ~29 periods."
+  },
+  {
+   "q": "Why 54 kHz not 100 kHz?",
+   "a": "HRS leak (31-52 kOhm) lowers the Thevenin target to ~3 V through ~7.5 kOhm. 54 kHz includes an assumed 0.1 nF cable; the file's consolidated cable-free prediction is about 55-60 kHz (58 kHz), 45-70 kHz over the Vset drift (C1); nothing was measured."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Device model is quasi-static; LRS at 8-18 mA never measured; spike height uncertain by 2x.",
+  "Cable capacitance 0.1 nF assumed (f 54 vs 59 kHz).",
+  "Model dead time 0.12 us is t50 of device 2p2 (supervisor's data); R5C5's thermal time was not measured and its DC heat path is slower (> ~5-12 us); a slow reset would give ~27 kHz (C1, S1).",
+  "Whether the program downloads more than 760 points at long time bases is unknown.",
+  "How the program realises 30 MSa/s (TrueArb vs upsampling) is undocumented; the 16 kpt cap may give fewer periods.",
+  "At Vset = 2.90 V the model gives 40 kHz but the G3c checker found possibly no oscillation (extrapolated leak).",
+  "Entering 4 V: outcome depends on I_hold (0.67 vs 0.96 mA): latch or ~190 kHz.",
+  "Gap brief's '20 mV charging plateau on CH1' does not apply to the manual's topology (C to ground); it applies to Pollner Fig. 2c."
+ ]
+}

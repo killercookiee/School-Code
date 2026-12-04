@@ -1,0 +1,207 @@
+% E3 : Noise as a resource -- stochastic neurons, random numbers and probabilistic computing
+\chapter{Noise as a resource: stochastic neurons, random numbers and probabilistic computing}\label{ch:E3}
+
+\begin{takeaways}
+\begin{itemize}
+\item The threshold of a \VO{} switch is not a fixed number. In \SI{10}{\nano\metre} \VO{} films the cycle-to-cycle spread of the IMT voltage over more than 300 cycles has an interquartile range of about $\pm\SI{0.05}{\volt}$ and whiskers to about $\pm\SI{0.18}{\volt}$ (a few outliers beyond) around $V_{\mathrm{IMT}}\approx\SI{1.7}{\volt}$ (read from Fig.~5B of \cite{parihar2018stochastic}, approximate). This threshold noise, not thermal (Johnson) noise, sets most of the spike-timing randomness of a \VO{} neuron \cite{parihar2018stochastic}.
+\item One structural origin has been seen directly. After each switching cycle the monoclinic \VO{} domains come back in a different arrangement of four crystallographic variants. Over 150 cycles this gives a room-temperature resistance of \SI{5020}{\ohm} with a variance of about $\pm\SI{30}{\ohm}$ \cite{cheng2021inherent}. A 2026 X-ray preprint adds that the domain pattern keeps a memory for thousands of seconds, and that about 1000 strong switching cycles turn stochastic filament formation into a deterministic one \cite{danna2026jamming}.
+\item Switching probability can be set with a voltage and follows a sigmoid. In a diffusive memristor p-bit the 50\,\% point is at $V_O\approx\SI{5.23}{\volt}$, and the probability goes from almost 0 to almost 1 within about \SI{0.4}{\volt} (read off Fig.~2b) \cite{woo2022probabilistic}. A \VO{} neuron with a series transistor shows the same sigmoid-like firing rate as a function of gate voltage \cite{parihar2018stochastic}.
+\item Random switching makes true random number generators (TRNGs). The stochastic delay time of an Ag:SiO$_2$ diffusive memristor gives bits that pass all 15 NIST SP~800-22 tests without post-processing \cite{jiang2017novel}. The jitter of a self-oscillating NbO$_x$ Mott memristor gives at least 40\,kbit/s, and 130 million bits passed the NIST suite \cite{kim2021self}. This is the same relaxation-oscillator circuit as Task~5 of our lab.
+\item Noise helps optimisation. In simulated memristive Hopfield networks (the BME group) the max-cut convergence probability rises from $P_{\mathrm{conv}}=1.5\,\%$ at zero noise to 40--50\,\% at a relative conductance noise of $(\Delta G/G)\approx13.8\,\%$, whatever the noise colour \cite{fehervari2024noise}. The hardware precedent is a $60\times60$ memristor crossbar that solved max-cut problems by using its own analog noise \cite{cai2020power,fehervari2024noise}.
+\item Our device R5C5 set at $\Vset=\SI{2.79(9)}{\volt}$ over four loops, a 3.3\,\% spread. Most of it is a downward drift of about \SI{-69}{\milli\volt} per loop. The scatter around that trend is only about \SI{25}{\milli\volt} (0.9\,\%), and up to about \SI{14}{\milli\volt} of it is the voltage step of the sweep (about \SI{8}{\milli\volt} rms over the four loops; own analysis, Fig.~\ref{E3:fig:own}). Four loops cannot separate noise from ageing (the fall from 2.90 to \SI{2.67}{\volt} is monotonic, \SI{8}{\percent}, but a rank test gives only $p=0.08$); since the group's Pt/Ti devices show an intrinsic cycle-to-cycle spread of about \SI{1}{\percent}, most of our \SI{8}{\percent} is a change of the device or its temperature, not noise (Chapter~\ref{ch:S1}). At least 13 cycles are needed to know $\sigma$ to $\pm20\,\%$.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A memory cell must give the same answer every time, so cycle-to-cycle variation is a defect. A neuron, a random number generator or a sampler, by contrast, needs a controlled source of randomness. Digital hardware has to build that randomness from pseudo-random number circuits. A threshold switch such as a \VO{} nanogap produces it in the device physics for free. This chapter asks where that randomness comes from, how large it is, and what has been built with it.
+
+\paragraph{Threshold noise and the switching probability.} Let the set voltage of cycle $k$ be a random variable $\Vset^{(k)}$ with mean $\mu$ and standard deviation $\sigma$. If the device is held at a fixed bias $V$ for one ``attempt'' (one step of the sweep, or one pulse), it switches when $\Vset^{(k)}\le V$. For a Gaussian threshold the switching probability per attempt is the cumulative distribution
+\begin{equation}
+P(\mathrm{set}\mid V)=\Phi\!\left(\frac{V-\mu}{\sigma}\right)=\frac12\left[1+\operatorname{erf}\!\left(\frac{V-\mu}{\sqrt2\,\sigma}\right)\right],
+\label{E3:eq:cdf}
+\end{equation}
+a sigmoid with its 50\,\% point at $\mu$ and a width set by $\sigma$. This is exactly the ``tunable random bit'' that probabilistic computing needs. The model output used there is
+\begin{equation}
+m_i=\operatorname{sgn}\!\left[\tanh(\beta I_i)-r\right],\qquad I_i=\sum_j W_{ij}m_j+h_i ,
+\label{E3:eq:pbit}
+\end{equation}
+where $r$ is uniform on $[-1,1]$, $W_{ij}$ are the couplings, $h_i$ the biases and $\beta$ an inverse ``temperature'' \cite{camsari2017stochastic,chowdhury2023full}. The time average of $m_i$ is $\tanh(\beta I_i)$. A logistic sigmoid and the Gaussian CDF of Eq.~\eqref{E3:eq:cdf} differ only in the tails, so a noisy threshold switch with a controllable bias is a hardware p-bit to first order. Woo et al.\ write the same rule directly for their memristor circuit, $V_{\mathrm{out}}/V_{\mathrm{DD}}\approx u[\sigma((V_{\mathrm{IN}}-V_O)/V_S)-\mathrm{rand}]$, with $u$ the step function, $V_O$ the 50\,\% point and $V_S$ a scaling voltage \cite{woo2022probabilistic}.
+
+\paragraph{Thermal noise versus threshold noise.} An oscillating \VO{} neuron is a capacitor that charges until the device reaches $V_{\mathrm{IMT}}$ and then discharges through the metallic device. Parihar et al.\ model the slow drift of the capacitor voltage towards the threshold while the device is insulating as an Ornstein--Uhlenbeck process, $dx=-\theta x\,dt+\sigma_t\,dw_t$, crossing a boundary that itself fluctuates from spike to spike \cite{parihar2018stochastic}. The coefficient of variation of the interspike interval, $\sigma_{\mathrm{imt}}/\mu_{\mathrm{imt}}$, then depends on the ratio of thermal noise ($\sigma_t$) to threshold noise. In their \VO{} data it was about ten times larger than thermal noise alone would give, so threshold noise dominates \cite{parihar2018stochastic}. This matters for scaling. Johnson noise across a small capacitance is limited to $\sqrt{\kB T/C}$, millivolts at most, so a resistor or memristor gives only weak voltage noise unless a switching event amplifies it. A stochastic magnetic tunnel junction gives hundreds of millivolts because its whole resistance state flips \cite{chowdhury2023full}. A threshold switch amplifies noise in the same way: a small fluctuation near threshold decides a full ON/OFF event.
+
+\paragraph{Stochastic resonance.} In a threshold system a weak periodic signal that never reaches threshold on its own can be detected once noise is added. The output signal-to-noise ratio then has a maximum at a finite noise level. Bhar et al.\ showed this with the intrinsic threshold noise of a \VO{} oscillator \cite{bhar2020stochastic}. The same ``optimum noise'' appears in Hopfield-network optimisation, where too little noise traps the network in local minima and too much noise lets it escape from the global minimum \cite{fehervari2024noise}.
+
+\section{Findings by source}
+
+\subsection{Where the randomness of a \VO{} switch comes from}
+
+\source{cheng2021inherent}{Cheng et al.\ 2021, PNAS}
+\emph{Sample and method.} A \SI{150}{\nano\metre} epitaxial \VO{} film on (001) TiO$_2$ was capped with SiO$_2$ and cut into a planar two-terminal device with Pt electrodes by focused ion beam (FIB). The same device was studied by operando transmission electron microscopy (TEM) under bias and by ex situ current-swept $I$--$V$ loops. \TIMT{} was about \SI{335}{\kelvin}.
+\emph{Findings.} At least 150 $I$--$V$ loops on one device were recorded at room temperature. The threshold voltage histogram is narrow: almost all cycles fall between \SIrange{0.340}{0.346}{\volt} (read from Fig.~1D, approximate, i.e.\ well below 1\,\% relative spread). The room-temperature resistance measured between cycles was \SI{5020}{\ohm} with about $\pm\SI{30}{\ohm}$ variance. In TEM, each return from the rutile to the monoclinic (M1) phase produced a different arrangement of M1 domains. The rutile axes $[100]_R$ and $[010]_R$ turn randomly into $[010]_{M1}$ or $[102]_{M1}$, and these two directions conduct differently: the estimated conductivity ratio is $\sigma_{[102]}/\sigma_{[010]}\approx1.29$. Phase-field simulations seeded with different random thermal noise gave different multidomain patterns.
+\emph{Trust.} This is direct structural evidence for one source of cycle-to-cycle variation. The device geometry (thick epitaxial film, FIB lamella, current sweep) is very different from a polycrystalline nanogap. The authors also note that a film with many domains should vary less than the single-domain estimate.
+
+\source{danna2026jamming}{D'Anna et al.\ 2026, arXiv preprint}
+\emph{Sample and method.} Two $5\times5$\,\si{\micro\metre\squared} \VO{} devices (one with its central $5\times5$\,\si{\micro\metre\squared} region irradiated with a Ga ion beam, one pristine) were studied with operando Bragg X-ray photon correlation spectroscopy during electrical switching.
+\emph{Findings.} After a switching event the nano-domain pattern keeps changing slowly for thousands of seconds. A sub-threshold current of \SI{0.26}{\milli\ampere} erases this memory within about \SI{1000}{\second}. With a large switching current (\SI{4}{\milli\ampere}), filament formation is uncorrelated from cycle to cycle for the first $\approx200$ cycles. The correlation then grows and becomes stable after $\approx1000$ cycles. All electrical data shown are from the irradiated device; the authors report equivalent results from the pristine one (supplement, not read here). The authors describe this as a jamming (glass-like) transition, from stochastic to deterministic switching, and as in-device learning.
+\emph{Trust.} This is a preprint, not yet peer reviewed. The devices are micron-sized, not nanogaps. It is, however, the first direct evidence that the switching history changes the randomness of later switching. That is relevant to a set voltage that drifts from loop to loop.
+
+\subsection{Stochastic \VO{} neurons}
+
+\source{parihar2018stochastic}{Parihar et al.\ 2018, Front.\ Neurosci.}
+\emph{Sample and method.} \SI{10}{\nano\metre} \VO{} on (001) TiO$_2$ (reactive-oxide molecular beam epitaxy) was patterned into two-terminal devices with Pd/Au contacts. Each device was put in series with an external n-MOSFET whose gate voltage $v_{gs}$ sets the load line. The experimental device data are those of Jerry et al.\ (2017), as Parihar et al.\ state. They built an Ornstein--Uhlenbeck first-passage model with a fluctuating threshold.
+\emph{Findings.} The DC $I$--$V$ switched at about \SI{1.7}{\volt} with a \SI{200}{\micro\ampere} compliance. $V_{\mathrm{IMT}}$ fluctuated from cycle to cycle in all of the more than 10 devices tested. In the cycle statistics of one device ($>300$ cycles) the box of $\Delta V_{\mathrm{IMT}}$ spans about $\pm\SI{0.05}{\volt}$ and the whiskers about $\pm\SI{0.18}{\volt}$ with a few outliers up to about $\SI{0.25}{\volt}$ (Fig.~\ref{E3:fig:parihar}, read off the figure). Changing $v_{gs}$ by only \SI{30}{\milli\volt} (\SIrange{1.78}{1.81}{\volt}) changes the spiking pattern. The firing rate follows a sigmoid-like curve in $v_{gs}$. The measured coefficient of variation of the interspike interval is about an order of magnitude above the value for thermal noise alone, so threshold noise dominates. Distributions with lighter tails than a Gaussian (exponential-power, EP[3]) fit best.
+\emph{Trust.} This is the most complete statistical treatment of a stochastic \VO{} neuron. The noise-model parameters are fitted to the data, not measured independently. The thermal noise amplitude is only bounded ($\sigma_t<5$ in model units).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/E3/parihar2018_fig5.png}
+\caption{Cycle-to-cycle threshold noise in a \SI{10}{\nano\metre} \VO{} device. (A) DC $I$--$V$ loops under a \SI{200}{\micro\ampere} compliance: the upper branch (insulating) ends at a threshold near \SI{1.7}{\volt}, and the grey loops show that it moves from cycle to cycle. (B) Distribution of the deviation $\Delta V_{\mathrm{IMT}}$ from the mean over $>300$ oscillation cycles at three peak currents: interquartile range about $\pm\SI{0.05}{\volt}$, whiskers about $\pm\SI{0.18}{\volt}$, nearly independent of current. Compare the width with our standard deviation of \SI{0.09}{\volt} from four loops (for a Gaussian the IQR half-width is about $0.67\,\sigma$).\credit{parihar2018stochastic}{Fig.~5}{CC BY 4.0}}
+\label{E3:fig:parihar}
+\end{figure}
+
+\source{yi2018biological}{Yi et al.\ 2018, Nat.\ Commun.}
+\emph{Sample and method.} Electroforming-free \VO{} nano-crossbar devices on SiN$_x$/Si (576 devices on a 3-inch wafer, junctions from $50\times50$ to $600\times600$\,\si{\nano\metre\squared}), used in active-memristor neuron circuits.
+\emph{Findings.} The yield was 98--100\,\%. The device-to-device coefficient of variation of the switching threshold was 7--13\,\% for sizes from \SIrange{50}{600}{\nano\metre}, with thresholds from \SIrange{0.4}{1.3}{\volt}. Endurance was more than 26.6 million cycles. On the stochastic side, a tonic neuron driven by \SI{82.5}{\micro\ampere} DC plus white noise of 5 to \SI{50}{\micro\ampere} peak-to-peak showed stochastic phase-locked firing (``skipping''). The interspike intervals cluster around multiples of a fundamental \SI{29.3}{\micro\second} (median), like thermosensitive biological cold receptors.
+\emph{Trust.} The statistics are solid (more than 600 spikes per return map). Note that the 7--13\,\% is a \emph{device-to-device} figure, not cycle-to-cycle, and the noise in the skipping study was added from outside.
+
+\source{bhar2020stochastic}{Bhar et al.\ 2020, Sci.\ Rep.}
+\emph{Sample and method.} A $1\times2$\,\si{\micro\metre\squared} \VO{} relaxation oscillator (about \SI{5}{\volt} amplitude) with a series transistor, biased about \SI{200}{\milli\volt} of gate voltage below continuous oscillation. A weak signal plus controlled noise was added at the gate; the work combined experiment and a model.
+\emph{Findings.} With the intrinsic threshold noise and added noise, the output at the signal frequency first rises and then falls with noise power: stochastic resonance. The fundamental frequency of the oscillator was around \SI{25}{\kilo\hertz}. Vowel-like signals of \SIrange{50}{100}{\milli\volt} peak-to-peak were transmitted without amplification. Tuning the noise suppressed a \SI{5}{\kilo\hertz} input while passing lower frequencies.
+\emph{Trust.} This is a clear demonstration in one device. The figures of merit are qualitative; no energy per detected bit is given.
+
+\subsection{True random number generators}
+
+\source{jiang2017novel}{Jiang et al.\ 2017, Nat.\ Commun.}
+\emph{Sample and method.} An Ag:SiO$_2$ diffusive (volatile) memristor in series with \SI{120}{\kilo\ohm} was driven by voltage pulses (\SIrange{0.4}{0.9}{\volt}). The delay before turn-on was measured, and a comparator, an AND gate and a counter turned that delay into bits.
+\emph{Findings.} Turn-on comes after a stochastic incubation (delay) time, about \SI{130}{\micro\second} in the example, and the device relaxes back within \SI{100}{\micro\second}. A higher pulse voltage gives a shorter mean delay and a narrower distribution. In total 76 million bits passed all 15 NIST SP~800-22 tests without post-processing, a first for memristive TRNGs. The randomness is attributed to the probabilistic detachment of Ag clusters from the electrode reservoir.
+\emph{Trust.} This is a strong, widely reproduced result. The bit rate is limited by delays of hundreds of microseconds, as Kim et al.\ point out \cite{kim2021self}.
+
+\source{kim2021self}{Kim et al.\ 2021, Nat.\ Commun.}
+\emph{Sample and method.} A $5\times5$\,\si{\micro\metre\squared} NbO$_x$ cross-point Mott threshold switch in series with a \SI{2}{\kilo\ohm} load. It was driven by \SI{1.65}{\volt}, \SI{34}{\micro\second} pulses, so that it self-oscillates during each pulse.
+\emph{Findings.} Consecutive oscillation waveforms coincide at the start but drift apart as jitter accumulates. The peak-interval distributions vary from wave to wave. A thermal-fluctuation model with Poole--Frenkel conduction reproduces this. The oscillation is its own clock. The TRNG reached at least 40\,kbit/s, then the fastest among volatile-memristor TRNGs. 130 million bits passed all NIST tests. Operation was robust from \SIrange{300}{390}{\kelvin} and across devices.
+\emph{Trust.} This is the closest published analogue of what the Task~5 \VO{} oscillator could do. NbO$_2$ switches at about \SI{1070}{\kelvin} in the model, against about \SI{340}{\kelvin} for \VO{}, so its thermal margins differ.
+
+\source{valle2022generation}{del Valle et al.\ 2022, Nano Lett.}
+\emph{What is known from the abstract} (the full text could not be opened here). An electrical pump/probe protocol uses the stochastic relaxation of \VO{} after a pump pulse to trigger random metallization events. A latch circuit turns them into a stream of 1s and 0s, and a reset pulse between probes decorrelates successive events. The authors present this as a tunable stochastic sequence for probabilistic computing, an alternative to CMOS circuits and magnetic tunnel junctions.
+\emph{Trust.} This is a peer-reviewed \VO{} result directly on our topic. Its tuning numbers are not reproduced here because only the abstract was read. The link to our lab is the relaxation in the Task~4 data (recorded by the supervisor on device 2p2 of the same chip): the probability that a probe pulse switches the device depends on how far the previous pump has relaxed.
+
+\subsection{Probabilistic bits and Boltzmann machines}
+
+\source{camsari2017stochastic}{Camsari et al.\ 2017, Phys.\ Rev.\ X}
+\emph{What they did.} The p-bit was defined as a unit that fluctuates between $\pm1$ with a bias-controlled mean, $m_i=\operatorname{sgn}[\mathrm{rand}(-1,1)+\tanh I_i]$. The proposal used low-barrier nanomagnets whose retention time $\tau=\tau_0\exp(\Delta/\kB T)$ is short (about 10\,ps to 1\,ns attempt time $\tau_0$) when the barrier $\Delta$ is far below the 40--60\,$\kB T$ of memory magnets. Coupled p-bits form a Boltzmann machine that can run logic in both directions (``invertible logic'').
+\emph{Findings.} Simulated networks of hundreds of p-bits correctly perform a 32-bit adder, picking the right answer out of $2^{33}\approx8\times10^{9}$ possibilities by majority vote. A 4-bit multiplier run backwards factorises.
+\emph{Trust.} This is a theory and simulation paper that defines the concept. The authors state that any tunable random bit generator with a sigmoid response would do, which opens the door to threshold switches.
+
+\source{borders2019integer}{Borders et al.\ 2019, Nature}
+\emph{What they did} (from the abstract). Stochastic magnetic tunnel junctions made from MRAM technology were used as three-terminal room-temperature p-bits in an asynchronous network.
+\emph{Findings.} Integers up to 945 were factorised with eight correlated p-bits, in agreement with theory.
+\emph{Trust.} This is the landmark hardware demonstration of p-computing. It is small (eight p-bits), and the full text was not opened here.
+
+\source{woo2022probabilistic}{Woo et al.\ 2022, Nat.\ Commun.}
+\emph{Sample and method.} Cu$_{0.1}$Te$_{0.9}$/HfO$_2$(\SI{10}{\nano\metre})/Pt diffusive threshold switches, each followed by a comparator, forming a p-bit. Pulses of \SI{150}{\micro\second} with \SI{800}{\micro\second} rest; 500 samples per point.
+\emph{Findings.} Over 20 DC sweeps the threshold varied from \SIrange{1.5}{2.5}{\volt}, and the endurance was more than $10^6$ cycles. The mean output follows a sigmoid in the input pulse amplitude, with the 50\,\% point at $V_O\approx\SI{5.23}{\volt}$ and almost no switching at \SI{4.9}{\volt}, almost always at \SI{5.4}{\volt} (Fig.~\ref{E3:fig:woo}). All 16 two-input Boolean functions, a half adder and a 2-bit multiplier run in reverse (factorisation) are shown in forward and inverted modes; the paper only \emph{suggests} the full adder, and the logic is simulated (see below).
+\emph{Trust.} The single p-bit is measured. The logic operations were run as a \emph{simulation} that uses the fitted sigmoid and the measured variations, not on coupled hardware devices, as the paper states (the FPGA is the intended coupling hardware). The p-bit rate is limited to roughly a kilohertz by the pulse and rest times.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/E3/woo2022_fig2.png}
+\caption{A memristor p-bit. (a) Threshold switching of a Cu$_{0.1}$Te$_{0.9}$/HfO$_2$/Pt device: the threshold moves between about \SI{1.5}{} and \SI{2.5}{\volt} from sweep to sweep. (b) The average comparator output over 500 pulses is a sigmoid in the pulse amplitude, with the 50\,\% point at \SI{5.23}{\volt}; inset: the circuit, memristor plus comparator. (c) Output streams at \SI{5.10}{}, \SI{5.23}{} and \SI{5.32}{\volt}: a voltage change of about 4\,\% takes the bit from rarely to almost always ``1''. Our Fig.~\ref{E3:fig:own} sketches the same curve for R5C5.\credit{woo2022probabilistic}{Fig.~2}{CC BY 4.0}}
+\label{E3:fig:woo}
+\end{figure}
+
+\source{chowdhury2023full}{Chowdhury et al.\ 2023, IEEE J.\ Explor.\ Solid-State Comput.\ Devices Circuits (review)}
+\emph{Content.} A full-stack review of p-computing: devices, architectures and algorithms, with applications to optimisation, machine learning and quantum simulation (quantum Monte Carlo). It lists diffusive memristors, RRAM and perovskite nickelates among possible p-bits.
+\emph{Numbers.} Stochastic MTJ p-bits are estimated to need about \SI{2}{\femto\joule} per random bit, and their fluctuations can reach the nanosecond scale. FPGA p-computers already give about 10 times the sampling throughput of optimised TPU and GPU implementations. A projected 1~million p-bits at \SI{20}{\micro\watt} per p-bit and synapse gives about \SI{20}{\watt}. A key point for us: Johnson noise on a resistor or memristor is limited to $\sqrt{\kB T/C}$, i.e.\ millivolts, whereas a stochastic MTJ swings hundreds of millivolts without an amplifier.
+\emph{Trust.} This is a review by the main proponents. The energy figures are projections.
+
+\subsection{Noise in optimisation and learning}
+
+\source{cai2020power}{Cai et al.\ 2020, Nat.\ Electron.}
+\emph{What they did.} Max-cut problems were solved on a memristor Hopfield neural network: the coupling matrix sits in an analog crossbar, and the intrinsic analog noise of the array serves as the source of randomness instead of being suppressed (an extra row of memristors adds tunable random telegraph noise). The chip used a $60\times60$ sub-array of a $128\times64$ crossbar.
+\emph{Findings.} The authors project more than four orders of magnitude higher solution throughput per watt than digital, quantum-annealing or optical approaches (abstract; read in the arXiv version).
+\emph{Trust.} The hardware demonstration is real. The large advantage is a projection from experimentally grounded simulations.
+
+\source{fehervari2024noise}{Feh\'erv\'ari et al.\ 2024, APL Mach.\ Learn.\ (BME group)}
+\emph{Sample and method.} Simulated memristive Hopfield networks solving max-cut benchmarks ($60\times60$ to $300\times300$) were driven by realistic noise. The noise model was taken from measurements on Ag$_2$S, Ta$_2$O$_5$, Nb$_2$O$_5$ and SiO$_x$ memristors in a \SI{10}{\hertz}--\SI{250}{\kilo\hertz} band. (Read in the arXiv version.)
+\emph{Findings.} The relative noise $\Delta G/G$ is a fingerprint of the material and of the resistance state. In filamentary devices it scales as $G^{-3/2}$ for Ag$_2$S, Ta$_2$O$_5$ and Nb$_2$O$_5$, and as $G^{-1.13}$ for SiO$_x$, spanning orders of magnitude. With no noise the $60\times60$ problem converges in only $P_{\mathrm{conv}}=1.5\,\%$ of runs. At $(\Delta G/G)_{\mathrm{dynamic}}\approx13.8\,\%$ it converges in 40--50\,\%, a stochastic-resonance-like optimum. The result is the same for white, $1/f$ and Lorentzian noise. The optimum lies at the \emph{top} of the measured device noise range, so device noise alone may be too weak. The authors therefore propose noise annealing and external noise injection.
+\emph{Trust.} This is a simulation, but its noise inputs are measured. It is the examiners' own work, so expect questions on it.
+
+\source{dutta2021ising}{Dutta et al.\ 2021, Nat.\ Electron.}
+\emph{What they did.} Injection-locked, capacitively coupled \VO{} phase-transition nano-oscillators acting as Ising spins.
+\emph{Findings.} The intrinsic stochasticity $\eta$ of the oscillator phase plays the role of $\kB T$: $P(\theta)\propto e^{-E(\theta)/\eta}$. Raising the injection-locking strength acts like lowering the temperature in annealing. The simulations used the measured oscillator jitter of 0.5\,\% (Gaussian in period). They report $1.3\times10^{7}$ solutions per second per watt for 100-node dense max-cut, five times better than the memristor Hopfield network.
+\emph{Trust.} The network-level numbers come from experimentally calibrated simulations (in the open version read here), not from a 100-oscillator chip.
+
+\source{dalgaty2021situ}{Dalgaty et al.\ 2021, Nat.\ Electron.}
+\emph{Sample and method.} A fabricated array of 16{,}384 HfO$_2$-based filamentary resistive memory (OxRAM) devices, co-integrated with \SI{130}{\nano\metre} CMOS, with a computer in the loop.
+\emph{Findings.} The cycle-to-cycle conductance after a SET follows a normal distribution, and its median and spread are set by the programming current. Each SET is therefore used as a physical draw from a normal distribution, the proposal step of Metropolis--Hastings Markov chain Monte Carlo. A Bayesian model trained in situ reached a median 96.3\,\% accuracy (100 runs) on a breast-tissue malignancy task and also handled Cartpole reinforcement learning (simulation).
+\emph{Trust.} This is a convincing example of variability turned into a sampler. The device is non-volatile RRAM, not a volatile switch.
+
+\section{Synthesis}
+
+The sources agree on three points. First, threshold switches have an intrinsic cycle-to-cycle threshold spread. For \VO{} it has a structural origin (random M1 domain variants \cite{cheng2021inherent}, domain memory \cite{danna2026jamming}) and is larger than Johnson noise \cite{parihar2018stochastic}. Second, this spread turns a bias voltage into a firing probability with a sigmoid response, which is the p-bit of Eq.~\eqref{E3:eq:pbit} \cite{woo2022probabilistic,parihar2018stochastic}. Third, the uses are random number generation \cite{jiang2017novel,kim2021self,valle2022generation}, sampling \cite{dalgaty2021situ}, and annealing-like optimisation \cite{cai2020power,dutta2021ising,fehervari2024noise}. In optimisation there is an \emph{optimum} noise level, not ``the more the better'' \cite{fehervari2024noise,bhar2020stochastic}.
+
+\begin{table}[H]
+\centering\small
+\caption{Measured threshold variability and stochastic-switching applications. ``c2c'' = cycle-to-cycle on one device; ``d2d'' = device-to-device. Values marked $\approx$ are read from figures.}
+\label{E3:tab:compare}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.6cm}>{\raggedright}p{3.0cm}>{\raggedright}p{2.3cm}>{\raggedright}p{2.1cm}X}
+\toprule
+Source & Device & c2c spread & d2d spread & Use, figure of merit \\
+\midrule
+This lab (R5C5) & \VO{} nanogap, \SI{30}{\nano\metre} gap & s.d.\ \SI{91}{\milli\volt} on \SI{2.79}{\volt} (3.3\,\%, 4 loops) & 1 of 5 switched below \SI{4}{\volt} & -- \\
+Cheng 2021 \cite{cheng2021inherent} & \VO{}/TiO$_2$, \SI{150}{\nano\metre}, FIB & $\approx$\SIrange{0.340}{0.346}{\volt}, $<1\,\%$ (150 loops) & -- & structural origin \\
+Parihar 2018 \cite{parihar2018stochastic} & \VO{}, \SI{10}{\nano\metre} film & IQR $\approx\pm\SI{0.05}{\volt}$ on \SI{1.7}{\volt} ($>300$ cycles) & -- & stochastic neuron, sigmoid firing rate \\
+Yi 2018 \cite{yi2018biological} & \VO{} nano-crossbar & -- & CV 7--13\,\% & neurons, $>2.66\times10^{7}$ cycles \\
+Woo 2022 \cite{woo2022probabilistic} & CuTe/HfO$_2$ diffusive & \SIrange{1.5}{2.5}{\volt} (20 sweeps) & -- & p-bit, 50\,\% at \SI{5.23}{\volt} \\
+Jiang 2017 \cite{jiang2017novel} & Ag:SiO$_2$ diffusive & delay $\sim$\SI{100}{\micro\second} scale & -- & TRNG, 15/15 NIST \\
+Kim 2021 \cite{kim2021self} & NbO$_x$ Mott & oscillation jitter & tolerant & TRNG $\ge$40\,kbit/s \\
+Dutta 2021 \cite{dutta2021ising} & \VO{} oscillators & 0.5\,\% period jitter & -- & Ising, $1.3\times10^{7}$ sol./s/W \\
+Borders 2019 \cite{borders2019integer} & stochastic MTJ & -- & -- & factorised up to 945, 8 p-bits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Open debates.}
+(i) \emph{Is the noise thermal or structural?} Kim et al.\ attribute NbO$_x$ jitter to thermal fluctuations \cite{kim2021self}. For \VO{}, Parihar et al.\ find threshold noise dominant \cite{parihar2018stochastic}, and Cheng et al.\ point to domain variants \cite{cheng2021inherent}. Both can be true at different time scales.
+(ii) \emph{Is the randomness stable?} A p-bit needs a fixed sigmoid. D'Anna et al.\ report that the switching history makes \VO{} switching more deterministic over $\sim$1000 cycles \cite{danna2026jamming}, so the sigmoid may drift. The TRNG designs avoid this by using dimensionless quantities (counted delays, interval ratios) rather than a fixed reference \cite{jiang2017novel,kim2021self}.
+(iii) \emph{Which device wins?} The p-bit proponents argue for stochastic MTJs because of their large signal, CMOS (MRAM) maturity and femtojoule bits \cite{chowdhury2023full}. Threshold switches are simpler two-terminal elements. A \VO{} switch can be as fast as picoseconds (see the other chapters), but the published memristor p-bits run at kilohertz rates \cite{woo2022probabilistic}.
+
+\begin{caution}
+``Variability'' covers three different things. Cycle-to-cycle spread on one device is the useful randomness. Device-to-device spread (Yi's 7--13\,\%) and slow drift (our $-69$\,mV/loop) are not random in time. They change the \emph{centre} $\mu$ of the sigmoid and must be calibrated out, for instance by a feedback loop that holds the 50\,\% point. Do not quote Yi's 7--13\,\% as a cycle-to-cycle number.
+\end{caution}
+
+\begin{ourlab}
+\textbf{The numbers.} The four set voltages of R5C5 (bias across the device, last point before the jump) were 2.896, 2.797, 2.775 and \SI{2.673}{\volt}: mean $\mu=\SI{2.785}{\volt}$, $s=\SI{0.091}{\volt}$, i.e.\ 3.3\,\%.
+
+\textbf{Noise or ageing?} A straight-line fit against loop number gives a slope of \SI{-69}{\milli\volt} per loop, and the residuals scatter by only \SI{25}{\milli\volt} (0.9\,\%). The first loop was stepped by \SI{50}{\milli\volt}, which near the set point moves the device bias by about $\SI{50}{\milli\volt}\times\RHRS/(\RHRS+\RS)=50\times31/33.2\approx\SI{47}{\milli\volt}$. Reading ``the last point before the jump'' therefore adds a quantisation error of $\SI{47}{\milli\volt}/\sqrt{12}\approx\SI{14}{\milli\volt}$ in that loop. The other three loops (3-cycle file, \SIrange{0}{3.5}{\volt}) used \SI{20}{\milli\volt} steps, i.e.\ about \SI{19}{\milli\volt} of bias and $\approx\SI{5}{\milli\volt}$ of quantisation error. The rms over the four loops is $\sqrt{(14^2+3\times5^2)/4}\approx\SI{8}{\milli\volt}$. What is left for true cycle-to-cycle noise is $\sqrt{25^2-8^2}\approx\SI{24}{\milli\volt}$, under 1\,\% (0.9\,\%). The quantisation error is not random only: the first loop is read lower on average by about half a step more than the others, which makes the drift slightly smaller than the raw numbers show. That is the same order as Cheng's $<1\,\%$ \cite{cheng2021inherent}, and smaller than Parihar's \cite{parihar2018stochastic}. With four points, a trend and noise cannot be told apart (a rank test for a monotonic trend gives $p=0.08$), but the data lean towards drift. The group's Pt/Ti devices show an intrinsic cycle-to-cycle spread of about \SI{1}{\percent}, so most of our \SI{8}{\percent} fall is a change of the device or its temperature, not noise (Chapter~\ref{ch:S1}). A possible physical reason is the domain-memory effect of \cite{danna2026jamming} (a hypothesis from a preprint), or the first loop acting as a partial ``forming''.
+
+\textbf{How many cycles for a distribution?} The 95\,\% confidence interval of $\sigma$ from $n=4$ is $\chi^2$-based: \SIrange{52}{341}{\milli\volt}, a factor of 6.5 wide. The relative error of a sample standard deviation is about $1/\sqrt{2(n-1)}$. For $\pm20\,\%$ on $\sigma$ one needs $n\approx13$ cycles, and for $\pm10\,\%$ about $n\approx51$. Telling a Gaussian from the lighter-tailed distributions that fit \VO{} better takes hundreds of cycles; Parihar used $>300$ and Cheng 150 \cite{parihar2018stochastic,cheng2021inherent}. At the measured \SI{0.157}{\second} per point, a \SIrange{0}{4}{\volt} loop in \SI{50}{\milli\volt} steps (161 points) took \SI{25}{\second}, and a \SIrange{0}{3.5}{\volt} loop in \SI{20}{\milli\volt} steps (about 350 points, as in loops 2--4) takes about \SI{55}{\second}. So 50 loops would take about 20 or 46 minutes. That is feasible in a lab session, and the loops should be detrended.
+
+\textbf{The sigmoid.} If R5C5 were held for one sweep step (about \SI{150}{\milli\second}) at a bias $V$ near threshold, Eq.~\eqref{E3:eq:cdf} with $\mu=\SI{2.785}{\volt}$, $\sigma=\SI{91}{\milli\volt}$ gives $P=0.18$ at \SI{2.70}{\volt}, $0.52$ at \SI{2.79}{\volt} and $0.90$ at \SI{2.90}{\volt} (Fig.~\ref{E3:fig:own}). The 10--90\,\% width is $2.56\,\sigma\approx\SI{0.23}{\volt}$ (8\,\% of $\mu$), comparable to the width of Woo's p-bit, about \SI{0.2}{\volt} on \SI{5.2}{\volt} \cite{woo2022probabilistic}. With the detrended $\sigma\approx\SI{25}{\milli\volt}$ the width shrinks to about \SI{65}{\milli\volt}. This is a probability \emph{per attempt of one step duration}, not the probability of switching ``at'' $V$. A device held longer keeps trying and eventually switches, as the voltage-dependent delay-time distributions show \cite{jiang2017novel}. A real \VO{} p-bit would use short pulses with a fixed width and a reset between them, as in \cite{woo2022probabilistic,valle2022generation}.
+
+\textbf{How others would have measured it.} Hundreds of loops or pulses at fixed amplitude, counting the switching fraction at each amplitude (as in Woo, 500 pulses per point \cite{woo2022probabilistic}), or a free-running oscillator and its interspike-interval statistics \cite{parihar2018stochastic,kim2021self}. Task~5, the oscillator we did not measure, would have given thousands of switching events per second, each a new sample of $\Vset$.
+
+\textbf{One sentence for the talk.} ``Our set voltage scattered by 3\,\% over four loops. Most of that is probably a drift of about \SI{70}{\milli\volt} per loop (four values cannot prove it), and the random part is then below 1\,\%, similar to the cycle-to-cycle noise others find in \VO{}. In probabilistic computing that noise is not a defect: biased near threshold, the device becomes a random bit whose probability is set by the voltage.''
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/E3/E3_vset_sigmoid.png}
+\caption{Left: set voltage of R5C5 in the four DC loops. The fall of about \SI{69}{\milli\volt} per loop is larger than the scatter around it. Right: the switching probability per attempt that a Gaussian threshold would give if the device were held at bias $V$, Eq.~\eqref{E3:eq:cdf}, for the raw $\sigma=\SI{91}{\milli\volt}$, for the ends of its 95\,\% confidence interval (\SIrange{52}{341}{\milli\volt}), and for the detrended $\sigma\approx\SI{25}{\milli\volt}$; the dots are the empirical distribution of the four points. Script: \file{Research/analysis/E3_firing_probability.py}.\owncredit{data of Task 2 (lab report, appendix table), own statistics}}
+\label{E3:fig:own}
+\end{figure}
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Your set voltage varied by \SI{0.09}{\volt}. Is that noise or degradation?}{With four loops we cannot tell. The values fall almost on a straight line (\SI{-69}{\milli\volt} per loop), and the scatter around it is about \SI{25}{\milli\volt}, of which up to about \SI{14}{\milli\volt} comes from the sweep step (\SI{50}{\milli\volt} in loop 1, \SI{20}{\milli\volt} in loops 2--4). So it is probably mostly drift (rank test $p=0.08$, so not proven; the group's Pt/Ti devices scatter by only about \SI{1}{\percent}, Chapter~\ref{ch:S1}). For a real distribution I would need at least 13 loops ($\sigma$ to $\pm20\,\%$), better 50, and I would detrend them.}
+
+\QA{Where does the randomness of a \VO{} threshold come from?}{Thermal noise near the bifurcation point, plus threshold fluctuations from cycle to cycle. In \VO{} neurons the threshold part dominates \cite{parihar2018stochastic}. Structurally, every return to the monoclinic phase picks a new mix of four M1 variants with different conductivities, seen in operando TEM \cite{cheng2021inherent}. Where the metallic filament nucleates is also random, and its statistics depend on the switching history \cite{danna2026jamming}.}
+
+\QA{Why not just use the Johnson noise of a resistor as a random source?}{Its amplitude is $\sqrt{\kB T/C}$, only millivolts, so it needs amplifiers. A switching device turns a tiny fluctuation into a full ON/OFF event, which is a built-in amplifier \cite{chowdhury2023full}.}
+
+\QA{What is a p-bit, and how is it different from a qubit?}{A p-bit is a classical bit that flips randomly in time with a probability set by its input, $\langle m\rangle=\tanh(\beta I)$ \cite{camsari2017stochastic}. Coupled p-bits sample a Boltzmann distribution, which allows optimisation and inverted logic, e.g.\ factorising 945 with 8 p-bits \cite{borders2019integer}. A qubit has coherent superposition and entanglement. P-bits work at room temperature with no coherence, and they can emulate some quantum-annealing-type problems but not a gate-based quantum computer.}
+
+\QA{Is more noise always better for optimisation?}{No. Simulations of memristive Hopfield networks show an optimum near $\Delta G/G\approx13.8\,\%$: the convergence probability rises from 1.5\,\% without noise to 40--50\,\% at the optimum and then drops again \cite{fehervari2024noise}. Real devices often sit below the optimum, so noise annealing or external injection is used.}
+
+\QA{How would you build a random number generator from your device?}{Run it as a relaxation oscillator (Task~5: $\RS>\SI{4.3}{\kilo\ohm}$, a parallel capacitor) and digitise the jitter of the spike intervals, as was done with NbO$_x$ at $\ge$40\,kbit/s with all NIST tests passed \cite{kim2021self}. Alternatively, use the random relaxation after a pump pulse with a latch, as del Valle et al.\ did with \VO{} \cite{valle2022generation}.}

@@ -1,0 +1,60 @@
+{
+ "id": "C3",
+ "title": "Artificial neuronal devices from emerging materials (course reference 2: Liu et al. 2023)",
+ "summary": "Course reference [2] (Liu et al., Adv. Mater. 35, 2205047, 2023; full text open, CC BY-NC-ND) classifies volatile-switching neuronal devices by the neuron model they realise (oscillator, LIF, Hodgkin-Huxley), with stochasticity as a cross-cutting property and materials/mechanisms (IMT, VCM/ECM filaments, PCM, OTS, FeFET, MTJ) inside each class. Its benchmark tables give voltage, current, size and frequency but no energy per spike or endurance; VO2 oscillators sit at 0.7-2 V, 0.05-0.1 mA and 50-120 kHz. VO2 is the only material with hardware oscillators, LIF (thermal nanogap neuristor) and HH (23 behaviours) neurons, and with oscillator networks that solved graph colouring and MaxCut. A 2026 benchmark (Fang et al., Nano Research, CC BY) puts the best measured Mott LIF neuron at 0.34 pJ/spike and 450 kHz, against the 0.1 pJ/spike target of Yi et al. 2018, while single VO2 set events in nanogaps of the exercise's group need about 5 fJ (Schmid 2024). Our R5C5 device is a textbook IMT oscillator; with Rs = 10 kOhm, C = 1 nF, V0 = 4 V it should fire at about 50-70 kHz (settled: 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the V_set drift; a model prediction, not measured) at about 4 nJ per spike in the capacitor (3.85 nJ capacitor energy; ~6 nJ dissipated in the device, ~14-15 nJ drawn from the supply per period), the energy being set by the external capacitor.",
+ "key_numbers": [
+  {"quantity": "VO2 oscillator (1T1C, 0.2 um) highest frequency", "value": "~0.05 MHz at 0.7 V, 0.1 mA; ~0.12 MHz at 2 V, 0.05 mA", "source_key": "liu2023artificial", "where_in_source": "Table 2, p. 6"},
+  {"quantity": "fastest oscillators by class", "value": "NbO2 ~3.5 MHz; TaOx ~250 MHz; MTJ >10 GHz", "source_key": "liu2023artificial", "where_in_source": "Table 2, p. 6"},
+  {"quantity": "VO2 thermal LIF neuron", "value": "0.75 V, 20 mA, ~10 MHz", "source_key": "liu2023artificial", "where_in_source": "Table 3, p. 15"},
+  {"quantity": "biological spike energy", "value": "tens to hundreds of fJ; resting power pW", "source_key": "liu2023artificial", "where_in_source": "Section 4, p. 25"},
+  {"quantity": "hardware SNN size", "value": "single layer, fewer than ten neurons", "source_key": "liu2023artificial", "where_in_source": "Section 4, p. 26"},
+  {"quantity": "stochastic neurons improve SSM digit accuracy", "value": "up to 25 %", "source_key": "liu2023artificial", "where_in_source": "Section 2.1.2, p. 6"},
+  {"quantity": "biologically competitive energy target", "value": "< 0.1 pJ/spike (>1e13 spikes/J), area < 100 um^2; brain 5.6 fJ/spike", "source_key": "yi2018biological", "where_in_source": "Discussion, p. 9"},
+  {"quantity": "VO2 neuron device statistics", "value": "yield >98 %, Vth CV 7-13 %, endurance >26.6e6 cycles, 23 behaviours", "source_key": "yi2018biological", "where_in_source": "pp. 3-4, 9"},
+  {"quantity": "best measured Mott LIF neuron energy", "value": "0.34 pJ/spike at 450 kHz (Au/Ti/VO2/Al2O3)", "source_key": "fang2026recent", "where_in_source": "Table 1, p. 27"},
+  {"quantity": "Mott neuron envelope", "value": "Vth 0.4-1.3 V, endurance >1e7 (up to >1e12), tens-hundreds kHz, sub-pJ", "source_key": "fang2026recent", "where_in_source": "Section 5 summary, p. 26"},
+  {"quantity": "VO2 nanogap set energy and time", "value": "~5 fJ ignites set; 15 ps incubation with 20 ps pulses <1.7 V", "source_key": "schmid2024picosecond", "where_in_source": "abstract; p. 6"},
+  {"quantity": "VO2 nanogap neuristor warm-up time", "value": "10-100 ns; 50 nm gap", "source_key": "delvalle2020caloritronics", "where_in_source": "p. 3, Fig. 2-3"},
+  {"quantity": "our R5C5 oscillator estimate", "value": "f ~ 50-70 kHz (settled 55-60 kHz, consolidated 58 kHz; model, not measured); capacitor energy E ~ 0.5 C (Vset^2 - Vreset^2) = 3.9 nJ per spike (C = 1 nF; ~6 nJ dissipated in the device, ~14-15 nJ from the supply); ~8 fJ with C = 2 fF", "source_key": "own", "where_in_source": "C3 ourlab box"}
+ ],
+ "sources": [
+  {"key": "liu2023artificial", "doi": "10.1002/adma.202205047", "title": "Artificial Neuronal Devices Based on Emerging Materials: Neuronal Dynamics and Applications", "year": 2023, "open_pdf": true, "relevance": 5, "one_line": "Course reference [2]; classification by neuron model, oscillator and LIF benchmark tables, challenges."},
+  {"key": "kumar2022dynamical", "doi": "10.1038/s41578-022-00434-z", "title": "Dynamical memristors for higher-complexity neuromorphic computing", "year": 2022, "open_pdf": true, "relevance": 4, "one_line": "Complexity order = number of state variables; local activity/NDR; VO2 HH neuron as 4th-order system."},
+  {"key": "fang2026recent", "doi": "10.26599/NR.2026.94908456", "title": "Recent progress on artificial spiking neurons based on emerging electronic devices for neuromorphic perception and computation", "year": 2026, "open_pdf": true, "relevance": 5, "one_line": "2026 benchmark table with energy per spike, endurance, frequency, test conditions; one mis-cited VO2 row."},
+  {"key": "wang2025memristor", "doi": "10.3390/nano15141130", "title": "Memristor-Based Spiking Neuromorphic Systems Toward Brain-Inspired Perception and Computing", "year": 2025, "open_pdf": false, "relevance": 3, "one_line": "2025 review read as HTML; TS neuron table (VO2 ~6.9 nJ at ~100 kHz), questionable NbOx entry."},
+  {"key": "yi2018biological", "doi": "10.1038/s41467-018-07052-w", "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons", "year": 2018, "open_pdf": true, "relevance": 5, "one_line": "VO2 HH neuron, 23 behaviours, energy targets 0.1 pJ and 5.6 fJ, endurance >26.6M."},
+  {"key": "delvalle2020caloritronics", "doi": "10.1038/s41598-020-61176-y", "title": "A caloritronics-based Mott neuristor", "year": 2020, "open_pdf": true, "relevance": 5, "one_line": "VO2 50 nm nanogap thermal LIF neuron; 10-100 ns warm-up; delayed switching under 1 us pulses."},
+  {"key": "schmid2024picosecond", "doi": "10.1021/acsnano.4c03840", "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors", "year": 2024, "open_pdf": true, "relevance": 5, "one_line": "Same group/devices as the lab: ~5 fJ, 15 ps set, sub-ns reset."},
+  {"key": "duan2020spiking", "doi": "10.1038/s41467-020-17215-3", "title": "Spiking neurons with spatiotemporal dynamics and gain modulation for monolithically integrated memristive neural networks", "year": 2020, "open_pdf": true, "relevance": 3, "one_line": "NbOx LIF neurons + TaOx synapses in one 4x4 crossbar; XOR dendritic logic."},
+  {"key": "zhang2020artificial", "doi": "10.1038/s41467-019-13827-6", "title": "An artificial spiking afferent nerve based on Mott memristors for neurorobotics", "year": 2020, "open_pdf": true, "relevance": 3, "one_line": "NbOx Mott afferent nerve; rate coding of stimulus; sensory neuron example."},
+  {"key": "woo2022probabilistic", "doi": "10.1038/s41467-022-33455-x", "title": "Probabilistic computing using Cu0.1Te0.9/HfO2/Pt diffusive memristors", "year": 2022, "open_pdf": true, "relevance": 3, "one_line": "Diffusive threshold switch as p-bit; 16 Boolean functions forward/inverted."}
+ ],
+ "figures": [
+  {"file": "figures/C3/liu2023_fig1.png", "caption": "Liu et al. map: neuron models, architectures, sensory neurons, applications (CC BY-NC-ND, unmodified)", "slide_worthy": true},
+  {"file": "figures/C3/delvalle2020_fig2.png", "caption": "VO2 nanogap neuristor: delayed switching under 1 us pulse, Vth(T), firing and reset (CC BY)", "slide_worthy": true},
+  {"file": "figures/C3/C3_energy_vs_frequency.png", "caption": "Own plot: energy per spike vs frequency from the 2026 benchmark, with targets and our R5C5 estimate", "slide_worthy": true},
+  {"file": "figures/C3/fang2026_table1.png", "caption": "Fang 2026 benchmark table (CC BY)", "slide_worthy": false}
+ ],
+ "slide_ideas": [
+  "One slide 'Where our device sits': Liu's three neuron models with VO2 ticked in all three, our R5C5 as an IMT oscillator.",
+  "Energy ladder: brain 5.6 fJ, target 0.1 pJ, best VO2 LIF 0.34 pJ, VO2 set event 5 fJ, our 1 nF oscillator ~4 nJ capacitor energy (capacitor-limited).",
+  "Pearson-Anson oscillator with our numbers: load-line through the hysteresis window, f ~ 50-70 kHz estimate (settled 55-60 kHz, model, not measured).",
+  "Liu's challenges as a 'what next' slide: energy, <10-neuron SNNs, coupling scaling, inhibition."
+ ],
+ "exam_questions": [
+  {"q": "How does Liu et al. classify artificial neurons?", "a": "By neuron model: oscillator, LIF, HH; stochasticity across all; materials appear as mechanisms within each."},
+  {"q": "What sets the oscillator frequency?", "a": "RC charging of C through Rs between Vreset and Vset; rises with bias. Our estimate 50-70 kHz for 10 kOhm, 1 nF, 4 V; settled 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift), model, not measured."},
+  {"q": "Energy per spike vs biology?", "a": "Biology tens-hundreds fJ; target <0.1 pJ (Yi); best Mott LIF 0.34 pJ (Fang 2026); VO2 set ~5 fJ (Schmid); our 1 nF circuit ~4 nJ capacitor energy (~14-15 nJ from the supply)."},
+  {"q": "Why is a volatile device suited for a neuron?", "a": "Threshold = firing threshold, hysteresis = spike, spontaneous relaxation = leak/reset."},
+  {"q": "Main obstacles named by Liu?", "a": "Device energy/noise, single-layer <10-neuron SNNs, spike-shape mismatch, quadratic oscillator coupling, missing inhibition."}
+ ],
+ "contradictions_or_doubts": [
+  "Liu et al. tables contain no energy per spike, endurance or switching time; the brief expected them. Numbers come from Fang 2026, Yi 2018, Schmid 2024.",
+  "Fang 2026 Table 1 lists Pt/Ti/VO2/Pt/Ti (HH) with '5.6 fJ (sim)': in Yi 2018 5.6 fJ is the brain estimate VO2 is projected to beat below ~3 um^2, and the printed reference points to a NbOx paper.",
+  "Fang 2026 energy column mixes energies and powers (e.g. 1.8 uW).",
+  "Wang 2025 (Nanomaterials) lists an NbOx neuron at ~1e-3 J per spike, likely a unit error.",
+  "Liu calls the IMT field-driven; Schmid 2024 find a fixed ~5 fJ energy threshold pointing to local heating.",
+  "Zhu et al. 2020 (Appl. Phys. Rev.) and Wang et al. 2020 (Nat. Rev. Mater.) were closed access and were not used; Zhang et al. 2020 Nat. Electron. 'Neuro-inspired computing chips' and Schofield 2023 were not located/verified.",
+  "Our oscillator estimate gives 50-70 kHz, somewhat below the report's 'about 100 kHz' (which neglects the HRS current); settled 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift), model, not measured; strongly sensitive to Vset drift."
+ ]
+}

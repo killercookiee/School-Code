@@ -1,0 +1,358 @@
+{
+ "id": "G1",
+ "title": "How these devices are measured: our set-up against the state of the art",
+ "summary": "Our DC circuit (DAQ + series resistor, V_bias = V_drive - I*RS) is the same topology the device makers use; they use RS = 0.3-1 kOhm, a current amplifier and 1 Hz / 0.2 s triangles and see V_set ~ 0.55 V on the same nanogap family. A voltage sweep with a series resistor jumps across the S-shaped NDR that a current-controlled sweep traces, and in NbO2 the drive mode even changes uniform versus filamentary conduction. Our 50-ohm transmission method is exactly the state-of-the-art method, but with ~1000x less bandwidth (10 ns per point, scope rise <= 3.5 ns versus 256 GSa/s, 113 GHz, 20 ps pulses, 15 ps set) and with poor resolution in the HRS (ratio 2e-3 at 51 kOhm, ~12 % error; Csontos et al. resolve only R <~ 20 kOhm). Our T_IMT barely depends on its definition (1 kOhm crossing vs max |dlogR/dT| agree within 1 K) and its loop midpoint (59.4 C) is only ~3 K below the published device of the same family (62.6 C) and 5.6-8.5 K below the 65-68 C of crystals (not a single '9 K below 68 C'); a lagging sensor narrows the loop (~0.17 K per s of lag) and hardly moves its centre. Beyond electrical probes the filament is seen by thermoreflectance/black-body maps, time-resolved optical reflectivity, 25 nm X-ray nanodiffraction and operando TEM. Repair (25 Nov): the voltage on R5C5 during its pulse is 9.0 +- 0.1 V (entered 4.5 V with the generator's Load = 50 ohm, confirmed by the 50-ohm reference in 26 shots; CH1 with the raw pre-pulse ratio gives 9.0 +- 0.5 V, a consistency check only, and by itself caps the voltage at 10.2 V); the data alone bound it to 5.1-10.1 V, and the HiZ reading (4.5 V) is excluded. Task 1's 5.17 kOhm is the part, not the method: the multimeter agrees to 0.6 %, the contacts add at most 1.7 ohm, and the marking 4701 means 4.70 kOhm in the 1 % class.",
+ "key_numbers": [
+  {
+   "quantity": "Set time / pulse width, VO2 nanogap",
+   "value": "15 ps incubation with 20 ps FWHM, <1.7 V pulses; few fJ",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "abstract; Fig. 3"
+  },
+  {
+   "quantity": "Fast set-up bandwidth",
+   "value": "Keysight UXR1104A 256 GSa/s, 113 GHz; 67 GHz Picoprobe GSG probes; ~60 GHz effective detection; C_MEM ~ 2 fF",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Methods p.9; p.4"
+  },
+  {
+   "quantity": "DC circuit of the device makers",
+   "value": "RS = 0.3-1 kOhm (380 Ohm in Fig.1), Femto DHPCA-100, f_drive 1 Hz; V_set ~550 mV, V_reset ~250 mV, R_HRS ~30 kOhm",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 1, Methods"
+  },
+  {
+   "quantity": "Transmission method resolution",
+   "value": "resolves R_MEM <~ 20 kOhm, limited by DSO noise floor",
+   "source_key": "csontos2023picosecond",
+   "where_in_source": "Sec. 2.2"
+  },
+  {
+   "quantity": "Published T_c of same device family",
+   "value": "66.22 C heating, 7.2 K hysteresis, ratio >600, E_gap 565 meV",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 1e and text"
+  },
+  {
+   "quantity": "Our T_IMT by two definitions",
+   "value": "1 kOhm crossing 60.7/58.1 C; max slope 61.7/58.3 C; midpoint 59.4 C; ramp 5.3 / 4.8 K/min; run stopped at 63.6 C",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/G1/G1_rt_definitions.py"
+  },
+  {
+   "quantity": "OWON XDS3102A",
+   "value": "100 MHz, rise <= 3.5 ns, 12 bit, 500 MS/s dual channel, input 1 MOhm || 15 pF (no 50 Ohm option for this model)",
+   "source_key": "owon2023xds3000",
+   "where_in_source": "spec tables"
+  },
+  {
+   "quantity": "Siglent SDG1062X",
+   "value": "60 MHz, 150 MSa/s, 14 bit, pulse edges >= 16.8 ns, min pulse 32.6 ns, +-5 V into 50 Ohm",
+   "source_key": "siglent2017sdg1000x",
+   "where_in_source": "pulse characteristics table"
+  },
+  {
+   "quantity": "Thermal imaging resolution",
+   "value": "~1 K, ~2 um (black-body microscope)",
+   "source_key": "kumar2013local",
+   "where_in_source": "p.4"
+  },
+  {
+   "quantity": "X-ray nanodiffraction beam",
+   "value": "9 keV, 25x25 nm2; persistent state relaxes over 5-20 h",
+   "source_key": "shabalin2020nanoscale",
+   "where_in_source": "Results"
+  },
+  {
+   "quantity": "Cycles for statistics",
+   "value": ">=150 I-V cycles; R_init 5020 +- 30 Ohm",
+   "source_key": "cheng2021inherent",
+   "where_in_source": "Fig. 1 and text"
+  },
+  {
+   "quantity": "voltage on R5C5 during the 4.5 V-entered, 333 ns pulse (best estimate)",
+   "value": "9.05 +- 0.09 V (quoted 9.0 +- 0.1 V)",
+   "source_key": "own",
+   "where_in_source": "analysis/G1/G1_pulse_voltage.py; 2 x 4.5 x 1.0027 x 1.005 - 0.016 V; Section G1:sec:vdev"
+  },
+  {
+   "quantity": "same voltage from CH1 and the raw pre-pulse ratio (consistency check, biases partly cancel)",
+   "value": "9.0 +- 0.5 V raw (V_in = 0.4011 x 8.474/0.754 = 4.51 V); with the overshoot (+19 % on the pre-pulse) and the tail (+5 %) removed: 0.4011 x 8.08/0.634 = 5.11 V, i.e. 10.2 V = the CH1 upper bound",
+   "source_key": "own",
+   "where_in_source": "G1_pulse_voltage.py, estimate C'"
+  },
+  {
+   "quantity": "hard band for the R5C5 pulse voltage",
+   "value": "5.1 V (CH2 clip 2.565 V) to 10.1 V (2 x 5.07 V generator maximum into 50 ohm); CH1 with R <= R_low gives <= 10.45 V",
+   "source_key": "own",
+   "where_in_source": "Table G1:tab:vdev"
+  },
+  {
+   "quantity": "current through R5C5 during the pulse",
+   "value": "0.164 mA (CH1 8.08 mV resistive, 8.47 mV raw, last 200 ns)",
+   "source_key": "own",
+   "where_in_source": "G1_pulse_voltage.py; G2b results_01 r5c5_slope_parasitic"
+  },
+  {
+   "quantity": "reference CH2 / entered pre-pulse level (load-setting test)",
+   "value": "1.003-1.017 in 26 shots (HiZ would give 0.5); same-pad CH1/CH2 = 0.992",
+   "source_key": "own",
+   "where_in_source": "G1_pulse_voltage.py step 1"
+  },
+  {
+   "quantity": "generator Load setting",
+   "value": "does not change the 50 ohm output impedance; only rescales the displayed amplitude; +-5 V into 50 ohm, +-10 V into HiZ",
+   "source_key": "siglent2025sdg1000xmanual",
+   "where_in_source": "printed pp. 13, 17, 98"
+  },
+  {
+   "quantity": "SMD reference resistor",
+   "value": "marked 4701 = 4.70 kOhm, 1 % class; measured 5.17 +- 0.01 kOhm DC, 5.20 +- 0.05 multimeter (0.6 % apart), 5.04 +- 0.07 pulsed",
+   "source_key": "yageo2022rcp",
+   "where_in_source": "Marking section (4 digits for 1 %/0.5 %); photo in Lab Report (photo_smd.jpg)"
+  },
+  {
+   "quantity": "series resistance of the probe path (contacts + needles)",
+   "value": "<= 1.7 +- 0.3 ohm = 100 x (1/0.983 - 1)",
+   "source_key": "own",
+   "where_in_source": "pulsed same-pad throughput eta = 0.983(3) (G2b)"
+  }
+ ],
+ "sources": [
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Benchmark: 20 ps pulses, transmission method, CPW, 15 ps set, fJ; same DC circuit topology as ours"
+  },
+  {
+   "key": "csontos2023picosecond",
+   "doi": "10.1002/aelm.202201104",
+   "title": "Picosecond Time-Scale Resistive Switching Monitored in Real-Time",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Transmission formula, de-embedding, R <~ 20 kOhm resolution limit (Ta2O5)"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Same device family: R(T) Tc 66.22 C, 7.2 K hysteresis; 0.2 s sweeps, RS 380 Ohm"
+  },
+  {
+   "key": "kumar2017physical",
+   "doi": "10.1038/s41467-017-00773-4",
+   "title": "Physical origins of current and temperature controlled negative differential resistances in NbO2",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Current vs voltage source: S-NDR, uniform vs filament; thermoreflectance"
+  },
+  {
+   "key": "kumar2013local",
+   "doi": "10.1002/adma.201302046",
+   "title": "Local Temperature Redistribution and Structural Transition During Joule-Heating-Driven Conductance Switching in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Black-body thermal maps 1 K / 2 um, STXM: filament at T_IMT"
+  },
+  {
+   "key": "shabalin2020nanoscale",
+   "doi": "10.1002/smll.202005439",
+   "title": "Nanoscale Imaging and Control of Volatile and Non-Volatile Resistive Switching in VO2",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "25 nm X-ray nanodiffraction in operando; persistent state after 2 mA for 2 h"
+  },
+  {
+   "key": "cheng2021inherent",
+   "doi": "10.1073/pnas.2105895118",
+   "title": "Inherent stochasticity during insulator-metal transition in VO2",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Operando TEM; >=150 cycles; stochasticity from M1 domain variants"
+  },
+  {
+   "key": "driscoll2011current",
+   "doi": "arXiv:1109.1834",
+   "title": "Current oscillations in Vanadium Dioxide: evidence for electrically triggered percolation avalanches",
+   "year": 2011,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Parasitic instrument/cable capacitance is enough to make VO2 oscillate"
+  },
+  {
+   "key": "torrezan2011sub",
+   "doi": "10.1088/0957-4484/22/48/485203",
+   "title": "Sub-nanosecond switching of a tantalum oxide memristor",
+   "year": 2011,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "20 GHz set-up, 105/120 ps set/reset (abstract only)"
+  },
+  {
+   "key": "brockman2014subnanosecond",
+   "doi": "10.1038/nnano.2014.71",
+   "title": "Subnanosecond incubation times for electric-field-induced metallization of a correlated electron oxide",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "V2O3 (not VO2): 150 ps to ns incubation, thermal (abstract only)"
+  },
+  {
+   "key": "delvalle2021spatiotemporal",
+   "doi": "10.1126/science.abd9088",
+   "title": "Spatiotemporal characterization of the field-induced insulator-to-metal transition",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Optical reflectivity: nucleation at hot spots, growth over decades in time (abstract only)"
+  },
+  {
+   "key": "zimmers2013role",
+   "doi": "10.1103/PhysRevLett.110.056601",
+   "title": "Role of thermal heating on the voltage induced insulator-metal transition in VO2",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Fluorescent micro-thermometers: DC switching is Joule heating (abstract only)"
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Noise rises 10x near set and reset; comparable to cycle-to-cycle V_th spread (abstract only)"
+  },
+  {
+   "key": "siglent2017sdg1000x",
+   "doi": "",
+   "title": "SDG1000X data sheet",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Our AWG specs"
+  },
+  {
+   "key": "owon2023xds3000",
+   "doi": "",
+   "title": "XDS3000 dual-channel specifications",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Our scope specs; XDS3102A has no internal 50 Ohm input"
+  },
+  {
+   "key": "siglent2025sdg1000xmanual",
+   "doi": "",
+   "title": "SDG1000X Series Function/Arbitrary Waveform Generator User Manual EN01J",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Load setting rescales the displayed amplitude only; output impedance always 50 ohm"
+  },
+  {
+   "key": "yageo2022rcp",
+   "doi": "",
+   "title": "Lead Free Chip Resistors RC_P series data sheet V.4",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "4-digit marking = 1 %/0.5 % class; TCR 100-200 ppm/K"
+  },
+  {
+   "key": "koa2023esd",
+   "doi": "",
+   "title": "ESD capability of resistors (technical note)",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "ESD shifts thick-film chip resistors permanently, up or down depending on value"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/G1/schmid2024_fig2.png",
+   "caption": "Schmid 2024 Fig. 2: 20 ps set pulse seen in transmission; set-up and equivalent circuit (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G1/kumar2017_fig1c.png",
+   "caption": "Kumar 2017 Fig. 1c: current-swept V(I) with S-shaped NDR (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G1/G1_transmission.png",
+   "caption": "Own: transmitted fraction and relative R error vs R, our device values marked",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/G1/G1_rt_definitions.png",
+   "caption": "Own: our R(T) with 1 kOhm crossing and max dlogR/dT definitions",
+   "slide_worthy": true
+  },
+  {
+   "file": "G1_pulse_voltage.png",
+   "caption": "R5C5 pulse shot: clipped reference with the reconstructed plateau, and the transmitted CH1",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Side-by-side table: our chain (10 ns/pt, 100 MHz) vs Schmid 2024 (3.9 ps/pt, 113 GHz) - same method, 1000x bandwidth",
+  "Load line on our R5C5 loop: V_drive 2.99 V at set, jump to 1.27 mA (LRS at 0.231 V); reset at V_drive 1.74 V",
+  "Transmission sensitivity plot: why the HRS is hard to read (2e-3 at 51 kOhm)",
+  "R(T) midpoint argument: a lagging sensor narrows the loop (~0.17 K per s of lag) and hardly moves the midpoint; 59.4 C vs 62.6 C for the published device, 5.6-8.5 K below the 65-68 C of crystals"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why the series resistor?",
+   "a": "Load line I=(V_drive-V_bias)/RS; limits LRS current (max 1.84 mA), sets stability; >4.3 kOhm with C gives oscillations."
+  },
+  {
+   "q": "What would a current sweep show?",
+   "a": "The S-shaped NDR the voltage sweep jumps over; in NbO2 uniform vs filament conduction (Kumar 2017)."
+  },
+  {
+   "q": "How is R obtained from the scope and when does it fail?",
+   "a": "R=2Z0(V_in/V_trans-1); fails with capacitive current, non-lumped probes, and in the HRS (~10 % error at 51 kOhm)."
+  },
+  {
+   "q": "Fastest event you could see?",
+   "a": "~10 ns (sampling), scope rise <=3.5 ns, AWG 33 ns/sample; the 'set within 10 ns' is an upper bound."
+  },
+  {
+   "q": "Is the 60 C T_IMT the thermometer?",
+   "a": "Lag narrows the measured loop (~0.17 K per s of lag) and hardly moves the midpoint; midpoint 59.4 C vs 62.6 C published - ~3 K difference, 5.6-8.5 K below the 65-68 C of crystals; absolute scale about +-2 K (thermometer chain), plus possible static offset."
+  },
+  {
+   "q": "CH2 was clipped. How do you know the device got 9 V and not 4.5 V?",
+   "a": "Load setting = 50 ohm in every file; the 50-ohm reference reads the entered level (1.003-1.017, 26 shots); the clip proves V_in >= 2.56 V; CH1 is consistent and caps it at 10.2 V; best 9.0 +- 0.1 V, hard band 5.1-10.1 V."
+  },
+  {
+   "q": "Why is your 4.7 kOhm reference 5.17 kOhm?",
+   "a": "The method agrees with a multimeter to 0.6 % and the contacts add < 2 ohm; the part is marked 4701 (4.70 kOhm, 1 %), so the part itself is ~10 % off (damage such as ESD possible); measured value used everywhere."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "The manual's Fig. I.3.1b gives Pt (60 nm) / Ti (5 nm) electrodes on 50 nm VO2 on SiO2 for our devices (what lies below the SiO2 is not shown); Schmid 2024 devices are Au/Ti on VO2/V2O5 on sapphire, Posa 2023 Ti/Au on Si/SiO2.",
+  "The OWON XDS3102A spec lists only 1 MOhm || 15 pF inputs; the '50 Ohm terminated' inputs must be external feed-throughs (or a different model).",
+  "Seed 'Brockman 2014' is about V2O3, not VO2.",
+  "Seeds 'Choi et al. 2016 (85 ps HfO2)' and 'Menzel switching-kinetics reviews' were not located/opened and are not used.",
+  "Posa's E_gap convention (factor 2 in the exponent) not checked; our 0.58 eV comparison is flagged unverified.",
+  "RG-58 capacitance (~100 pF/m) and cable signal speed taken from data-sheet search summaries, not opened; marked unverified.",
+  "The lab manual never defines the entered AWG amplitude in words; the 50-ohm meaning rests on the awg_load_ohm=50 file header, the manual's Fig. III.4.1c ratio and the measured reference levels.",
+  "Cause of the 10 % offset of the SMD resistor not identified (marking excludes an E24 5.1 kOhm mix-up; damage plausible, untested)."
+ ]
+}

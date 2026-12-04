@@ -1,0 +1,18 @@
+[
+ {
+  "file": "yi_passive_vs_locally_active.png",
+  "source_key": "yi2025nonlinear",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0 (Frontiers in Materials version); arXiv preprint copy",
+  "url": "https://arxiv.org/abs/2403.01036",
+  "caption": "Quasi-DC I-V of a bipolar non-volatile TaOy/Ta2O5 memristor versus a VO2 locally-active (volatile) memristor"
+ },
+ {
+  "file": "kumar_nbo2_ndr.png",
+  "source_key": "kumar2017physical",
+  "figure": "Fig. 1c",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-017-00773-4",
+  "caption": "Current-swept V-I curve of an NbO2 memristor: current-controlled NDR-1 and Mott NDR-2"
+ }
+]

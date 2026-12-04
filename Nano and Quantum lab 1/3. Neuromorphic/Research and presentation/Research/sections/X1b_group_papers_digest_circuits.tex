@@ -1,0 +1,568 @@
+\chapter{The examiners' own \VO{} papers, figure by figure (II): oscillators, neural circuits and networks}\label{ch:X1b}
+
+\begin{takeaways}
+\begin{itemize}
+\item The group's conventional \VO{} oscillator (series resistor \RS, parallel capacitor $C$) oscillates only for
+  $\RS>\SI{4.5}{\kilo\ohm}$ with their epitaxial \VO{}/\ce{Al2O3} nanogap \cite[p.~3]{pollner2026vo}; for our R5C5 the
+  same load-line condition gives $\RS>\SI{4.3}{\kilo\ohm}$. Their example runs at \SI{406}{\kilo\hertz}, with the
+  device voltage swinging between about \SI{0.5}{\volt} and \SI{2.2}{\volt} and current spikes of about
+  \SI{4}{\milli\ampere} (Fig.~1c; component values of this trace are not given).
+\item Record: \SI{167}{\mega\hertz} with only passive elements, more than ten times the previous \VO{} record of
+  \SIrange{9}{11}{\mega\hertz} \cite[Fig.~1d, p.~2]{pollner2026vo}. The trick is to remove $C$ and the cables from the
+  oscillating node: the series resistor sits a few mm from the device on a \SI{50}{\ohm} line
+  ($d=\SI{6.5}{\milli\metre}$ for the record, SI~S3 \cite{pollner2025vo2}; \RS{} of that trace not stated), and the
+  delay of the voltage build-up by many reflections replaces the $RC$ time. For the simulation parameters
+  ($\RS=\SI{22}{\kilo\ohm}$) the build-up takes \SI{2.2}{\nano\second}, 68 round trips (Eq.~3, p.~5).
+\item The top frequency is set by the device's own reset (relaxation) time, not by the circuit: in oscillator
+  conditions the 10--90\,\% rise is \SI{1.2}{\nano\second} and the fall \SI{3.4}{\nano\second} at
+  \SI{103}{\mega\hertz} (Fig.~6, p.~9), and pulsed reset times grow from \SI{4.4}{\nano\second} to $\gg\SI{100}{\nano\second}$
+  as the voltage left on the device rises from \SI{0.31}{\volt} to \SI{0.64}{\volt} (Fig.~5e--g, p.~8). Without
+  enough delay (on-chip resistor, $d\approx\SI{1.5}{\milli\metre}$) the circuit does \emph{not} oscillate; $C=\SI{1}{\pico\farad}$
+  restores \SI{47.7}{\mega\hertz} (Fig.~4e, p.~6).
+\item Statistics: of $>50$ devices, about 35\,\% have $\Vset<\SI{2.5}{\volt}$ and of these about 50\,\% (20\,\%) exceed
+  \SI{50}{\mega\hertz} (\SI{100}{\mega\hertz}); devices survive $>2\times10^{13}$ cycles with a 13\,\% frequency
+  change over that life and $<3\,\%$ over $10^{7}$ cycles \cite[p.~9]{pollner2026vo}.
+\item Török et al.\ drive the same kind of oscillator ($R=\SI{15}{\kilo\ohm}$, $C=\SI{611}{\nano\farad}$) from a
+  piezo-MEMS cantilever: \SIrange{26}{60}{\nano\metre} vibration amplitude maps linearly onto
+  \SIrange{100}{800}{\hertz} spike rate; at \SI{3}{\volt} input the rate is \SI{467}{\hertz} at room temperature and
+  \SI{481}{\hertz} at \SI{37}{\celsius} \cite[Figs.~7--8, p.~5]{torok2026memristor}.
+\item Molnár et al.\ use a \VO{} oscillator ($R_{\mathrm L}=\SI{50}{\kilo\ohm}$, $C=\SI{4.4}{\nano\farad}$) as the
+  firing stage behind a \ce{Ta2O5} detector: the complete self-resetting neuron detects a noisy neural spike with
+  98\,\% accuracy over 100 input streams \cite[Fig.~5, pp.~7--8]{molnar2026neural}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+\textit{Which files were read.} This chapter digests four recent circuit papers of the group (BME Department of
+Physics, HUN-REN Centre for Energy Research, ETH Zurich): Pollner et al.\ \cite{pollner2026vo}, Molnár et al.\
+\cite{molnar2026neural}, Török et al.\ \cite{torok2026memristor} and the preprint Molnár et al.\ \cite{molnar2026high}.
+For Pollner et al.\ all page and figure numbers refer to the \emph{published} open-access version (Adv.\ Electron.\
+Mater.\ 12, e00433, CC BY; repository copy \url{https://real.mtak.hu/231189/}), which adds device statistics,
+endurance and temperature data to the arXiv preprint \cite{pollner2025vo2}; the Supporting-Information sections S2--S5
+are quoted from the preprint, the only copy of the SI that we opened. A search of OpenAlex, arXiv and the web
+(25~November 2026) found no further 2024--2026 \VO{} \emph{circuit} paper of these authors; their 2026 noise paper
+\cite{schmid2026voltage} is a device study and is only used in the outlook.
+
+
+All four papers build on one circuit, the one our Task~5 was meant to test. A \VO{} threshold switch with set
+voltage \Vset{} and reset voltage $\Vreset<\Vset$ is placed in series with \RS{} and in parallel with $C$, and a
+constant voltage $V_0$ is applied. If the load line $I=(V_0-V)/\RS$ crosses neither the HRS branch nor the LRS branch
+of the device's $I(V)$, there is no stable point and the circuit relaxes back and forth: $C$ charges through \RS{}
+while the device is insulating, the device sets at \Vset, $C$ discharges through the metallic device, and it resets at
+\Vreset. With a device that has a current $I_{\mathrm{set}}$ just before the set and $I_{\mathrm{reset}}$ just before
+the reset, the two crossings are avoided when
+\begin{equation}
+  \RS>\frac{\Vset-\Vreset}{I_{\mathrm{reset}}-I_{\mathrm{set}}},\qquad
+  \Vset+\RS I_{\mathrm{set}}<V_0<\Vreset+\RS I_{\mathrm{reset}} .
+  \label{X1b:eq:cond}
+\end{equation}
+In a two-state model (HRS resistance $R_{\mathrm H}$, LRS resistance $R_{\mathrm L}$), each half period is an $RC$
+relaxation toward the Thevenin voltage of the divider:
+\begin{equation}
+\begin{aligned}
+  t_{\mathrm{ch}}&=C\,(\RS\|R_{\mathrm H})\,\ln\frac{V_{\infty}-\Vreset}{V_{\infty}-\Vset}, &
+  V_\infty&=V_0\frac{R_{\mathrm H}}{\RS+R_{\mathrm H}},\\
+  t_{\mathrm{dis}}&=C\,(\RS\|R_{\mathrm L})\,\ln\frac{\Vset-V'_\infty}{\Vreset-V'_\infty}, &
+  V'_\infty&=V_0\frac{R_{\mathrm L}}{\RS+R_{\mathrm L}},
+\end{aligned}
+  \label{X1b:eq:rc}
+\end{equation}
+and $f=1/(t_{\mathrm{ch}}+t_{\mathrm{dis}})$. The ``simple'' formula ignores the leak ($R_{\mathrm H}\to\infty$, so
+$V_\infty=V_0$, $t_{\mathrm{ch}}=\RS C\ln[(V_0-\Vreset)/(V_0-\Vset)]$). The leak matters when $V_\infty$ is only a
+little above \Vset: the capacitor then approaches the set point asymptotically, and the period becomes long and
+sensitive to small changes of \Vset. The energy taken from the capacitor in each period is at least
+$C(\Vset^2-\Vreset^2)/2$.
+
+Pollner et al.\ ask what happens when $C\to 0$. Equation~\eqref{X1b:eq:rc} then promises GHz, but the cable and
+device delays, and the device's own switching time, take over. For a resistor at distance $d$ along a line of
+impedance $Z_0=\SI{50}{\ohm}$, the transmission coefficients at the series resistor and at the memristor are
+\begin{equation}
+  T_{\mathrm S}=1-R_{\mathrm S}^{\mathrm{refl}}=\frac{2Z_0}{\RS+2Z_0},\qquad
+  T_{\mathrm M}=1-R_{\mathrm M}^{\mathrm{refl}}=\frac{2Z_0}{R_{\mathrm M}+2Z_0},
+  \label{X1b:eq:T}
+\end{equation}
+(their Eqs.~1--2, p.~5). The same relation, read backwards, is the formula of our Task~4 pulsed method,
+$R(t)=2Z_0[V_{\mathrm{in}}/V_{\mathrm{trans}}(t)-1]$ (their Eq.~4, p.~7). Our lab set-up, in other words, is the
+group's oscillator-diagnostics method.
+
+\section{Findings by source}
+
+\subsection{Pollner et al.\ 2026: \VO{} oscillators up to \SI{167}{\mega\hertz}}
+
+\source{pollner2026vo}{Pollner, Török, Pósa, Csontos, Schmid, Balogh, Bükkfejes, Kim, Piqué, Leuthold, Volk, Halbritter 2026, Adv.\ Electron.\ Mater.}
+\textbf{Summary.} \emph{Question:} how fast can a passive \VO{} relaxation oscillator (device, \RS, $C$) run, and what
+limits it? \emph{Sample:} \SI{50}{\nano\metre} epitaxial \VO{} grown by pulsed laser deposition on \ce{Al2O3} (not doped
+Si, to avoid stray capacitance), Ti(\SI{5}{\nano\metre})/Au(\SI{60}{\nano\metre}) electrodes, a flat electrode facing a
+V-shaped one across a gap of about \SI{30}{\nano\metre} (Fig.~1e,f, p.~2; Experimental Section). \emph{Circuit:} the
+conventional \RS--$C$ oscillator (Fig.~1a) and an ``in-line'' transmission-line oscillator with no capacitor, read by a
+matched \SI{50}{\ohm} oscilloscope (Fig.~2c). \emph{Method:} LTspice with a hysteretic-switch device and lossless
+transmission lines; a Simulink model with finite set and reset times (SI~S3--S5 \cite{pollner2025vo2}); oscillator
+measurements on printed circuit boards (\SI{1}{\giga\hertz}, \SI{10}{\giga\sample\per\second} oscilloscope; a
+\SI{100}{\giga\hertz} set-up for Fig.~6); pulsed switching-time measurements. \emph{Answer:} \SI{167}{\mega\hertz};
+\SIrange{75}{100}{\mega\hertz} is routine; above that, the device's own reset time is the limit.
+
+\textbf{Circuit values and measured waveforms.}
+\begin{itemize}
+\item DC $I(V)$: $\RS=\SI{380}{\ohm}$ (Fig.~1g). Our reading of the figure: the set occurs near
+  \SI{2.7}{\volt}, and in the LRS the device holds about \SIrange{0.6}{0.7}{\volt} at currents up to
+  \SI{6}{\milli\ampere}. Self-oscillation needs $\RS>\SI{4500}{\ohm}$ (p.~3). No electroforming is needed (p.~3).
+\item Conventional oscillator (Fig.~1c): $f=\SI{406}{\kilo\hertz}$. Read from the figure: period about
+  \SI{2.45}{\micro\second}, device voltage a sawtooth between about \SI{0.5}{\volt} and \SI{2.2}{\volt}, current spikes
+  to about \SI{4}{\milli\ampere}. \RS, $C$ and $V_0$ of this trace are not stated.
+\item Simulation parameters (Fig.~2a caption, p.~3): $\RS=\SI{22}{\kilo\ohm}$, $R_{\mathrm{M,HRS}}=\SI{28}{\kilo\ohm}$,
+  $R_{\mathrm{M,LRS}}=\SI{180}{\ohm}$, $V_0=\SI{5}{\volt}$, $\Vset=\SI{2.4}{\volt}$, $\Vreset=\SI{0.45}{\volt}$; scope cable
+  \SI{0.25}{\metre}, $v=\SI{2e8}{\metre\per\second}$.
+\item In-line oscillators: SMD $\RS=\SI{22}{\kilo\ohm}$ at $d=6.5$, 38.5 and \SI{101}{\milli\metre} (p.~5); a $V_0$ step
+  from the \SI{50}{\ohm} generator gives $2V_0$ on the line because the large \RS{} reflects it (p.~4).
+  Fig.~4a: at $d=\SI{6.5}{\milli\metre}$, $f$ rises from about \SI{37}{\mega\hertz} at $V_0=\SI{2.5}{\volt}$ to about
+  \SI{94}{\mega\hertz} at \SI{3.75}{\volt}; at \SI{38.5}{\milli\metre} from about 13 to \SI{30}{\mega\hertz}; at
+  \SI{101}{\milli\metre} from about 5 to \SI{12}{\mega\hertz} (our readings). Example traces: \SI{76.3}{\mega\hertz}
+  with \SI{3}{\milli\ampere} peaks and a \SI{2}{\nano\second} tail; \SI{6.4}{\mega\hertz} with about
+  \SI{9}{\milli\ampere} peaks and a \SI{5.3}{\nano\second} tail (Fig.~4c,d).
+\item Fastest: \SI{167}{\mega\hertz}, current between about \SI{0.1}{\milli\ampere} and \SI{0.6}{\milli\ampere}
+  (Fig.~1d). With the \SI{100}{\giga\hertz} set-up and $\RS=\SI{16}{\kilo\ohm}$: \SI{103}{\mega\hertz}, rise
+  \SI{1.2}{\nano\second}, fall \SI{3.4}{\nano\second}, peak about \SI{1.2}{\milli\ampere} (Fig.~6, p.~9).
+\item On-chip Pt meander ($\RS=\SI{30}{\kilo\ohm}$, effective $d\approx\SI{1.5}{\milli\metre}$): no oscillation;
+  with $C=\SI{1}{\pico\farad}$, \SI{47.7}{\mega\hertz} with about \SI{1.3}{\milli\ampere} peaks (Fig.~4e, p.~6).
+\item Stray capacitance below \SI{55}{\femto\farad} (SI~S1); \SI{2}{\femto\farad} measured earlier on similar devices
+  (p.~5, \cite{schmid2024picosecond}).
+\item Powers and energies per period are not given in the paper. Our order-of-magnitude estimate from Fig.~1d (mean
+  current about \SI{0.3}{\milli\ampere} at a device voltage of order \SI{1}{\volt}) is $\sim\SI{0.3}{\milli\watt}$, i.e.\
+  of order \SI{1}{\pico\joule} per period at \SI{167}{\mega\hertz}: an estimate, not a published number.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/X1b/pollner_fig1.png}
+\caption{Pollner et al., Fig.~1. (a) Conventional oscillator: generator, \RS, $C$ parallel to the device. (b) In-line
+oscillator on \SI{50}{\ohm} lines. (c) Conventional circuit at \SI{406}{\kilo\hertz}: the device voltage (blue) is a
+sawtooth between about \SI{0.5}{\volt} and \SI{2.2}{\volt}, and the current (black) is a spike of about
+\SI{4}{\milli\ampere} at each discharge, the waveform our Task~5 should have shown. (d) In-line circuit at
+\SI{167}{\mega\hertz}. (e,f) Stack and SEM image: flat and V-shaped Au electrodes across about \SI{30}{\nano\metre} of
+\VO{} on \ce{Al2O3}. (g) DC loop with $\RS=\SI{380}{\ohm}$: set near \SI{2.7}{\volt}, LRS near
+\SIrange{0.6}{0.7}{\volt}, the set voltage is close to that of our R5C5 (\SI{2.79}{\volt}), but the LRS holding voltage is more than twice ours (\SIrange{0.23}{0.30}{\volt}).
+\credit{pollner2026vo}{Fig.~1}{CC BY}}
+\label{X1b:fig:pol1}
+\end{figure}
+
+\newpage
+\textbf{Figure by figure.}\par\nopagebreak
+\begin{description}
+\item[Fig.~1] (above): what an oscillator looks like, and the record. The numbers to remember are \SI{406}{\kilo\hertz}
+  and \SI{167}{\mega\hertz}, together with $\RS>\SI{4.5}{\kilo\ohm}$.
+\item[Fig.~2] Simulated $f$ against $C$ from \SI{10}{\femto\farad} to \SI{5}{\nano\farad}. Black: ideal conventional
+  circuit, $f\propto 1/C$ (about \SI{16}{\giga\hertz} at \SI{10}{\femto\farad}, \SI{160}{\mega\hertz} at
+  \SI{1}{\pico\farad}, \SI{160}{\kilo\hertz} at \SI{1}{\nano\farad}, our readings). Light blue: the same circuit with a
+  \SI{0.25}{\metre} cable to a high-impedance scope saturates near \SI{7}{\mega\hertz}, because the reflection from the
+  scope returns late. The experiments (open squares) follow it. Orange and red: the in-line geometry reaches about
+  \SI{250}{\mega\hertz} ($d=\SI{6.5}{\milli\metre}$) and \SI{1}{\giga\hertz} ($d=\SI{1.5}{\milli\metre}$) at the
+  smallest $C$. What to see: in the conventional geometry the measurement cable, not the device, sets the ceiling.
+\item[Fig.~3] Simulated in-line traces. The voltage on the device builds up in steps, one per round trip of
+  $\Delta t=d/v\approx\SI{32}{\pico\second}$. The reset is fast; the next set needs about 57 round trips. A
+  \SI{251}{\mega\hertz} trace is shown. When $f$ is plotted as $f\,d/v$, the curves for all $d$ collapse onto one
+  (Fig.~3g), because Eq.~3 depends on $d$ only through $\Delta t$.
+\item[Fig.~4] (below): the measurement. The $f\,d/v$ collapse holds except above \SI{75}{\mega\hertz} (orange circle),
+  where the device limits. The measured falling edges have \SIrange{2}{5.3}{\nano\second} tails that the
+  switch-model simulation (dotted) lacks. With the resistor on the chip the circuit stops oscillating, and adding
+  \SI{1}{\pico\farad} restores it.
+\item[Fig.~5] (below): pulsed switching times with no series resistor. Reference (blue): set \SI{5.4}{\nano\second},
+  reset \SI{9.6}{\nano\second}. Larger amplitudes (1.95, \SI{2.1}{\volt}) set faster (3.7, \SI{2.8}{\nano\second}) but
+  reset slower (36.4, \SI{54.4}{\nano\second}). Read-out offsets of 0.31, 0.53, 0.59 and \SI{0.64}{\volt} give reset
+  times of 4.4, 9.6, 28.8 and $\gg\SI{100}{\nano\second}$. Ten pulses at a \SI{10.6}{\nano\second} period lengthen
+  the reset from 6.8 to \SI{16.6}{\nano\second}. Definitions: set means $R<\SI{2}{\kilo\ohm}$; reset means
+  $R>\SI{10}{\kilo\ohm}$ (p.~8).
+\item[Fig.~6] \SI{100}{\giga\hertz}-bandwidth trace at \SI{103}{\mega\hertz}: rise \SI{1.2}{\nano\second}, fall
+  \SI{3.4}{\nano\second}. The slow set is real and not instrumental, so the reset dominates.
+\item[Fig.~7, 8] SEM and optical images of the meander sample ($N=18$ turns); the LTspice switch model.
+\end{description}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.37\linewidth]{figures/X1b/pollner_fig4.png}
+\caption{Pollner et al., Fig.~4. (a) Measured frequency against drive $V_0$ for resistor distances $d=6.5$, 38.5 and
+\SI{101}{\milli\metre}; two cycles (crosses, circles) show that the result is reproducible. (b) Normalised $f\,d/v$:
+the points collapse, as the delay model predicts, except above \SI{75}{\mega\hertz} (circled), where the device's
+own speed takes over. (c,d) Measured traces (solid) against switch-model simulations (dotted): the grey bands mark
+the \SI{2}{\nano\second} and \SI{5.3}{\nano\second} reset tails that the model lacks. (e) On-chip resistor
+($d\approx\SI{1.5}{\milli\metre}$): no oscillation (black) until \SI{1}{\pico\farad} is added (red,
+\SI{47.7}{\mega\hertz}). \credit{pollner2026vo}{Fig.~4}{CC BY}}
+\label{X1b:fig:pol4}
+\end{figure}
+
+
+\textbf{Model and equations.} (i) LTspice: the device is a resistor that switches from $R_{\mathrm{M,HRS}}$ to
+$R_{\mathrm{M,LRS}}$ when $V_{\mathrm{bias}}>\Vset$ and back when $V_{\mathrm{bias}}<\Vreset$, with no internal time
+(Fig.~8). (ii) The voltage build-up time to the set, for a step $V_0$ through \RS{} and $d$ of line (their Eq.~3, p.~5):
+\begin{equation}
+  \tau_{0\to\Vset}=\frac{d}{v}\left[\frac{\ln\!\left(1-\Vset\,\dfrac{1-R_{\mathrm M}R_{\mathrm S}}{2V_0T_{\mathrm S}R_{\mathrm M}}\right)}{\ln(R_{\mathrm M}R_{\mathrm S})}-1\right],
+\end{equation}
+where $R_{\mathrm M},R_{\mathrm S}$ are the \emph{reflection} coefficients at the memristor and the resistor and
+$T_{\mathrm S}$ is the transmission coefficient of Eq.~\eqref{X1b:eq:T}. With $d=\SI{6.5}{\milli\metre}$, $\RS=\SI{22}{\kilo\ohm}$,
+$R_{\mathrm{M,HRS}}=\SI{28}{\kilo\ohm}$, $V_0=\SI{5}{\volt}$ and $\Vset=\SI{2.4}{\volt}$ it gives \SI{2.2}{\nano\second},
+or 68 round trips. (iii) Simulink rate model (SI~S3, Eq.~5 \cite{pollner2025vo2}):
+$\mathrm dR_M/\mathrm dt=(R_{\mathrm{M,OFF}}-R_M)/\tau_{\mathrm{reset}}$ after a reset trigger and
+$(R_{\mathrm{M,ON}}-R_M)/\tau_{\mathrm{set}}$ after a set trigger. With $\Vset=\SI{1.08}{\volt}$,
+$\Vreset=\SI{0.55}{\volt}$, $R_{\mathrm{OFF}}=\SI{8}{\kilo\ohm}$, $R_{\mathrm{ON}}=\SI{1}{\kilo\ohm}$,
+$\tau_{\mathrm{set}}=\SI{600}{\pico\second}$, $\tau_{\mathrm{reset}}=\SI{1.5}{\nano\second}$, $2V_0=\SI{8}{\volt}$,
+$\RS=\SI{30.77}{\kilo\ohm}$ and $\Delta t=\SI{32}{\pico\second}$, it gives \SI{173}{\mega\hertz} against the measured
+\SI{167}{\mega\hertz} (Fig.~S2). In SI~S5 the rates are multiplied by $[(\Vset-V_{\mathrm{bias}})/\Delta V]^2$ and
+$[(V_{\mathrm{bias}}-\Vreset)/\Delta V]^2$, with $\Delta V=\Vset-\Vreset$. This version reproduces the loss of oscillation at
+$d=\SI{1.5}{\milli\metre}$ and its recovery with \SI{1}{\pico\farad} (\SI{72}{\mega\hertz}); at
+$d=\SI{6.5}{\milli\metre}$ it gives \SI{89}{\mega\hertz}. (iv) Finite-element electro-thermal simulations (published
+SI~S10, not opened by us) give \SI{10}{\pico\second}-scale sets for drive amplitudes near $3\Vset$, but resets that
+are too short. The authors suggest that elastic energy stored in grains may keep metallic regions alive (p.~8).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.47\linewidth]{figures/X1b/pollner_fig5.png}
+\caption{Pollner et al., Fig.~5: switching times measured by transmission, the same method as our Task~4
+(\SI{50}{\ohm} generator, device, \SI{50}{\ohm} scope; $R_M(t)=2Z_0(V_{\mathrm{Drive}}/V_{\mathrm{Trans}}-1)$).
+(b--d) A higher pulse amplitude makes the set faster but the reset much slower ($t_1^A$ to $t_3^A$: 9.6 to
+\SI{54.4}{\nano\second}). (e--g) A higher read-out level after the pulse slows the reset dramatically (red: the device
+stays on). (h--j) Ten pulses in a row lengthen the reset from 6.8 to \SI{16.6}{\nano\second}. The point for the talk:
+in an oscillator the device never sees more than about \Vset{} or less than about \Vreset, so it switches far more
+slowly than the \SI{15}{\pico\second} record. \credit{pollner2026vo}{Fig.~5}{CC BY}}
+\label{X1b:fig:pol5}
+\end{figure}
+
+\textbf{Stated limitations.} \VO{} is not a simple hysteresis switch, and switching times vary by up to ten times with
+drive and history (p.~9). $\Vset$, $\Vreset$, $R_{\mathrm{HRS}}$ and $R_{\mathrm{LRS}}$ vary strongly from device to
+device, which makes synchronising many oscillators hard (p.~9). Above \SI{100}{\mega\hertz} oscillation depends on a
+fine balance of device parameters. Heating raises $f$ slightly but degrades stability quickly (SI~S5 of the published
+version, cited on p.~9). Each measurement was limited to about 50 periods to avoid degradation (Experimental Section), although the endurance
+test shows $>2\times10^{13}$ cycles.
+In the in-line geometry the device voltage cannot be measured, only the current.
+
+\textbf{Three questions an author might ask.}
+\QA{Why does a \SI{1}{\pico\farad} capacitor rescue the on-chip-resistor sample?}{With $d\approx\SI{1.5}{\milli\metre}$ the
+voltage follows the resistance change almost at once, so after the set starts the device voltage falls far below \Vset{}
+before the resistance reaches the value needed for the reset, and the transition stalls. $C$ (or a longer $d$) holds the
+voltage near \Vset{} (\Vreset) long enough for the set (reset) to complete (Fig.~4e; SI~S4--S5 \cite{pollner2025vo2}).}
+\QA{Why is the reset slower when more voltage is left on the device?}{After the pulse the residual voltage keeps
+dissipating power in the metallic spot, so it cools more slowly toward the reset point; at \SI{0.64}{\volt} it never
+resets (Fig.~5e--g). In an oscillator the device always sits at about \Vreset{} or above, so this slow regime is
+unavoidable.}
+\QA{Why is \SI{167}{\mega\hertz} not routine?}{It needs the internal relaxation time to match the circuit delay; only a
+subgroup of devices ($\Vset<\SI{2.5}{\volt}$, about 35\,\%) does better than \SI{50}{\mega\hertz} in half the cases
+and better than \SI{100}{\mega\hertz} in 20\,\% (p.~9).}
+
+\subsection{Molnár et al.\ 2026: a two-memristor neural circuit (\ce{Ta2O5} detector plus \VO{} firing stage)}
+
+\source{molnar2026neural}{Molnár, Török, Volk, Kövecs, Pósa, Balázs, Molnár, Jimenez Olalla, Balogh, Volk, Leuthold, Csontos, Halbritter 2026, Adv.\ Electron.\ Mater.}
+\textbf{Identification.} ``Neural Information Processing and Time-Series Prediction with Only Two Dynamical
+Memristors'', Adv.\ Electron.\ Mater.\ 12, e00353 (2026), online 2025, CC BY, doi 10.1002/aelm.202500353
+\cite{molnar2026neural}. \unverified{A preprint version dates from 2023.} \textbf{Summary.} \emph{Question:} can the exponential
+voltage dependence of the switching time (the ``voltage--time dilemma'') be used directly for computing, rather than
+stored analog weights? \emph{Samples:} Ta/\ce{Ta2O5}/Pt crosspoint non-volatile memristors (ETH) and Au/\VO{}/Au
+planar nanogap volatile devices with a gap of about \SI{30}{\nano\metre} (Fig.~2a,b). \emph{Circuits:} (1) a detector:
+one \ce{Ta2O5} device in series with $R_{s,T}=\SI{1}{\kilo\ohm}$, driven by positive programming pulses on a negative
+``forgetting'' offset; (2) a neuro-transceiver: the detector's output, through an amplifier and low-pass filter, drives
+a \VO{} oscillator, whose spike is fed back negatively to reset the detector (Fig.~2d); (3) a time-series predictor with
+two \ce{Ta2O5} channels. \emph{Answer:} a single memristor plus resistor separates super- from sub-threshold pulses and
+finds a neural spike in noise with 99\,\% accuracy; with the \VO{} stage the self-resetting neuron reaches 98\,\%; two
+memristors predict the NARMA2 series with $\mathrm{NMSE}_{\mathrm{val}}=3.03\times10^{-3}$, as good as a 90-device WOx
+reservoir ($3.13\times10^{-3}$, pp.~8--9).
+
+\textbf{Circuit values and waveforms.} \ce{Ta2O5} $I(V)$: \SI{1.2}{\volt}, \SI{500}{\hertz} triangle, analog LRS of
+\SIrange{1}{10}{\kilo\ohm} (Fig.~2a, p.~3). \VO{} $I(V)$: \SI{1.8}{\volt}, \SI{1}{\hertz} triangle, $R_{s,V}=\SI{1}{\kilo\ohm}$
+(Fig.~2b). Our reading: set near \SI{1.4}{\volt}, LRS near \SI{0.4}{\volt}, about \SI{1}{\milli\ampere}. This device
+switches at about half the voltage of Pollner's devices and of our R5C5. \VO{} oscillator: $R_{\mathrm L}=\SI{50}{\kilo\ohm}$,
+$R_{s,V}=\SI{1}{\kilo\ohm}$ (current sense), $C=\SI{4.4}{\nano\farad}$ (Fig.~5 caption, p.~7); the input voltage is set
+by the coupling amplifier and is not stated in the main text (details in SI~S3, not opened). Waveform: spikes of about
+\SI{0.45}{\milli\ampere} on a baseline of about \SI{0.05}{\milli\ampere}, about \SI{5}{\micro\second} wide (Fig.~2c).
+The tonic firing period in Fig.~5d is about \SIrange{55}{65}{\micro\second} by our reading, i.e.\ roughly
+\SIrange{15}{18}{\kilo\hertz}. In the closed loop a single spike of about \SI{1.4}{\milli\ampere} is fired
+\SI{13}{\milli\second} after the detector sets, and the detector is reset within \SI{1}{\milli\second} (p.~8). No powers
+or energies are given.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.34\linewidth]{figures/X1b/molnar_fig2.png}
+\caption{Molnár et al., Fig.~2. (a) Bipolar, analog $I(V)$ of the Ta/\ce{Ta2O5}/Pt crosspoint. (b) Unipolar volatile
+$I(V)$ of the Au/\VO{}/Au nanogap with $R_{s,V}=\SI{1}{\kilo\ohm}$: a set near \SI{1.4}{\volt} and an LRS near
+\SI{0.4}{\volt} (our reading), lower than our R5C5. (c) One spike of the \VO{} oscillator, about \SI{0.45}{\milli\ampere}
+and a few microseconds wide. (d) The neuron: red, the detector; blue, the oscillator with $R_{\mathrm L}$, $C$ and
+$R_{s,V}$; dashed lines, the coupling and the feedback. \credit{molnar2026neural}{Fig.~2}{CC BY}}
+\label{X1b:fig:mol2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/X1b/molnar_fig5.png}
+\caption{Molnár et al., Fig.~5. (a--d) Without feedback: a noisy input with one Gaussian spike (a) latches the
+\ce{Ta2O5} detector into a low resistance (b), and for about \SI{100}{\milli\second} the \VO{} oscillator fires
+periodically (c), magnified in (d): spikes of about \SI{0.45}{\milli\ampere} at roughly \SI{60}{\micro\second}
+intervals (our reading). (e--j) With feedback: each detected spike (h, i) gives one output spike about
+\SI{13}{\milli\second} later (j), which resets the detector. \credit{molnar2026neural}{Fig.~5}{CC BY}}
+\label{X1b:fig:mol5}
+\end{figure}
+
+\textbf{Figure by figure.}
+\begin{description}
+\item[Fig.~1] Concept: (a) detector, \VO{} firing and feedback; (b) two channels with tunable forgetting and linear readout.
+\item[Fig.~2] Devices and circuit (above).
+\item[Fig.~3] Simulation with $\tau=10^{-(|V^T_{\mathrm{bias}}|-B)/A}$. With \SI{1.75}{\volt}, \SI{10}{\milli\second}
+  pulses at \SI{5}{\hertz}, an offset of \SI{-1.65}{\volt} gives short-term memory: the device falls from about 5 to
+  \SI{2}{\kilo\ohm} and recovers. At \SI{-1.3}{\volt} the memory time grows to about \SI{100}{\second} and the device
+  stays in the LRS: long-term memory. What to see: a \SI{0.35}{\volt} change of offset changes the time constant by
+  orders of magnitude, through the voltage divider with $R_{s,T}$.
+\item[Fig.~4] Experiment: \SI{2}{\volt} pulses with offsets of \SI{-2}{\volt} (forgets) and \SI{-1.6}{\volt} (keeps);
+  a single \SI{2.5}{\volt} pulse among \SI{2}{\volt} ones latches. Spike detection in noise of
+  \SI{0.2}{\volt}~rms: 99\,\% over 50+50 streams (p.~6).
+\item[Fig.~5] (below): the neuron working. A detected spike lowers $R_T$ from about 30 to
+  \SI{3}{\kilo\ohm} and starts tonic \VO{} firing. With feedback there is exactly one output spike per detected input,
+  and 98\,\% accuracy over 100 streams.
+\item[Fig.~6] NARMA2 prediction with two channels (validation NMSE $3.03\times10^{-3}$).
+\end{description}
+
+
+\textbf{Model.} $\mathrm dx/\mathrm dt=-x/\tau$ for positive and $(1-x)/\tau$ for negative bias,
+$R_T=R_{\mathrm{LRS}}+(R_{\mathrm{HRS}}-R_{\mathrm{LRS}})x$, with $\tau=10^{-(|V_{\mathrm{bias}}^T|-B)/A}$ and $A$, $B$
+fitted to the frequency-dependent $I(V)$ (SI~S2, p.~4). The \VO{} stage is treated qualitatively as the Yi-type
+relaxation oscillator. \textbf{Limitations.} The rate law is a minimal model. Coupling and feedback use differential
+amplifiers; a passive coupling would need matched operating voltages (p.~7). About $10^5$ pulse pairs are needed for
+training, and more cycles cause disturbing drift (p.~10). The neuron's 2\,\% extra failures come from partial sets that
+did not reach the \VO{} oscillation window (p.~8).
+
+\textbf{Three questions an author might ask.}
+\QA{Why a \ce{Ta2O5} detector and not a \VO{} one?}{The detector must latch: a non-volatile device stays in its LRS until
+it is actively reset, and its forgetting time is tunable over orders of magnitude by the offset. A volatile \VO{} device
+relaxes on its own within ns to \si{\micro\second} and has no adjustable memory.}
+\QA{What causes the 2\,\% extra failures of the full neuron?}{A partial set of the \ce{Ta2O5} device on a true spike,
+which does not move the \VO{} stage into its oscillation window (p.~8): the load-line condition of
+Eq.~\eqref{X1b:eq:cond} again.}
+\QA{Why is the output spike \SI{13}{\milli\second} late?}{The low-pass filter in the coupling amplifier integrates the
+detector output; its time constant is chosen longer than the noise and the neural spike, so only the latched state
+triggers firing (p.~8).}
+
+\subsection{Török et al.\ 2026: a \VO{} oscillator as the spike encoder of a cochlear implant}
+
+\source{torok2026memristor}{Török, Kövecs, Braun, Pollner, Zeffer, Khánh, Pósa, Révész, Kim, Piqué, Halbritter, Volk 2026, Biomed.\ Signal Process.\ Control}
+\textbf{Summary.} \emph{Question:} can one \VO{} oscillator per frequency channel replace the FFT and the digital
+processing of a fully implantable cochlear implant? \emph{Sample:} \SI{50}{\nano\metre} PLD \VO{} on sapphire without a
+buffer, Ti(\SI{5}{\nano\metre})/Au(\SI{50}{\nano\metre}) electrodes, \SIrange{30}{60}{\nano\metre} gaps, flat against
+V-shaped (Fig.~3a,b, p.~3); ScAlN piezo-MEMS spiral cantilevers with $Q>200$ and resonances spread over
+\SIrange{200}{700}{\hertz} (16 cantilevers, Fig.~6). \emph{Circuit:} the cantilever output is amplified, rectified and
+smoothed to $V^{\mathrm{DC}}_{\mathrm{MEMS}}$, which drives the \VO{} oscillator ($R=\SI{15}{\kilo\ohm}$,
+$C=\SI{611}{\nano\farad}$); the current is read on a \SI{50}{\ohm} scope input (Fig.~5). \emph{Answer:} vibration amplitudes of
+\SIrange{26}{60}{\nano\metre} (stated to correspond to \SIrange{82}{92}{dB} SPL at the umbo) are rate-coded linearly
+into \SIrange{100}{800}{\hertz} spikes, and an added inductor makes the spikes charge-balanced.
+
+\textbf{Circuit values and waveforms.} DC $I(V)$ with $R=\SI{380}{\ohm}$, \SI{1}{\hertz} triangle, \SI{12}{\kilo\sample\per\second}
+(Fig.~3d). Our reading: \Vset{} near \SI{2.65}{\volt} and \Vreset{} near \SI{0.5}{\volt}; typically
+$R_{\mathrm{LRS}}\lessapprox\SI{1}{\kilo\ohm}$ and $R_{\mathrm{HRS}}\approx\SI{30}{\kilo\ohm}$ (p.~3). Fig.~7 (638 Hz
+excitation, $S_0=\SI{40}{\nano\metre}$, $V^{\mathrm{DC}}_{\mathrm{MEMS}}=\SI{3.6}{\volt}$): spikes of about
+\SI{8.5}{\milli\ampere} every \SI{2.7}{\milli\second}, about \SI{370}{\hertz} by our count. Fig.~8 ($V_{\mathrm{in}}=\SI{3}{\volt}$):
+\SI{467}{\hertz} at room temperature, \SI{481}{\hertz} at \SI{37}{\celsius}, with peaks of about
+\SIrange{2.5}{3}{\milli\ampere}. Shaped output with $L=\SI{2.2}{\milli\henry}$: \SI{0.7}{\volt} positive peak,
+\SI{20}{\micro\second} width; \SIrange{70}{350}{\micro\ampere} into \SIrange{2}{10}{\kilo\ohm} of tissue (p.~6).
+Powers (p.~6): waveform \SIrange{0.14}{1.4}{\micro\watt}; amplifier about \SI{40}{\micro\watt} per channel; about
+\SI{640}{\micro\watt} for 16 channels, against \SIrange{10}{100}{\milli\watt} for digital processors (Table~1).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{figures/X1b/torok_fig7.png}
+\caption{Török et al., Fig.~7. (a) A \SI{40}{\nano\metre}, \SI{638}{\hertz} vibration of the stage. (b) The
+amplified cantilever signal, rectified to \SI{3.6}{\volt} DC. (c) The \VO{} oscillator's current spikes (about
+\SI{8.5}{\milli\ampere}, roughly \SI{370}{\hertz} by our count); the spike rate does not depend on the
+\SI{638}{\hertz} excitation frequency. (d) Spike rate against vibration amplitude: linear from about \SI{90}{\hertz} at
+\SI{26}{\nano\metre} to \SI{800}{\hertz} at \SI{60}{\nano\metre}. This is rate coding by the input-voltage dependence
+of the oscillator frequency, the $V_0$ dependence of Eq.~\eqref{X1b:eq:rc}. \credit{torok2026memristor}{Fig.~7}{CC BY 4.0}}
+\label{X1b:fig:tor7}
+\end{figure}
+
+\textbf{Figure by figure.} Fig.~1: concept (cantilever array, one oscillator per channel). Fig.~2: interferometer and
+holder (piezo actuator \SI{6}{\nano\metre\per\volt}). Fig.~3: devices and DC $I(V)$; set and reset are not resolved
+at \SI{12}{\kilo\sample\per\second}. Fig.~4: oscillator schematic; the load line crosses neither branch. Fig.~5: one
+channel. Fig.~6: cantilever SEM, \SI{486}{\hertz} resonance with $Q\approx200$, 16 resonances. Fig.~7: rate coding
+(above). Fig.~8: temperature, +3\,\% from room temperature to \SI{37}{\celsius}, explained by the lower HRS when warm. Fig.~9: the
+bipolar waveform from the $LR$ branch and its integral staying near zero.
+
+\textbf{Model.} Qualitative only: the timescales are the $RC$ times in the HRS and LRS; switching (ps--ns) is treated
+as instantaneous at ms periods (p.~4). \textbf{Limitations} (p.~7): single channel; programmability after implantation;
+waveform shape tied to the circuit; device-to-device spread of 15--30\,\% must be calibrated out. Lifetime argument:
+$>2\times10^{13}$ cycles (from Pollner) is about 634 years at \SI{1}{\kilo\hertz}; the oscillator destabilises only near
+\SI{50}{\celsius}.
+
+\textbf{Three questions an author might ask.}
+\QA{Why does the rate rise with the vibration amplitude?}{A larger amplitude gives a larger rectified DC level
+$V^{\mathrm{DC}}_{\mathrm{MEMS}}$, and a higher $V_0$ shortens the charging time to \Vset{} in Eq.~\eqref{X1b:eq:rc}.}
+\QA{Why does the frequency rise by 3\,\% at \SI{37}{\celsius}?}{The paper attributes the shorter period to the lower
+HRS of the warm device; the relaxation tails get slightly longer (p.~5). In the bare two-state $RC$ model a lower HRS
+would by itself slow the charging, so the threshold must also change with temperature (our remark, \unverified{not
+tested in the paper}). The 3\,\% can be trimmed with $R$ and $C$.}
+\QA{Is \SI{640}{\micro\watt} for 16 channels the whole budget?}{It is the paper's estimate: amplifiers of about
+\SI{40}{\micro\watt} per channel dominate, and the waveform takes \SIrange{0.14}{1.4}{\micro\watt} (p.~6). The energy
+cycled through the \SI{611}{\nano\farad} capacitor, at least $C(\Vset^2-\Vreset^2)/2$ per spike, is not itemised
+there; that is our observation, not the paper's.}
+
+\subsection{Molnár et al.\ 2026 (preprint): kHz-to-MHz reservoir computing with \ce{Ta2O5}}
+
+\source{molnar2026high}{Molnár, Volk, Török, Balogh, Jimenez Olalla, Csontos, Leuthold, Halbritter 2026, arXiv:2608.04856}
+This preprint (not refereed) contains no \VO{}. It extends the forgetting-offset scheme of \cite{molnar2026neural} to a
+reservoir of nine \ce{Ta2O5} channels. It compares three training approaches (six channels with fixed offsets from
+\SI{-1}{\volt} to \SI{-1.5}{\volt}; two channels with optimised offsets; random offsets) on the NARX, NARMA2 and DYN3
+benchmarks. Its main new point is speed: replacing \SI{1}{\milli\second} programming, read-out and offset pulses by
+\SI{1}{\micro\second} pulses, and raising their amplitudes by \SI{0.2}{\volt}, lets the same devices predict at a
+1000 times higher clock, with similar or slightly better accuracy (Fig.~4, pp.~6--7). The authors state that GHz
+operation would need impedance-matched set-ups or on-chip integration. It belongs to the talk only as the
+non-volatile counterpart of the \VO{} speed story: the operating voltage sets the time constant.
+
+\section{Synthesis}
+
+\subsection*{The group's published oscillators next to our Task~5 design}
+
+\begin{table}[H]
+\centering\small
+\caption{Relaxation oscillators of the group next to our Task~5 design. ``Read'' marks values we read from a figure;
+$f_{\mathrm{RC}}$ is Eq.~\eqref{X1b:eq:rc} without the leak, $f_{\mathrm{leak}}$ with $R_{\mathrm H}$; our script is
+described in the text.}
+\label{X1b:tab:osc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Pollner Fig.~2a & Pollner exp. & Török Fig.~8 & Molnár Fig.~5 & Ours (R5C5) \\
+ & (simulation) & (in-line) & & & (design) \\
+\midrule
+\Vset{} / \Vreset{} (V) & 2.4 / 0.45 & $\approx2.7$ / $\approx0.65$ (read) & $\approx2.65$ / $\approx0.5$ (read, Fig.~3d) & $\approx1.4$ / $\approx0.4$ (read) & 2.79 / 0.29 \\
+$R_{\mathrm H}$ / $R_{\mathrm L}$ & \SI{28}{\kilo\ohm} / \SI{180}{\ohm} & -- & $\approx30$ / $\lessapprox1$ k$\Omega$ & -- & 31 / 0.43 k$\Omega$ \\
+\RS{} & \SI{22}{\kilo\ohm} & 16--\SI{30.8}{\kilo\ohm} & \SI{15}{\kilo\ohm} & $R_{\mathrm L}$ \SI{50}{\kilo\ohm} & \SI{10}{\kilo\ohm} \\
+$C$ & \SI{10}{\femto\farad}--\SI{5}{\nano\farad} & none (2 fF stray) & \SI{611}{\nano\farad} & \SI{4.4}{\nano\farad} & \SI{1}{\nano\farad} \\
+$V_0$ & \SI{5}{\volt} (step) & $2V_0=5$--\SI{9.5}{\volt} & \SI{3}{\volt} & not stated & \SI{4}{\volt} \\
+Condition on \RS{} & -- & $>\SI{4.5}{\kilo\ohm}$ (p.~3) & -- & -- & $>\SI{4.3}{\kilo\ohm}$ \\
+Published $f$ & \SI{160}{\mega\hertz} at 1 pF (read) & up to \SI{167}{\mega\hertz} & \SI{467}{\hertz} & $\approx\SI{16}{\kilo\hertz}$ (read) & not measured \\
+$f_{\mathrm{RC}}$ (no leak) & \SI{79}{\mega\hertz} ($V_0$), \SI{187}{\mega\hertz} ($2V_0$) & -- & \SI{52}{\hertz} & -- & \SI{80}{\kilo\hertz} \\
+$f_{\mathrm{leak}}$ & \SI{45}{\mega\hertz} ($V_0$), \SI{162}{\mega\hertz} ($2V_0$) & -- & none for $R_{\mathrm H}\le\SI{100}{\kilo\ohm}$ & -- & 50--\SI{65}{\kilo\hertz} (settled: $\approx\SI{58}{\kilo\hertz}$, model) \\
+Top-frequency limit & $C$ & reset time (ns) & $RC$ (ms) & $R_{\mathrm L}C$ & $RC$ and cable \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Recomputing the published numbers.} For Pollner's simulation (Fig.~2a; parameters in its caption) the
+two-state formula with the leak and with $2V_0=\SI{10}{\volt}$ on the circuit gives $f\,C=\SI{1.6e-4}{\second^{-1}\farad}$:
+\SI{162}{\mega\hertz} at \SI{1}{\pico\farad}, \SI{162}{\kilo\hertz} at \SI{1}{\nano\farad} and \SI{16}{\giga\hertz} at
+\SI{10}{\femto\farad}. Our readings of their black curve are \SI{1.6e8}{\hertz}, \SI{1.6e5}{\hertz} and
+\SI{1.6e10}{\hertz}, the same within the reading precision of a log axis (about 20\,\%; the black curve is read slightly higher, near \SI{2e10}{\hertz}, at \SI{10}{\femto\farad}). With $V_0=\SI{5}{\volt}$ the
+formula gives \SI{45}{\mega\hertz} (with leak) or \SI{79}{\mega\hertz} (without) at \SI{1}{\pico\farad}, three to two
+times too low. The black curve is therefore \emph{consistent with} the leak-included $RC$ model and the doubled
+generator voltage (the $2V_0$ that the authors state explicitly only for the in-line circuit, p.~4); this is our
+inference, not a statement of the paper. Their measured points in the conventional geometry (open squares) lie on the
+black curve at \SI{1}{\nano\farad} and about 1.6 times below it at 2--\SI{5}{\nano\farad} and at \SI{0.1}{\nano\farad};
+below \SI{10}{\pico\farad} they saturate near \SIrange{5}{8}{\mega\hertz} because of the cable. In the nF range, where
+our design sits, the group's own data thus support the $RC$-with-leak estimate to within a factor of about 1.5, with
+the measurement on the slow side. That the experimental device need not have exactly the simulated thresholds is part
+of this spread.
+
+For Török's oscillator the published component values do \emph{not} close with the thresholds of the device shown
+in their Fig.~3d. With $\Vset\approx\SI{2.65}{\volt}$, $\Vreset\approx\SI{0.5}{\volt}$, $R=\SI{15}{\kilo\ohm}$,
+$C=\SI{611}{\nano\farad}$ and $V_{\mathrm{in}}=\SI{3}{\volt}$, the no-leak formula gives \SI{52}{\hertz}, nine times
+below the measured \SI{467}{\hertz}. With the leak through any $R_{\mathrm H}\lesssim\SI{100}{\kilo\ohm}$, the divider
+voltage $3\,\mathrm V\cdot R_{\mathrm H}/(R+R_{\mathrm H})$ stays below \Vset{} and the circuit would not oscillate at
+all. Fig.~3d is ``a typical'' device measured with \SI{380}{\ohm}, not stated to be the oscillating one; to obtain
+\SI{467}{\hertz} with these $R$ and $C$, the oscillating device must have a much narrower window (for example
+$\Vset\approx\SI{0.9}{\volt}$ if $\Vreset=\SI{0.5}{\volt}$; our back-calculation). Fig.~7 (\SI{3.6}{\volt}, about
+\SI{370}{\hertz}) and Fig.~8 (\SI{3}{\volt}, \SI{467}{\hertz}) also go the opposite way from the input-voltage
+dependence; the paper does not say whether the same device was used. The lesson is that a frequency
+estimate is only as good as the thresholds and the HRS of the very device used.
+
+\textbf{What the comparison teaches about our estimate.} (i) The report's ``order of \SI{100}{\kilo\hertz}'' is the
+no-leak formula (\SI{80}{\kilo\hertz}). The group's own simulation uses the leak, and their nF data fall on, or below,
+the leak curve. Our 50--\SI{65}{\kilo\hertz} (\SI{50}{\kilo\hertz} with the \SI{31}{\kilo\ohm} measured just before
+the set, \SI{65}{\kilo\hertz} with the \SI{52}{\kilo\ohm} zero-bias HRS), and the 55--\SI{60}{\kilo\hertz} of Chapters~\ref{ch:G3a}--\ref{ch:G3c}, are therefore the right kind of estimate, with an uncertainty of order 50\,\%, mostly on the low side. The settled value (Chapter~\ref{ch:S1}) is about \SIrange{55}{60}{\kilo\hertz} (consolidated \SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift: a model prediction, nothing was measured. Our two-state numbers bracket it because they hold the HRS fixed at \SI{31}{} or \SI{52}{\kilo\ohm}, while the HRS during the last part of the charging is about \SI{34}{\kilo\ohm}; scenarios outside the range (\SI{27}{\kilo\hertz} with a slow thermal reset, no oscillation below \SI{4.5}{\volt} with a purely thermal set rule) cannot be excluded from one DC loop.
+(ii) Our design is marginal: with the leak, the divider voltage in the HRS is $4\cdot31/41=\SI{3.02}{\volt}$, only
+\SIrange{0.1}{0.2}{\volt} above \Vset{} (\SIrange{2.79}{2.90}{\volt}). Oscillation needs
+$R_{\mathrm H}>\Vset\RS/(V_0-\Vset)=\SI{23}{\kilo\ohm}$ at \SI{2.79}{\volt} (\SI{26}{\kilo\ohm} at \SI{2.90}{\volt}). Pollner's
+simulated device, by contrast, has \SI{0.4}{\volt} of margin at \SI{5}{\volt} and \SI{3.2}{\volt} at \SI{10}{\volt}. (iii) Their
+statistics favour $\Vset<\SI{2.5}{\volt}$ for fast operation (p.~9); R5C5 at \SI{2.79}{\volt} is outside that group.
+
+\textbf{Open debates and differences between the papers.} Török cites Pollner for a 15--30\,\% parameter spread ``across 70
+devices'' (p.~7), while the published Pollner paper speaks of ``$>50$ independent devices'' (p.~9). Electrode thickness
+is \SI{60}{\nano\metre} Au in Pollner and \SI{50}{\nano\metre} Au in Török. All three \VO{} papers use epitaxial PLD
+\VO{} on \ce{Al2O3} with Au electrodes, whereas the lab manual's Fig.~I.3.1b shows Pt/Ti electrodes on \SI{50}{\nano\metre} \VO{} on
+SiO$_2$ for our devices (a silicon wafer below is likely but not shown; how the film was made is not stated); the chip we measured is therefore probably not the device generation of these papers. On mechanism, the
+papers are cautious. Török speaks of a combined effect of field and Joule heating (p.~3). Pollner's finite-element
+simulation captures the set but not the slow reset (p.~8), and Schmid et al.\ \cite{schmid2026voltage} find that the
+current noise grows by an order of magnitude near both thresholds, and that these fluctuations are consistent with
+the cycle-to-cycle spread of the threshold voltage.
+
+\begin{ourlab}
+\textbf{Our design beside theirs.} R5C5 ($\Vset=\SI{2.79}{\volt}$, $\Vreset=\SI{0.29}{\volt}$, $I_{\mathrm{set}}=\SI{0.09}{\milli\ampere}$,
+$I_{\mathrm{reset}}=\SI{0.67}{\milli\ampere}$) needs $\RS>(2.79-0.29)/(0.67-0.09)\,\mathrm{k\Omega}=\SI{4.3}{\kilo\ohm}$. The
+group's nanogaps need $\RS>\SI{4.5}{\kilo\ohm}$: a similar threshold, although the devices differ in detail (LRS holding voltage \SIrange{0.6}{0.7}{\volt} against our \SIrange{0.23}{0.30}{\volt}). With $\RS=\SI{10}{\kilo\ohm}$,
+$C=\SI{1}{\nano\farad}$ and $V_0=\SI{4}{\volt}$, the arithmetic is as follows. No leak:
+$t_{\mathrm{ch}}=\SI{10}{\micro\second}\cdot\ln(3.71/1.21)=\SI{11.2}{\micro\second}$, plus a discharge through
+$R_{\mathrm L}=0.29/0.67\,\mathrm{k\Omega}=\SI{0.43}{\kilo\ohm}$ of \SI{1.3}{\micro\second}, gives \SI{80}{\kilo\hertz}.
+With the leak ($R_{\mathrm H}=\SI{31}{\kilo\ohm}$): $V_\infty=\SI{3.02}{\volt}$, $\tau=\SI{7.56}{\micro\second}$,
+$t_{\mathrm{ch}}=7.56\cdot\ln(2.73/0.23)=\SI{18.6}{\micro\second}$, which gives \SI{50}{\kilo\hertz}
+(\SI{65}{\kilo\hertz} for $R_{\mathrm H}=\SI{52}{\kilo\ohm}$); the settled estimate is about \SIrange{55}{60}{\kilo\hertz}
+(Chapter~\ref{ch:S1}). The capacitor energy per period is
+$C(\Vset^2-\Vreset^2)/2=\SI{3.9}{\nano\joule}$; about \SI{6}{\nano\joule} is dissipated in the device and about
+\SIrange{14}{15}{\nano\joule} is drawn from the supply per period (Chapter~\ref{ch:S1}).
+
+\textbf{What Task~5 would most likely have shown.} A sawtooth on the device between about \SI{0.3}{\volt} and
+\SI{2.8}{\volt}, with current spikes of a few mA at each discharge, the shape of Pollner Fig.~1c, at roughly
+\SIrange{55}{60}{\kilo\hertz} (\SIrange{45}{70}{\kilo\hertz} over the \Vset{} drift; a model prediction, Chapter~\ref{ch:S1}). Because the HRS divider voltage is only \SIrange{0.1}{0.2}{\volt} above \Vset, the
+period would follow the loop-to-loop drift of \Vset{} (2.90 to \SI{2.67}{\volt}) and the threshold noise, so it would
+jitter strongly. If the device had warmed or drifted to a higher \Vset{} or a lower HRS, it would have stopped in the
+HRS. Raising $V_0$ to about \SI{5}{\volt} (still below the upper limit $\Vreset+\RS I_{\mathrm{reset}}=\SI{7.0}{\volt}$)
+would have made it robust. These are voltages at the circuit: the program sets the generator's load to \SI{50}{\ohm},
+so $V_0=\SI{4}{\volt}$ means entering \SI{2.0}{\volt}, and entering \SI{4}{\volt} gives \SI{8}{\volt}, above the
+\SI{7.0}{\volt} edge (Chapter~\ref{ch:S1}). The upper bound from the circuit is set by $C$ and the cables: a \SI{1}{\metre} coaxial cable
+adds of order \SI{100}{\pico\farad} (Chapter~\ref{ch:G3a}), and a high-impedance scope cable caps the frequency near
+\SIrange{5}{10}{\mega\hertz} (Pollner Fig.~2a). Neither matters at \SI{60}{\kilo\hertz}.
+
+\textbf{The group's fast-oscillator trick in two sentences.} Take the capacitor and the scope cable off the oscillating
+node: put the series resistor a few millimetres from the device on a \SI{50}{\ohm} line and read the current with a
+matched \SI{50}{\ohm} scope, so that the only ``capacitance'' left is the femtofarad device and the round-trip delay of
+the line, which builds up the device voltage in about 60 small steps over \SI{2}{\nano\second}. The frequency then
+rises to about \SI{100}{\mega\hertz}, where it is limited not by the circuit but by how fast the hot metallic spot in
+the \SI{30}{\nano\metre} gap cools and resets (a few ns).
+
+\textbf{One sentence for the talk.} ``Our device has a similar oscillation condition to your nanogaps, about
+\SI{4.3}{\kilo\ohm} against \SI{4.5}{\kilo\ohm}; with \SI{10}{\kilo\ohm}, \SI{1}{\nano\farad} and \SI{4}{\volt} the
+leak through the high-resistance state brings the expected frequency down from \SI{80}{\kilo\hertz} to about
+\SIrange{55}{60}{\kilo\hertz} (45 to \SI{70}{\kilo\hertz} over the \Vset{} drift; a model, not measured), and the small margin above the set voltage would have made the frequency drift with \Vset.''
+\end{ourlab}
+
+\subsection*{How our talk's outlook connects to what the group is doing now}
+The group has moved from single-device physics (thermal and electronic set \cite{posa2023interplay}, picosecond
+femtojoule switching \cite{schmid2024picosecond}, threshold noise \cite{schmid2026voltage}) to circuits that use the
+dynamics. These are oscillators pushed to the \SI{100}{\mega\hertz} range as building blocks for oscillatory neural
+networks and Ising-type solvers \cite{pollner2026vo}, \VO{} spike encoders for sensing implants
+\cite{torok2026memristor}, and hybrid neurons in which a non-volatile \ce{Ta2O5} device decides and a \VO{} oscillator
+fires \cite{molnar2026neural,molnar2026high}. In each case the time constant is the design variable: set by $RC$ in
+Török (ms), by line delay and reset time in Pollner (ns), and by the exponential voltage dependence of switching in
+Molnár. Our outlook, coupled oscillators and spiking neurons from our device, is the low-frequency end of the same
+programme. The two problems the group itself names, device-to-device spread for synchronisation (Pollner p.~9) and
+threshold noise (Schmid 2026), are exactly what our single working device in five, and its drifting \Vset, show at
+lab scale. Any honest link to quantum hardware stays at the level of the oscillator-network (Ising) idea, which these
+papers mention as motivation and do not test.
+
+\section{Likely questions}
+
+\QA{Why does the oscillator need $\RS>\SI{4.3}{\kilo\ohm}$, and what happens below it?}{The load line
+$I=(V_0-V)/\RS$ must cross neither the HRS nor the LRS branch. Below
+$(\Vset-\Vreset)/(I_{\mathrm{reset}}-I_{\mathrm{set}})$ there is a range of $V_0$ in which the line crosses the LRS: the device sets once and stays metallic. Our Task~2 sweep with \SI{2.17}{\kilo\ohm} is in this regime: on the way down the device sat in the LRS (bias \SIrange{0.23}{0.30}{\volt}) until \Vreset{} was reached. Pollner et al.\ find
+\SI{4.5}{\kilo\ohm} for their nanogaps \cite[p.~3]{pollner2026vo}.}
+
+\QA{Your estimate says about \SI{58}{\kilo\hertz}, the report said \SI{100}{\kilo\hertz}. Which is right?}{The report
+neglected the current through the HRS. With $R_{\mathrm H}=\SI{31}{\kilo\ohm}$ the capacitor charges toward
+\SI{3.02}{\volt} instead of \SI{4}{\volt}, so the last part of the charging is slow: \SI{50}{\kilo\hertz} instead of
+\SI{80}{\kilo\hertz} in our two-state estimate. The same leak-included formula reproduces the simulated curve of Pollner Fig.~2a, and their nF
+measurements lie on it or up to about 1.6 times below it. The settled estimate (Chapter~\ref{ch:S1}) is about
+\SIrange{55}{60}{\kilo\hertz} (consolidated \SI{58}{\kilo\hertz}), 45 to \SI{70}{\kilo\hertz} over the measured \Vset{}
+drift: a model prediction, nothing was measured.}
+
+\QA{Why can't you just take away $C$ and get GHz, given that the device switches in \SI{15}{\pico\second}?}{Because in
+an oscillator the device never sees more than about \Vset{} or less than about \Vreset. Near threshold the set takes
+ns and the reset is much slower: \SIrange{4.4}{100}{\nano\second} depending on the residual voltage, and longer after
+repeated pulses \cite[Fig.~5]{pollner2026vo}. Without a delay element the voltage collapses before the transition is
+complete, and the circuit sticks (Fig.~4e). The \SI{15}{\pico\second} set needed pulses far above threshold.}
+
+\QA{Your chip is Pt on SiO$_2$, theirs is Au on sapphire. Does the comparison hold?}{Only at the level of the
+$I(V)$ thresholds and the load-line condition, which are similar (set near \SI{2.7}{\volt}, \RS{} limit near
+\SI{4.4}{\kilo\ohm}). Stray capacitance and heat sinking differ: Pollner et al.\ chose \ce{Al2O3} because a doped Si substrate adds stray
+capacitance (p.~2), and their simulations show that larger devices or substrates of poorer thermal conductivity slow
+the set (p.~8). These matter for the fast regime, not for a \SI{1}{\nano\farad} oscillator at
+\SI{60}{\kilo\hertz}.}

@@ -1,0 +1,772 @@
+[
+ {
+  "lens": "Visual designer (graded visual quality): every rendered slide at full size plus contact sheets 1\u20132, checked against SLIDE_STYLE.md and DECK_API.md",
+  "overall": "The deck looks professional and consistent. Titles sit in one fixed position, and the footer tracker, cards and takeaway bars are uniform. Hot and cold are used correctly on nearly every data slide (10, 12, 13, 24, 26), and the main results slides 10\u201313 read well. The points it would lose are concentrated in four areas:\n(1) Wide schematics and two-panel plots get squeezed to 60\u201375 % because a figCaption and a takeaway, or a card column, both eat the height. This happens on slides 2, 3, 20, 21, 23 and 29, and their internal labels drop to about 8\u201310 pt.\n(2) The two_figures slides (14, 15, 16) and some figure_text slides carry 2\u20133-line captions plus long sources. That is far over 40 words, and on 14 and 15 the source wraps onto the footer.\n(3) The summary title breaks the word \"sub-microsecond\" at its hyphen, and the summary thumbnails are unreadable.\n(4) A few colour-meaning slips: on 16, green arrows and labels are used for set/reset; on 25 an orange label marks a black trace. The oscillator frequency is also quoted three different ways (55\u201360, 55\u201361, 53\u201361 kHz).\nNone of these needs a new pattern. Each is a field change in deck_spec.js or switching to an existing _wide asset.",
+  "scores": [
+   {
+    "criterion": "Layout consistency and alignment",
+    "score": 8,
+    "why": "Fixed title position, aligned card columns and footer; the only real breaks are the hyphenated summary title and gaps on 25/27"
+   },
+   {
+    "criterion": "Figure legibility at slide size",
+    "score": 6,
+    "why": "Main results plots are fine; wide schematics and two-panel backup plots shrink to 60\u201375 % (labels ~8\u201310 pt) on 2, 3, 20, 21, 23, 29"
+   },
+   {
+    "criterion": "Text density",
+    "score": 6,
+    "why": "Slides 5, 9, 14, 15, 16, 22 are well over 40 words outside the figure; captions run 2\u20133 lines"
+   },
+   {
+    "criterion": "Colour semantics and contrast",
+    "score": 8,
+    "why": "Hot/cold used correctly almost everywhere; slips on 16 (green set/reset cycle) and 25 (orange label for a black trace); pale sky label on 15"
+   },
+   {
+    "criterion": "Title, summary and closing slides",
+    "score": 7,
+    "why": "Title slide is strong; the summary title has a hyphen break and illegible thumbnails; the closing slide leaves its lower third empty"
+   },
+   {
+    "criterion": "Variety of layouts",
+    "score": 8,
+    "why": "Good mix (wide, two-figure, cards+plot, table, summary); slides 10\u201313 are four identical cards-left/plot-right slides in a row"
+   }
+  ],
+  "findings": [
+   {
+    "slide": "18 \u2013 Summary: a VO\u2082 switch with a threshold, a reset and a sub-microsecond recovery",
+    "severity": "must",
+    "problem": "The two-line title breaks at the hyphen: line 1 ends with \"sub-\" and line 2 starts with \"microsecond recovery\". On the slide the examiners judge for the summary, this looks like a mistake.",
+    "fix": "Shorten `title` so the break falls at a word, e.g. \"Summary: a VO\u2082 switch that sets, resets and recovers within 1 \u00b5s\" (one or two clean lines). If \"sub-microsecond\" stays, type a non-breaking hyphen (U+2011)."
+   },
+   {
+    "slide": "3 \u2013 A neural network needs two devices: one stores, one fires",
+    "severity": "must",
+    "problem": "synapse_vs_neuron_iv.png (a wide asset, ratio 2.4) renders only about 8.2 in wide (~69 %), because the figCaption line and the takeaway card both take height. The axis labels, \"V_reset/V_set\" and the legend inside the sketch come out at ~9\u201310 pt. The source line also wraps to two lines just above the footer.",
+    "fix": "Delete `figCaption`. Move \"Sketches, not data\" into `source` and put the HRS/LRS/V_set definitions into the sketch (it already labels HRS/LRS) or into the notes. The figure then reaches ~84 %. Shorten `source` to \"Own drawing after the lab manual \u00b7 Aguirre 2024; Huang 2024; Liu 2023 (refs [1]\u2013[3])\" so it fits on one line."
+   },
+   {
+    "slide": "2 \u2013 Computers move data; brains compute where they store",
+    "severity": "should",
+    "problem": "von_neumann_vs_neuromorphic.png sits beside the card column at ~69 %. Its labels (\"data shuttled back and forth\", \"von Neumann architecture\", the legend) read at ~9 pt, and an empty band of ~1.4 in remains above the figure while the cards fill the full height.",
+    "fix": "Either switch to `kind: \"stats\"` (the 3 cards in a row on top, the figure full width underneath) or keep wide_figure and set `cardW: 3.0` with labels cut to one or two lines (\"data centres 2024: 1.5 % of world electricity\", \"one memory access vs one multiply-add\", \"the human brain, 86 billion neurons\", `cardH: 1.05`). That frees about 1 in of width for the figure."
+   },
+   {
+    "slide": "14 \u2013 Short pulses need more power: 1.6 mW did not switch R5C5, 4 to 5 mW set device 2p2",
+    "severity": "must",
+    "problem": "Too much text: a two-line title, two heads, a 2-line and a 3-line caption, and a 2-line source, so about 110 words outside the figures. The source wraps onto the footer zone. The left caption splits \"\u2248 9 / V\" across a line break.",
+    "fix": "Cut each `caption` to one line, e.g. left \"Measured = expected for a constant 51 k\u03a9: no switch\", right \"R halves within one 10 ns sample; 15 shots: delay 37 \u00b1 5 ns\". Move the rest (twice the entered amplitude, the 8 V/3 mW case) into `notes`. Use U+00A0 between numbers and units. Shorten `source` to \"Left: own measurement, 12 Nov 2026 \u00b7 right: supervisor's data, device 2p2, 22 Oct 2026; own evaluation\" so it fits on one line. A shorter title keeps it to one line: \"Short pulses need more power: 1.6 mW failed, 4\u20135 mW switched\"."
+   },
+   {
+    "slide": "15 \u2013 Device 2p2 recovers in 0.1 to 1 \u00b5s, more slowly at a higher readout voltage",
+    "severity": "must",
+    "problem": "This is the densest main slide: a two-line title, two heads, two figures each full of annotations, a 2-line and a 3-line caption, and a 2-line source touching the footer (~130 words). In time_scales_ladder.png the dashed 10 ns line runs through the heading \"(supervisor's data)\" and beside \"our sampling\". The pale sky label \"1.2 V\" in the left plot has low contrast on white.",
+    "fix": "Cut both `caption`s to one line (left: \"t\u2085\u2080 = 0.12 \u00b1 0.03 \u00b5s up to 0.95 V readout; 1.05 \u00b5s at 2.0 V\"; right: \"10 ns per point: resolves the recovery, only bounds the set\"). Move the group comparison text to `notes`. Shorten the source to one line with short refs (Schmid 2024; Pollner 2026). In the figure script, stop the dashed 10 ns line below the panel header box and darken the 1.2 V curve/label (Sky \u2192 Slate-blue, or use Amber/Purple for the middle levels). Title: \"Device 2p2 recovers in 0.1\u20131 \u00b5s, slower at a higher readout\" (one line)."
+   },
+   {
+    "slide": "16 \u2013 Our measured loop predicts an oscillator at 55 to 60 kHz",
+    "severity": "must",
+    "problem": "Colour meaning breaks here. In loadline_design.png the oscillation cycle's set and reset arrows and the word \"reset\" are green, but the deck uses green only for model/reference and hot/cold for set/reset (the right panel does use hot for the discharge). The frequency also differs between title (55\u201360 kHz), figure (55\u201361 kHz), slide 18 takeaway (55\u201360) and slide 27 caption (53\u201361). The captions are 2 lines each, with sub-subscripts (I_set, I_reset) that are unreadable.",
+    "fix": "In the figure script, draw the set jump arrow in Hot and the reset jump arrow and its label in Cold, and keep green only for the 10 k\u03a9 load line. Pick one range (the figure computes 55\u201361 kHz) and use it in `title`, the slide 18 `takeaway` and the slide 27 caption. Shorten the left `caption` to \"Oscillation needs R_S > 4.3 \u00b1 0.2 k\u03a9\" (the formula is on backup slide 27)."
+   },
+   {
+    "slide": "20 \u2013 Backup: thermal or field? The non-linearity scales with power, not with voltage",
+    "severity": "should",
+    "problem": "mechanism_power_vs_voltage.png (wide, 2-panel) renders only ~7 in wide (~60 %), because the 2-line title, the figCaption and the takeaway all take height. Tick labels read at ~8\u20139 pt, there are ~2.5 in of empty margin on both sides, and the orange label \"with V_c = 9 V (published device)\" runs into the right panel's y-axis line.",
+    "fix": "Shorten `title` to one line (\"Backup: the non-linearity scales with power, not voltage\") and move the `figCaption` into `notes` or `source`. That gains about 0.9 in of height and the figure grows to ~80 %. In the figure script, move the dashed-curve label right of the axis (x \u2265 0.4 V)."
+   },
+   {
+    "slide": "21 \u2013 Backup: in the LRS a metallic filament widens with the current",
+    "severity": "should",
+    "problem": "lrs_filament.png (wide) renders at ~8 in (~65 %) with large empty margins left and right, and tick labels read at ~10 pt. The 1-line figCaption repeats numbers that are already in the panels.",
+    "fix": "Delete `figCaption` (the plateau value and the reset point are annotated in the panels; put the slope \u22122.4 \u00b1 0.7 \u03a9 into `notes`) so the figure fills the width at ~84 %."
+   },
+   {
+    "slide": "23 \u2013 Backup: why the recovery slows down at a higher readout",
+    "severity": "should",
+    "problem": "relax_2p2_recovery_wide.png renders at ~8 in (~67 %). The 2-line centred figCaption ends right on the takeaway card's top edge.",
+    "fix": "Cut `figCaption` to one line (\"Entered readout levels; the device sees about twice as much\") and move the 1/t\u2085\u2080 re-analysis into `notes`. The figure grows and the collision with the card goes away."
+   },
+   {
+    "slide": "29 \u2013 Backup: from our switch to a neuron and to Ising machines",
+    "severity": "should",
+    "problem": "neuron_analogy.png renders at ~73 %, with its in-figure labels (\"input current charges C\", \"V_reset\") at ~10 pt. The takeaway (\"... minimise the same Ising energy\") repeats the title's second half and is not shown in the picture. The figCaption's superscripts collide with subscripts (\"V_set \u00b2\"). The source wraps to two lines.",
+    "fix": "Replace `takeaway` with what the figure shows (\"One VO\u2082 device plus a capacitor = integrate, fire, reset\") or drop it so the figure reaches ~90 %. Write the energy as \"C(V_set\u00b2 \u2212 V_reset\u00b2)/2\" using `V_{set}^{2}`, or move it to the notes. Shorten the source refs to one line."
+   },
+   {
+    "slide": "9 \u2013 Three pulses per shot; on a reference resistor the method agrees with DC within 2.5 %",
+    "severity": "should",
+    "problem": "The two-line title pushes the panel heads to ~0.25 in below it, and the slide carries ~90 words, including two 2-line captions. The right head says \"4.7 k\u03a9 resistor\" while every value shown is ~5.1 k\u03a9, which confuses the eye.",
+    "fix": "Shorten `title` to one line (\"On a reference resistor the pulse method agrees with DC within 2.5 %\", the sequence being in the left head). Change the right `head` to \"Check on a reference resistor (nominal 4.7 k\u03a9)\". Cut each caption to one line."
+   },
+   {
+    "slide": "12 \u2013 The resistance falls about a thousandfold at 61 \u00b0C",
+    "severity": "should",
+    "problem": "The \u224810\u00b3 card reads \"54 k\u03a9 \u2192 60 \u03a9\", the figure annotation reads \"54 k\u03a9 \u2192 61 \u03a9\".",
+    "fix": "Use one value (61 \u03a9, from the data) in the card `label`."
+   },
+   {
+    "slide": "25 \u2013 Backup: error budget of the pulsed resistance",
+    "severity": "should",
+    "problem": "The label \"CH1 arrives 7 ns later\" is orange (Hot), but the CH1 trace is the black dashed one; orange means set/heating everywhere else. There is a ~0.8 in empty gap between the caption and the takeaway, the figure is small (figW 4.6) and two table rows have three empty cells.",
+    "fix": "In the figure script, draw that label and its arrow in Ink or Slate. Set `figW: 5.2` and let the caption breathe, or reduce `rowH`. Put \"\u2014\" in the empty cells."
+   },
+   {
+    "slide": "5 \u2013 VO\u2082 turns from an insulator into a metal near 68 \u00b0C",
+    "severity": "should",
+    "problem": "The text column holds ~60 words beside a figure that already says insulator/metal, heating/cooling and the jump. The text and the picture repeat each other.",
+    "fix": "Cut `points` to three heads with one short line each (\"V\u2013V pairs open a 0.6 eV gap\", \"even chain, free electrons\", \"10\u00b3 jump, hysteresis\"), or raise `figW` to 7.0 and keep only the first-order point."
+   },
+   {
+    "slide": "22 \u2013 Backup: pulse powers, and why R5C5 did not switch",
+    "severity": "could",
+    "problem": "~75 words in the text column plus a 4-line centred figure note. \"4.7 / \u00b1 0.1 mW\" and \"\u2248 9 V\" break across lines, and the bar labels wrap with \"\u2248 9 V\" alone on a line.",
+    "fix": "Use U+00A0 inside \"4.7 \u00b1 0.1 mW\" and \"\u2248 9 V\". Cut the `points` to one line each. Move the method note (V = 2V_entered R/(R+100 \u03a9) \u2026) into `notes`."
+   },
+   {
+    "slide": "18 \u2013 Summary",
+    "severity": "should",
+    "problem": "The thumbnails are the full result plots shrunk to ~25 % (illegible text, no single feature stands out), and the second thumbnail renders shorter than the others, so the tile tops look uneven.",
+    "fix": "Give `items[].fig` cropped or simplified versions (for example only the loop with the two dots, only the R(T) step), or reuse the vo2_transition/device sketches. At minimum, use assets with the same aspect ratio so all four thumbnails have equal height."
+   },
+   {
+    "slide": "19 \u2013 Thank you",
+    "severity": "could",
+    "problem": "The closing slide leaves its lower third empty and has no picture, although every other slide has one.",
+    "fix": "Set `refSize` to 18 and add a small picture (photo_setup_labeled.png or the summary loop) if the `closing` pattern allows; otherwise add one line in `left` such as \"Questions welcome\", or move the acknowledgements to fill the height."
+   },
+   {
+    "slide": "4 \u2013 Contents",
+    "severity": "could",
+    "problem": "In the three_families.png card graphic, the body text (\"non-volatile memristor crossbars\") is ~11 pt, and ~1 in of white space remains above and below it.",
+    "fix": "Enlarge the figure (pattern figW if supported, or re-export the SVG at a taller ratio with 26 px labels)."
+   },
+   {
+    "slide": "11 \u2013 Only the device with the most power switched below 4 V",
+    "severity": "could",
+    "problem": "The figure label \"R5C5 (52 k\u03a9): sets at 2.9 V\" sits beside a title and slide 10 that say 2.8 V (mean 2.79).",
+    "fix": "Label it \"sets at 2.8 V\" (mean), or \"sets at 2.9 V in this loop\"."
+   },
+   {
+    "slide": "13 \u2013 The device is its own thermometer: the set starts in a hot spot",
+    "severity": "could",
+    "problem": "The source runs to two lines and nearly touches the footer.",
+    "fix": "Shorten `source`: \"Own analysis, R5C5 (5 and 12 Nov 2026) \u00b7 method: P\u00f3sa 2023 \u00b7 hot spot imaged: Kumar 2013\"."
+   },
+   {
+    "slide": "10\u201313 \u2013 Results run",
+    "severity": "could",
+    "problem": "Four slides in a row use the same cards-left / plot-right layout, which flattens the rhythm of the main results section.",
+    "fix": "Set `side: \"left\"` on slide 11 or 13 (figure left, cards right), or turn slide 12 into `wide_figure` with rt_r5c5_wide.png and the three numbers as `cards`."
+   },
+   {
+    "slide": "27 \u2013 Backup: the oscillator design in numbers",
+    "severity": "could",
+    "problem": "A ~0.8 in empty band sits under the caption. The circuit_oscillator.png labels are ~11 pt at figW 5.0. The caption gives 53\u201361 kHz against 55\u201361 on slide 16.",
+    "fix": "Raise `figW` to 5.6 and let the formula panel grow. Align the frequency range with slide 16."
+   },
+   {
+    "slide": "28 \u2013 Backup: R5C5 next to the group's published nanogap devices",
+    "severity": "could",
+    "problem": "A table-only slide, against the deck rule that every slide has a figure. The source wraps to two lines.",
+    "fix": "Acceptable in backup. Optionally add `fig: \"timt_in_context.png\"` with `figW` ~4.5 and narrow the third column, and shorten the source to one line."
+   },
+   {
+    "slide": "1 \u2013 Title",
+    "severity": "could",
+    "problem": "The chip photo is reused on slide 7, so the first look at R5C5 is not new there. The setup photo's callout boxes are small (~11 pt).",
+    "fix": "Keep only photo_setup_labeled.png on the title panel, larger (single `fig`), and leave the chip close-up for slide 7."
+   }
+  ]
+ },
+ {
+  "lens": "Examiner with the course evaluation form (TALK_GUIDELINES.md): checked all 29 rendered slides (19 main, 10 backup) one by one, summed the time budgets in the notes and spot-checked numbers against the lab report main.tex, LAB_CONTEXT.md and Research/notes/_consistency.md.",
+  "overall": "This is a strong deck that already meets most formal requirements.\n\n**What passes:**\n- The title slide has the name, the date (26 Nov 2026) and the affiliation (BME, Faculty of Natural Sciences).\n- The contents slide (4) comes after the motivation and before any depth.\n- The motivation (slides 1\u20133) is about 2:30. It stays with two ideas, data movement and the synapse/neuron split, and is illustrated and sourced.\n- Methods and background are drawn as schematics, and Z0, \u03b7, V_in, V_trans, R_S, V_bias and t50 are defined on the slide.\n- Every main slide carries a figure. A section bar and slide numbers are on every slide except the title.\n- Source lines are present everywhere, and there are no program screenshots.\n- No relative difference of Celsius values is used. \"1.9 \u00d7\" is a ratio of temperature rises, which is allowed.\n- Failures (no pulsed switch on R5C5, oscillator not built, single R(T) run) are spread out and told as lessons or predictions, not collected in one place.\n- The summary re-shows the four result figures, and an outlook follows. The backup slides answer the expected questions well.\n\n**Time plan:** the [m:ss] budgets sum to exactly 20:00. But the notes hold 2732 words, about 137 wpm against the deck's own stated 130 wpm. That is about 21:00 at the stated rate, with no slack for the pauses between parts that the guideline asks for.\n\n**Main risks in front of this audience:**\n- Several main slides contradict the backup or the record:\n  - slide 14 says R stayed constant, while B3 says it fell 12 %;\n  - slide 9 says \"agrees within 2.5 %\", while B6 says they \"differ by 2.5 % (2\u03c3)\";\n  - slide 15 says \"10 ns resolves the recovery\", while B4 and the report give 50 ns;\n  - the bulk value is 68 \u00b0C on slides 5 and 12 against 67 \u00b0C on B5.\n- Slide 6 states an electrode and substrate stack (Pt/Ti, SiO\u2082/Si) that the manual does not document, in front of the group that made the chip.\n- Slide 13's title states the hot spot as fact; it is an inference.\n- The supervisor whose data carry two result slides is not named in the acknowledgements.\n\n**Scores, criteria a\u2013f, 1 to 5 each:**\n- a) Structure: 4\n- b) Introduction: 5\n- c) Methodology: 4\n- d) Own results: 4\n- e) Conclusion: 4\n- f) Visual and formal: 4\n\nThe reasons are in the scores.",
+  "scores": [
+   {
+    "criterion": "a) Structuring the content",
+    "score": 4,
+    "why": "Clear Motivation, Background, Methods, Results, Outlook, Summary arc with a contents slide and a section bar, but the notes run about 21 min at the deck's own 130 wpm and Outlook sits before Summary, against the order the guideline describes."
+   },
+   {
+    "criterion": "b) Introduction",
+    "score": 5,
+    "why": "About 2.5 min, two focused ideas with own schematics and sourced numbers, ending on why a volatile switch matters."
+   },
+   {
+    "criterion": "c) Presentation of the methodology",
+    "score": 4,
+    "why": "Both set-ups are drawn and every quantity is defined, and the pulsed method is validated, but the '2.5 % agreement' is a 2\u03c3 discrepancy with both values 10 % above nominal, and the electrode/substrate stack on slide 6 is not documented by the manual."
+   },
+   {
+    "criterion": "d) Presentation of own results",
+    "score": 4,
+    "why": "Strong own analysis with uncertainties on the headline values, but slide 14 contradicts B3, slide 13 states an inference as fact, and several card values (0.20 mW, 1.6 mW, 4\u20135 mW) carry no uncertainty."
+   },
+   {
+    "criterion": "e) Adequate conclusion",
+    "score": 4,
+    "why": "The summary repeats the four results with their figures and names a concrete next experiment, but the acknowledgements do not name the supervisor whose data carry two result slides."
+   },
+   {
+    "criterion": "f) Visual quality, clarity, formal aspects",
+    "score": 4,
+    "why": "A clean, consistent, colour-blind-safe design with slide numbers and sources, but there are four two-line titles, a few undefined abbreviations (VO\u2082, CMOS, SMD, Max-Cut, C_c) and small number mismatches between slides."
+   }
+  ],
+  "findings": [
+   {
+    "slide": "Whole deck (time plan, notes of slides 1\u201319)",
+    "severity": "must",
+    "problem": "The budgets sum to exactly 20:00, but the notes hold 2732 words, about 137 wpm. At the 130 wpm the deck itself assumes (deck_spec.js header), that is about 21:00. There is zero slack for the pauses between parts, for pointing, or for nerves, and an overrun loses points.",
+    "fix": "Cut about 200 words to reach about 2600 (20:00 at 130 wpm), ideally about 2450 for 30 s of slack. Slide 13 notes (232 words): drop the 'against the voltage the same data do not fall on a line' aside, which lives in B1. Slide 14 notes (223 words): drop the clipping explanation, which lives in B3, and the 'In DC the device has time to warm up' sentence. Slide 2 notes (183 words): shorten the IEA sentence. Rehearse with a stopwatch."
+   },
+   {
+    "slide": "19 Thank you (acknowledgements)",
+    "severity": "must",
+    "problem": "The person whose data set (device 2p2) carries slides 14, 15 and 18 appears only as 'Our laboratory supervisor'. The audience is that research group, and the guideline asks to acknowledge all contributors by name. No funding or grant line is given, although the group's papers carry one.",
+    "fix": "Write the supervisor's name and role (e.g. '<Name>, laboratory supervisor: guidance and the 22 Oct 2026 data set of device 2p2'). Add the funding line printed in the lab manual or in P\u00f3sa 2023 / Schmid 2024 if it applies to these samples, and 'Department of Physics, BME: the laboratory'. Say the supervisor's name aloud in the notes."
+   },
+   {
+    "slide": "14 Short pulses need more power: 1.6 mW did not switch R5C5, 4 to 5 mW set device 2p2",
+    "severity": "must",
+    "problem": "The main slide says 'Transmitted signal = signal expected for a constant 51 k\u03a9' and shows the inset 51 \u00b1 2 / 51.0 \u00b1 0.4 (before/during), i.e. no change. Backup B3 (slide 22) says R fell by 12 \u00b1 3 % during the pulse and explicitly corrects the report. An examiner who sees both will ask which one is true.",
+    "fix": "Make the main slide agree with B3. Caption: 'R fell by 12 \u00b1 3 % during the pulse but did not switch (constant-51 k\u03a9 curve shown for comparison)'. Either replace the 'before' point in the inset with the 62 k\u03a9 low-voltage reading of the same hour, or drop the inset and keep 'no set' as the message. Adjust the notes accordingly."
+   },
+   {
+    "slide": "6 In a 30 nm gap the current heats the VO\u2082 to its transition",
+    "severity": "must",
+    "problem": "The cross-section states Pt (60 nm) / Ti (5 nm) electrodes on 50 nm VO\u2082 on SiO\u2082 on Si, credited 'after the lab manual (Fig. I.3.1b)'. Research/notes/_consistency.md records that the manual names no electrode metal or substrate: p. 11 gives only the ~30 nm active region and the 150 \u00b5m pads. Pt/Ti comes from LAB_CONTEXT, and the substrate of chip VO2_Sp_150804_chip4 is undocumented. B9 (slide 28) says the published devices are Au/Ti on VO\u2082/V\u2082O\u2085. Presenting an unverified stack as fact to the group that made the chip is a credibility risk.",
+    "fix": "Label the layers that are not documented: substrate 'not documented', electrodes 'Pt/Ti (lab information)', or neutral 'metal electrodes'. Change the source line to 'own drawing; layer stack schematic, not documented for this chip'. Better: ask the supervisor today and draw what they say."
+   },
+   {
+    "slide": "13 The device is its own thermometer: the set starts in a hot spot",
+    "severity": "should",
+    "problem": "The title states as fact what the takeaway calls 'consistent with \u2026 a field contribution is not excluded'. LAB_CONTEXT says the hot spot 'stays an inference'. The examiners published a field-assisted mechanism for these devices.",
+    "fix": "Retitle as an inference, e.g. 'The device as its own thermometer: on average only 44 \u00b0C at the set, so a hot spot must trigger it' or 'The mean device stays at 44 \u00b0C: a thermal set needs a hot spot'. Keep the takeaway as it is."
+   },
+   {
+    "slide": "13 The device is its own thermometer: the set starts in a hot spot",
+    "severity": "should",
+    "problem": "Several numbers on this slide do not match each other:\n- The figure label '1.9 \u00d7 the mean rise (135 \u00b1 9 K/mW)' does not match the slopes: 135/60 = 2.25. The 1.9 is the ratio of the needed rise (about 36 K) to the measured rise at the set (about 19 K), not of the slopes. LAB_CONTEXT says 2 to 3 times.\n- The card gives '44 \u00b1 1 \u00b0C' while the figure gives 44.3 \u00b1 0.8 \u00b0C.\n- The '0.20 mW' reset card has no uncertainty, whereas B2 gives 0.201 \u00b1 0.001 mW.",
+    "fix": "Fix the numbers in three places:\n- Write 'needed hot spot: 2.2 \u00d7 the mean slope (135 \u00b1 9 K/mW), i.e. 1.9 \u00d7 the measured rise at the set', or give only one of the two.\n- Use the same value on the card and in the figure (44.3 \u00b1 0.8 \u00b0C, or round both to 44 \u00b1 1 \u00b0C).\n- Make the card read '0.201 \u00b1 0.001 mW at the reset (three loops)'."
+   },
+   {
+    "slide": "9 Three pulses per shot; on a reference resistor the method agrees with DC within 2.5 %",
+    "severity": "should",
+    "problem": "The title has two messages and spins the result. Backup B6 (slide 25) says 'Open: pulsed and DC differ by 2.5 % (2\u03c3); every method reads 10 % above the nominal 4.7 k\u03a9'. The main slide calls the resistor '4.7 k\u03a9' and shows 5.17 without comment. The examiners will ask why a 4.7 k\u03a9 resistor reads 5.17.",
+    "fix": "One message per title, e.g. 'On a reference resistor the pulsed method reproduces DC to 2.5 %'. Move 'three pulses per shot' to the left panel head. Add to the right caption: 'all methods read 5.0\u20135.2 k\u03a9, 10 % above the nominal 4.7 k\u03a9 (open)'. In the notes, say '2.5 %, about twice our estimated error' rather than 'agrees'."
+   },
+   {
+    "slide": "15 Device 2p2 recovers in 0.1 to 1 \u00b5s, more slowly at a higher readout voltage",
+    "severity": "should",
+    "problem": "The right caption and the ladder say 'Our 10 ns per point resolves the recovery'. The report (main.tex l. 356) and B4 (slide 23) say the time resolution is limited by the 50 ns average. With t50 = 0.12 \u00b5s, 'resolves' is overstated. The readout levels in the legend (0.6\u20132.0 V) are entered amplitudes, but that is said only in the backup; the device sees about twice as much.",
+    "fix": "Caption: 'Points every 10 ns, averaged over 50 ns: the recovery (0.12 \u00b5s) is just resolved, the set only bounded'. Legend header: 'readout level (entered; about 2\u00d7 on the device)'. Optionally shorten the title to one line: 'Device 2p2 recovers in 0.1\u20131 \u00b5s, slower at higher readout'."
+   },
+   {
+    "slide": "14 Short pulses need more power: 1.6 mW did not switch R5C5, 4 to 5 mW set device 2p2",
+    "severity": "should",
+    "problem": "The headline numbers carry no uncertainty (1.6 mW, 4\u20135 mW, below 3 mW), although B3 has them (1.58 \u00b1 0.04, 4.7 \u00b1 0.1, 2.7 \u00b1 0.2 mW). The two-line title holds two facts. R2C5, also pulse-tested by us (report Table: 2.0 V, 667 ns, no switch), is omitted.",
+    "fix": "Title: 'Short pulses need several milliwatts: R5C5 did not switch at 1.6 mW'. Panel heads: '1.58 \u00b1 0.04 mW for 333 ns' and '4.7 \u00b1 0.1 mW: set; 2.7 \u00b1 0.2 mW: no set'. Add one line to the left caption: 'R2C5 (2.0 V, 667 ns): no switch either'."
+   },
+   {
+    "slide": "16 Our measured loop predicts an oscillator at 55 to 60 kHz",
+    "severity": "should",
+    "problem": "The frequency ranges do not agree, and none of them states its spread:\n- the title says 55 to 60 kHz;\n- the figure on the same slide says 55\u201361 kHz, and the caption says period 17\u201318 \u00b5s (plot: 16.5\u201318.2 \u00b5s);\n- the summary (slide 18) says 55\u201360;\n- B8 (slide 27) says 53\u201361 and 50\u201367;\n- the V_set drift gives 42\u201370 (B8 notes) or 45\u201370 (LAB_CONTEXT).",
+    "fix": "Pick one statement and use it everywhere, e.g. 'about 58 kHz (55\u201361 kHz; 45\u201370 kHz over the V_set drift)'. Title: 'Our measured loop predicts an oscillator near 58 kHz'. Use the same wording in the slide 18 takeaway, and align the caption period with the plot (16.5\u201318.2 \u00b5s)."
+   },
+   {
+    "slide": "5 VO\u2082 turns from an insulator into a metal near 68 \u00b0C / 12 The resistance falls about a thousandfold at 61 \u00b0C",
+    "severity": "should",
+    "problem": "The bulk transition is 68 \u00b0C on slides 5 and 12 (title, sketch, dashed line 'bulk VO\u2082: 68 \u00b0C') but '340 K \u2248 67 \u00b0C' and '66.9 \u00b0C (Pouget 2021)' on B5 (slide 24). The notes say 'our transition is 7 kelvin lower', which is 6 K from 66.9.",
+    "fix": "Use one reference value everywhere: '\u2248 340 K (67 \u00b0C)' with Pouget 2021, or 68 \u00b0C with Morin 1959 cited. Make the slide 12 dashed line and the notes ('6 to 7 K lower') consistent with B5."
+   },
+   {
+    "slide": "12 The resistance falls about a thousandfold at 61 \u00b0C",
+    "severity": "should",
+    "problem": "The values on this slide are not quoted consistently:\n- The hysteresis, a temperature difference, is quoted as '2.7 \u00b1 0.4 \u00b0C'. It is not a relative difference, but a difference belongs in kelvin, and the notes elsewhere use K.\n- The card says 60 \u03a9 for the metallic state while the plot says 61 \u03a9.\n- '54 k\u03a9' and '\u224810\u00b3' carry no uncertainty.",
+    "fix": "Write 'hysteresis 2.7 \u00b1 0.4 K'. Use 60 \u03a9 in both places, or 61 \u03a9 in both. Write '54.3 \u00b1 0.3 k\u03a9 \u2192 60 \u03a9' (B7 has the value)."
+   },
+   {
+    "slide": "9, 12 (time plan / storyline order) and 4 Contents",
+    "severity": "could",
+    "problem": "The guideline suggests a short pause and an announcement before each major part, optionally with a divider slide. The deck relies on the section bar and on one-sentence bridges in the notes. Outlook (slides 16\u201317) comes before Summary, whereas the guideline describes summary first, then applications and outlook briefly.",
+    "fix": "Keep the order: it is defensible, because the oscillator is an outlook built on results. Write an explicit pause and 'Part 3: methods' style announcements into the notes at slides 5, 7, 10 and 16. If you want the guideline order, move slide 17 after the summary and shorten it to 20 s."
+   },
+   {
+    "slide": "2 Computers move data; brains compute where they store",
+    "severity": "could",
+    "problem": "The outside numbers have no uncertainty or range: '\u2248 200 \u00d7' depends on technology node (Sze et al. give a range), and '\u2248 20 W'. 'Multiply-add' is not defined for a physics audience.",
+    "fix": "Write '\u2248 200 \u00d7 (45 nm CMOS, Sze 2017)' or 'two to three orders of magnitude'. 'Multiply-add: one step of a neural network' fits in the card label."
+   },
+   {
+    "slide": "Whole deck (abbreviations)",
+    "severity": "could",
+    "problem": "Several names never appear written out on a slide:\n- VO\u2082 is never written as 'vanadium dioxide' (said only in the notes);\n- CMOS on slide 4;\n- AO0/AI0+/AI1+ and PT-1000 on slide 7 (named, but not what they are);\n- SMD on slide 9;\n- the device names R5C5/R1C1 (row/column) and '2p2' / 'chip 4';\n- C_c and Max-Cut on slide 17;\n- \u03c3_trans, \u03c3_in, \u03c3_\u03b7 on B6.",
+    "fix": "Write each out once, where it first appears:\n- Slide 1 subtitle or slide 5: 'vanadium dioxide (VO\u2082)'.\n- Slide 4: 'CMOS: standard silicon transistors'.\n- Slide 7: 'AO0: analogue output; AI0, AI1: analogue inputs; PT-1000: platinum thermometer'.\n- Slide 9: 'SMD (surface-mount) resistor'.\n- Slide 7: 'R5C5: row 5, column 5'.\n- Slide 14: '2p2: device of the same chip 4 measured by our supervisor'.\n- Slide 17: 'C_c: coupling capacitor; Max-Cut: split a graph into two groups cutting the most edges'."
+   },
+   {
+    "slide": "11 Only the device with the most power switched below 4 V",
+    "severity": "could",
+    "problem": "The plot label says 'sets at 2.9 V' directly after slide 10's '2.8 V' (2.79 \u00b1 0.09), without saying it is loop 1. The resistances 52 k\u03a9 and 83\u201391 k\u03a9 carry no uncertainty, although the report gives 52.3 \u00b1 0.4 k\u03a9. 'The cleanest surface' is the supervisor's visual judgement, not a measurement.",
+    "fix": "Label 'R5C5 (52.3 \u00b1 0.4 k\u03a9): sets at 2.9 V in loop 1'. Write 'visibly the cleanest surface (supervisor's choice)'."
+   },
+   {
+    "slide": "10 The device switches on at 2.8 V and off at 0.3 V",
+    "severity": "could",
+    "problem": "Slide 10 uses V_drive while slide 7 calls the same quantity AO0 / V_AI0, so the reader has to connect two names for one voltage.",
+    "fix": "On slide 7, label the source voltage 'V_drive (= V_AI0)'. Use V_drive in both places."
+   },
+   {
+    "slide": "6 In a 30 nm gap the current heats the VO\u2082 to its transition",
+    "severity": "could",
+    "problem": "The top view carries a '500 nm' scale bar, but the source line says 'not to scale'. The text claims 'Joule heating together with field-assisted conduction triggers the transition' without restriction, whereas slide 13 later argues for a mainly thermal set in this device.",
+    "fix": "Remove the scale bar, or drop 'not to scale' if the top view is to scale. Write 'In the group's published devices: Joule heating together with field-assisted conduction', as the notes already say."
+   },
+   {
+    "slide": "8 Pulsed set-up: the transmitted pulse measures R(t) every 10 ns",
+    "severity": "could",
+    "problem": "\u03b7 = 0.98 \u00b1 0.01 is our throughput measurement, but the report used \u03b7 = 0.96 for the supervisor's 2p2 data (main.tex Table, l. 431). '1 sample = 33 ns' at the generator is unexplained.",
+    "fix": "If 2p2 was evaluated with 0.96, add '\u03b7 = 0.96 for the 2p2 data set' to the 2p2 slides or B6, or re-evaluate with 0.98 and say so. Delete '1 sample = 33 ns', or explain it in a few words (generator time step)."
+   },
+   {
+    "slide": "9, 14, 15, 18 and 20 (B1) (two-line titles)",
+    "severity": "could",
+    "problem": "The titles of slides 9, 14, 15 and 18, and of B1 (slide 20), wrap to two lines. The slide 18 title breaks inside 'sub-/microsecond'. Long titles carry two messages and compress the figure area.",
+    "fix": "Shorten each to one line:\n- slide 18: 'Summary: a VO\u2082 threshold switch that recovers in under 1 \u00b5s';\n- slide 9 and slide 14: see their findings above;\n- slide 15: 'Device 2p2 recovers in 0.1\u20131 \u00b5s, slower at higher readout'."
+   },
+   {
+    "slide": "19 Thank you",
+    "severity": "could",
+    "problem": "The lower third of the right column is empty. The reference list omits sources used on main slides (Kumar 2013, Pollner 2026, IEA 2025, Sze 2017) while saying they are on the slides, which is acceptable.",
+    "fix": "Add Pollner et al. 2026 (the group's oscillator paper) to the list as [8], or enlarge the type to fill the column. Optionally add a small own photo of the chip to close visually."
+   },
+   {
+    "slide": "24 Backup: the transition in context, and the activation energy",
+    "severity": "could",
+    "problem": "E_a on heating is 0.25 \u00b1 0.01 eV (fit 30\u201350 \u00b0C) here, but 0.24 \u00b1 0.01 eV (28\u201342 \u00b0C) in LAB_CONTEXT and the G2a chapter. The \u00b1 0.01 is smaller than the fit-range dependence of 0.24\u20130.26 quoted in the notes.",
+    "fix": "Quote 'E_a = 0.25 \u00b1 0.02 eV (fit-range dependence included)'. Make the study file and the deck agree, or name the fit range on the slide."
+   },
+   {
+    "slide": "25 Backup: error budget of the pulsed resistance",
+    "severity": "could",
+    "problem": "The 4 V-range row gives R = 4.5 \u00b1 1.1 k\u03a9 (\u00b124 %), but slide 9 calls the 4 V scatter '\u00b140 %' (half the 16\u201384 % spread). The two figures for the same data differ without explanation.",
+    "fix": "State which one is per-point scatter and which is the estimated error of the mean. Alternatively, use the same measure on both slides (e.g. 'per-point scatter \u00b140 %, error estimate \u00b11.1 k\u03a9')."
+   },
+   {
+    "slide": "28 Backup: R5C5 next to the group's published nanogap devices",
+    "severity": "could",
+    "problem": "This is a text-only table slide, and the guideline prefers a figure when data can be plotted. The R5C5 current '0.09 mA' has no uncertainty.",
+    "fix": "Acceptable as a backup slide. If time allows, turn the set-power and set-voltage rows into a small bar comparison, ours against 2023 and 2024. Write '0.092 \u00b1 0.00x mA'."
+   },
+   {
+    "slide": "20 Backup: thermal or field? The non-linearity scales with power, not with voltage",
+    "severity": "could",
+    "problem": "In the right panel, the label 'with V_c = 9 V (published device)' runs into the y-axis line. The points above the linear fit near P_set (left panel) are not discussed on the slide, and an examiner may read them as the field term.",
+    "fix": "Move the orange label right of the axis. Add a short note in the left panel: 'above 0.8 P_set: faster than linear (hot spot, or field?)', which matches the notes."
+   }
+  ]
+ },
+ {
+  "lens": "Speaking coach: whether each speaker note can be spoken in its time budget at 130 words per minute, how easy it is to say, how it is built (message, then the figure, then the bridge), whether the slide supports what is said, how the two failures are handled, the summary, and whether the backup slides cover the likely questions (checked against S2_question_bank.tex \u00a71, the 15 most likely questions).",
+  "overall": "The notes are well built. Every main note opens with the time budget, and the budgets add up to exactly 20:00 (1200 s). Almost every note states the slide's message first, walks through the figure and ends with a bridge. The two failures (four of five devices silent, on slide 11; the 333 ns pulse on R5C5, on slide 14) are each told once, as a lesson. The problem is length. The 19 main notes hold 2732 written words, which is already 21:01 at 130 wpm. Counted as spoken, with \"2.79 \u00b1 0.09\" read out in full, they are about 2850 words: 22 minutes at 130 wpm, and about 24 minutes at the 120 wpm a non-native speaker who points at the slide will really manage. STORYLINE and AUTHOR_NOTES call 137 wpm \"slack\". That is backwards: above 130 wpm the talk runs over, and the earlier coach's 16:45 warning still applies. Every main note except slide 4 is over its budget.\n\nI wrote replacement notes for all 19 slides (in the findings below). Their numbers are spelled out the way they are said, and no sentence is longer than 25 words. In spoken words they total 2535: 19:30 at 130 wpm and about 21:00 at 120 wpm. The new budgets still sum to 1200 s: slide 7 1:10, slide 10 1:30 and slide 18 0:55; every other slide keeps its budget.\n\nHe must still rehearse with a stopwatch and have a \"cut if late\" list ready, about 60 s in all:\n- slide 2: drop \"By twenty thirty, the agency expects more than twice as much.\"\n- slide 12: drop the group-comparison clause.\n- slide 15: drop the two literature sentences (the slide shows them).\n- slide 17: drop everything between \"From left to right\" and \"Maher\".\n- slide 9: drop \"The DC sweep, the green line, gives five point one seven\" and point at the line instead.\n\nBeyond length, these are the main issues:\n- The summary note runs over a minute and adds a next step (a slower temperature ramp) that no slide shows.\n- Slide 13 states the hot spot as a fact. The slide itself says only \"consistent with\", and the audience found a field contribution in their own devices.\n- Slide 14 does not say that its delay is counted on the plateau. S2 gives the group's own definition (from 10 % of the edge) as 78 \u00b1 3 ns, against the deck's 37 \u00b1 5 ns.\n- The inset on slide 14 still shows the report's \"during 51.0 \u00b1 0.4 k\u03a9\", which backup 22 corrects.\n\nThe backups cover 11 of the 15 most likely questions in S2. Three that deserve a backup slide have none: the incubation time by the group's definition, the energy per set against their femtojoules, and current noise before the set. A fourth, \"what would you measure next\", has only fragments. The backup notes are 108 to 133 s long, too long to say as answers. Each needs a short spoken answer of about 30 words.",
+  "scores": [
+   {
+    "criterion": "Timing (budgets add up, notes fit their budgets)",
+    "score": 2,
+    "why": "Budgets sum to 20:00, but every main note except slide 4 is over budget; about 22 min spoken at 130 wpm, about 24 min at 120 wpm."
+   },
+   {
+    "criterion": "Sayability for a non-native speaker",
+    "score": 3,
+    "why": "Mostly short sentences, but sentences of 31 to 44 words on slides 2, 3, 9, 12, 16, 17, 18 and 19; numbers written as digits with \u00b1 are hard to read aloud."
+   },
+   {
+    "criterion": "Structure (message, then figure walk, then bridge)",
+    "score": 4,
+    "why": "Consistent on every slide; the bridges are good."
+   },
+   {
+    "criterion": "Fidelity to the slide",
+    "score": 3,
+    "why": "Some things said are not on the slide (52 to 31 k\u03a9 on slide 13, the slower ramp on slide 18, 100 kHz against the slide's 90 kHz on slide 16); some things on the slide are never said (the 'after' diamond on slide 12, the inset on slide 14)."
+   },
+   {
+    "criterion": "Summary and failures",
+    "score": 3,
+    "why": "The two failures are handled well; the summary runs about 70 s and adds an unsupported item."
+   },
+   {
+    "criterion": "Backup coverage of likely questions",
+    "score": 3,
+    "why": "11 of the 15 most likely questions in S2 are covered; incubation time, energy per set and noise are missing; the notes are too long to say as answers."
+   }
+  ],
+  "findings": [
+   {
+    "slide": "All main slides (1\u201319): overall timing",
+    "severity": "must",
+    "problem": "The budgets sum to exactly 20:00 with no slack. The notes hold 2732 written words (21:01 at 130 wpm), about 2850 counted as spoken, which is about 22 min at 130 wpm and about 24 min at 120 wpm. STORYLINE and AUTHOR_NOTES call 136\u2013137 wpm 'slack'; at that rate the talk overruns. A non-native speaker who points at the slide and pauses between parts, as the guidelines ask, will run 2 to 4 minutes over, and that loses points under structure and formal aspects.",
+    "fix": "Use the replacement notes in the findings below. They total 2535 spoken words: 19:30 at 130 wpm, about 21:00 at 120 wpm. New budgets: 1 0:20, 2 1:20, 3 0:50, 4 0:30, 5 1:00, 6 1:00, 7 1:10, 8 1:00, 9 1:10, 10 1:30, 11 0:40, 12 1:25, 13 1:40, 14 1:40, 15 1:25, 16 1:15, 17 0:45, 18 0:55, 19 0:25, which sum to 1200 s. Rehearse twice with a stopwatch. Keep a cut-if-late list of about 60 s: on slide 2 drop the 2030 sentence; on slide 12 drop the group-comparison clause; on slide 15 drop the two literature sentences; on slide 17 drop from 'From left to right' to 'Maher'. Correct the '137 wpm = slack' line in STORYLINE.md and AUTHOR_NOTES.md."
+   },
+   {
+    "slide": "18 Summary",
+    "severity": "must",
+    "problem": "The note is 151 words, about 70 s against its own 1:05 budget, and the brief asks for less than a minute. It adds a next step that no slide shows ('repeat the temperature run at the recommended slower ramp'), which hints at a third failure that was never mentioned. It also repeats details such as 'verified to 2.5 percent'. It says 'the set starts in a hot spot', which is stronger than slide 13's 'consistent with'. It does not credit the 2p2 numbers as our evaluation of the supervisor's data.",
+    "fix": "Replace with (113 words, about 52 s):\n[0:55]\nTo sum up: one vanadium dioxide nanogap switch has what the firing part of a neuron needs: a threshold, a reset, and a recovery below a microsecond. First, the loop: on at two point eight volts, off at zero point three, in all four loops. Second, the transition: the resistance falls a thousandfold at sixty-one degrees. Third, the heat: the device is its own thermometer, and the set fits a hot spot. Fourth, the dynamics, from our evaluation of our supervisor's data: the set within thirty nanoseconds, the recovery in a tenth to one microsecond. Next, we will build the predicted oscillator at fifty-five to sixty kilohertz, and then couple two of them."
+   },
+   {
+    "slide": "13 The device is its own thermometer: the set starts in a hot spot",
+    "severity": "must",
+    "problem": "The note is 232 words, about 107 s against 1:40. Its first sentence states the hot spot as a fact ('it tells us that the set starts in a hot spot'), but the slide's takeaway says only 'consistent with'. This audience found a field contribution in its own devices and will push on this. The note gives numbers that are not on the slide ('from 52 to 31 kilo-ohms'). It brings in the voltage-scaling argument, which belongs to backup 20. 'Thermal resistance' is printed on the card but never said. 'The 0.24 that keep such a hot spot at the cooling transition' is hard to say.",
+    "fix": "Replace with (210 words, about 97 s):\n[1:40]\nThe device can be its own thermometer, and it points to a set that starts in a hot spot. Before the set, the resistance falls. With the heating curve of the last slide, I turn each resistance into an effective temperature. The plot shows this temperature against the power, bias times current, for all four loops. The points lie on a straight line. Its slope is the thermal resistance: sixty kelvin per milliwatt, plus or minus six. So the bending of the curve is mostly Joule heating. Now look at the grey band: the set. There the effective temperature is only forty-four degrees, sixteen kelvin below the transition. But a resistance measures an average over the current path, and the switch is decided at the hottest point. A hot spot with about twice the mean temperature rise, the dashed line, reaches the transition right at our set power. The reset fits too. The device falls back at zero point two milliwatts; a hot spot at the cooling transition needs zero point two four. So our data are consistent with a thermal set in a hot spot. They do not exclude a part played by the electric field, which the group found in its own devices. How fast is the switching?\n(Also consider softening the slide title to '\u2026: the set points to a hot spot'.)"
+   },
+   {
+    "slide": "14 Short pulses need more power: 1.6 mW did not switch R5C5, 4 to 5 mW set device 2p2",
+    "severity": "must",
+    "problem": "The note is 223 written words, about 103 s against 1:40, and about 106 s spoken. It never says that the delay is counted from the start of the pulse plateau. The group defines incubation from 10 % of the rising edge, which S2 gives as 78 \u00b1 3 ns for the same shots, so an examiner who hears '37 ns' will compare it with their own definition. 'Six times the DC set power' is fine. 'For the dynamics we therefore evaluated a data set that our supervisor had recorded on a neighbouring device, 2p2, on the same chip with the same set-up' is a 30-word sentence with a nested clause.",
+    "fix": "Replace with (209 words, about 96 s):\n[1:40]\nWith short pulses, switching needs much more power than in DC. On the left is our device R five C five, under a pulse of three hundred and thirty-three nanoseconds. The black transmitted signal matches the green dashed curve, which assumes a constant fifty-one kilo-ohms: no switch. The device saw about nine volts and one point six milliwatts, six times the DC set power. I say about nine volts because a high resistance sees twice the entered amplitude, and our reference channel clipped. So for the dynamics, we evaluated data that our supervisor recorded on a neighbouring device, two p two: same chip, same set-up. On the right is its resistance during the pulse. At about eight volts, the grey curve, it does not switch either. At about ten volts and four to five milliwatts, the orange curve, it waits thirty nanoseconds on the plateau. Then its resistance halves between two points. Over fifteen shots, the delay on the plateau is thirty-seven nanoseconds, plus or minus five, and the halving takes one to three points. So our sampling only gives an upper limit for the set: thirty nanoseconds. The lesson: in DC the device has time to warm up; a short pulse needs several milliwatts. And after the pulse?"
+   },
+   {
+    "slide": "15 Device 2p2 recovers in 0.1 to 1 \u00b5s, more slowly at a higher readout voltage",
+    "severity": "must",
+    "problem": "The note is 198 written words, about 91 s against 1:25, and about 98 s spoken because it holds 16 numbers. 'With 20 picosecond pulses and almost no voltage left on the device, the group's 30 nanometre gaps set within 15 to 30 picoseconds and recover within 600' is a 29-word string of numbers, and its last number has no unit. 'That is what we measured' only fills time.",
+    "fix": "Replace with (180 words, about 83 s):\n[1:25]\nAfter the pulse, device two p two is back in the high resistance state within a tenth of a microsecond to one microsecond. It is slower at a higher readout voltage. The left plot shows the resistance after the pulse, for six readout levels, from zero point six volts in blue to two volts in orange. I use t fifty, the time to get half-way back. Up to zero point nine five volts, t fifty is zero point one two microseconds, from eight shots. At two volts it is about one microsecond, from one shot. The curves are not exponential. The resistance first creeps up, then jumps back. The reason is the readout itself: its power keeps the conducting filament warm. The right picture puts our times on one scale with the literature. Our ten nanoseconds per point resolve the recovery, but only bound the set. With twenty picosecond pulses, the group's thirty nanometre gaps set within fifteen to thirty picoseconds. They are back within six hundred picoseconds. One task was left, and our numbers predict what it would show."
+   },
+   {
+    "slide": "10 The device switches on at 2.8 V and off at 0.3 V",
+    "severity": "must",
+    "problem": "The note is 192 written words, about 89 s against 1:25, and about 100 s spoken because of 12 numbers. It gives the 52 k\u03a9 high-resistance value, which is not on this slide (it is on slide 11). Its two closing sentences are hard to say: '2.79 plus or minus 0.09 volts, the reset voltage 0.29 plus or minus 0.03'.",
+    "fix": "Raise the budget to 1:30 (taken from the summary) and replace with (190 words, about 88 s):\n[1:30]\nOur device switches on at about two point eight volts and off at about zero point three. The plot shows the current against the bias on the device, for the first loop of device R five C five. Start at zero, on the blue branch: the high resistance state. At the orange dot, the set point, the device switches. The bias collapses and the current jumps above one milliampere. The jump runs along the dashed line, the load line of the series resistor. The orange branch is the low resistance state. It is almost vertical: the bias stays between zero point two three and zero point three volts, while the current changes by a factor of two and a half. On the way down, the device holds on until the blue dot, the reset point. Then it falls back by itself, without reversing the voltage. So the switch is volatile. Over all four loops, the set voltage is two point seven nine volts, plus or minus zero point zero nine; the reset voltage is zero point two nine, plus or minus zero point zero three. Not every device did this."
+   },
+   {
+    "slide": "16 Our measured loop predicts an oscillator at 55 to 60 kHz",
+    "severity": "must",
+    "problem": "The note is 180 written words, about 83 s against 1:15, and about 87 s spoken. It says 'Our report said of the order of 100 kilohertz', but the slide's source line says 'the report's 11 \u00b5s (about 90 kHz)', so the speaker contradicts the slide. 'The period of 17 to 18 microseconds, that is 55 to 60 kilohertz' gives two numbers where one is enough.",
+    "fix": "Replace with (162 words, about 75 s):\n[1:15]\nOur measured loop predicts the oscillator that we had no time to build: the device with a series resistor, and a capacitor parallel to the device. The left plot shows our measured branches, with load lines for a four volt supply. With our two point one seven kilo-ohms, the dotted line, there is a stable point on the low resistance branch. With ten kilo-ohms, the green line, no stable point is left. The capacitor charges to the set voltage. The device switches on and discharges it to the reset voltage. Then it repeats. This needs a series resistor above four point three kilo-ohms. The right plot is a simulation with our measured curve, ten kilo-ohms and one nanofarad. It gives a sawtooth at fifty-five to sixty kilohertz. The simple formula in our report gave about ninety kilohertz; it missed the current that leaks through the device while the capacitor charges. Measuring it is the next experiment. What is one oscillator good for?\n(Also align the figure label '55\u201361 kHz' with the title's '55 to 60 kHz'.)"
+   },
+   {
+    "slide": "14 (figure pulse_r5c5_no_switch.png, inset)",
+    "severity": "should",
+    "problem": "The inset prints the report's values (before 51 \u00b1 2, during 51.0 \u00b1 0.4, after 67 \u00b1 1 k\u03a9). The note never explains them, and backup 22 says they are wrong: 54.5 k\u03a9 during the pulse, a 12 % fall. The examiners will read 'after 67' and ask. A main slide that shows a value the speaker's own backup corrects invites a hard question at the worst moment.",
+    "fix": "Remove the inset from the left figure, or replace it with the corrected values. Leave the correction to backup 22 and do not add a sentence to the note, which would make a third failure on one slide. If the inset stays, add after 'no switch': 'The small inset shows the readings around the pulse; I will come back to them in the discussion if you like.'"
+   },
+   {
+    "slide": "12 The resistance falls about a thousandfold at 61 \u00b0C",
+    "severity": "should",
+    "problem": "The note is 191 written words, about 88 s against 1:25. It carries an extra failure caveat ('afterwards the resistance was a third higher') in a long sentence. '61 plus or minus 1 degrees' is ungrammatical. The 33-word comparison sentence lists four temperatures in a row.",
+    "fix": "Replace with (174 words, about 80 s):\n[1:25]\nWhen we heat the chip, the resistance of the same device falls about a thousandfold at sixty-one degrees Celsius. The plot shows the resistance, on a log scale, against the temperature of the stage. Start at the black diamond: room temperature, fifty-four kilo-ohms. Follow the orange heating curve. First the resistance falls slowly, as in a semiconductor. Then, within about four degrees, it drops to sixty ohms: the film in the gap is now a metal. We define the transition temperature where the resistance crosses one kilo-ohm, the dotted line. On heating, that is sixty-one degrees, plus or minus one. On the blue cooling curve, it is fifty-eight. The dashed line is the bulk value, sixty-eight degrees. Ours is seven kelvin lower, which is normal for this type of film: the group's published nanogap device switches at sixty-six and fifty-nine degrees. This was a single run; the open diamond shows that the device read a third higher afterwards. With this curve, the device becomes a thermometer. Let us use it on the switching loop."
+   },
+   {
+    "slide": "2 Computers move data; brains compute where they store",
+    "severity": "should",
+    "problem": "The note is 183 written words, about 84 s against 1:20. Its IEA sentence is 38 words long with three numbers in it ('415 terawatt hours in 2024, one and a half percent \u2026, and \u2026 945 terawatt hours in 2030'), which is hard to say in a second language.",
+    "fix": "Replace with (161 words, about 74 s):\n[1:20]\nA computer stores data in one place and computes in another, and moving the data costs more energy than the computing. On the left you see this design: a processor, a memory, and a narrow bus between them. Every number that a neural network uses must travel over this bus. The middle card gives the cost. Fetching one number from the main memory takes about two hundred times the energy of one multiply-add. Over the whole world, this adds up. The top card is from the International Energy Agency. Data centres used four hundred and fifteen terawatt hours in twenty twenty-four. That is one and a half percent of the world's electricity. By twenty thirty, the agency expects more than twice as much. The brain, on the right, works differently. Neurons compute and synapses store, in the same place. The whole brain runs on about twenty watts. Neuromorphic electronics copies this idea in hardware. So which devices does such hardware need?"
+   },
+   {
+    "slide": "7 DC set-up: two voltage readings give the bias and the current",
+    "severity": "should",
+    "problem": "The note is 149 written words, about 69 s against 1:05, with digits that are hard to read aloud ('AI0', '2.17 kilo-ohms', '150 milliseconds').",
+    "fix": "Raise the budget to 1:10 and replace with (152 words, about 70 s):\n[1:10]\nFor the slow measurement, we put the device in series with a known resistor and read two voltages. On the left is our chip under the microscope: a five by five array of devices. The two needle probes sit on the pads of device R five C five. On the right is the circuit. A data acquisition card steps the drive voltage, and its input A I zero reads it. Input A I one reads the voltage on the series resistor of two point one seven kilo-ohms. The difference of the two is the bias on the device. The second voltage divided by the resistor is the current. The resistor also limits the current after the switch. For the temperature run, the chip sits on a Peltier stage, with a platinum sensor beside it. This set-up is exact but slow: one point every hundred and fifty milliseconds. For nanoseconds, we need pulses."
+   },
+   {
+    "slide": "9 Three pulses per shot; on a reference resistor the method agrees with DC within 2.5 %",
+    "severity": "should",
+    "problem": "The note is 154 written words with 8 numbers, about 76 s spoken against 1:10. It breaks off for an aside ('Note that a device of many kilo-ohms sees about twice the entered voltage') that belongs on slide 14, where the 9 V is explained.",
+    "fix": "Replace with (148 words, about 68 s):\n[1:10]\nEach shot has three pulses, and on a reference resistor the pulsed method agrees with DC within two and a half percent. On the left is the sequence. A small pre-pulse reads the resistance. A short, high programming pulse switches the device. A long after-pulse reads how it comes back. The sketch below defines three times for later: the delay before the switch, the set time, and t fifty. T fifty is the time until the resistance is half-way back, on a log scale. On the right is the test on a four point seven kilo-ohm resistor. With the scope range at four volts, the grey points scatter by forty percent. With the eighty millivolt range, the scatter falls to two percent. The mean is five point zero four kilo-ohms. The DC sweep, the green line, gives five point one seven. Both methods are tested. Now the results."
+   },
+   {
+    "slide": "3 A neural network needs two devices: one stores, one fires",
+    "severity": "should",
+    "problem": "The note is 118 words, about 54 s against 0:50. Its 31-word sentence ('It switches to low resistance at a positive voltage and back at a negative one, and at zero voltage it keeps its state: a memory, a synapse that stores a weight') is too long to say in one breath.",
+    "fix": "Replace with (116 words, about 54 s; if needed, drop 'Both sketches show current against voltage' and point instead):\n[0:50]\nA neural network in hardware needs two kinds of device: one that stores and one that fires. Both sketches show current against voltage. On the left is a non-volatile memristor. It switches to low resistance at a positive voltage, and back at a negative one. At zero voltage it keeps its state: a memory, like a synapse that stores a weight. On the right is a volatile memristor. It switches on at the set voltage and falls back by itself at a smaller reset voltage of the same sign. It cannot store, but it has a threshold and a reset, like a neuron. Our device is this second kind. Here is the plan of the talk."
+   },
+   {
+    "slide": "11 Only the device with the most power switched below 4 V",
+    "severity": "should",
+    "problem": "The note is 91 written words, about 46 s spoken against 0:40. It says 'jumps at 2.9 volts' one slide after '2.8 volts' and does not say why the two differ; this is the first loop, and the set voltage drifts.",
+    "fix": "Replace with (90 words, about 42 s):\n[0:40]\nOf five devices, only one switched below our limit of four volts: the one that took the most power. The plot shows the up-sweeps on a log scale. Four devices, with eighty-three to ninety-one kilo-ohms, stay smooth up to four volts. Device R five C five, with fifty-two kilo-ohms, jumps at two point nine volts in this first loop. Just before the set it took zero point two six milliwatts; the others reached at most zero point two. So power seems to decide, and power means heat. Now the temperature."
+   },
+   {
+    "slide": "All notes: how numbers are written",
+    "severity": "should",
+    "problem": "The notes write numbers as digits: '2.79 plus or minus 0.09', '0.98 plus or minus 0.01', 'R5C5', '2p2', '61 plus or minus 1 degrees'. Read aloud under stress, a non-native speaker hesitates on these and makes grammar slips ('1 degrees').",
+    "fix": "Write every number in a note the way it is said ('two point seven nine volts, plus or minus zero point zero nine'; 'R five C five'; 'two p two'; 'sixty-one degrees, plus or minus one'). Round wherever the slide already shows the exact value. All the replacement notes in this review follow this rule."
+   },
+   {
+    "slide": "5 VO\u2082 turns from an insulator into a metal near 68 \u00b0C",
+    "severity": "could",
+    "problem": "The note is 134 words, about 62 s against 1:00. 'the vanadium atoms sit in tilted pairs and the electrons are locked onto these pairs. Pairing and the repulsion between the electrons together open\u2026' is a mouthful.",
+    "fix": "Replace with (128 words, about 59 s):\n[1:00]\nVanadium dioxide turns from an insulator into a metal when it is heated above about sixty-eight degrees Celsius. The top of the sketch shows why. In the cold phase, on the left, the vanadium atoms sit in tilted pairs. This pairing, together with the repulsion between the electrons, opens an energy gap of about zero point six electron volts: an insulator. In the hot phase, on the right, the atoms are evenly spaced and the electrons move freely: a metal. The bottom of the sketch shows the resistance against the temperature, on a log scale. At the transition it drops, in thin films by about a factor of a thousand. Heating and cooling follow different curves: a hysteresis. Now we want to trigger this transition with a voltage."
+   },
+   {
+    "slide": "6 In a 30 nm gap the current heats the VO\u2082 to its transition",
+    "severity": "could",
+    "problem": "The note is 132 words, about 61 s against 1:00, with a few long clauses.",
+    "fix": "Replace with (123 words, about 57 s):\n[1:00]\nIn our devices, a current through a gap of thirty nanometres heats a small volume of vanadium dioxide until it turns metallic. The top view on the left shows two platinum electrodes on the film, facing each other across the gap. The cross-section shows that the film is about fifty nanometres thick. At low voltage the gap is insulating: the high resistance state. With more voltage, the current heats the orange volume. In this group's published devices, Joule heating together with field-assisted conduction triggers the transition. A metallic path forms: the low resistance state. When the power drops, the volume cools and is insulating again. That is why the switch is volatile. To see this we need two measurements. First, the slow one."
+   },
+   {
+    "slide": "8 Pulsed set-up: the transmitted pulse measures R(t) every 10 ns",
+    "severity": "could",
+    "problem": "The note is 135 words, about 62 s against 1:00. The detail 'measured with both needles on one pad: 0.98 plus or minus 0.01' belongs in backup 25.",
+    "fix": "Replace with (125 words, about 58 s):\n[1:00]\nFor fast changes, we send a voltage pulse through the device and measure how much of it is transmitted. The generator sends the same pulse into two fifty ohm lines. The lower one goes directly to the oscilloscope: the reference, V in. The upper one passes the needle probes and the device. What arrives is the transmitted pulse, V trans. A resistor in such a line lets only a part of the wave through: the larger the resistance, the smaller that part. The formula at the bottom turns the ratio of the two signals into the resistance of the device, every ten nanoseconds. Eta is the throughput of the probes: zero point nine eight. Which pulses do we send, and can we trust the result?"
+   },
+   {
+    "slide": "4 Contents",
+    "severity": "could",
+    "problem": "The note fits its budget (68 words, 31 s), but 'The motivation is behind us' wastes the opening, and its 26-word sentence lists four results.",
+    "fix": "Replace with (54 words, about 25 s; the spare 5 s is a pause, as the guidelines ask between parts):\n[0:30]\nThis picture shows where our device fits. Of the three families of neuromorphic hardware, a volatile switch serves two: spiking neurons and oscillator computing. Next comes the material. Then our two set-ups: a slow, exact one and a fast one. Then the results, and finally the oscillator that our numbers predict. First, the material."
+   },
+   {
+    "slide": "17 Coupled oscillators settle into phases that encode the answer",
+    "severity": "could",
+    "problem": "The note says 'Max-Cut' without defining it; the brief asks that every term be introduced in words. It says 'within 25 cycles', which is not on the slide. Its 40-word sentence is too long.",
+    "fix": "Replace with (96 words, about 44 s):\n[0:45]\nOscillators become a computer when they are coupled: their phases settle into a pattern that encodes the answer. From left to right: our device, a threshold switch. One oscillator made from it. Two oscillators joined by a capacitor: they lock half a period apart. And a network: every node is an oscillator, every edge a capacitor. Neighbours push their phases apart, so the phases colour the graph. Maher and co-workers coupled up to nine vanadium dioxide oscillators. They coloured maps and solved Max-Cut problems, that is, splitting a graph into two groups. Let me sum up."
+   },
+   {
+    "slide": "19 Thank you",
+    "severity": "could",
+    "problem": "Its first sentence is a 44-word list and hard to say in one breath. The note is 56 words, about 26 s against 0:25.",
+    "fix": "Replace with (58 words; to keep it in 25 s drop 'in Budapest'):\n[0:25]\nI thank my lab partner Mariana, with whom I did all the measurements. I thank our supervisor for the guidance and for the data of device two p two. I also thank the developers of the set-up, and the Nanosensors Laboratory in Budapest for the samples. Thank you for your attention. I am happy to take your questions."
+   },
+   {
+    "slide": "1 Title",
+    "severity": "could",
+    "problem": "The note is 46 words, about 21 s against 0:20. It is fine as it is.",
+    "fix": "Keep it. Optionally split the second sentence: '\u2026I measured vanadium dioxide memristors. These are tiny switches that behave like the firing part of a neuron.'"
+   },
+   {
+    "slide": "Backup 20\u201329 (B1\u2013B10): notes as answers",
+    "severity": "should",
+    "problem": "Each backup note is 235 to 288 words, 108 to 133 s to say. In the discussion an answer should take 20 to 40 s, and reading a 2-minute note aloud uses up the 10 minutes. No note has a short first answer to start from.",
+    "fix": "Keep '[backup]' and the 'Answers the question(s): \u2026' line first. Insert a line starting 'Short answer:' right after it, then keep the long text as material to draw on. Proposed short answers:\nB1 (20): 'Short answer: before the set, the resistance follows the power, not the voltage, so that part is heating. The set itself fits a hot spot, but a field part is not excluded: neither picture is proven. The test: the set voltage at several stage temperatures.'\nB2 (21): 'Short answer: above one point two milliamperes the bias stays at two hundred thirty-one millivolts: a metallic filament widens with the current. It collapses at zero point two milliwatts, close to what keeps a hot spot at the cooling transition.'\nB3 (22): 'Short answer: our pulse gave one point six milliwatts; the neighbouring device needed four to five to set. In DC the surroundings warm up too, and that takes microseconds. The nine volts are twice the entered amplitude; we checked this factor on another device.'\nB4 (23): 'Short answer: the readout keeps heating the filament. As it shrinks, the resistance rises, the power falls and the cooling speeds up: a slow start, a fast end. So I give a half-time, not a time constant.'\nB5 (24): 'Short answer: sixty-one degrees, where R crosses one kilo-ohm, inside the range of your own films. A sensor lag widens the loop but does not shift its centre; a constant offset of the sensor we cannot exclude.'\nB6 (25): 'Short answer: pulsed and DC differ by two and a half percent, twice our estimate; the zero level and the gain between ranges are not in that estimate. Why every method reads ten percent above nominal, we did not find.'\nB7 (26): 'Short answer: the set voltage drifted down by about seventy millivolts per loop, so the spread is mostly drift, not noise. After the thermal cycle the device read a third higher but still switched the same way: the film or the contact changed.'\nB8 (27): 'Short answer: fifty-five to sixty kilohertz; the ninety of the simple formula ignores the leak through the device. Oscillation needs more than four point three kilo-ohms. A smaller capacitor raises the frequency until the recovery limits it, at a few megahertz.'\nB9 (28): 'Short answer: four times your set power and a weaker field term suggest a longer current path than a clean thirty nanometre gap. Without an electron microscope image this is an inference.'\nB10 (29): 'Short answer: the capacitor integrates, the switch fires and resets. With one nanofarad a spike costs about four nanojoules; a small capacitance is the way down. The link to quantum hardware is the shared Ising energy, not quantum physics.'"
+   },
+   {
+    "slide": "Backup: missing slide on the incubation time and instrument limits (S2 top-15 question 10)",
+    "severity": "should",
+    "problem": "'You sample every 10 ns; is that a switching time?' is likely from the picosecond group. More dangerous, S2 gives the incubation of 2p2 by the group's own definition (from 10 % of the rising edge to R_HRS/2) as 78 \u00b1 3 ns, of which 35 \u00b1 6 ns falls on the flat top, while the deck says delay 37 \u00b1 5 ns. Two numbers for the same event, with no slide that reconciles them, will confuse a live answer.",
+    "fix": "Add a backup slide 'Backup: what limits our time resolution'. Show the 2p2 shot with both definitions marked (from 10 % of the edge: 78 \u00b1 3 ns; on the plateau: 37 \u00b1 5 ns), the limits (10 ns per point, oscilloscope rise time \u2264 3.5 ns, generator sample 33 ns), and Schmid 2024's 3.9 ps sampling as contrast. Its note starts: 'Answers the question: is your thirty nanoseconds a switching time, and how does your delay compare with our incubation time?'"
+   },
+   {
+    "slide": "Backup: missing slide on the energy per set (S2 top-15 question 14)",
+    "severity": "should",
+    "problem": "'How much energy does one set cost on your chip, compared with our femtojoules?' has no backup. B10 gives only the 3.9 nJ stored in the capacitor and the brain's 5.6 fJ.",
+    "fix": "Add a row block or a small backup slide. 2p2 absorbed 223 \u00b1 13 pJ up to the incubation and about 1 nJ over the whole pulse. The group's devices take about 5 fJ per set, so ours costs 10\u2074 to 10\u2075 times more, because of the heated volume (about 140 K/mW for the whole device, so a micrometre-size region). The 8 V pulse delivered 304 pJ without switching: power decides, not energy. Short answer to say: 'About two hundred picojoules to the set, ten thousand times yours, because we heat a micrometre-size volume; and an eight volt pulse with more energy did not switch, so power decides.'"
+   },
+   {
+    "slide": "Backup: missing slide on current noise before the set (S2 top-15 question 9)",
+    "severity": "should",
+    "problem": "Noise is this group's own research topic (Schmid 2026), and 'Did you see the current noise rise before the set?' has no slide. B7 mentions noise only in its last lines.",
+    "fix": "Add one panel to B7, or a small backup: the residual scatter of the set voltage around its drift, 24 mV (0.9 %) once the sweep step is removed, against the group's 1 % cycle-to-cycle spread. Say plainly that noise was not measured, since each DC point is an average of 20 samples, and give the plan (raw samples near the set voltage over 50 loops). Short answer: 'No, each point averages twenty samples, which hides it. Our only handle is the set-voltage scatter around its drift, about one percent, like yours. Next time: raw samples over fifty loops.'"
+   },
+   {
+    "slide": "Backup: 'What would you measure next?' (S2 top-15 question 15)",
+    "severity": "could",
+    "problem": "The answer is spread over the takeaway of B1, the summary and notes, with no single slide to show.",
+    "fix": "Add a short backup 'Next measurements', or a closing paragraph in B1's note: (1) the set voltage and set power at three or four stage temperatures (predicted \u221260 mV/K); (2) two or three series resistors; (3) 50 loops for drift against noise; (4) pulsed: a reference channel that does not clip, a pre-pulse of at least 0.5 \u00b5s, an amplitude series up to the generator limit; (5) build the 10 k\u03a9, 1 nF oscillator."
+   },
+   {
+    "slide": "Q&A preparation: numbers that differ between S2 and the deck",
+    "severity": "should",
+    "problem": "The student is told to learn the S2 answers by heart, but S2 uses other values than the deck: R5C5 pulse power 1.5 mW (deck 1.6), 2p2 set power 3.8 mW (deck 4\u20135, B3 4.7), set power 0.27 mW (deck 0.26 \u00b1 0.02), frequency 45\u201370 kHz over the drift (deck 42\u201370), V_c 8 to 9.5 V (deck 8\u201310). An answer that does not match the slide on screen makes the examiners doubt the numbers.",
+    "fix": "Tell the student to answer with the deck's numbers. Better, correct S2's top-15 answers to the deck's values, or add the deck's value in brackets, before he learns them."
+   }
+  ]
+ },
+ {
+  "lens": "Physicist of the examining group: correctness of every number, physical statement and figure claim. Sources checked: the slide text, source lines and notes in deck_spec.js; ASSETS.json; LAB_CONTEXT; the checker reports for G2a, G3a, G3b, G3c, B3 (with its repair verification) and B4; _consistency; _gaps weak_claims; the W1 chapter and the manual's pages 4 and 24\u201325; the G2b text, which has no checker; the P\u00f3sa 2023 and Maher 2024 PDFs; and the rendered slides.",
+  "overall": "The deck is unusually careful. Every own number I re-checked matches LAB_CONTEXT or the report, or the corrected chapters:\n- V_set and V_reset, their mean \u00b1 s.d. and the per-loop values\n- I_set 0.092 mA and I_reset 0.67 mA\n- the windows 3.71/6.99, 3.22/3.44 and 4.81/15.03 V, and R_S,min = 4.33 k\u03a9\n- the pulse powers: 8.98\u00b2/51k = 1.58 mW, 9.95\u00b2/21k = 4.7 mW, 7.97\u00b2/23.8k = 2.67 mW\n- 3.85 nJ, \u03b7, 5.04 vs 5.17 k\u03a9 (2.5 %, 2.2\u03c3), and \u03c3_R = (R + 2Z0)\u00b7\u2026\n\nThe outside numbers also hold (IEA, Sze, P\u00f3sa 66.22 \u00b0C/7.2 K/1.71 V/40 \u00b5A, Schmid, Park, Pouget, Yi). The withdrawn bound V_c > 79 V is gone (the deck uses > 15 V). B8's 144 K/mW is absent (the deck uses G2a's 60 K/mW and 135 K/mW). Slide 6's Pt 60 nm / Ti 5 nm / VO\u2082 50 nm on SiO\u2082 IS in the manual's Fig. I.3.1b (page 4), so _consistency's \"no document names the metal\" is wrong: say \"as in the lab manual\".\n\n**Main problems**\n\n(1) The oscillator slide 16 and backup 27 model a DC source with a node voltage. The manual's Task 5 (Fig. III.5.1, pp. 24\u201325) is a single AWG burst, with CH1 reading 50 \u03a9 \u00d7 the device current. The deck never says that \"V0 = 4 V\" means entering 2.0 V. Entering 4 V would latch the device in the LRS. The single \"55\u201360 kHz\" has no stated assumptions. The left caption also states the R_S criterion wrongly.\n\n(2) Several statements go beyond the checkers' corrections:\n- \"at least two to three times weaker\" field term; it should be 1.6\u20131.9\u00d7\n- \"the group reads [80 \u00b0C] as the electronic contribution\"; P\u00f3sa p. 4 gives two alternatives\n- \"another 10 %\", which should be 7.4 %\n- \"1.9 \u00d7\" next to 135/60 = 2.25\n- the \u00b1 on E_a\n- 0.1 nF \u2192 10\u00d7, which is 5.5\u00d7 with C_P\n- \"room temperature\" for Maher (220 K)\n\n(3) The transition temperature is compared with 68 \u00b0C on slides 5 and 12 (attributed to Morin, never read) but with 340 K on slide 24. Differences are in \u00b0C, not K, and the most relevant reference (P\u00f3sa's 66.2/59.0 \u00b0C: \u22125.5 K heating, \u22120.9 K cooling) is not stated as a difference.\n\n(4) The 2p2 recovery leaks into R5C5 claims in the summary title and notes, and in table B9's R5C5 column.\n\n(5) Slide 14 says R5C5's R was \"constant 51 k\u03a9\". Backup 22 says it fell 12 %. That number comes from G2b, which is unchecked, and is \"at the same power\" as 2p2, which is wrong.\n\n**Coverage of _gaps weak_claims**\n\n- V_c > 79 V: absent, OK.\n- B8's 144 K/mW: absent, OK.\n- \u2248 9 V on R5C5: present; the assumption needs stating on slide 14 (must).\n- Oscillator spread / DC source vs burst: present (must).\n- Maher at 220 K: slides 17 and 29 (should).\n- Park 65.0 \u00b0C: only one reference among several on slide 24, OK.\n- Hysteresis vs Kepic: hedged with \"may\" on slide 24; add \"grain size unknown\" (could).\n- t50 as \"our device\": main slides OK; summary and B9 conflate (should).\n- Pollner preprint: slides 15, 23 and 27 cite the journal while the numbers were read from arXiv (could).\n- Chip identity: the manual supports Pt/Ti; slide 12's \"this film type\" and B9's comparisons assume the same film family (should).",
+  "findings": [
+   {
+    "slide": "16 \u2013 Our measured loop predicts an oscillator at 55 to 60 kHz",
+    "severity": "must",
+    "problem": "This is not the manual's Task 5. The manual (Fig. III.5.1, pp. 24\u201325) drives R_S and C from the AWG as one manually triggered burst (the pre-pulse), and puts the device in series with the 50 \u03a9 termination of OSC CH1, so CH1 reads 50 \u03a9 \u00d7 the device current. The slide instead shows a DC source with the node voltage V_bias as a sawtooth, which cannot be seen on the bench, and cites the introductory Fig. I.3.3. It never says that the program refers amplitudes to 50 \u03a9 (awg_load_ohm = 50 in every file). 'V0 = 4 V' at the circuit therefore means entering 2.0 V. Entering 4 V (E = 8 V) lies above the 7.0 V window edge: one spike, then the device is held in the LRS (W1). An examiner who designed Task 5 will ask exactly this.",
+    "fix": "Replace or add circuit_task5_manual.png and task5_predicted_trace.png (both exist in assets/). Change the right head to 'Predicted CH1 trace (model, not measured): 2.0 V entered = 4 V EMF, R_S = 10 k\u03a9, C = 1 nF'. Caption: 'CH1 = 50 \u03a9 \u00d7 I_dev: spikes every \u2248 18.6 \u00b5s on a 0.3\u20134.4 mV leak ramp; a burst of \u2264 546 \u00b5s (16 k points at 30 MSa/s) gives \u2248 29 periods'. Source line: 'circuit as in the lab manual, Fig. III.5.1'. Say in the notes: 'On the bench I would type 2 volts: the generator is set to a 50 ohm load, and our 10 kilo-ohm circuit sees twice that.'"
+   },
+   {
+    "slide": "16 \u2013 Our measured loop predicts an oscillator at 55 to 60 kHz",
+    "severity": "must",
+    "problem": "The predicted frequency is one number in the title ('55 to 60'), with no assumptions. The figure says 55\u201361 and B8 says 53\u201361. The chapter estimates span 27\u201383 kHz (weak_claims). The prediction depends on: the assumed cable capacitance C_P = 0.1 nF (54 kHz with it, 59\u201361 kHz without); the V_set drift (40\u201364 kHz in W1, 43\u201363 kHz in G3a_check); and the 2.90 V end, which may not oscillate at all, because 4 V is only 0.1\u20130.3 V above onset (G3c_check). The model also assumes that the DC threshold holds on the \u00b5s scale, which Task 4 contradicts for 333 ns. If the slow heat path (\u03c4 > 12 \u00b5s) mattered, G3a's slow case gives about 27 kHz.",
+    "fix": "Title: 'Our measured loop predicts an oscillator near 55 kHz (model)'. Caption: '\u2248 54 kHz with 0.1 nF of cable, 59 kHz without; 40\u201364 kHz over the V_set drift 2.90 \u2192 2.67 V. Assumes: the DC threshold holds on the \u00b5s scale, LRS clamp at mA currents (never measured), no thermal memory. 4 V is only 0.3 V above the onset, so start at 2.25\u20132.5 V entered (72\u201395 kHz).' Use the same numbers on slides 18 and 27."
+   },
+   {
+    "slide": "16 \u2013 Our measured loop predicts an oscillator at 55 to 60 kHz",
+    "severity": "must",
+    "problem": "The left caption says 'No stable point if R_S > (V_set \u2212 V_reset)/(I_reset \u2212 I_set) = 4.3 k\u03a9'. This is only a necessary condition. Backup 27 itself lists R_S = 4.7 k\u03a9 at V0 = 4 V as 'stable point in the LRS', and 22 k\u03a9 at 4 V is stable in the HRS. As written, the caption contradicts the figure's own 22 k\u03a9 line and the backup table.",
+    "fix": "'Oscillation needs R_S > (V_set \u2212 V_reset)/(I_reset \u2212 I_set) = 4.3 \u00b1 0.2 k\u03a9 AND V_set + I_set R_S < V0 < V_reset + I_reset R_S (for 10 k\u03a9: 3.7\u20137.0 V EMF)'."
+   },
+   {
+    "slide": "27 \u2013 Backup: the oscillator design in numbers",
+    "severity": "must",
+    "problem": "This is the backup answer to '100 kHz or 55\u201360?', but it repeats the DC-source picture (circuit_oscillator.png, Fig. I.3.3) and labels the window as 'V0' with no reference to the entered amplitude. An examiner asking 'what would you type into the program?' gets no answer here. The table also lacks the f(V0) and f(C) dependence that Task 5 asks for (manual p. 25, item 3).",
+    "fix": "Rename the column 'Window of the EMF E = 2 \u00d7 entered (V)', and add a row or note: 'entered 2.0 V \u2194 E = 4 V; entering 4 V would latch in the LRS'. Add W1's predictions: f vs E = 41/72/95/127 kHz at 3.8/4.4/5.0/6.0 V; f vs C = 104/54/26 kHz at 0.47/1/2.2 nF, with f(C + C_P) constant, so 1/f against C gives \u2212C_P as the intercept. Use circuit_task5_manual.png instead of circuit_oscillator.png, or beside it."
+   },
+   {
+    "slide": "14 \u2013 Short pulses need more power: 1.6 mW did not switch R5C5, 4 to 5 mW set device 2p2",
+    "severity": "must",
+    "problem": "Item (d), the voltage on the device. The caption gives '\u2248 9 V: twice the entered amplitude (the reference channel clipped)'. The parenthesis explains why the reference could not be used, not why the factor is two. The real assumptions are not stated: the program's AWG load setting is 50 \u03a9, so the entered value is the voltage into a matched load; a series device with R \u226b 2Z0 = 100 \u03a9 makes the line almost an open end, so V_dev = 2V_e\u00b7R/(R + 100 \u03a9); and the factor was verified on R2C5 (2.0 V entered \u2192 2.01 V on 50 \u03a9, G2a_check). This is weak_claim 3.",
+    "fix": "Caption: '\u2248 9 V = 2 \u00d7 4.5 V entered: the generator amplitude refers to a 50 \u03a9 load, and a device of R \u226b 100 \u03a9 sees almost twice that (factor checked on device R2C5; here CH2 clipped, so it could not be measured directly)'. Use the same wording for the 2p2 '\u2248 8 V/\u2248 10 V'."
+   },
+   {
+    "slide": "14 \u2013 Short pulses need more power: 1.6 mW did not switch R5C5, 4 to 5 mW set device 2p2",
+    "severity": "should",
+    "problem": "The deck contradicts itself. The left caption and the figure (inset 51.0 \u00b1 0.4 k\u03a9 'during', the green 'expected for constant 51 k\u03a9') say the resistance stayed constant, and ASSETS says 'no switching and no heating'. Backup 22 says R fell by 12 \u00b1 3 % during the pulse. The two baselines also differ: 51 \u00b1 2 k\u03a9 before (report) against 62.1 k\u03a9 (G2b's low-voltage value). G3a_check finds a fall of 'less than about 10 %'. G2b has no checker's report.",
+    "fix": "Caption: 'Transmitted signal close to that of a constant 51 k\u03a9: no switch (a re-analysis suggests a fall of about 10 % during the pulse, backup 22)'. On backup 22, mark the 12 \u00b1 3 % as 'own re-analysis, not yet independently checked; baseline 62 k\u03a9 from the longer low-voltage readings'."
+   },
+   {
+    "slide": "22 \u2013 Backup: pulse powers, and why R5C5 did not switch",
+    "severity": "should",
+    "problem": "The notes say 'So the device did respond, like device 2p2 at the same power, and stayed below threshold'. R5C5 had 1.5\u20131.6 mW; 2p2's non-switching pulse had 2.4\u20132.7 mW. That is not the same power. The bound 'slow heat path above 5 \u00b5s' (G2b, unchecked) sits beside the checked bounds \u03c4 > 12 \u00b5s (G2a_check) and \u03c4 \u2273 15.7 \u00b5s (G3a_check). 'The generator ends at 10 V' is also ambiguous.",
+    "fix": "'\u2026like device 2p2, though at lower power (1.6 against 2.4\u20132.7 mW)'. 'The slow heat path has a time constant above about 5\u201312 \u00b5s (two independent bounds)'. 'The generator's maximum, 5 V entered into 50 \u03a9, gives about 10 V on a high-resistance device.' Label the 12 \u00b1 3 %, 20\u00d7 and 10\u201316 V as preliminary (chapter G2b, not yet checked)."
+   },
+   {
+    "slide": "28 \u2013 Backup: R5C5 next to the group's published nanogap devices",
+    "severity": "must",
+    "problem": "The notes say 'in our curve such a term is at least two to three times weaker'. The B3 repair verification and G2a_check corrected this. The model-free bound V_c > 15 V against P\u00f3sa's 7.9\u20139.6 V gives only at least 1.6\u20131.9\u00d7. The factor of 3 follows only from the offset-free 29 V bound, which holds only with the heating cubic fixed. This is the corrected field-term bound the brief singles out, and it concerns the examiners' own paper.",
+    "fix": "'In our curve such a term is at least about 1.6 to 2 times weaker: the characteristic voltage is above 15 volts, against 8 to 10 in the 2023 device. A weak term with V_c around 20 V is not excluded.'"
+   },
+   {
+    "slide": "20 \u2013 Backup: thermal or field? The non-linearity scales with power, not with voltage",
+    "severity": "must",
+    "problem": "The notes say the published device has 'a set power that extrapolates to zero near 80 degrees, above its transition, which the group reads as the electronic contribution'. P\u00f3sa 2023 p. 4 says that this 'indicates that the thermal effect probably plays an important role\u2026, but either strongly temperature dependent thermal transport parameters are concerned, or nonlinear conduction phenomena are also crucial'. It then models both. Reducing this to one reading misquotes the examiners.",
+    "fix": "'\u2026extrapolates to zero near 80 degrees instead of 66; the group concludes that heating plays an important role but that either temperature-dependent thermal transport or non-linear conduction must contribute, and its model combines Joule heating with a field term.'"
+   },
+   {
+    "slide": "20 \u2013 Backup: thermal or field? The non-linearity scales with power, not with voltage",
+    "severity": "should",
+    "problem": "The notes say 'where such a term would add another 10 percent'. The figure and ASSETS give 7.4 % between 0.3 V and 1 V (B3 verify: 1 \u2212 e^(\u22120.7/9) = 7.5 %). The 10.5 % is the drop from 0 V, but R0 is defined near 0.3 V. The title 'scales with power, not with voltage' is also firmer than the checker's 'mostly Joule heating' (the data near the set curve up, and a weak term is allowed). The \u00b1 on '\u221260 \u00b1 10 mV/K' should not be read as a measured error: G2a_check says two of the models are pinned to the single measured point.",
+    "fix": "'would add about another 7 percent'. Title: 'Backup: thermal or field? Below 0.8 P_set the non-linearity follows the power, not the voltage'. Takeaway: 'Our model's prediction: about \u221260 mV/K (\u22122.2 %/K)', and say in the notes that it is a model estimate, not a measured uncertainty."
+   },
+   {
+    "slide": "13 \u2013 The device is its own thermometer: the set starts in a hot spot",
+    "severity": "should",
+    "problem": "(1) The title states as fact what G2a and the B3 check allow only as an inference. The data show that a purely thermal set would REQUIRE a hot spot about twice as hot; the takeaway itself says 'consistent with'. (2) The figure prints '1.9 \u00d7 the mean rise (135 \u00b1 9 K/mW)' next to 60 K/mW. An examiner dividing gets 2.25. The 1.9 is the ratio of the temperature RISES at the set (34.8 K / 18.4 K), which includes the upturn before the set (B3 repair). (3) '44 \u00b1 1 \u00b0C': the \u00b1 is the scatter of four loops only. The R(T) curve comes from another day, after the device changed, the room temperature of 5 Nov was not recorded, and G3a_check gets 38\u201343 \u00b0C with R(T) scaled to 52 k\u03a9. (4) The notes say the hot spot 'reaches the transition at our set power', which is true by construction.",
+    "fix": "Title: 'The device is its own thermometer: a thermal set needs a hot spot'. Figure/notes: 'needed rise 1.9 \u00d7 the mean rise at the set (35 K instead of 18 K)'. Card: '44 \u00b1 1 \u00b0C (scatter; 38\u201344 \u00b0C with other R(T) calibrations)'. Notes: 'a hot spot about twice as hot as the average would reach the transition: we infer it, we have not imaged it.' Apply the same softening to summary slide 18: 'A thermal set needs a hot spot'."
+   },
+   {
+    "slide": "12 \u2013 The resistance falls about a thousandfold at 61 \u00b0C",
+    "severity": "must",
+    "problem": "Item (e). (1) The comparison uses the wrong reference and the wrong unit. The figure line 'bulk VO\u2082: 68 \u00b0C' is credited to Morin 1959 in ASSETS, but NUMBERS says Morin's numbers were never read; 68 \u00b0C is the manual's rounded value. Backup 24 uses 340 K = 66.9 \u00b0C. The notes say '7 kelvin lower' (vs 68). Against 340 K the difference is 6.2 K. The most relevant reference, the group's own nanogap device (66.2/59.0 \u00b0C), gives \u22125.5 K on heating and only \u22120.9 K on cooling (within our \u00b11 K); this is never said. (2) The hysteresis '2.7 \u00b1 0.4 \u00b0C' is a temperature difference and belongs in K. The \u00b10.4 is the author's own estimate; the steepest-slope definition gives 3.4 K. (3) 'In the range of this film type' assumes our chip is the group's film type, which is undocumented (weak_claim 10).",
+    "fix": "Figure line: 'bulk: 340 K \u2248 67 \u00b0C' (Pouget), or keep 68 with the source 'lab manual'. Card: 'on cooling; hysteresis 2.7 K (3.4 K by steepest slope)'. Takeaway: 'Between the group's published values: 5.5 K below its nanogap device on heating (0.9 K on cooling), above its oxidised films (55\u201357 / 43\u201345 \u00b0C)'. Notes: '6 kelvin below the bulk 340 K; 5.5 kelvin below the group's nanogap device on heating, and within our error on cooling.'"
+   },
+   {
+    "slide": "5 \u2013 VO\u2082 turns from an insulator into a metal near 68 \u00b0C",
+    "severity": "should",
+    "problem": "The title uses 68 \u00b0C (the lab manual's value). Backup 24 uses 340 K = 66.9 \u00b0C and Park's 65.0 \u00b0C. Using two bulk references in one talk invites the question 'which one?'.",
+    "fix": "Use 'near 67 \u00b0C (340 K)' in the title and notes, or keep 68 \u00b0C and add 'lab manual; 340 K in the reviews' to the source. Then use the same reference on slide 12."
+   },
+   {
+    "slide": "18 \u2013 Summary: a VO\u2082 switch with a threshold, a reset and a sub-microsecond recovery",
+    "severity": "should",
+    "problem": "Item (c). The title and notes ('One vanadium dioxide nanogap switch has \u2026 a recovery below a microsecond') merge R5C5's threshold and reset with the recovery of device 2p2. R5C5's own relaxation was never measured (weak_claim 8). 'Sub-microsecond' is also wrong for the 2.0 V readout (1.05 \u00b5s). The takeaway '55\u201360 kHz oscillator (10 k\u03a9, 1 nF)' omits the drive (2.0 V entered) and the range.",
+    "fix": "Title: 'Summary: a VO\u2082 threshold switch with a reset; on device 2p2 a 0.1 \u00b5s recovery'. Notes: 'and on the neighbouring device 2p2 a recovery of about 0.1 microsecond at low readout'. Takeaway: 'Next: Task 5 with 10 k\u03a9, 1 nF, 2.0 V entered: predicted \u2248 55 kHz (40\u201364 kHz)'. Card: 'The set needs a hot spot (inferred)'."
+   },
+   {
+    "slide": "15 \u2013 Device 2p2 recovers in 0.1 to 1 \u00b5s, more slowly at a higher readout voltage",
+    "severity": "should",
+    "problem": "(1) The readout levels (0.6\u20132.0 V) are entered amplitudes; the device sees about twice as much. Only backup 23 says so. Item (d) asks for this on the slide. (2) 'The readout power keeps the filament warm' is stated as a measured fact. It is our interpretation, and the AUTHOR_NOTES agree; G2b says the holding-level law is an assumption. (3) 'Our 10 ns per point resolves the recovery' sits beside backup 23's 'resolution 50 ns' (50 ns moving average), with t50 = 0.12 \u00b5s close to it. (4) The legend reads '0.9 V' while the caption says 'up to 0.95 V'.",
+    "fix": "Caption: 't50 = 0.12 \u00b1 0.03 \u00b5s for readout levels up to 0.95 V entered (\u2248 1.9 V on the device; 8 shots); 1.05 \u00b5s at 2.0 V entered (one shot). Likely reason: the readout power keeps the filament warm (our interpretation, as reported by Pollner 2026).' Right caption: 'With 10 ns per point (50 ns smoothing) we resolve the recovery, only just'. Make the 0.9/0.95 labels agree."
+   },
+   {
+    "slide": "23 \u2013 Backup: why the recovery slows down at a higher readout",
+    "severity": "should",
+    "problem": "The caption says '1/t50 falls linearly with the readout power and reaches zero near 2.1 V entered' as a result. G2b itself says 'The law is an assumption, not a result'. Only the 1.85 and 2.0 V points carry the curvature, each from one shot. A law with no holding level fits almost as well (\u03c7\u00b2 12.2 against 10.6). The safe form is 'if the rate reaches zero, it does so near 2.1 V'. The chapter is unchecked. The comparison of 0.57 mA with R5C5's 0.67 mA compares two devices.",
+    "fix": "Caption: 're-analysis (not yet checked): if extrapolated linearly in the readout power, 1/t50 would reach zero near 2.1 V entered (4.2 V on the device); a law without a holding level fits almost as well'. Notes: 'of the order of the DC reset current of our other device, R5C5'."
+   },
+   {
+    "slide": "27 \u2013 Backup: the oscillator design in numbers",
+    "severity": "should",
+    "problem": "There are two quantitative errors in the notes. (1) 'With one tenth of a nanofarad it would be about ten times higher': with the assumed C_P = 0.1 nF, f \u221d 1/(C + C_P), so 1.1 nF \u2192 0.2 nF gives about 5.5\u00d7. (2) 'Over its drift from 2.90 to 2.67 volts the frequency moves between 42 and 70 kHz': G3c_check finds no oscillation at 2.90 V with the raw leak, and W1 calls that end fragile. Separately, '167 MHz' was read from the arXiv version of Pollner 2026, in devices of a different stack (PLD VO\u2082 on sapphire, 30\u201360 nm gaps).",
+    "fix": "'\u2026about five times higher, because about 0.1 nF of cable stays in parallel; the cable sets the limit before the device does'. '\u2026between about 40 and 70 kHz, and at the 2.90 V end the circuit may not oscillate at 4 V at all'. '167 MHz (Pollner et al., arXiv version; epitaxial films on sapphire)'."
+   },
+   {
+    "slide": "11 \u2013 Only the device with the most power switched below 4 V",
+    "severity": "should",
+    "problem": "'A first hint of heat: the dissipated power seems to decide, not the voltage' conflicts with backup 28. There the same analysis says the other four devices have 4\u20138 times weaker self-heating per mW and would need 8\u201312 V, so about 1\u20132 mW. A common threshold power of about 0.26 mW therefore does not decide. Their thermal resistance (or a contact resistance in series) differs. The title also reads as circular: the lowest resistance takes the most power at a given voltage.",
+    "fix": "Title: 'Only one of five devices switched below 4 V: the one with the lowest resistance'. Point: 'A first hint of heat: R5C5 also warmed most per milliwatt; the others heated 4\u20138 times less (backup 28)'."
+   },
+   {
+    "slide": "6 \u2013 In a 30 nm gap the current heats the VO\u2082 to its transition",
+    "severity": "should",
+    "problem": "The Pt 60 nm / Ti 5 nm / VO\u2082 50 nm on SiO\u2082 stack is supported: it is the manual's Fig. I.3.1b, 'schematic material structure of the investigated memristors' (p. 4). _consistency wrongly says that no document names the metal. The point 'Joule heating together with field-assisted conduction triggers the transition' is stated for our device in general, though. The manual says 'primarily caused by self-heating\u2026 but nonlinear conduction phenomena may also play a role [4]', and our own slides 13 and 20 find that the field term is weaker in R5C5. Only the notes restrict it to the published devices.",
+    "fix": "Point: 'Mainly Joule heating; in the group's devices a field-assisted conduction contributes (P\u00f3sa 2023)'. Source: 'stack as in the lab manual, Fig. I.3.1b'. In the notes, keep 'platinum electrodes, as the lab manual shows'."
+   },
+   {
+    "slide": "28 \u2013 Backup: R5C5 next to the group's published nanogap devices",
+    "severity": "should",
+    "problem": "The row 'Set time, HRS recovery' sits in the column 'R5C5 (this work)' but holds device 2p2's values, which is item (c). It also compares a sampling-limited \u2264 30 ns (after a 37 ns delay) and a recovery under a 0.6\u20132 V readout with Schmid's weak-probe 600 ps. The 'R5C5' column is also used to compare stacks, but our stack is known only from the manual's schematic (Pt/Ti on VO\u2082/SiO\u2082). The published devices are Au/Ti or Ti/Pt on VO\u2082/V\u2082O\u2085, so the comparison of V_set and P_set mixes geometries, which the takeaway hedges.",
+    "fix": "Rename the row 'Set time, HRS recovery (our set-up, device 2p2)', or move it to a separate line under the table. Add 'under a readout of 0.6\u20132 V' to 0.1\u20131 \u00b5s. Notes: 'Our stack, Pt/Ti on VO\u2082 according to the manual, differs from the published Au/Ti on VO\u2082/V\u2082O\u2085'."
+   },
+   {
+    "slide": "24 \u2013 Backup: the transition in context, and the activation energy",
+    "severity": "should",
+    "problem": "The caption gives 'E_a = 0.25 \u00b1 0.01 eV'. G3a_check says a \u00b1 of this size is not believable: sub-range fits give 0.244 eV (25\u201340 \u00b0C) to 0.298 eV (40\u201355 \u00b0C). G2a gives 0.243 \u00b1 0.006 eV over 28\u201342 \u00b0C, and LAB_CONTEXT says 0.24. The notes' '0.24 to 0.26' is narrower than the checked spread. The notes also say the hysteresis is '2.7 degrees\u2026 narrower than the 7 degrees' (these should be K), and they explain it by a fine-grained film, though the chip's grain size is unknown (weak_claim 7).",
+    "fix": "Caption: 'E_a \u2248 0.24\u20130.26 eV near room temperature (fit 30\u201350 \u00b0C: 0.25 eV; rises towards the transition), about half of the 0.6 eV gap'. Notes: 'hysteresis 2.7 K against 7.2 K\u2026 may reflect a fine-grained film; we do not know the grain size of our chip'."
+   },
+   {
+    "slide": "17 \u2013 Coupled oscillators settle into phases that encode the answer",
+    "severity": "could",
+    "problem": "Maher 2024 is a course reference. Its single-oscillator measurement was at 220 K (Fig. 1d caption: R_S = 50 k\u03a9, C_L = 11.27 nF off-chip, VDD = 5 V), and the binarisation used sub-harmonic injection locking. The slide implies a plain room-temperature demonstration. Backup 29's notes even end with 'a cheap machine at room temperature' after citing Maher (should there).",
+    "fix": "Takeaway: 'Up to nine coupled VO\u2082 crossbar oscillators (with injection locking; device characterised at 220 K) coloured maps and solved Max-Cut (Maher 2024)'. On backup 29: 'what the oscillators promise is a cheap machine that needs no cryostat; the Maher device was characterised at 220 K'."
+   },
+   {
+    "slide": "21 \u2013 Backup: in the LRS a metallic filament widens with the current",
+    "severity": "could",
+    "problem": "'If the heat loss of the filament is proportional to its area' is ambiguous. With lateral-surface loss (\u221d r) and G \u221d r\u00b2, the voltage is not fixed. The argument needs the loss to scale like the conductance: cross-section, or footprint in a thin film. Also, a lead resistance up to 60 \u03a9 carries 72\u2013100 mV at 1.2\u20131.7 mA, a large part of the 231 mV plateau. This is only mentioned in passing.",
+    "fix": "'If the heat loss scales with the same width as the conductance, for example a thin-film filament losing heat into the substrate under it, the balance fixes the voltage and leaves the width free.' Add: 'up to 60 \u03a9 of leads would mean up to 0.1 V of the plateau is not on the device, so the device voltage would even fall slightly with current'."
+   },
+   {
+    "slide": "25 \u2013 Backup: error budget of the pulsed resistance",
+    "severity": "could",
+    "problem": "The note says that in the HRS (51 k\u03a9) only 0.2 % of the pulse is transmitted: '0.4 mV'. With \u03b7 = 0.98, a 0.25 V after-pulse gives 0.25 \u00d7 100/51 100 \u00d7 0.98 = 0.48 mV, and the 0.4 V pre-pulse gives 0.77 mV.",
+    "fix": "'0.5\u20130.8 mV (after-pulse / pre-pulse)'. Use the same value in the notes of slides 25 and 26."
+   },
+   {
+    "slide": "9 \u2013 Three pulses per shot; on a reference resistor the method agrees with DC within 2.5 %",
+    "severity": "could",
+    "problem": "The left figure (pulse_sequence) draws a switching R(t) with 'the values of our shot on R5C5', but R5C5 did not switch with that sequence. 'Agrees within 2.5 %' hides that the gap is 2.2\u03c3 and is listed as open on backup 25.",
+    "fix": "Caption: 'amplitudes of our R5C5 shot; the R(t) trace is a sketch of a device that switches'. Title or notes: 'within 2.5 % (about 2\u03c3; the cause is open)'."
+   },
+   {
+    "slide": "15, 23, 27 \u2013 sources citing Pollner et al., Adv. Electron. Mater. 12, e00433 (2026)",
+    "severity": "could",
+    "problem": "The reset times (4.4\u201328.8 ns at a 0.31\u20130.59 V offset) and the 167 MHz were read from the arXiv preprint 2506.01139 (weak_claim 9). The published numbers may differ.",
+    "fix": "Add 'numbers from the arXiv version' to the source line, or check them against the published PDF before the talk."
+   }
+  ],
+  "scores": [
+   {
+    "criterion": "Own numbers match the lab data and report",
+    "score": 5,
+    "why": "Every own number I re-derived matches LAB_CONTEXT, the report or the corrected chapters (V_set/V_reset statistics, powers, windows, \u03b7, SMD values)."
+   },
+   {
+    "criterion": "Re-analysis numbers as corrected by the checkers",
+    "score": 3,
+    "why": "V_c > 79 V is gone. Still left: 'two to three times weaker', 'another 10 %', the 1.9\u00d7 vs 2.25 ambiguity, the E_a \u00b1, and preliminary G2b numbers stated as results."
+   },
+   {
+    "criterion": "Oscillator slide vs the manual's Task 5",
+    "score": 2,
+    "why": "It uses a DC source with a node-voltage sawtooth, not the AWG burst read on a 50 \u03a9 shunt; it omits that 2.0 V must be entered; it gives one frequency without assumptions; and the R_S caption is mis-stated."
+   },
+   {
+    "criterion": "Respect for and accuracy about the examiners' papers",
+    "score": 3,
+    "why": "Mostly respectful and attributed. The note on P\u00f3sa's 80 \u00b0C extrapolation misquotes their two-alternative conclusion."
+   },
+   {
+    "criterion": "Device attribution (R5C5 vs 2p2) and voltage-on-device assumptions",
+    "score": 3,
+    "why": "The main result slides attribute correctly. The summary title, table B9 and the readout levels on slide 15 blur it, and slide 14 does not state the basis of the 2\u00d7 factor."
+   },
+   {
+    "criterion": "Transition temperature comparison",
+    "score": 2,
+    "why": "Two bulk references (68 \u00b0C credited to Morin, 340 K) and \u00b0C used for differences. The most relevant comparison, the group's 66.2/59.0 \u00b0C, is never given as a K difference."
+   }
+  ]
+ }
+]

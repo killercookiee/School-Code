@@ -1,0 +1,284 @@
+{
+ "id": "E5",
+ "title": "The same transition elsewhere: other applications of VO2",
+ "summary": "The VO2 insulator-metal transition is used well beyond neuromorphic devices; each application exploits one property of it: resistivity jump (mm-wave RF switches, hyper-FET, gas sensor), optical/IR contrast (smart windows, adaptive roof coatings, Si-photonic modulators), hysteresis (memory metamaterials, VO2/Si photonic memory) or the ~1 % lattice strain (micro-actuators). Best RF numbers: 0.2 dB loss, 21 dB isolation at 50 GHz, Zoff/Zon > 500, cut-off ~40 THz (Teledyne/UCSB 2014); a 2025 printed 100 GHz reflect-array of 2500 VO2 switches reached on/off > 1000. The hyper-FET (VO2 in series with a MOSFET source) beats 60 mV/decade through the same NDR our device shows at set (snap-back from 2.79 V to ~0.3 V while I rises 0.09 -> ~0.7 mA). Thermal/building uses need TIMT near room temperature, reached by W doping (-20 to -26 K per at.%) or strain, which also bears on our 60.7 C. The only mass-market 'vanadium oxide' product, the microbolometer, uses mixed-valence VOx with TCR -2 to -3 %/K and avoids the transition; our insulating branch gives -3.4 %/K, but its room-temperature resistance was 32 % higher right after one thermal cycle (54.3 -> 71.5 kOhm; about half of the rise likely still there 70-80 min later).",
+ "key_numbers": [
+  {
+   "quantity": "VO2 mm-wave switch insertion loss / isolation",
+   "value": "0.2 dB / 21 dB at 50 GHz, measured DC-110 GHz",
+   "source_key": "hillman2014ultra",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2 switch off/on impedance ratio and cut-off frequency",
+   "value": "> 500:1 at 50 GHz, fc ~ 40 THz (CMOS 65 nm FET ~6:1)",
+   "source_key": "hillman2014ultra",
+   "where_in_source": "abstract and Sec. I"
+  },
+  {
+   "quantity": "Printed VO2 switch on/off ratio in 100 GHz reflect-array",
+   "value": "1023-1336 (50x50 cells, ~6.5 V per column, TIMT ~67 C)",
+   "source_key": "park2025lowcost",
+   "where_in_source": "results / fabrication sections"
+  },
+  {
+   "quantity": "Hyper-FET subthreshold slope",
+   "value": "< 60 mV/decade at 300 K, limited by 1 mV sweep resolution",
+   "source_key": "shukla2015steep",
+   "where_in_source": "p. 3, Fig. 2c"
+  },
+  {
+   "quantity": "TARC thermal emittance switching",
+   "value": "0.20 (< 15 C) to 0.90 (> 30 C)",
+   "source_key": "tang2021temperature",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Smart window LWIR emissivity",
+   "value": "0.61 high T / 0.21 low T",
+   "source_key": "wang2021scalable",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "TIMT reduction by W / H doping",
+   "value": "20-26 K per at.% W; 38 K per at.% H; bulk 68 C (341 K)",
+   "source_key": "cui2018thermochromic",
+   "where_in_source": "Sec. 2.2, p. 13 of repository copy"
+  },
+  {
+   "quantity": "VO2/Si photonic memory endurance and energy",
+   "value": "1e7 cycles, 2.6 dB contrast, 24 pJ, 24 ns write / 36 ns erase",
+   "source_key": "seoane2024ultra",
+   "where_in_source": "pp. 2-3, Figs. 2-3"
+  },
+  {
+   "quantity": "Cr/VO2 actuator work density, frequency",
+   "value": "> 0.63 J/cm3, up to 6 kHz, D/L up to 1; strain ~1 % along cR",
+   "source_key": "liu2012giant",
+   "where_in_source": "abstract, p. 1-2"
+  },
+  {
+   "quantity": "Si waveguide VO2 modulator",
+   "value": "> 6.5 dB modulation, 2 dB IL over 2 um at 1550 nm",
+   "source_key": "briggs2010compact",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VOx microbolometer TCR and NETD",
+   "value": "-2 to -3 %/K; NETD < 30 mK",
+   "source_key": "wang2025convergence",
+   "where_in_source": "abstract and VOx section"
+  },
+  {
+   "quantity": "Radiative thermal rectifier contrast",
+   "value": "about 2",
+   "source_key": "ito2014experimental",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Our R5C5 insulating-branch TCR (own estimate)",
+   "value": "ln(19.9/41.8)/22 K = -3.4 %/K",
+   "source_key": "own (LAB_CONTEXT task 3)",
+   "where_in_source": "ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "hillman2014ultra",
+   "doi": "10.1109/mwsym.2014.6848479",
+   "title": "An ultra-low loss millimeter-wave solid state switch technology based on the metal-insulator-transition of vanadium dioxide",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 mm-wave switch: 0.2 dB / 21 dB at 50 GHz, fc ~40 THz."
+  },
+  {
+   "key": "park2025lowcost",
+   "doi": "10.1515/nanoph-2025-0006",
+   "title": "Low-cost large-area 100 GHz intelligent reflective surface ... screen-printable high phase changing ratio vanadium dioxides",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "2500 printed, Joule-heated VO2 switches, on/off > 1000 at 100 GHz."
+  },
+  {
+   "key": "shukla2015steep",
+   "doi": "10.1038/ncomms8812",
+   "title": "A steep-slope transistor based on abrupt electronic phase transition",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Hyper-FET: VO2 NDR in series with MOSFET source gives sub-60 mV/dec."
+  },
+  {
+   "key": "cui2018thermochromic",
+   "doi": "10.1016/j.joule.2018.06.018",
+   "title": "Thermochromic VO2 for Energy-Efficient Smart Windows",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Review: Tlum, dTsol, doping (W -20..-26 K/at.%) and strain tuning of TIMT."
+  },
+  {
+   "key": "wang2021scalable",
+   "doi": "10.1126/science.abg0291",
+   "title": "Scalable thermochromic smart windows with passive radiative cooling regulation",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "LWIR emissivity 0.61/0.21 smart window (abstract only)."
+  },
+  {
+   "key": "tang2021temperature",
+   "doi": "10.1126/science.abf7136",
+   "title": "Temperature-adaptive radiative coating for all-season household thermal regulation",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Roof coating emittance 0.20 -> 0.90 between 15 and 30 C (abstract only)."
+  },
+  {
+   "key": "kats2013vanadium",
+   "doi": "10.1103/PhysRevX.3.041004",
+   "title": "Vanadium Dioxide as a Natural Disordered Metamaterial: Perfect Thermal Emission and Large Broadband Negative Differential Thermal Emittance",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "150 nm VO2 on sapphire: perfect emission, NDTE over > 10 C (abstract read; PDF host blocked script)."
+  },
+  {
+   "key": "ito2014experimental",
+   "doi": "10.1063/1.4905132",
+   "title": "Experimental investigation of radiative thermal rectifier using vanadium dioxide",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Far-field thermal diode, rectification ratio ~2 (abstract)."
+  },
+  {
+   "key": "driscoll2009memory",
+   "doi": "10.1126/science.1176580",
+   "title": "Memory Metamaterials",
+   "year": 2009,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "SRR metamaterial on VO2 keeps a shifted resonance via hysteresis (editor summary only)."
+  },
+  {
+   "key": "liu2012terahertz",
+   "doi": "10.1038/nature11231",
+   "title": "Terahertz-field-induced insulator-to-metal transition in vanadium dioxide metamaterial",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Field-driven IMT with ps THz pulses (abstract)."
+  },
+  {
+   "key": "briggs2010compact",
+   "doi": "10.1364/OE.18.011192",
+   "title": "Compact silicon photonic waveguide modulator based on the vanadium dioxide metal-insulator phase transition",
+   "year": 2010,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": ">6.5 dB in 2 um at 1550 nm (abstract; journal OA but PDF not fetched)."
+  },
+  {
+   "key": "ryckman2012photothermal",
+   "doi": "10.1364/OE.20.013215",
+   "title": "Photothermal optical modulation of ultra-compact hybrid Si-VO2 ring resonators",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": ">10 dB, -1.26 nm resonance shift, 1.5 um rings (abstract)."
+  },
+  {
+   "key": "seoane2024ultra",
+   "doi": "10.1038/s44310-024-00038-1",
+   "title": "Ultra-high endurance silicon photonic memory using vanadium dioxide",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Hysteresis-held VO2/Si memory, 1e7 cycles, 24 pJ."
+  },
+  {
+   "key": "liu2012giant",
+   "doi": "10.1021/nl303405g",
+   "title": "Giant-Amplitude, High-Work Density Microactuators with Phase Transition Activated Nanolayer Bimorphs",
+   "year": 2012,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Cr/VO2 bimorphs, >0.63 J/cm3, 6 kHz (author copy)."
+  },
+  {
+   "key": "strelcov2009gas",
+   "doi": "10.1021/nl900676n",
+   "title": "Gas Sensor Based on Metal-Insulator Transition in VO2 Nanowire Thermistor",
+   "year": 2009,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Transition-edge gas sensing with a self-heated VO2 nanowire (abstract)."
+  },
+  {
+   "key": "wang2025convergence",
+   "doi": "10.3390/nano15171316",
+   "title": "Convergence of Thermistor Materials and Focal Plane Arrays in Uncooled Microbolometers: Trends and Perspectives",
+   "year": 2025,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "VOx bolometers: TCR -2..-3 %/K, NETD < 30 mK; mixed phases, not the VO2 transition (PMC HTML read)."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/E5/shukla_hyperfet.png",
+   "caption": "VO2 hyper-FET: series VO2 + MOSFET, abrupt transfer curve with hysteresis, sub-60 mV/dec slope, NDR across VO2 (Shukla 2015 Fig. 2, CC BY).",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/E5/seoane_memory.png",
+   "caption": "VO2/Si photonic volatile memory held inside the hysteresis loop; 1e7 write/erase cycles, realignment step near 8.5 M cycles is optical misalignment (Seoane 2024 Figs. 1-2, CC BY).",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/E5/own_rt_properties.png",
+   "caption": "Our R5C5 R(T) annotated with the property each application uses: x900 contrast and 2.7 C hysteresis measured; optics, strain, latent heat not probed.",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'one transition, many devices': table property -> application -> status, with our device as last row.",
+  "Our R(T) plot with arrows: contrast = RF switch / hyper-FET, hysteresis = memories; greyed: optical, strain.",
+  "Myth-buster: thermal cameras use VOx with TCR -2..-3 %/K, not the VO2 transition; our insulating branch would give -3.4 %/K but rose 32 % right after one thermal cycle (54.3 -> 71.5 kOhm)."
+ ],
+ "exam_questions": [
+  {
+   "q": "Is a thermal camera a VO2 device?",
+   "a": "No: mixed-valence VOx, TCR -2..-3 %/K, used away from any transition (Wang 2025)."
+  },
+  {
+   "q": "Why use VO2 as RF switch?",
+   "a": "Zoff/Zon > 500 at 50 GHz (fc ~40 THz) vs ~6 for 65 nm CMOS; 0.2 dB loss, 21 dB isolation (Hillman 2014)."
+  },
+  {
+   "q": "How does the hyper-FET beat 60 mV/decade?",
+   "a": "Abrupt VO2 IMT in series with the source; NDR across VO2 adds to the gate drive (Shukla 2015)."
+  },
+  {
+   "q": "How is TIMT moved to room temperature for windows?",
+   "a": "W doping (-20..-26 K/at.%), H (-38 K/at.%), compressive c-axis strain (Cui 2018)."
+  },
+  {
+   "q": "Which application uses the hysteresis you measured?",
+   "a": "Memory metamaterials (Driscoll 2009) and the VO2/Si photonic memory (Seoane 2024, 1e7 cycles)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Reported resistance contrast varies with film/substrate: 'up to 5 orders' (Shukla), >1e4 on sapphire and one order less on Si (Hillman), ~1e3 for printed films (Park); ours ~900.",
+  "Park 2025 quotes 10.4 mW per switch, which does not reconcile with its stated 2 A total supply for 2500 cells; not quoted.",
+  "Wang 2021, Tang 2021, Kats 2013, Driscoll 2009, Liu 2012 (Nature), Ito 2014, Strelcov 2009, Briggs, Ryckman: only abstracts/summaries read.",
+  "Commercial status of VO2 smart windows not verified (marked unverified in the chapter).",
+  "Son et al. IEEE EDL 2011 (VO2 selector) and Crunteanu/Madan RF-filter work were in the seed list but could not be opened (closed / blocked); dropped.",
+  "TIMT offset from bulk 68 C: 7.3 K (heating, 60.7 C) or ~10 K (cooling, 58.1 C); the lab context says 'about 9 C'. Settled (S1): against the 65-68 C reference range for crystals the loop centre is 5.6-8.5 K low, about 3 K below the group's published nanogap device (66.2/59.0 C); group's films span 43-66 C; absolute scale uncertain by about +-2 K (quote 61 +- 1 / 58 +- 1 C).",
+  "Own TCR -3.4 %/K uses the 55 C point at the onset of the drop; upper bound."
+ ]
+}

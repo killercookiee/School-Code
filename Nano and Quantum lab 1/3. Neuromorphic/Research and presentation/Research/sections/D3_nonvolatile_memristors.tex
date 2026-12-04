@@ -1,0 +1,175 @@
+\chapter{Non-volatile memristors: materials and switching mechanisms}\label{ch:D3}
+
+\begin{takeaways}
+\begin{itemize}
+\item Non-volatile resistive switches (ReRAM) are grouped by what moves: metal cations from an active electrode (electrochemical metallisation, ECM, Ag or Cu), oxygen ions or vacancies inside an oxide (valence change, VCM, e.g.\ \ce{TaO_x}, \ce{HfO_x}, \ce{TiO_x}), or heat (thermochemical) \cite{waser2009redoxbased,valov2011electrochemical}. The border is not sharp: in \SI{2}{\nano\metre} \ce{TaO_x}, \ce{HfO_x} and \ce{TiO_x} films the host metal cations also move and can form metallic filaments \cite{wedig2016nanoscale}.
+\item The workhorse oxide \ce{Ta2O5} reaches the extremes of the field: an asymmetric \ce{Ta2O_{5-x}}/\ce{TaO_{2-x}} bilayer cycled more than $10^{12}$ times with \SI{10}{\nano\second} switching \cite{lee2011fast}, and \ce{Ta}/\ce{Ta2O5}/\ce{Pt} cells of the examiners' circle set with \SI{20}{\pico\second} pulses, while the reset is delayed by heat diffusion beyond the pulse \cite{csontos2023picosecond}.
+\item The active region of a filament can be a few atoms wide: superconducting subgap spectroscopy finds \ce{Ta2O5} filaments of 3 to 8 Ta atoms at the narrowest cross-section, with conductances of about 1 to 15\,$G_0$, where $G_0 = 2e^2/h \approx (\SI{12.9}{\kilo\ohm})^{-1}$; switching changes the transmission of the channels, not the filament diameter \cite{torok2023quantum,li2015conductance}.
+\item Analog weight storage is now industrial: a HfO$_2$/Al$_2$O$_3$ memristor (Pt bottom, Ti/Ta top electrode), in $256\times256$ arrays on foundry CMOS, was tuned to 2048 conductance levels between \SI{50}{\micro\siemens} and \SI{4144}{\micro\siemens} in \SI{2}{\micro\siemens} steps \cite{rao2023thousands}.
+\item Other non-volatile families trade differently: phase-change memory (GST) has a 3 to 4 decade resistance contrast, \SI{\sim25}{\nano\second} set in the best devices and up to 3 bits per cell \cite{legallo2020overview}; ferroelectric tunnel junctions give more than two decades in \SI{10}{\nano\second} \cite{chanthbouala2012ferroelectric}; electrochemical (ECRAM) transistors give linear, symmetric updates \cite{fuller2019parallel,onen2022nanosecond}; MRAM is endurant but low-resistance \cite{jung2022crossbar}.
+\item Our \VO\ nanogap device speaks the same I--V language (set, reset, HRS, LRS) but is \emph{volatile}: it resets at \SI{0.29}{\volt} of the \emph{same} polarity and keeps no state at zero bias. This makes it a neuron (oscillator, spike generator), whereas the devices of this chapter are synapses (stored weights) \cite{yi2018biological}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A neural network is mostly weights: numbers that must be stored and multiplied with inputs many times. A memristive synapse stores a weight as a conductance $G$; by Ohm's law and Kirchhoff's current law a crossbar of such conductances computes the product $I_j = \sum_i G_{ij} V_i$ in one step, where the data sit. For this the device must \emph{keep} its conductance with no power applied (non-volatility, quantified by the retention time), be re-programmable many times (endurance), and offer many distinguishable levels with small, predictable steps (analog programming).
+
+\paragraph{What moves inside the device.} The standard classification of redox-based resistive switching memories has three classes: electrochemical metallisation (ECM), valence change (VCM) and thermochemical (TCM) mechanisms \cite{waser2009redoxbased}.
+\begin{itemize}
+\item \textbf{ECM} (also ``conductive bridge''): an electrochemically active electrode (Ag, Cu) is oxidised at positive bias, the cations drift through a thin electrolyte or oxide and are reduced at the inert counter electrode, so a metallic filament grows; the opposite polarity dissolves it. Electrode reactions and ion transport set the speed \cite{valov2011electrochemical}.
+\item \textbf{VCM}: in a transition-metal oxide (\ce{TaO_x}, \ce{HfO_x}, \ce{TiO_x}) positively charged oxygen vacancies drift in the field and change the local valence of the metal; a sub-stoichiometric, conducting filament forms or its tip is re-oxidised. In \ce{TiO2} the filaments were imaged directly as Magn\'eli-type \ce{Ti_nO_{2n-1}} phases \cite{kwon2010atomic}. The switching is bipolar: set at one polarity, reset at the other.
+\item \textbf{TCM}: Joule heating alone forms and ruptures the filament, so set and reset can use the same polarity (unipolar switching) \cite{waser2009redoxbased}.
+\end{itemize}
+Outside ReRAM, \emph{phase-change memory} (PCM) stores the bit in the amorphous versus crystalline phase of a chalcogenide such as \ce{Ge2Sb2Te5} \cite{wuttig2007phase,legallo2020overview}; \emph{ferroelectric tunnel junctions} (FTJs) store it in the polarisation of a barrier of a few nanometres, which changes the tunnel resistance \cite{chanthbouala2012ferroelectric}; \emph{electrochemical RAM} (ECRAM) moves ions (\ce{H+}, \ce{Li+}) into a channel of a transistor \cite{fuller2019parallel,onen2022nanosecond}; spin-transfer-torque \emph{MRAM} stores a bit in the relative magnetisation of a magnetic tunnel junction \cite{jung2022crossbar}.
+
+\paragraph{Filaments in the quantum regime.} When the narrowest point of a filament is only a few atoms wide it is a quantum point contact, and its conductance is given by the Landauer formula
+\begin{equation}
+G = G_0 \sum_{i=1}^{M} \tau_i, \qquad G_0 = \frac{2e^2}{h} \approx \SI{77.5}{\micro\siemens} = \left(\SI{12.9}{\kilo\ohm}\right)^{-1},
+\label{D3:eq:landauer}
+\end{equation}
+with $M$ open channels of transmission $0 \le \tau_i \le 1$ \cite{li2015conductance,torok2023quantum}. Steps of $G_0$ (and often $G_0/2$) are seen during set or reset in many ECM and VCM cells \cite{li2015conductance}. In a metal the Fermi energy is a few \si{\electronvolt}, much larger than $\kB T$, so this regime survives at room temperature \cite{torok2023quantum}. The same physics links the topic to quantum electronics: such a device is a tunable atomic-scale conductor, but its state is classical (a stored atomic configuration), not a quantum superposition.
+
+\paragraph{Figures of merit.} Retention, endurance, on/off ratio $\RHRS/\RLRS$, switching voltage, time and energy, the number of levels and the nonlinearity and asymmetry of potentiation and depression curves (conductance versus pulse number). Endurance claims need care: many studies that claim more than $10^6$ cycles show fewer than 20 data points from one device \cite{lanza2021standards}.
+
+\section{Findings by source}
+
+\subsection{Mechanism: what moves, and where}
+
+\source{waser2009redoxbased}{Waser, Dittmann, Staikov and Szot 2009, Adv. Mater.}
+Review that defines the three classes ECM, VCM and TCM, discusses the microscopic mechanisms and the scaling potential \cite{waser2009redoxbased}. Read here at the level of the abstract; it is the standard taxonomy used by the whole field, including the examiners' group. Trust: high, but 2009 understanding (see Wedig below for the later blurring of ECM and VCM).
+
+\source{valov2011electrochemical}{Valov, Waser, Jameson and Kozicki 2011, Nanotechnology}
+Review of ECM cells. The rate is limited by the electrode reaction (electron transfer), electro-crystallisation or slow diffusion under strong fields, depending on the materials; at rest, overlapping space-charge layers determine the cell. Discusses switching speed, forming, set/reset voltages, $R_\mathrm{OFF}/R_\mathrm{ON}$, endurance, retention, scaling and multi-bit storage, and the sneak-path problem of passive arrays with its complementary-switch fix \cite{valov2011electrochemical}. Trust: high (abstract read; full text behind a publisher check page).
+
+\source{kwon2010atomic}{Kwon et al. 2010, Nat. Nanotechnol.}
+High-resolution TEM of \ce{Pt}/\ce{TiO2}/\ce{Pt} cells during switching, plus in-situ I--V and low-temperature (about \SI{130}{\kelvin}) conductivity: switching occurs by formation and disruption of \ce{Ti_nO_{2n-1}} (Magn\'eli phase) filaments \cite{kwon2010atomic}. Trust: high for the existence of filaments. A later X-ray spectromicroscopy study assigned a different reduced phase (closer to \ce{Ti2O3}); I could not open that study, so treat the exact phase as \unverified{debated}.
+
+\source{wedig2016nanoscale}{Wedig et al. 2016, Nat. Nanotechnol.}
+Scanning tunnelling microscopy and potentiodynamic I--V on \SI{2}{\nano\metre} films of \ce{TaO_x}, \ce{HfO_x} and \ce{TiO_x}: the \emph{host metal cations} are mobile and can form metallic filaments, so there is a bridge between ECM and VCM. For \ce{Ta}/\ce{Ta2O5} a rutile-type \ce{TaO2} film is believed to mediate switching, and a thin amorphous carbon interlayer turns a VCM cell into an ECM cell \cite{wedig2016nanoscale}. Trust: high (abstract read). Consequence: ``oxygen vacancies only'' is a simplification.
+
+\subsection{Tantalum oxide: endurance, speed and atomic filaments}
+
+\source{lee2011fast}{Lee et al. 2011, Nat. Mater.}
+Asymmetric \ce{Ta2O_{5-x}}/\ce{TaO_{2-x}} bilayer: switching is localised in the thin, resistive \ce{Ta2O_{5-x}} layer, the switching current is reduced, and the endurance exceeds $10^{12}$ cycles with \SI{10}{\nano\second} switching times; two devices with intrinsic Schottky barriers combined remove the need for a selector in crossbars \cite{lee2011fast}. Trust: high for the headline numbers (abstract); \unverified{the abstract does not say how many devices were cycled} and the paper predates the endurance standards of \cite{lanza2021standards}.
+
+\source{csontos2023picosecond}{Csontos, Horst, Jimenez Olalla, Koch, Shorubalko, Halbritter and Leuthold 2023, Adv. Electron. Mater.}
+\ce{Ta}(\SI{60}{\nano\metre})/\ce{Ta2O5}(\SI{5}{\nano\metre})/\ce{Pt} cells of \SI{180}{\nano\metre} $\times$ \SI{150}{\nano\metre} in a coplanar waveguide (ETH Zurich and BME). DC: $\RLRS \approx \SI{2}{\kilo\ohm}$, $\RHRS = $ \SIrange{10}{30}{\kilo\ohm}, more than 1000 cycles. Pulsed: a \SI{100}{\giga\sample\per\second} AWG gives pulses down to \SI{20}{\pico\second} FWHM, amplified to $\pm\SI{4}{\volt}$; the transmitted voltage is recorded by a \SI{50}{\ohm} terminated oscilloscope (\SI{256}{\giga\sample\per\second}, \SI{113}{\giga\hertz}). The resistance follows from
+\begin{equation}
+R_\mathrm{MEM} = 2Z_0\left(\frac{V_\mathrm{IN}}{V_\mathrm{TRANS}} - 1\right), \qquad Z_0 = \SI{50}{\ohm},
+\label{D3:eq:trans}
+\end{equation}
+the same formula as in our lab manual, and the method resolves only $R_\mathrm{MEM} \lesssim \SI{20}{\kilo\ohm}$. Device capacitance $C_\mathrm{MEM} = \SI{3}{\femto\farad}$. Set switching happens within \SI{20}{\pico\second} pulses (limited by the set-up bandwidth); the reset finishes well after the pulse, which shows that heat diffusion controls it. Pulse-based electroforming gave higher endurance and larger $\RHRS/\RLRS$ than DC forming \cite{csontos2023picosecond}. Trust: high (full text of the arXiv version read, CC BY 4.0). See Fig.~\ref{D3:fig:csontos}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/D3/csontos_fig2_ps_pulses.png}
+\caption{Picosecond programming of a \ce{Ta2O5} memristor read by transmission. Black: incoming voltage $V_\mathrm{IN}$; blue: transmitted voltage. Top row: set pulses of 100, 60 and \SI{20}{\pico\second}; bottom row: reset pulses of 500, 200 and \SI{20}{\pico\second}. The \SI{1}{\nano\second}, \SI{0.5}{\volt} read pulses before and after each programming pulse show the state change: after a set, the read pulse transmits (LRS \SIrange{2.1}{3.4}{\kilo\ohm} in the labelled panels; the reset panels show \SIrange{1.4}{2.1}{\kilo\ohm} before the reset); before it, nothing is seen ($\RHRS > \SI{20}{\kilo\ohm}$, below the resolution). This is our pulsed method with a set-up whose sampling is more than 1000 times faster (3.9 ps versus our 10 ns per point).\credit{csontos2023picosecond}{Fig. 2 (arXiv:2209.06732)}{CC BY 4.0}}
+\label{D3:fig:csontos}
+\end{figure}
+
+\source{torok2023quantum}{T\"or\"ok, Makk, Balogh, Csontos and Halbritter 2023, ACS Appl. Nano Mater.}
+STM point contacts on about \SI{30}{\nano\metre} stoichiometric \ce{Ta2O5} over Ta (BME), driven through a series resistor $\RS = $ \SIrange{300}{3600}{\ohm}, compared with pure Ta atomic wires. Room-temperature switching with $V_\mathrm{drive} \approx$ \SIrange{1}{2}{\volt}, multilevel states in the 4 to 7 $G_0$ range set by the drive amplitude, studied in the $\approx$ 1 to 15 $G_0$ regime. Superconducting subgap spectroscopy at \SI{1.3}{\kelvin} gives the distribution of the $\tau_i$ of Eq.~\eqref{D3:eq:landauer}: the filaments are 3 to 8 Ta atoms wide at the bottleneck, this diameter does not change on switching, and set/reset reduce/form an extended barrier (oxygen-vacancy redistribution) that changes the transmission of the open channels \cite{torok2023quantum}. Trust: high (full text of arXiv version, CC BY 4.0); a single filament type, measured with an STM tip rather than a lithographic device. See Fig.~\ref{D3:fig:torok}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/D3/torok_fig1_ta2o5_filament.png}
+\caption{Atomic-scale \ce{Ta2O5} filaments. (a) STM point-contact device; (b) room-temperature bipolar I--V loops for drive amplitudes \SIrange{1.55}{1.7}{\volt}, inset: the two states (blue HCS, red LCS) in units of $G_0$, which separate further at larger drive (multilevel); (c--e) reference Ta atomic wires made by mechanical break junctions, with a conductance histogram peaked near $2G_0$ and a stepwise conductance trace. Note how close to a few $G_0$ the states of a filamentary synapse are.\credit{torok2023quantum}{Fig. 1 (arXiv:2302.03214)}{CC BY 4.0}}
+\label{D3:fig:torok}
+\end{figure}
+
+\subsection{Quantised conductance and noise}
+
+\source{li2015conductance}{Li et al. 2015, Nanoscale Res. Lett.}
+Review of conductance quantisation in ReRAM with a table of about twenty systems: ECM cells (Ag/\ce{Ta2O5}/Pt, Ag/\ce{SiO2}/Pt, Cu/\ce{HfO_x}/Pt, ...) and VCM cells (Pt/\ce{HfO2}/Pt, Ti/\ce{Ta2O5}/Pt, Ti/\ce{HfO2}/TiN, ...) show steps of $G_0$ or $0.5\,G_0$, the half-integer steps in both metal-cation and oxygen-vacancy filaments. Conditions matter: without current limiting an Ag/\ce{Ta2O5}/Pt cell jumps to about $20\,G_0$ and the steps vanish, while a \SI{3}{\kilo\ohm} series resistor keeps them; a current sweep gives more discrete levels than a voltage sweep; quantised levels relax when pulses are spaced by \SI{2}{\second} instead of \SI{0.2}{\second}. Multi-level storage is proposed, but control, endurance and retention remain open \cite{li2015conductance}. Trust: medium-high (CC BY review collecting others' data; the half-integer explanations are models, not settled).
+
+\source{yi2016quantized}{Yi et al. 2016, Nat. Commun.}
+Tantalum-oxide memristors move continuously from a semiconducting low-conductance to a metallic high-conductance state; at the border, near $G_0$, the conductance is multistable and the noise is enhanced, with a crossover from $1/f^2$ to $1/f$ spectra and a noise peak at $G_0$, explained by thermally activated atomic fluctuations that make and break a channel \cite{yi2016quantized}. Trust: high (abstract). Practical message: the most ``quantum'' states are the least stable weights.
+
+\subsection{Analog synapses at scale}
+
+\source{rao2023thousands}{Rao et al. 2023, Nature}
+Memristors in fully integrated $256\times256$ arrays on commercial-foundry CMOS; the stack is a Pt bottom electrode, a Ti/Ta top electrode and a \ce{HfO2}/\ce{Al2O3} bilayer (not \ce{TaO_x}), in a \SI{240}{\nano\metre} via above the CMOS circuitry. A single device was tuned into 2048 levels from \SI{50}{\micro\siemens} to \SI{4144}{\micro\siemens} with \SI{2}{\micro\siemens} spacing, states read by a sweep from 0 to \SI{0.2}{\volt}; the current fluctuation of each state was within \SI{0.4}{\micro\ampere} (\SI{2}{\micro\siemens}) over \SI{1000}{\second}; random telegraph noise (RTN) was reduced by a ``denoising'' pulse procedure, which the authors also found to work on a \ce{TaO_x} stack \cite{rao2023thousands}. \unverified{Every reading within \SI{1}{\micro\siemens} of target and more than one million cycles on all devices: these two statements are not in the preprint I read.} Trust: high for the numbers above (full text of the Research Square preprint, CC BY; the published Nature version may differ in detail). Note: \SI{50}{\micro\siemens} to \SI{4144}{\micro\siemens} is $0.65$ to $53\,G_0$, so the levels sit in and above the few-channel regime.
+
+\source{fuller2019parallel}{Fuller et al. 2019, Science}
+Ionic floating-gate memory: a polymer redox transistor gated through a conductive-bridge memory. Selective, linear, parallel programming; read currents below \SI{10}{\nano\ampere}; more than $10^9$ write--read operations and more than \SI{1}{\mega\hertz} write--read frequency \cite{fuller2019parallel}. Trust: high (abstract). ECRAM's selling point is linearity and symmetry of potentiation/depression, the weak side of filaments.
+
+\source{onen2022nanosecond}{Onen et al. 2022, Science}
+Silicon-compatible protonic programmable resistors: protons shuttle and intercalate in nanoseconds at room temperature under extreme fields, with symmetric, linear, reversible modulation and many states over a $20\times$ dynamic range \cite{onen2022nanosecond}. Trust: high (abstract). The small dynamic range is the trade-off.
+
+\subsection{Non-filamentary families: phase change, ferroelectric, magnetic}
+
+\source{legallo2020overview}{Le Gallo and Sebastian 2020, J. Phys. D}
+PCM device physics review. \ce{Ge2Sb2Te5} is the standard material; amorphous/crystalline contrast up to three to four decades; endurance target $>10^8$ cycles, individual devices $>10^{12}$; reset current target \SI{200}{\micro\ampere} or less, individual devices below \SI{10}{\micro\ampere}; set target \SI{100}{\nano\second}, individual devices about \SI{25}{\nano\second}; amorphisation in as little as a few tens of picoseconds; retention target 10 years at \SI{85}{\celsius}; up to 3 bits per cell; GST melts above about \SI{1000}{\kelvin} \cite{legallo2020overview}. Trust: high (CC BY; HTML extract, the quoted sentences checked verbatim). \unverified{The unusual bonding of phase-change alloys (octahedral-like crystal with many vacancies, p-orbital bonding) explains their contrast and fast crystallisation \cite{wuttig2007phase}; I could not open the abstract.} PCM is the closest cousin of our \VO: both switch a phase thermally, but PCM's amorphous phase is metastable (non-volatile) whereas \VO's metal phase exists only while it is hot. PCM's known weakness, resistance drift of the amorphous phase, is treated in the review's Section 4 which I did not read in full.
+
+\source{chanthbouala2012ferroelectric}{Chanthbouala et al. 2012, Nat. Mater.}
+\ce{BaTiO3}(\SI{2}{\nano\metre}) tunnel barrier on \ce{La_{0.67}Sr_{0.33}MnO3}: the fraction of up and down domains sets the tunnel resistance quasi-continuously, with variations over two orders of magnitude and \SI{10}{\nano\second} operation; pulses of \SIrange{10}{200}{\nano\second}; a domain nucleation-and-growth model gives the state equation \cite{chanthbouala2012ferroelectric}. Trust: high (full text, arXiv version). A purely electronic memristor: no ion moves.
+
+\source{jung2022crossbar}{Jung et al. 2022, Nature}
+A $64\times64$ STT-MRAM crossbar in \SI{28}{\nano\metre} CMOS. MRAM's low resistance would waste power in current summation, so the array sums resistances instead. A two-layer perceptron classified MNIST with \SI{93.23}{\percent} accuracy (software \SI{95.24}{\percent}) \cite{jung2022crossbar}. Trust: high (abstract). MRAM is binary per cell: endurance and maturity, not analog levels.
+
+\subsection{How to report the numbers}
+
+\source{lanza2021standards}{Lanza et al. 2021, ACS Nano}
+Most endurance claims above $10^6$ cycles rest on plots with very few points (often fewer than 20) from one device, which hides cycle-to-cycle and device-to-device variability. Recommended: one data point per cycle and state, data from several devices \cite{lanza2021standards}. Trust: high (abstract); a consensus paper of many groups. A companion paper by the same consortium on characterisation methods exists (Lanza et al., Adv. Electron. Mater.); I could not open it. A later review with several of the same authors covers memristive technologies for data storage, computation, encryption and radio-frequency communication \cite{lanza2022memristive} (title only; not read).
+
+\section{Synthesis}
+
+The sources agree on a common picture for filamentary devices: an atomic-scale constriction (3 to 8 atoms in \ce{Ta2O5} \cite{torok2023quantum}) whose transmission is changed by the drift of ions in very high local fields and by Joule heat. Which ion moves is material dependent and not exclusive (oxygen vacancies and host cations \cite{wedig2016nanoscale}). Set is fast and field driven (down to \SI{20}{\pico\second} \cite{csontos2023picosecond}); reset involves heat and diffusion and lags the pulse. The strengths are scale, speed and endurance; the weaknesses are noise near $G_0$ \cite{yi2016quantized}, variability, and nonlinear, asymmetric updates. Non-filamentary devices (FTJ, ECRAM) are more gradual and linear but slower or with a smaller window. Table~\ref{D3:tab:families} collects the best single-device numbers. They come from different devices and must not be combined into one ``ideal'' device; Lanza et al.\ warn that many endurance numbers are poorly supported \cite{lanza2021standards}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Device families for synapses. Best reported single-device values from the sources of this chapter; ``--'' means not taken from an opened source.}
+\label{D3:tab:families}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Family & What changes & Speed & Endurance / window & Levels / note \\
+\midrule
+VCM oxide (\ce{TaO_x}; \ce{HfO2} for the 2048 levels) & O-vacancy filament, bipolar & \SI{10}{\nano\second} \cite{lee2011fast}; set in \SI{20}{\pico\second} \cite{csontos2023picosecond} & $>10^{12}$ cycles \cite{lee2011fast}; $\RHRS/\RLRS \approx 5$--15 \cite{csontos2023picosecond} & 2048 levels, \SIrange{50}{4144}{\micro\siemens} \cite{rao2023thousands} \\
+ECM (Ag, Cu) & metal-cation filament, bipolar & -- & -- & steps of $G_0$ common \cite{li2015conductance} \\
+PCM (GST) & amorphous vs.\ crystalline phase, thermal & set \SI{\sim25}{\nano\second}, reset tens of \si{\pico\second} \cite{legallo2020overview} & $>10^{12}$; 3--4 decades \cite{legallo2020overview} & up to 3 bits; drift \\
+FTJ (\ce{BaTiO3}) & polarisation domains & \SI{10}{\nano\second} \cite{chanthbouala2012ferroelectric} & $>100\times$ \cite{chanthbouala2012ferroelectric} & quasi-continuous \\
+ECRAM (polymer) & ion intercalation in channel & $>\SI{1}{\mega\hertz}$ \cite{fuller2019parallel} & $>10^9$ \cite{fuller2019parallel} & linear, \SI{<10}{\nano\ampere} read \\
+ECRAM (protonic) & \ce{H+} intercalation & ns \cite{onen2022nanosecond} & $20\times$ window \cite{onen2022nanosecond} & linear, symmetric \\
+STT-MRAM & magnetisation & -- & -- & binary; $64\times64$ array \cite{jung2022crossbar} \\
+\midrule
+\VO\ (ours) & Mott/thermal phase, volatile & no set at \SI{333}{\nano\second}, \SI{9}{\volt} & HRS/LRS $\approx 10^2$ & no retention: neuron, not synapse \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Open debates.} (i) The exact filament phase in \ce{TiO2} (Magn\'eli \cite{kwon2010atomic} versus \unverified{other reduced phases}). (ii) Whether oxygen vacancies or cations dominate in VCM oxides \cite{wedig2016nanoscale}. (iii) How meaningful headline endurance numbers are \cite{lanza2021standards}. (iv) Whether quantised states are usable weights given their noise \cite{li2015conductance,yi2016quantized}, or whether high-precision programming above the quantum regime (as in \cite{rao2023thousands}) is the practical route.
+
+\begin{ourlab}
+\textbf{Same language, different rule.} Our R5C5 device sets at $\Vset = \SI{2.79(9)}{\volt}$ and resets at $\Vreset = \SI{0.29(3)}{\volt}$ of the \emph{same} polarity, and at zero bias it is always back in the HRS. A non-volatile VCM or ECM cell sets at one polarity, resets at the opposite one, and keeps either state at $V=0$ (Fig.~\ref{D3:fig:polarity}). Formally our \VO\ loop resembles the unipolar, thermally driven class (TCM, PCM): heat switches it, which is why the polarity does not matter. (Joule heating is shown by the bending of the HRS branch, which follows the dissipated power; whether the trigger itself is a local hot spot or field-assisted our one device cannot decide, Chapter~\ref{ch:S1}.) The difference from PCM is that the metallic phase of \VO\ is stable only above $\TIMT$ (\SI{60.7}{\celsius} on heating in our R(T) run), so the device ``forgets'' as soon as it cools, with our supervisor's data on device 2p2 of the same chip (not R5C5) showing a return to the HRS within $t_{50} = \SI{0.12(3)}{\micro\second}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/D3/own_polarity_rules.png}
+\caption{(a) Schematic bipolar non-volatile switch: set at $+V$, reset at $-V$, two states at $V=0$. (b) Sketch of our volatile \VO\ loop from the lab numbers (HRS \SI{52}{\kilo\ohm} falling to \SI{31}{\kilo\ohm}, set at \SI{2.79}{\volt}, LRS near \SIrange{0.23}{0.30}{\volt} for \SIrange{0.67}{1.7}{\milli\ampere}, reset at \SI{0.29}{\volt}): one polarity, no state at $V=0$.\owncredit{schematic, and sketch from our lab numbers (LAB\_CONTEXT, task 2)}}
+\label{D3:fig:polarity}
+\end{figure}
+
+\textbf{Estimate 1: how ``quantum'' are our states?} With Eq.~\eqref{D3:eq:landauer}, $G/G_0 = \SI{12.9}{\kilo\ohm}/R$. Our HRS, \SI{52}{\kilo\ohm}, is $0.25\,G_0$; our LRS, \SIrange{0.13}{0.45}{\kilo\ohm}, is $29$ to $99\,G_0$. A \ce{Ta2O5} filament synapse lives at 1 to $15\,G_0$ \cite{torok2023quantum}. So our metallic \VO\ channel is far wider than a few atoms: it is a classical conductor, consistent with a thermally switched volume rather than an atomic filament.
+
+\textbf{Estimate 2: why the pulsed method sees our HRS poorly.} From Eq.~\eqref{D3:eq:trans}, $V_\mathrm{TRANS}/V_\mathrm{IN} = 2Z_0/(2Z_0+R)$. For $R = \SI{51}{\kilo\ohm}$: $100/51100 = 1.96\times10^{-3}$, so a \SI{9}{\volt} pulse transmits only about \SI{18}{\milli\volt}, and a \SI{0.5}{\volt} readout about \SI{1}{\milli\volt}. Csontos et al.\ state that their identical method resolves only $R \lesssim \SI{20}{\kilo\ohm}$ \cite{csontos2023picosecond}; so the scope range has to be reduced to see the readout at all. After a set to $\sim\SI{1}{\kilo\ohm}$ the ratio would be $100/1100 = 0.091$, i.e.\ the signal would grow about 46-fold, so a set would have been obvious.
+
+\textbf{How others would have measured it.} For a non-volatile synapse one reports retention (state read after hours or days at elevated temperature), endurance with one point per cycle over several devices \cite{lanza2021standards}, and potentiation/depression curves. For our volatile device the analogous quantities are the relaxation time ($t_{50}$, so far measured only on device 2p2), the delay (incubation) time before set, and the device-to-device spread (one of five devices switched).
+
+\textbf{One sentence for the talk:} ``Our \VO\ device uses the same set/reset vocabulary as the oxide memristors used for synaptic weights, but it switches by heating a Mott phase transition, resets at the same polarity and forgets its state within about 0.1 to 1 microsecond (measured on a sister device of the same chip), so it is a neuron, not a memory.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{What is the difference between your device and a \ce{Ta2O5} memristor?}{\ce{Ta2O5} is a valence-change memory: oxygen vacancies (and host cations \cite{wedig2016nanoscale}) form an atomic-scale filament, set and reset need opposite polarities, and the state is kept without power \cite{csontos2023picosecond,torok2023quantum}. Our \VO\ is a volatile threshold switch: a Joule-heated insulator-to-metal transition sets it (whether the trigger is a hot spot or field-assisted is open), and it resets at the same polarity when the current falls and the channel cools.}
+
+\QA{Why is non-volatility essential for a synapse but not for a neuron?}{A synapse stores the weight between inferences, so it must keep $G$ for the retention time without power. A neuron integrates and fires: it should relax back after a spike, which a volatile element does by itself \cite{yi2018biological}.}
+
+\QA{What is $G_0$ and why does it appear in memristors?}{$G_0 = 2e^2/h \approx \SI{77.5}{\micro\siemens}$, the conductance of one fully open spin-degenerate channel. When a filament narrows to a few atoms its conductance is $G_0\sum\tau_i$, and steps of $G_0$ or $G_0/2$ are seen in many oxides and ECM cells at room temperature \cite{li2015conductance}; \ce{Ta2O5} filaments are 3 to 8 atoms wide \cite{torok2023quantum}.}
+
+\QA{Which non-volatile technology is the most mature, and which is best for analog training?}{PCM and MRAM are commercial memories \cite{legallo2020overview,jung2022crossbar}; filamentary oxide arrays are integrated on foundry CMOS with 2048 levels \cite{rao2023thousands}. For training, linear and symmetric updates matter most, which favours ECRAM \cite{fuller2019parallel,onen2022nanosecond}.}
+
+\QA{Can you trust a claim of $10^{12}$ cycles?}{Only with care: the abstract of the original paper does not say on how many devices it was shown \cite{lee2011fast}, and a consensus paper finds that many endurance claims rest on fewer than 20 measured points; one should plot every cycle for several devices \cite{lanza2021standards}.}
+
+\QA{Your 9 V, 333 ns pulse did not set the device. Would a \ce{Ta2O5} cell have switched?}{Probably, at the right polarity (but \SI{9}{\volt} is far above the $\pm\SI{4}{\volt}$ used in that paper, so it could also damage the cell): \ce{Ta2O5} cells set with \SI{20}{\pico\second} pulses of a few volts because the set is field-driven ion motion in a \SI{5}{\nano\metre} layer \cite{csontos2023picosecond}. \VO\ needs Joule heating of the switching volume towards $\TIMT$, a thermal process, possibly field-assisted at the trigger (Chapter~\ref{ch:S1}); our pulse put only \SIrange{1.5}{1.6}{\milli\watt} on the device, below the only pulsed threshold measured on this chip; in the same paper even the oxide \emph{reset}, which is thermal, lags the pulse.}

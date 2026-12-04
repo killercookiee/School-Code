@@ -1,0 +1,409 @@
+% B7: VO2 among the other volatile switching materials (threshold switches, artificial neurons, oscillators).
+\chapter{\VO{} among the other volatile switching materials}\label{ch:B7}
+
+\begin{takeaways}
+\begin{itemize}
+\item \VO{} is chosen because its insulator--metal transition (IMT) sits just above room temperature
+  (about \SI{340}{\kelvin}, \SI{67}{\celsius}), so a few tens of kelvin of Joule heating switch it; the price is
+  that \SI{67}{\celsius} lies \emph{below} the \SIrange{80}{100}{\celsius} environment of scaled circuits, which is why
+  Ge alloying (IMT raised to about \SI{95}{\celsius} in films) is studied~\cite{delvalle2018challenges,schofield2022decoupling}.
+\item \NbO{} is the main competitor: its Mott IMT is at about \SIrange{1000}{1100}{\kelvin}, but the threshold switching
+  used in neurons is a Poole--Frenkel thermal-runaway instability at only about \SI{400}{\kelvin}, measured
+  directly by in-operando thermoreflectance; the Mott transition shows up only as a second, rectangular NDR at
+  higher current~\cite{kumar2017physical}.
+\item Energy per \emph{switching event} and energy per \emph{spike} differ by orders of magnitude: the
+  supervising group set \SI{30}{\nano\metre}-gap \VO{} devices with \SI{20}{\pico\second}, $<$\SI{1.7}{\volt} pulses
+  (\SI{15}{\pico\second} incubation) at a few fJ~\cite{schmid2024picosecond}, within about one order of magnitude of the
+  \SI{0.4}{\femto\joule} volumetric estimate for a \SI{10}{\nano\metre} \VO{} cube~\cite{youzhou2015mott}; oscillator
+  circuits that charge an external, largely parasitic capacitor (about \SI{50}{\pico\farad} in the \VO{} work, about \SI{20}{\pico\farad} in the NbO$_x$ work) measure tens of pJ per spike:
+  \SI{18}{\pico\joule}/spike memristor energy (\VO{} on CMOS-compatible SOI,
+  2026)~\cite{bersano2026monolithically} and \SI{38}{\pico\joule}/spike (NbO$_x$, $>10^{12}$
+  cycles)~\cite{zhang2020artificial}.
+\item Other volatile switches work on other physics and at other temperatures: Ag diffusive memristors relax in
+  about \SI{11}{\milli\second} (synapse-like time scale)~\cite{wang2017memristors}, 1T-TaS$_2$ charge-density-wave
+  oscillators run at \SIrange{1.0}{2.0}{\mega\hertz} but only below \SI{320}{\kelvin}~\cite{liu2016charge},
+  the GaTa$_4$Se$_8$ Mott neuron was shown at \SI{74}{\kelvin}~\cite{stoliar2017leakyintegrateandfire},
+  and a single spin-torque oscillator used as a reservoir reached up to \SI{99.6}{\percent} spoken-digit
+  recognition (with a cochlear pre-filter)~\cite{torrejon2017neuromorphic}.
+\item Whether an electrical IMT is thermal or not depends on defects and geometry: in nanowires the \VO{}
+  switching was fully explained by Joule heating, while defect-rich V$_2$O$_3$
+  switched with only $\Delta T\approx\SI{0.3}{\kelvin}$~\cite{kalcheim2020non}; for the \SI{30}{\nano\metre}-gap
+  \VO{} devices of our chip family neither a purely thermal nor a purely electronic model fits, only the
+  combination~\cite{posa2023interplay}.
+\item Our R5C5 device ($\TIMT = \SI{60.7}{\celsius}$, $P_{\mathrm{set}}\approx\SI{0.27}{\milli\watt}$) needs a
+  temperature rise of only about \SI{39}{\kelvin} to switch thermally; a NbO$_2$ device with the same thermal
+  resistance (here the \SI{1.4e5}{\kelvin\per\watt} a purely thermal set at our set power would need, not the measured
+  mean heating of \SI{60+-6}{\kelvin\per\milli\watt}; Chapter~\ref{ch:S1}) would need about \SI{100}{\kelvin} and hence roughly 2.6 times the power (own estimate, see the box
+  ``Connection to our measurement'').
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+All volatile switches used as artificial neurons or oscillators share one property: an $I$--$V$ curve with a
+region of negative differential resistance (NDR), $dV/dI<0$. In that region the element is \emph{locally
+active}; with a series resistor and a capacitor it becomes a relaxation oscillator, and with a leak it
+becomes a leaky integrate-and-fire neuron. The material only decides \emph{how} the NDR arises, at what
+temperature, field and speed, and how much energy one switching event costs.
+
+There are three broad mechanisms.
+\begin{enumerate}
+\item \textbf{Thermally driven phase transitions.} A material with a steep resistance--temperature curve
+  $R(T)$ is heated by its own current. The steady state of a device with thermal resistance \Rth{} to the
+  heat sink at $T_0$ is
+  \begin{equation}
+    T = T_0 + \Rth\,\frac{V^2}{R(T)} .
+  \end{equation}
+  When $R(T)$ falls fast enough with $T$, more current gives more heat and lower resistance: the solution
+  becomes unstable (thermal runaway) and an NDR appears. If $R(T)$ has a first-order jump (the IMT of \VO,
+  V$_2$O$_3$, NbO$_2$ or a nickelate), the jump itself gives a sharp, hysteretic switch. If $R(T)$ is merely
+  activated, $R\propto\exp(E_a/\kB T)$, or the conduction is Poole--Frenkel-like,
+  $\sigma\propto\exp\!\big[-(E_a-\beta\sqrt{E})/\kB T\big]$, a smoother runaway NDR appears without any phase
+  transition. This second case is what happens in NbO$_2$ threshold switches at about
+  \SI{400}{\kelvin}~\cite{kumar2017physical}.
+\item \textbf{Electronic (field-driven) transitions.} In narrow-gap Mott insulators the field can create
+  carriers (avalanche or field-assisted generation) that collapse the gap locally, forming metallic filaments
+  without heating to the transition temperature~\cite{stoliar2017leakyintegrateandfire,kalcheim2020non}.
+  Theory predicts breakdown at MV/cm, while experiments see it at only kV/cm, a discrepancy attributed to
+  disorder~\cite{delvalle2018challenges}.
+\item \textbf{Ionic volatile switching.} Ag or Cu atoms form a bridge under bias and disperse again when the
+  bias is removed, driven by interfacial energy minimisation~\cite{wang2017memristors}. Time scales are
+  set by diffusion (micro- to milliseconds), not by heat flow.
+\end{enumerate}
+Two further families are not resistive switches in the same sense but are used for the same jobs:
+charge-density-wave (CDW) materials, whose CDW phase transitions give a threshold switch in
+1T-TaS$_2$~\cite{liu2016charge}, and spin-torque nano-oscillators, which are magnetic tunnel junctions with a
+sustained magnetisation precession~\cite{torrejon2017neuromorphic}. The baseline that all of them must beat is
+the CMOS silicon neuron, built from transistors (often in subthreshold) and capacitors~\cite{indiveri2011neuromorphic}.
+
+For a thermal switch the energy of one event is roughly the heat needed to bring the switched volume $\Omega$
+across the transition, $E\approx \Omega\,[c_V(\TIMT-T_0)+L]$ with $c_V$ the volumetric heat capacity and $L$ the
+volumetric latent heat. This scales with volume, which is the argument for nanoscale devices such as our
+\SI{30}{\nano\metre} gap~\cite{youzhou2015mott}. The same formula shows the cost of a high transition
+temperature: a material with $\TIMT\approx\SI{1070}{\kelvin}$ pays for a much larger $\TIMT-T_0$.
+
+\section{Findings by source}
+
+\subsection{Reviews: where \VO{} sits among Mott materials}
+
+\source{youzhou2015mott}{Zhou and Ramanathan 2015, Proc.\ IEEE}
+Review of Mott memories and neuromorphic devices (open access, CC BY). Numbers they give: reported switching
+\emph{on} times in \VO, NbO$_2$ and other oxides range from \SIrange{0.1}{10}{\nano\second}, often limited by
+parasitic capacitance and instruments; in a $110\times\SI{110}{\nano\metre\squared}$ NbO$_2$ device both on and off
+switching were within \SIrange{1}{2}{\nano\second}. The write energy per transition was demonstrated below
+\SI{100}{\femto\joule}, and the estimated switching energy of a \SI{10}{\nano\metre} cube is \SI{0.4}{\femto\joule}
+for \VO{} and \SI{2}{\femto\joule} for NbO$_2$ (from heat capacity and latent heat). \VO{} switches were reported
+with endurance better than $10^9$ cycles, NbO$_2$ similar. NbO$_2$ has $T_{\mathrm C}\approx\SI{1070}{\kelvin}$, room-temperature
+resistivity above \SI{1e4}{\ohm\centi\metre}, but only two to three orders of magnitude change across the
+transition. They state NbO$_2$ selectors could be more reliable than \VO{} ones ``as the transition temperature is
+much higher than the typical CMOS junction temperature''. SmNiO$_3$ has an MIT at about \SI{140}{\celsius} and was used
+as the channel of an ionic-liquid-gated synaptic transistor. They also note that the threshold voltage of \VO{}
+two-terminal devices varies from cycle to cycle while the on/off resistances vary little, and that the
+variations between devices come from film non-uniformity and sometimes from the need for electroforming.
+Trust: a well-cited review; the per-device numbers are quoted from primary papers, the fJ values are
+estimates.
+
+\source{delvalle2018challenges}{del Valle, Ram\'irez, Rozenberg and Schuller 2018, J.\ Appl.\ Phys.}
+Tutorial on resistive switching for neuromorphic computing (open preprint read). It groups \VO, V$_2$O$_3$, NbO$_2$
+and the nickelates (RNiO$_3$) as Mott materials whose IMT comes with a structural change, so the mechanism is
+``still controversial'', and GaTa$_4$Se$_8$ and Cr-doped V$_2$O$_3$ as pure Mott insulators without symmetry breaking.
+It shows the \VO{} film transition ``clearly visible around \SI{340}{\kelvin}'', shows metallic filaments in
+V$_2$O$_3$ (low-temperature SEM) and \VO{} (near-field microwave microscopy), and points out two problems for
+integration: Mott breakdown is predicted at MV/cm but seen at kV/cm, and \VO, V$_2$O$_3$ and NbO$_2$ are grown at up
+to \SI{700}{\celsius} to show useful IMTs, too hot for back-end-of-line processing. Trust: tutorial, with original
+data cited.
+
+\source{schofield2023harnessing}{Schofield et al.\ 2023, Adv.\ Mater.}
+Review (abstract only) of how the \VO{} transition is tuned through composition, strain, defects, interfaces and
+fields for neuromorphic circuits; the pointer for ``how can \TIMT{} be engineered''.
+
+\subsection{Raising the transition temperature of \VO}
+
+\source{schofield2022decoupling}{Schofield et al.\ 2022, Chem.\ Commun.}
+Ge-alloyed \VO{} particles (hydrothermal nanobeams, e.g.\ Ge$_{0.02}$V$_{0.98}$O$_2$, and solid-state Ge$_{0.04}$V$_{0.96}$O$_2$),
+studied by temperature-dependent X-ray diffraction, optical microscopy of 299 individual particles, EXAFS and DFT.
+On heating the monoclinic-to-rutile transition occurs at about \SIrange{85}{90}{\celsius} (``substantially
+elevated above the \SI{67}{\celsius} transition of unalloyed \VO''), with a pronounced hysteresis on cooling
+(\SIrange{70}{40}{\celsius}). They quote an earlier report of about \SI{95}{\celsius} for Ge-doped thin films
+(up from about \SI{67}{\celsius}), and motivate the work by the need to put the transition into the
+\SIrange{80}{100}{\celsius} operating environment of scaled circuit elements. Mechanism (DFT): substitutional Ge
+strengthens V--V dimerisation and suppresses oxygen vacancies, so the hysteresis becomes very sensitive to
+oxygen stoichiometry. Trust: open author version read; particles, not devices; the \SI{95}{\celsius} film value is
+second-hand.
+
+\subsection{NbO$_2$: high-temperature Mott transition, low-temperature runaway}
+
+\source{kumar2017physical}{Kumar et al.\ 2017, Nat.\ Commun.}
+TiN-plug NbO$_2$ nanodevices (plug below \SI{100}{\nano\metre}) and $2.0\times\SI{2.5}{\micro\metre}$ crossbars,
+studied with in-operando thermoreflectance (\SI{290}{\nano\metre} resolution), in-operando X-ray
+spectromicroscopy, TEM and simulations. Under current sweep the $I$--$V$ shows a smooth, current-controlled
+NDR-1 and, at higher current (around \SI{0.7}{\milli\ampere} in Fig.~\ref{B7:fig:nbo2}), a rectangular hysteretic
+NDR-2. NDR-1 is a Poole--Frenkel transport driven instability at about \SI{400}{\kelvin}; NDR-2 is the Mott
+IMT at about \SI{1000}{\kelvin} ($T_{\mathrm{MIT}}$ in the range \SIrange{1000}{1100}{\kelvin}), confirmed by
+irreversible crystallisation of the initially amorphous film only after NDR-2. Temperature is the state
+variable of both. Under current drive the current density was uniform; under voltage drive in the unstable
+region a filament formed. They note that rectangular $I$--$V$ loops like NDR-2 had been seen in \VO{} and
+attributed to Joule-heated Mott transitions. Trust: high; direct temperature measurement. This is the paper
+that settled the ``NbO$_2$ is a Mott switch'' misconception: the neuron-relevant NDR is a thermal runaway.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/B7/kumar2017_nbo2_ndr.png}
+\caption{NbO$_2$ nanodevice (a, b: TiN plug, scale bar \SI{25}{\nano\metre}) and its current-swept $I$--$V$ (c).
+See the two different NDRs: the smooth NDR-1 just after the threshold near \SI{0.9}{\volt} is the
+$\sim$\SI{400}{\kelvin} thermal runaway used in neurons and oscillators; the rectangular loop NDR-2 is the
+$\sim$\SI{1000}{\kelvin} Mott transition. Our \VO{} loop corresponds to a single rectangular-type jump at only
+$\sim$\SI{334}{\kelvin} (\SI{60.7}{\celsius} for R5C5; the \SI{340}{\kelvin} of Table~\ref{B7:tab:compare} is the literature value for \VO). \credit{kumar2017physical}{Fig.~1a--c}{CC BY 4.0}}
+\label{B7:fig:nbo2}
+\end{figure}
+
+\source{pickett2013scalable}{Pickett, Medeiros-Ribeiro and Williams 2013, Nat.\ Mater.}
+The first scalable ``neuristor'': \unverified{two nanoscale NbO$_2$ Mott memristors and two capacitors in a Hodgkin--Huxley
+arrangement}, showing all-or-nothing spiking with signal gain and periodic spiking (abstract;
+circuit as described in~\cite{delvalle2018challenges}). The abstract attributes the NDR to an
+``insulating-to-conducting phase transition driven by Joule heating''; Kumar et al.\ later showed that the
+threshold NDR in NbO$_2$ occurs at $\sim$\SI{400}{\kelvin}, far below the IMT~\cite{kumar2017physical}.
+
+\source{kumar2017chaotic}{Kumar, Strachan and Williams 2017, Nature}
+A single NbO$_2$ nanodevice in a relaxation-oscillator circuit produced chaotic oscillations, attributed to
+nonlinear current transport coupled with thermal fluctuations at the nanoscale, \unverified{proposed (in simulation)
+as a source of noise for Hopfield-type optimisation networks}. Full text not open; no numbers quoted.
+
+\source{zhang2020artificial}{Zhang et al.\ 2020, Nat.\ Commun.}
+NbO$_x$ Mott memristor used as the spike generator of an artificial afferent nerve for a robot. The threshold
+switch is bidirectional (non-polar). Minimum energy per spike about \SI{38}{\pico\joule}; the circuit was run for
+about \SI{1e6}{\second} at a period below \SI{1}{\micro\second}, which gives an endurance above $10^{12}$ switching
+cycles. They expect lower energy with a lower threshold voltage, a narrower hold--threshold window and less
+parasitic capacitance. Trust: open full text; the endurance is inferred from run time times frequency.
+
+\subsection{Other Mott and correlated-electron switches}
+
+\source{kalcheim2020non}{Kalcheim et al.\ 2020, Nat.\ Commun.}
+Nanowires (about \SI{100}{\nano\metre} wide) of \VO{} and V$_2$O$_3$ with a calibrated wire temperature. In the
+\VO{} nanowire the electrical switching followed the equilibrium $R(T)$ curve exactly and is ``accounted for
+solely by Joule heating'' (the wire temperature derived from the power calibration reproduces the equilibrium $R(T)$ curve; the paper quotes $\Delta T\sim\SI{100}{\kelvin}$ only as the typical heating of thermal NDR in NbO$_2$, not for this wire). In V$_2$O$_3$ (IMT around
+\SIrange{120}{170}{\kelvin}) the first switching event came at about \SI{7}{\micro\watt} with a temperature rise of only
+about \SI{0.3}{\kelvin}: non-thermal. A sample with more defects switched at \SI{5.2}{\volt}
+(\SI{1.5}{\mega\volt\per\metre}) at \SI{105}{\kelvin}, while a cleaner one did not switch even at \SI{20}{\volt}:
+defects enable field-assisted carrier generation. Ga-irradiated \VO{} nanowires also switched non-thermally.
+Trust: high (careful calibration), but cryogenic for V$_2$O$_3$.
+
+\source{stoliar2017leakyintegrateandfire}{Stoliar et al.\ 2017, Adv.\ Funct.\ Mater.}
+A GaTa$_4$Se$_8$ crystal slice (lacunar spinel, Mott--Hubbard gap \SIrange{0.1}{0.3}{\electronvolt}) between
+electrodes about \SI{40}{\micro\metre} apart, at \SI{74}{\kelvin}, in series with a load resistor. Above a
+threshold field of a few kV/cm the sample switches after a voltage-dependent delay $t_{\mathrm{FIRE}}$
+(\SI{89}{\micro\second} in their Fig.~1) by an electronic avalanche that forms metastable metallic filaments; after the
+pulse the filaments dissolve and the resistance recovers with an exponential long-time relaxation $\tau$. A pulse
+train shorter than $t_{\mathrm{FIRE}}$ fires only after several pulses, and the relaxation between pulses is the
+``leak'': a single-component LIF neuron. Trust: open full text; demonstration is cryogenic and large-gap, the
+mechanism (non-thermal avalanche) differs from \VO.
+
+\source{liu2016charge}{Liu et al.\ 2016, Nat.\ Nanotechnol.}
+1T-TaS$_2$ channels \SIrange{6}{9}{\nano\metre} thick, capped with h-BN, contacts Pd/Au. 1T-TaS$_2$ has CDW
+transitions at \SI{545}{\kelvin} (normal to incommensurate), \SI{350}{\kelvin} (incommensurate to nearly
+commensurate) and \SI{180}{\kelvin} (to commensurate; this one disappears below \SI{10}{\nano\metre} thickness). The
+\SI{350}{\kelvin} transition gives hysteretic threshold switching from \SIrange{78}{320}{\kelvin}; it fades at
+\SI{345}{\kelvin} and vanishes above \SI{350}{\kelvin}. With a \SI{1}{\kilo\ohm} load the device oscillated at
+\SIrange{1.77}{2}{\mega\hertz} for \SIrange{3.83}{3.95}{\volt}; with a graphene transistor as load the frequency was
+tuned from \SIrange{1.42}{1.04}{\mega\hertz} (\SI{0.3}{\mega\hertz\per\volt}, amplitude about \SI{0.2}{\volt}). Their
+frequency formula is the same RC charge/discharge expression we use for the \VO{} oscillator. Trust: arXiv version
+of the paper read; operating window ends only $\sim$\SI{30}{\kelvin} above room temperature, an even tighter margin
+than \VO.
+
+\subsection{Non-oxide and non-Mott alternatives}
+
+\source{wang2017memristors}{Wang et al.\ 2017, Nat.\ Mater.}
+Diffusive memristors: Ag nanoclusters in SiO$_x$N$_y$ (also MgO$_x$, HfO$_x$) between Au electrodes. Above a
+threshold the Ag forms a bridge (compliance-limited conductance); without bias the Ag regroups into nanoparticles
+because of interfacial energy, seen directly by in-situ HRTEM. After a \SI{500}{\nano\second}, \SI{1.5}{\volt}
+pulse the device had relaxed to the insulating state within \SI{5}{\micro\second}; a planar device relaxed with a
+time constant of about \SI{11}{\milli\second}. Used as Ca$^{2+}$-like synapse dynamics (paired-pulse facilitation).
+Trust: open accepted manuscript read.
+
+\source{wang2018fully}{Wang et al.\ 2018, Nat.\ Electron.}
+Abstract: the same Ag diffusive memristors as stochastic LIF neurons, integrated with drift-memristor synapses
+into a fully memristive network with unsupervised learning and pattern classification.
+
+\source{tuma2016stochastic}{Tuma et al.\ 2016, Nat.\ Nanotechnol.}
+Abstract: a chalcogenide phase-change cell as neuron, its membrane potential represented by the phase
+configuration; integration of inputs on a nanosecond time scale; inherently stochastic because the melt-quench
+reset reconfigures the atomic structure. The integrated state is stored in the phase, not in a decaying
+temperature as in \VO.
+
+\source{torrejon2017neuromorphic}{Torrejon et al.\ 2017, Nature}
+A circular magnetic tunnel junction (\SI{375}{\nano\metre} diameter, \SI{6}{\nano\metre} FeB free layer in a vortex
+state) as a spin-torque nano-oscillator; its amplitude responds nonlinearly to current and with memory, so a
+single device served as a time-multiplexed reservoir. Spoken-digit recognition reached up to
+\SI{99.6}{\percent} with cochlear pre-filtering at a \SI{6}{\milli\ampere}-scale bias; note that with the
+cochlear filter the control without oscillator is already high (their Fig.~2f axis starts at \SI{65}{\percent}),
+whereas with plain spectrogram filtering the oscillator improves the rate by \SI{70}{\percent} (absolute) from chance level, reaching up to \SI{80}{\percent}; the device ran at a bias current of about \SI{6}{\milli\ampere} in an applied magnetic field of about \SI{430}{\milli\tesla}. The authors state such oscillators scale to about
+\SI{10}{\nano\metre}, need power down to about \SI{1}{\micro\watt}, oscillate from hundreds of MHz to tens of GHz,
+are CMOS compatible and operate at room temperature. Trust: open arXiv version; the scaling and power figures are
+the authors' general statements, not values of this device.
+
+\subsection{Baseline and state of the art in CMOS integration}
+
+\source{indiveri2011neuromorphic}{Indiveri et al.\ 2011, Front.\ Neurosci.}
+Review of CMOS silicon neurons (axon-hillock, log-domain, subthreshold conductance-based): several to tens of
+transistors plus a membrane capacitor per neuron, the mature baseline (used qualitatively here).
+
+\source{bersano2026monolithically}{Bersano et al.\ 2026, arXiv}
+First monolithic back-end-of-line integration of \VO{} on CMOS-compatible SOI junctionless FETs (one transistor,
+one \VO{} memristor), deposited by pulsed laser deposition within a thermal budget below \SI{430}{\celsius}.
+\SI{60}{\nano\metre} \VO, \SI{6}{\micro\metre\squared} active area; gate-tunable oscillation \SIrange{40}{410}{\kilo\hertz},
+down to \SI{18}{\pico\joule} per spike and \SI{8}{\micro\watt}; median threshold power \SI{12.4}{\micro\watt}. Raising
+the stage temperature lowered the threshold voltage and threshold power. Trust: preprint, not yet peer
+reviewed; it answers the ``\VO{} is not CMOS compatible'' objection for processing temperature, not for the
+operating-temperature problem.
+
+\subsection{The supervising group's own \VO{} nanogap devices}
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.}
+Sister devices of our chip family (other electrode metals; how our own film was made is not stated in the manual, Chapter~\ref{ch:S1}): in their case thermally oxidised \VO{} with a V-shaped electrode that focuses switching to a single
+spot, $\approx$\SI{30}{\nano\metre} electrode separation. The set voltage falls clearly with temperature, but this trend
+``can be qualitatively described by both the thermally and electrically triggered MIT''. Their conclusion: purely
+thermal or purely electronic models fail; finite-element simulations combining Joule heating with nonlinear
+electronic conduction describe the device. Trust: the closest literature to our measurement.
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano}
+\VO{} memristors with a $\approx$\SI{30}{\nano\metre} gap driven by \SI{20}{\pico\second}, $<$\SI{1.7}{\volt} pulses: set after
+\SI{15}{\pico\second} incubation, with switching energies from a few femtojoule; the metal-to-insulator recovery,
+limited by heat conduction, also takes only hundreds of picoseconds at this size. Earlier electrical work had
+$\geq$\SI{300}{\pico\second} set, $\gg$\SI{1}{\nano\second} reset and $\geq$\SI{100}{\femto\joule}. This puts nanoscale \VO{} ahead
+of every other volatile switch in this chapter in speed and energy per event.
+
+\section{Synthesis}
+
+\paragraph{Why \VO.} Among volatile switches, \VO{} is the only widely studied one whose first-order IMT is just
+above room temperature ($\sim$\SI{340}{\kelvin}), with a large resistance jump, set times down to
+\SI{15}{\pico\second} and fJ switching energy in nanogaps~\cite{schmid2024picosecond}, endurance above $10^9$ cycles and
+a demonstrated BEOL-compatible process~\cite{youzhou2015mott,delvalle2018challenges,bersano2026monolithically}.
+Small $\TIMT-T_0$ means small heat per switch. The same fact is its weakness: a chip at
+\SIrange{80}{100}{\celsius}~\cite{schofield2022decoupling} would keep undoped \VO{} permanently metallic. The answers are
+(i) raise \TIMT{} (Ge alloying, \SIrange{85}{95}{\celsius})~\cite{schofield2022decoupling}, (ii) use a material whose
+switching temperature is far above the chip (NbO$_2$, threshold at $\sim$\SI{400}{\kelvin})~\cite{kumar2017physical},
+or (iii) keep the neuron layer thermally controlled.
+
+\paragraph{The NbO$_2$ lesson.} ``Mott memristor'' is a name, not a mechanism. In NbO$_2$ the neuron-relevant NDR
+is a transport-driven thermal runaway~\cite{kumar2017physical}; in \VO{} nanowires the switching was pure Joule
+heating~\cite{kalcheim2020non}; truly non-thermal switching was seen in defect-rich V$_2$O$_3$, irradiated \VO, and
+GaTa$_4$Se$_8$~\cite{kalcheim2020non,stoliar2017leakyintegrateandfire}. Sources agree that defects and geometry decide
+which regime dominates; they disagree on how universal the non-thermal route is.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Volatile switches and oscillators compared. Values are those quoted in the cited source; ``--'' means
+not given there. $T_{\mathrm{tr}}$: transition (or runaway) temperature.}
+\label{B7:tab:compare}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Material / device & Mechanism & $T_{\mathrm{tr}}$ & Speed, energy & Endurance, integration \\
+\midrule
+\VO{} (film, nanogap) & Joule-heated first-order IMT & $\sim$\SI{340}{\kelvin}~\cite{delvalle2018challenges} &
+  set \SI{15}{\pico\second}, few fJ/event (\SI{30}{\nano\metre} gap)~\cite{schmid2024picosecond}; \SI{18}{\pico\joule}/spike on SOI~\cite{bersano2026monolithically} &
+  $>10^9$~\cite{youzhou2015mott}; BEOL $<\SI{430}{\celsius}$~\cite{bersano2026monolithically} \\
+Ge-alloyed \VO & same, \TIMT{} raised & \SIrange{85}{95}{\celsius}~\cite{schofield2022decoupling} & -- & particles/films only \\
+NbO$_2$ / NbO$_x$ & Poole--Frenkel thermal runaway; Mott IMT at higher $I$ & $\sim$\SI{400}{\kelvin} / \SIrange{1000}{1100}{\kelvin}~\cite{kumar2017physical} &
+  \SIrange{1}{2}{\nano\second}~\cite{youzhou2015mott}; \SI{38}{\pico\joule}/spike~\cite{zhang2020artificial} & $>10^{12}$~\cite{zhang2020artificial} \\
+V$_2$O$_3$ (nanowire) & IMT; non-thermal with defects & \SIrange{120}{170}{\kelvin}~\cite{kalcheim2020non} & switch at $\sim$\SI{7}{\micro\watt}~\cite{kalcheim2020non} & cryogenic \\
+SmNiO$_3$ & IMT (used as ionic-gated synapse) & $\sim$\SI{140}{\celsius}~\cite{youzhou2015mott} & -- & -- \\
+GaTa$_4$Se$_8$ & electronic avalanche, filaments & none (run at \SI{74}{\kelvin})~\cite{stoliar2017leakyintegrateandfire} & delay \SI{89}{\micro\second} (\SI{40}{\micro\metre} gap) & crystal, cryogenic \\
+1T-TaS$_2$ & CDW transition & \SI{350}{\kelvin}, works $\le$\SI{320}{\kelvin}~\cite{liu2016charge} & \SIrange{1}{2}{\mega\hertz} oscillation & 2D stack, h-BN capped \\
+Ag diffusive & ionic bridge, dissolves & -- & relax \SI{5}{\micro\second}--\SI{11}{\milli\second}~\cite{wang2017memristors} & room temperature \\
+Spin-torque osc.\ & magnetisation precession & -- & 0.1 to tens of \si{\giga\hertz}; $\sim$\SI{1}{\micro\watt} projected~\cite{torrejon2017neuromorphic} & MRAM-compatible \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/B7/own_transition_temperatures.png}
+\caption{Transition temperatures of the volatile-switch materials of this chapter against the
+\SIrange{80}{100}{\celsius} operating environment named by Schofield et al.~\cite{schofield2022decoupling}. See that
+undoped \VO{} (and our R5C5 at \SI{60.7}{\celsius}) lies below the band, Ge-alloyed \VO{} reaches it, SmNiO$_3$ lies above it, and only NbO$_2$
+lies far above. Values: V$_2$O$_3$~\cite{kalcheim2020non}, 1T-TaS$_2$~\cite{liu2016charge}, \VO~\cite{delvalle2018challenges},
+Ge--\VO~\cite{schofield2022decoupling}, SmNiO$_3$ and NbO$_2$~\cite{youzhou2015mott,kumar2017physical}; R5C5 from our lab
+report. \owncredit{plot of literature values and our R(T) result}}
+\label{B7:fig:temps}
+\end{figure}
+
+\paragraph{Open debates.} (1) Thermal versus electronic switching, decided device by device~\cite{kalcheim2020non}.
+(2) Whether NbO$_2$ can be called a Mott neuron at all~\cite{kumar2017physical}. (3) Energy per event versus energy per spike: single
+switching events in nanogap \VO{} cost a few fJ~\cite{schmid2024picosecond}, within about an order of magnitude of the volumetric
+estimate~\cite{youzhou2015mott}, but the oscillator circuits measured so far use tens of pJ per spike while charging an external, largely parasitic
+capacitor (\SI{50}{\pico\farad}~\cite{bersano2026monolithically}, \SI{20}{\pico\farad}~\cite{zhang2020artificial}); Zhang et al.\ expect less energy with less parasitic capacitance.
+
+\begin{ourlab}
+\label{B7:sec:lab}
+\textbf{What our numbers mean here.} R5C5 switched at $\Vset=\SI{2.79}{\volt}$ with $I\approx\SI{0.09}{\milli\ampere}$, so
+$P_{\mathrm{set}}\approx\SI{0.27}{\milli\watt}$ (first loop; \SI{0.26+-0.02}{\milli\watt} over the four loops), and its measured $\TIMT=\SI{60.7}{\celsius}$. If the set is purely thermal,
+the temperature rise needed from room temperature ($\approx\SI{22}{\celsius}$) is $\Delta T\approx\SI{39}{\kelvin}$, so the
+effective thermal resistance is
+\[
+\Rth\approx\frac{\Delta T}{P_{\mathrm{set}}}=\frac{\SI{39}{\kelvin}}{\SI{0.27}{\milli\watt}}\approx\SI{1.4e5}{\kelvin\per\watt}.
+\]
+This is what a purely thermal set would need at the set power (\SIrange{130}{144}{\kelvin\per\milli\watt}, depending on the
+assumed room temperature), not a measurement: the measured mean heating of the current path, with the HRS as its own
+thermometer, is \SI{60+-6}{\kelvin\per\milli\watt} (Chapter~\ref{ch:G2a}), so a purely thermal set needs a local hot spot
+about 1.9 times hotter than the mean (inferred, not imaged; Chapter~\ref{ch:S1}).
+A NbO$_2$ threshold switch needs about \SI{400}{\kelvin}~\cite{kumar2017physical}, i.e.\ $\Delta T\approx\SI{100}{\kelvin}$;
+with the same \Rth{} that is $P\approx\SI{0.7}{\milli\watt}$, about 2.6 times our set power. To reach the NbO$_2$ Mott
+transition itself ($\Delta T\approx\SI{750}{\kelvin}$) would need about \SI{5}{\milli\watt}, which shows why \VO{} is the
+low-power choice and why its weak point is the operating temperature, not the energy.
+
+\textbf{Our \TIMT{} below 68\,\textdegree C makes the weak point worse}: at \SI{60.7}{\celsius} our film would already be
+metallic in a chip at \SI{80}{\celsius}. The literature route to the opposite shift is Ge alloying~\cite{schofield2022decoupling}.
+
+\textbf{Thermal or field driven?} Our HRS resistance at the set point (\SI{31}{\kilo\ohm}) corresponds to only about
+\SI{44}{\celsius} on the R(T) curve. The group's own analysis of these \SI{30}{\nano\metre}-gap devices found that
+neither a purely thermal nor a purely electronic model fits, only the combination~\cite{posa2023interplay}; and the
+average-film R(T) cannot show the temperature of the small switching spot. Kalcheim et al.\ add that defects can make
+the field contribution dominant~\cite{kalcheim2020non}. So our mismatch is expected, not an error. The settled reading
+(Chapter~\ref{ch:S1}): the mean temperature just before the set is \SI{44.3+-0.8}{\celsius} (if the R(T) curve of
+12 November applies unscaled to the loops of 5 November), 16 to \SI{23}{\kelvin} below \TIMT{}; the bending of the HRS
+branch follows the dissipated power, i.e.\ Joule heating, but whether the trigger itself is a local hot spot or
+field-assisted our data (one device, one stage temperature) cannot decide; a field term is bounded only weakly
+($V_c>\SI{15}{\volt}$).
+
+\textbf{Pulses.} The same device type sets in \SI{15}{\pico\second} with $<$\SI{1.7}{\volt}, \SI{20}{\pico\second} pulses
+in the group's set-up~\cite{schmid2024picosecond}; our R5C5 did not set with \SI{9}{\volt} for \SI{333}{\nano\second}. The
+failure is therefore not a property of \VO{} itself but of our device: the \SI{9.0+-0.1}{\volt} did reach it, but
+1.5 to \SI{1.6}{\milli\watt} is below the only pulsed threshold measured on this chip (device 2p2: no set at 2.3 to
+\SI{2.9}{\milli\watt}, set at 3.8 to \SI{4.5}{\milli\watt}), and its resistance during the pulse was 12 to
+\SI{20}{\percent} lower than in longer low-voltage readings (Chapter~\ref{ch:S1}). Why our devices need far more than
+the group's optimised ones (series and contact resistance and, possibly, a larger effective gap) was not tested.
+
+\textbf{One sentence for the talk:} ``\VO{} is the material of choice for volatile neurons because it switches at
+only about \SI{40}{\kelvin} above room temperature, which is consistent with our device's set power of \SI{0.27}{\milli\watt} (a thermal estimate that assumes room temperature $\approx\SI{22}{\celsius}$);
+the same low transition temperature, \SI{61}{\celsius} in our film, is its main drawback for chips that run at
+\SIrange{80}{100}{\celsius}, which is why NbO$_2$ and Ge-doped \VO{} are being developed.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Why not use NbO$_2$ instead of \VO, since its transition is far above chip temperatures?}{Its Mott transition
+is at \SIrange{1000}{1100}{\kelvin}, but the threshold switching used in neurons is a Poole--Frenkel thermal runaway at
+about \SI{400}{\kelvin}~\cite{kumar2017physical}. It is thermally safer and has shown $>10^{12}$ cycles and
+\SI{38}{\pico\joule} spikes~\cite{zhang2020artificial}, but it needs more heating than \VO{} (about \SI{100}{\kelvin}
+versus \SI{40}{\kelvin} for our device) and its resistance change is only two to three orders of
+magnitude~\cite{youzhou2015mott}.}
+
+\QA{Is the switching in a ``Mott memristor'' a Mott transition?}{Not necessarily. In NbO$_2$ it is not (thermal
+runaway)~\cite{kumar2017physical}; in \VO{} nanowires it was fully Joule heating; non-thermal switching was found in
+defect-rich V$_2$O$_3$ and irradiated \VO~\cite{kalcheim2020non} and in GaTa$_4$Se$_8$ by an electronic
+avalanche~\cite{stoliar2017leakyintegrateandfire}.}
+
+\QA{What happens to a \VO{} neuron in a chip at \SI{85}{\celsius}?}{The film stays metallic and there is no
+threshold switching. Solutions: raise \TIMT{} by Ge alloying (about \SIrange{85}{95}{\celsius})~\cite{schofield2022decoupling},
+change material, or control the temperature of the neuron layer.}
+
+\QA{How does a \VO{} neuron compare with a diffusive Ag memristor neuron?}{Both are volatile and threshold
+switching. The \VO{} switch recovers on the heat-flow time scale (supervisor's data set, device 2p2: $t_{50}=\SI{0.12}{\micro\second}$), the Ag one on the
+diffusion time scale (\SI{5}{\micro\second} to \SI{11}{\milli\second})~\cite{wang2017memristors}, so Ag suits slow,
+synapse-like or stochastic integration~\cite{wang2018fully}, \VO{} fast oscillators.}
+
+\QA{Is \VO{} CMOS compatible?}{For processing, now yes in a demonstration: \VO{} was deposited below
+\SI{430}{\celsius} on SOI transistors and gave \SI{18}{\pico\joule} spikes~\cite{bersano2026monolithically}, whereas
+older films needed up to \SI{700}{\celsius}~\cite{delvalle2018challenges}. For operating temperature, not yet
+(see above).}

@@ -1,0 +1,628 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{titling}
+\usepackage{datetime2}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+
+
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+\title{\textbf{Scanning Tunneling Microscopy and
+Spectroscopy}}
+
+\author{
+Mariana Uribe Unigarro (IE5SG5)\\
+Phi Nguyen Ba (S3VYH3)\\
+Measurement pair 11
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+
+
+\section{Abstract}
+During this Laboratory, Scanning tunneling microscopy (STM) and scanning tunneling spectroscopy (STS) were used to investigate the surface topography and electronic properties of different materials. The topographic measurements focused on highly oriented pyrolytic graphite (HOPG), including the measurement of atomic steps, carbon lattice periodicity, and vertical resolution. The spectroscopy measurements focused on the current--voltage (\(I\)--\(V\)) characteristics of HOPG, gold (Au), and molybdenum disulfide (\(\mathrm{MoS}_2\)). In the final task a moiré pattern on graphite was characterized.
+
+The measured atomic steps correspond to 1 to 11 graphene layers with an average interlayer distance of \(0.337\,\mathrm{nm}\), and the lattice constant of graphite was found to be \(0.241\pm0.009\,\mathrm{nm}\). The spectra show the linear behaviour of a metal for Au, the V-shaped conductance of a semimetal for HOPG, and a band gap of about \(1.2\,\mathrm{eV}\) for \(\mathrm{MoS}_2\), while the moiré pattern corresponds to a rotation of the top graphene layer by \((2.94\pm0.11)^\circ\).
+
+
+\section{Introduction}
+Scanning tunneling microscopy is a surface-characterization technique that uses quantum mechanical tunneling between a sharp conductive tip and a sample to investigate surfaces at very small length scales. When a bias voltage is applied between the tip and the sample, a tunneling current flows across the vacuum gap. This current depends exponentially on the gap width \(d\), approximately \(I\propto U\,e^{-2\kappa d}\), so a change of \(0.1\,\mathrm{nm}\) changes the current by about an order of magnitude; this is what gives STM its sub-ångström vertical resolution. In spectroscopy mode the tip is held still and the bias is swept, and the differential conductance \(dI/dU\) is approximately proportional to the local density of states of the sample.
+
+In constant-current mode, the feedback loop adjusts the vertical position of the tip to maintain a selected tunneling current while the tip scans across the surface. The recorded vertical displacement is used to construct a topographic image. Highly oriented pyrolytic graphite (HOPG) is ideal for working on STM because it is electrically conductive, chemically stable under ambient conditions, and has a well-defined layered structure.
+
+These principles were applied to topographic measurements on HOPG (Tasks 1--3), to spectroscopy on HOPG, Au and \(\mathrm{MoS}_2\) (Task 4), and to a moiré pattern on graphite (Task 5).
+
+
+
+\section{Materials}
+\begin{itemize}
+    \item Nanoscope 3 STM/AFM device
+    \item Vibration damper
+    \item STM microscope head
+    \item Piezoceramic scanner tube
+    \item Micrometer screws
+    \item Step motor
+\end{itemize}
+
+
+
+\subsection{Set Up}
+All measurements were done in air on MultiMode microscopes in STM mode \cite{lab_doc}. Our set-up had a NanoScope IIIa controller and scanner 8577EV. Measurement pair 10 worked on a second set-up (NanoScope E controller, scanner 5342EV). Some of their data were used in this report, which is stated in each task. The microscope was placed on a vibration-damping platform and covered against acoustic noise (Figure~\ref{fig:setup_tip}a). The tip was a mechanically cut Pt--Ir wire (Figure~\ref{fig:setup_tip}b). The HOPG was cleaved with adhesive tape before the measurements. Images were recorded in constant-current mode (height and current channel, trace and retrace), and spectra with the feedback switched off. All images were processed with Gwyddion \cite{necas2012}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{initial Set Up.png}
+        \caption{Initial Set Up}
+        \label{fig:setup}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{tip01.png}
+        \caption{Tip Close Up}
+        \label{fig:tip}
+    \end{subfigure}
+    \caption{Experimental set up. (a) The STM device is covered by black noise insulation foam to prevent acoustic noise and is placed on top of a damping platform with red springs. (b) Close up of the tip, where the distance between the tip and the sample can be judged from the reflection of the tip in the material's surface.}
+    \label{fig:setup_tip}
+\end{figure}
+
+
+
+
+
+
+\section{Topographic measurement}
+
+
+\subsection{Task 1: Atomic Steps on HOPG}
+
+\textbf{Objective.}
+The aim of this task was to find atomic steps on the HOPG surface, measure their height, and determine how many graphene layers the height difference corresponds to.
+
+\textbf{Procedure.}
+The large-area images were recorded on our set-up (files \file{stm_11_a.000}--\file{stm_11_a.002}) with a scan size of \(2\,\mu\mathrm{m}\), 512 samples per line, a scan rate of \(1\,\mathrm{Hz}\), a current set point of \(300\,\mathrm{pA}\), a bias of \(300\,\mathrm{mV}\), and gains of 1.
+
+Since HOPG is built from graphene layers in ABAB stacking \cite{lab_doc}, a step should be a multiple of the interlayer distance \(c/2\). The number of layers in a step of height \(\Delta z\) is
+\begin{equation}
+N=\frac{\Delta z}{c/2},\qquad \sigma_N=\frac{\sigma_{\Delta z}}{c/2},
+\label{eq:layers}
+\end{equation}
+with \(c/2=0.335\,\mathrm{nm}\) \cite{yoon2007,trucano1975}.
+
+The height channel of \file{stm_11_a.002} was processed in Gwyddion \cite{necas2012}. First the scan lines were aligned (median of differences, horizontal direction) to remove the line-to-line offsets, then a plane was fitted and subtracted from the image (plane levelling). The step heights were determined in two ways. A height profile was extracted along line 1 in Figure~\ref{fig:t1_images}b, averaged over a width of 20 pixels, and the terrace levels were read from its flat parts. In addition, the height difference across each single step was measured with the distance tool (lines 2--6).
+
+\textbf{Results}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t1_raw.jpg}
+        \caption*{a) Raw data}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t1_processed.jpg}
+        \caption*{b) Processed data}
+    \end{minipage}
+    \caption{STM topography of the HOPG surface (\file{stm_11_a.002}, \(2\times2\,\mu\mathrm{m}^2\), \(300\,\mathrm{pA}\), \(300\,\mathrm{mV}\)). The raw height data (a) were row-aligned and levelled (b). Line 1 marks the height profile of Figure~\ref{fig:t1_steps}a, lines 2--6 the distance-tool measurements of Figure~\ref{fig:t1_steps}b.}
+    \label{fig:t1_images}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.60\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t1_profiles.jpg}
+        \caption*{a) Height profile}
+    \end{minipage}\hfill
+    \begin{minipage}{0.37\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t1_distance_measured.png}
+        \caption*{b) Distance tool}
+    \end{minipage}
+    \caption{Step height measurements on \file{stm_11_a.002}. a) Height profile along line 1 of Figure~\ref{fig:t1_images}b (averaged over 20 pixels); the horizontal lines mark the terrace levels. b) Height differences across single steps along lines 2--6.}
+    \label{fig:t1_steps}
+\end{figure}
+
+For each step the two methods were averaged, and half of their difference was taken as the uncertainty \(\sigma_{\Delta z}\). The number of layers then follows from Eq.~\ref{eq:layers}.
+
+\begin{table}[H]
+\centering
+\caption{Step heights from the profile (terrace levels \(z\), Figure~\ref{fig:t1_steps}a) and from the distance tool (Figure~\ref{fig:t1_steps}b), their mean, and the number of graphene layers \(N\) (Eq.~\ref{eq:layers}).}
+\label{tab:steps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\hline
+Step & Terraces \(z\) (nm) & \(|\Delta z|_{\mathrm{profile}}\) (nm) & \(|\Delta z|_{\mathrm{distance}}\) (nm) & \(\overline{\Delta z}\) (nm) & \(N\) & Layers \\
+\hline
+1 & 1.852 \(\rightarrow\) 5.630 & 3.778 & 3.763 & \(3.771\pm0.008\) & \(11.26\pm0.02\) & 11 \\
+2 & 5.630 \(\rightarrow\) 4.759 & 0.870 & 1.013 & \(0.942\pm0.072\) & \(2.81\pm0.21\) & 3 \\
+3 & 4.759 \(\rightarrow\) 4.093 & 0.667 & 0.650 & \(0.659\pm0.009\) & \(1.97\pm0.03\) & 2 \\
+4 & 4.093 \(\rightarrow\) 3.056 & 1.037 & 1.094 & \(1.066\pm0.029\) & \(3.18\pm0.09\) & 3 \\
+5 & 3.056 \(\rightarrow\) 2.648 & 0.407 & 0.189 & \(0.298\pm0.109\) & \(0.89\pm0.33\) & 1 \\
+\hline
+\end{tabular}}
+\end{table}
+
+All five steps correspond to an integer number of graphene layers within about \(0.3\) layers, so the measured steps are consistent with the layered structure of graphite. Summing all steps gives \(6.734\,\mathrm{nm}\) for 20 layers, i.e.\ an average interlayer distance of \(0.337\,\mathrm{nm}\), in good agreement with the literature value of \(0.335\,\mathrm{nm}\) \cite{yoon2007,trucano1975}.
+
+The two methods agree well for steps 1, 3 and 4. For step 2, and especially for step 5, they differ: the two right-hand terraces are tilted in the profile, so their level depends on where it is read, and the distance tool only compares two single pixels. Further error sources are the overshoot spikes at the step edges, caused by the tip shape and the finite response of the feedback loop, the imperfect plane levelling of a surface consisting of several terraces, and the calibration of the z-piezo. The largest step gives \(3.771/11=0.343\,\mathrm{nm}\) per layer, about \(2\%\) above the literature value, which may indicate a small calibration error of the z-scanner.
+
+
+
+
+
+
+
+\subsection{Task 2: Determination of the Carbon Lattice Spacing}
+
+\textbf{Objective.}
+The main goal of this task was to determine the lattice periodicity from an atomically resolved STM image and calculate the nearest-neighbor carbon distance.
+
+\textbf{Procedure.}
+Our own atomic-resolution images (\file{stm_11_a.003}--\file{stm_11_a.026}, \(10\,\mathrm{nm}\) scan, \(30.5\,\mathrm{Hz}\), \(500\,\mathrm{pA}\), \(200\,\mathrm{mV}\)) were unstable, most likely because of mechanical and electrical noise during the measurement, and did not show a usable lattice. Therefore the image \file{STM_10A.030}, recorded by measurement pair 10 on their set-up, was evaluated. It was taken with a \(10\times10\,\mathrm{nm}^2\) scan, 256 samples per line, a scan rate of \(30.5\,\mathrm{Hz}\), a set point of \(500\,\mathrm{pA}\), a bias of \(200\,\mathrm{mV}\), and integral and proportional gains of 2 and 4.
+
+At this high scan rate the feedback loop cannot follow the atomic corrugation, so the atomic contrast appears in the current channel, which was therefore analysed. In STM images of graphite usually only every second atom is visible \cite{tomanek1987}, so the image shows a triangular lattice with the period \(a\). Measuring a line of length \(L_i\) over \(n_i\) periods in each of the three lattice directions gives
+\begin{equation}
+a_i=\frac{L_i}{n_i},\qquad
+\bar a=\frac{1}{3}\sum_{i=1}^{3}a_i,\qquad
+a_{\mathrm{CC}}=\frac{\bar a}{\sqrt3},\qquad
+\sigma_{a_{\mathrm{CC}}}=\frac{\sigma_{\bar a}}{\sqrt3},
+\label{eq:lattice}
+\end{equation}
+where \(\sigma_{\bar a}\) is the standard error of the mean of the three directions.
+
+The current image was processed in Gwyddion \cite{necas2012}: the rows were aligned (median), then the 2D Fourier transform was calculated. Its six bright spots on a hexagon correspond to the atomic lattice. A mask was placed on these six spots and only these frequencies were kept (2D FFT filtering), which removes the noise and the line artefacts. On the filtered image, profiles were extracted along the three lattice directions, and the number of periods and the length were read from each profile.
+
+\textbf{Results}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t2_raw.jpg}
+        \caption*{a) Raw data}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t2_fft.jpg}
+        \caption*{b) 2D FFT}
+    \end{minipage}
+
+    \vspace{3mm}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t2_mask.jpg}
+        \caption*{c) Filter mask}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t2_filtered.jpg}
+        \caption*{d) Filtered image}
+    \end{minipage}
+    \caption{Atomic-resolution current image of HOPG (\file{STM_10A.030}, \(10\times10\,\mathrm{nm}^2\), measured by pair 10). The raw image (a) was Fourier transformed (b); only the six lattice spots selected by the mask (c) were kept, giving the filtered image (d).}
+    \label{fig:t2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{t2_profiles_and_lines.jpg}
+    \caption{Filtered image with the three measurement lines (top) and the corresponding current profiles (bottom): profile 1 (black), 2 (red) and 3 (green). The vertical lines in the graph mark the end points used for the lengths \(L_i\).}
+    \label{fig:t2_profiles}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Lattice period along the three directions of \file{STM_10A.030} (Eq.~\ref{eq:lattice}).}
+\label{tab:lattice}
+\begin{tabular}{lccc}
+\hline
+Direction (profile) & \(L_i\) (nm) & \(n_i\) & \(a_i\) (nm) \\
+\hline
+1 (black) & 5.194 & 20 & 0.260 \\
+2 (red) & 5.573 & 24 & 0.232 \\
+3 (green) & 3.365 & 14.5 & 0.232 \\
+\hline
+\multicolumn{3}{l}{Mean \(\bar a\pm\sigma_{\bar a}\)} & \(0.241\pm0.009\) \\
+\multicolumn{3}{l}{\(a_{\mathrm{CC}}=\bar a/\sqrt3\)} & \(0.139\pm0.005\) \\
+\hline
+\end{tabular}
+\end{table}
+
+The lengths \(L_i\) were measured from the first to the last counted maximum, so the number of periods is the number of maxima minus one. Profile 3 ends in a minimum half a period after the last maximum, which gives a half-integer \(n_3\).
+
+The mean lattice constant \(\bar a=0.241\pm0.009\,\mathrm{nm}\) agrees within its uncertainty with the literature value \(a=0.246\,\mathrm{nm}\) \cite{lab_doc,chemsocrev2018} (\(2\%\) smaller), and the resulting nearest-neighbour distance \(a_{\mathrm{CC}}=0.139\pm0.005\,\mathrm{nm}\) agrees with \(0.142\,\mathrm{nm}\) \cite{trucano1975,chemsocrev2018}. However, the three directions differ: directions 2 and 3 give the same period, about \(6\%\) below the literature value, while direction 1 gives a period about \(6\%\) above it. Such a direction dependence is typical of thermal drift and of the non-ideal calibration of the x and y piezo, which distort the lattice in the image; it is also visible as the bending of the atomic rows in Figure~\ref{fig:t2}d. A further uncertainty comes from counting the periods (\(\pm1\) period changes \(a_i\) by \(4\)--\(7\%\)) and from the position of the end points of the lines. Note that the image was recorded on the set-up of pair 10, so the calibration error is that of their scanner.
+
+
+
+
+
+
+
+\subsection{Task 3: Vertical Resolution and the Maximum Vertical Range}
+
+\textbf{Objective.}
+The goal of this task was to investigate how the maximum vertical scan range \(z_{\mathrm{limit}}\) affects the achievable vertical resolution of the STM.
+
+\textbf{Procedure.}
+The same \(500\times500\,\mathrm{nm}^2\) area was scanned on our set-up with only \(z_{\mathrm{limit}}\) changed (files \file{stm_11_a.027}--\file{stm_11_a.030}). The other parameters were 256 samples per line, \(2.98\,\mathrm{Hz}\) scan rate, \(700\,\mathrm{pA}\) set point, \(200\,\mathrm{mV}\) bias, integral and proportional gain 1.5 and 3, and a data scale of \(5\,\mathrm{nm}\). Because the vertical signal is digitised with 16 bits, the smallest height step is \cite{lab_doc}
+\begin{equation}
+\Delta z_{\min}=\frac{z_{\mathrm{limit}}}{2^{16}}.
+\label{eq:zres}
+\end{equation}
+
+The files \file{stm_11_a.028}, \file{stm_11_a.029} and \file{stm_11_a.030} (\(z_{\mathrm{limit}}=2.064\), \(1.551\) and \(1.036\,\mu\mathrm{m}\)) were evaluated; \file{stm_11_a.027} is a repetition of \file{stm_11_a.028} with the same \(z_{\mathrm{limit}}\). The value of \(z_{\mathrm{limit}}\) was calculated from the file header as the Z limit voltage multiplied by the z sensitivity of the scanner.
+
+The raw height data were used, since any levelling or row alignment subtracts a fitted value from every pixel and smears out the discrete height levels. In a single height profile the levels cannot be seen because of the noise (Figure~\ref{fig:t3_plot}a). Therefore the height distribution (histogram) of the whole image was calculated in Gwyddion with 2500 bins. As every pixel can only take a multiple of the smallest height step, the histogram consists of separate narrow peaks. The observed step \(\Delta z_{\mathrm{obs}}\) was obtained by measuring the distance between two peaks and dividing it by the number of gaps between them. The noise was characterised by the RMS roughness \(S_q\) of a flat region of the raw image (Gwyddion Statistical Quantities).
+
+\textbf{Results}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_028_raw.jpg}
+        \caption*{a) \file{stm_11_a.028}, \(2.064\,\mu\mathrm{m}\)}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_029_raw.jpg}
+        \caption*{b) \file{stm_11_a.029}, \(1.551\,\mu\mathrm{m}\)}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_030_raw.jpg}
+        \caption*{c) \file{stm_11_a.030}, \(1.036\,\mu\mathrm{m}\)}
+    \end{minipage}
+    \caption{Raw height images of the same \(500\times500\,\mathrm{nm}^2\) HOPG area recorded with different \(z_{\mathrm{limit}}\).}
+    \label{fig:t3_images}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_028_hist.jpg}
+        \caption*{a) \file{stm_11_a.028}}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_029_hist.jpg}
+        \caption*{b) \file{stm_11_a.029}}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_030_hist.jpg}
+        \caption*{c) \file{stm_11_a.030}}
+    \end{minipage}
+    \caption{Height distributions of the raw images (2500 bins). The distribution consists of discrete peaks; the vertical lines mark the first and last peak used to determine \(\Delta z_{\mathrm{obs}}\).}
+    \label{fig:t3_hist}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Vertical range and resolution. \(\Delta z_{\min}\) from Eq.~\ref{eq:zres}, \(\Delta z_{\mathrm{obs}}\) from the peak spacing in the height distribution (\(L\): distance between the outer peaks, \(k\): number of gaps), \(S_q\): RMS roughness of a flat region of the raw image.}
+\label{tab:zres}
+\begin{tabular}{lcccccc}
+\hline
+File & \(z_{\mathrm{limit}}\) (\(\mu\)m) & \(\Delta z_{\min}\) (pm) & \(L\) (nm) & \(k\) & \(\Delta z_{\mathrm{obs}}\) (pm) & \(S_q\) (pm) \\
+\hline
+stm\_11\_a.028 & 2.064 & 31.5 & 0.536 & 17 & 31.5 & 196.1 \\
+stm\_11\_a.029 & 1.551 & 23.7 & 0.425 & 18 & 23.6 & 187.9 \\
+stm\_11\_a.030 & 1.036 & 15.8 & 0.428 & 27 & 15.9 & 191.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.34\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_030_profile.jpg}
+        \caption*{a) Profile, \file{stm_11_a.030}}
+    \end{minipage}\hfill
+    \begin{minipage}{0.62\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t3_plot.png}
+        \caption*{b) \(\Delta z\) vs \(z_{\mathrm{limit}}\)}
+    \end{minipage}
+    \caption{a) Height profile (1 pixel wide) on a flat region of \file{stm_11_a.030}: the noise of about \(\pm0.1\,\mathrm{nm}\) hides the discrete height levels of \(15.8\,\mathrm{pm}\). b) Observed height step \(\Delta z_{\mathrm{obs}}\) (markers) as a function of \(z_{\mathrm{limit}}\), compared with \(z_{\mathrm{limit}}/2^{16}\) (line, Eq.~\ref{eq:zres}).}
+    \label{fig:t3_plot}
+\end{figure}
+
+The observed height steps agree with \(z_{\mathrm{limit}}/2^{16}\) within \(0.5\%\) for all three files, so the height signal is digitised with 16 bits over the full range \(z_{\mathrm{limit}}\), and reducing \(z_{\mathrm{limit}}\) by a factor of two halves the smallest height step (Figure~\ref{fig:t3_plot}b). However, the RMS roughness of the flat regions is about \(190\,\mathrm{pm}\) for all three images, independent of \(z_{\mathrm{limit}}\), which is 6 to 12 times larger than the digitisation step. In our measurements the vertical resolution was therefore limited by noise (mechanical vibrations, electronic noise, and the line-to-line offsets that are included in the raw data), not by the 16-bit conversion. The digitisation step becomes relevant only when the noise is reduced, for example on a well-isolated set-up or for atomic-resolution imaging, where a small \(z_{\mathrm{limit}}\) should be chosen; for unknown or rough samples a large \(z_{\mathrm{limit}}\) is needed to avoid saturating the scanner \cite{lab_doc,luicanmayer2017}.
+
+
+
+
+
+
+
+\section{Spectroscopy measurement}
+
+
+\subsection{Task 4: \(I\)--\(V\) Curves of HOPG, Au and \(\mathrm{MoS}_2\)}
+
+\textbf{Objective.}
+The goal of this task was to measure the \(I\)--\(U\) curves of a metal (Au), a semimetal (HOPG) and a semiconductor (\(\mathrm{MoS}_2\)) and to calculate the differential conductance \(dI/dU\), which gives information about the local density of states (LDOS) of the materials.
+
+\textbf{Procedure.}
+The tip was stabilised at the set point (Table~\ref{tab:sts}), then the feedback was switched off and the bias was swept while the current was recorded (512 points, forward and reverse sweep, each averaged 20 times by the controller). The HOPG and Au spectra were recorded by measurement pair 10 on their set-up and were provided to us; the \(\mathrm{MoS}_2\) spectra were measured together with pair 10 on our set-up.
+
+\begin{table}[H]
+\centering
+\caption{STS measurement parameters (from the file headers).}
+\label{tab:sts}
+\begin{tabular}{llccc}
+\hline
+Sample & Files & \(I_{\mathrm{sp}}\) & \(U_{\mathrm{sp}}\) & Sweep \\
+\hline
+HOPG & GR\_10\_A.000--009 & 500 pA & 500 mV & \(-250\) to \(+250\) mV \\
+Au & AU\_10\_A.000--001 & 500 pA & 500 mV & \(-15\) to \(+15\) mV \\
+Au & AU\_10\_A.002--005 & 500 pA & 500 mV & \(-10\) to \(+10\) mV \\
+\(\mathrm{MoS}_2\) & stm\_10\_11\_a\_mos2.000--007 & 200 pA & 1500 mV & \(-2.0\) to \(+0.5\) V \\
+\hline
+\end{tabular}
+\end{table}
+
+Since the tip--sample distance is constant during the sweep, the derivative of the current is proportional to the LDOS of the sample \cite{lab_doc}:
+\begin{equation}
+\frac{dI}{dU}(U)\propto\rho_{\mathrm{sample}}(E_F+eU).
+\label{eq:didv}
+\end{equation}
+For a metal the LDOS is nearly constant near \(E_F\), so the \(I\)--\(U\) curve is linear \cite{lab_doc,chen2008}. Graphite is a semimetal with a small band overlap and a low density of states at \(E_F\), so \(dI/dU\) has a minimum at \(U=0\) but does not vanish \cite{partoens2006}. For a semiconductor no current flows while \(E_F+eU\) lies inside the band gap, and the gap follows from the onset voltages on both sides \cite{lab_doc}:
+\begin{equation}
+E_g=|U_+|+|U_-|.
+\label{eq:gap}
+\end{equation}
+
+The binary files were read with a Python script, which converts the data to bias and current using the scale factors in the file header. Points at the current limit of the converter (\(\pm100\,\mathrm{nA}\)) and the first point of each sweep (a switching spike) were discarded. On the set-up of pair 10 the recorded current has the opposite sign, so their curves were multiplied by \(-1\) to obtain a positive differential conductance. For HOPG and \(\mathrm{MoS}_2\) all forward and reverse sweeps were averaged, and \(dI/dU\) was calculated with a Savitzky--Golay filter (31 points, second order). For Au only a few millivolts of each sweep were below the current limit, so a straight line \(I=G\,(U-U_0)\) was fitted to each sweep instead.
+
+For \(\mathrm{MoS}_2\) the onsets were defined as the voltages where \(|I-I_{\mathrm{offset}}|\) first exceeds a threshold of \(0.2\,\mathrm{nA}\) (equal to the set point) on either side of the gap, where \(I_{\mathrm{offset}}=0.04\,\mathrm{nA}\) is the mean current between \(-0.6\) and \(-0.1\,\mathrm{V}\). Because the onsets are not sharp, the thresholds \(0.1\) and \(0.5\,\mathrm{nA}\) were also evaluated to estimate the uncertainty.
+
+\textbf{Results}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{hopg_sts.png}
+    \caption{HOPG (\file{GR_10_A.000}--\file{009}, data of pair 10): a) \(I\)--\(U\) curves (grey: 20 single sweeps, blue: average), b) \(dI/dU\) of the average, c) \(|I|\) on a logarithmic scale.}
+    \label{fig:t4_hopg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{au_sts.png}
+    \caption{Au (\file{AU_10_A.000}--\file{005}, data of pair 10): a) unsaturated part of the 12 sweeps, b) the same points with the linear fit \(I=G\,(U-U_0)\).}
+    \label{fig:t4_au}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{mos2_sts.png}
+    \caption{\(\mathrm{MoS}_2\) (\file{stm_10_11_a_mos2.000}--\file{007}): a) \(I\)--\(U\) curves (grey: 16 single sweeps, blue: average), b) \(dI/dU\) of the average, c) \(|I|\) on a logarithmic scale.}
+    \label{fig:t4_mos2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{mos2_gap.png}
+    \caption{Determination of the \(\mathrm{MoS}_2\) band edges: \(|I-I_{\mathrm{offset}}|\) of the averaged curve with the \(0.2\,\mathrm{nA}\) threshold and the onsets \(U_-\) and \(U_+\).}
+    \label{fig:t4_gap}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{\(\mathrm{MoS}_2\) onsets and band gap for different thresholds (Eq.~\ref{eq:gap}).}
+\label{tab:gap}
+\begin{tabular}{cccc}
+\hline
+Threshold (nA) & \(U_-\) (V) & \(U_+\) (V) & \(E_g\) (eV) \\
+\hline
+0.1 & \(-0.79\) & \(0.07\) & 0.86 \\
+0.2 & \(-1.04\) & \(0.11\) & 1.15 \\
+0.5 & \(-1.42\) & \(0.15\) & 1.57 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Summary of the spectroscopy results.}
+\label{tab:sts_results}
+\begin{tabular}{lccc}
+\hline
+Sample & \(I\)--\(U\) curve & \(dI/dU\) near \(0\,\mathrm{V}\) & \(E_g\) (eV) \\
+\hline
+Au & linear & \(G=63.7\pm0.2\,\mu\mathrm{S}\) (constant) & -- \\
+HOPG & slightly non-linear & minimum \(7.0\,\mathrm{nS}\) at \(0.01\,\mathrm{V}\) & -- \\
+\(\mathrm{MoS}_2\) & strongly asymmetric & \(\approx0.2\,\mathrm{nS}\) inside the gap & \(1.15^{+0.42}_{-0.29}\) \\
+\hline
+\end{tabular}
+\end{table}
+
+The Au curve is linear within the measured window, as expected for a metal. The fitted conductance \(G=63.7\pm0.2\,\mu\mathrm{S}\) (standard error of 12 sweeps, \(R=15.7\,\mathrm{k\Omega}\)) is, however, about \(0.8\,G_0\) with \(G_0=2e^2/h=77.5\,\mu\mathrm{S}\), and four orders of magnitude larger than the set-point conductance \(I_{\mathrm{sp}}/U_{\mathrm{sp}}=1\,\mathrm{nS}\). The tip was therefore most likely in contact with the gold surface rather than in the tunnelling regime, and the current reached the \(\pm100\,\mathrm{nA}\) limit after a few millivolts. The staircase in Figure~\ref{fig:t4_au}a has a step of \(0.3\,\mathrm{mV}\), which equals the resolution of the bias converter (\(0.305\,\mathrm{mV}\) per bit), so the narrow sweep is resolved by only about 10 bias values. The zero-current point is shifted to \(U_0=4.4\,\mathrm{mV}\), which we attribute to a small bias offset of the controller.
+
+The HOPG \(dI/dU\) curve has the V shape expected for a semimetal \cite{partoens2006}: it has a minimum of \(7.0\,\mathrm{nS}\) close to \(U=0\) and rises to \(12\)--\(14\,\mathrm{nS}\) at \(\pm0.2\,\mathrm{V}\), but it does not go to zero, i.e.\ there is no band gap. The single sweeps scatter strongly (Figure~\ref{fig:t4_hopg}a), which is caused by changes of the tip--sample distance between the spectra (drift, tip instability in air).
+
+The \(\mathrm{MoS}_2\) curve shows a region of nearly zero current between about \(-1\) and \(+0.1\,\mathrm{V}\), confirming that it is a semiconductor. With the \(0.2\,\mathrm{nA}\) threshold we obtain \(E_g=1.15\,\mathrm{eV}\), and varying the threshold between \(0.1\) and \(0.5\,\mathrm{nA}\) gives \(0.86\)--\(1.57\,\mathrm{eV}\). The literature value of the indirect band gap of bulk \(\mathrm{MoS}_2\), \(1.29\,\mathrm{eV}\) \cite{mak2010}, lies within this range. The large uncertainty comes from the gradual onset at negative bias, where the current rises slowly and no sharp edge exists. The gap is strongly asymmetric with respect to \(U=0\): the conduction band edge lies only about \(0.1\,\mathrm{V}\) above the Fermi level, while the valence band edge is about \(1\,\mathrm{V}\) below it. This indicates that the natural \(\mathrm{MoS}_2\) crystal is n-type doped, which is commonly attributed to defects \cite{mcdonnell2014}. Further error sources are tip contamination in air, drift of the tip height during the sweep, and the amplification of noise by the numerical derivative.
+
+
+
+
+
+
+
+\subsection{Task 5: Moiré Pattern on Graphite}
+
+\textbf{Objective.}
+The goal of this task was to determine the period of a moiré pattern on graphite and to estimate the relative rotation angle of the graphene layers.
+
+\textbf{Procedure.}
+No moiré pattern was found on our sample, so the file \file{HOPG-irr2-300K_2022_04_26_16_00_29_136.sm4} was provided by the instructor. It was recorded on 26 April 2022 (RHK format, \(15\times15\,\mathrm{nm}^2\), \(512\times512\) pixels, set point \(170\,\mathrm{pA}\), bias \(500\,\mathrm{mV}\), room temperature; topography and current channels).
+
+Two graphene layers with lattice constant \(a\) rotated by \(\theta\) form a moiré pattern with period \cite{lab_doc}
+\begin{equation}
+D=\frac{a}{2\sin(\theta/2)}
+\quad\Rightarrow\quad
+\theta=2\arcsin\left(\frac{a}{2D}\right),\qquad
+\sigma_\theta=\frac{2}{\sqrt{1-(a/2D)^2}}\sqrt{\left(\frac{\sigma_a}{2D}\right)^2+\left(\frac{a\,\sigma_D}{2D^2}\right)^2}.
+\label{eq:moire}
+\end{equation}
+
+The Topography (Left) channel was plane levelled and its rows were aligned (median) in Gwyddion. In this image the moiré appears as a hexagonal pattern of bright spots with a period of a few nanometres, and the atomic lattice is visible on top of it (Figure~\ref{fig:t5}). The atomic lattice was evaluated as in Task 2: the six atomic spots of the 2D FFT were kept with a mask, and on the filtered image the period was measured along the three atomic rows (Figure~\ref{fig:t5_atoms}). Since the image contains only about three moiré periods in each direction, the moiré period was determined from the positions of all moiré spots with a Python script. The image was smoothed with a Gaussian filter (\(\sigma=0.35\,\mathrm{nm}\)), the spot centres were located as local maxima refined by a centroid, and a two-dimensional lattice \(\mathbf r_{mn}=\mathbf r_0+m\mathbf a_1+n\mathbf a_2\) was fitted to them by least squares. The three moiré periods are \(|\mathbf a_1|\), \(|\mathbf a_2|\) and \(|\mathbf a_1+\mathbf a_2|\), and their uncertainties follow from the fit. The spot at \((6.7,\,8.3)\,\mathrm{nm}\) was excluded because a point defect lies on top of it and shifts its centre.
+
+\textbf{Results}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t5_raw.jpg}
+        \caption*{a) Raw data}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t5_processed.jpg}
+        \caption*{b) Processed data}
+    \end{minipage}
+
+    \vspace{3mm}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t5_fft.jpg}
+        \caption*{c) 2D FFT}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t5_moire_fit.jpg}
+        \caption*{d) Moiré spots and lattice vectors}
+    \end{minipage}
+    \caption{Moiré pattern on HOPG (\file{HOPG-irr2-300K_2022_04_26_16_00_29_136.sm4}, Topography (Left), data provided by the instructor). a) Raw and b) levelled topography. c) 2D FFT: the outer six spots belong to the atomic lattice, the moiré gives the spots close to the centre; the vertical line is caused by the line-to-line noise. d) Fitted moiré spot centres (circles), the three moiré lattice vectors, and the excluded spot on the defect (cross).}
+    \label{fig:t5}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.34\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t5_fft_mask.jpg}
+        \caption*{a) Filter mask}
+    \end{minipage}\hfill
+    \begin{minipage}{0.63\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{t5_profiles_and_lines.jpg}
+        \caption*{b) Filtered image and profiles}
+    \end{minipage}
+    \caption{Atomic lattice in the moiré image. a) FFT mask on the six atomic spots. b) Filtered image with the three lines along the atomic rows and their profiles (1 black, 2 red, 3 green).}
+    \label{fig:t5_atoms}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Atomic lattice period in the moiré image (Figure~\ref{fig:t5_atoms}). \(n_i\) is the number of periods between the end points of the line.}
+\label{tab:t5_atoms}
+\begin{tabular}{lccc}
+\hline
+Line & \(L_i\) (nm) & \(n_i\) & \(a_i\) (nm) \\
+\hline
+1 (black) & 15.09 & 63.5 & 0.238 \\
+2 (red) & 12.78 & 59 & 0.217 \\
+3 (green) & 11.49 & 50 & 0.230 \\
+\hline
+\multicolumn{3}{l}{Mean \(\bar a\pm\sigma_{\bar a}\)} & \(0.228\pm0.006\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Moiré period from the lattice fit (Figure~\ref{fig:t5}d) and the rotation angle (Eq.~\ref{eq:moire}).}
+\label{tab:moire}
+\begin{tabular}{lc}
+\hline
+Direction & \(D_i\) (nm) \\
+\hline
+1 & \(4.49\pm0.04\) \\
+2 & \(4.62\pm0.04\) \\
+3 & \(4.20\pm0.03\) \\
+\hline
+Mean \(D\pm\sigma_D\) & \(4.44\pm0.12\) \\
+\(\theta\) with \(a=0.246\,\mathrm{nm}\) (literature) & \((3.18\pm0.09)^\circ\) \\
+\(\theta\) with \(\bar a=0.228\,\mathrm{nm}\) (same image) & \((2.94\pm0.11)^\circ\) \\
+\hline
+\end{tabular}
+\end{table}
+
+The moiré period is \(D=4.44\pm0.12\,\mathrm{nm}\), which corresponds to a rotation of the top graphene layer by about \(3^\circ\). Superperiodic patterns of this kind on graphite are explained by a rotated top layer \cite{kuwabara1990}, and such mismatched graphene layers have been characterised in detail by STM \cite{luicanmayer2017}. Using the literature lattice constant gives \(\theta=(3.18\pm0.09)^\circ\). However, the atomic period measured in the same image, \(\bar a=0.228\pm0.006\,\mathrm{nm}\), is about \(8\%\) smaller than \(0.246\,\mathrm{nm}\), which shows that the lateral scale of this image is too small by about this factor. Because \(\theta\) only depends on the ratio \(a/D\), using the lattice constant from the same image removes this calibration error, and we obtain \(\theta=(2.94\pm0.11)^\circ\), which we consider the more reliable value. With the corrected scale the moiré period is \(4.8\,\mathrm{nm}\).
+
+The three directions differ by up to \(\pm5\%\) for the moiré as well as for the atomic lattice, so the image is distorted, most likely by thermal drift and the non-linearity of the scanner. A small strain between the layers would also change the moiré period, because the moiré magnifies small differences between the two lattices. The moiré contrast in the topography is mainly of electronic origin and depends on the bias \cite{rong1993}, so the height of the moiré spots is not a real height difference of the surface.
+
+
+
+
+
+
+
+\section{Summary}
+
+The step heights on HOPG correspond to integer numbers of graphene layers, and the average interlayer distance of \(0.337\,\mathrm{nm}\) agrees with the literature value within \(1\%\). From the atomically resolved image of pair 10 we obtained a lattice constant of \(0.241\pm0.009\,\mathrm{nm}\) and a C--C distance of \(0.139\pm0.005\,\mathrm{nm}\), in agreement with the literature within the uncertainty; the difference between the three directions shows the effect of drift and scanner distortion. The smallest height step in the raw data follows \(z_{\mathrm{limit}}/2^{16}\) exactly, but the noise of about \(190\,\mathrm{pm}\) was much larger than this step, so in our measurements the vertical resolution was limited by noise.
+
+The spectroscopy measurements distinguished the three types of materials. Au showed a linear \(I\)--\(U\) curve, although the very high conductance indicates that the tip was in contact with the surface. HOPG showed the V-shaped differential conductance of a semimetal with a non-zero minimum at \(0\,\mathrm{V}\), and \(\mathrm{MoS}_2\) showed a band gap of \(1.15^{+0.42}_{-0.29}\,\mathrm{eV}\), consistent with the literature value of \(1.29\,\mathrm{eV}\), with the Fermi level close to the conduction band. Finally, the moiré pattern in the image provided by the instructor has a period of \(4.44\pm0.12\,\mathrm{nm}\) and corresponds to a rotation angle of \((2.94\pm0.11)^\circ\) when the lateral scale is calibrated with the atomic lattice of the same image. The results are compared with the literature in Table~\ref{tab:summary}.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of our results with literature values.}
+\label{tab:summary}
+\begin{tabular}{lccc}
+\hline
+Quantity & This work & Literature & Source \\
+\hline
+Interlayer distance \(c/2\) & \(0.337\,\mathrm{nm}\) & \(0.335\,\mathrm{nm}\) & \cite{yoon2007,trucano1975} \\
+Lattice constant \(a\) & \(0.241\pm0.009\,\mathrm{nm}\) & \(0.246\,\mathrm{nm}\) & \cite{lab_doc,chemsocrev2018} \\
+C--C distance \(a_{\mathrm{CC}}\) & \(0.139\pm0.005\,\mathrm{nm}\) & \(0.142\,\mathrm{nm}\) & \cite{trucano1975,chemsocrev2018} \\
+\(\Delta z\) at \(2.06/1.55/1.04\,\mu\mathrm{m}\) & \(31.5/23.6/15.9\,\mathrm{pm}\) & \(31.5/23.7/15.8\,\mathrm{pm}\) & Eq.~\ref{eq:zres} \\
+Au & linear, \(G=63.7\,\mu\mathrm{S}\) & linear \(I\)--\(U\) (metal) & \cite{lab_doc,chen2008} \\
+HOPG & \(dI/dU\) minimum at \(0.01\,\mathrm{V}\) & \(dI/dU\) minimum at \(0\,\mathrm{V}\) & \cite{lab_doc,partoens2006} \\
+\(\mathrm{MoS}_2\) band gap & \(1.15^{+0.42}_{-0.29}\,\mathrm{eV}\) & \(1.29\,\mathrm{eV}\) (bulk) & \cite{mak2010} \\
+Moiré period \(D\) / angle \(\theta\) & \(4.44\pm0.12\,\mathrm{nm}\) / \((2.94\pm0.11)^\circ\) & -- & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+
+
+
+
+\begin{thebibliography}{99}
+    \bibitem{lab_doc} HUN-REN Centre for Energy Research (MFA), ``Scanning Tunneling Microscopy and Spectroscopy: Measurement Exercise for Physicist-Engineer Students,'' laboratory manual.
+    \bibitem{necas2012} D. Ne\v{c}as, P. Klapetek, ``Gwyddion: an open-source software for SPM data analysis,'' \textit{Central European Journal of Physics} \textbf{10}, 181--188 (2012).
+    \bibitem{yoon2007} M. Yoon, J. Howe, G. Tibbetts, G. Eres, Z. Zhang, ``Polygonization and anomalous graphene interlayer spacing of multi-walled carbon nanofibers,'' \textit{Physical Review B} \textbf{75}, 165402 (2007).
+    \bibitem{trucano1975} P. Trucano, R. Chen, ``Structure of graphite by neutron diffraction,'' \textit{Nature} \textbf{258}, 136--137 (1975).
+    \bibitem{tomanek1987} D. Tom\'anek, S. G. Louie, H. J. Mamin, D. W. Abraham, R. E. Thomson, E. Ganz, J. Clarke, ``Theory and observation of highly asymmetric atomic structure in scanning-tunneling-microscopy images of graphite,'' \textit{Physical Review B} \textbf{35}, 7790--7793 (1987).
+    \bibitem{chemsocrev2018} J.-B. Wu, M.-L. Lin, X. Cong, H.-N. Liu, P.-H. Tan, ``Raman spectroscopy of graphene-based materials and its applications in related devices,'' \textit{Chemical Society Reviews} \textbf{47}, 1822--1873 (2018).
+    \bibitem{luicanmayer2017} A. Luican-Mayer, G. Li, E. Y. Andrei, ``Atomic scale characterization of mismatched graphene layers,'' \textit{Journal of Electron Spectroscopy and Related Phenomena} \textbf{219}, 92--98 (2017).
+    \bibitem{chen2008} C. J. Chen, \textit{Introduction to Scanning Tunneling Microscopy}, 2nd ed., Oxford University Press, Oxford (2008).
+    \bibitem{partoens2006} B. Partoens, F. M. Peeters, ``From graphene to graphite: electronic structure around the K point,'' \textit{Physical Review B} \textbf{74}, 075404 (2006).
+    \bibitem{mak2010} K. F. Mak, C. Lee, J. Hone, J. Shan, T. F. Heinz, ``Atomically thin MoS\(_2\): a new direct-gap semiconductor,'' \textit{Physical Review Letters} \textbf{105}, 136805 (2010).
+    \bibitem{mcdonnell2014} S. McDonnell, R. Addou, C. Buie, R. M. Wallace, C. L. Hinkle, ``Defect-dominated doping and contact resistance in MoS\(_2\),'' \textit{ACS Nano} \textbf{8}, 2880--2888 (2014).
+    \bibitem{kuwabara1990} M. Kuwabara, D. R. Clarke, D. A. Smith, ``Anomalous superperiodicity in scanning tunneling microscope images of graphite,'' \textit{Applied Physics Letters} \textbf{56}, 2396 (1990).
+    \bibitem{rong1993} Z. Y. Rong, P. Kuiper, ``Electronic effects in scanning tunneling microscopy: Moir\'e pattern on a graphite surface,'' \textit{Physical Review B} \textbf{48}, 17427 (1993).
+\end{thebibliography}
+
+\end{document}

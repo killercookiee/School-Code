@@ -1,0 +1,378 @@
+{
+ "id": "F5",
+ "title": "Neural networks on real quantum hardware: what has been demonstrated, platform by platform",
+ "summary": "QNN/QML experiments on hardware have grown from 2 qubits (IBM 2019) to 108 (QuEra analog reservoir, preprint) and 156 qubits (IBM kernels, 2025), on superconducting, trapped-ion, neutral-atom and photonic platforms. On classical data the results match classical models (e.g. 80% vs 83% at 156 qubits); the few wins (87% vs 80% at 10 qubits, small-GAN priors) are against weak or size-matched baselines. The rigorous, experimentally confirmed advantage is for quantum data: exponentially fewer experiments to learn properties of quantum states (Google, 40 qubits). Three structural obstacles remain: data loading/QRAM, barren plateaus, and dequantisation/classical simulability of trainable models. The most productive meeting of neural networks and quantum hardware today is classical NNs decoding and controlling qubits (AlphaQubit, FPGA RL feedback); the VO2 neuron is dissipative, volatile and read out in one classical analog shot (its randomness is threshold spread, not projection noise) where a QNN is unitary and shot-noise limited, and the transferable idea is physical dynamics as a resource (reservoirs, Ising machines).",
+ "key_numbers": [
+  {
+   "quantity": "qubits in first quantum kernel classifier",
+   "value": "2 (of a 5-qubit chip)",
+   "source_key": "havlicek2019supervised",
+   "where_in_source": "arXiv p2-3"
+  },
+  {
+   "quantity": "QCNN size",
+   "value": "7 qubits; 32768 samples per point; measured output reaches 0.70 in the SPT phase (QCNN deviation from ideal 0.23, direct sampling 0.34)",
+   "source_key": "herrmann2022realizing",
+   "where_in_source": "abstract, p4-5"
+  },
+  {
+   "quantity": "learning-from-experiments scale",
+   "value": "up to 40 qubits, 1300 gates",
+   "source_key": "huang2022quantum",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "adversarial classifier",
+   "value": "10 transmons, T1 150 us, 2q fidelity >99.4%, test accuracy up to 99%",
+   "source_key": "ren2022experimental",
+   "where_in_source": "abstract (arXiv)"
+  },
+  {
+   "quantity": "deep QNN fidelities",
+   "value": "96.0% (2q channel), 93.3% (H2 energy), 94.8% (6-layer 1q channel), 6 qubits",
+   "source_key": "pan2023deep",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "nearest centroid",
+   "value": "up to 8 qubits of 11-qubit ion trap; matches classical on 8-dim MNIST; 100% synthetic",
+   "source_key": "johri2021nearest",
+   "where_in_source": "abstract, p2, p7"
+  },
+  {
+   "quantity": "photonic QNN on Iris",
+   "value": "3 photons; 92% train, 95% test; 2q gate fidelity 93.8%",
+   "source_key": "maring2024versatile",
+   "where_in_source": "abstract, p5"
+  },
+  {
+   "quantity": "largest analog QRC",
+   "value": "108 qubits (Aquila)",
+   "source_key": "kornjaca2024large",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "largest IBM kernel",
+   "value": "156 qubits: 80% vs 83% classical vs 37% unmitigated; 40+ qubits real data 80% vs 33%",
+   "source_key": "agliardi2025mitigating",
+   "where_in_source": "abstract, p2"
+  },
+  {
+   "quantity": "generative QML",
+   "value": "68 qubits (preprint)",
+   "source_key": "huang2025generative",
+   "where_in_source": "arXiv abstract"
+  },
+  {
+   "quantity": "trainable depth with local cost",
+   "value": "O(log n)",
+   "source_key": "cerezo2021cost",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "QRAM switches per call",
+   "value": "O(log N) vs N",
+   "source_key": "giovannetti2008quantum",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "10-qubit IBM kernel on real data",
+   "value": "87% vs 80% for one classical benchmark (authors: comparable)",
+   "source_key": "agliardi2025mitigating",
+   "where_in_source": "p2"
+  }
+ ],
+ "sources": [
+  {
+   "key": "havlicek2019supervised",
+   "doi": "10.1038/s41586-019-0980-2",
+   "title": "Supervised learning with quantum-enhanced feature spaces",
+   "year": "2019",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "IBM 2-qubit quantum kernel and variational classifier; 100% on constructed data"
+  },
+  {
+   "key": "herrmann2022realizing",
+   "doi": "10.1038/s41467-022-31679-5",
+   "title": "Realizing quantum convolutional neural networks on a superconducting quantum processor to recognize quantum phases",
+   "year": "2022",
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "7-qubit QCNN recognises SPT phase better than direct string-order measurement"
+  },
+  {
+   "key": "huang2022quantum",
+   "doi": "10.1126/science.abn7293",
+   "title": "Quantum advantage in learning from experiments",
+   "year": "2022",
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "40 qubits/1300 gates: exponentially fewer experiments for learning about quantum states"
+  },
+  {
+   "key": "ren2022experimental",
+   "doi": "10.1038/s43588-022-00351-9",
+   "title": "Experimental quantum adversarial learning with programmable superconducting qubits",
+   "year": "2022",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "10-transmon classifier, 99% test, fooled by adversarial perturbations; adversarial training helps"
+  },
+  {
+   "key": "pan2023deep",
+   "doi": "10.1038/s41467-023-39785-8",
+   "title": "Deep quantum neural networks on a superconducting processor",
+   "year": "2023",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "6-qubit deep QNN, forward pass on chip, backward classical; 96.0%/93.3%/94.8%"
+  },
+  {
+   "key": "johri2021nearest",
+   "doi": "10.1038/s41534-021-00456-5",
+   "title": "Nearest centroid classification on a trapped ion quantum computer",
+   "year": "2021",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Nearest centroid on up to 8 ion qubits; matches classical on 8-dim MNIST; d qubits, depth log d loader"
+  },
+  {
+   "key": "zhu2019training",
+   "doi": "10.1126/sciadv.aaw9918",
+   "title": "Training of quantum circuits on a hybrid quantum computer",
+   "year": "2019",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "4-qubit ion-trap Born machine on Bars-and-Stripes; Bayesian opt beats particle swarm"
+  },
+  {
+   "key": "rudolph2022generation",
+   "doi": "10.1103/PhysRevX.12.031010",
+   "title": "Generation of High-Resolution Handwritten Digits with an Ion-Trap Quantum Computer",
+   "year": "2022",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "8-qubit ion-trap prior for a GAN generating MNIST digits"
+  },
+  {
+   "key": "maring2024versatile",
+   "doi": "10.1038/s41566-024-01403-4",
+   "title": "A versatile single-photon-based quantum computing platform",
+   "year": "2024",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Quandela Ascella: 3-photon QNN on Iris, 92% train / 95% test"
+  },
+  {
+   "key": "aaronson2015read",
+   "doi": "10.1038/nphys3272",
+   "title": "Read the fine print",
+   "year": "2015",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Four caveats of HHL-type QML: loading, Hamiltonian simulation, conditioning, readout"
+  },
+  {
+   "key": "giovannetti2008quantum",
+   "doi": "10.1103/PhysRevLett.100.160501",
+   "title": "Quantum Random Access Memory",
+   "year": "2008",
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Bucket-brigade QRAM, O(log N) switches per call (proposal)"
+  },
+  {
+   "key": "cerezo2021cost",
+   "doi": "10.1038/s41467-021-21728-w",
+   "title": "Cost function dependent barren plateaus in shallow parametrized quantum circuits",
+   "year": "2021",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Global costs: barren plateaus even when shallow; local costs with O(log n) depth trainable"
+  },
+  {
+   "key": "tang2019quantum",
+   "doi": "10.1145/3313276.3316310",
+   "title": "A quantum-inspired classical algorithm for recommendation systems",
+   "year": "2019",
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Dequantised quantum recommendation algorithm: classical poly(k)log(mn)"
+  },
+  {
+   "key": "cong2019quantum",
+   "doi": "10.1038/s41567-019-0648-8",
+   "title": "Quantum convolutional neural networks",
+   "year": "2019",
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "QCNN theory: O(log N) parameters, phase recognition, QEC optimisation"
+  },
+  {
+   "key": "mcclean2018barren",
+   "doi": "10.1038/s41467-018-07090-4",
+   "title": "Barren plateaus in quantum neural network training landscapes",
+   "year": "2018",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Barren plateaus: gradients exponentially small in qubit number"
+  },
+  {
+   "key": "huang2021power",
+   "doi": "10.1038/s41467-021-22539-9",
+   "title": "Power of data in quantum machine learning",
+   "year": "2021",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Power of data: geometric difference test, projected kernels, advantage only on engineered data (30-qubit sims)"
+  },
+  {
+   "key": "larocca2025barren",
+   "doi": "10.1038/s42254-025-00813-9",
+   "title": "Barren plateaus in variational quantum computing",
+   "year": "2025",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Review of barren plateaus; exponentially many shots needed on a BP"
+  },
+  {
+   "key": "cerezo2025does",
+   "doi": "10.1038/s41467-025-63099-6",
+   "title": "Does provable absence of barren plateaus imply classical simulability?",
+   "year": "2025",
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Barren-plateau-free models are mostly classically simulable (with caveats)"
+  },
+  {
+   "key": "spagnolo2022experimental",
+   "doi": "10.1038/s41566-022-00973-5",
+   "title": "Experimental photonic quantum memristor",
+   "year": "2022",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Photonic quantum memristor measured; reservoir computing advantage only simulated"
+  },
+  {
+   "key": "bausch2024learning",
+   "doi": "10.1038/s41586-024-08148-8",
+   "title": "Learning high-accuracy error decoding for quantum processors",
+   "year": "2024",
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "AlphaQubit neural decoder beats all decoders on Sycamore d=3,5 data"
+  },
+  {
+   "key": "kornjaca2024large",
+   "doi": "",
+   "title": "Large-scale quantum reservoir learning with an analog quantum computer",
+   "year": "2024",
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "QuEra Aquila analog QRC up to 108 qubits; competitive; kernel advantage on synthetic sets (preprint)"
+  },
+  {
+   "key": "agliardi2025mitigating",
+   "doi": "10.1038/s41534-025-01154-2",
+   "title": "Mitigating exponential concentration in covariant quantum kernels for subspace and real-world data",
+   "year": "2025",
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "IBM covariant kernels to 156 qubits; 80% vs 83% classical, 37% unmitigated"
+  },
+  {
+   "key": "suprano2024experimental",
+   "doi": "10.1103/PhysRevLett.132.160802",
+   "title": "Experimental Property Reconstruction in a Photonic Quantum Extreme Learning Machine",
+   "year": "2024",
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Photonic QELM (quantum walk in OAM) reconstructs photon polarisation"
+  },
+  {
+   "key": "bravo2022quantum",
+   "doi": "10.1103/PRXQuantum.3.030325",
+   "title": "Quantum Reservoir Computing Using Arrays of Rydberg Atoms",
+   "year": "2022",
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Numerical: Rydberg-array quantum reservoir / qRNN learns cognitive tasks"
+  },
+  {
+   "key": "huang2025generative",
+   "doi": "",
+   "title": "Generative quantum advantage for classical and quantum problems",
+   "year": "2025",
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Google 68-qubit generative QML claiming advantage (preprint, abstract only)"
+  },
+  {
+   "key": "reuer2023realizing",
+   "doi": "10.1038/s41467-023-42901-3",
+   "title": "Realizing a deep reinforcement learning agent for real-time quantum feedback",
+   "year": "2023",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "FPGA neural-network RL agent, sub-us latency, resets a transmon by feedback"
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": "2024",
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "VO2 oscillator Ising machine (link to Ising formulation)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/F5/herrmann_qcnn.png",
+   "caption": "QCNN circuit: measurement + Boolean feed-forward as pooling (Herrmann 2022 Fig. 3, CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/F5/pan_dqnn.png",
+   "caption": "Deep QNN architecture, quantum perceptron, BP scheme, 6-qubit chip (Pan 2023 Fig. 1, CC BY)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/F5/F5_qubits_vs_year.png",
+   "caption": "Qubits used in QNN/QML experiments vs year, by platform (own plot)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide: qubits-vs-year plot with the line 'scale x100, claim on classical data still = matches classical'",
+  "Contrast slide: QNN (unitary, measurement nonlinearity, 10^4 shots per value, coherence) vs VO2 neuron (dissipative, thermal threshold, analog single-shot, volatile ~0.12 us on device 2p2; R5C5 thermal time not measured)",
+  "Bridge slide: reservoir computing and Ising machines are the shared idea (QuEra 108-atom reservoir; VO2 oscillator Ising machine)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Has a QNN beaten classical ML on real data?",
+   "a": "Not in peer-reviewed experiments; 156-qubit IBM kernel 80% vs 83% classical; rigorous advantage only for quantum data (Huang 2022)."
+  },
+  {
+   "q": "Where is the nonlinearity in a QNN?",
+   "a": "Encoding, Born-rule measurement, mid-circuit measurement with feed-forward; unitary layers are linear."
+  },
+  {
+   "q": "What is a barren plateau?",
+   "a": "Gradients vanish exponentially with qubit number, so exponentially many shots are needed; local costs at O(log n) depth avoid it but such models are often classically simulable."
+  },
+  {
+   "q": "Why is data loading a problem?",
+   "a": "Amplitude encoding needs QRAM or deep circuits; poly(N) loading cancels exponential speedups (Aaronson); classical algorithms with the same sampling access catch up (Tang)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "QuEra (108 qubits) and IBM (156 qubits) both call their run the largest QML experiment; they count different things (analog reservoir vs gate kernel).",
+  "Kornjaca et al. 2024 and Huang et al. 2025 are arXiv preprints; Huang 2025 read only at abstract level.",
+  "Seed list errors: Bravo 2022 PRX Quantum is numerical, not an experiment; Ren 2022 (Zhejiang) and Pan 2023 (Tsinghua) are not Zuchongzhi experiments; Spagnolo's reservoir advantage is simulated.",
+  "Rudolph 2022 'outperforms classical GANs' only against comparable small classical priors.",
+  "Relaxation t50 = 0.12 us in our comparison is from the supervisor's device 2p2, not R5C5.",
+  "Quantum wins on classical data exist only against weak/size-matched baselines (Agliardi 10-qubit 87% vs 80%; Rudolph vs comparable small GAN priors); the chapter states this consistently."
+ ]
+}

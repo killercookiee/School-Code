@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2832" height="1176" viewBox="0 0 2832 1176" font-family="Inter, Arial, sans-serif">
+<rect width="2832" height="1176" fill="#FFFFFF"/>
+<text x="708.0" y="96.0" font-size="54" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>Non-volatile memristor</tspan></text>
+<line x1="138.0" y1="588.0" x2="1275.9" y2="588.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="1298.0,588.0 1272.0,598.9 1272.0,577.1" fill="#13233A"/>
+<line x1="698.0" y1="980.0" x2="698.0" y2="218.1" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="698.0,196.0 708.9,222.0 687.1,222.0" fill="#13233A"/>
+<text x="1302.0" y="558.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="end"><tspan>Voltage, </tspan><tspan font-style="italic">V</tspan></text>
+<text x="724.0" y="218.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>Current, </tspan><tspan font-style="italic">I</tspan></text>
+<line x1="548.0" y1="625.9" x2="848.0" y2="550.1" stroke="#9BA2AC" stroke-width="5" stroke-linecap="round"/>
+<line x1="548.0" y1="657.2" x2="848.0" y2="518.8" stroke="#9BA2AC" stroke-width="5" stroke-linecap="round"/>
+<line x1="278.0" y1="631.7" x2="1028.0" y2="553.6" stroke="#0072B2" stroke-width="7" stroke-linecap="round"/>
+<line x1="1118.0" y1="259.9" x2="408.0" y2="814.5" stroke="#D55E00" stroke-width="7" stroke-linecap="round"/>
+<line x1="1028.0" y1="553.6" x2="1028.0" y2="330.2" stroke="#D55E00" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<line x1="408.0" y1="814.5" x2="408.0" y2="618.2" stroke="#0072B2" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<polygon points="927.9,564.1 899.4,579.7 896.8,554.6" fill="#0072B2"/>
+<polygon points="1028.0,422.4 1040.6,452.4 1015.4,452.4" fill="#D55E00"/>
+<polygon points="916.2,417.6 932.1,389.2 947.6,409.0" fill="#D55E00"/>
+<polygon points="526.2,722.2 542.1,693.8 557.6,713.7" fill="#D55E00"/>
+<polygon points="408.0,697.5 420.6,727.5 395.4,727.5" fill="#0072B2"/>
+<polygon points="497.9,608.8 469.4,624.5 466.8,599.4" fill="#0072B2"/>
+<text x="1140.0" y="269.9" font-size="44" fill="#D55E00" xml:space="preserve" font-weight="600"><tspan>LRS</tspan></text>
+<text x="258.0" y="647.7" font-size="44" fill="#0072B2" xml:space="preserve" text-anchor="end" font-weight="600"><tspan>HRS</tspan></text>
+<text x="1056.0" y="439.2" font-size="44" fill="#D55E00" xml:space="preserve"><tspan>set</tspan></text>
+<text x="380.0" y="721.9" font-size="44" fill="#0072B2" xml:space="preserve" text-anchor="end"><tspan>reset</tspan></text>
+<line x1="1028.0" y1="575.0" x2="1028.0" y2="601.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<text x="1028.0" y="650.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="10.6" font-size="31.7">set</tspan></text>
+<line x1="408.0" y1="575.0" x2="408.0" y2="601.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<text x="408.0" y="558.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="10.6" font-size="31.7">reset</tspan></text>
+<circle cx="698.0" cy="588.0" r="30.0" fill="none" stroke="#13233A" stroke-width="4"/>
+<text x="178.0" y="338.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>both states are stable</tspan></text><text x="178.0" y="394.3" font-size="44" fill="#13233A" xml:space="preserve"><tspan>at </tspan><tspan font-style="italic">V</tspan><tspan> = 0: a memory</tspan></text>
+<line x1="502.0" y1="416.0" x2="655.2" y2="548.9" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/><polygon points="668.0,560.0 647.4,553.2 658.4,540.5" fill="#13233A"/>
+<line x1="788.0" y1="781.0" x2="858.0" y2="781.0" stroke="#D55E00" stroke-width="7" stroke-linecap="round"/>
+<text x="880.0" y="796.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>LRS: low resistance</tspan></text>
+<line x1="788.0" y1="843.0" x2="858.0" y2="843.0" stroke="#0072B2" stroke-width="7" stroke-linecap="round"/>
+<text x="880.0" y="858.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>HRS: high resistance</tspan></text>
+<line x1="788.0" y1="905.0" x2="858.0" y2="905.0" stroke="#9BA2AC" stroke-width="5" stroke-linecap="round"/>
+<text x="880.0" y="920.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>states in between</tspan></text>
+<text x="708.0" y="1106.0" font-size="46" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan>artificial synapse: stores a weight</tspan></text>
+<line x1="1416.0" y1="60.0" x2="1416.0" y2="1126.0" stroke="#CBD2DC" stroke-width="3" stroke-linecap="round"/>
+<text x="2124.0" y="96.0" font-size="54" fill="#13233A" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>Volatile memristor</tspan></text>
+<line x1="1554.0" y1="588.0" x2="2691.9" y2="588.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="2714.0,588.0 2688.0,598.9 2688.0,577.1" fill="#13233A"/>
+<line x1="2114.0" y1="980.0" x2="2114.0" y2="218.1" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/><polygon points="2114.0,196.0 2124.9,222.0 2103.1,222.0" fill="#13233A"/>
+<text x="2718.0" y="558.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="end"><tspan>Voltage, </tspan><tspan font-style="italic">V</tspan></text>
+<text x="2140.0" y="218.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>Current, </tspan><tspan font-style="italic">I</tspan></text>
+<line x1="2114.0" y1="588.0" x2="1784.0" y2="622.4" stroke="#99C7E0" stroke-width="7" stroke-linecap="round"/>
+<line x1="1694.0" y1="916.1" x2="1964.0" y2="705.2" stroke="#EEBF99" stroke-width="7" stroke-linecap="round"/>
+<line x1="1784.0" y1="622.4" x2="1784.0" y2="845.8" stroke="#EEBF99" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<line x1="1964.0" y1="705.2" x2="1964.0" y2="603.6" stroke="#99C7E0" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<polygon points="1864.1,614.0 1892.6,598.4 1895.2,623.5" fill="#99C7E0"/>
+<polygon points="1784.0,753.6 1771.4,723.6 1796.6,723.6" fill="#EEBF99"/>
+<polygon points="1865.8,781.9 1849.9,810.3 1834.4,790.4" fill="#EEBF99"/>
+<polygon points="1964.0,629.2 1976.6,659.2 1951.4,659.2" fill="#99C7E0"/>
+<line x1="2114.0" y1="588.0" x2="2444.0" y2="553.6" stroke="#0072B2" stroke-width="7" stroke-linecap="round"/>
+<line x1="2534.0" y1="259.9" x2="2264.0" y2="470.8" stroke="#D55E00" stroke-width="7" stroke-linecap="round"/>
+<line x1="2444.0" y1="553.6" x2="2444.0" y2="330.2" stroke="#D55E00" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<line x1="2264.0" y1="470.8" x2="2264.0" y2="572.4" stroke="#0072B2" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<polygon points="2363.9,562.0 2335.4,577.6 2332.8,552.5" fill="#0072B2"/>
+<polygon points="2444.0,422.4 2456.6,452.4 2431.4,452.4" fill="#D55E00"/>
+<polygon points="2362.2,394.1 2378.1,365.7 2393.6,385.6" fill="#D55E00"/>
+<polygon points="2264.0,546.8 2251.4,516.8 2276.6,516.8" fill="#0072B2"/>
+<text x="2556.0" y="269.9" font-size="44" fill="#D55E00" xml:space="preserve" font-weight="600"><tspan>LRS</tspan></text>
+<text x="2364.0" y="528.0" font-size="44" fill="#0072B2" xml:space="preserve" text-anchor="middle" font-weight="600"><tspan>HRS</tspan></text>
+<text x="2472.0" y="439.2" font-size="44" fill="#D55E00" xml:space="preserve"><tspan>set</tspan></text>
+<text x="2240.0" y="519.2" font-size="44" fill="#0072B2" xml:space="preserve" text-anchor="end"><tspan>reset</tspan></text>
+<line x1="2444.0" y1="575.0" x2="2444.0" y2="601.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<text x="2444.0" y="650.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="10.6" font-size="31.7">set</tspan></text>
+<line x1="2264.0" y1="575.0" x2="2264.0" y2="601.0" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<text x="2264.0" y="650.0" font-size="44" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="10.6" font-size="31.7">reset</tspan></text>
+<circle cx="2114.0" cy="588.0" r="30.0" fill="none" stroke="#13233A" stroke-width="4"/>
+<text x="1594.0" y="338.0" font-size="44" fill="#13233A" xml:space="preserve"><tspan>only the HRS is stable</tspan></text><text x="1594.0" y="394.3" font-size="44" fill="#13233A" xml:space="preserve"><tspan>at </tspan><tspan font-style="italic">V</tspan><tspan> = 0: nothing stored</tspan></text>
+<line x1="1918.0" y1="416.0" x2="2071.2" y2="548.9" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/><polygon points="2084.0,560.0 2063.4,553.2 2074.4,540.5" fill="#13233A"/>
+<text x="2210.0" y="796.0" font-size="44" fill="#4A5568" xml:space="preserve"><tspan>same loop for the</tspan></text><text x="2210.0" y="852.3" font-size="44" fill="#4A5568" xml:space="preserve"><tspan>opposite polarity</tspan></text>
+<line x1="2192.0" y1="810.0" x2="1869.0" y2="810.0" stroke="#4A5568" stroke-width="3" stroke-linecap="butt"/><polygon points="1852.0,810.0 1872.0,801.6 1872.0,818.4" fill="#4A5568"/>
+<text x="2124.0" y="1106.0" font-size="46" fill="#13233A" xml:space="preserve" text-anchor="middle"><tspan>artificial neuron or oscillator: threshold and reset</tspan></text>
+</svg>

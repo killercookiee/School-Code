@@ -1,0 +1,34 @@
+[
+ {
+  "file": "aguirre_fig2_blocks.png",
+  "source_key": "aguirre2024hardware",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-45670-9",
+  "caption": "Block diagram of a memristive ANN chip"
+ },
+ {
+  "file": "aguirre_fig6_crossbar.png",
+  "source_key": "aguirre2024hardware",
+  "figure": "Fig. 6",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-45670-9",
+  "caption": "Crossbar, sneak path, TIA readout, signed-weight schemes"
+ },
+ {
+  "file": "aguirre_fig18_irdrop.png",
+  "source_key": "aguirre2024hardware",
+  "figure": "Fig. 18",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-45670-9",
+  "caption": "IR drop read-margin maps single vs dual side connection"
+ },
+ {
+  "file": "molnar_fig2_ta2o5_vo2.png",
+  "source_key": "molnar2026neural",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1002/aelm.202500353",
+  "caption": "Ta2O5 nonvolatile memristor + VO2 nanogap oscillator circuit"
+ }
+]

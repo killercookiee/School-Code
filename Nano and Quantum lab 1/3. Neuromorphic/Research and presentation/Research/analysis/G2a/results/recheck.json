@@ -1,0 +1,192 @@
+{
+ "rows": [
+  {
+   "quantity": "V_set, mean +- s.d. of 4 loops (V)",
+   "report": "2.79 +- 0.09",
+   "recheck": "2.785 +- 0.092",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "V_set per loop (V)",
+   "report": "2.896, 2.797, 2.775, 2.673",
+   "recheck": "2.896, 2.797, 2.775, 2.673",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "V_reset, mean +- s.d. (V)",
+   "report": "0.29 +- 0.03",
+   "recheck": "0.287 +- 0.026",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "I before set (mA)",
+   "report": "0.094, 0.094, 0.095, 0.086",
+   "recheck": "0.094, 0.094, 0.095, 0.086",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "I before reset (mA)",
+   "report": "0.668, 0.673, 0.964, 0.674",
+   "recheck": "0.668, 0.673, 0.964, 0.674",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "P_set (mW)",
+   "report": "0.27 (first loop)",
+   "recheck": "0.274 first loop; 0.258 +- 0.018 over 4 loops",
+   "verdict": "confirmed; the 4-loop mean is 0.26 +- 0.02"
+  },
+  {
+   "quantity": "R_HRS at low voltage (kOhm)",
+   "report": "52.3 +- 0.4",
+   "recheck": "52.3 +- 0.4",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "R_HRS just before set (kOhm)",
+   "report": "31",
+   "recheck": "30.7, 29.8, 29.2, 30.8 (mean 30.1)",
+   "verdict": "confirmed (30 +- 1)"
+  },
+  {
+   "quantity": "LRS bias range (V)",
+   "report": "0.23 - 0.30",
+   "recheck": "0.228 - 0.302",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "LRS current range (mA)",
+   "report": "0.67 - 1.7",
+   "recheck": "0.67 - 1.74",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "R_LRS range (kOhm)",
+   "report": "0.13 - 0.45",
+   "recheck": "0.133 - 0.452",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "oscillator: minimum R_S (kOhm)",
+   "report": "4.3",
+   "recheck": "4.30",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "cycle 2, point after the last LRS point",
+   "report": "'averaged across the transition'",
+   "recheck": "V_bias = 13.6 mV, I = 1.063 mA (R = 13 Ohm); LRS before: 0.964 mA, HRS after: 0.052 mA",
+   "verdict": "NOT an average: the current is above both states"
+  },
+  {
+   "quantity": "first loop, transient step (V_drive 2.00 - 2.65 V)",
+   "report": "noted, cause not identified",
+   "recheck": "R 44.9 -> 33.0 kOhm at 2.00 V; 23.1 kOhm and P = 254 uW at 2.65 V; back to 39.6 kOhm at 2.70 V",
+   "verdict": "confirmed; note P reached the later P_set without a set"
+  },
+  {
+   "quantity": "T_IMT heating, R = 1 kOhm (C)",
+   "report": "60.7",
+   "recheck": "60.74 (binned), 60.72 (raw points)",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "T_IMT cooling, R = 1 kOhm (C)",
+   "report": "58.1",
+   "recheck": "58.06 (binned), 57.76 (raw points)",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "hysteresis (C)",
+   "report": "2.7",
+   "recheck": "2.68",
+   "verdict": "confirmed (60.7 - 58.1 = 2.6 is rounding)"
+  },
+  {
+   "quantity": "steepest slope heating / cooling (C)",
+   "report": "61.7 / 58.3",
+   "recheck": "61.7 / 58.3",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "width 10 kOhm -> 150 Ohm, heating / cooling (C)",
+   "report": "'most within about 4 C'",
+   "recheck": "3.8 / 3.0",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "R(33 C) heating / cooling (kOhm)",
+   "report": "41.8 / 62.7",
+   "recheck": "41.8 / 62.7",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "R(55 C) heating / cooling (kOhm)",
+   "report": "19.9 / 13.8",
+   "recheck": "19.9 / 13.8",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "R metallic (Ohm)",
+   "report": "60 (61 / 59)",
+   "recheck": "59",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "DC check before the run (kOhm)",
+   "report": "54.3 +- 0.3",
+   "recheck": "54.3 +- 0.3",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "DC check after the run (kOhm)",
+   "report": "71.5 +- 0.5",
+   "recheck": "71.5 +- 0.5",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "largest bias power in the R(T) run (uW)",
+   "report": "10",
+   "recheck": "10.3",
+   "verdict": "confirmed"
+  },
+  {
+   "quantity": "self-heating at the 1 kOhm crossing",
+   "report": "'small'",
+   "recheck": "P = 8.8 uW -> 0.5 K (60 K/mW) to 1.4 K (160 K/mW)",
+   "verdict": "same order as the quoted +-1 C, not negligible; far too small for the 7-9 C to 68 C"
+  },
+  {
+   "quantity": "T_eff of the HRS at the set (C)",
+   "report": "'45-50' (briefing note)",
+   "recheck": "44.3 +- 0.8 (g2a_02)",
+   "verdict": "slightly lower"
+  }
+ ],
+ "task3": {
+  "heat": {
+   "T1k": 60.74302916046592,
+   "Tsteep": 61.67,
+   "raw": [
+    60.722024134616184,
+    60.722024134616184,
+    60.722024134616184,
+    1
+   ],
+   "T10k": 58.250174596850485,
+   "T150": 62.02159488065267
+  },
+  "cool": {
+   "T1k": 58.061524661764196,
+   "Tsteep": 58.3,
+   "raw": [
+    57.757005032480016,
+    57.757005032480016,
+    57.757005032480016,
+    1
+   ],
+   "T10k": 55.63313621635973,
+   "T150": 58.67005844113163
+  }
+ }
+}

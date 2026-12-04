@@ -1,0 +1,635 @@
+\chapter{The open points of our report: what the literature and our own data say}\label{ch:S1}
+% S1 : synthesis chapter. No new literature search; it weighs the topic chapters (B1-B8, C1, G1, R5), the
+% re-analysis chapters (G2a, G2b, G3a) and their checkers' reports. Spot checks of raw files are marked as such.
+
+\begin{takeaways}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em]
+\item \textbf{Transition at \SI{60.7}{\celsius}.} The reference is a range, \SIrange{65.0}{67.9}{\celsius}
+  \cite{park2013measurement,muraoka2002metal}, and the group's own oxidised films and nanogap devices switch between
+  \SI{43}{} and \SI{66}{\celsius} \cite{posa2021rational,posa2023interplay}. Readout heating explains about
+  \SI{1}{\kelvin}, the thermometer chain allows $\pm\SI{3.3}{\kelvin}$ \cite{ni2019mydaq}. Most likely the film; one run
+  cannot prove it.
+\item \textbf{One device of five.} At \SI{4}{\volt} the four silent devices received at most \SI{0.20}{\milli\watt},
+  less than the \SI{0.26(2)}{\milli\watt} at which R5C5 set, and they responded 4 to 8 times less per milliwatt
+  (Chapter~\ref{ch:G2a}). They needed at least \SI{4.8}{\volt}, probably \SIrange{8}{12}{\volt}. The cause is unknown; a
+  missing forming step is not it \cite{yi2018biological,posa2023interplay}.
+\item \textbf{Thermal or field.} The bending of the HRS before the set is Joule heating
+  ($\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$). At the set the mean temperature of the current path is
+  \SI{44.3(8)}{\celsius}, \SI{16}{\kelvin} below \TIMT: the trigger is local (a hot spot with about twice the mean rise,
+  not imaged) or field assisted near threshold. A low-bias field term of the published size \cite{posa2023interplay} is not
+  seen ($V_c>\SI{15}{\volt}$).
+\item \textbf{The \SI{9}{\volt}, \SI{333}{\nano\second} pulse.} It delivered about \SIrange{1.5}{1.6}{\milli\watt}. The only pulsed
+  threshold measured on this chip (device 2p2) lies between \SI{2.3}{} and \SI{4.5}{\milli\watt}. The DC set power is the
+  wrong yardstick, because the DC heat path is slower than microseconds (Chapter~\ref{ch:G2b}).
+\item \textbf{Relaxation} (device 2p2, not ours). The readout keeps heating the region that still conducts, so the
+  recovery slows with the readout level and speeds up as $R$ rises: slow, then fast. The group reports the same lengthening
+  on its own devices \cite{pollner2026vo}. A holding level is not shown by the data.
+\item \textbf{Oscillator.} $\RS>\SI{4.3}{\kilo\ohm}$; with \SI{10}{\kilo\ohm}, \SI{1}{\nano\farad} and \SI{4}{\volt}
+  across the circuit about \SIrange{55}{60}{\kilo\hertz} (\SIrange{45}{70}{\kilo\hertz} over our \Vset{} drift), not
+  \SI{100}{\kilo\hertz}; about \SI{6}{\nano\joule} per cycle dissipated in the device, about \SI{15}{\nano\joule}
+  drawn from the supply (Chapters~\ref{ch:G3a}, \ref{ch:C1}).
+\item \textbf{Drifts.} \Vset{} fell by \SI{8}{\percent} in four loops at nearly constant set current; warming of the
+  stage explains at most about a third. The \SI{32}{\percent} resistance rise after one thermal cycle scaled with the
+  \VO{} resistance at every temperature, and part of it (roughly half, within the resolution of the pulsed method) was
+  still there an hour later: more likely the film path than an added contact resistance. Causes not identified.
+\end{enumerate}
+\end{takeaways}
+
+\section{How to read this chapter}\label{S1:sec:how}
+
+Each open point gets the same five parts: what we observed, what the literature says, what our own data add, the
+most defensible statement with its confidence, and what would decide it. The detail and the figures are in the
+chapters named in each paragraph. Four conditions hold for all seven points.
+\begin{itemize}
+\item \textbf{Which re-analysis results are used.} Chapters~\ref{ch:G2a} (DC), \ref{ch:G2b} (pulses) and
+  \ref{ch:G3a} (oscillator model) each have an independent checker's report. Only what the checkers confirmed is used,
+  and what they withdrew is named where it matters: $V_c>\SI{79}{\volt}$, a holding level of the relaxation, an early
+  thermal runaway in the model. Own spot checks of the raw files are marked as such.
+\item \textbf{One device, two sessions.} All DC numbers are from R5C5 on 5 November, its $R(T)$ from 12 November, and
+  the device changed in between (\SI{52.3}{\kilo\ohm}, then \SI{54.3}{\kilo\ohm}, \SI{71.5}{\kilo\ohm} after the thermal
+  cycle). The relaxation data are from another device (2p2), measured by the supervisor.
+\item \textbf{Chip identity.} The published devices have Ti/Au electrodes on \VO{} over \ce{V2O5}
+  \cite{posa2023interplay,schmid2024picosecond} or Ti/Pt \cite{schmid2026voltage}. No paper describes chip
+  \file{VO2_Sp_150804_chip4}; the manual's Fig.~I.3.1b gives its stack (Pt \SI{60}{\nano\metre} on Ti \SI{5}{\nano\metre}, gap about
+  \SI{30}{\nano\metre}, \SI{50}{\nano\metre} \VO{} on \ce{SiO2}), but its deposition route, age and what lies under the
+  \ce{SiO2} are not in the manual
+  (Chapters~\ref{ch:B2}, \ref{ch:X1}). Every comparison with ``the published device'' assumes the same family. Say so,
+  and ask the supervisor how the film was made.
+\item \textbf{Versions.} Pollner et al.\ \cite{pollner2026vo} and Schmid et al.\ \cite{schmid2024picosecond} were read
+  in their arXiv versions, and Gildor et al.\ \cite{gildor2026harnessing} is an unrefereed preprint; numbers of the
+  printed versions may differ in detail. Quote them as ``about''.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The seven open points in one view. ``Confidence'' refers to the explanation in the second column, not to the
+measured numbers.}
+\label{S1:tab:summary}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.55cm}@{}}
+\toprule
+Open point & Most likely explanation & Evidence & Confidence \\
+\midrule
+1. \TIMT{} \SI{60.7}{\celsius}, not \SI{68}{\celsius} & Film property (stoichiometry, few grains in the gap); about
+\SI{1}{\kelvin} readout heating; thermometer $\pm\SI{3.3}{\kelvin}$ &
+Group's films \SIrange{43}{57}{\celsius}, nanogap \SI{66.2}{}/\SI{59.0}{\celsius}
+\cite{posa2021rational,posa2023interplay}; our cooling branch \SI{0.9}{\celsius} below theirs; one run & medium \\
+2. One of five devices switched & Silent devices need more power than \SI{4}{\volt} gives: weaker self-heating per
+milliwatt (wider or less focused active region, parallel path, or contact) &
+$\le\SI{0.20}{\milli\watt}$ against \SI{0.26}{\milli\watt}; slope of $\ln R$ against $P$ is \SIrange{12}{25}{\percent}
+of R5C5's; published \Vset{} spans \SIrange{1.7}{4.8}{\volt} \cite{posa2023interplay} & high (fact), low (cause) \\
+3. Thermal or field-assisted set & Joule heating up to the set; trigger in a hot spot, field help near threshold not
+excluded & $-\ln(R/R_0)\propto P$ (rms \SI{0.9}{\percent}); $T_\mathrm{eff}=\SI{44.3(8)}{\celsius}$ at the set;
+$V_c>\SI{15}{\volt}$ & medium \\
+4. \SI{9}{\volt}, \SI{333}{\nano\second}: no set & Below the pulsed threshold; DC heating is slow and does not act in
+\SI{333}{\nano\second} & \SIrange{1.5}{1.6}{\milli\watt} against \SIrange{2.3}{4.5}{\milli\watt} for 2p2; DC heat path slower than
+a few microseconds & medium \\
+5. Non-exponential relaxation, slower at high readout & Readout power holds the conducting region; reset is a
+shrinking, then collapsing metallic region & $t_{50}$ \SI{0.12}{} to \SI{1.05}{\micro\second} between readout levels
+of 0.95 and \SI{2.0}{\volt}; \cite{pollner2026vo,schmid2024picosecond} & medium \\
+6. The oscillator & Sawtooth at \SIrange{55}{60}{\kilo\hertz}, about \SI{6}{\nano\joule} per cycle in the device;
+\SI{4}{\volt} is close to the lower edge of the window & Seven estimates within \SIrange{51}{62}{\kilo\hertz},
+consolidated \SI{58}{\kilo\hertz}; none measured &
+medium \\
+7. Drift of \Vset{} and of $R$ & Scatter and conditioning of a few-grain device; thermal cycling changed the \VO{}
+path & Four loops; one cycle; same factor 1.4--1.5 from \SIrange{32}{50}{\celsius};
+\cite{mani2007observation,schmid2026voltage} & low \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================================================
+\section{Open point 1: the transition lies below \SI{68}{\celsius}}\label{S1:sec:p1}
+
+\paragraph{What we observed.} $R(T)$ of R5C5 at \SI{0.3}{\volt} drive: $R$ crosses \SI{1}{\kilo\ohm} at
+\SI{60.7}{\celsius} on heating and \SI{58.1}{\celsius} on cooling, hysteresis \SI{2.7}{\celsius}, midpoint
+\SI{59.4}{\celsius} (recomputed \SI{60.74}{}/\SI{58.06}{\celsius}, Chapter~\ref{ch:G2a}); the steepest-slope definition
+gives \SI{61.7}{}/\SI{58.3}{\celsius} (Chapter~\ref{ch:G1}). One run, turned at \SI{63.6}{\celsius}; near the transition
+the stage moved at about \SI{6}{\kelvin\per\minute} up and \SIrange{4.6}{4.8}{\kelvin\per\minute} down across the
+transition (fits to the raw file over \SIrange{50}{60}{} and \SIrange{55}{61}{\celsius}; \SI{3.5}{\kelvin\per\minute} down
+if the turn-around above \SI{60}{\celsius} is included, as in Chapter~\ref{ch:B2}). The PT-1000 sits beside the chip and is read two-wire by the myDAQ multimeter.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{The reference value is not one number.} Single crystals: \SI{341}{\kelvin} (\SI{67.9}{\celsius})
+  \cite{muraoka2002metal,cao2009strain}; the review value is \SI{340}{\kelvin} \cite{pouget2021basic}; the zero-stress
+  equilibrium of single-crystal nanobeams is \SI{65.0(1)}{\celsius} \cite{park2013measurement} and
+  \SI{65.7(2)}{\celsius} \cite{wei2009new}. The two low values come from one group. This is an open disagreement:
+  quote ``\SIrange{65}{68}{\celsius}'' (Chapter~\ref{ch:B2}).
+\item \emph{P\'osa et al.\ 2021} \cite{posa2021rational}: the group's air-oxidised vanadium films switch at
+  \SIrange{55}{57}{\celsius} on heating and \SIrange{43}{45}{\celsius} on cooling (loop \SIrange{10}{13}{\celsius});
+  the authors name non-stoichiometry, substrate stress and small grains as possible causes.
+\item \emph{P\'osa et al.\ 2023} \cite{posa2023interplay}: one nanogap device, \SI{66.22}{\celsius} on heating and
+  \SI{7.2}{\celsius} lower on cooling; steps in $R(T)$ because only a few grains carry the current; after the
+  electrical study of the device the transition ``slightly shifted to a lower value''. Against this device our heating branch is
+  \SI{5.5}{\celsius} lower, our cooling branch \SI{0.9}{\celsius} lower, the midpoint \SI{3.2}{\celsius} lower.
+\item \emph{Chu et al.\ 2022} \cite{chu2022fabrication}: in a comparable oxidation process more oxygen vacancies gave a
+  transition \SI{8}{\celsius} lower (optical, \SI{5}{\celsius} steps; the opposite sign in a W-doped film).
+\item \emph{Loop width.} A fine-grained, defect-rich continuous film showed a \SI{4}{\celsius} loop with the transition
+  below \SI{60}{\celsius} \cite{kepic2026controlled}; isolated particles reach \SI{50}{\kelvin}
+  \cite{lopez2002size}. Nucleation sites decide, not size (Chapter~\ref{ch:B2}); another study of 2026 finds the
+  opposite trend for a fine-grained oxidised film, and a ramp reversed inside the transition gives a narrower, minor
+  loop (Chapter~\ref{ch:W3}).
+\item \emph{The thermometer.} The myDAQ multimeter is specified to $\pm(\SI{0.8}{\percent}+\SI{3}{\ohm})$ on its
+  \SI{2}{\kilo\ohm} range, which is $\pm\SI{3.3}{\kelvin}$ at \SI{60}{\celsius} and mostly a gain error
+  \cite{ni2019mydaq}. The manual's linear PT-1000 formula reads \SI{0.35}{\kelvin} too high at \SI{60}{\celsius}
+  \cite{tisbaa275rtd}, and lead resistance adds \SI{0.26}{\kelvin} per ohm, also too high (Chapter~\ref{ch:R5}).
+\end{itemize}
+
+\paragraph{What our own data add.} (i) \emph{Readout heating.} At the \SI{1}{\kilo\ohm} crossing the device dissipated
+\SI{8.8}{\micro\watt}, which is \SIrange{0.5}{1.4}{\kelvin} with the thermal resistances of open point 3 (Chapter~\ref{ch:G2a}).
+The apparent \TIMT{} is low by about \SI{1}{\kelvin} on both branches. (ii) \emph{Lag.} With our ramp rates a lag of
+$\tau$ seconds between sensor and device changes the loop width by $\tau\,(6.0+3.5\ \text{to}\ 4.8)/60\approx0.16$ to
+$0.18\,\tau$ kelvin and the centre by less than a tenth of that (arithmetic as in Chapter~\ref{ch:B2}). A lag cannot
+move the centre by degrees. It can change the width: a sensor that trails the chip by about 25 to \SI{28}{\second} would turn a \SI{7.2}{\celsius} loop into our
+\SI{2.7}{\celsius} (a sensor that leads the chip widens the loop; Chapters~\ref{ch:B1} and \ref{ch:G1} have the sign
+reversed). The insulating branches would allow a sensor lag of roughly 15 to \SI{30}{\second} (open point 7: the factor of about
+1.4 to 1.55 against 1.32 at rest); the timing of the
+resistance minimum at the turning point argues against it, but that test is biased (Chapter~\ref{ch:W3}). One run
+cannot settle it. (iii) \emph{Budget.} Our loop centre, \SI{59.4}{\celsius}, is
+\SIrange{5.6}{8.5}{\kelvin} below the crystal range. The terms that would put the true value above the indicated one
+are readout heating ($\le\SI{1.4}{\kelvin}$) and the multimeter tolerance ($\le\SI{3.3}{\kelvin}$); the formula and
+the leads act the other way. So at most \SIrange{4}{5}{\kelvin} can be instrumental; Chapter~\ref{ch:X2} obtains
+$\TIMT=\SI{60.4(21)}{\celsius}$ on heating, \SI{6.5(21)}{\kelvin} below \SI{340}{\kelvin}. A static temperature
+difference between the sensor and the chip is not bounded by our data: a sensor that registers only
+\SIrange{80}{86}{\percent} of the chip's temperature rise would explain the whole gap (Chapter~\ref{ch:B2}).
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``Our device switched at \SI{60.7}{\celsius} on heating and \SI{58.1}{\celsius} on cooling, in a single run with the
+sensor beside the chip. The loop centre is 6 to 8 degrees below the crystal values, but the group's own oxidised films
+and nanogap devices switch between 43 and 66 degrees, and our cooling branch agrees with their published device within
+one degree.
+Readout heating explains about one degree and our thermometer has a tolerance of $\pm3.3$ degrees, so we cannot
+separate a film property from a calibration offset; the film is the more plausible cause.''
+\end{quote}
+\textbf{Confidence: medium}, because the values for the group's films and devices come from papers read in full and
+the arithmetic was checked, but there is one run, an uncalibrated thermometer and an unconfirmed film recipe.
+
+\paragraph{What would decide it.} (a) One reading of the PT-1000 through the same myDAQ against a reference thermometer
+near \SI{60}{\celsius}, or $R(T)$ of a second device in the same holder: this separates holder and thermometer from the
+device. (b) $R(T)$ at half the ramp rate and at \SI{0.1}{\volt} drive, two cycles: the lag scales with the rate, the
+readout heating falls ninefold, the second cycle gives the reproducibility. Chapters~\ref{ch:W3} and \ref{ch:X2} have
+the loop and the error budget.
+
+\begin{caution}
+\textbf{Where the report needs correcting.} (1) ``About \SI{9}{\celsius} below \SI{68}{\celsius}'' is the upper end:
+it takes \SI{68}{\celsius} as the only reference. Against the range of crystal values the loop centre is
+\SIrange{5.6}{8.5}{\celsius} low, against the published device of the same family \SI{3}{\celsius}. (2) The report lists the two-wire reading as a possible
+cause: lead resistance has the wrong sign. The term that can matter is the multimeter tolerance. (3) ``Self-heating is
+small'' should read ``about \SI{1}{\kelvin}'', the size of the quoted $\pm\SI{1}{\celsius}$. (4) Do not say the narrow
+loop is explained. One optical study of 2026 links narrow loops to fine, defect-rich grains
+\cite{kepic2026controlled}; the grain size of our chip is unknown, a sensor lag and a slightly minor loop would also
+narrow it, and Chapter~\ref{ch:B1} rightly calls the width unexplained.
+\end{caution}
+
+% ======================================================================================================
+\section{Open point 2: only one device of five switched}\label{S1:sec:p2}
+
+\paragraph{What we observed.} R1C1, R1C2, R1C3 and R3C2 (\SIrange{83}{91}{\kilo\ohm}) did not switch up to
+\SI{4}{\volt}: up and down branches coincide, the resistance fell by \SIrange{3}{8}{\percent}, the power at \SI{4}{\volt}
+was at most \SI{0.20}{\milli\watt}. R5C5 (\SI{52.3}{\kilo\ohm}, chosen on the supervisor's advice, visibly cleaner)
+set in all four loops at \SI{2.79(9)}{\volt} and \SI{0.26(2)}{\milli\watt}, after its resistance had fallen to 0.58 of
+the low-bias value. Device 2p2 of the same chip switched under pulses for the supervisor on 22 October.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{P\'osa et al.\ 2023} \cite{posa2023interplay}: no forming step is described (switching is induced by triangular sweeps of gradually
+  increasing amplitude); ``stable electrical switching could be
+  induced in all cases''; \Vset{} rises with the electrode separation and differs more between substrates than within
+  one. Their Fig.~6a spans about \SI{1.7}{\volt} to \SI{4.8}{\volt} for separations of \SIrange{15}{75}{\nano\metre}
+  (own reading of the figure; \SIrange{1.7}{3.5}{\volt} for \SIrange{20}{40}{\nano\metre}). Devices above
+  \SI{4}{\volt} exist in the group's own statistics.
+\item \emph{Yi et al.\ 2018} \cite{yi2018biological}: forming-free crossbars, yield \SIrange{98}{100}{\percent} of 576
+  devices, device-to-device spread of the threshold \SIrange{7}{13}{\percent}.
+\item \emph{Bidoul et al.\ 2024, Cheng et al.\ 2021} \cite{bidoul2024tuning,cheng2021inherent}: with large grains
+  (\SI{210}{\nano\metre} in a \SI{600}{\nano\metre} channel) the threshold becomes bimodal (two percolation paths,
+  \SI{2.04}{} and \SI{2.20}{\volt}), and the domain pattern changes after every switch. A \SI{30}{\nano\metre} gap on grains of \SIrange{100}{200}{\nano\metre}
+  \cite{posa2021rational} is the few-grain limit (Chapter~\ref{ch:B5}).
+\item \emph{Chang et al.\ 2019} \cite{chang2019mitigating}: a bare \VO{} film oxidises towards \ce{V2O5} in humid air
+  (transition lost after 15 days at \SI{60}{\celsius}, \SI{90}{\percent} humidity). The age of our chip is not known.
+\end{itemize}
+
+\paragraph{What our own data add} (Chapter~\ref{ch:G2a}, confirmed by its checker). (i) At equal power the silent
+devices would need $\sqrt{\SI{0.27}{\milli\watt}\times\SI{85}{\kilo\ohm}}=\SI{4.8}{\volt}$; this is a lower bound
+(Chapter~\ref{ch:B5}). (ii) Their resistance responds far less to power: the slope $-\mathrm{d}\ln R/\mathrm{d}P$ is
+\SI{1.77}{\per\milli\watt} for R5C5 and \SIrange{0.22}{0.45}{\per\milli\watt} for the four, i.e.\
+\SIrange{12}{25}{\percent}. If their film has the same temperature coefficient (an assumption), the \SI{4}{\volt} sweep
+warmed them by only \SIrange{1.2}{2.8}{\kelvin}, and the mean rise that R5C5 has at its set (\SI{18}{\kelvin}) would
+need \SIrange{1.3}{2.7}{\milli\watt}, of the order of \SIrange{8}{12}{\volt}. (iii) A temperature-independent
+resistance in series (contact, lead) has the same signature and cannot be told apart.
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``Four of five devices did not switch because \SI{4}{\volt} was not enough for them. They dissipated at most
+\SI{0.20}{\milli\watt}, below the \SI{0.26}{\milli\watt} at which R5C5 set, so at least \SI{4.8}{\volt} would have been
+needed; and their resistance responded 4 to 8 times less per milliwatt, which points to 8 to 12 volts. Whether this is
+a wider or less focused gap, a parallel current path or a contact resistance, our data cannot tell. A missing forming
+step is not the explanation: devices of this kind are operated without electroforming.''
+\end{quote}
+\textbf{Confidence: high} for the first two sentences, because the powers and slopes were recomputed from the raw
+files; \textbf{low} for any cause, because nothing but $I(V)$ curves exists for these devices.
+
+\paragraph{What would decide it.} (a) $R(T)$ of one silent device on the same stage. If its \SI{85}{\kilo\ohm} is \VO{}
+in the gap, it falls by three orders near \SI{60}{\celsius}; what remains above the transition is series resistance
+(for R5C5 the whole circuit read \SI{59}{\ohm}). (b) A sweep beyond \SI{4}{\volt} with a larger series resistor, if the
+supervisor allows it, and a microscope image of the gaps.
+
+\begin{caution}
+Do not call this a ``yield of \SI{20}{\percent}'': five devices, one of them picked by eye, are no statistics, and a
+sixth device (2p2) works. Do not say ``the devices were not formed''.
+\end{caution}
+
+% ======================================================================================================
+\section{Open point 3: is the DC set thermal or field assisted?}\label{S1:sec:p3}
+
+\paragraph{What we observed.} $\Vset=\SI{2.79(9)}{\volt}$ at $I=\SI{0.09}{\milli\ampere}$,
+$P_\mathrm{set}=\SI{0.26(2)}{\milli\watt}$ (the report's \SI{0.27}{\milli\watt} is the first loop). The HRS falls from
+\SI{52.3}{\kilo\ohm} to \SI{30.1}{\kilo\ohm} (\SIrange{29.2}{30.8}{\kilo\ohm}) before the set, a value that the
+insulating branch of $R(T)$ reaches far below $\TIMT=\SI{60.7}{\celsius}$.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{P\'osa et al.\ 2023} \cite{posa2023interplay} (the examiners' device paper): neither a purely thermal nor
+  a purely electronic model fits $R(V)$; the combination does. Two fingerprints of the field: a low-bias law
+  $R=R_0\exp[-(V/V_c)^\alpha]$ with $\alpha=0.9$ to 1.07 between \SI{0.05}{} and \SI{0.4}{\volt}
+  ($V_c\approx7.9$ to \SI{9.6}{\volt} at \SIrange{30}{50}{\celsius}, figure reading), and a set power that falls
+  linearly with stage temperature but reaches zero near \SI{80}{\celsius}, not at $T_c=\SI{66.2}{\celsius}$. Their
+  finite-element model tunes a boundary resistance so that the hottest point reaches $T_c$ at \Vset: a hot spot is
+  built in. Their device also sets at $R_\mathrm{set}/R_0\approx0.6$ (figure reading, Chapter~\ref{ch:G2a}).
+\item \emph{Kumar et al.\ 2013} \cite{kumar2013local}: thermal maps of \SI{16}{\micro\metre} devices show the maximum
+  temperature just below \TIMT{} before switching on; averaged temperatures ``could grossly underestimate the
+  switching temperature''. Fluorescent thermometry reaches the same conclusion (abstract only) \cite{zimmers2013role}.
+\item \emph{Kalcheim et al.\ 2020} \cite{kalcheim2020non}: with a calibrated uniform temperature one \VO{} nanowire
+  switches purely by Joule heating, while a \ce{V2O3} wire switches after only about \SI{0.3}{\kelvin} of heating; with
+  more defects (ion irradiation) non-thermal switching appears in both materials, in \VO{} only at higher doses. Both
+  cases exist, and defects decide.
+\end{itemize}
+
+\paragraph{What our own data add} (Chapter~\ref{ch:G2a}; checker's corrections included).
+\begin{itemize}
+\item \emph{Heating, measured.} With $R(T)$ as thermometer the effective temperature of the HRS rises linearly with
+  power: $\Rth=\SI{60(6)}{\kelvin\per\milli\watt}$, intercept \SI{25.9(5)}{\celsius}. The non-linearity scales with $P$
+  (rms \SI{0.9}{\percent}), not with $V$ (\SI{5.2}{\percent}) or $\sqrt V$ (\SI{7.4}{\percent}).
+\item \emph{The set comes early for the mean.} At the last point before the set $T_\mathrm{eff}=\SI{44.3(8)}{\celsius}$:
+  a mean rise of \SI{18}{\kelvin} where \SI{35}{\kelvin} are needed. (Chapter~\ref{ch:G3a} assumes a
+  \SI{22}{\celsius} room and rescales the curve: \SI{38}{\celsius}. The gap to \TIMT{} is \SIrange{16}{23}{\kelvin}
+  either way; the ``\SIrange{45}{50}{\celsius}'' of some chapters is slightly high.) A uniform model sets at \SI{3.15}{\volt}
+  and \SI{0.44}{\milli\watt}, \SI{13}{\percent} too high in voltage; tuned to \Vset{} it needs twice the measured
+  current (Chapter~\ref{ch:G3a}).
+\item \emph{Hot spot.} A thermal trigger needs $(\TIMT-T_\mathrm{amb})/P_\mathrm{set}=\SI{135}{\kelvin\per\milli\watt}$
+  at the hottest point, i.e.\ a rise of \SI{34.8}{\kelvin} against the measured mean rise of \SI{18.4}{\kelvin}: 1.9
+  times (a ratio of temperature rises, not $135/60$, because the mean curve is not linear up to the set). This ratio is
+  a definition, not a fit. The two-temperature fit (2.6 times,
+  \SI{17}{\percent} of the path) is fixed only by the upturn of the last \SI{0.1}{\volt} and is no prediction.
+\item \emph{Field term.} At \SI{1}{\volt} the total drop of $R$ is \SI{3.2(6)}{\percent}; $V_c=\SI{9}{\volt}$ alone
+  would give \SI{10.5}{\percent}. Hence $V_c>\SI{15}{\volt}$ without a model, and $>\SI{29}{\volt}$ from an offset-free
+  fit up to \SI{0.7}{\volt} only if the heating term is held at its value fitted without a field term (with a free
+  heating term the field term is unconstrained, checker of Chapter~\ref{ch:G2a}); the model-free bound is the one to quote. A weak term ($V_c\approx\SI{19}{\volt}$, $2.4\sigma$, below \SI{0.5}{\volt}) is hinted at.
+\item \emph{Reset.} The filament collapses at \SI{0.201(1)}{\milli\watt}; the hot-spot value predicts
+  \SI{0.24}{\milli\watt}, the mean value \SI{0.54}{\milli\watt} (Chapter~\ref{ch:W2} treats the filament).
+\end{itemize}
+The thermal resistances quoted across the chapters are three different quantities: \SI{60(6)}{\kelvin\per\milli\watt}
+is the measured mean of the current path (Chapters~\ref{ch:B3} and \ref{ch:B5} find 53 and 56 with other fit ranges);
+\SIrange{129}{144}{\kelvin\per\milli\watt} is what the hottest point needs if the set is thermal (the spread is the
+assumed room temperature, \SI{27}{} to \SI{22}{\celsius}; an upper bound if the field helps); \SI{83}{} and
+\SI{184}{\kelvin\per\milli\watt} are fit parameters of the oscillator model. The factor of two between the first two is
+the evidence for a local trigger. Chapter~\ref{ch:B8} has the table.
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``Before the set the resistance follows the dissipated power, not the voltage: this part is Joule heating, with a
+thermal resistance of \SI{60(6)}{\kelvin\per\milli\watt}. At the set the mean temperature of the current path is
+\SI{44}{\celsius}, \SI{16}{\kelvin} below our transition, so the device is not heated uniformly to \TIMT. The data
+are compatible with a hot spot that has about twice the mean temperature rise, which we did not image, and they cannot
+exclude a field contribution close to threshold. A low-bias field term of the size reported in the 2023 paper would
+have lowered our resistance at \SI{1}{\volt} by about \SI{10}{\percent}; we see \SI{3}{\percent} in total, heating
+included, so in our device that term is weaker ($V_c$ above \SI{15}{\volt} against their 8 to \SI{10}{\volt}).''
+\end{quote}
+\textbf{Confidence: high} for the first two sentences, because they were re-derived independently from the raw
+data; \textbf{medium} for the hot spot, because it is an inference from one device at one stage temperature.
+
+\paragraph{What would decide it.} \Vset{} and $P_\mathrm{set}$ at three or four stage temperatures on the Peltier
+stage, the test of the 2023 paper. A thermal trigger gives $P_\mathrm{set}\to0$ at \TIMT; the published device
+extrapolates \SI{14}{\kelvin} higher \cite{posa2023interplay}. Our prediction is
+$\mathrm{d}\Vset/\mathrm{d}T_0\approx\SI{-60(10)}{\milli\volt\per\kelvin}$ (from models partly pinned to our single
+point). Second: \Vset{} with two series resistors (Chapter~\ref{ch:G3a}).
+
+\begin{caution}
+\textbf{Three sentences to avoid.} (1) The report's introduction says the transition is ``triggered mainly by this
+self-heating'' with the 2023 paper as reference, and the manual says ``primarily''. That paper concludes that the
+purely thermal model fails \cite{posa2023interplay} (Chapter~\ref{ch:R5}). (2) ``There is no field term,
+$V_c>\SI{79}{\volt}$'': this number of an earlier version of Chapter~\ref{ch:G2a} was withdrawn by its checker (the fit
+behind it was misspecified). The bound is $V_c>\SI{15}{\volt}$. It comes from a higher bias window than the paper's
+\SIrange{0.05}{0.4}{\volt}, where our $R$ is flat within noise, and it does not touch the paper's main argument, the
+\SI{80}{\celsius} extrapolation, which we did not measure. (3) ``The film reaches \SI{60}{\celsius}'': the mean is
+\SI{44}{\celsius}; the hot-spot temperature is not measured.
+\end{caution}
+
+% ======================================================================================================
+\section{Open point 4: the \SI{9}{\volt}, \SI{333}{\nano\second} pulse that did not switch}\label{S1:sec:p4}
+
+\paragraph{What we observed.} \SI{4.5}{\volt} entered for ten AWG samples. The file header records
+\file{awg_load_ohm=50}, so the entered value is the level into \SI{50}{\ohm} and a device of $R\gg\SI{100}{\ohm}$ sees
+twice that: \SI{9.0}{\volt}, about \SIrange{1.5}{1.6}{\milli\watt} (\SI{1.6}{\milli\watt} with the report's
+\SI{51}{\kilo\ohm}, \SI{1.5}{\milli\watt} with the \SI{54.5}{\kilo\ohm} during the pulse of Chapter~\ref{ch:G2b}) and
+\SI{0.5}{\nano\joule}. No set. The report gives
+\SI{51(2)}{\kilo\ohm} before, \SI{51.0(4)}{\kilo\ohm} during and \SI{67(1)}{\kilo\ohm} after the pulse. R2C5
+(\SI{4.0}{\volt} on the device, \SI{667}{\nano\second}) did not set either. Supervisor's device 2p2, \SI{133}{\nano\second}
+pulses: no set with \SI{6}{} and \SI{8}{\volt} on the device, set with \SI{10}{\volt} after about \SI{30}{\nano\second}
+on the plateau.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{Delay law.} A lumped heat balance gives $t_d=\tau_\mathrm{th}\ln[P/(P-P_\mathrm{th})]$, the form that
+  reproduces microsecond incubation in \SI{20}{\micro\metre} devices \cite{sood2021universal}; near threshold the delay
+  diverges and becomes stochastic \cite{rocco2022exponential} (Chapter~\ref{ch:B4}).
+\item \emph{Schmid et al.\ 2024} \cite{schmid2024picosecond}: the group's optimised nanogaps set with
+  \SI{20}{\pico\second} pulses of at most \SI{1.7}{\volt}, with incubation times down to \SI{15}{\pico\second} and about
+  \SI{5}{\femto\joule}. The set starts when the incoming pulse reaches about \SI{1}{\volt}, about \SI{2}{\volt} on the
+  device, while the DC set of these devices is near \SI{0.55}{\volt}: even there a short pulse needs more voltage
+  than DC (our comparison of the two numbers).
+\item \emph{Bohaichuk et al.\ 2019} \cite{bohaichuk2019fast}: one micrometre-scale \VO{} device shows a spike that
+  decays in \SI{17}{\nano\second} and a slow transient of \SI{0.24}{\milli\second}; the slow part disappears when the
+  heated volume is made a thousand times smaller. Two time scales in one device are normal.
+\item \emph{Samizadeh Nikoo et al.\ 2022} \cite{samizadehnikoo2022electrical}: the first incubation time after a long
+  rest is the longest (\SI{1.4}{\micro\second}, ten times shorter after a \SI{10}{\milli\second} rest). Our single shot
+  on a rested device is the slowest case.
+\item \emph{Resolution.} The transmission method resolves $R\lesssim\SI{20}{\kilo\ohm}$ in the group's own set-up
+  \cite{csontos2023picosecond}; at \SI{51}{\kilo\ohm} the transmitted signal is $2\times10^{-3}$ of the input
+  (Chapter~\ref{ch:G1}).
+\end{itemize}
+
+\paragraph{What our own data add.}
+\begin{itemize}
+\item \emph{The \SI{9}{\volt} are real in the factor of two.} On the R2C5 shot, whose reference channel did not clip,
+  \SI{2.0}{\volt} entered gave \SI{2.01}{\volt} on the \SI{50}{\ohm} reference (checker of Chapter~\ref{ch:G2a}). For
+  R5C5 the reference clipped at \SI{2.56}{\volt}; the plateau was not recorded. It is \SI{9.0(1)}{\volt} if the
+  generator is linear up to \SI{4.5}{\volt}, as the supervisor's unclipped \SI{5}{\volt} shots indicate; the
+  transmitted channel alone gives \SI{9.0(5)}{\volt}, and without any assumption the data bound it to
+  \SIrange{5.1}{10.1}{\volt} (Chapters~\ref{ch:G1}, \ref{ch:G2b}).
+\item \emph{Below the pulsed threshold of this chip.} Device 2p2 did not set at \SIrange{2.3}{2.9}{\milli\watt} and set
+  at \SIrange{3.8}{4.5}{\milli\watt} (the lower values with the edge artefact removed, Chapters~\ref{ch:G2b} and
+  \ref{ch:B4}; the upper from the report's raw resistances). R5C5 received \SIrange{1.5}{1.6}{\milli\watt}. Energy is not the
+  criterion: R5C5 received more energy without setting than 2p2 had received when it set.
+\item \emph{DC heating is slow.} With $\Rth=\SI{60}{\kelvin\per\milli\watt}$ a steady \SI{1.5}{\milli\watt} would warm
+  the path by about \SI{90}{\kelvin}. The observed change in \SI{333}{\nano\second} is at most a few kelvin. For a
+  single exponential the heat path that sets the device in DC then needs more than \SI{5}{\micro\second}
+  (Chapter~\ref{ch:G2b}, arithmetic confirmed by its checker; \SI{12}{\micro\second} with the report's ``no change'').
+  In DC each step lasted \SI{150}{\milli\second}. The bound uses DC data taken a week earlier on a device that has
+  changed since.
+\item \emph{Did $R$ change?} Yes. The 9-point pre-pulse gives \SI{51}{\kilo\ohm}, but the \SI{1}{\micro\second}
+  readouts of the same shot and of the check shot seven minutes earlier give \SIrange{60}{67}{\kilo\ohm} (own spot
+  check), and the signal is negative after each falling edge. Chapter~\ref{ch:G2b} models this edge current of the
+  chip and finds \SI{62.1(15)}{\kilo\ohm} at low voltage and \SI{54.5(8)}{\kilo\ohm} during the pulse: a fall of
+  \SI{12(3)}{\percent}, the same response per milliwatt as 2p2. Its checker finds \SIrange{12}{20}{\percent} in the
+  raw data without any model.
+\end{itemize}
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``The pulse put \SI{9}{\volt} and about 1.5 to \SI{1.6}{\milli\watt} on the device for \SI{333}{\nano\second}. On the same
+chip the supervisor's device did not switch at about \SI{2.5}{\milli\watt} and did at about \SI{4}{\milli\watt}, so
+our pulse was under the only pulsed threshold we know. The DC set power of \SI{0.26}{\milli\watt} is not the right
+comparison: in DC every step lasts \SI{150}{\milli\second} and the surroundings warm up too, and our data put that slow
+heat path above microseconds.''
+\end{quote}
+\textbf{Confidence: medium}, because the threshold comes from another device, our shot was a single one, and R5C5 had
+changed since its DC loop; whether it still set in DC on that day was not tested.
+
+\paragraph{What would decide it.} (a) A DC loop directly before the pulses, on the same needle landing. (b) A
+pulse-length series at \SI{4.5}{\volt} entered, from \SI{0.33}{\micro\second} to some tens of microseconds, and an
+amplitude series up to the generator limit (\SI{5}{\volt} into \SI{50}{\ohm}, \SI{10}{\volt} on the device
+\cite{siglent2017sdg1000x}): a thermal delay shortens steeply above threshold. Set the reference range so that it does not clip, make the pre-pulse at least \SI{0.5}{\micro\second}
+long, and take one shot with lifted needles for the edge current.
+
+\begin{caution}
+\textbf{The report's sentence does not hold.} ``The resistance stayed at \SI{51}{\kilo\ohm} \dots{} R5C5 did not
+change'' compares the pulse with a pre-pulse of nine points taken on the decaying edge signal. The report's own table
+has \SI{67(1)}{\kilo\ohm} after the pulse. Say instead: ``within our resolution the device did not set; a fall of the
+order of \SI{10}{\percent} during the pulse is likely.'' The inference of Chapters~\ref{ch:B8} and \ref{ch:G3a} (and of the first version of Chapter~\ref{ch:B4}) that the
+pulse ``probably did not reach the gap'' rests on that sentence; it is no longer needed, and it is not excluded.
+A thermal time ``of the order of \SI{0.1}{\micro\second}'' for R5C5 (lab context, Chapter~\ref{ch:B8}) cannot stand
+beside this pulse: with \SI{140}{\kelvin\per\milli\watt} it would have heated the device by about \SI{200}{\kelvin}
+and set it.
+\end{caution}
+
+% ======================================================================================================
+\section{Open point 5: the relaxation is not exponential and depends on the readout}\label{S1:sec:p5}
+
+\paragraph{What we observed.} Supervisor's data, device 2p2, 22 October, 13 single shots. After a \SI{5}{\volt}
+(entered), \SI{133}{\nano\second} pulse the resistance returns to \SI{33}{\kilo\ohm} with
+$t_{50}=\SI{0.12(3)}{\micro\second}$ for readout levels up to \SI{0.95}{\volt} (eight shots) and
+\SI{1.05}{\micro\second} at \SI{2.0}{\volt}. At high readout $R$ first creeps up, then returns quickly. The readout
+levels are entered values; the device sees about twice as much while $R\gg\SI{100}{\ohm}$.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{Schmid et al.\ 2024} \cite{schmid2024picosecond}: the HRS is restored within \SI{600}{\pico\second} when it
+  is probed by a \SI{20}{\pico\second}, \SI{0.2}{\volt} pulse, chosen ``to minimize the impact of the readout pulse in
+  maintaining the LRS''.
+\item \emph{Pollner et al.\ 2026} \cite{pollner2026vo} (the group; arXiv version; digest in Chapter~\ref{ch:X1b}): the
+  reset time grows from
+  \SI{4.4}{\nano\second} to \SI{9.6}{}, \SI{28.8}{\nano\second} and ``$\gg$\SI{100}{\nano\second}'' as the
+  level after the pulse rises from \SI{0.31}{} to \SI{0.53}{}, \SI{0.59}{} and \SI{0.64}{\volt}, and from \SI{9.6}{} to
+  \SI{54.4}{\nano\second} with the pulse amplitude. The same effect as ours, on their time scale.
+\item \emph{Schmid et al.\ 2026} \cite{schmid2026voltage}: the LRS is read \SI{3}{\nano\second} after the edge, ``short
+  in relation to the thermal time constant'', and \SI{100}{\micro\second} at \SI{50}{\milli\volt} are left between
+  shots for complete relaxation. A readout level is not a passive probe.
+\item \emph{Memory after recovery.} Subthreshold voltages re-trigger for milliseconds after the resistance has
+  recovered (abstract only) \cite{delvalle2019subthreshold}; a preprint finds no such memory after
+  \SI{500}{\nano\second} \cite{gildor2026harnessing}. Our $t_{50}$ data test neither (Chapter~\ref{ch:B4}).
+\end{itemize}
+
+\paragraph{What our own data add} (Chapter~\ref{ch:G2b} with its checker's corrections).
+\begin{itemize}
+\item A single exponential in $\ln R$ is acceptable only at low readout ($\tau\approx\SI{90}{\nano\second}$) and fails
+  from \SI{1.2}{\volt} on. A stretched exponential gives $\beta\approx1.8$: a \emph{compressed} form, the opposite of
+  what a broad distribution of relaxation times gives.
+\item The $t_{50}$ values of the report are reproduced (\SI{0.11}{} to \SI{0.12}{\micro\second} up to
+  \SI{0.95}{\volt}, \SI{1.0}{} to \SI{1.1}{\micro\second} at \SI{2.0}{\volt}). A rate that falls linearly with the
+  readout power, $1/t_{50}=(1-V_\mathrm{r}^2/V_h^2)/t_0$ with $t_0=\SI{100(10)}{\nano\second}$ and
+  $V_h=\SI{2.12(2)}{\volt}$ entered, describes the 13 values. A law without any holding level,
+  $t_{50}=t_0\exp(bV_\mathrm{r}^4)$, fits almost as well ($\chi^2=12.2$ against 10.6 for 11 degrees of freedom in the
+  checker's own evaluation). The data show the lengthening; they do not show a holding level. The highest readout was
+  \SI{2.0}{\volt}.
+\item A one-temperature heat balance with the readout power gives the right trend and fails in the numbers. At
+  \SI{2}{\volt} the trace creeps from \SI{7}{} to \SI{16}{\kilo\ohm} in \SI{1.1}{\micro\second} and then jumps to
+  \SI{30}{\kilo\ohm} within about \SI{100}{\nano\second}: a metallic region that shrinks and then collapses.
+\end{itemize}
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``These are the supervisor's data on another device of the chip; our own devices did not switch under pulses. The
+return to the HRS takes \SI{0.12(3)}{\micro\second} at low readout and about \SI{1}{\micro\second} at a readout level
+of \SI{2}{\volt} entered, about \SI{4}{\volt} on the device. The readout is not a passive probe: it keeps dissipating power in the region that still conducts, which slows
+the recovery, and as the resistance rises that power falls and the recovery accelerates. This gives slow, then fast,
+and no single time constant. The group's own papers show the same lengthening on nanosecond scales.''
+\end{quote}
+\textbf{Confidence: medium}, because the effect is documented by the group itself, but our evidence is 13 unrepeated
+shots on one device, and the simple thermal model does not fit quantitatively. Heat against metastable metallic
+domains cannot be separated with these data.
+
+\paragraph{What would decide it.} (a) Each readout level five times, and one level at \SI{2.2}{\volt} entered with a
+readout of \SI{10}{\micro\second}: with a holding level near \SI{2.1}{\volt} the device stays on, without one the
+second law gives a recovery after about \SI{3}{\micro\second}. (b) The manual's own suggestion: $t_{50}$ against the amplitude and length of the programming pulse
+at fixed readout. If stored heat matters, a longer pulse lengthens the recovery.
+
+\begin{caution}
+\textbf{Whose device.} Several chapters call $t_{50}=\SI{0.12}{\micro\second}$ ``our'' relaxation time. It belongs to
+device 2p2. The relaxation of R5C5 was never measured, and its DC data suggest a much slower heat path (open point 4).
+Do not carry \SI{0.12}{\micro\second} over to R5C5, for instance into a maximum oscillator frequency, without saying
+so. And ``set within \SI{10}{\nano\second}'' is our sampling interval, not a switching time (Chapter~\ref{ch:G1}).
+\end{caution}
+
+% ======================================================================================================
+\section{Open point 6: what the oscillator would have done}\label{S1:sec:p6}
+
+\paragraph{What we observed.} Nothing: Task~5 was not measured. The report's design from the DC points of R5C5:
+$\RS>(\Vset-\Vreset)/(I_\mathrm{reset}-I_\mathrm{set})=\SI{4.3}{\kilo\ohm}$; for \SI{10}{\kilo\ohm} the window is
+$V_0=3.7$ to \SI{7.0}{\volt}; with \SI{1}{\nano\farad} and \SI{4}{\volt} the charging time
+$\RS C\ln[(V_0-\Vreset)/(V_0-\Vset)]=\SI{11}{\micro\second}$, ``of the order of \SI{100}{\kilo\hertz}''. The report
+notes that this neglects the HRS current.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{Pollner et al.\ 2026} \cite{pollner2026vo}: the group's nanogap oscillators need
+  $\RS>\SI{4.5}{\kilo\ohm}$; a conventional circuit ran at \SI{406}{\kilo\hertz}, a transmission-line layout at
+  \SI{167}{\mega\hertz}; the reset time is the limit; a run is kept to about 50 periods. An AWG step into a large
+  series resistor gives nearly twice the entered voltage.
+\item \emph{Carapezzi et al.\ 2023} \cite{carapezzi2023how}: electro-thermal simulation of a \SI{1}{\micro\metre}
+  device: \SI{41.7}{\kilo\hertz} at \SI{5}{\nano\farad} to \SI{221}{\kilo\hertz} at \SI{500}{\pico\farad}; the
+  oscillation dies when the period approaches the thermal time (\SI{0.22}{\micro\second}).
+\item \emph{Uses.} Two \VO{} devices with a few passive parts reproduce 23 neuron behaviours
+  \cite{yi2018biological}; nine capacitively coupled oscillators solve small Max-cut problems at about
+  \SI{2}{\kilo\hertz} and \SI{180}{\micro\watt} per oscillator \cite{maher2024cmos}. That work ran cold on purpose:
+  according to its supplement the threshold window of a device shrinks from \SI{2.60}{}/\SI{0.46}{\volt} at
+  \SI{220}{\kelvin} to \SI{1.12}{}/\SI{0.29}{\volt} at \SI{300}{\kelvin}, too little for a common supply with device
+  spread. Do not present it as a room-temperature result (Chapters~\ref{ch:C2}, \ref{ch:C5}).
+\end{itemize}
+
+\paragraph{What our own data add} (Chapter~\ref{ch:G3a}, confirmed by its checker).
+\begin{itemize}
+\item \emph{Frequency.} During charging the HRS (about \SI{34}{\kilo\ohm} near \Vset) is in parallel with $C$. The
+  capacitor sees \SI{3.08}{\volt} behind \SI{7.7}{\kilo\ohm}, and the period is \SI{19}{\micro\second}:
+  \SI{53}{\kilo\hertz} (the checker's own integration: \SI{52.4}{\kilo\hertz}). Chapters~\ref{ch:C1}, \ref{ch:C2},
+  \ref{ch:G3b} and \ref{ch:G3c} obtain \SIrange{51}{61}{\kilo\hertz} with slightly different HRS values and cable
+  capacitance; the consolidated value of Chapter~\ref{ch:C1} is \SI{58}{\kilo\hertz}.
+\item \emph{Uncertainty.} \SI{4}{\volt} lies only \SIrange{0.1}{0.4}{\volt} above the lower edge of the window, so the
+  period is sensitive to \Vset: the drift from \SI{2.90}{} to \SI{2.67}{\volt} spans \SIrange{43}{63}{\kilo\hertz}
+  (\SIrange{45}{70}{\kilo\hertz} in Chapter~\ref{ch:G3c}, where the lower end may be ``no oscillation''). Two scenarios
+  lie outside: a slow thermal time of \SI{10}{\micro\second} gives \SI{27}{\kilo\hertz}, and a purely thermal set rule
+  starts only near \SI{4.5}{\volt} (a number that inherits a tuned parameter).
+\item \emph{Scaling and energy.} $f\propto1/C$ from \SI{1}{\nano\farad} to \SI{1}{\micro\farad} (\SI{53}{\kilo\hertz}
+  to \SI{61}{\hertz}). The device dissipates \SI{6.4}{\nano\joule} per period at \SI{1}{\nano\farad}, two thirds of it
+  the capacitor energy (a nanogap sets with about \SI{5}{\femto\joule} \cite{schmid2024picosecond}). The peak current
+  of the model depends on an assumed LRS resistance and is not a prediction.
+\item \emph{The \SI{4}{\volt} are an EMF.} The program's amplitudes refer to a \SI{50}{\ohm} load (open point 4).
+  Behind \SI{10}{\kilo\ohm} the circuit sees twice the entered value: \SI{4}{\volt} means entering \SI{2}{\volt};
+  entering \SI{4}{\volt} gives \SI{8}{\volt}, above the \SI{7.0}{\volt} edge, where the device most likely stays in
+  the LRS (for the reset current of \SI{0.67}{\milli\ampere} of three loops; with the \SI{0.96}{\milli\ampere} of one
+  loop it would still oscillate; Chapters~\ref{ch:C1}, \ref{ch:W1}).
+\end{itemize}
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``We did not measure the oscillator. From the DC set and reset points it needs a series resistor above
+\SI{4.3}{\kilo\ohm}. For \SI{10}{\kilo\ohm}, \SI{1}{\nano\farad} and \SI{4}{\volt} across the circuit we expect a
+sawtooth at about \SIrange{55}{60}{\kilo\hertz}, not \SI{100}{\kilo\hertz}, because the HRS leaks current while the
+capacitor charges; over the \Vset{} drift we saw, the estimate runs from about 45 to \SI{70}{\kilo\hertz} (at the
+highest \Vset{} it may not oscillate at all), and \SI{4}{\volt} is close to the lower edge of the window. Each cycle
+would dissipate about \SI{6}{\nano\joule} in the device and draw about \SI{15}{\nano\joule} from the supply, set by
+the external capacitor, not by the device.''
+\end{quote}
+\textbf{Confidence: medium}, because seven estimates of this file agree for the same assumptions, but they share the
+DC data of one day, and the set rule and the thermal time of R5C5 are not known. After the thermal cycle the HRS was
+different, which alone moves the estimate to about \SI{70}{\kilo\hertz} (Chapter~\ref{ch:G3b}).
+
+\paragraph{What would decide it.} The measurement itself, with a DC loop just before it: (a) $f$ against $V_0$ from
+the onset upwards; an onset near \SI{3.7}{\volt} speaks for a voltage-like threshold, near \SI{4.5}{\volt} for a
+thermal runaway that depends on the load. (b) $f$ against $C$ (\SI{1}{} and \SI{10}{\nano\farad}): a constant $f\,C$
+shows that the circuit, not the device, sets the period. Chapter~\ref{ch:W1} gives the bench circuit of the manual and
+the expected trace on the \SI{50}{\ohm} shunt.
+
+\begin{caution}
+\textbf{Report against re-analysis.} ``Of the order of \SI{100}{\kilo\hertz}'' (\SI{89}{\kilo\hertz} from the formula)
+is too high by a factor of about 1.5 to 1.7; the report names the reason itself. Give one significant figure and say
+``model, not measured''. Do not quote a peak current or a peak temperature.
+\end{caution}
+
+% ======================================================================================================
+\section{Open point 7: the drifts of \texorpdfstring{\Vset}{Vset} and of the resistance}\label{S1:sec:p7}
+
+\paragraph{What we observed.} \Vset{} in the four loops: \SI{2.896}{}, \SI{2.797}{}, \SI{2.775}{},
+\SI{2.673}{\volt}, with the current before the set at \SI{0.094}{}, \SI{0.094}{}, \SI{0.095}{},
+\SI{0.086}{\milli\ampere}; the set power fell from \SI{0.272}{} to \SI{0.230}{\milli\watt}. Low-bias resistance:
+\SI{52.3(4)}{\kilo\ohm} on 5 November; \SI{54.3(3)}{\kilo\ohm} before and \SI{71.5(5)}{\kilo\ohm} after the $R(T)$ run
+to \SI{63.6}{\celsius} on 12 November, a rise of \SI{32}{\percent}.
+
+\paragraph{What the literature says.}
+\begin{itemize}
+\item \emph{Cycle-to-cycle scatter.} \SI{1}{\percent} for \Vset{} in the group's Ti/Pt nanogaps, with noise that rises
+  tenfold before the threshold and bounds the spread from below \cite{schmid2026voltage}; \SIrange{0.2}{2}{\percent}
+  depending on grain size, with a slow drift of about \SI{0.001}{\percent} per cycle \cite{bidoul2024tuning}. Our
+  \SI{3.3}{\percent} over four loops is larger than both. The domains re-form in other orientations after every
+  switch \cite{cheng2021inherent}.
+\item \emph{P\'osa et al.\ 2023} \cite{posa2023interplay}: on a warmer stage \Vset{} falls linearly while the set
+  current stays constant: the pattern of our four loops. After cycling their $T_c$ shifted lower.
+\item \emph{Mani and Ramanathan 2007} \cite{mani2007observation}: in \VO{} films on sapphire the room-temperature
+  resistance was higher after each thermal cycle; grain break-up is proposed, not shown. The chain axis changes by
+  about \SI{1}{\percent} at the transition \cite{park2013measurement}. Other films are reported stable over about a
+  hundred cycles (Chapter~\ref{ch:W3}): the sources disagree.
+\item \emph{Oxidation} in humid air takes days at \SI{60}{\celsius} \cite{chang2019mitigating}; our six minutes above
+  \SI{50}{\celsius} are too short.
+\end{itemize}
+
+\paragraph{What our own data add.}
+\begin{itemize}
+\item \emph{How much is temperature?} The device as its own thermometer gives an ambient of \SI{26.1}{}, \SI{25.4}{},
+  \SI{25.7}{} and \SI{26.5}{\celsius} for the four loops (Chapter~\ref{ch:G2a}). With
+  \SI{-60(10)}{\milli\volt\per\kelvin} the \SI{0.8}{\kelvin} between the last two loops explains \SI{-50}{} of
+  \SI{-102}{\milli\volt}; the \SI{-99}{\milli\volt} after the first loop has no thermal counterpart (the device was
+  then \SI{0.7}{\kelvin} cooler). Of \SI{-223}{\milli\volt} in total, warming explains about a tenth if the net
+  change from the first to the last loop (\SI{+0.4}{\kelvin}, \SI{-24}{\milli\volt}) is counted, and at most about a
+  third if only the two warming steps are (\SI{+1.1}{\kelvin}, \SIrange{-66}{-77}{\milli\volt}). A rank test
+  on the four values gives $p=0.08$: suggestive, not proven (Chapter~\ref{ch:X2}).
+\item \emph{The first loop was special.} Its HRS showed two steps (\SI{45}{} to \SI{33}{\kilo\ohm}, later \SI{23}{}
+  back to \SI{40}{\kilo\ohm}) that never returned (Chapters~\ref{ch:G2a}, \ref{ch:G3a}).
+\item \emph{Film or contact?} Between \SI{32}{} and \SI{50}{\celsius} the cooling branch lies a nearly constant factor
+  of about 1.4 to 1.55 above the heating branch (own spot check of the raw file, confirmed by the checker within
+  interpolation; Chapter~\ref{ch:W3}). An added series resistance of \SI{17}{\kilo\ohm} would give a factor that grows
+  from about 1.4 to 1.65. The change scales with the \VO{}
+  resistance: it sits in the current path through the film, not in a fixed contact resistance. In the metallic state
+  the whole circuit read \SIrange{59}{61}{\ohm}, so the contacts were good at the top of the cycle. The check
+  at rest gave only 1.32: either the change was already relaxing, or a part of the factor is thermometer lag.
+\item \emph{Was the rise gone an hour later?} Chapters~\ref{ch:B5} and \ref{ch:W3} say so, from the
+  \SI{51}{\kilo\ohm} of the pulsed test. That value is the short pre-pulse (open point 4). The long low-voltage
+  readouts of the same hour give \SIrange{60}{67}{\kilo\ohm} (own spot check; \SI{62.1(15)}{\kilo\ohm} in
+  Chapter~\ref{ch:G2b}, statistical error only). Taken at face value, about half of the rise was still there
+  \SIrange{70}{80}{\minute} later, with the needles landed anew in between. The pulsed method is less certain at this
+  resistance than in DC (about \SI{12}{\percent} by the noise scaling of Chapter~\ref{ch:G1}; \SI{2.5}{\percent} below
+  DC on the \SI{5}{\kilo\ohm} test resistor), so the residue is likely, not proven.
+\end{itemize}
+
+\paragraph{Most defensible statement.}
+\begin{quote}\itshape
+``\Vset{} fell from \SI{2.90}{} to \SI{2.67}{\volt} over four loops while the set current stayed near
+\SI{0.09}{\milli\ampere}. Four points do not separate a trend from the \SI{3}{\percent} scatter, and our own
+thermometry attributes at most about a third of the fall to warming. After one thermal cycle the room-temperature
+resistance was \SI{32}{\percent} higher; the pulsed readouts more than an hour later still read roughly
+\SI{15}{\percent} higher, though the pulsed method is less precise at this resistance. The
+change had the same factor at every temperature of the insulating branch, so it belongs to the \VO{} path and not to
+an added contact resistance; what changed in the film we cannot say.''
+\end{quote}
+\textbf{Confidence: low} for any cause, because there are four loops and one thermal cycle; \textbf{medium} for
+``film path, not series contact'', because thermometer lag is mixed into the branch ratio.
+
+\paragraph{What would decide it.} (a) Fifty or more loops on one needle landing with the stage temperature logged
+(the group averages 50 cycles per point \cite{posa2023interplay}): trend against scatter. (b) $R$ at \SI{0.3}{\volt}
+once a minute for an hour after a thermal cycle without lifting the needles, then a new landing: film relaxation
+against contact. Details: Chapters~\ref{ch:W3} (cycling) and \ref{ch:W4} (noise).
+
+\begin{caution}
+Do not use the sentence of Chapter~\ref{ch:B5} that the rise ``had disappeared an hour later''; Chapter~\ref{ch:W3}
+repeats it. Do not call the fall of \Vset{} ``degradation'' or ``conditioning'' as a finding: with four loops both are
+guesses.
+\end{caution}

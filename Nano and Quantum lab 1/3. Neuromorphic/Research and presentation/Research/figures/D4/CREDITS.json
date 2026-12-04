@@ -1,0 +1,42 @@
+[
+ {
+  "file": "davies_fig2_training.png",
+  "source_key": "davies2021advancing",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1109/JPROC.2021.3067593",
+  "caption": "Three routes to train deep SNNs: conversion, direct (BPTT/surrogate), online"
+ },
+ {
+  "file": "davies_fig3_edp.png",
+  "source_key": "davies2021advancing",
+  "figure": "Fig. 3",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1109/JPROC.2021.3067593",
+  "caption": "Energy and time ratios of Loihi vs CPU/GPU for deep SNN workloads"
+ },
+ {
+  "file": "du_fig1_reservoir.png",
+  "source_key": "du2017reservoir",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-017-02337-y",
+  "caption": "Memristor reservoir: short-term memory of a WOx device and the digit task"
+ },
+ {
+  "file": "yuan_fig2_vo2_lif.png",
+  "source_key": "yuan2023neuromorphic",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-023-39430-4",
+  "caption": "VO2 threshold-switch LIF neuron: I-V, circuit, spike trains, frequency vs RL and Vin"
+ },
+ {
+  "file": "timescales_and_toy_reservoir.png",
+  "source_key": "own",
+  "figure": "own",
+  "licence": "own work",
+  "url": "none",
+  "caption": "Time scales of device memories vs our VO2 relaxation; toy leaky-node response"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "appeltant_fig1.png",
+  "source_key": "appeltant2011information",
+  "figure": "Fig. 1",
+  "licence": "CC BY-NC-SA 3.0",
+  "url": "https://www.nature.com/articles/ncomms1476",
+  "caption": "Classical reservoir vs single nonlinear node with delayed feedback and virtual nodes"
+ },
+ {
+  "file": "wright_fig1.png",
+  "source_key": "wright2022deep",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/s41586-021-04223-6",
+  "caption": "Physical neural networks: mechanics, optics, electronics as trainable layers"
+ },
+ {
+  "file": "toy_delay_reservoir.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Toy single-VO2 delay reservoir, NARMA-10 NRMSE vs theta/T (simulations/E4_vo2_delay_reservoir.py)"
+ }
+]

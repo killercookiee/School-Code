@@ -1,0 +1,211 @@
+% Cheat_sheet.tex : one A4 sheet (front and back) for the talk
+% "Neuromorphic electronics: VO2 nanogap memristors", 26 November 2026.
+% Numbers follow Research/notes/_settled.md, the deck (deck_spec.js, NUMBERS.md) and chapters S1, S3, S6, X2.
+% Build: pdflatex Cheat_sheet.tex (in Presentation/build/render/_cheat/), then copy the PDF to Presentation/.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=8mm,top=7mm,bottom=7mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{multicol}
+
+\sisetup{detect-all=false,separate-uncertainty=true,range-phrase={--},range-units=single,per-mode=symbol}
+\definecolor{nmblue}{HTML}{1F4E79}
+\definecolor{nmred}{HTML}{B03A2E}
+\definecolor{nmgreen}{HTML}{1E7B4B}
+\definecolor{nmorange}{HTML}{C8741A}
+\definecolor{nmgrey}{HTML}{5F6B76}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\columnsep}{4.5mm}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{nmgrey!50}}
+\setlist{nosep,leftmargin=1.1em,labelsep=0.3em}
+\emergencystretch=3em
+\tolerance=2000
+\renewcommand{\arraystretch}{1.0}
+
+% one size for everything: 8.5 pt body (nothing below 8 pt except math sub/superscripts)
+\newcommand{\body}{\fontsize{8.5}{9.9}\selectfont}
+
+% headings: sans-serif white on a coloured bar
+\newcommand{\sect}[2][nmblue]{\par\vspace{3pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \color{white}\sffamily\bfseries\fontsize{9.5}{11}\selectfont #2}}\par\vspace{1.5pt}}
+\newcommand{\sub}[1]{\par\vspace{1.5pt}{\sffamily\bfseries\color{nmblue}#1}\par}
+% a result: bold name, value, then how to say it and what the error means
+\newcommand{\res}[3]{\par\vspace{1.2pt}\noindent{\bfseries #1:} #2\par\noindent\hangindent=0.8em\hangafter=0{\itshape\color{nmblue!85!black}#3}\par}
+\newcommand{\say}[1]{``#1''}
+\newcommand{\ch}[1]{{\sffamily\color{nmgrey}[#1]}}
+\newcommand{\Om}{\ensuremath{\Omega}}
+\newcommand{\VO}{\ensuremath{\mathrm{VO}_2}}
+\newcommand{\Vset}{\ensuremath{V_{\mathrm{set}}}}
+\newcommand{\Vreset}{\ensuremath{V_{\mathrm{reset}}}}
+\newcommand{\Vbias}{\ensuremath{V_{\mathrm{bias}}}}
+\newcommand{\RS}{\ensuremath{R_{\mathrm{S}}}}
+\newcommand{\TIMT}{\ensuremath{T_{\mathrm{IMT}}}}
+\newcommand{\Rth}{\ensuremath{R_{\mathrm{th}}}}
+
+\begin{document}
+\body\raggedright
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+% ======================================================================= FRONT
+\noindent{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{nmblue}VO$_2$ nanogap memristors: cheat sheet}\hfill
+{\sffamily\color{nmgrey}Front: numbers, definitions, formulas, literature \quad 26 Nov 2026, 20 min + 10 min}\par
+\vspace{1pt}{\color{nmblue}\rule{\linewidth}{0.8pt}}\par\vspace{1pt}
+
+\begin{multicols}{3}
+\sect{Our numbers, as they should be said}
+{\color{nmgrey}R5C5 = our device (DC 5 Nov, $R(T)$ 12 Nov, pulse 12 Nov). 2p2 = supervisor's data (Zs.~Pollner, 22 Oct 2026), our evaluation. ``$\pm$'' is the scatter unless said otherwise.}
+
+\res{Reference resistor, DC}{\SI{5.17 +- 0.01}{\kilo\ohm} (fit); full budget $\pm0.03$ (gain mismatch of AI0/AI1); multimeter through needles \SI{5.20 +- 0.05}{\kilo\ohm}}
+{\say{five point one seven kilo-ohms, good to a few hundredths}. Nominal 4.7: DC +10\,\%, cause open.}
+\res{Reference resistor, pulsed}{\SI{5.04 +- 0.09}{\kilo\ohm} (80\,mV range)}
+{\say{2.5\,\% below DC: 1.4 sigma, within the uncertainty}. The $\pm0.09$ includes the scope's gain on two ranges (1.5\,\% each); report said $\pm0.06$. +7\,\% above nominal; a common 3\,\% meter error would explain the rest (hypothesis).}
+\res{\Vset, \Vreset{} (R5C5)}{\SI{2.79 +- 0.09}{\volt}, \SI{0.29 +- 0.03}{\volt}}
+{\say{on at about 2.8, off at about 0.3 volts, mean of four loops}. $\pm$ = s.d.\ of 4 loops (itself $\pm$40\,\%); \Vset{} fell 2.90, 2.80, 2.78, 2.67\,V ($p=0.08$: suggestive). \Vreset{} 0.30\,V in three loops, 0.25 once.}
+\res{Set power}{\SI{0.26 +- 0.02}{\milli\watt} at \SI{0.092}{\milli\ampere}}
+{\say{a quarter of a milliwatt}. Four loops; 0.27\,mW is loop 1 only. The four silent devices got $\le$\,0.20\,mW at 4\,V.}
+\res{HRS, LRS}{HRS \SI{52.3 +- 0.4}{\kilo\ohm} at low bias, falls to about 30\,k\Om{} just before the set; LRS bias 0.23--0.30\,V for 0.67--1.7\,mA ($R_\mathrm{LRS}$ 0.13--0.45\,k\Om); plateau \SI{0.231}{\volt} above 1.2\,mA; reset at 0.67\,mA, 0.20\,mW}
+{\say{in the LRS the voltage stays near a quarter volt while the current changes 2.5-fold}. Up to 0.1\,V of it may be leads (two-wire).}
+\res{\TIMT{} (1\,k\Om{} crossing)}{\SI{61 +- 1}{\celsius} heating, \SI{58 +- 1}{\celsius} cooling; hysteresis \SI{2.7 +- 0.4}{\kelvin} (3.4\,K between steepest slopes)}
+{\say{61 plus or minus one on heating, 58 on cooling; the absolute scale has about two kelvin more}. $\pm1$ = reproducibility (transition definitions); absolute $\approx\pm2$\,K from the myDAQ DMM (bound $\pm3.3$\,K). Budget value 60.4\,$\pm$\,2.1\,\textdegree C; 6.5\,$\pm$\,2\,K below 340\,K. Hysteresis $\pm$0.4 plus an unknown lag term. One run, sensor beside the chip.}
+\res{Resistance ratio}{$\approx10^3$: \SI{54.3 +- 0.3}{\kilo\ohm} (24\,\textdegree C) $\to$ \SI{60 +- 5}{\ohm} metallic, with leads}
+{\say{about a thousandfold}; $\approx$\,900, a lower bound (two-wire). After the cycle: 71.5\,k\Om{} (+32\,\%).}
+\res{Device as thermometer}{$\Rth=\SI{60 +- 6}{\kelvin\per\milli\watt}$; $T_\mathrm{eff}=\SI{44 +- 1}{\celsius}$ at the set}
+{\say{only 44 degrees on average, 16 kelvin below the transition}. $\pm1$ = scatter of 4 loops; other calibrations give 38--44\,\textdegree C; gap 16--23\,K in any reading. $E_a\approx$ 0.24--0.26\,eV.}
+\res{Probe throughput}{$\eta=0.98\pm0.01$ (both needles on one pad; 0.96 used for the 2p2 files)}
+{\say{the needles pass 98 percent of the pulse}.}
+\res{R5C5 pulse}{4.5\,V entered = \SI{9.0}{\volt} on the device, 333\,ns, \SI{1.58 +- 0.04}{\milli\watt}: no set; $R$ 12--20\,\% lower during the pulse}
+{\say{one point six milliwatts: below the pulsed threshold of the neighbouring device}. Single shot.}
+\res{Device 2p2 (supervisor's data)}{delay \SI{37 +- 5}{\nano\second} on the plateau (15 shots; 78\,$\pm$\,3\,ns from 10\,\% of the edge); $R$ halves within 1--3 samples: set $\le$\,30\,ns (one shot: $\le$\,10\,ns); set at $\approx$\,4\,mW (3.8--4.7), none at 2.3--2.9\,mW; $t_{50}=\SI{0.12 +- 0.03}{\micro\second}$ (readout $\le$\,0.95\,V entered, 8 shots), $\approx$\,1.0\,$\pm$\,0.2\,\textmu s at 2.0\,V (one shot 1.05)}
+{\say{the set we can only bound, the recovery we just resolve: a tenth of a microsecond to one}. $\pm$ = spread over shots/levels; 10\,ns per point, $R(t)$ averaged over 50\,ns.}
+\res{Oscillator (model, not measured)}{$\RS>\SI{4.3 +- 0.2}{\kilo\ohm}$; for 10\,k\Om{} the EMF window is 3.7--7.0\,V; 10\,k\Om, 1\,nF, 4\,V: $\approx$\,\SI{55}{\kilo\hertz}, range 40--70\,kHz}
+{\say{about 55 kilohertz, somewhere between 40 and 70}. Bench circuit: 54\,kHz with 0.1\,nF cable, 59 without; 40--64 over the \Vset{} drift; slower or none if the slow heat path matters. Report's 11\,\textmu s / 90\,kHz left out the HRS leak.}
+\res{What to enter for $V_0=4$\,V}{enter \SI{2.0}{\volt} (generator set to 50\,\Om{} load, circuit sees $2\times$); with margin 2.25--2.5\,V (model 72--95\,kHz)}
+{\say{I would type two volts, better 2.25 to 2.5}. Typing 4\,V gives 8\,V EMF: probably latches the LRS (0.76\,mA $>$ 0.67\,mA reset).}
+\res{Energy per cycle (1\,nF)}{3.85\,nJ in the capacitor; $\approx$\,6\,nJ in the device; $\approx$\,14--15\,nJ from the supply}
+{Say which one; all set by the 1\,nF, not by \VO.}
+
+\sect{Definitions in one line}
+\begin{itemize}[leftmargin=0pt,itemsep=0.6pt]
+\item[] \textbf{HRS:} high resistance state, insulating \VO{} in the gap at low bias (R5C5: 52\,k\Om).
+\item[] \textbf{LRS:} low resistance state, a metallic channel across the gap that exists only while the current heats it.
+\item[] \textbf{Set:} the jump HRS$\to$LRS when the bias reaches \Vset; the operating point jumps along the load line.
+\item[] \textbf{Reset:} the return LRS$\to$HRS when the current falls below $I_\mathrm{reset}$ (at \Vreset), same polarity.
+\item[] \textbf{Volatile:} only the HRS is stable at zero bias; the LRS needs power (no long-term memory).
+\item[] \textbf{\TIMT{} (ours):} stage temperature at which $R$ crosses 1\,k\Om{} on heating (cooling: 58\,\textdegree C).
+\item[] \textbf{$t_{50}$ (ours):} time after the end of the programming pulse for $\log R$ to get half-way back from LRS to HRS.
+\item[] \textbf{Load line:} $I=(V_\mathrm{drive}-\Vbias)/\RS$, slope $-1/\RS$; the state is where it crosses $I(\Vbias)$.
+\item[] \textbf{$\eta$:} probe throughput, transmitted/reference with both needles on one pad (0.98).
+\item[] \textbf{$Z_0$:} wave impedance of the coaxial lines and terminations, 50\,\Om.
+\item[] \textbf{EMF $E$:} open-circuit voltage of the generator, twice the entered amplitude.
+\end{itemize}
+
+\sect{Formulas}
+\sub{DC: bias, current, power}
+$\Vbias=V_\mathrm{AI0}-V_\mathrm{AI1}$,\quad $I=V_\mathrm{AI1}/\RS$,\quad $R=\Vbias/I$,\quad $P=\Vbias I$;\quad $\RS=\SI{2.170}{\kilo\ohm}$.
+\sub{PT-1000 (IEC 60751)}
+$R(T)=R_0(1+AT+BT^2)$, $R_0=1000$\,\Om, $A=3.9083\times10^{-3}$\,K$^{-1}$, $B=-5.775\times10^{-7}$\,K$^{-2}$. Manual's $T=(R-R_0)/3.851$\,\Om/K is the 0--100\,\textdegree C chord: reads 0.35\,K high at 60\,\textdegree C.
+\par\noindent\begin{minipage}{\linewidth}\raggedright
+\sub{Transmission (pulsed)}
+$\displaystyle\frac{V_\mathrm{trans}}{V_\mathrm{in}}=\eta\,\frac{2Z_0}{2Z_0+R}$\ \ $\Longleftrightarrow$\par\hfill$\displaystyle R(t)=2Z_0\Big(\frac{\eta V_\mathrm{in}}{V_\mathrm{trans}(t)}-1\Big)$\hspace*{1em}
+\end{minipage}\par
+On the device: $V_\mathrm{dev}=2V_\mathrm{in}R/(R+2Z_0)\approx2V_\mathrm{in}$; at 51\,k\Om{} only $2\times10^{-3}$ is transmitted (0.4--0.8\,mV).
+\sub{Oscillation window}
+$\Vset+I_\mathrm{set}\RS<E<\Vreset+I_\mathrm{reset}\RS$ $\Rightarrow$ $\RS>\dfrac{\Vset-\Vreset}{I_\mathrm{reset}-I_\mathrm{set}}=\dfrac{2.50\,\mathrm{V}}{0.58\,\mathrm{mA}}=4.3$\,k\Om.
+\sub{Period with the HRS leak}
+\[t_\mathrm{ch}=R_\parallel C\ln\frac{V_\infty-\Vreset}{V_\infty-\Vset},\quad f\approx1/t_\mathrm{ch}\]
+\[R_\parallel=\frac{\RS R_\mathrm{HRS}}{\RS+R_\mathrm{HRS}},\qquad V_\infty=V_0\,\frac{R_\mathrm{HRS}}{\RS+R_\mathrm{HRS}}\]
+Leak: $V_\infty\approx3.1$\,V behind 7.7\,k\Om{} $\to$ $T\approx19$\,\textmu s. No leak ($R_\mathrm{HRS}\to\infty$): $\RS C\ln\frac{V_0-\Vreset}{V_0-\Vset}=11.2$\,\textmu s (the report's 89\,kHz). $f\propto1/(C+C_p)$.
+\sub{Capacitor energy per cycle}
+$E_C=\tfrac12C(\Vset^2-\Vreset^2)=\tfrac12\cdot1\,\mathrm{nF}\cdot(2.79^2-0.29^2)\,\mathrm{V}^2=3.85$\,nJ;\ $\bar P=E f$ ($6\,\mathrm{nJ}\times54\,\mathrm{kHz}\approx0.3$\,mW).
+\sub{Heat}
+$T=T_0+\Rth P$ (steady); thermal set needs $(\TIMT-T_0)/P_\mathrm{set}\approx135$\,K/mW at the hottest point.
+
+\sect{Literature numbers worth knowing}
+\sub{The group's devices (sister devices, not our chip)}
+\begin{itemize}
+\item \textbf{Pósa et al.\ 2023}, ACS Appl.\ Nano Mater.: \Vset{} 1.71\,V, $\approx$\,40\,\textmu A, $\approx$\,65\,\textmu W (30\,\textdegree C); transition 66.2\,/\,59.0\,\textdegree C (hysteresis 7.2\,K); field term $V_c=$ 8--10\,V; $P_\mathrm{set}\to0$ near 80\,\textdegree C, not 66. Ti/Au on VO$_2$/V$_2$O$_5$.
+\item \textbf{Pósa et al.\ 2021}, Nanomaterials: oxidised V films 55--57\,\textdegree C heating, 43--45\,\textdegree C cooling (abstract: 49\,$\pm$\,7\,\textdegree C).
+\item \textbf{Schmid et al.\ 2024}, ACS Nano: 20\,ps pulses set in 15--30\,ps (down to 15\,ps); $\approx$\,5\,fJ ($\approx$\,1\,fJ of it Joule heat); HRS back within 600\,ps (20\,ps, 0.2\,V probe); DC set $\approx$\,0.55\,V, reset $\approx$\,0.25\,V.
+\item \textbf{Pollner et al.\ 2026}, Adv.\ Electron.\ Mater.: fastest VO$_2$ oscillator 167\,MHz (arXiv version); $\RS>4.5$\,k\Om; bursts of $\approx$\,50 periods; a readout offset slows the reset from 4.4\,ns (0.31\,V) to $\gg$\,100\,ns (0.64\,V).
+\item \textbf{Schmid et al.\ 2026}: Ti/Pt nanogaps, cycle-to-cycle \Vset{} spread $\approx$\,1\,\%.
+\end{itemize}
+\sub{Material and applications}
+\begin{itemize}
+\item Bulk 340\,K\,$\approx$\,67\,\textdegree C (\textbf{Pouget 2021}); stress-free crystal 65.0\,\textdegree C (\textbf{Park 2013}); crystals 65--68\,\textdegree C; gap $\approx$\,0.6\,eV (\textbf{Biermann 2005}).
+\item \textbf{Yi et al.\ 2018}: two-device VO$_2$ neuron, 23 firing patterns; brain $\approx$\,5.6\,fJ per synaptic event (not per action potential).
+\item \textbf{Maher et al.\ 2024}: up to 9 coupled VO$_2$ oscillators, Max-Cut within 25 cycles; device at 220\,K (window shrinks at room temperature).
+\end{itemize}
+\sub{Motivation slide}
+\begin{itemize}
+\item Data centres 415\,TWh in 2024 = 1.5\,\% of world electricity (\textbf{IEA 2025}).
+\item Off-chip DRAM access $\approx$\,200$\times$ the energy of a multiply-add (\textbf{Sze et al.\ 2017}).
+\item Brain $\approx$\,20\,W (\textbf{Mehonic \& Kenyon 2022}); 86 billion neurons (\textbf{Azevedo et al.\ 2009}).
+\end{itemize}
+\end{multicols}
+
+\newpage
+\fontsize{9}{10.6}\selectfont
+% ======================================================================= BACK
+\noindent{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{nmblue}VO$_2$ nanogap memristors: what to defend}\hfill
+{\sffamily\color{nmgrey}Back: statements, the manual, what not to say, hardest questions}\par
+\vspace{1pt}{\color{nmblue}\rule{\linewidth}{0.8pt}}\par\vspace{1pt}
+
+\begin{multicols}{3}
+\setlist[enumerate]{itemsep=1.6pt}
+\sect{Ten statements to defend}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.3em]
+\item \textbf{Thermal or field.} Up to the set the resistance follows the power, not the voltage: Joule heating, 60\,$\pm$\,6\,K/mW. The trigger itself is a hot spot or field-assisted; one device at one stage temperature cannot decide, and a field term of the published size is not seen ($V_c>15$\,V vs 8--10\,V).
+\item \textbf{Hot spot inferred, not imaged.} On average the path is only 44\,\textdegree C at the set, 16\,K below \TIMT. If the set is thermal, the hottest point needs about twice the mean rise (35 instead of 18\,K). We infer it; Kumar 2013 imaged such filaments only in much larger devices.
+\item \textbf{Why the pulse did not switch.} 9\,V for 333\,ns is 1.5--1.6\,mW, below the only pulsed threshold on this chip (2p2: no set at 2.3--2.9\,mW, set at $\approx$\,4\,mW). The DC 0.26\,mW is the wrong yardstick: DC steps last 150\,ms and the slow heat path ($>$\,5--12\,\textmu s) cannot act in 333\,ns. It did respond: $R$ 12--20\,\% lower.
+\item \textbf{Whose relaxation data.} Device 2p2, recorded by Zsigmond Pollner on 22 Oct 2026, same chip and set-up; the evaluation is ours. R5C5's relaxation and thermal time were never measured.
+\item \textbf{Why the transition is lower.} Our loop centre is 5.6--8.5\,K below the crystal range 65--68\,\textdegree C and about 3\,K below the group's nanogap device; the group's own films span 43--66\,\textdegree C. At most 4--5\,K can be instrumental (DMM $\le$\,3.3\,K, readout heating $\approx$\,1\,K; worst case 65.7\,\textdegree C). The film is the more plausible cause; one run cannot separate them.
+\item \textbf{Why one device of five.} At 4\,V the four others received $\le$\,0.20\,mW, less than R5C5's 0.26\,mW, and warmed 4--8$\times$ less per mW: they would need $\ge$\,4.8\,V, probably 8--12\,V. Gap, parallel path or contact: unknown. Not ``unformed'', not a yield.
+\item \textbf{After the thermal cycle.} Room-temperature $R$ rose from 54.3 to 71.5\,k\Om{} (+32\,\%); 70--80\,min later about half of it was likely still there (not proven). The change scaled with the film resistance at every temperature: film path, not contact. Cause unknown.
+\item \textbf{Oscillator vs report.} Model: about 55\,kHz, 40--70\,kHz, not the report's 90--100\,kHz, because the HRS (52$\to$30\,k\Om) leaks while $C$ charges; the report named this itself. Weak point: if the slow heat path matters, lower or no oscillation.
+\item \textbf{Task 5 on the scope.} CH1 = 50\,\Om{} $\times\,I_\mathrm{dev}$: a slow leak ramp up to $\approx$\,4.4\,mV (87\,\textmu A), then a spike every $\approx$\,18.6\,\textmu s (54\,kHz), 0.4--0.9\,V high (LRS at mA unmeasured; a 760-point record under-samples it). One burst $\le$\,546\,\textmu s $\approx$\,29 periods.
+\item \textbf{What comes next.} Task 5 at 2.0--2.5\,V entered: $f$ against $E$ and against $C$; then couple two. \Vset{} and $P_\mathrm{set}$ at 3--4 stage temperatures (thermal: $P_\mathrm{set}\to0$ at \TIMT). A DC loop before every pulse series; pulse-length series up to tens of \textmu s.
+\end{enumerate}
+
+\sect[nmgreen]{If asked about the manual's statements}
+{\color{nmgrey}Tactful form: ``I checked the sources and found \ldots''}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.3em]
+\item \textbf{``More than 20\,\% of the world's energy for IT by 2030''} is not in the cited Koomey 2025 (mainly USA, data centres up to $\approx$\,8\,\% of US electricity in 2030). The $\approx$\,21\,\% is Andrae \& Edler 2015, all ICT, expected case (range 8--51\,\%). I used the IEA: 1.5\,\% in 2024.
+\item \textbf{GPT-3} has 175 \emph{billion} parameters, not million.
+\item \textbf{The brain} is usually quoted at about 20\,W, not 30\,W (Mehonic \& Kenyon 2022).
+\item \textbf{``Primarily self-heating''}, citing Pósa 2023: that paper finds neither a purely thermal nor a purely electronic model fits. The manual's full wording (``nonlinear conduction may also play a role'') agrees with our data.
+\end{enumerate}
+
+\sect[nmred]{Do not say \ldots{} say instead}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.3em]
+\item \textcolor{nmred}{\emph{``Our device relaxes in 0.12\,\textmu s.''}}\\ $\to$ ``Device 2p2, in the supervisor's data, recovers in 0.12\,\textmu s at low readout.''
+\item \textcolor{nmred}{\emph{``The set is purely thermal; there is no field effect.''}}\\ $\to$ ``Heating up to the set; the trigger is a hot spot or field-assisted; our data cannot decide.''
+\item \textcolor{nmred}{\emph{``The oscillator runs at 100\,kHz.''}}\\ $\to$ ``About 55\,kHz, between 40 and 70; a model, not measured.''
+\item \textcolor{nmred}{\emph{``The pulse did not change the device; six times the DC power should have switched it.''}}\\ $\to$ ``It did not switch, $R$ fell 12--20\,\%; the pulse was below the pulsed threshold of 2p2.''
+\item \textcolor{nmred}{\emph{``9\,\textdegree C below 68\,\textdegree C''}, ``the film reached 60\,\textdegree C''.}\\ $\to$ ``5.6--8.5\,K below the crystal range 65--68\,\textdegree C; the mean was 44\,\textdegree C, the hot spot is inferred.''
+\end{enumerate}
+
+\sect{The ten hardest questions}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.3em]
+\item \textbf{Mean power in the oscillator?} $6\,\mathrm{nJ}\times54\,\mathrm{kHz}\approx0.3$\,mW, like the DC set power; heat path not short against 18.6\,\textmu s: weakest assumption, test first vs last period. \ch{W1, S6}
+\item \textbf{Is $t_{50}$ a device property?} No: 2\,V entered puts $\approx$\,4\,V, $\approx$\,2\,mW on 2p2; even 0.12\,\textmu s is an upper bound; weak probe gives $<$\,600\,ps. \ch{G2b, S1}
+\item \textbf{Real uncertainty of the 44\,\textdegree C?} $\pm1$ is 4-loop scatter; calibration gives 38--44; still 16--23\,K below \TIMT. \ch{G2a, X2}
+\item \textbf{Does $P$-linearity exclude a field?} Only one of the published size ($V_c>15$\,V); below 0.4\,V we are flat in noise; decide with $P_\mathrm{set}(T_0)$. \ch{G2a, S1}
+\item \textbf{What do you know about 2p2?} Only the file headers and $\approx$\,33\,k\Om{} pulsed; no DC loop; scaling to R5C5 is an extrapolation. \ch{G2b, S6}
+\item \textbf{Why did 9\,V not switch?} 1.5--1.6\,mW, below 2p2's $\approx$\,4\,mW; DC power is the wrong yardstick (slow heat path). \ch{S1}
+\item \textbf{How do you know 9\,V arrived?} File header \texttt{awg\_load\_ohm=50}: $2\times$ entered; unclipped shot 2.0\,V gave 2.01\,V on 50\,\Om; bounds 5.1--10.1\,V. \ch{S1, G2b}
+\item \textbf{Why only 2.7\,K hysteresis?} Unexplained: fine grains, or a sensor lagging $\approx$\,25\,s (0.17\,K/s narrows it); one run. \ch{S1, X2}
+\item \textbf{Why 61 and not 67\,\textdegree C?} 5.6--8.5\,K below crystals; instrumental $\le$\,4--5\,K; film more likely, not proven. \ch{S1, X2}
+\item \textbf{What does each $\pm$ mean?} Mostly loop scatter (s.d.\ of 4 is itself $\pm$40\,\%); $T$ absolute +2\,K; SMD pulsed full budget. \ch{X2}
+\end{enumerate}
+\end{multicols}
+\end{document}

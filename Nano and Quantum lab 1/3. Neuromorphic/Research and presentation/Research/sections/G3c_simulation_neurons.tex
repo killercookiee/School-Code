@@ -1,0 +1,215 @@
+\chapter{Sample programs II: spiking neurons built from our device}\label{ch:G3c}
+
+\begin{takeaways}
+\begin{itemize}
+\item \textbf{Everything in this chapter is simulation}, built from the measured $I(V)$ of device R5C5 (Task~2). The models are our own. The circuit topology of the two-device neuron and its capacitor values come from Yi et al.~\cite{yi2018biological}.
+\item With the \emph{measured} leak, a one-switch leaky integrate-and-fire (LIF) neuron starts firing at the measured set current, $I_\mathrm{min}=\SI{92 \pm 4}{\micro\ampere}$ (mean and SD of 4 loops). The constant-\SI{40}{\kilo\ohm} picture predicts \SI{70}{\micro\ampere}, about 25\,\% too low, because the chord resistance at the set point is only \SI{31}{\kilo\ohm}. The neuron also has an upper limit: above $I_\mathrm{hold}\approx\SI{0.67}{\milli\ampere}$ the device latches in the LRS and stops firing.
+\item The bench version of this neuron is the Task-5 oscillator ($V_0$ through $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$). Including the device leak, the model gives \SI{60}{\kilo\hertz}, and \SIrange{45}{70}{\kilo\hertz} over the measured $\Vset$ drift (the \SI{45}{\kilo\hertz} end rests on an extrapolated leak and could be ``no oscillation''). The report's estimate (``of the order of \SI{100}{\kilo\hertz}'') neglects the leak and is about 1.5 times too high. Consolidated over the chapters of this file the prediction is about \SIrange{55}{60}{\kilo\hertz} (\SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the drift, a model prediction (nothing was measured); a slow thermal reset (\SI{27}{\kilo\hertz}) or a purely thermal set rule (no oscillation below about \SI{4.5}{\volt}) cannot be excluded from one DC loop (Chapters~\ref{ch:G3a}, \ref{ch:S1}).
+\item The energy per spike is at least the capacitor energy $C(\Vset^2-\Vreset^2)/2=\SI{3.8}{\nano\joule}$ at \SI{1}{\nano\farad}. Including the leak, the energy the current source delivers per cycle, all of it dissipated in the device, is 1.6 to 2.8 times this (for the Task-5 oscillator: about \SI{6}{\nano\joule} dissipated in the device, about 14 to \SI{15}{\nano\joule} drawn from the supply per period, Chapter~\ref{ch:S1}). Even at $C=\SI{1}{\pico\farad}$ (\SI{11}{\pico\joule}) that is about $2\times10^3$ times the brain estimate of \SI{5.6}{\femto\joule} per spike quoted by~\cite{yi2018biological}, a per-synaptic-event figure; against the roughly \SI{4}{\pico\joule} of a cortical action potential (the energy-definitions table of Chapter~\ref{ch:A3}) it is about 3 times. The model is not valid below a few tens of pF anyway.
+\item A threshold spread of 3\,\% gives an inter-spike-interval CV of 0.04 to 0.09. It turns the neuron into a probabilistic unit: the firing probability in a \SI{20}{\micro\second} window rises from 10\,\% to 90\,\% over \SI{17}{\micro\ampere} around \SI{165}{\micro\ampere}. The measured 3\,\% is mostly a drift, not proven noise.
+\item Two copies of our device in Yi's circuit give tonic spiking (ISI \SIrange{29}{38}{\micro\second} for \SIrange{40}{120}{\micro\ampere}), excitation block above about \SI{150}{\micro\ampere}, and bursting (7 spikes per burst) with Yi's ``tonic burst'' capacitor ratio. Yi's Class~1 onset is not reproduced. A 40-neuron rate-coded layer of these neurons classifies ``two moons'' with $0.984\pm0.009$ accuracy (ideal), and $0.968\pm0.034$ with 3\,\% threshold noise. A linear classifier reaches $0.876\pm0.015$.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A volatile threshold switch is already most of a spiking neuron. Put a capacitor $C$ in parallel with the device and drive the node with a current $I_\mathrm{in}$. While the device is insulating it is a leak resistor, so the node voltage integrates the input:
+\begin{equation}
+C\,\frac{dV}{dt}=I_\mathrm{in}-I_\mathrm{HRS}(V).
+\label{G3c:eq:lif}
+\end{equation}
+When $V$ reaches $\Vset$ the device becomes metallic and discharges $C$. That discharge is the spike. When the current through the metallic device falls below its holding value the device returns to the insulating state. That is the reset. For a constant leak $I_\mathrm{HRS}=V/\RHRS$ this is the textbook LIF neuron, with membrane time constant $\tau_m=\RHRS C$. The time to charge from $\Vreset$ to $\Vset$ is
+\begin{equation}
+t_c=\tau_m\ln\frac{I_\mathrm{in}\RHRS-\Vreset}{I_\mathrm{in}\RHRS-\Vset},\qquad I_\mathrm{in}>I_\mathrm{min}=\frac{\Vset}{\RHRS},
+\label{G3c:eq:tc}
+\end{equation}
+and the firing rate is $f=1/(t_c+t_d+t_\mathrm{dead})$, with $t_d$ the discharge time and $t_\mathrm{dead}$ the time the device needs to become insulating again. Below the rheobase $I_\mathrm{min}$ the neuron only integrates and leaks. Above it, the rate grows with the input: this is rate coding. Two inputs that arrive within about $\tau_m$ add up, and inputs farther apart do not: this is temporal integration and coincidence detection. Pickett et al.\ built the first two-device version of this idea from \NbO{} Mott memristors~\cite{pickett2013scalable,liu2023artificial}, and Yi et al.\ showed that two \VO{} devices with opposite DC bias reproduce 23 biological spiking behaviours~\cite{yi2018biological}. The question of this chapter is concrete: \emph{what would such neurons do if built from the device we measured?} Every simulation here uses the numbers of R5C5. The scripts are in \file{Research/simulations/G3c/}; each runs in under a minute and prints every number quoted below.
+
+\section{The device model and the data it uses}\label{G3c:sec:model}
+
+\paragraph{Leak (insulating state).} The three cycles of \file{task_2_switch_sweep_r5c5_3cyc.txt} give the up-branch up to the set point. We corrected it for the \SI{-0.33}{\micro\ampere} offset, as in the report. The branch is not ohmic (Fig.~\ref{G3c:fig:lif}a). The chord resistance falls from \SI{49}{\kilo\ohm} at low bias to \SI{31}{\kilo\ohm} at the set point, and the differential resistance there is only about \SI{10}{\kilo\ohm} in the fit (about \SI{5}{\kilo\ohm} between the last binned raw points). This is the self-heating run-away before the set. We fitted
+\begin{equation}
+I_\mathrm{HRS}(V)=\frac{V}{R_0}\exp\!\left[\left(\frac{|V|}{V_1}\right)^{p}\right]
+\end{equation}
+to the pooled cycles: $R_0=\SI{49.0}{\kilo\ohm}$, $V_1=\SI{3.30}{\volt}$, $p=5.0$. The per-cycle fits give $R_0=48.1$--\SI{49.0}{\kilo\ohm}, $V_1=3.20$--\SI{3.22}{\volt} and $p=5.1$--6.0; the pooled $V_1$ and $p$ lie outside these ranges because the parameters are strongly correlated, so only the curve, not the individual parameters, carries meaning. The fit is purely descriptive (rms residual \SI{1}{\micro\ampere}, largest \SI{7}{\micro\ampere} next to the set point). Above \SI{2.80}{\volt} it is an extrapolation. The first loop (file \file{task_2_switch_sweep_r5c5.txt}) shows two intermediate current steps at 1.86 and \SI{2.42}{\volt}. We left it out of the fit and treat it as an outlier.
+
+\paragraph{Threshold and reset.} $\Vset=\SI{2.79 \pm 0.09}{\volt}$ and $\Vreset=\SI{0.29 \pm 0.03}{\volt}$ (mean and SD of 4 loops, lab report). The measured set current is $I_\mathrm{set}=\SI{92 \pm 4}{\micro\ampere}$ and the current just before the reset is $I_\mathrm{hold}=\SI{0.67}{\milli\ampere}$ (median; one loop gave \SI{0.96}{\milli\ampere}).
+
+\paragraph{Metallic state.} The measured LRS is not a resistor but a voltage clamp: $\Vbias$ stays at \SIrange{0.23}{0.30}{\volt} while $I$ runs from 0.67 to \SI{1.7}{\milli\ampere}. We model it as $V=V_H+r_\mathrm{on}I$ with $V_H=\SI{0.23}{\volt}$. We chose $r_\mathrm{on}=(\Vreset-V_H)/I_\mathrm{hold}=\SI{90}{\ohm}$ so that the device leaves the LRS exactly at the measured reset point. This value lies between the \SI{60}{\ohm} of the fully metallic film (Task~3, whole circuit) and the \SI{450}{\ohm} largest LRS chord resistance.
+\emph{Assumption:} the clamp also holds at the several-mA peak currents of a capacitor discharge. Those currents were never measured (the myDAQ is limited to \SI{2}{\milli\ampere}).
+
+\paragraph{Switching times.} Switching is taken as instantaneous. After every reset the node is held for $t_\mathrm{dead}=\SI{0.12}{\micro\second}$, the relaxation time $t_{50}$ measured on the supervisor's device 2p2 (not on R5C5; it grows to \SI{1.05}{\micro\second} at high readout voltage). The thermal time of R5C5 itself was not measured; its DC heat path is slower than about 5 to \SI{12}{\micro\second} (an inference, Chapter~\ref{ch:G2b}), so its dead time may be longer. The model is therefore valid only when the charging time is long compared with these device times, i.e.\ $\RHRS C\gtrsim\SI{1}{\micro\second}$, or $C\gtrsim\SI{30}{\pico\farad}$. The lab's capacitors (\SI{100}{\pico\farad} to \SI{1}{\micro\farad}) are safely inside this range. Task~4 is a warning that the DC threshold is not a pulse threshold: a \SI{333}{\nano\second} pulse with about \SI{9}{\volt} across R5C5 did not set it. Here the node voltage rises on the microsecond scale, which is closer to DC, but the threshold on that time scale was never measured.
+
+\section{Program 1: the one-switch LIF neuron}\label{G3c:sec:lif}
+
+\paragraph{Rheobase and firing window.} The neuron can reach $\Vset$ only if $I_\mathrm{in}>I_\mathrm{HRS}(\Vset)$. For a constant \SI{40}{\kilo\ohm} leak this gives $I_\mathrm{min}=\SI{2.79}{\volt}/\SI{40}{\kilo\ohm}=\SI{70}{\micro\ampere}$. The measured leak gives the measured set current directly, $I_\mathrm{min}=\SI{92 \pm 4}{\micro\ampere}$; the fit, which falls slightly below the last points, gives \SI{87}{\micro\ampere}. There is also an upper edge. In the LRS the node settles at $V_\infty=(I_\mathrm{in}+V_H/r_\mathrm{on})/(1/r_\mathrm{on})$, and the device resets only if its current can fall below $I_\mathrm{hold}$, i.e.\ only for $I_\mathrm{in}<I_\mathrm{hold}$. Above \SI{0.67}{\milli\ampere} the device latches and the neuron is silent again. It is the one-device analogue of what Yi et al.\ list among their two-device behaviours as \emph{excitation block}~\cite{yi2018biological}. The firing window of our device is therefore \SIrange{0.09}{0.67}{\milli\ampere}, a factor of about 7 (Fig.~\ref{G3c:fig:lif}b).
+
+\paragraph{f--I curve.} At $C=\SI{1}{\nano\farad}$ the measured-leak model gives \SI{21}{\kilo\hertz} at \SI{0.10}{\milli\ampere}, \SI{63}{\kilo\hertz} at \SI{0.20}{\milli\ampere}, \SI{100}{\kilo\hertz} at \SI{0.30}{\milli\ampere} and \SI{168}{\kilo\hertz} at \SI{0.50}{\milli\ampere}. The maximum is \SI{207}{\kilo\hertz} just below the latch-up. Above about 1.5 times the rheobase the constant-\SI{40}{\kilo\ohm} model gives the same rates within 1\,\%. It differs only near the onset, where the steep leak near $\Vset$ makes the onset sharper (Fig.~\ref{G3c:fig:lif}b). The charging time dominates: $t_c=\SI{15.5}{\micro\second}$ against $t_d=\SI{0.37}{\micro\second}$ at \SI{0.2}{\milli\ampere}. The discharge time,
+\begin{equation}
+t_d=r_\mathrm{on}C\ln\frac{\Vset-V_\infty}{\Vreset-V_\infty},
+\end{equation}
+is \SI{0.35}{\micro\second} at \SI{1}{\nano\farad} and scales with $C$. Below about \SI{300}{\pico\farad} it is shorter than the \SI{0.12}{\micro\second} dead time, so the spike width is then set by the device and not by the circuit. The peak discharge current $(\Vset-V_H)/r_\mathrm{on}\approx\SI{28}{\milli\ampere}$ is far outside the measured range. On the bench a series resistor of a few hundred ohms in the device branch would limit it and lengthen the spike.
+
+\paragraph{The bench version is the Task-5 oscillator.} With a voltage source $V_0$ behind a resistor $\RS$ instead of a current source, Eq.~\eqref{G3c:eq:lif} gets the extra leak $V/\RS$ and $I_\mathrm{in}=V_0/\RS$. The firing window becomes $\Vset+\RS I_\mathrm{set}<V_0<\Vreset+\RS I_\mathrm{hold}$: \SIrange{3.20}{3.44}{\volt} for \SI{4.7}{\kilo\ohm}, \SIrange{3.66}{6.99}{\volt} for \SI{10}{\kilo\ohm} and \SIrange{4.71}{15.0}{\volt} for \SI{22}{\kilo\ohm}. These agree with the window table in the report's Task-5 appendix within \SI{0.1}{\volt}. For the design point of the report ($\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$) the model gives $t_c=\SI{16.2}{\micro\second}$, $t_d=\SI{0.40}{\micro\second}$ and $f=\SI{60}{\kilo\hertz}$. Over the measured drift of $\Vset$ the range is \SI{45}{\kilo\hertz} (\SI{2.90}{\volt}) to \SI{70}{\kilo\hertz} (\SI{2.67}{\volt}); \SI{100}{\kilo\hertz} needs $V_0\approx\SI{5}{\volt}$ (Fig.~\ref{G3c:fig:lif}c). The low end is fragile: \SI{2.90}{\volt} lies above the fitted range, where the leak is an extrapolation, and the source then delivers only $(4-2.90)/\SI{10}{\kilo\ohm}=\SI{110}{\micro\ampere}$ against a leak of about \SI{94}{\micro\ampere} (first loop). A checker's re-run with the raw leak extrapolated linearly instead of with the fit gave no oscillation at all for $\Vset=\SI{2.90}{\volt}$, while the 60 and \SI{70}{\kilo\hertz} values were reproduced within 1\,\%. Near the lower edge of the window the frequency is therefore not predictable to better than ``low or none''.
+
+\begin{caution}
+The lab report estimates ``a frequency of the order of \SI{100}{\kilo\hertz}'' from $T\approx\RS C\ln[(V_0-\Vreset)/(V_0-\Vset)]=\SI{11}{\micro\second}$. That formula treats the insulating device as an open circuit; the report itself says that the estimate neglects the HRS current and that the period will be longer. The model puts a number on this. The measured leak (\SIrange{31}{49}{\kilo\ohm}) is not negligible against \SI{10}{\kilo\ohm}: in Thevenin form, the node relaxes towards about \SI{3.0}{\volt} instead of \SI{4}{\volt}, through about \SI{7.6}{\kilo\ohm} instead of \SI{10}{\kilo\ohm}. The charging is therefore slower. Our model gives \SI{60}{\kilo\hertz} (\SIrange{45}{70}{\kilo\hertz}). ``Order of \SI{100}{\kilo\hertz}'' is still defensible as an order of magnitude, but the leak is the reason it is lower. With \SI{4.7}{\kilo\ohm} the window is only \SI{0.24}{\volt} wide, smaller than the measured drift of $\Vset$, so on the bench it would be the hardest case.
+\end{caution}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3c/G3c_lif_fI}
+\caption{One-switch LIF neuron from R5C5. (a)~Measured insulating branch of the three cycles (symbols) with the descriptive fit used as the leak (line) and a \SI{40}{\kilo\ohm} line (dashed). The leak is steeper than ohmic near $\Vset$, so the real rheobase is higher. (b)~f--I curve at $C=\SI{1}{\nano\farad}$ with current-source input: silent below the rheobase (blue band), rate coding up to about \SI{200}{\kilo\hertz}, latch-up of the LRS above $I_\mathrm{hold}$ (orange band). (c)~Bench version (Task-5 oscillator): frequency versus drive voltage for the lab's series resistors. Each curve is non-zero only inside its oscillation window.\owncredit{\file{g3c_1_lif.py}}}
+\label{G3c:fig:lif}
+\end{figure}
+
+\paragraph{Time constants and energy per spike.} $\tau_m=\RHRS C$ ranges from $\SI{31}{\kilo\ohm}\cdot C$ (at threshold) to $\SI{49}{\kilo\ohm}\cdot C$ (at low bias): \SIrange{3.1}{4.9}{\micro\second} at \SI{100}{\pico\farad} and \SIrange{31}{49}{\micro\second} at \SI{1}{\nano\farad}. A single number would hide a factor of 1.6, and near threshold the small-signal time constant $r_\mathrm{diff}C$ is shorter still (Section~\ref{G3c:sec:coinc}). The capacitor dumps $E_C=C(\Vset^2-\Vreset^2)/2=\SI{3.84}{\nano\joule}\times(C/\SI{1}{\nano\farad})$ into the device at every spike. The source, however, also feeds the leak during the whole charging time. The leak power near threshold is $\Vset I_\mathrm{set}\approx\SI{0.24}{\milli\watt}$, and this term also scales with $C$. We computed $E=\int I_\mathrm{in}V\,dt$ over one full cycle. At 1.5 times the rheobase it is \SI{6.3}{\nano\joule}, i.e.\ $1.6\,E_C$, for \SI{1}{\nano\farad}, rising to $2.8\,E_C$ at \SI{1}{\pico\farad} (\SI{11}{\pico\joule}), where the dead time adds a fixed leak cost (Fig.~\ref{G3c:fig:energy}). Yi et al.\ estimate that a neuron needs below \SI{0.1}{\pico\joule} per spike to be competitive with biology, and they quote the human brain at about \SI{5.6}{\femto\joule} per spike~\cite{yi2018biological}. Our device misses this by orders of magnitude for two reasons: $\Vset$ is high (\SI{2.8}{\volt} against 0.4--\SI{1.3}{\volt} in Yi's crossbars) and the HRS leak is large. Both are device-geometry questions. $E_C\propto\Vset^2$, so halving $\Vset$ would gain a factor of 4. For comparison, a biological membrane time constant is \unverified{of order \SI{10}{\milli\second}}: a neuron built from our device at \SI{1}{\nano\farad} runs about $10^3$ times faster.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3c/G3c_energy}
+\caption{(a)~Membrane time constant (chord resistance at low bias and at threshold), spike (discharge) time and inter-spike interval at 1.5 times the rheobase versus $C$. The grey band is the measured relaxation time of device 2p2. Below about \SI{30}{\pico\farad} (shaded) the circuit times reach the device times and the instant-switch model is not valid. (b)~Energy per spike: capacitor energy (dashed) and total energy drawn from the source (solid), against the two reference values of~\cite{yi2018biological}.\owncredit{\file{g3c_1_lif.py}}}
+\label{G3c:fig:energy}
+\end{figure}
+
+\section{Program 2: the device as a stochastic neuron}\label{G3c:sec:stoch}
+
+\paragraph{Model.} In every cycle $\Vset$ is drawn independently from $\mathcal N(\SI{2.79}{\volt},\sigma)$; the next cycle starts again from $\Vreset$. The charging time to a drawn threshold is read from the cumulative integral of Eq.~\eqref{G3c:eq:lif}. A drawn threshold above the highest voltage the input can sustain means the cycle never fires (the neuron is stuck until the next input change).
+
+\begin{caution}
+The measured 3\,\% (SD \SI{0.09}{\volt} of 4 loops) is \emph{not} evidence of cycle-to-cycle noise. The four values fall monotonically, 2.90, 2.80, 2.78, \SI{2.67}{\volt}, so the spread is mostly a drift. A linear trend leaves residuals of only about \SI{0.02}{\volt}. Four values alone cannot separate drift from scatter (rank test $p=0.08$), but the group's Pt/Ti devices show an intrinsic cycle-to-cycle spread of only about 1\,\%, so most of our monotonic 8\,\% fall is a change of the device or its temperature, not noise (Chapter~\ref{ch:S1}). With $n=4$ the SD itself is uncertain by about $\pm40\,\%$. We therefore show $\sigma=1\,\%$, 3\,\% and 10\,\%. The 10\,\% case is close to the device-to-device coefficient of variation of 7--13\,\% that Yi et al.\ measured on 50--600\,nm crossbars~\cite{yi2018biological}. That figure is a device-to-device spread, not cycle-to-cycle noise.
+\end{caution}
+
+\paragraph{Results.} The ISI histograms are narrow and slightly skewed (Fig.~\ref{G3c:fig:stoch}a). For 3\,\% noise the coefficient of variation is $\mathrm{CV}=0.088$ at \SI{0.12}{\milli\ampere}, 0.047 at \SI{0.20}{\milli\ampere} and 0.037 at \SI{0.40}{\milli\ampere}. Near the rheobase the slow approach to $\Vset$ amplifies threshold noise into timing noise: CV is about 3 times the relative threshold spread there, falling to about 1.2 times at high input. Adding a 10\,\% spread of $\Vreset$ changes the CV by less than 0.003, because the charging time depends only weakly on the start point. With 10\,\% noise, 19\,\% of the cycles at \SI{0.12}{\milli\ampere} draw a threshold the node cannot reach. In a fixed window $T_w$ the probability of a spike is analytic:
+\begin{equation}
+P(\text{spike in }T_w)=\Phi\!\left(\frac{V(T_w)-\overline{V}_\mathrm{set}}{\sigma}\right),
+\end{equation}
+where $V(T_w)$ is the deterministic node voltage reached from $\Vreset$ after $T_w$ and $\Phi$ is the normal distribution function. For $T_w=\SI{20}{\micro\second}$ and $C=\SI{1}{\nano\farad}$ the curve is a sigmoid centred at \SI{164.5}{\micro\ampere}. Its 10--90\,\% width is \SI{5.8}{\micro\ampere} (1\,\%), \SI{17}{\micro\ampere} (3\,\%) or \SI{59}{\micro\ampere} (10\,\%), and a Monte-Carlo run reproduces the analytic curve (Fig.~\ref{G3c:fig:stoch}c). This is the sense in which a noisy threshold switch is a ``probabilistic neuron'', a stochastic binary unit whose bias is set by the input current. Yi et al.\ observed a related, measured effect in a two-device \VO{} neuron. Driven at \SI{82.5}{\micro\ampere} with added white-noise current, it skipped cycles at random, while the fundamental ISI (median \SI{29.3}{\micro\second}) stayed fixed~\cite{yi2018biological}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3c/G3c_stochastic}
+\caption{Threshold noise. (a)~ISI histograms at two input currents for an assumed i.i.d.\ 3\,\% spread of $\Vset$ ($C=\SI{1}{\nano\farad}$). (b)~CV of the ISI versus input current for 1, 3 and 10\,\% spread; the timing is noisiest near the rheobase. (c)~Probability to fire within \SI{20}{\micro\second} (analytic, lines; Monte Carlo, circles).\owncredit{\file{g3c_2_stochastic.py}}}
+\label{G3c:fig:stoch}
+\end{figure}
+
+\section{Program 3: temporal integration and coincidence detection}\label{G3c:sec:coinc}
+
+A sub-threshold bias $I_b=\SI{60}{\micro\ampere}$ holds the node at $V_\mathrm{rest}=\SI{2.40}{\volt}$, \SI{0.39}{\volt} below threshold. Two rectangular current pulses of width \SI{1}{\micro\second} and amplitude $A$ arrive $\Delta t$ apart. One pulse raises $V$ by $a=AW/C$, and the excess then decays with the \emph{differential} time constant of the leak at rest, $\tau=r_\mathrm{diff}C=\SI{19.8}{\kilo\ohm}\times\SI{1}{\nano\farad}=\SI{19.8}{\micro\second}$. Note that this is half the chord value \SI{40}{\kilo\ohm}$\cdot C$. A linear leak predicts firing for
+\begin{equation}
+\Delta t<\Delta t_\mathrm{max}=\tau\ln\frac{a}{(\Vset-V_\mathrm{rest})-a},\qquad \tfrac12(\Vset-V_\mathrm{rest})<a<\Vset-V_\mathrm{rest}.
+\end{equation}
+A single pulse fires the neuron only for $A\ge\SI{405}{\micro\ampere}$. Two pulses of \SI{250}{\micro\ampere} fire it only if they arrive within \SI{8}{\micro\second}; at \SI{300}{\micro\ampere} the window is \SI{18}{\micro\second}, and at \SI{350}{\micro\ampere} it is \SI{34}{\micro\second} (Fig.~\ref{G3c:fig:coinc}). The linear formula overestimates these windows by about 30--50\,\% (\num{11.8}, \num{24.3} and \SI{44}{\micro\second}; the simulated windows are read on a \SI{1}{\micro\second} grid). The leak steepens as $V$ approaches $\Vset$, so the excess decays faster than $r_\mathrm{diff}$ at rest suggests. The neuron is thus a coincidence detector with a tunable window of a few to a few tens of microseconds, set by $C$, the bias and the pulse amplitude. Because the coincidence window depends on how close the bias brings the node to threshold, the 3\,\% threshold drift would shift it strongly on the bench.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3c/G3c_coincidence}
+\caption{Coincidence detection ($C=\SI{1}{\nano\farad}$, bias \SI{60}{\micro\ampere}, \SI{1}{\micro\second} pulses). (a)~Two pulses of \SI{0.25}{\milli\ampere} \SI{4}{\micro\second} apart reach $\Vset$ (the trace stops at the spike); \SI{25}{\micro\second} apart they do not. (b)~Fire/no-fire map versus pulse spacing and amplitude (blue: fires). The dashed line is the linear-leak prediction with $\tau=r_\mathrm{diff}C$. The dotted line marks the amplitude at which one pulse is enough.\owncredit{\file{g3c_3_coincidence.py}}}
+\label{G3c:fig:coinc}
+\end{figure}
+
+\section{Program 4: a two-device spike generator after Yi et al.}\label{G3c:sec:yi}
+
+\paragraph{Circuit.} We used the topology of Yi et al.~\cite{yi2018biological}, which follows Pickett's neuristor~\cite{pickett2013scalable}. Node~1 (``Na'') has $C_1$ to ground and device $X_1$ to a negative supply $-E$. Node~2 (``K'', the output) has $C_2$ to ground and device $X_2$ to $+E$. The two nodes are coupled by $R_{L2}$, and the input current is injected into node~1. Both devices are copies of our R5C5 model, taken as symmetric in polarity; the group's devices switch in both polarities~\cite{posa2023interplay}.
+\begin{itemize}
+\item \emph{Borrowed} from Yi's Supplementary Table~2 (``tonic spike'' row): $C_1=\SI{5}{\nano\farad}$ and $C_2=\SI{2}{\nano\farad}$, each plus the \SI{1}{\nano\farad} cable stray capacitance Yi added in their own simulations. Also borrowed: the rule from their Fig.~5 that $C_2<C_1$ gives Class~1 spiking and $C_2<0.35\,C_1$ gives bursting.
+\item \emph{Ours:} $R_{L2}=\SI{4.7}{\kilo\ohm}$ (lab set; Yi used \SI{5}{\kilo\ohm}) and $E=\SI{2.65}{\volt}$. Yi used $\pm$1.35--\SI{1.85}{\volt} (Supplementary Table~2; $\pm\SI{1.5}{\volt}$ in the tonic-spike row) for devices with 0.4--\SI{1.3}{\volt} thresholds. We scaled $E$ so that at rest each of our devices sits at about 90\,\% of its set voltage (computed: \SI{2.51}{\volt} and \SI{2.48}{\volt}).
+\end{itemize}
+Nothing was fitted to a measured waveform, since none exists for our devices.
+
+\paragraph{Results.} The circuit fires all-or-nothing spikes (Fig.~\ref{G3c:fig:yi}). The input charges node~1 until $X_1$ sets; node~1 then falls towards $-E$ and pulls node~2 down through $R_{L2}$ until $X_2$ sets. Node~2 then jumps to about \SI{+2.36}{\volt} and stays there for about \SI{10}{\micro\second} while $X_2$ is metallic, and finally relaxes back as $C_1$ and $C_2$ recharge. That relaxation is the refractory period. Spikes appear for \SIrange{40}{120}{\micro\ampere}, with median ISIs falling from \SI{37.8}{\micro\second} to \SI{29.2}{\micro\second}. A finer sweep (\SI{2}{\micro\ampere} steps, \SI{1.5}{\milli\second} window) shows that the onset is abrupt: no spikes at \SI{33}{\micro\ampere}, \SI{25}{\kilo\hertz} at \SI{35}{\micro\ampere}. Yi's rule predicts Class~1 (a rate that starts from zero) for $C_2<C_1$, so our model does \emph{not} reproduce Yi's Class~1 regime. The likely reason is that the instant-switch model has no continuous thermal state, and therefore no smooth negative-resistance branch on which a slow onset could develop. Excitability classes are thus a test that our simple model fails. From \SI{150}{\micro\ampere} on there is one spike and then silence (excitation block). With Yi's ``tonic burst'' settings ($C_1=\SI{20}{\nano\farad}$, inside Yi's 5--\SI{30}{\nano\farad} range, plus the \SI{1}{\nano\farad} stray; no discrete $C_2$, only the \SI{1}{\nano\farad} stray; $R_{L2}=\SI{10}{\kilo\ohm}$; we kept our $E=\SI{2.65}{\volt}$, Yi used $\pm\SI{1.85}{\volt}$ there) the same devices fire bursts. At \SI{100}{\micro\ampere} there are 7 spikes per burst, an intra-burst ISI of \SI{12}{\micro\second} and an inter-burst gap of \SI{262}{\micro\second}. At \SI{200}{\micro\ampere} there are 6 spikes per burst and a gap of \SI{129}{\micro\second}. So tonic spiking, excitation block and bursting are all reachable with our device parameters, but the Class~1 onset is not. We did not try phasic behaviour, which needs Yi's capacitive input coupling. The rough agreement with Yi's measured median ISI of \SI{29.3}{\micro\second} at \SI{82.5}{\micro\ampere}~\cite{yi2018biological} is partly a coincidence of similar $RC$ products; it is not a validation of our model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3c/G3c_two_device}
+\caption{Two R5C5 device models in the circuit of Yi et al. (a)~Tonic spiking at \SI{100}{\micro\ampere} (input switched on at the dotted line): output $V_2$ (solid) and Na node $V_1$ (dashed). (b)~One spike in detail, with the time during which each device is metallic (bars). (c)~Bursting with Yi's tonic-burst capacitor ratio ($C_1=\SI{20}{\nano\farad}+\SI{1}{\nano\farad}$ stray, $C_2=\SI{1}{\nano\farad}$ stray only, $R_{L2}=\SI{10}{\kilo\ohm}$) at \SI{100}{\micro\ampere}. Element values: see text; topology and capacitor values after~\cite{yi2018biological}.\owncredit{\file{g3c_4_two_device.py}}}
+\label{G3c:fig:yi}
+\end{figure}
+
+\section{Program 5: a small spiking classifier}\label{G3c:sec:class}
+
+\paragraph{Set-up.} This is the end-to-end sample program. The task is ``two moons'' (two interleaved half-circles, Gaussian noise 0.15, 400 training and 400 test points, generated in the script). Two inputs pass through fixed random weights (the ``synapses'') and become input currents $I_j=\SI{0.35}{\milli\ampere}+\SI{0.25}{\milli\ampere}\,(\mathbf w_j\cdot\mathbf x+b_j)$, clipped to 0--\SI{0.8}{\milli\ampere}. These drive $N=40$ of our LIF neurons ($C=\SI{1}{\nano\farad}$). Each neuron's output is its spike count in \SI{200}{\micro\second} (rate code, up to about 40 spikes). A linear read-out with two output units is trained by ridge regression, and the class is the larger output (winner-take-all). This is an ``extreme learning machine'': only the read-out is trained, which is the simplest learning that a crossbar of fixed synapses plus trainable output weights would support. The non-monotonic f--I curve, including the latch-up above \SI{0.67}{\milli\ampere}, is used as it is. The read-out is trained on the ideal rates and then tested on (i) the ideal rates, (ii) integer spike counts with a fixed threshold, and (iii) spike counts with every cycle's $\Vset$ drawn with 3\,\% or 10\,\% spread.
+
+\paragraph{Results} (mean $\pm$ SD over 10 seeds; each seed draws new data and new weights). Linear classifier on the raw inputs: $0.876\pm0.015$. Ideal VO$_2$ neurons: $0.984\pm0.009$. Spike counts: $0.972\pm0.025$. With 3\,\% threshold noise: $0.968\pm0.034$. With 10\,\%: $0.929\pm0.086$ (Fig.~\ref{G3c:fig:class}). The 40 nonlinear neurons do what a hidden layer should: they bend the decision boundary around the moons. Counting noise and 3\,\% threshold noise cost about 1.5\,\% accuracy on average, but the seed-to-seed scatter grows. 10\,\% noise costs about 5\,\%, with a few bad seeds. Training the read-out on noisy counts would recover part of this; we did not do it, to keep the comparison clean. The toy task says nothing about scale. It shows only that the device's f--I curve is a usable activation function and that a 3\,\% threshold spread is tolerable for rate coding.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3c/G3c_classifier}
+\caption{Rate-coded classifier with 40 simulated R5C5 neurons. (a)~Training data and decision regions of the ideal network (seed 0). (b)~Test accuracy (mean and SD of 10 seeds) for a linear classifier without neurons, for ideal rates, for integer spike counts in \SI{200}{\micro\second}, and for spike counts with 3\,\% and 10\,\% threshold noise.\owncredit{\file{g3c_5_classifier.py}}}
+\label{G3c:fig:class}
+\end{figure}
+
+\section{What would be needed on the bench}\label{G3c:sec:bench}
+
+\begin{table}[H]
+\centering\small
+\caption{Bench realisation of the programs with the lab's parts (capacitors \SI{100}{\pico\farad}--\SI{1}{\micro\farad}; resistors 4.7, 10, \SI{22}{\kilo\ohm}).}
+\label{G3c:tab:bench}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+Program & Elements & Main risk \\
+\midrule
+1 LIF / oscillator & myDAQ output $V_0$, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$ parallel to the device; scope on the node. $V_0$ \SIrange{3.7}{7.0}{\volt} (\SI{4}{\volt} $\to$ about \SI{60}{\kilo\hertz}) & cable and needle capacitance adds to $C$; $\Vset$ drift; peak discharge current of tens of mA \\
+2 stochastic & as 1, record many periods, histogram of the period & separating drift from noise needs hundreds of cycles \\
+3 coincidence & AWG pulses through a large series resistor (as a current source) on top of a DC bias & DC threshold may not hold for \si{\micro\second} pulses (Task~4) \\
+4 two-device & two switching devices on one chip, two supplies $\pm$\SI{2.65}{\volt}, $C_1$, $C_2$ in the nF range, \SI{4.7}{\kilo\ohm} & only 1 of 5 devices switched below \SI{4}{\volt}; needs four probes \\
+5 classifier & needs many neurons: not feasible on a probe station & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Yi et al.\ report about \SI{1}{\nano\farad} of cable stray capacitance in their discrete set-up~\cite{yi2018biological}. If ours is similar, the smallest practical $C$ on the bench is of order \SI{1}{\nano\farad}, which is exactly the value used here.
+
+\section{Comparison with literature}\label{G3c:sec:lit}
+
+\begin{table}[H]
+\centering\small
+\caption{Our simulated neuron (from measured R5C5 parameters) next to published Mott-device neurons.}
+\label{G3c:tab:lit}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Work & Device & Numbers & Note \\
+\midrule
+This chapter (simulation) & \VO{} nanogap R5C5, $\Vset=\SI{2.79}{\volt}$ & 0.09--\SI{0.67}{\milli\ampere} window; up to \SI{207}{\kilo\hertz} at \SI{1}{\nano\farad}; \SI{3.8}{\nano\joule}$\times C/\si{\nano\farad}$ (capacitor energy) & measured $I(V)$, assumed dynamics \\
+Yi 2018~\cite{yi2018biological} & \VO{} crossbars 50--\SI{600}{\nano\meter}, thresholds 0.4--\SI{1.3}{\volt} & CV of threshold 7--13\,\%; $>2.66\times10^7$ cycles; 23 behaviours; ISI \SI{29.3}{\micro\second} at \SI{82.5}{\micro\ampere} & measured, discrete R, C \\
+Pickett 2013~\cite{pickett2013scalable} & two \NbO{} Mott memristors & all-or-nothing spiking with gain, periodic spiking & first scalable neuristor \\
+Liu 2023 review~\cite{liu2023artificial} & \NbO{} 1R1C LIF; \VO{} Joule-heated LIF & \NbO: \SI{0.8}{\milli\ampere}, about \SI{1}{\mega\hertz}; \VO: \SI{20}{\milli\ampere}, about \SI{10}{\mega\hertz} & Table~3 of the review \\
+Posa 2023~\cite{posa2023interplay} & same \VO{} nanogap family & $\Vset=\SI{1.71}{\volt}$ ($\RS=\SI{380}{\ohm}$); $10^4$--$10^5$ cycles; switches in both polarities & group's device \\
+Schmid 2024~\cite{schmid2024picosecond} & same family, broadband circuit & set by \SI{20}{\pico\second}, $\le\SI{1.7}{\volt}$ pulses (incident amplitude in the \SI{50}{\ohm} line; up to about twice that across a high-resistance device), \SI{15}{\pico\second} incubation, a few fJ; reset in 100s of ps & intrinsic speed limit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The comparison says two things. First, our simulated rates (tens to hundreds of kHz at nF) and energies (nJ) are set by the external $C$ and by our high $\Vset$ and leak, not by the material. The same family of devices sets in \SI{15}{\pico\second} with femtojoule energies when driven in a matched \SI{50}{\ohm} circuit~\cite{schmid2024picosecond}. A neuron with on-chip fF capacitors would be limited by the thermal reset time (hundreds of ps in~\cite{schmid2024picosecond}, \SIrange{0.12}{1.05}{\micro\second} measured on device 2p2 in our set-up), not by $\tau_m$. Second, our device's $\Vset$ of \SI{2.79}{\volt} is higher than in the group's paper (\SI{1.71}{\volt}~\cite{posa2023interplay}) and than in Yi's crossbars, so all energies here are pessimistic for the technology.
+
+\begin{ourlab}
+\textbf{What to say in the talk.}
+\begin{itemize}
+\item ``Our device is already a leaky integrate-and-fire neuron. Put a capacitor in parallel and inject a current. With our measured numbers it would fire between \SI{0.09}{\milli\ampere} and \SI{0.67}{\milli\ampere}, at tens of kHz for \SI{1}{\nano\farad}.''
+\item ``The Task-5 oscillator we designed is exactly this neuron with a voltage drive. Including the measured leak, I expect about \SIrange{55}{60}{\kilo\hertz} (\SIrange{45}{70}{\kilo\hertz} over the drift of $\Vset$) rather than \SI{100}{\kilo\hertz} at \SI{4}{\volt} through \SI{10}{\kilo\ohm}; this is a model prediction, not a measurement.''
+\item ``The threshold spread makes it a probabilistic neuron. In simulation a 3\,\% spread still allows about 97\,\% accuracy in a small rate-coded classifier.''
+\end{itemize}
+\textbf{What not to claim.}
+\begin{itemize}
+\item That we \emph{measured} any spiking. None of this was measured; Task~5 was not done.
+\item That the 3\,\% is intrinsic stochasticity. It is mostly drift over 4 loops.
+\item That the neuron is energy-efficient. \SI{3.8}{\nano\joule} per spike at \SI{1}{\nano\farad} (the capacitor energy alone; the energy dissipated in the device per cycle is 1.6 to 2.8 times more) is about $7\times10^5$ times the brain estimate of \SI{5.6}{\femto\joule}~\cite{yi2018biological} (a per-synaptic-event figure) and about $10^3$ times the roughly \SI{4}{\pico\joule} of a cortical action potential (the energy-definitions table of Chapter~\ref{ch:A3}). The leak alone takes \SI{0.24}{\milli\watt} near threshold.
+\item That the DC threshold holds for short pulses. Task~4 showed no set at \SI{9}{\volt} for \SI{333}{\nano\second}.
+\item A link to quantum neural networks. These are classical, thermally driven relaxation neurons. The honest link is that stochastic binary units and coupled oscillators are also the hardware targets of probabilistic and Ising-type computing.
+\end{itemize}
+\textbf{Small estimate to show on a slide:} $E_C=\tfrac12C(\Vset^2-\Vreset^2)=\tfrac12\cdot\SI{1}{\nano\farad}\cdot(2.79^2-0.29^2)\,\si{\volt\squared}=\SI{3.8}{\nano\joule}$. Rheobase $I_\mathrm{min}=I_\mathrm{HRS}(\Vset)=\SI{92}{\micro\ampere}$, not $\SI{2.79}{\volt}/\SI{40}{\kilo\ohm}=\SI{70}{\micro\ampere}$.
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{How is your device a neuron? A neuron integrates; your device only switches.}{The device alone is the nonlinear ``ion channel''; the capacitor in parallel is the membrane. Below threshold, $C\,dV/dt=I_\mathrm{in}-I_\mathrm{HRS}(V)$ is a leaky integrator. At $\Vset$ the metallic transition discharges $C$ (the spike), and the reset at the holding current re-arms it. Without the capacitor there is no integration.}
+
+\QA{Why is the rheobase not $\Vset/\RHRS$?}{Because the leak is not ohmic. The chord resistance falls from \SI{49}{\kilo\ohm} to \SI{31}{\kilo\ohm} before the set, so the current needed to hold the node at $\Vset$ is the measured set current, \SI{92 \pm 4}{\micro\ampere}, not \SI{70}{\micro\ampere}.}
+
+\QA{What limits the firing rate?}{In our circuit, the charging time $\sim\RHRS C$ (tens of \si{\micro\second} at \SI{1}{\nano\farad}). At small $C$, the device's own reset (thermal relaxation, \SIrange{0.12}{1.05}{\micro\second} measured on 2p2; hundreds of ps for optimised devices~\cite{schmid2024picosecond}). There is also an upper current limit: above $I_\mathrm{hold}$ the LRS latches and firing stops (excitation block).}
+
+\QA{Is the spread of $\Vset$ useful noise or a defect?}{Our 4 loops show a monotonic drift (\SIrange{2.90}{2.67}{\volt}), so we cannot claim noise. If it were i.i.d.\ noise, a 3\,\% spread would give ISI CVs of 0.04--0.09 and a sigmoidal firing probability, the basis of stochastic computing. Drift, by contrast, is a calibration problem. Hundreds of oscillation periods would separate the two.}
+
+\QA{How would you build the Yi neuron with our chip?}{Two switching devices (we found only one of five below \SI{4}{\volt}), two DC supplies of about $\pm\SI{2.65}{\volt}$ scaled to our $\Vset$, nF capacitors and a \SI{4.7}{\kilo\ohm} coupling resistor. In simulation this gives tonic spiking at 40--\SI{120}{\micro\ampere} and bursting when $C_2\ll C_1$.}
+
+\QA{Your Task-5 estimate was \SI{100}{\kilo\hertz}; is that right?}{It neglected the device leak. With the measured leak, the node relaxes towards about \SI{3.0}{\volt} instead of \SI{4}{\volt}, and the model gives about \SI{60}{\kilo\hertz} (consolidated over our chapters 55 to \SI{60}{\kilo\hertz}; up to \SI{70}{\kilo\hertz} for the lowest $\Vset$; for the highest $\Vset$ of \SI{2.90}{\volt}, \SI{4}{\volt} is so close to the lower edge of the window that the frequency is low or zero). The order of magnitude is right; the number is lower. The report itself flagged that the leak would lengthen the period.}

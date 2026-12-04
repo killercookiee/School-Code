@@ -1,0 +1,199 @@
+{
+ "id": "X2",
+ "title": "Uncertainty budgets of our results",
+ "summary": "Every reported quantity of the lab was re-derived from the raw files with a GUM-style budget (Type A/B, rectangular bounds from data sheets). The DC reference resistance is 5.17 +- 0.03 kOhm (report +-0.01): the RS display digit and a possible AI0/AI1 gain mismatch (upper bound 23 Ohm) dominate, while a common gain cancels in R = RS[(g0/g1)(V0/V1)-1]. The pulsed value is 5.04 +- 0.09 kOhm (report +-0.06), dominated by the CH1 gain ratio between two vertical ranges; DC and pulsed then agree at 1.4 sigma. T_IMT is 60.4 +- 2.1 C on heating after the -0.35 K IEC 60751 correction, limited by the myDAQ DMM spec (+-3.35 K bound); the shortfall against 340 K is 6.5 +- 2.1 K and survives the worst case there; but crystals span 65-68 C, the loop centre lies 5.6-8.5 K below that range and about 3 K below the group's nanogap device, and the settled quote is 61 +- 1 C / 58 +- 1 C for the reproducibility with about 2 K more on the absolute scale (S1). V_set drift is suggestive only (rank p = 0.08), t50 = 0.12 +- 0.01 us (device 2p2, recorded by the supervisor; evaluation ours) is insensitive to the 50 ns smoothing, and the 'set <= 10 ns' covers only the first halving of R.",
+ "key_numbers": [
+  {
+   "quantity": "SMD resistor, DC",
+   "value": "5.17 +- 0.03 kOhm; R/RS = 2.3822",
+   "source_key": "own",
+   "where_in_source": "analysis/X2/x2_output.txt (2)"
+  },
+  {
+   "quantity": "SMD resistor, pulsed",
+   "value": "5.04 +- 0.09 kOhm (CH1 gain two ranges 63 Ohm, eta 52 Ohm)",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (7)"
+  },
+  {
+   "quantity": "series resistance of needles on one pad",
+   "value": "<= 1.8 Ohm from eta = 0.983",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (7)"
+  },
+  {
+   "quantity": "myDAQ DMM accuracy, 2 kOhm range",
+   "value": "+-(0.8 % + 3 Ohm), resolution 1 Ohm, lead resistance excluded",
+   "source_key": "ni2019mydaq",
+   "where_in_source": "Table 7"
+  },
+  {
+   "quantity": "myDAQ AI absolute accuracy at full scale, 10 V",
+   "value": "22.8 mV typ, 38.9 mV max",
+   "source_key": "ni2019mydaq",
+   "where_in_source": "Table 1"
+  },
+  {
+   "quantity": "OWON XDS3102A DC gain accuracy / ADC",
+   "value": "1.5 % (>= 5 mV/div), 2 % at 2 mV/div, 3 % at 1 mV/div (XDS3102A row); 12 bit; rise <= 3.5 ns",
+   "source_key": "owon2023xds3000",
+   "where_in_source": "vertical system table, p.3-4"
+  },
+  {
+   "quantity": "IEC 60751 coefficients and class B",
+   "value": "A = 3.9083e-3, B = -5.775e-7; class B +-(0.3+0.005|t|) C",
+   "source_key": "tisbaa275rtd",
+   "where_in_source": "section 1.1, Table 1-1"
+  },
+  {
+   "quantity": "T_IMT heating / cooling",
+   "value": "60.4 +- 2.1 C / 57.7 +- 2.1 C (after -0.35 K CVD correction); settled quote 61 +- 1 C / 58 +- 1 C (reproducibility), absolute scale about 2 K more (S1)",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (4)"
+  },
+  {
+   "quantity": "ramp near transition",
+   "value": "+5.06 K/min heating, -4.68 K/min cooling; lag tau <= 17 s only if the device lags the sensor (a sensor lagging the chip narrows the loop, ~0.17 K per s, not bounded this way)",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (4)"
+  },
+  {
+   "quantity": "bulk VO2 MIT",
+   "value": "340 K (crystal values span 65-68 C; S1)",
+   "source_key": "pouget2021basic",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "V_set drift",
+   "value": "-69 +- 11 mV/loop (regression p=0.025), rank two-sided p=0.083, three cycles p=0.23",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (3)"
+  },
+  {
+   "quantity": "relative uncertainty of s",
+   "value": "[2(n-1)]^-1/2 = 41 % for n = 4",
+   "source_key": "jcgm2008gum",
+   "where_in_source": "4.3.2 Note"
+  },
+  {
+   "quantity": "t50 of device 2p2 (readout 0.60-0.95 V entered; recorded by the supervisor)",
+   "value": "120 +- 25 ns s.d. (8 levels, one shot each); 116-130 ns over smoothing/definition variants",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (8)"
+  },
+  {
+   "quantity": "set of device 2p2",
+   "value": "R 21.8 -> 10.7 kOhm between 186 and 196 ns; delay 30-40 ns after plateau, 50-60 ns after edge half-height; 5.9 kOhm at 246 ns",
+   "source_key": "own",
+   "where_in_source": "x2_output.txt (9)"
+  }
+ ],
+ "sources": [
+  {
+   "key": "ni2019mydaq",
+   "doi": "",
+   "title": "NI myDAQ Device Specifications",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "AI full-scale accuracy, DMM 0.8 %+3 Ohm, 2 mA AO."
+  },
+  {
+   "key": "owon2023xds3000",
+   "doi": "",
+   "title": "XDS3000 Technical Specifications",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "12 bit, 100 MHz, 3.5 ns, DC gain 1.5 % (>= 5 mV/div), no internal 50 Ohm on XDS3102A."
+  },
+  {
+   "key": "siglent2017sdg1000x",
+   "doi": "",
+   "title": "SDG1000X Data Sheet",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "150 MSa/s, arb jitter 6.7 ns pk-pk, +-5 V into 50 Ohm."
+  },
+  {
+   "key": "tisbaa275rtd",
+   "doi": "",
+   "title": "A Basic Guide to RTD Measurements",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "IEC 60751 CVD coefficients, class tolerances, two-wire lead error."
+  },
+  {
+   "key": "jcgm2008gum",
+   "doi": "",
+   "title": "JCGM 100:2008 GUM",
+   "year": 2008,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Type A/B, rectangular bound, u(s)/s, two significant digits."
+  },
+  {
+   "key": "yageo2022rcl",
+   "doi": "",
+   "title": "YAGEO RC_L chip resistor specification V.12",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "4-digit marking = 1 %/0.5 % part; 0805 TCR 100 ppm/K."
+  },
+  {
+   "key": "pouget2021basic",
+   "doi": "10.5802/crphys.74",
+   "title": "Basic aspects of the metal-insulator transition in VO2: a critical review",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Bulk MIT at 340 K."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/X2/x2_T_budget.png",
+   "caption": "Standard-uncertainty budget of T_IMT (heating); DMM dominates, u_c = 2.1 K",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/X2/x2_vset_pulsed.png",
+   "caption": "V_set per loop with step bars and trend; budget of the pulsed SMD resistance",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One table: quantity, value with honest digits, dominant uncertainty (summary table of X2).",
+  "Bar chart of the T_IMT budget: the DMM, not the 0.26 K digit, limits the temperature.",
+  "Three methods for the SMD resistor: meter 5.20, DC 5.17 +- 0.03, pulsed 5.04 +- 0.09; contacts <= 2 Ohm."
+ ],
+ "exam_questions": [
+  {
+   "q": "Is the 470 Ohm excess contact resistance?",
+   "a": "No: same-pad eta = 0.983 allows <= 2 Ohm; pulsed value independent of RS and meter is still 5.04 +- 0.09 kOhm, 7 % above nominal."
+  },
+  {
+   "q": "How accurate is T_IMT?",
+   "a": "61 +- 1 C / 58 +- 1 C for the reproducibility; the absolute scale has about +-2 K standard uncertainty, dominated by the myDAQ DMM spec (0.8 % + 3 Ohm = +-3.35 K bound); linear formula reads 0.35 K high."
+  },
+  {
+   "q": "Can you quote a relative difference to 68 C?",
+   "a": "Not in Celsius; give kelvin differences: the loop centre is 5.6-8.5 K below the crystal range 65-68 C (2 % in kelvin) and about 3 K below the group's nanogap device."
+  },
+  {
+   "q": "Is the V_set drift real?",
+   "a": "Suggestive only: rank p = 0.08 two-sided, three like-for-like cycles p = 0.23."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Report: DC 5.17 +- 0.01 kOhm; budget gives +-0.03 (gain mismatch term is an upper bound from a full-scale spec that does not separate gain and offset).",
+  "Report: pulsed +-0.06 kOhm and 2 sigma gap; budget +-0.09 kOhm, gap 1.4 sigma.",
+  "Report: T_IMT +-1 C; budget +-2.1 K, and the linear-formula offset (-0.35 K) was not corrected.",
+  "Report: t50 limited by the 50 ns average; recomputation shows the average changes t50 by < 5 ns; the 'eight shots' are eight readout levels.",
+  "Handheld meter model unknown; its accuracy and the class of the Pt1000 are assumptions; terminator tolerance assumed +-2 %; Pt1000 test current (1 mA from lab notes) not in the data sheet.",
+  "Meter-scale-error hypothesis (+3 %) reconciling meter, DC and pulsed SMD values is only a 1-sigma hypothesis; the resistor stays ~7 % above its 1 % nominal regardless."
+ ]
+}

@@ -1,0 +1,183 @@
+\chapter{Reservoir and physical computing with dynamic devices}\label{ch:E4}
+
+\begin{takeaways}
+\begin{itemize}
+\item Reservoir computing (RC) trains \emph{only} a linear readout $y=W_{\mathrm{out}}x$; the recurrent part is a fixed dynamical system. A physical reservoir needs four properties: high dimensionality, nonlinearity, fading memory (the echo state property) and separation~\cite{tanaka2019recent}. A volatile \VO{} nanogap has the second and third built in.
+\item One nonlinear node is enough. Appeltant et al.\ replaced a network by a single node with delayed feedback, time-multiplexed into $N=400$ ``virtual nodes''. With the node time constant $T=\SI{10}{\milli\second}$, the experiment reached a word error rate of \SI{0.2}{\percent} on TI-46 spoken digits; the best virtual-node spacing was $\theta\approx0.2\,T$~\cite{appeltant2011information}.
+\item The same rule worked in a nanodevice: a \SI{375}{\nano\meter} spin-torque oscillator with a relaxation of a few hundred ns, read every $\theta=\SI{100}{\nano\second}$ (``about one fifth'' of the relaxation), gave up to \SI{99.6}{\percent} spoken-digit recognition with 400 virtual neurons~\cite{torrejon2017neuromorphic}.
+\item Volatile memristor reservoirs work in hardware but are slow: \ce{TiO_x}/\ce{TaO_y} devices with $t_0\approx\SI{400}{\micro\second}$ gave a \SI{0.4}{\percent} word error rate and a H\'enon-map NRMSE of 0.046~\cite{zhong2021dynamic}; a fully analog system of 24 Ti/\ce{TiO_x}/Pd devices reached \SI{96.6}{\percent} on ECG arrhythmia and \SI{97.9}{\percent} on gestures~\cite{zhong2022memristor}.
+\item \VO{} reservoirs so far are simulations: thermally coupled \VO{} ``neuristors'' with a thermal time $\tau_{\mathrm{th}}\approx\SI{241}{\nano\second}$ reached \SI{96}{\percent} on MNIST in a simulated array~\cite{zhang2024collective}. The host group moved a \ce{Ta2O5} memristor reservoir from \SI{1}{\milli\second} to \SI{1}{\micro\second} pulses by raising the drive by \SI{0.2}{\volt}~\cite{molnar2026high}.
+\item The relaxation measured on our chip ($t_{50}=\SI{0.12}{\micro\second}$, device 2p2, supervisor's data; not measured on R5C5) sets $\theta\approx0.2\,t_{50}\approx\SI{24}{\nano\second}$, i.e.\ about one sample of our \SI{30}{\mega\sample\per\second} generator. With 50 virtual nodes one input would take $\approx\SI{1.2}{\micro\second}$ ($\approx\SI{0.8}{\mega\hertz}$ input rate); at one full generator sample, $\theta=\SI{33}{\nano\second}$, it is \SI{1.65}{\micro\second} ($\approx\SI{0.6}{\mega\hertz}$). In a toy model of such a node the NARMA-10 error is lowest for $\theta/T\approx0.3$--0.5, i.e.\ one to two generator samples (own simulation, Fig.~\ref{E4:fig:toy}); the toy shows the timing window, not a competitive score.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A recurrent neural network has a state $x(n)$ that depends on the present input $u(n)$ and on its own past. In the echo state network (ESN) form~\cite{tanaka2019recent}
+\begin{equation}
+x(n)=f\bigl(W_{\mathrm{in}}u(n)+W\,x(n-1)\bigr),\qquad y(n)=W_{\mathrm{out}}\,x(n),
+\label{E4:eq:esn}
+\end{equation}
+with $f$ an element-wise nonlinearity. Recurrent networks are ``notoriously difficult to train''~\cite{appeltant2011information}. The idea of reservoir computing, proposed independently as the ESN by Jaeger and as the liquid state machine (LSM) by Maass, Natschl\"ager and Markram~\cite{maass2002real,jaeger2004harnessing,tanaka2019recent}, is to fix $W_{\mathrm{in}}$ and $W$ at random and train only $W_{\mathrm{out}}$. That last step is a linear least-squares problem,
+\begin{equation}
+W_{\mathrm{out}}=Y X^{\mathsf T}\bigl(XX^{\mathsf T}+\lambda\mathbb{1}\bigr)^{-1},
+\end{equation}
+where the columns of $X$ are collected reservoir states, $Y$ the targets and $\lambda$ a small ridge parameter. The reservoir works like a kernel: it maps the input history nonlinearly into a high-dimensional space where the classes become linearly separable~\cite{tanaka2019recent}.
+
+Because the reservoir is never trained, it does not have to be software. \emph{Any} physical system whose response to an input sequence is reproducible and meets four requirements can serve~\cite{tanaka2019recent}:
+\begin{enumerate}
+\item \textbf{High dimensionality}: many independent signals can be read out.
+\item \textbf{Nonlinearity}: inputs that are not linearly separable become separable.
+\item \textbf{Fading memory} (echo state property): the state depends on the recent past but not on the far past.
+\item \textbf{Separation}: different inputs give different states, yet small noise does not change the class.
+\end{enumerate}
+Tanaka et al.\ add the common rule of thumb that a reservoir works best close to, but not beyond, a transition from ordered to chaotic dynamics (the ``edge of chaos'')~\cite{tanaka2019recent}. That rule is not universal: a simulated \VO{} neuristor reservoir performed best \emph{without} long-range order~\cite{zhang2024collective}.
+
+\paragraph{Time multiplexing: one device, many nodes.} Physical nodes are expensive, so Appeltant et al.\ built the reservoir from \emph{one} nonlinear node with delayed feedback~\cite{appeltant2011information}. The input $u(k)$ is held for one delay period $\tau$ and multiplied by a random mask $M$ that changes every $\theta=\tau/N$. The node's response at the $N$ instants $t-\tau+i\theta$ are the ``virtual nodes''. They are coupled to each other because the node cannot follow the input instantly: if $\theta$ is shorter than the node time constant $T$, each virtual node still carries part of the previous one. Their node obeyed
+\begin{equation}
+T\,\dot X(t)=-X(t)+\frac{\eta\,[X(t-\tau)+\gamma J(t)]}{1+[X(t-\tau)+\gamma J(t)]^{p}},
+\label{E4:eq:mg}
+\end{equation}
+a Mackey--Glass nonlinearity with feedback strength $\eta$, input scaling $\gamma$ and masked input $J(t)=M\times I(t)$~\cite{appeltant2011information}. The trade-off they measured is the key design rule for any device: for $\theta\ll T$ the node averages the input away; for $\theta\gg T$ the virtual nodes decouple; the optimum was $\theta\approx0.2\,T$~\cite{appeltant2011information}. Fig.~\ref{E4:fig:appeltant} shows the scheme.
+
+\paragraph{Why this connects to our device.} A volatile \VO{} nanogap has a strongly nonlinear $I(V)$ (it switches at \Vset) and a memory that fades: after a pulse it returns to the high-resistance state in $t_{50}={}$\SIrange{0.12}{1.05}{\micro\second}, depending on the readout voltage (device 2p2 of our chip, recorded by the supervisor; LAB\_CONTEXT). These are requirements 2 and 3. Requirement 1 can come from time multiplexing. So one nanogap is, in principle, a complete reservoir node.
+
+\paragraph{Beyond reservoirs: physical computing in general.} Wright et al.\ went further and \emph{trained} the parameters of physical systems (a vibrating plate, a transistor circuit, optical second-harmonic generation) with back-propagation, using the real device for the forward pass and a differentiable digital model only for the gradient (``physics-aware training'')~\cite{wright2022deep}. Jaeger, Noheda and van der Wiel argue that such machines need a theory of computing that differs from Turing's symbolic model, since ``a CC computation is the evolution of a dynamical system'' and digital machines ``can exploit only a single kind of physical phenomenon, namely bistable switching''~\cite{jaeger2023toward}. Kaspar et al.\ place this in the wider programme of ``intelligent matter'' that learns and stores information in its structure~\cite{kaspar2021rise}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/E4/appeltant_fig1}
+\caption{(a) A conventional reservoir: random fixed recurrent network, trained linear output layer. (b) The same function from one nonlinear (NL) node with delayed feedback: the delay loop of length $\tau$ is divided into virtual nodes spaced by $\theta$. (c) Input preparation: sample-and-hold $I(t)$, multiplied by a mask to give $J(t)$. What to see: the only hardware is one nonlinear element and a delay; for our \VO{} the ``NL'' box would be the nanogap and $\theta$ would be tens of ns.\credit{appeltant2011information}{Fig.~1a--c}{CC BY-NC-SA 3.0}}
+\label{E4:fig:appeltant}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Foundations and reviews}
+
+\source{tanaka2019recent}{Tanaka et al.\ 2019, Neural Networks}
+A 64-page review (CC BY; arXiv version opened) of physical reservoirs: electronic, photonic, spintronic, mechanical, biological and memristive. It gives Eq.~\eqref{E4:eq:esn}, states that the ESN and LSM were proposed independently and that in both ``the weights on the recurrent connections in the reservoir are not trained but only the weights in the readout''. It lists the four requirements above and the standard benchmarks (Table~2 of the review): spoken digit recognition, waveform classification, chaotic and NARMA time-series prediction, channel equalisation, memory capacity. It reports that an optoelectronic delay reservoir classified a million words per second, with a virtual-node rate of about \SI{17}{\giga\hertz}. For memristors (as of 2018) it notes that most network-type memristive reservoirs were circuit simulations and that the Du et al.\ device was ``not a network of memristors but a group of independent memristors''. \emph{Trust:} high; widely cited. It predates the 2019--2024 memristor and \VO{} work.
+
+\source{appeltant2011information}{Appeltant et al.\ 2011, Nat.\ Commun.}
+Single Mackey--Glass node (an electronic circuit, $T=\SI{10}{\milli\second}$) with a digitally implemented delay loop (ADC and DAC), $N=400$ virtual nodes, $\theta=0.2\,T$. TI-46 spoken digits (500 utterances, 5 female speakers, cochlear pre-processing into 86 channels): word error rate \SI{0.2}{\percent} in experiment and \SI{0.14}{\percent} in simulation, against \SI{0.2}{\percent} for a 308-node software reservoir. NARMA-10 (simulation only): NRMSE $=0.15$, compared with 0.18 for a 100-node reference reservoir and 0.4 for a linear shift register; ``NRMSE values below this level require a nonlinear reservoir''. The optimum $\theta\approx0.2\,T$ and the reason for it (averaging versus loss of coupling) are stated explicitly. \emph{Trust:} high; this is the paper that made single-device reservoirs practical. Note that the delay and the masking were digital, so the hardware was a hybrid.
+
+\source{maass2002real}{Maass, Natschl\"ager and Markram 2002, Neural Comput.}
+The liquid state machine: a fixed recurrent network of spiking neurons whose transient (``liquid'') state is read by trained readouts, for real-time computation on continuous input streams ``without stable states''. Only the title and metadata were checked here (via Crossref); the content is summarised from the Tanaka review~\cite{tanaka2019recent}. Jaeger's companion ESN result, prediction of a chaotic system with a reservoir, was published in \emph{Science}~\cite{jaeger2004harnessing} (metadata checked; full text not opened).
+
+\subsection{Nanodevice reservoirs that exploit their own relaxation}
+
+\source{torrejon2017neuromorphic}{Torrejon et al.\ 2017, Nature}
+One magnetic-tunnel-junction vortex oscillator, a \SI{6}{\nano\meter} FeB free layer \SI{375}{\nano\meter} in diameter. The input current changes the oscillation amplitude ``with a relaxation time inducing a few hundred nanoseconds memory of past inputs''. The amplitude envelope is sampled every $\theta=\SI{100}{\nano\second}$, ``about one fifth of the oscillators' relaxation time'', giving $N=400$ virtual neurons (the authors describe them as ``neurons coupled in time'' through the oscillator's relaxation). TI-46 spoken digits: up to \SI{99.6}{\percent} with cochlear filtering, comparable to the \SIrange{95.7}{99.8}{\percent} of larger electronic or optical systems; with plain spectrograms the oscillator raised the rate by \SI{70}{\percent} to up to \SI{80}{\percent} (accepted arXiv version opened). \emph{Trust:} high; it is the closest analogue to a single-\VO{}-nanogap reservoir: a nanoscale, nonlinear device with sub-\si{\micro\second} memory read by an oscilloscope.
+
+\source{zhong2021dynamic}{Zhong et al.\ 2021, Nat.\ Commun.}
+Ti/\ce{TiO_x}/\ce{TaO_y}/Pt dynamic memristors. The current decays after a write with a fitted characteristic time $t_0\approx\SI{400}{\micro\second}$. Masked inputs create virtual nodes in the time domain; several devices run in parallel. Results: waveform classification NRMSE 0.14, spoken digits word error rate \SI{0.4}{\percent}, H\'enon-map prediction NRMSE 0.046, about half that of a software reservoir. \emph{Trust:} high (CC BY).
+
+\source{zhong2022memristor}{Zhong et al.\ 2022, Nat.\ Electron.}
+A \emph{fully analog} reservoir: 24 Ti/\ce{TiO_x}/Pd (110/80/\SI{50}{\nano\meter}) cross-point dynamic memristors as the reservoir and a non-volatile memristor array as the readout, so no ADC is needed between the layers. ECG arrhythmia detection (MIT-BIH, heartbeats re-sampled at \SI{72}{\hertz}, \SI{700}{\milli\second} per beat): \SI{96.6}{\percent}, against a software baseline of \SI{98.2}{\percent}. Gesture recognition: \SI{97.9}{\percent}. Against a digital RC system the accuracy loss was \SI{1.1}{\percent} on average while power fell by ``more than \SI{99.9}{\percent}''. \emph{Trust:} numbers are from the CC BY Research Square preprint; the published version is paywalled and may differ in detail. The power comparison is an estimate (described in their supplement), not a wall-plug measurement.
+
+\source{du2017reservoir}{Du et al.\ 2017, Nat.\ Commun.}
+88 WOx memristors with a short-term-memory time constant ``around \SI{50}{\milli\second}'' formed a reservoir for handwritten digits (\SI{88.1}{\percent} on 2000 test images) and for time-series prediction. They observe that inputs must arrive at intervals comparable to the decay constant, and that devices ``with different internal time constants'' help. \emph{Trust:} high (CC BY). Chapter~\ref{ch:D4} treats it in detail. A follow-up of the same group, ``Temporal data classification and forecasting using a memristor-based reservoir computing system''~\cite{moon2019temporal}, is paywalled and was not opened; no numbers are taken from it.
+
+\subsection{\VO{} and the host group}
+
+\source{zhang2024collective}{Zhang et al.\ 2024, Nat.\ Commun.}
+``Thermal neuristors'': \VO{} relaxation oscillators that interact only through heat flowing to their neighbours. The single devices are real, and the large arrays are simulated with a model calibrated on them. The model has three time scales: the metallic RC time $\tau_{\mathrm{met}}\approx\SI{187}{\nano\second}$, the thermal time $\tau_{\mathrm{th}}=R_{\mathrm{th}}C_{\mathrm{th}}\approx\SI{241}{\nano\second}$, and the insulating RC time $\tau_{\mathrm{ins}}\approx\SI{7.57}{\micro\second}$. A simulated array used as a spiking reservoir reached \SI{96}{\percent} test accuracy on MNIST and also predicted chaotic (Kuramoto--Sivashinsky) dynamics. The best reservoirs did \emph{not} show long-range order, which ``challenges'' the view that near-critical states are best for computing. \emph{Trust:} good physics, but simulated networks. Its $\tau_{\mathrm{th}}$ is within a factor of two of the $t_{50}$ of device 2p2 on our chip.
+
+\source{velichko2020reservoir}{Velichko et al.\ 2020, IOP Conf.\ Ser.\ Mater.\ Sci.\ Eng.}
+Two relaxation oscillators built on \VO{} switches with an S-shaped $I(V)$, coupled thermally (one switch turning on emits heat that lowers its neighbour's threshold), form a tiny reservoir. The readout is the degree of high-order synchronisation of the two oscillators, and with one output neuron it solves XOR, a problem a single linear neuron cannot. \emph{Trust:} a short conference paper; the results come from an oscillator and thermal-coupling \emph{model}, not from measured devices (arXiv version opened). It shows that two \VO{} devices already give a nonlinear feature space.
+
+\source{molnar2026neural}{Moln\'ar et al.\ 2025/26, Adv.\ Electron.\ Mater.}
+The host group (BME and partners) uses the \emph{voltage-dependent switching speed} of memristors as the computing resource. One non-volatile \ce{Ta2O5} memristor plus one volatile \VO{} device detect a neural spike pattern in noise, fire one pulse and reset themselves. Two non-volatile memristors with tuned forgetting times learn and predict an external dynamical system. It is a reservoir in the Appeltant spirit: few devices, rich dynamics. \emph{Trust:} high (CC BY); numbers are in the arXiv preprint and in Chapter~\ref{ch:B6}. On a NARMA2 task the follow-up quotes NMSE $=3.03\times10^{-3}$ for this two-channel circuit, against $3.13\times10^{-3}$ reported earlier with 90 volatile memristors~\cite{molnar2026high}.
+
+\source{molnar2026high}{Moln\'ar et al.\ 2026, arXiv preprint}
+\ce{Ta2O5} memristors as a reservoir layer. Positive pulses write, negative offset pulses make the device forget, and the offset sets the forgetting time. With six channels and fixed forgetting times, or two channels with optimised ones, prediction was accurate on NARX, NARMA2 and a third-order dynamical task. The key point for us: replacing the \SI{1}{\milli\second} programming, readout and offset pulses by \SI{1}{\micro\second} ones, and raising their amplitude by \SI{0.2}{\volt}, kept (even slightly improved) the accuracy, moving the same layer ``from the kHz range to the MHz range''. \emph{Trust:} a preprint (August 2026), not yet refereed; from the examiners' own group.
+
+\subsection{Training physical systems directly, and the theory behind it}
+
+\source{wright2022deep}{Wright et al.\ 2022, Nature}
+``Physics-aware training'' (PAT): the physical system computes the forward pass, and a differentiable digital model supplies the gradient for back-propagation. Three physical neural networks classified MNIST digits with test accuracies of \SI{87}{\percent} (driven metal plate), \SI{93}{\percent} (transistor circuit) and \SI{97}{\percent} (optical second-harmonic generation). An SHG network classified vowels with \SI{93}{\percent}; training purely in simulation reached only about \SI{40}{\percent}, because the model, though accurate, missed the real device's imperfections. \emph{Trust:} high (CC BY). Relevance: RC accepts the device as it is and trains only the readout. PAT trains device \emph{parameters} (for us: pulse amplitudes or the bias) while living with device-to-device spread, which our chip has (one of five devices switched).
+
+\source{jaeger2023toward}{Jaeger, Noheda and van der Wiel 2023, Nat.\ Commun.}
+A perspective. Classical theory ``processes structures''; physical computing ``structures processes''. The authors propose ``fluent computing'', a bottom-up theory built from what can be measured. They link memory in physical computers to the echo state property and fading memory of RC. \emph{Trust:} a position paper, no data; useful for the ``why not just use a GPU'' question.
+
+\source{kaspar2021rise}{Kaspar et al.\ 2021, Nature}
+A review of ``intelligent matter'': molecular, soft and solid-state materials that learn, respond and store information in their structure, aiming at decentralised neuromorphic computing (abstract read only). \emph{Trust:} broad review; no numbers taken from it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/E4/wright_fig1}
+\caption{From neural networks (a, b) to physical neural networks (c, d): the input and the trainable parameters are both fed into a physical system (a driven plate, an optical crystal, a transistor circuit), and its output is the next layer's input. What to see: no part of the physical transformation needs to look like a matrix product. A \VO{} nanogap with a tunable bias would be a candidate ``electronics'' box.\credit{wright2022deep}{Fig.~1}{CC BY 4.0}}
+\label{E4:fig:wright}
+\end{figure}
+
+\section{Synthesis}
+
+\paragraph{The sources agree on four points.} (i) A reservoir is defined by its \emph{time scale} as much as by its material. In every hardware example the input period or virtual-node spacing is matched to the device's relaxation: $\theta\approx0.2\,T$ in Appeltant et al.~\cite{appeltant2011information}, $\theta\approx$ one fifth of the relaxation in Torrejon et al.~\cite{torrejon2017neuromorphic}, and pulse intervals comparable to $\tau$ in Du et al.~\cite{du2017reservoir}. (ii) One device suffices if it is time-multiplexed~\cite{appeltant2011information,torrejon2017neuromorphic,zhong2021dynamic}. (iii) Device variability is tolerated, since only the readout is fitted to the hardware actually used~\cite{tanaka2019recent,du2017reservoir}. (iv) Volatile memristor reservoirs so far run on ms to sub-ms clocks; the move to the \si{\micro\second} range is recent, made with non-volatile \ce{Ta2O5} devices whose forgetting is set by offset pulses~\cite{molnar2026high}.
+
+\begin{table}[H]
+\centering\small
+\caption{Physical reservoirs compared. ``Memory'' is the device's relaxation time as each source defines it (fitted constant, $t_{50}$ or estimate), so compare orders of magnitude only.}
+\label{E4:tab:compare}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+Source & Node & Memory & Task and score & HW/sim \\
+\midrule
+\cite{appeltant2011information} & Mackey--Glass circuit & $T=\SI{10}{\milli\second}$ & TI-46 WER \SI{0.2}{\percent} ($N=400$, $\theta=0.2T$) & HW (digital delay) \\
+\cite{appeltant2011information} & same model & -- & NARMA-10 NRMSE 0.15 & sim \\
+\cite{torrejon2017neuromorphic} & spin-torque oscillator & few \SI{100}{\nano\second} & TI-46 up to \SI{99.6}{\percent} ($N=400$, $\theta=\SI{100}{\nano\second}$) & HW \\
+\cite{du2017reservoir} & WOx memristors & $\approx\SI{50}{\milli\second}$ & digits \SI{88.1}{\percent} (88 devices) & HW \\
+\cite{zhong2021dynamic} & \ce{TiO_x}/\ce{TaO_y} & $t_0\approx\SI{400}{\micro\second}$ & TI-46 WER \SI{0.4}{\percent}; H\'enon NRMSE 0.046 & HW \\
+\cite{zhong2022memristor} & Ti/\ce{TiO_x}/Pd, 24 devices & not stated (beats re-sampled at \SI{72}{\hertz}) & ECG \SI{96.6}{\percent}; gestures \SI{97.9}{\percent} & HW, fully analog \\
+\cite{molnar2026high} & \ce{Ta2O5} (non-volatile) & tunable, \SI{1}{\milli\second} or \SI{1}{\micro\second} pulses & NARX, NARMA2, DYN3; NMSE $\sim\!10^{-3}$ & HW (preprint) \\
+\cite{zhang2024collective} & \VO{} thermal neuristors & $\tau_{\mathrm{th}}\approx\SI{241}{\nano\second}$ & MNIST \SI{96}{\percent} & sim \\
+\cite{tanaka2019recent} & optoelectronic delay & $\approx\SI{17}{\giga\hertz}$ node rate & $10^{6}$ words per second & HW \\
+this work & \VO{} nanogap & $t_{50}={}$\SIrange{0.12}{1.05}{\micro\second} & proposed; toy NARMA-10 NRMSE $\approx0.48$ (above the 0.4 linear bar) & toy sim \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Benchmarks and what the scores mean.} NARMA-10 is a tenth-order nonlinear autoregressive system, $y(k+1)=0.3y(k)+0.05y(k)\sum_{i=0}^{9}y(k-i)+1.5u(k-9)u(k)+0.1$, with $u$ uniform in $[0,0.5]$. It needs at least ten steps of memory \emph{and} a product of inputs. A purely linear memory of the inputs reaches NRMSE $\approx0.4$; anything below needs nonlinearity~\cite{appeltant2011information}. TI-46 spoken digits are usually reported as a word error rate after cochlear pre-processing; that pre-processing does much of the work. Torrejon et al.\ found \SI{80}{\percent} without it and \SI{99.6}{\percent} with it~\cite{torrejon2017neuromorphic}. So a hardware ``\SI{99}{\percent}'' must always be read together with its pre-processing and against a no-reservoir control.
+
+\paragraph{Open debates.} (a) \emph{Edge of chaos versus no criticality:} the classic heuristic~\cite{tanaka2019recent} against the \VO{} neuristor result~\cite{zhang2024collective}. (b) \emph{Where is the energy saving?} In delay reservoirs the masking, the delay and the readout are often digital~\cite{appeltant2011information}, so the device is a small part of the energy bill. The fully analog system addresses this~\cite{zhong2022memristor}, but its saving is an estimate. (c) \emph{Fixed reservoir or trained physics?} RC trains only the readout. PAT shows that training physical parameters in the loop gives deeper and better models~\cite{wright2022deep}. (d) \emph{Theory}: whether a common theory of physical computing exists at all is an open research programme~\cite{jaeger2023toward}. For further reading: Liang et al., ``Physical reservoir computing with emerging electronics''~\cite{liang2024physical} (paywalled; not opened, nothing taken from it).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/E4/toy_delay_reservoir}
+\caption{Toy model of a single-\VO{} delay reservoir on NARMA-10. Node: $T\dot x=-x+f(s)$ with a sigmoid $f$ (width 0.25) standing in for the switching, $s=\eta x_i(k-1)+\gamma m_i u(k)$, $\eta=1$, $\gamma=0.1$, $T=t_{50}=\SI{0.12}{\micro\second}$, $N=50$ virtual nodes, binary mask $m_i=\pm1$, 2000 training and 799 test steps, ridge readout. What to see: the error has a minimum near $\theta/T\approx0.3$--0.5 and rises on both sides, as Appeltant et al.\ found~\cite{appeltant2011information}; the best value is near $\theta\approx{}$\SIrange{36}{60}{\nano\second} for device 2p2, one to two samples of our generator (orange). The dashed line is \emph{our own} ridge readout on the last ten inputs (NRMSE 0.58). Appeltant et al.\ quote 0.4 for a linear shift register~\cite{appeltant2011information}; the set-ups differ, and the toy's best NRMSE ($\approx0.48$) lies \emph{above} that published linear bar, so it does not demonstrate useful nonlinear processing. A tuned 400-node reservoir reaches 0.15~\cite{appeltant2011information}. The toy also ignores the non-exponential relaxation, noise and drift.\owncredit{toy simulation, script \file{Research/simulations/E4_vo2_delay_reservoir.py}; time constant from our lab data, device 2p2}}
+\label{E4:fig:toy}
+\end{figure}
+
+\begin{ourlab}
+\textbf{Our device has both ingredients.} \emph{Nonlinearity:} R5C5 jumps from the HRS to the LRS at $\Vset=\SI{2.79(9)}{\volt}$ (DC), and even below the switch the insulating resistance falls steeply with temperature: from \SI{41.8}{\kilo\ohm} at \SI{33}{\celsius} to \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius}, i.e.\ $\ln(41.8/19.9)/\SI{22}{\kelvin}\approx\SI{3.4}{\percent\per\kelvin}$. A sub-threshold pulse therefore gives a graded, nonlinear response, as seen on device 2p2, whose resistance fell by about a fifth during a \SI{4}{\volt}, \SI{133}{\nano\second} pulse without switching. \emph{Fading memory:} after the \SI{5}{\volt} pulse, 2p2 relaxed back to its HRS with $t_{50}=\SI{0.12(3)}{\micro\second}$ for readout levels up to \SI{0.95}{\volt}, and with $t_{50}=\SI{1.05}{\micro\second}$ at \SI{2.0}{\volt} readout (one shot). The thermal time of R5C5 itself was not measured; its DC heat path is slow, more than about \SIrange{5}{12}{\micro\second} (Chapter~\ref{ch:S1}), so the two ingredients come from two devices of the same chip.
+
+\textbf{A delay reservoir with one nanogap, in numbers.} Take $T=t_{50}$ and Appeltant's rule $\theta\approx0.2\,T$~\cite{appeltant2011information}, which is also Torrejon's ``one fifth''~\cite{torrejon2017neuromorphic}:
+\begin{itemize}
+\item low readout: $\theta\approx0.2\times\SI{120}{\nano\second}=\SI{24}{\nano\second}$. That is below one sample of our generator at \SI{30}{\mega\sample\per\second} (\SI{33}{\nano\second}), so the mask would run at the generator's limit; the scope (\SI{10}{\nano\second} per point) could still sample every virtual node. With $\theta=\SI{33}{\nano\second}$ ($\theta/T=0.28$) and $N=50$: $\tau=N\theta=\SI{1.65}{\micro\second}$ per input, i.e.\ about $\SI{0.6}{\mega\hertz}$ input rate. With $N=400$ as in the landmark experiments: $\tau=\SI{13}{\micro\second}$, about \SI{75}{\kilo\hertz}.
+\item \SI{2.0}{\volt} readout: $\theta\approx0.2\times\SI{1.05}{\micro\second}=\SI{210}{\nano\second}$ (6--7 generator samples), $\tau=\SI{10.5}{\micro\second}$ for $N=50$, about \SI{95}{\kilo\hertz}.
+\end{itemize}
+So the \emph{readout voltage is a knob} on the reservoir clock, spanning about a factor of 9, much as the host group tunes its \ce{Ta2O5} forgetting time with the offset voltage~\cite{molnar2026high}. Compared with the landmark spin-torque reservoir ($\theta=\SI{100}{\nano\second}$)~\cite{torrejon2017neuromorphic} our $\theta$ would be 4 times shorter; compared with \ce{TiO_x}/\ce{TaO_y} ($t_0\approx\SI{400}{\micro\second}$)~\cite{zhong2021dynamic} the memory of device 2p2 is $400/0.12\approx3\times10^{3}$ times shorter.
+
+\textbf{Energy, order of magnitude.} Device 2p2 took about \SI{2.9}{\milli\watt} without switching during the \SI{4}{\volt} pulse (Chapter~\ref{ch:B4}'s estimate, $(\SI{8}{\volt})^2/\SI{22}{\kilo\ohm}$, from the entered amplitude, not a measured power). At that power one virtual node of \SI{33}{\nano\second} costs $\SI{2.9}{\milli\watt}\times\SI{33}{\nano\second}\approx\SI{0.1}{\nano\joule}$, and 50 nodes $\approx\SI{5}{\nano\joule}$ per input sample. This is device energy only: the generator, the scope and the digital readout dominate in such a laboratory set-up, exactly the criticism raised against delay reservoirs~\cite{appeltant2011information,zhong2022memristor}.
+
+\textbf{How others would do it with our tools.} Like Torrejon et al.~\cite{torrejon2017neuromorphic}: an AWG writes the masked input (pre-pulse level as bias, mask as $\pm$ modulation around a sub-threshold level), a 50-ohm scope records the transmitted voltage, $R(t)=2Z_0(\eta V_{\mathrm{in}}/V_{\mathrm{trans}}-1)$ is sampled once per $\theta$, and a ridge regression on a PC trains the readout. The device's own relaxation couples neighbouring virtual nodes, as the ``neurons coupled in time'' of the spin-torque experiment. Two warnings from our data: (i) the relaxation is \emph{not} exponential and depends on the readout level, which is fine for a reservoir (the readout learns it) but breaks simple $\theta=0.2\,T$ arithmetic; (ii) the switching is stochastic and drifts ($\Vset$ fell from \SI{2.90}{\volt} to \SI{2.67}{\volt} over four loops; $R$ rose by \SI{32}{\percent} after one thermal cycle). A reservoir tolerates fixed device spread but not drift between training and testing, so the readout would need recalibration.
+
+\textbf{One sentence for the talk:} ``Our nanogap has the two things a reservoir computer needs, a sharp nonlinearity at \SI{2.8}{\volt} and a memory that fades within 0.1 to \SI{1}{\micro\second} (measured by the supervisor on a sister device of the same chip). If the timing rule of Appeltant and Torrejon carries over, the virtual-node trick would let a single device take an input sample every one to two microseconds (0.6 to \SI{0.8}{\mega\hertz} with 50 virtual nodes, lower with more), the microsecond scale the host group has just reached with \ce{Ta2O5}, with a memory about three thousand times shorter than in the \ce{TiO_x}/\ce{TaO_y} reservoirs. This is a design estimate, not a measured reservoir.''
+\end{ourlab}
+
+\begin{caution}
+No \emph{hardware} \VO{} reservoir computer was found in the opened literature (OpenAlex was rate-limited during this search; web and arXiv searches were used): the \VO{} results quoted here are simulations~\cite{zhang2024collective,velichko2020reservoir} or circuits that use \VO{} as a spiking element~\cite{molnar2026neural}. Our NARMA-10 number is a toy model with a sigmoid in place of the real switching physics, and it does not beat the published linear benchmark. Do not present either as a demonstrated \VO{} reservoir.
+\end{caution}
+
+\section{Likely questions}
+
+\QA{What is reservoir computing, and why is it attractive for hardware?}{A fixed nonlinear dynamical system with fading memory maps the input history into a high-dimensional state, and only a linear readout is trained by least squares~\cite{tanaka2019recent}. The physical system does not need to be trained or even fully understood, only to be reproducible. That makes devices with spread, like ours, usable.}
+
+\QA{How can one device be a network?}{By time multiplexing. A masked input changes every $\theta$, and the device's response at $N$ instants per input period serves as $N$ virtual nodes. They are coupled because the device relaxes slowly compared with $\theta$. The best spacing was $\theta\approx0.2\,T$, with $T$ the node time constant~\cite{appeltant2011information,torrejon2017neuromorphic}.}
+
+\QA{What would your device's clock be?}{With $t_{50}=\SI{0.12}{\micro\second}$ (device 2p2 of our chip; R5C5's own relaxation was not measured), $\theta\approx\SI{24}{\nano\second}$, about one sample of our \SI{30}{\mega\sample\per\second} generator; with 50 virtual nodes one input every $\approx{}$\SIrange{1.2}{1.7}{\micro\second}, so 0.6--\SI{0.8}{\mega\hertz}. At \SI{2}{\volt} readout the relaxation grows to \SI{1.05}{\micro\second} and the clock drops about 9-fold.}
+
+\QA{The relaxation (device 2p2) is not exponential and depends on readout voltage. Is that a problem?}{Not for a reservoir: nonlinearity is a requirement, and the trained readout absorbs the exact shape~\cite{tanaka2019recent}. The readout-voltage dependence is even useful, since several time constants improve performance~\cite{du2017reservoir}. What does hurt is drift (our \Vset{} fell by \SI{0.23}{\volt} over four loops), because the readout is trained once.}
+
+\QA{Is the edge of chaos needed?}{It is a common heuristic~\cite{tanaka2019recent}, but a simulated \VO{} thermal-neuristor reservoir worked best without long-range order~\cite{zhang2024collective}. It remains an open question.}
+
+\QA{How does this relate to quantum neural networks?}{Quantum reservoir computing uses the same recipe (fixed quantum dynamics, trained linear readout), so the lessons on time scales, readout and benchmarks carry over; Chapter~\ref{ch:F1} treats it. Physics-aware training~\cite{wright2022deep} is the classical counterpart of training parametrised quantum circuits with a hardware forward pass.}

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "posa2023_fig4_fem.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 4",
+  "licence": "CC BY 4.0",
+  "url": "http://real.mtak.hu/166174/1/2023_Posa_VO2-nanogap-interplay_ACS-N.pdf",
+  "caption": "FEM of the V-shaped nanogap: hot spot at the tip; pure thermal and pure electronic models fail, combined fits R(V)"
+ },
+ {
+  "file": "posa2023_fig2_vset.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "http://real.mtak.hu/166174/1/2023_Posa_VO2-nanogap-interplay_ACS-N.pdf",
+  "caption": "Vset, Iset, Pset vs base temperature; Pset extrapolates to zero near 80 C not Tc"
+ },
+ {
+  "file": "kalcheim2020_fig2.png",
+  "source_key": "kalcheim2020non",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/s41467-020-16752-1",
+  "caption": "R(P) mapped to R(Twire): VO2 nanowire collapses onto Req(T) (thermal), V2O3 does not (non-thermal)"
+ },
+ {
+  "file": "b3_thermal_test.png",
+  "source_key": "own",
+  "figure": "own",
+  "licence": "own work",
+  "url": "Research/analysis/B3/b3_thermal_test.py",
+  "caption": "Equivalent uniform temperature of R5C5 during the DC sweep"
+ }
+]

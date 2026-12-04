@@ -1,0 +1,65 @@
+{
+  "id": "E1",
+  "title": "Problems where oscillator hardware does well: worked examples",
+  "summary": "Coupled VO2 relaxation oscillators compute by settling into phase patterns: with capacitive coupling along graph edges and a second-harmonic injection signal the phases become Ising spins, so the network solves small graph colouring, Max-Cut and Max-3SAT instances within 10-25 oscillation cycles. Real VO2 network experiments are still small (3-9 oscillators): Maher 2024 (9 nodes, low T, ~2 kHz, 11.5 ms, 180 uW/osc), Dutta 2021 (8 nodes, 30 -> 96 % ground-state success with annealing), Dutta 2019 (4-oscillator CPG producing walk/trot/gallop at 12 Hz), Corti 2021 (4-oscillator filter memory) and Yang 2024 (3 oscillators, gesture recognition from stretch sensors, 20 us sync, EDP 3.07 pJs). Larger statistics come only from CMOS (Mallick 2020, 30 oscillators, 71 % optimal MIS), FPGA digital ONNs (Abernot) or simulation, and spin-torque oscillators show speech classification (99.6 % digits, 88 % vowels) by the same synchronisation principle. In absolute terms measured VO2 solvers are slower than FPGA/CMOS solvers in Maher's own benchmark table and digital Ising hardware leads benchmarks (Mohseni 2022); advantages are projected for devices at tens to >100 MHz. Our R5C5 device with RS = 10 kOhm, C = 1 nF would oscillate at ~50-69 kHz (settled 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the V_set drift; a model prediction, not measured) for ~14 nJ per cycle from the supply (~6 nJ dissipated in the device, 3.85 nJ capacitor energy), and the pulse data of sister device 2p2 (30 ns set delay, 0.12 us relaxation; R5C5's own relaxation not measured, its DC heat path slower than ~5-12 us) cap any capacitor-free oscillator at a few MHz.",
+  "key_numbers": [
+    {"quantity": "Max VO2 oscillators coupled to solve Ising problems (measured)", "value": "9", "source_key": "maher2024cmos", "where_in_source": "abstract; Table 1"},
+    {"quantity": "Measured VO2 time to solution / frequency / power", "value": "11,500 us; ~2 kHz; 180 uW per oscillator; accuracy <= 0.75", "source_key": "maher2024cmos", "where_in_source": "Table 1"},
+    {"quantity": "Projected VO2 ONN", "value": ">64 nodes, ~1 us, ~30 MHz, 13 uW/osc, >0.9", "source_key": "maher2024cmos", "where_in_source": "Table 1 and Discussion"},
+    {"quantity": "FPGA Ising machine comparison", "value": "16,384 nodes, 1200 us, 262 MHz", "source_key": "maher2024cmos", "where_in_source": "Table 1"},
+    {"quantity": "Operating temperature of Maher's single-oscillator demo", "value": "220 K", "source_key": "maher2024cmos", "where_in_source": "Fig. 1d caption"},
+    {"quantity": "Cycles to stable state", "value": "<10 (colouring), <=13-15 (Max-Cut), <25 overall", "source_key": "maher2024cmos", "where_in_source": "Figs. 3, 5, 6; Discussion"},
+    {"quantity": "Max-Cut ground-state success, 8 VO2 oscillators", "value": "30 % without anneal, 96 % with >600 anneal cycles", "source_key": "dutta2020ising", "where_in_source": "preprint p. 8, Fig. 4e"},
+    {"quantity": "Projected energy efficiency, 100-node dense Max-Cut", "value": "1.3e7 solutions/s/W; 87 MHz", "source_key": "dutta2020ising", "where_in_source": "abstract; p. 9"},
+    {"quantity": "CMOS 30-oscillator MIS optimal rate", "value": "71 % optimal, >90 % within one node", "source_key": "mallick2020synchronized", "where_in_source": "Results, Fig. 2b"},
+    {"quantity": "CPG frequency and coupling", "value": "12 Hz, Cc = 200 nF, 4 oscillators, 30 mV gate change switches gait", "source_key": "dutta2019programmable", "where_in_source": "pp. 3-6, Fig. 4"},
+    {"quantity": "Gesture network", "value": "3 VO2 oscillators, up to 2.6 MHz, 8 sync modes, ~20 us, EDP 3.07 pJs", "source_key": "yang2024high", "where_in_source": "Introduction; p. 8"},
+    {"quantity": "Sensory neuron energy", "value": "~2.9 nJ per spike; C2C 0.5-0.73 %, D2D 5.1-7.2 %", "source_key": "yuan2022calibratable", "where_in_source": "Results, Supplementary Fig. 14 text"},
+    {"quantity": "Spoken digit recognition, one spin-torque oscillator", "value": "up to 99.6 %; error cut by up to 15x", "source_key": "torrejon2017neuromorphic", "where_in_source": "PMC full text, Fig. 3"},
+    {"quantity": "Vowel recognition, four coupled STNOs", "value": "89 % train, 88 % test, 84.3 % mean; 30 trained parameters", "source_key": "romera2018vowel", "where_in_source": "arXiv manuscript, Figs. 2-4"},
+    {"quantity": "Our R5C5 oscillator estimate (RS 10 kOhm, C 1 nF, V0 4 V)", "value": "50-69 kHz (settled 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the V_set drift; model, not measured); 3.9 nJ capacitor energy, ~6 nJ dissipated in the device, ~14 nJ from supply per cycle (settled 14-15 nJ); ~0.84 mW", "source_key": "own", "where_in_source": "Research/simulations/E1/E1_oscillator_estimate.py"}
+  ],
+  "sources": [
+    {"key": "maher2024cmos", "doi": "10.1038/s41467-024-47642-5", "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver", "year": 2024, "open_pdf": true, "relevance": 5, "one_line": "9 coupled crossbar VO2 oscillators solve colouring, Max-Cut, Max-3SAT; honest benchmark table."},
+    {"key": "dutta2020ising", "doi": "10.21203/rs.3.rs-93438/v1", "title": "An Ising Hamiltonian Solver using Stochastic Phase-Transition Nano-Oscillators (preprint)", "year": 2020, "open_pdf": true, "relevance": 5, "one_line": "8 VO2+NMOS oscillators, injection-locking annealing 30->96 %; simulated 1.3e7 sol/s/W."},
+    {"key": "dutta2021ising", "doi": "10.1038/s41928-021-00616-7", "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators", "year": 2021, "open_pdf": false, "relevance": 4, "one_line": "Journal version of the above; numbers taken from the preprint."},
+    {"key": "dutta2019programmable", "doi": "10.1038/s41467-019-11198-6", "title": "Programmable coupled oscillators for synchronized locomotion", "year": 2019, "open_pdf": true, "relevance": 5, "one_line": "4-oscillator VO2 CPG produces quadruped gaits, switched by mV gate changes."},
+    {"key": "parihar2017vertex", "doi": "10.1038/s41598-017-00825-1", "title": "Vertex coloring of graphs via phase dynamics of coupled oscillatory networks", "year": 2017, "open_pdf": true, "relevance": 4, "one_line": "VO2 oscillators colour graphs (<=5 nodes measured); link to spectral algorithms."},
+    {"key": "mallick2020synchronized", "doi": "10.1038/s41467-020-18445-1", "title": "Using synchronized oscillators to compute the maximum independent set", "year": 2020, "open_pdf": true, "relevance": 4, "one_line": "30 CMOS oscillators compute MIS, 71 % optimal; principle, not VO2."},
+    {"key": "yang2024high", "doi": "10.1038/s41467-024-45992-8", "title": "High-order sensory processing nanocircuit based on coupled VO2 oscillators", "year": 2024, "open_pdf": true, "relevance": 5, "one_line": "3 coupled VO2 oscillators do touch and gesture recognition at the sensor."},
+    {"key": "yuan2022calibratable", "doi": "10.1038/s41467-022-31747-w", "title": "A calibratable sensory neuron based on epitaxial VO2 for spike-based neuromorphic multisensory system", "year": 2022, "open_pdf": true, "relevance": 4, "one_line": "VO2 spiking neuron encodes light, temperature, pressure, curvature; 2.9 nJ/spike."},
+    {"key": "corti2021coupled", "doi": "10.3389/fnins.2021.628254", "title": "Coupled VO2 Oscillators Circuit as Analog First Layer Filter in Convolutional Neural Networks", "year": 2021, "open_pdf": true, "relevance": 4, "one_line": "4 crossbar VO2 oscillators store CNN filters; simulated 3x3 ONN 95 % MNIST."},
+    {"key": "abernot2023oscillatory", "doi": "10.3389/fnins.2023.1196796", "title": "Oscillatory neural network learning for pattern recognition: an on-chip learning perspective and implementation", "year": 2023, "open_pdf": true, "relevance": 3, "one_line": "Digital ONN on FPGA, on-chip Hebbian/Storkey learning up to 35 oscillators."},
+    {"key": "delacour2024energy", "doi": "10.1109/TNNLS.2023.3238473", "title": "Energy-Performance Assessment of Oscillatory Neural Networks Based on VO2 Devices for Future Edge AI Computing", "year": 2024, "open_pdf": false, "relevance": 3, "one_line": "Abstract only: energy linear in N; competitive above 100 MHz; edge detection."},
+    {"key": "torrejon2017neuromorphic", "doi": "10.1038/nature23011", "title": "Neuromorphic computing with nanoscale spintronic oscillators", "year": 2017, "open_pdf": true, "relevance": 3, "one_line": "One STNO as reservoir: up to 99.6 % spoken digits (PMC HTML read)."},
+    {"key": "romera2018vowel", "doi": "10.1038/s41586-018-0632-y", "title": "Vowel recognition with four coupled spin-torque nano-oscillators", "year": 2018, "open_pdf": true, "relevance": 3, "one_line": "Synchronisation-based classification of 7 vowels, 88 % test."},
+    {"key": "mohseni2022ising", "doi": "10.48550/arXiv.2204.00276", "title": "Ising machines as hardware solvers of combinatorial optimization problems", "year": 2022, "open_pdf": true, "relevance": 4, "one_line": "Review: digital Ising hardware best today; context incl. quantum annealers."}
+  ],
+  "figures": [
+    {"file": "figures/E1/maher_fig2_mapping.png", "caption": "Graph -> coupled VO2 oscillator network -> phase solution (Maher 2024 Fig. 2, CC BY)", "slide_worthy": true},
+    {"file": "figures/E1/dutta2019_gaits.png", "caption": "Walk/trot/gallop phase patterns from 4 coupled VO2 oscillators (Dutta 2019 Fig. 4, CC BY)", "slide_worthy": true},
+    {"file": "figures/E1/yang2024_gesture.png", "caption": "Stretch sensors + 3 coupled VO2 oscillators recognise rock-paper-scissors (Yang 2024 Fig. 4, CC BY)", "slide_worthy": true},
+    {"file": "figures/E1/E1_own_oscillator_estimate.png", "caption": "Own: simulated R5C5 oscillator (~62 kHz; settled 55-60 kHz) and where it sits among published frequencies", "slide_worthy": true}
+  ],
+  "slide_ideas": [
+    "One slide 'From one oscillator to a computer': our missing Task 5 oscillator (~55-60 kHz model estimate, not measured) -> couple N of them with capacitors -> phase pattern = answer (Maher Fig. 2).",
+    "One slide 'Three programs this hardware runs': Max-Cut (Maher), walking gaits (Dutta 2019 figure), gesture sensing (Yang 2024 figure), each with node count and one number.",
+    "Honesty bar chart: measured VO2 9 nodes 11.5 ms vs FPGA 16384 nodes 1.2 ms vs projected VO2 ~1 us; 'promise is energy at >100 MHz, not yet speed'.",
+    "Backup slide: own frequency/energy estimate with the arithmetic (t_up = 8 us x ln(2.91/0.41) = 15.7 us)."
+  ],
+  "exam_questions": [
+    {"q": "Is a VO2 oscillator network faster than a computer at Max-Cut?", "a": "Not yet: 9 nodes in 11.5 ms at 2 kHz vs an FPGA doing 16,384 nodes in 1.2 ms (Maher Table 1); the advantage is projected at tens-hundreds of MHz."},
+    {"q": "How does an oscillator phase become a binary spin?", "a": "Second-harmonic injection locking at 2f makes 0 and pi the only stable phases; ramping it acts as annealing."},
+    {"q": "Why are sparse graphs harder?", "a": "Phase order follows the extreme eigenvectors of the adjacency matrix (spectral algorithm); sparse graphs have larger spectral radius; reported by Parihar, Mallick and Maher."},
+    {"q": "What frequency would your device have given?", "a": "About 50-69 kHz with RS = 10 kOhm, C = 1 nF, V0 = 4 V (settled 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the V_set drift; a model prediction, not measured); without C the 30 ns set delay and 0.12 us relaxation (both of sister device 2p2; R5C5's relaxation not measured) cap it at a few MHz."},
+    {"q": "What limits network size?", "a": "Device-to-device threshold variability (5-20 %), N^2 coupling elements, parasitic capacitance lowering the frequency."}
+  ],
+  "contradictions_or_doubts": [
+    "Maher 2024 claims power efficiency surpassing commercial options, but its own measured row (2 kHz, 11.5 ms, 180 uW/osc) is worse than FPGA/CMOS rows; the advantage is the projected row from simulation papers.",
+    "Maher's single-oscillator demo ran at 220 K, not room temperature (motivation only in their SI, not read).",
+    "Dutta 2021 energy efficiency (1.3e7 sol/s/W) is from calibrated simulation of on-chip circuits; the experiment is an 8-node breadboard with ~22 pF parasitics. Numbers read from the Research Square preprint, not the journal version.",
+    "Yang 2024 '1000x lower EDP than CMOS' depends on their chosen reference (Supplementary Table 2 not checked).",
+    "Delacour 2024 read as abstract only (full text paywalled/bot-blocked): 'competitive above 100 MHz' is unquantified here.",
+    "Mallick 2020, Abernot 2023, Torrejon 2017 and Romera 2018 are not VO2 hardware; only the principle transfers."
+  ]
+}

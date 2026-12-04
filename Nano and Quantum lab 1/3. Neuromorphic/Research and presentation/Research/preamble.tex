@@ -1,0 +1,128 @@
+% preamble.tex : shared by neuromorphic_research.tex and by every chapter test build (pdflatex).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array,booktabs,longtable,tabularx,multirow}
+\usepackage[table]{xcolor}
+\usepackage{siunitx}
+\usepackage[version=4]{mhchem}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\usepackage{xurl}   % lets long URLs in the bibliography break anywhere
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\sisetup{detect-all=false,separate-uncertainty=true,range-phrase={--},range-units=single}
+\DeclareSIUnit\sample{Sa}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlist{nosep,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.15}
+\graphicspath{{./}}
+\emergencystretch=2em
+
+% ---- the ID of the chapter being typeset (set by the assembler; printed in the page header) ----
+\newcommand{\thischapterid}{}
+
+% ---- colours -------------------------------------------------------------
+\definecolor{nmblue}{HTML}{1F4E79}
+\definecolor{nmred}{HTML}{B03A2E}
+\definecolor{nmgreen}{HTML}{1E7B4B}
+\definecolor{nmorange}{HTML}{C8741A}
+\definecolor{nmgrey}{HTML}{5F6B76}
+
+% ---- physics shorthands (use these, do not redefine them) ------------------
+\newcommand{\VO}{\ensuremath{\mathrm{VO}_2}}
+\newcommand{\NbO}{\ensuremath{\mathrm{NbO}_2}}
+\newcommand{\Vset}{\ensuremath{V_{\mathrm{set}}}}
+\newcommand{\Vreset}{\ensuremath{V_{\mathrm{reset}}}}
+\newcommand{\Vbias}{\ensuremath{V_{\mathrm{bias}}}}
+\newcommand{\Vdrive}{\ensuremath{V_{\mathrm{drive}}}}
+\newcommand{\TIMT}{\ensuremath{T_{\mathrm{IMT}}}}
+\newcommand{\RS}{\ensuremath{R_{\mathrm{S}}}}
+\newcommand{\Rth}{\ensuremath{R_{\mathrm{th}}}}
+\newcommand{\Cth}{\ensuremath{C_{\mathrm{th}}}}
+\newcommand{\RHRS}{\ensuremath{R_{\mathrm{HRS}}}}
+\newcommand{\RLRS}{\ensuremath{R_{\mathrm{LRS}}}}
+\newcommand{\kB}{\ensuremath{k_{\mathrm{B}}}}
+\newcommand{\degC}{\,\ensuremath{^\circ\mathrm{C}}}
+\newcommand{\kOhm}{\,\ensuremath{\mathrm{k\Omega}}}
+\newcommand{\Ohm}{\,\ensuremath{\Omega}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+% ---- boxes used in every chapter -------------------------------------------
+% Key takeaways: the first thing in a chapter.
+\newtcolorbox{takeaways}{enhanced,breakable,colback=nmblue!6,colframe=nmblue,boxrule=0.6pt,arc=2pt,
+  title={Key takeaways},fonttitle=\bfseries\sffamily,left=6pt,right=6pt,top=4pt,bottom=4pt}
+% Link to what we measured in the lab.
+\newtcolorbox{ourlab}{enhanced,breakable,colback=nmorange!8,colframe=nmorange,boxrule=0.6pt,arc=2pt,
+  title={Connection to our measurement},fonttitle=\bfseries\sffamily,left=6pt,right=6pt,top=4pt,bottom=4pt}
+% A caution: disputed, uncertain or commonly confused point.
+\newtcolorbox{caution}{enhanced,breakable,colback=nmred!6,colframe=nmred,boxrule=0.6pt,arc=2pt,
+  title={Careful},fonttitle=\bfseries\sffamily,left=6pt,right=6pt,top=4pt,bottom=4pt}
+% One source (paper, review, book, web resource): \source{bibkey}{Short label, e.g. Yi et al. 2018, Nat. Commun.}
+\newcommand{\source}[2]{\par\medskip\noindent{\sffamily\bfseries\color{nmblue}$\triangleright$~#2}~\cite{#1}\par\nopagebreak\smallskip\noindent\ignorespaces}
+% A likely question with a short model answer: \QA{question}{answer}
+\newcommand{\QA}[2]{\par\smallskip\noindent\textbf{Q: #1}\par\nopagebreak\noindent\textit{A:} #2\par}
+% A statement that could not be checked against a source: \unverified{text}
+\newcommand{\unverified}[1]{#1\,\textsuperscript{\color{nmred}[unverified]}}
+% Credit line for a reproduced figure, used at the end of a caption: \credit{bibkey}{Fig. 2a}{CC BY 4.0}
+\newcommand{\credit}[3]{\ {\footnotesize\color{nmgrey}Source: \cite{#1}, #2 (#3).}}
+% Credit for a figure made by us (own data, own simulation).
+\newcommand{\owncredit}[1]{\ {\footnotesize\color{nmgrey}Own work: #1.}}
+
+% ---- safety net for characters typed directly (prefer the LaTeX commands) ---
+\newunicodechar{µ}{\ensuremath{\mu}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∼}{\ensuremath{\sim}}
+\newunicodechar{∝}{\ensuremath{\propto}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{ℏ}{\ensuremath{\hbar}}
+\newunicodechar{Å}{\AA}
+\newunicodechar{ }{\,}
+\newunicodechar{ }{\,}
+\newunicodechar{ }{~}
+\newunicodechar{‑}{-}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{≫}{\ensuremath{\gg}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∆}{\ensuremath{\Delta}}

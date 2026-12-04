@@ -1,0 +1,207 @@
+% F4_quantum_materials_for_computing.tex : chapter F4 of the neuromorphic research file (pdflatex, shared preamble)
+\chapter{\texorpdfstring{VO$_2$}{VO2} as a quantum material: correlated electrons in neuromorphic devices}\label{ch:F4}
+
+\begin{takeaways}
+\begin{itemize}
+\item \VO{} is called a ``quantum material'' because its insulating state is a many-body effect of the electrons: band theory with the correct monoclinic structure still gives a metal~\cite{koethe2006transfer,weber2012vanadium}. The device that uses it works classically: no superposition and no entanglement carry information.
+\item Neither of the two textbook mechanisms is enough alone. With the realistic screened repulsion $U=\SI{4}{\electronvolt}$, single-site DMFT keeps the monoclinic M1 phase metallic; a pure Mott insulator would need $U_d\approx$ 21 to \SI{25}{\electronvolt}. Only the V--V dimer treated together with $U$ (cluster DMFT) opens the observed gap of about \SI{0.6}{\electronvolt}~\cite{weber2012vanadium,biermann2005dynamical}.
+\item The newest DFT+DMFT picture: M1 is ``a Mott transition in the presence of strong intersite exchange'', smoothly connected to a Peierls state; its gap is \SI{0.55}{\electronvolt} at \SI{332}{\kelvin} and collapses when only the electron temperature is raised (to \SI{900}{\kelvin} in the calculation)~\cite{brito2016metal}.
+\item Photoemission and X-ray absorption measure a gap of about \SI{0.6}{\electronvolt}, some 20 times $\kB T_{\mathrm{MIT}}\approx\SI{30}{\milli\electronvolt}$, and a spectral-weight transfer that neither the Peierls nor the single-band Hubbard model explains~\cite{koethe2006transfer}. Near-field infrared imaging shows the metal forming as nanoscale puddles of a strongly correlated metal~\cite{qazilbash2007mott}.
+\item The ``quantum materials for neuromorphic computing'' programme (a US DOE Energy Frontier Research Center of that name) uses exactly this: a strongly nonlinear, volatile, threshold-like resistive collapse common to \VO{}, \ce{V2O3}, \NbO{} and others, whose trigger (Joule heat or field) is still argued about~\cite{hoffmann2022quantum,delvalle2018challenges}.
+\item Our R5C5 data show the fingerprints of this first-order transition: three orders of magnitude in $R$ (\SI{54}{\kilo\ohm} to \SI{60}{\ohm}) and \SI{2.7}{\celsius} of hysteresis. Our insulating branch gives $E_a=\SI{0.29}{\electronvolt}$, about half the spectroscopic gap of \SI{0.6}{\electronvolt}~\cite{koethe2006transfer}, consistent with intrinsic activation across a gap (a two-point estimate, see the estimate in the box).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The student's research interest is quantum computing, and the exercise is about a ``Mott memristor''. This chapter explains in what honest sense \VO{} is a quantum device, and in what sense it is not.
+
+\paragraph{Band theory and where it fails.}
+In band theory each electron moves independently in the periodic potential of the ions. A material whose highest band is partly filled is a metal. The V$^{4+}$ ion in \VO{} has one $3d$ electron, so band theory predicts a metal. Already in 1937 de Boer and Verwey noticed that many transition-metal oxides with partly filled $d$ bands are insulators; Mott proposed in 1949 that the repulsion between electrons is the reason (history as summarised in~\cite{youzhou2015mott}). An insulator that exists because of electron--electron interaction is called a Mott insulator~\cite{imada1998metal}.
+
+\paragraph{The Hubbard model in one paragraph.}
+The simplest model with this physics is the one-band Hubbard Hamiltonian
+\begin{equation}
+H = -t\sum_{\langle i,j\rangle,\sigma}\left(c^{\dagger}_{i\sigma}c_{j\sigma}+\mathrm{h.c.}\right) + U\sum_i n_{i\uparrow}n_{i\downarrow},
+\label{F4:eq:hubbard}
+\end{equation}
+where $t$ is the hopping amplitude between neighbouring sites, $W\propto t$ the resulting band width, and $U$ the energy cost of putting two electrons on the same site. At half filling (one electron per site, the V$^{4+}$ case) the ratio $U/W$ decides: for $U\ll W$ the electrons delocalise and the system is a metal; for $U\gtrsim W$ a hop would create a doubly occupied site that costs $U$, so the band splits into a filled lower and an empty upper Hubbard band separated by a gap of order $U-W$ (Fig.~\ref{F4:fig:mott}). The insulator becomes a metal either by increasing $W$ (pressure, strain: ``bandwidth control'') or by adding or removing electrons (``filling control'', doping, field-induced carriers)~\cite{youzhou2015mott,imada1998metal}. The Hubbard model cannot be solved exactly in three dimensions. Dynamical mean-field theory (DMFT) maps it onto a single correlated site (single-site DMFT) or a small cluster (cluster DMFT) embedded in a self-consistent bath and keeps the full time (frequency) dependence of the local interactions; combined with density-functional theory (DFT+DMFT) it is the standard tool for real correlated materials.
+
+\paragraph{The Mott criterion.}
+Mott also gave a density criterion for the transition: an insulator becomes metallic when the density $n$ of free carriers is high enough to screen the attraction that binds each carrier to its site,
+\begin{equation}
+a_{\mathrm H}\, n_c^{1/3} \approx 0.25, \qquad a_{\mathrm H}=\frac{\varepsilon\hbar^2}{m^{*}e^2}\ \text{(effective Bohr radius, Gaussian units)},
+\label{F4:eq:mott}
+\end{equation}
+with $\varepsilon$ the static permittivity and $m^*$ the carrier effective mass. For \VO{}, Pergament and Stefanovich estimate $n_c\approx\SI{3e18}{\per\centi\metre\cubed}$~\cite{pergament2016vanadium}. Inverting Eq.~\eqref{F4:eq:mott}: $a_{\mathrm H}=0.25/(\SI{3e18}{\per\centi\metre\cubed})^{1/3}=0.25/\SI{1.44e6}{\per\centi\metre}\approx\SI{1.7}{\nano\metre}$. This is the basis of the ``electronic'' switching model: an electric field frees carriers (Poole--Frenkel-like lowering of the Coulomb barrier) until $n$ reaches $n_c$ and the insulator collapses without being heated to $T_{\mathrm{MIT}}$~\cite{pergament2016vanadium}.
+
+\paragraph{Why VO$_2$ is not a clean Mott insulator.}
+In \VO{} the electronic transition comes together with a structural one: the V ions pair up (dimerise) along the rutile $c$ axis when the crystal goes from metallic rutile (R) to insulating monoclinic (M1) (structure: see Chapter~\ref{ch:B1}). Dimerisation alone would make a \emph{Peierls} (band) insulator: doubling the period splits the half-filled band into a filled bonding and an empty antibonding band. So \VO{} has both ingredients, and the 60-year question has been which one opens the gap. The sources below show that the answer is ``both, and neither alone'', and that the strength of the correlations is what makes the transition sensitive to field, light, doping and strain. That sensitivity is what neuromorphic devices exploit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/F4/zhou2015_fig3_mott_mechanisms.png}
+\caption{Mott physics in pictures. (a) In a Mott insulator a hop is blocked because $U$ exceeds the kinetic energy $t$. (b) Pressure raises $t$ (bandwidth control) and (c, d) extra holes or electrons remove the energy penalty (filling control); both make a metal. (e) Band theory gives a half-filled band and a metal; correlation splits it into lower and upper Hubbard bands with $E_F$ in the gap; increasing $W$ or adding carriers closes the gap. See that both arrows (bandwidth, filling) are routes a voltage can take in a device: heating changes the lattice, a field adds carriers.\credit{youzhou2015mott}{Fig. 3}{(c) IEEE 2015, private study only}}
+\label{F4:fig:mott}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Theory: how much Mott, how much Peierls}
+
+\source{imada1998metal}{Imada, Fujimori and Tokura 1998, Rev.\ Mod.\ Phys.\ (abstract read)}
+The standard review of metal--insulator transitions in $d$-electron systems: resistivity changes of up to tens of orders of magnitude, theory in terms of the Hubbard and $t$--$J$ models, and experiments on Ti, V, Cr, Mn, Fe, Co, Ni, Cu and Ru oxides. It defines the insulator produced by electron--electron interaction as a Mott insulator and names band width, band filling and dimensionality as the control parameters, changed in experiments by doping, pressure, composition and magnetic field. \emph{Trust:} the reference text of the field; we only read the abstract, so we cite it for definitions only.
+
+\source{biermann2005dynamical}{Biermann, Poteryaev, Lichtenstein and Georges 2005, Phys.\ Rev.\ Lett.\ (arXiv full text)}
+First LDA + cluster DMFT treatment of \VO{}, with the V--V dimer as the cluster. Conclusion: ``\VO{} is not a conventional Mott insulator, but the formation of dynamical V--V singlet pairs due to strong Coulomb correlations is necessary to trigger the opening of a Peierls gap'' (abstract). The paper stresses the M2 phase as a key clue: under Cr doping or uniaxial stress only half of the V atoms dimerise, the other half form spin-1/2 Heisenberg chains, and this phase is still insulating, which a pure Peierls picture cannot explain. The resulting gap of about \SI{0.6}{\electronvolt} is quoted by the later works~\cite{weber2012vanadium,brito2016metal}. \emph{Trust:} the founding paper of the ``correlation-assisted Peierls'' view; details in Chapter~\ref{ch:B1}.
+
+\source{weber2012vanadium}{Weber et al.\ 2012, Phys.\ Rev.\ Lett.\ (arXiv full text)}
+Linear-scaling DFT on supercells of 324 and 768 atoms, refined with single-site and cluster DMFT, at $T=\SI{189}{\kelvin}$, with $U=\SI{4}{\electronvolt}$ and Hund's coupling $J=\SI{0.68}{\electronvolt}$. Results: (i) with single-site DMFT M1 stays a correlated metal at $U_d=\SI{4}{\electronvolt}$ (mass enhancement $m^*/m=1.35$); a gap appears only for $U_d=\SI{25}{\electronvolt}$, the critical value lying between 21 and \SI{25}{\electronvolt}, so ``a large $3d$--$3d$ Coulomb interaction alone is not sufficient''. (ii) The $3d$ shell holds $n=3.15$ electrons in DFT, not the $d^1$ of the ionic picture. (iii) Cluster DMFT on the V dimer opens a gap of about \SI{0.6}{\electronvolt}; it survives random displacements of $\delta=\SI{0.1}{\angstrom}$ with the gap reduced to about \SI{0.3}{\electronvolt}, is quenched for $\delta>\SI{0.1}{\angstrom}$, and a single oxygen vacancy only adds a localised mid-gap state. They call the mechanism a ``Peierls-assisted orbital selection Mott instability''. \emph{Trust:} high-level numerics; its claim on orbital occupations differs from Biermann's three-band model, and Brito et al.\ later disagree on the role of the intersite terms (below).
+
+\source{brito2016metal}{Brito, Aguiar, Haule and Kotliar 2016, Phys.\ Rev.\ Lett.\ (arXiv full text)}
+Fully self-consistent all-electron DFT + embedded DMFT, one set of $(U,J)$ for R, M1 and M2. In R (at \SI{390}{\kelvin}) a correlated metal with a lower Hubbard band near \SI{-1.09}{\electronvolt} and an upper one near \SI{2.54}{\electronvolt}; M1 (at \SI{332}{\kelvin}) has a gap of \SI{0.55}{\electronvolt}. Undimerised V in M2 undergo a ``classical'' Mott transition with local-moment formation; in M1 strong superexchange inside each V dimer arrests the Mott singularity. Their summary: the R$\to$M1 transition ``is adiabatically connected to Peierls-like transition, but is better characterized as the Mott transition in the presence of strong intersite exchange''. Raising only the electron temperature (to \SI{900}{\kelvin}, lattice fixed in M1) collapses the gap, which they connect to photo-excitation experiments where the metal appears before the lattice changes. Note: they find that non-local correlations \emph{enhance} the bonding--antibonding splitting, opposite to Biermann et al. \emph{Trust:} the most complete DMFT treatment read here; the electron-temperature result is a calculation, not a device measurement.
+
+\subsection{What spectroscopy sees}
+
+\source{koethe2006transfer}{Koethe et al.\ 2006, Phys.\ Rev.\ Lett.\ (published version, author site)}
+Bulk-sensitive valence-band photoemission ($h\nu=\SI{700}{\electronvolt}$, resolution \SI{0.16}{\electronvolt}) and polarisation-dependent O $K$-edge X-ray absorption on cleaved single crystals ($T_{\mathrm{MIT}}\approx\SI{340}{\kelvin}$), measured at 300 and \SI{348}{\kelvin}. The insulator has a V $3d$ peak at \SI{0.9}{\electronvolt} binding energy and negligible weight at $E_F$; the metal has a very high peak at $E_F$ and a weak satellite at \SI{1.3}{\electronvolt} (Fig.~\ref{F4:fig:pes}). The absorption edge moves by about \SI{0.2}{\electronvolt} and the photoemission edge by about \SI{0.4}{\electronvolt}, so the transition closes a gap of about \SI{0.6}{\electronvolt}, ``anomalously large'' compared with the thermal scale of order \SI{30}{\milli\electronvolt}. The insulating peak lies at a \emph{lower} binding energy than the metal's satellite, which the single-band Hubbard model cannot produce; LDA gives a metal for both phases and LDA+U an insulator for both. Cluster DMFT (Biermann) reproduces the main features. Conclusion: orbital degrees of freedom are decisive, and the self-energy's $k$ dependence can be largely captured by a dimer model. \emph{Trust:} high; clean single crystals and bulk sensitivity, a key experimental anchor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/F4/koethe2006_fig1_pes.png}
+\caption{What a ``correlated'' transition looks like in a spectrum. Top: valence-band photoemission of \VO{} single crystals in the insulating M1 phase (blue, \SI{300}{\kelvin}) and the metallic R phase (red, \SI{348}{\kelvin}). See the V $3d$ peak move from \SI{0.9}{\electronvolt} below $E_F$ in the insulator to a sharp quasiparticle peak at $E_F$ plus a satellite (the lower Hubbard band) near \SI{1.3}{\electronvolt} in the metal. Bottom: cluster-DMFT spectra of Biermann et al.\ reproduce this spectral-weight transfer.\credit{koethe2006transfer}{Fig. 1}{(c) APS 2006, private study only}}
+\label{F4:fig:pes}
+\end{figure}
+
+\source{qazilbash2007mott}{Qazilbash et al.\ 2007, Science (arXiv full text)}
+Far-field infrared spectroscopy and scattering near-field infrared microscopy of a \VO{} film. Metallic puddles nucleate at the onset of the transition and grow; inside them the carriers behave as a strongly correlated metal with a large, diverging optical effective mass, and the gap fills in rather than shrinks, which the authors read as Mott physics (details and numbers in Chapter~\ref{ch:B1}). \emph{Trust:} high; it shows phase coexistence on the nanometre scale (spatial resolution about \SI{20}{\nano\metre}, film \SI{\approx 100}{\nano\metre} thick); \unverified{whether the puddles are comparable to the size of our \SI{30}{\nano\metre} gap is not stated in the paper}.
+
+\subsection{The programme: quantum materials for neuromorphic hardware}
+
+\source{hoffmann2022quantum}{Hoffmann et al.\ 2022, APL Mater.\ (perspective, arXiv full text)}
+Written by the members of the US DOE Energy Frontier Research Center ``Quantum Materials for Energy Efficient Neuromorphic Computing'' (acknowledgements). Nineteen authors (Ramanathan, Grollier, Rozenberg, Schuller, Kent and others) argue that strong correlations give highly nonlinear responses such as conductive phase transitions, which provide short- and long-term plasticity, while magnetisation dynamics (spin-torque oscillators, typically \SI{100}{\mega\hertz} to \SI{50}{\giga\hertz}) give nonlinear oscillators. For Mott neurons: electric pulses drive a resistive collapse that acts as an action potential, the switching is volatile, and ``the underlying mechanisms are still unclear''; evidence for filament formation is ``mostly indirect''; the structural change may cause slow relaxations. Light-ion or vacancy doping (oxygen vacancies in vanadates, H in \ce{SmNiO3}, \ce{LaCoO3}) gives non-volatile tuning. A hysteretic first-order transition can give an oscillator memory of its prior state. \emph{Trust:} a programme statement by leaders of the field, not a data paper; useful for framing, few numbers.
+
+\source{delvalle2018challenges}{del Valle, Ram\'irez, Rozenberg and Schuller 2018, J.\ Appl.\ Phys.\ (tutorial, arXiv full text)}
+A tutorial on resistive-switching neuromorphic hardware with transition-metal oxides. Key physics points: \ce{GaTa4Se8} and Cr-doped \ce{V2O3} are ``pure'' Mott insulators (no symmetry breaking at the transition), whereas \VO{}, \ce{V2O3}, \NbO{} and the nickelates have a concomitant structural (Peierls) or magnetic (Slater) change, and ``the dominant mechanism for the MIT is still controversial''. Four different Mott insulators show the same volatile threshold switching. Joule heating explains part of the data in small \VO{} and \ce{V2O3} devices, but not Cr-doped \ce{V2O3}, which has no thermally driven transition; both mechanisms produce the same threshold-like I--V and are ``very difficult to differentiate''. Practical obstacle: these oxides are grown at up to \SI{700}{\celsius}, too hot for finished CMOS. \emph{Trust:} authoritative tutorial; it frames the Joule-vs-field question that is our open point~3.
+
+\source{youzhou2015mott}{Zhou and Ramanathan 2015, Proc.\ IEEE (review, author version)}
+Review of ``Mott memories'' and neuromorphic devices built on metal--insulator transitions. It gives the Hubbard picture of Fig.~\ref{F4:fig:mott}, the generic features (abrupt change by orders of magnitude, phase coexistence near threshold, hysteresis, possible non-volatility inside the hysteresis window), and states that the speed of electrically triggered Mott transitions in two-terminal devices is comparable with DRAM and SRAM and faster than Flash, with demonstrated write energies below \SI{100}{\femto\joule} per transition. \emph{Trust:} good overview from 2015; the speed and energy figures have since been improved (next block).
+
+\subsection{Other correlated oxides used as neurons and synapses}
+
+\source{zhang2022reconfigurable}{Zhang et al.\ 2022, Science (accepted manuscript, OSTI); with Shi et al.\ 2013, Nat.\ Commun.}
+The precursor: a synaptic transistor with \ce{SmNiO3}, a correlated oxide whose bulk transition lies at \SI{130}{\celsius}; ionic-liquid gating changes the composition and gives non-volatile, multilevel analogue states and spike-timing-dependent plasticity (abstract read)~\cite{shi2013correlated}.
+Hydrogen-doped \ce{NdNiO3} (H-NNO) devices: pristine NNO is a correlated metal; H donors change the conductivity by several orders of magnitude (film resistance saturating near \SI{e8}{\ohm}). DFT of metastable H configurations gives gaps of $0.47\pm\SI{0.4}{\electronvolt}$ (range \SIrange{0.1}{0.9}{\electronvolt}). A single electric pulse reconfigures one device into a neuron, a synapse, a memory capacitor or a resistor. Simulated growing networks built from measured device behaviour beat static networks by up to \SI{250}{\percent} in accuracy in incremental learning. \emph{Trust:} high-profile; the network results are simulations using device data.
+
+\source{alcala2024tuning}{Alcal\`a et al.\ 2024, Sci.\ Rep.\ (open access, abstract read)}
+Gate-voltage pulses switch \ce{YBa2Cu3O_{7-\delta}} (YBCO) superconducting devices between resistive states; electron microscopy shows that the high-resistance state forms by \ce{YBa2Cu4O7} intergrowths rich in oxygen vacancies, which changes the critical current density. It shows that a superconducting cuprate can be operated as an oxygen-vacancy memristor. \emph{Trust:} a single study; mechanism is ionic (oxygen motion), like the nickelates, not the electronic Mott switching of \VO{}.
+
+\source{kalcheim2020non}{Kalcheim et al.\ 2020, Nat.\ Commun.\ (open access)}
+Nanowires (\SI{\approx 100}{\nano\metre} wide) of \VO{} and \ce{V2O3} with 4--6 orders of magnitude resistance change. With the thermal coupling to the substrate measured ($\kappa\approx\SI{45}{\micro\watt\per\kelvin}$ for the \VO{} wire), the wire temperature is known, and the authors show a purely non-thermal electrical transition in both materials, assigned to field-assisted carrier generation leading to a doping-driven transition, i.e.\ the filling-controlled route of Fig.~\ref{F4:fig:mott}. \emph{Trust:} the cleanest evidence for field-driven switching, but in a quasi-one-dimensional nanowire geometry whose \SI{\approx 100}{\nano\metre} width is comparable to the insulator/metal domain size, and for \ce{V2O3} partly at low stage temperature; it does not prove that our room-temperature nanogap switches the same way.
+
+\subsection{Faster triggers: field, light and the transient states}
+
+A purely field-driven route exists at the fastest end: in Liu et al.\ (2012), metamaterial resonators concentrate picosecond, high-field terahertz pulses onto a \VO{} film and drive the transition by ``reducing the Coulomb-induced potential barrier for carrier transport''; the abstract also states that both the lattice and on-site Coulomb repulsion contribute to the transition (abstract only; field values not read)~\cite{liu2012terahertz}.
+
+\source{sood2021universal}{Sood et al.\ 2021, Science (accepted manuscript)}
+Stroboscopic ultrafast electron diffraction of an operating \VO{} switch, synchronised with transport. An electrically triggered, isostructural (metallic but still monoclinic-like) transient state forms on microsecond timescales, stabilised by heterogeneities and interfaces; it resembles the state formed by light within picoseconds, which suggests a universal pathway across eight orders of magnitude in time. \emph{Trust:} high; it supports the DMFT idea that the electronic and lattice parts of the transition can separate.
+
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano (the examiners' group, arXiv full text)}
+Nanoscale \VO{} devices of the same family as ours in a broadband circuit: switching by \SI{20}{\pico\second} pulses below \SI{1.7}{\volt}, \SI{15}{\pico\second} incubation, switching energies from a few femtojoules, and a heat-conduction-limited return to the insulator within hundreds of picoseconds at nanometre size. \emph{Trust:} directly relevant to our devices; it shows how fast the correlated-electron switch can be when the heated volume is tiny.
+
+\section{Synthesis}
+
+\paragraph{The mechanism, in one table.}
+Table~\ref{F4:tab:mech} puts the theory and spectroscopy numbers side by side. All agree on four points: (1) band theory alone fails; (2) $U$ alone at its realistic value fails; (3) the V--V dimer plus correlations gives a gap near \SI{0.6}{\electronvolt}, matching spectroscopy; (4) the gap is very large compared with $\kB T_{\mathrm{MIT}}$, so the transition is not simply ``thermal excitation across a gap''. They disagree on the label (``correlation-assisted Peierls'', ``Peierls--Mott'', or ``Mott with strong intersite exchange'') and on whether non-local correlations reduce or enhance the dimer splitting~\cite{biermann2005dynamical,weber2012vanadium,brito2016metal}. Because the Peierls and Mott states are adiabatically connected in M1~\cite{brito2016metal}, the label is partly a matter of language; the physics that matters for devices is that correlations make the gap fragile against carriers and electron temperature.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Energy scales of the \VO{} transition from the sources of this chapter, and our measurement.}
+\label{F4:tab:mech}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l l}
+\toprule
+Quantity & Value & Source \\
+\midrule
+Screened on-site repulsion $U$ (Hund's $J$) used in DMFT & \SI{4}{\electronvolt} (\SI{0.68}{\electronvolt}) & \cite{weber2012vanadium} \\
+$U_d$ needed for a gap with single-site DMFT (no dimer) & \SIrange{21}{25}{\electronvolt} & \cite{weber2012vanadium} \\
+M1 gap, cluster DMFT & \SI{\approx 0.6}{\electronvolt} & \cite{biermann2005dynamical,weber2012vanadium} \\
+M1 gap with disorder $\delta=\SI{0.1}{\angstrom}$ & \SI{\approx 0.3}{\electronvolt} & \cite{weber2012vanadium} \\
+M1 gap, DFT+embedded DMFT at \SI{332}{\kelvin} & \SI{0.55}{\electronvolt} & \cite{brito2016metal} \\
+R-phase Hubbard bands (lower, upper) & \SI{-1.09}{\electronvolt}, \SI{2.54}{\electronvolt} & \cite{brito2016metal} \\
+Gap closed at the MIT, photoemission + O $K$ XAS & \SI{\approx 0.6}{\electronvolt} & \cite{koethe2006transfer} \\
+Metal satellite (lower Hubbard band), photoemission & \SI{1.3}{\electronvolt} & \cite{koethe2006transfer} \\
+Mott critical density $n_c$ for \VO{} & \SI{\approx 3e18}{\per\centi\metre\cubed} & \cite{pergament2016vanadium} \\
+\midrule
+Our $E_a$, insulating branch (33 and \SI{55}{\celsius}) & \SI{0.29}{\electronvolt} & this work \\
+Our $\kB T_{\mathrm{IMT}}$ ($T_{\mathrm{IMT}}=\SI{60.7}{\celsius}$) & \SI{28.8}{\milli\electronvolt} & this work \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/F4/own_energy_scales.png}
+\caption{The energy ladder of the \VO{} transition on a log scale. See that the repulsion $U$ and the gap are electron-volt scales, while the thermal energy at the transition is only \SI{29}{\milli\electronvolt}: a small push decides between two very different electronic states, which is why the switch is so steep. The red ``Mott-only'' bar shows how far a pure Mott picture is from reality.\owncredit{numbers from~\cite{weber2012vanadium,biermann2005dynamical,koethe2006transfer} and our R(T) of R5C5}}
+\label{F4:fig:energy}
+\end{figure}
+
+\paragraph{Materials for correlated neuromorphic devices.}
+\begin{table}[H]
+\centering
+\small
+\caption{Correlated materials used for neuromorphic functions in the sources read here.}
+\label{F4:tab:materials}
+\begin{tabularx}{\linewidth}{l l >{\raggedright\arraybackslash}X l}
+\toprule
+Material & Transition / control & Function and numbers & Source \\
+\midrule
+\VO{} & first-order IMT near \SI{340}{\kelvin}, volatile & neurons, oscillators; \SI{20}{\pico\second}, few-fJ switching in nanogaps & \cite{schmid2024picosecond} \\
+\VO{}, \ce{V2O3} nanowires & IMT, field-driven & non-thermal switching, 4--6 decades of $R$ & \cite{kalcheim2020non} \\
+\ce{SmNiO3} & IMT at \SI{130}{\celsius} (bulk), ionic gating & non-volatile synapse, STDP & \cite{shi2013correlated} \\
+H-\ce{NdNiO3} & H-doping driven, metastable & neuron/synapse/memcapacitor by one pulse; +\SI{250}{\percent} accuracy (sim.) & \cite{zhang2022reconfigurable} \\
+YBCO & superconductor, O-vacancy & gate-pulse resistive states & \cite{alcala2024tuning} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Two families must be kept apart. \VO{} and \ce{V2O3} neurons use a \emph{volatile, electronic and lattice} transition that undoes itself when the drive stops. Nickelate and cuprate synapses use \emph{ionic} motion (H$^+$, oxygen vacancies) to shift the filling of a correlated material and so give non-volatile memory~\cite{hoffmann2022quantum,zhang2022reconfigurable}. Both are ``filling control'' of a correlated electron system in the sense of Fig.~\ref{F4:fig:mott}, but on very different timescales.
+
+\paragraph{What ``quantum'' does and does not mean here.}
+Every correlated-electron property above is quantum mechanical: the Hubbard gap, the singlet V--V pairs, the spectral-weight transfer. But the device state is a classical variable (resistance, the fraction of metallic volume), read out at room temperature by an ordinary current, and no superposition or entanglement is used for computing. ``Quantum material'' in the neuromorphic literature means a material whose useful nonlinearity has a many-body quantum origin~\cite{hoffmann2022quantum}; Basov, Averitt and Hsieh describe the wider goal as ``properties on demand'', obtained by changing interaction parameters with intense fields, impulsive stimulation, nanostructuring or interfaces~\cite{basov2017towards}; it is not quantum computing. A bridge to quantum hardware exists in other systems (superconducting circuits, quantum memristors; see Chapters~\ref{ch:F1} and~\ref{ch:F2}), not in the \VO{} switch itself.
+
+\paragraph{Open debates.}
+(1) Mott or Peierls: largely resolved as ``both'', but the labels and the sign of the intersite correction still differ~\cite{biermann2005dynamical,brito2016metal}. (2) Field or heat in devices: proven non-thermal in nanowires~\cite{kalcheim2020non}, still ``very difficult to differentiate'' in general~\cite{delvalle2018challenges}, and unresolved for filamentary nanogaps~\cite{hoffmann2022quantum}. (3) Transient metallic monoclinic states: seen under light and under electric drive~\cite{sood2021universal}, predicted by electron-temperature DMFT~\cite{brito2016metal}; whether they matter at our slow (DC, \SI{100}{\nano\second}) drives is unknown.
+
+\begin{ourlab}
+\textbf{Fingerprints of a first-order correlated transition in our data.} The R(T) of R5C5 fell from \SI{54}{\kilo\ohm} to \SI{60}{\ohm} (three orders of magnitude, most within about \SI{4}{\celsius}) with $T_{\mathrm{IMT}}=\SI{60.7}{\celsius}$ on heating and \SI{58.1}{\celsius} on cooling: a hysteresis of \SI{2.7}{\celsius}. A jump and a hysteresis are the two signs of a first-order transition with phase coexistence, i.e.\ the lattice-coupled correlated transition of the sources above, not a smooth semiconductor-to-metal crossover. The jump is smaller than the 4--6 decades of clean nanowires~\cite{kalcheim2020non}, \unverified{possibly because of the polycrystalline film and the contacts; we did not test this}.
+
+\textbf{Estimate 1: our activation energy against the spectroscopic gap.} From the insulating branch, $R_1=\SI{41.8}{\kilo\ohm}$ at $T_1=\SI{306.15}{\kelvin}$ and $R_2=\SI{19.9}{\kilo\ohm}$ at $T_2=\SI{328.15}{\kelvin}$:
+\[
+E_a=\kB\frac{\ln(R_1/R_2)}{1/T_1-1/T_2}=\SI{8.617e-5}{\electronvolt\per\kelvin}\times\frac{0.742}{\SI{2.19e-4}{\per\kelvin}}=\SI{0.29}{\electronvolt}.
+\]
+For an intrinsic semiconductor $E_a=E_g/2$, so $E_g\approx\SI{0.58}{\electronvolt}$, close to the \SI{0.6}{\electronvolt} of photoemission/XAS~\cite{koethe2006transfer} and cluster DMFT~\cite{weber2012vanadium}. Two points only, sensor beside the chip: treat as $\pm$\SI{20}{\percent}. Caution: $E_a=E_g/2$ assumes intrinsic conduction, whereas real films also conduct through defect states and the \SI{55}{\celsius} point already lies close to the transition, so the agreement with \SI{0.6}{\electronvolt} may be partly accidental; say ``consistent with'', not ``proves''.
+
+\textbf{Estimate 2: the gap against thermal energy.} $\kB T_{\mathrm{IMT}}=\SI{8.617e-5}{\electronvolt\per\kelvin}\times\SI{333.9}{\kelvin}=\SI{28.8}{\milli\electronvolt}$, so $E_g/\kB T_{\mathrm{IMT}}\approx 0.6/0.029\approx 21$. Heating by \SI{60}{\celsius} cannot thermally excite across a \SI{0.6}{\electronvolt} gap; the gap itself must collapse. That is the many-body (correlated) part of the story~\cite{koethe2006transfer,brito2016metal}.
+
+\textbf{Estimate 3: field in our nanogap.} At set, $\Vset=\SI{2.79}{\volt}$ across a nominal \SI{30}{\nano\metre} gap gives $E\approx\SI{9e7}{\volt\per\metre}=\SI{0.9}{\mega\volt\per\centi\metre}$. For comparison: in anodic-oxide sandwich switches cooled below \SI{200}{\kelvin}, where the switching field exceeded \SI{0.1}{\mega\volt\per\centi\metre}, Pergament et al.\ found that the carrier density at switching, derived from the conductivity, reaches the Mott density $n_c$ only after a correction for hopping mobility, and they interpret the switching as field-induced Mott transition~\cite{pergament2016vanadium}. Our field is nine times higher, so a field contribution (filling control) is plausible. But our HRS resistance at set (\SI{31}{\kilo\ohm}) corresponds to a mean temperature of only about \SI{44}{\celsius} on our R(T) curve (Chapter~\ref{ch:G2a}: \SI{44.3(8)}{\celsius}, \SI{16}{\kelvin} below \TIMT), so a thermal set requires a local hot spot about twice as hot as the mean, which our two-terminal measurement cannot show; with the local temperature unknown we cannot separate the two, exactly the difficulty stated in~\cite{delvalle2018challenges}.
+
+\textbf{How others would measure it.} Photoemission and O $K$ XAS for the gap~\cite{koethe2006transfer}, near-field IR imaging for the puddles~\cite{qazilbash2007mott}, ultrafast diffraction during operation for the lattice~\cite{sood2021universal}, nanowires with calibrated thermal coupling for field versus heat~\cite{kalcheim2020non}.
+
+\textbf{Two sentences for the examiner on the mechanism.} ``In \VO{} neither the V--V dimerisation alone nor the on-site repulsion alone opens the gap: band theory with the monoclinic structure gives a metal, and single-site DMFT with the realistic $U=\SI{4}{\electronvolt}$ does too, while cluster DMFT that treats the V dimer and $U$ together gives the measured \SI{0.6}{\electronvolt} gap. So the insulator is best called a correlation-driven Peierls--Mott state; the gap, about 20 times larger than $\kB T$, means that the insulating state cannot be thermally excited away and must collapse as a whole, which fits our three orders of magnitude in resistance; and the first-order character of the transition, with insulating and metallic regions coexisting, is why we see a \SI{2.7}{\celsius} hysteresis.'' (Sources: \cite{weber2012vanadium,biermann2005dynamical,koethe2006transfer} for the gap, \cite{weber2012vanadium,qazilbash2007mott} for the first-order transition and coexistence.)
+
+\textbf{One sentence on ``quantum''.} ``\VO{} is a quantum material because its switching rests on a many-body electronic transition, but our device computes classically: the information is a resistance, not a quantum state.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Is VO$_2$ a Mott insulator or a Peierls insulator?}{Both ingredients are needed. Band theory with the dimerised M1 structure gives a metal; single-site DMFT with $U=\SI{4}{\electronvolt}$ also gives a metal, and a gap would need $U_d\approx$ 21 to \SI{25}{\electronvolt}. Cluster DMFT on the V dimer with $U=\SI{4}{\electronvolt}$ gives the measured \SI{0.6}{\electronvolt} gap~\cite{weber2012vanadium,biermann2005dynamical}. Brito et al.\ describe it as a Mott transition with strong intra-dimer exchange, adiabatically connected to a Peierls state~\cite{brito2016metal}.}
+
+\QA{What experiment shows that correlations matter?}{Bulk photoemission and O $K$ XAS: a \SI{0.6}{\electronvolt} gap closes at a transition whose thermal scale is about \SI{30}{\milli\electronvolt}, with a large transfer of spectral weight to a quasiparticle peak plus a Hubbard-band satellite at \SI{1.3}{\electronvolt}, and LDA gives a metal for M1~\cite{koethe2006transfer}. Infrared nano-imaging shows a correlated metal with an enhanced effective mass in the nucleating puddles~\cite{qazilbash2007mott}.}
+
+\QA{State the Mott criterion and apply it to VO$_2$.}{$a_{\mathrm H}n_c^{1/3}\approx0.25$ with $a_{\mathrm H}=\varepsilon\hbar^2/m^*e^2$. For \VO{} $n_c\approx\SI{3e18}{\per\centi\metre\cubed}$~\cite{pergament2016vanadium}, which implies $a_{\mathrm H}\approx\SI{1.7}{\nano\metre}$. Field-generated carriers that reach $n_c$ could switch the device without heating it to $T_{\mathrm{IMT}}$.}
+
+\QA{Your device is a quantum material: does it do quantum computing?}{No. The transition is a quantum many-body effect, but the device state is a classical resistance read by a classical current; no superposition or entanglement is used~\cite{basov2017towards,hoffmann2022quantum}. Quantum neural networks need coherent hardware such as superconducting qubits.}
+
+\QA{Which other correlated materials are used, and how do they differ from VO$_2$?}{\ce{V2O3} and \NbO{} (volatile threshold switches like \VO{}~\cite{delvalle2018challenges,kalcheim2020non}); nickelates such as \ce{SmNiO3} and H-doped \ce{NdNiO3}, where ion (proton) doping changes the filling and gives non-volatile synapses and reconfigurable neurons~\cite{shi2013correlated,zhang2022reconfigurable}; even superconducting YBCO switched by oxygen vacancies~\cite{alcala2024tuning}. \VO{} is volatile and electronic/thermal; the nickelates are ionic and non-volatile.}
+
+\QA{Could you make the switch faster by using the electronic nature of the transition?}{Yes in principle: terahertz fields drive the transition within picoseconds~\cite{liu2012terahertz}, DMFT predicts that hot electrons alone can close the gap~\cite{brito2016metal}, and an electrically driven transient isostructural state has been seen~\cite{sood2021universal}. In the examiners' own nanogaps \SI{20}{\pico\second}, \SI{<1.7}{\volt} pulses switch with femtojoule energies~\cite{schmid2024picosecond}.}

@@ -1,0 +1,68 @@
+% frontmatter.tex : the two pages before the table of contents.
+\chapter*{How to use this file}
+\addcontentsline{toc}{chapter}{How to use this file}
+
+This is the background reading for the oral presentation on measurement 3, \emph{Neuromorphic
+Electronics: \VO{} memristors}. It was compiled on 25 November 2026 from the open literature and from
+our own raw data. It is organised by topic; inside each topic the findings are listed source by source,
+so that every statement can be traced to the paper it comes from.
+
+\paragraph{The parts.}
+\begin{description}[leftmargin=1.5em,style=nextline]
+\item[Orientation] What neuromorphic hardware is for, what a memristor is, what a neuron does.
+\item[Vanadium dioxide: the material and the device] The insulator--metal transition, what shifts its
+temperature, how a voltage triggers it, how fast it is, how devices are made and age, what else is used
+instead of \VO, and the published work of the group that built the exercise.
+\item[Our measurement in the light of the literature] Our set-up against the state of the art, our DC
+and pulsed data analysed further than in the report, each open point of the report with the answer the
+literature supports, and a fact check of the manual and the report.
+\item[From one device to computing] Relaxation oscillators, \VO{} neurons, coupled oscillators, Ising
+machines, and simulations of what our own device would do in these circuits (the ``sample programs'').
+\item[Memristive neural-network hardware] The synapse side: crossbars, accelerators, device families,
+spiking networks, today's neuromorphic chips.
+\item[Connections to quantum computing] What links this lab to quantum hardware, and what does not.
+\item[For the talk] A question bank for the discussion, the numbers worth knowing, and a reading order.
+\end{description}
+
+\paragraph{Inside a chapter.}
+\begin{takeaways}
+The first box of each chapter holds its main statements, each with a number and a source. Reading only
+these boxes gives the content of the whole file in about half an hour.
+\end{takeaways}
+\noindent Then come a plain explanation (\emph{Why this matters}), the \emph{Findings by source}
+(one block per paper, opened by a line such as \,{\sffamily\bfseries\color{nmblue}$\triangleright$~Authors
+year, journal}\,), and a \emph{Synthesis} with a comparison table.
+\begin{ourlab}
+This box ties the chapter to what we measured, with our own numbers, and usually ends with a sentence
+that can be said in the talk.
+\end{ourlab}
+\begin{caution}
+This box marks a disputed point, a common confusion, or a place where the lab manual and the literature
+differ.
+\end{caution}
+\noindent Each chapter closes with \emph{Likely questions} and short model answers.
+
+\paragraph{How far to trust it.}
+Every chapter was written by one research agent from sources it opened, and then checked by a second,
+independent agent that compared each reference with the publisher's record and re-read the main numbers
+in the source. References were generated from Crossref or arXiv records, never typed from memory. A
+statement that could not be confirmed carries the mark \unverified{like this}. The chapters of our own
+re-analysis and simulations state their assumptions; their scripts are in \file{Research/analysis} and
+\file{Research/simulations} and can be re-run. Even so: before a number from this file goes onto a
+slide, look it up in the cited paper. The open-access papers are in \file{Research/papers}, named by
+citation key.
+
+\paragraph{Where things are.}
+\begin{tabular}{@{}ll@{}}
+\file{Research/sections/} & one \LaTeX{} file per chapter (edit these) \\
+\file{Research/bib/} & one BibTeX file per chapter; \file{references.bib} is merged from them \\
+\file{Research/papers/} & the open-access PDFs, named \file{<citation key>.pdf} \\
+\file{Research/figures/<chapter>/} & figures with \file{CREDITS.json} (source and licence of each) \\
+\file{Research/notes/} & per chapter: a summary with key numbers, and the checker's report \\
+\file{Research/analysis/}, \file{Research/simulations/} & scripts of our own analysis and simulations \\
+\file{Presentation/} & the slides, their figures and the build scripts \\
+\file{_workstation/} & the brief, the context sheet and the tools used to make all this \\
+\end{tabular}
+
+\medskip\noindent To rebuild this PDF after an edit: \texttt{python \_workstation/tools/assemble.py}
+(see \file{README.md} in the top folder).

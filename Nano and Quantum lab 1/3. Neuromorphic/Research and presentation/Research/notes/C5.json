@@ -1,0 +1,387 @@
+{
+ "id": "C5",
+ "title": "Oscillator Ising machines (course reference 5: Maher et al. 2024) and their competitors",
+ "summary": "Course reference [5] (Maher et al., Nat. Commun. 2024) built Ising solvers from up to 9 capacitively coupled VO2 crossbar relaxation oscillators on silicon (ALD VO2 on HfO2, BEOL compatible), binarised by second-harmonic injection locking, solving graph colouring, Max-cut and Max-3SAT within 25 cycles at about 2 kHz, 11.5 ms per run and 180 uW per oscillator, with success rates of 42-75 %; it ran cold, at 220 K for the Fig. 1d oscillator and (by the headers of its Zenodo data files) for the headline Max-cut runs, because (SI) the supply range giving oscillation narrows on warming and with device spread no common supply fits all devices; the thresholds also fall from 2.60/0.46 V at 220 K to 1.12/0.29 V at 300 K. The theory (Wang and Roychowdhury 2019) is that SHIL makes the phase dynamics descend a Lyapunov function equal to the Ising Hamiltonian at phases 0 and pi; Lucas 2014 shows all Karp NP-complete problems map onto Ising. Competitors are far larger: 59-spin all-to-all CMOS ring-oscillator chip (COBI 2025, 10 mW), 100,512-spin coherent Ising machine, 2000-spin simulated bifurcation on an FPGA, >5000-qubit quantum annealers, memristor-crossbar annealers. The field review states that classical digital hardware is still best on common benchmarks, and the 9-node VO2 demonstrations are physics proofs, not speed records. For our lab the key link is device spread (the very reason for the cooling; R5C5 shows a 2.79/0.29 V window at room temperature, 2.5x their 300 K V_TH): Maher's group selected devices within 5 % (10 % called the edge of tolerance) and needed an HfO2 interlayer to get there, whereas on our chip HRS ranged 52-91 kOhm and only 1 of 5 devices switched (plus an 8 % loop-to-loop V_set drift in R5C5).",
+ "key_numbers": [
+  {
+   "quantity": "largest VO2 Ising network in [5]",
+   "value": "9 oscillators",
+   "source_key": "maher2024cmos",
+   "where_in_source": "abstract; Table 1"
+  },
+  {
+   "quantity": "measured time to solution [5] (Table 1)",
+   "value": "11,500 us (~23 cycles at ~2 kHz); stable within 25 cycles",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Table 1; Discussion"
+  },
+  {
+   "quantity": "power per VO2 oscillator [5]",
+   "value": "180 uW measured; 13 uW projected",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Table 1"
+  },
+  {
+   "quantity": "Max-cut ground-state probability",
+   "value": "62 % (densest graph C), >42 % (9 nodes)",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.7, Fig. 6"
+  },
+  {
+   "quantity": "Max-3SAT success",
+   "value": "up to 75 % (6 oscillators), within 23 cycles",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.7, Fig. 8"
+  },
+  {
+   "quantity": "Max-cut fails for sparse graphs",
+   "value": "edge density eta < 0.4",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.7"
+  },
+  {
+   "quantity": "oscillator example",
+   "value": "Rs = 50 kOhm, CL = 11.27 nF, VDD = 5 V, at 220 K",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Fig. 1d caption"
+  },
+  {
+   "quantity": "coupling capacitor for anti-phase locking",
+   "value": ">= ~1 % of oscillator net capacitance",
+   "source_key": "maher2024cmos",
+   "where_in_source": "p.3"
+  },
+  {
+   "quantity": "required device-to-device variation for coupling",
+   "value": "devices chosen < 5 %; up to 10 % called the boundary of tolerance",
+   "source_key": "maher2024highly",
+   "where_in_source": "oscillator section, p.30"
+  },
+  {
+   "quantity": "IMT of granular flash-annealed VO2",
+   "value": "58 C (vs 68 C), attributed to lattice defects",
+   "source_key": "maher2024highly",
+   "where_in_source": "p.12-13"
+  },
+  {
+   "quantity": "T_IMT of oxidised-V films (Budapest group)",
+   "value": "49 +- 7 C; R30C/R100C = 44-68",
+   "source_key": "posa2021rational",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2+NMOS 8-node Max-cut success",
+   "value": "30 % no anneal -> 96 % with >600-cycle anneal",
+   "source_key": "dutta2021ising",
+   "where_in_source": "Fig. 4, text"
+  },
+  {
+   "quantity": "COBI chip",
+   "value": "59 all-to-all spins, 65 nm, 5.2-5.4 MHz, 8.2-10.0 mW",
+   "source_key": "clasun2025coupled",
+   "where_in_source": "Fig. 1 table"
+  },
+  {
+   "quantity": "CIM 100k nodes vs SA",
+   "value": "593 us vs 0.698 s (~1000x); SA wins after 1200 s",
+   "source_key": "honjo2021100000",
+   "where_in_source": "Results"
+  },
+  {
+   "quantity": "simulated bifurcation",
+   "value": "2000-node Max-cut in 0.5 ms on FPGA, ~10x faster than CIM",
+   "source_key": "goto2019combinatorial",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "quantum annealer cooling power",
+   "value": "15 kW (D-Wave, cryocooling)",
+   "source_key": "clasun2025coupled",
+   "where_in_source": "p.7"
+  },
+  {
+   "quantity": "operating temperature of [5]",
+   "value": "220 K: Fig. 1d oscillator (caption), Max-cut graphs C (62 %), E (8 devices in its file), F, colouring Central Europe (Zenodo file headers, sensor 1); graphs A, D, G and three maps: not logged (frozen 290.000/288.880 K; unknown, graph G recorded in the same session as live 220 K runs); no network result documented at room temperature",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Fig. 1 caption; SI Tables S2-S5 (no temperature column); Zenodo 10.5281/zenodo.10879440 [Temperatures] headers, matched by V_DD, R_S, C_c, C_SHIL, SHIL frequency (our match)"
+  },
+  {
+   "quantity": "reason for 220 K operation in [5]",
+   "value": "oscillation window V_osc shrinks with rising ambient temperature; with device variability no single V_DD fits all devices; at 320 K one device stuck in HRS, the other in LRS",
+   "source_key": "maher2024cmos",
+   "where_in_source": "SI p. 4-5, Figs. S2-S3"
+  },
+  {
+   "quantity": "thresholds V_TH / V_TL of [5] vs temperature",
+   "value": "2.60/0.46 V at 220 K; 2.15/0.45 at 240; 1.80/0.40 at 260; 1.44/0.34 at 280; 1.12/0.29 V at 300 K; no oscillation at 320 K; hysteresis window V_TH-V_TL 2.14 -> 0.83 V (not the supply range V_osc, which the SI reports only qualitatively); mean dV_TH/dT = -18.5 mV/K (our arithmetic)",
+   "source_key": "maher2024cmos",
+   "where_in_source": "SI Table S1"
+  },
+  {
+   "quantity": "oscillation frequency of [5] vs temperature (R_S 40 kOhm, C_L 10 nF)",
+   "value": "2.90 kHz at 220 K -> 4.90 kHz at 300 K (uncoupled); coupled pair locks within 3-7 cycles at every temperature",
+   "source_key": "maher2024cmos",
+   "where_in_source": "SI Table S1"
+  },
+  {
+   "quantity": "R5C5 vs [5] at room temperature",
+   "value": "V_set 2.79 V vs V_TH 1.12 V (ratio 2.5); V_reset 0.29 V = V_TL 0.29 V; window 2.50 V vs 0.83 V; our ambient 24.9 C (start of R(T) run)",
+   "source_key": "own",
+   "where_in_source": "LAB_CONTEXT Task 2; task_3_r5c5_RT.txt first line; SI Table S1"
+  },
+  {
+   "quantity": "why [5] uses ms time scale",
+   "value": "C_L >= 10 nF chosen for signal resolution with limited sampling rate and to swamp parasitics, not device recovery",
+   "source_key": "maher2024cmos",
+   "where_in_source": "peer-review file, reply to Reviewer 1 point 2"
+  }
+ ],
+ "sources": [
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Course ref [5]: 9 coupled VO2 oscillators solve colouring, Max-cut, Max-3SAT."
+  },
+  {
+   "key": "maher2024highly",
+   "doi": "arXiv:2403.02822",
+   "title": "Highly Reproducible and CMOS-compatible VO2-based Oscillators for Brain-inspired Computing",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Device process behind [5]; HfO2 interlayer; <5 % variability needed; IMT 58 C in granular film."
+  },
+  {
+   "key": "posa2021rational",
+   "doi": "10.3390/nano11010212",
+   "title": "A Rational Fabrication Method for Low Switching-Temperature VO2",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Supervising group: oxidised V films, T_IMT 49+-7 C."
+  },
+  {
+   "key": "lucas2014ising",
+   "doi": "10.3389/fphy.2014.00005",
+   "title": "Ising formulations of many NP problems",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "All Karp 21 problems as Ising, at most cubic spins."
+  },
+  {
+   "key": "wang2019oim",
+   "doi": "10.1007/978-3-030-19311-9_19",
+   "title": "OIM: Oscillator-Based Ising Machines",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "SHIL -> Lyapunov function equal to Ising Hamiltonian."
+  },
+  {
+   "key": "dutta2021ising",
+   "doi": "10.1038/s41928-021-00616-7",
+   "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "8 VO2+NMOS oscillators; annealing 30->96 %; 1.3e7 sol/s/W simulated."
+  },
+  {
+   "key": "chou2019analog",
+   "doi": "10.1038/s41598-019-49699-5",
+   "title": "Analog Coupled Oscillator Based Weighted Ising Machine",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "4-node LC oscillators, 98 % binary-weight accuracy, 5 cycles."
+  },
+  {
+   "key": "ahmed2021probabilistic",
+   "doi": "10.1109/JSSC.2021.3062821",
+   "title": "A Probabilistic Compute Fabric Based on Coupled Ring Oscillators",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "560 CMOS ring oscillators, neighbour coupling, 82-100 % accuracy."
+  },
+  {
+   "key": "clasun2025coupled",
+   "doi": "10.1038/s41928-025-01393-3",
+   "title": "A coupled-oscillator-based Ising chip for combinatorial optimization",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "COBI: 59 all-to-all spins, 10 mW, beats tabu/SA/D-Wave on its sizes."
+  },
+  {
+   "key": "inagaki2016coherent",
+   "doi": "10.1126/science.aah4243",
+   "title": "A coherent Ising machine for 2000-node optimization problems",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "2000-spin all-to-all CIM."
+  },
+  {
+   "key": "mcmahon2016fully",
+   "doi": "10.1126/science.aah5178",
+   "title": "A fully programmable 100-spin coherent Ising machine",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "100-spin CIM, 10,000 couplings."
+  },
+  {
+   "key": "honjo2021100000",
+   "doi": "10.1126/sciadv.abh0952",
+   "title": "100,000-spin coherent Ising machine",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "100,512 spins; ~1000x faster than SA for one instance, SA wins with long runtime."
+  },
+  {
+   "key": "goto2019combinatorial",
+   "doi": "10.1126/sciadv.aav2372",
+   "title": "Combinatorial optimization by simulating adiabatic bifurcations",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Simulated bifurcation on FPGA, 0.5 ms for 2000 nodes."
+  },
+  {
+   "key": "aramon2019physics",
+   "doi": "10.3389/fphy.2019.00048",
+   "title": "Physics-Inspired Optimization ... Using a Digital Annealer",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Fujitsu DA: 1024 vars, ~100x over SA on dense, none on sparse."
+  },
+  {
+   "key": "hamerly2019experimental",
+   "doi": "10.1126/sciadv.aau0823",
+   "title": "Experimental investigation of performance differences between CIMs and a quantum annealer",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Connectivity matters: D-Wave exp(-N^2) on dense problems."
+  },
+  {
+   "key": "king2023quantum",
+   "doi": "10.1038/s41586-023-05867-2",
+   "title": "Quantum critical dynamics in a 5,000-qubit programmable spin glass",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "5000-qubit annealer shows coherent quantum dynamics."
+  },
+  {
+   "key": "cai2020power",
+   "doi": "10.1038/s41928-020-0436-6",
+   "title": "Power-efficient combinatorial optimization using intrinsic noise in memristor Hopfield neural networks",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Memristor crossbar Hopfield; noise as annealing resource."
+  },
+  {
+   "key": "jiang2023efficient",
+   "doi": "10.1038/s41467-023-41647-2",
+   "title": "Efficient combinatorial optimization by quantum-inspired parallel annealing in analogue memristor crossbar",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "64x64 1T1M arrays, 4.1e7 sol/s/W."
+  },
+  {
+   "key": "mohseni2022ising",
+   "doi": "10.1038/s42254-022-00440-8",
+   "title": "Ising machines as hardware solvers of combinatorial optimization problems",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Review: digital classical hardware best on common benchmarks; TTS definition."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/C5/maher_fig1_oscillator.png",
+   "caption": "VO2 relaxation oscillator of [5]: load line, I-V, crossbar SEM, waveform at 220 K",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C5/maher_fig2_mapping.png",
+   "caption": "Graph -> capacitively coupled VO2 oscillator network -> phase pattern",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C5/maher_fig4_shil.png",
+   "caption": "Max-cut mapping with SHIL at 2f; cuts 8, 10, 12",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C5/maher_fig6_cuts.png",
+   "caption": "Distribution of cuts over repeated runs, 6-9 oscillators",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/C5/own_oim_sim.png",
+   "caption": "Own phase-model simulation: SHIL binarises phases; ramping SHIL raises P(max cut) from 8 % to 93 %",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C5/own_maher_temperature.png",
+   "caption": "Thresholds and frequency of Maher's VO2 oscillators vs stage temperature (SI Table S1), with R5C5 at room temperature: why [5] ran at 220 K",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide: 'one VO2 switch + R + C = one Ising spin' with Maher Fig. 1a next to our R5C5 I-V (V_set 2.79 V, V_reset 0.29 V)",
+  "Graph -> circuit -> phases (Maher Fig. 2), then SHIL makes phases binary (own simulation)",
+  "Scale bar chart / table: 9 (VO2) vs 59 (COBI) vs 100,512 (CIM) vs >5000 qubits (D-Wave) with power and temperature",
+  "Honesty slide: 9 nodes = 256 cuts; T99 ~ 97 ms; review says classical digital still best; promise is energy at scale",
+  "Variability slide: <5 % needed (Maher) vs our 8 % V_set drift and 1/5 working devices"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why does capacitive coupling give anti-phase locking and how is that Max-cut?",
+   "a": "Capacitive coupling is repulsive for relaxation oscillators; with C_c >= ~1 % of oscillator capacitance pairs lock out of phase. Repulsion on every edge = J_ij = -w_ij, whose ground state maximises the cut."
+  },
+  {
+   "q": "What does the 2f injection (SHIL) do?",
+   "a": "Adds -K_s sin(2 phi) to the phase equation: two stable phases 0 and pi; the dynamics then minimise a Lyapunov function equal to the Ising energy at those phases (Wang and Roychowdhury)."
+  },
+  {
+   "q": "Is it faster than a computer?",
+   "a": "Not at 9 nodes (256 cuts); T99 about 97 ms in [5]. Review: digital classical hardware best on common benchmarks. Promise is energy per solution at large N."
+  },
+  {
+   "q": "Quantum annealer vs oscillator Ising machine?",
+   "a": "Both minimise Ising energy; annealer uses tunnelling, cryogenic, sparse connectivity needs embedding (loses on dense problems, Hamerly 2019); VO2 network is classical, room-temperature capable, noise acts as thermal fluctuation."
+  },
+  {
+   "q": "What must improve in our devices to build such a network?",
+   "a": "Device spread: Maher selected devices within 5 % (10 % = edge of tolerance), reached with ALD VO2 on HfO2; our chip: 1 of 5 devices switched, HRS 52-91 kOhm, and 8 % loop-to-loop V_set drift in R5C5."
+  },
+  {
+   "q": "Course reference [5] is a CMOS-compatible oscillator machine. Why was it run at 220 K?",
+   "a": "Device spread: each oscillator works only in a supply-voltage range that the SI says narrows on warming, so no common V_DD fits all devices; at 320 K one device stuck insulating, the other metallic. Separately, thresholds fall from 2.60/0.46 V (220 K) to 1.12/0.29 V (300 K). Data-file headers show 220 K for the densest Max-cut graph C and graph E, no live reading for the rest; a pair still locked at 300 K, so room temperature is possible with smaller spread."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Annealing (ramped SHIL) helped strongly in Dutta 2021 (30 -> 96 %) but gave no improvement in Maher 2024 at 9 nodes.",
+  "Maher Table 1 projected values (13 uW, <1 us, >64 nodes, ~30 MHz) are from simulation papers, not measured; easy to misquote.",
+  "Maher's Max-cut graphs are mostly planar (polynomially solvable), stated by the authors.",
+  "Moy et al. 2022 (1968-node ring oscillator chip) and Borders et al. 2019 (p-bits) could not be opened (paywalled, no abstract retrieved) and are not used as sources.",
+  "Honjo's 1000x CIM speed-up over SA reverses when SA runs 1200 s; heuristic-vs-heuristic comparisons depend on target and runtime.",
+  "Lab manual Fig. I.3.4 (taken from [5]) says 'South Africa'; the map in [5] is South America.",
+  "Temperature of individual network runs of [5] is not stated in the paper or SI; reconstructed from Zenodo file headers by parameter matching (ours). 13 of 43 files show a frozen 290.000/288.880 K value (not logged). Sensor 2 reads 2.5-4.8 K below sensor 1; which is at the chip is not stated.",
+  "Fig. 1b of [5] (thresholds ~2.6/0.5 V) has no stated temperature; matching it to the 220 K row of Table S1 is our inference. The earlier claim that R5C5's thresholds are 'very similar' to [5] holds only against the cold device."
+ ]
+}

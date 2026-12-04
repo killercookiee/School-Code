@@ -1,0 +1,185 @@
+% F1_quantum_neuromorphic.tex : chapter F1 of the neuromorphic research file (pdflatex, shared preamble)
+\chapter{Quantum neuromorphic computing: where memristors and qubits meet}\label{ch:F1}
+
+\begin{takeaways}\begin{itemize}
+\item ``Quantum neuromorphic computing'' has two routes: \emph{digital} parametrised quantum circuits trained like neural networks, and \emph{analog} quantum dynamics (annealers, reservoirs, oscillators) used the way classical neuromorphic hardware uses physics \cite{markovic2020quantum}.
+\item The central obstacle is physical: a neuron is nonlinear and dissipative, quantum evolution is linear and unitary. The quantum neurons discussed here get their nonlinearity from \emph{measurement} (e.g.\ the ancilla readout, with probability $|\sum_j i_j w_j|^2/m^2$ for $m$ inputs, of a 2-qubit perceptron on an IBM processor \cite{tacchino2019artificial}) or from an engineered open system \cite{schuld2014quest,cao2017quantum}.
+\item Trainable quantum circuits meet \emph{barren plateaus}: for random parametrised circuits the gradient variance falls exponentially with the number of qubits $n$ \cite{mcclean2018barren,larocca2025barren}; and the circuits that provably avoid them are, case by case, often classically simulable \cite{cerezo2025does}.
+\item Quantum reservoir computing avoids gradient training altogether: a cavity--transmon reservoir at \SI{10}{\milli\kelvin} classified analog microwave signals of about 0.3 photons per \SI{1}{\micro\second} input round with ${>}\SI{97}{\percent}$ accuracy (linear model on raw input: \SI{67}{\percent}) \cite{senanian2024microwave}; a neutral-atom reservoir has run with up to 108 qubits \cite{kornjaca2024large}. Neither claims a proven computational advantage.
+\item The ``quantum memristor'' exists experimentally as a photonic chip whose memory is a \emph{classical} feedback loop (photon counts integrated over about \SI{100}{\milli\second}, drive period \SI{10}{\second}) while the single-photon output stays coherent (purity 0.66 measured, 0.67 predicted; fidelity \SI{99.7}{\percent}) \cite{spagnolo2022experimental}.
+\item Our \VO\ device and a superconducting qubit live at opposite ends of the energy scale: the \VO\ state variable is heat ($\TIMT \approx \SI{334}{\kelvin}$, $\kB T \approx \SI{29}{\milli\electronvolt}$), a \SI{6}{\giga\hertz} qubit quantum is $h f \approx \SI{25}{\micro\electronvolt}$ and needs $T \ll \SI{0.29}{\kelvin}$ (estimate in the lab box, from \cite{senanian2024microwave}).
+\end{itemize}\end{takeaways}
+
+\section{Why this matters}
+
+The student's long-term interest is neural networks on quantum computers. This chapter gives an honest map of that field and of what does and does not carry over from the \VO\ memristor exercise.
+
+\paragraph{Two routes.} Markovi\'c and Grollier \cite{markovic2020quantum} sort the field the same way classical neuromorphic computing is sorted. In the \emph{digital} route a gate-based processor runs a parametrised quantum circuit (PQC) $U(\boldsymbol\theta)$; data $\mathbf x$ enter through an encoding circuit, the model output is an expectation value
+\begin{equation}
+  f_{\boldsymbol\theta}(\mathbf x) = \langle 0|\,U_{\mathrm{enc}}^\dagger(\mathbf x)\,U^\dagger(\boldsymbol\theta)\,\hat O\,U(\boldsymbol\theta)\,U_{\mathrm{enc}}(\mathbf x)\,|0\rangle ,
+\end{equation}
+and a classical optimiser updates $\boldsymbol\theta$ \cite{benedetti2019parameterized,cerezo2021variational}. In the \emph{analog} route the natural dynamics of a quantum system (an annealer, a disordered spin system, a driven oscillator) does the computing, and only a linear readout is trained. The annealer Hamiltonian quoted by \cite{markovic2020quantum},
+\begin{equation}
+  \hat H(t) = -\sum_{i,j} J_{ij}\hat Z_i\hat Z_j - \sum_i h_i \hat Z_i - \Gamma(t)\sum_i \hat X_i ,
+  \label{F1:eq:ising}
+\end{equation}
+is the same Ising problem that coupled \VO\ oscillators solve classically \cite{maher2024cmos}: here the transverse field $\Gamma(t)$ plays the role that noise and temperature play in a classical annealer.
+
+\paragraph{Why a quantum neuron is hard.} A classical neuron computes $y=\varphi(\sum_j w_j x_j)$ with a nonlinear $\varphi$, and a memristive neuron gets $\varphi$ from a dissipative, history-dependent state variable (Joule heating to $\TIMT$ in our device). A closed quantum system evolves as $|\psi(t)\rangle = e^{-i\hat Ht/\hbar}|\psi(0)\rangle$: linear in the state and norm preserving, so it can neither forget nor saturate. Schuld, Sinayskiy and Petruccione named this ``the challenge of combining the nonlinear, dissipative dynamics of neural computing and the linear, unitary dynamics of quantum computing'' \cite{schuld2014quest}. The ways out are (i) measurement, which is nonlinear in the amplitudes (Born rule $p=|\langle\phi|\psi\rangle|^2$); (ii) repeat-until-success circuits that build a threshold function \cite{cao2017quantum}; (iii) engineered open systems, i.e.\ controlled dissipation, which is exactly the ingredient of the quantum memristor proposals \cite{pfeiffer2016quantum,spagnolo2022experimental}.
+
+\paragraph{What a memristor is, in one line, and what ``quantum'' would add.} Chua's memristive system reads $y = f(s,u,t)\,u$, $\dot s = g(s,u,t)$ with input $u$, output $y$ and internal state $s$ (quoted in \cite{spagnolo2022experimental}, Eqs.~1--2). For our \VO\ device $u$ is the voltage, $y$ the current and $s$ essentially the local temperature (or metallic fraction) of the gap. A quantum memristor must keep this form for the expectation values \emph{and} map a quantum input state coherently onto an output state; the two requirements pull in opposite directions because memory needs coupling to an environment, and coupling to an environment decoheres \cite{spagnolo2022experimental}.
+
+\section{Findings by source}
+
+\subsection{The map and the core difficulty}
+
+\source{markovic2020quantum}{Markovi\'c and Grollier 2020, Appl.\ Phys.\ Lett.\ (perspective)}
+A perspective from the CNRS/Thales laboratory. They divide quantum neuromorphic computing into digital (PQCs on gate-based NISQ machines) and analog (annealers, quantum reservoirs, continuous-variable systems) approaches (their Fig.~1). Facts worth quoting: amplitude encoding stores $2^N$ inputs in $N$ qubits, but the encoder depth is expected to grow exponentially with $N$; qubit (angle) encoding needs $N$ qubits for $N$ inputs but only single-qubit rotations; for quantum reservoirs ``decoherence to some degree is even beneficial as it improves nonlinearity, though in the large decoherence limit, the system becomes classical''. Their main caution: any quantum advantage is ``compromised when encoding classical data in the state of a quantum system and when reconstructing the classical representation of a quantum state'', so the best prospects are tasks on \emph{quantum} data. Trust: a short, balanced perspective (2020); it predates the barren-plateau/simulability debate of 2023--2025.
+
+\source{schuld2014quest}{Schuld, Sinayskiy and Petruccione 2014, Quantum Inf.\ Process.}
+A systematic review of early quantum neural network (QNN) proposals against explicit requirements. Conclusion (abstract): ``none of the proposals for a potential QNN model fully exploits both the advantages of quantum physics and computing in neural networks''; they point to open quantum neural networks based on dissipative quantum computing as the way forward. Trust: good as a statement of the problem; the field it reviews is pre-NISQ.
+
+\source{cao2017quantum}{Cao, Guerreschi and Aspuru-Guzik 2017, arXiv preprint}
+Proposes a small ``quantum neuron'' circuit that produces a threshold-like activation with repeat-until-success sub-circuits while keeping superpositions of inputs coherent; in simulation, feedforward networks of these neurons learn Boolean functions and Hopfield-type arrangements show attractor behaviour (abstract). Trust: theory and numerics only; it is a preprint (we found no journal version with the tools available, so cite it as arXiv:1711.11240).
+
+\source{tacchino2019artificial}{Tacchino et al.\ 2019, npj Quantum Inf.}
+The first perceptron run on real quantum hardware. $m=2^N$ binary inputs $i_j,w_j\in\{-1,1\}$ are written into the amplitudes of $N$ qubits, a unitary $U_w$ rotates the weight state onto $|1\rangle^{\otimes N}$, and a multi-controlled NOT copies the overlap onto an ancilla, so that the probability of reading 1 on the ancilla is $|\vec i\cdot\vec w|^2/m^2$ (Fig.~\ref{F1:fig:tacchino}). The nonlinearity ``is immediately obtained by performing a quantum measurement''. They ran a 2-qubit version (4-bit patterns) on an IBM processor and a 4+1-qubit version on the IBM simulator, with outputs consistent with theory. Trust: solid proof of principle on very small patterns; the storage advantage ($2^N$ inputs in $N$ qubits) requires preparing amplitude-encoded states, whose circuit depth is expected to grow quickly with $N$ \cite{markovic2020quantum}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\linewidth]{figures/F1/tacchino_perceptron.png}
+\caption{(a) Classical perceptron: weighted sum and a threshold. (b) The same on a quantum register: $U_i$ loads the input, $U_w$ applies the weights, and the only nonlinear step is the final measurement of the ancilla, which returns the probability $|\sum_j i_j w_j|^2/m^2$ (normalised by the number $m$ of inputs). See that the ``activation function'' is the Born rule, not a device property as in a \VO\ neuron.\credit{tacchino2019artificial}{Fig.~1}{CC BY 4.0}}
+\label{F1:fig:tacchino}
+\end{figure}
+
+\subsection{Trainable quantum neural networks and their limits}
+
+\source{farhi2018classification}{Farhi and Neven 2018, arXiv; with the reviews of Benedetti et al.\ 2019 and Cerezo et al.\ 2021}
+Farhi and Neven defined the now standard QNN: a sequence of parameter-dependent unitaries acting on an input state, with a single Pauli operator on a readout qubit as the label predictor; in classical simulation it separated two classes of down-sampled handwritten digits \cite{farhi2018classification}. Benedetti et al.\ present PQCs as machine-learning models for supervised and generative tasks \cite{benedetti2019parameterized}; Cerezo et al.\ review variational quantum algorithms in general and list trainability, accuracy and efficiency as the open problems \cite{cerezo2021variational}. Quantum convolutional networks use only $O(\log N)$ parameters for $N$ qubits and recognise symmetry-protected topological phases in simulation \cite{cong2019quantum}. Trust: these define the vocabulary; the performance claims in them are numerical.
+
+\source{abbas2021power}{Abbas et al.\ 2021, Nat.\ Comput.\ Sci.}
+Uses the Fisher-information spectrum to define an ``effective dimension'' and reports that some well-designed QNNs reach a higher effective dimension than comparable classical networks and train faster on their benchmark (abstract). Trust: a measure of expressibility on small models, not a demonstration of advantage on a practical task; read it together with the next three sources.
+
+\source{mcclean2018barren}{McClean et al.\ 2018, Nat.\ Commun.}
+The barren-plateau paper. For parametrised circuits deep enough to behave like unitary 2-designs, the gradient $\partial_k E$ has zero mean and a variance that, by Levy's lemma, ``will decrease exponentially in the number of qubits''; the probability that the gradient along any direction is non-zero to a fixed precision is exponentially small. Since a quantum computer only returns estimates from finite shots, resolving such a gradient needs exponentially many measurements. Trust: rigorous for the stated circuit ensembles; it is the reason random initialisation of deep PQCs is avoided.
+
+\source{larocca2025barren}{Larocca et al.\ 2025, Nat.\ Rev.\ Phys.\ (review)}
+The current review of barren plateaus (BPs): the loss landscape becomes ``exponentially flat and featureless as the problem size increases'', and ``all the moving pieces of an algorithm --- choices of ansatz, initial state, observable, loss function and hardware noise --- can lead to BPs when ill-suited''. Hardware noise is itself a source of BPs. Trust: authoritative; written by most of the groups that proved the results.
+
+\source{cerezo2025does}{Cerezo et al.\ 2025, Nat.\ Commun.\ (perspective)}
+The ``elephant in the room'': BPs are a curse of dimensionality, and the known cures confine the computation to a small (polynomially large) subspace. The authors collect evidence, case by case, that many models that provably avoid BPs can then be simulated classically, or by a ``quantum-enhanced'' classical algorithm that needs some data from a quantum device in an initial acquisition phase. Their answer is ``yes and no'': there may be BP-free models nobody knows how to simulate, and smart initialisations and models outside their assumptions are left open. Trust: a perspective, not a theorem; it is the main 2025 reason for caution about variational QNNs.
+
+\source{huang2021power}{Huang et al.\ 2021, Nat.\ Commun.}
+Shows with prediction-error bounds that ``with the help of data, classical machine learning models can be competitive with quantum models even if they are tailored to quantum problems''. They propose a projected quantum kernel and show a prediction advantage only on engineered data sets, in numerical experiments with up to 30 qubits. Together with Havl\'i\v{c}ek et al.\ \cite{havlicek2019supervised}, who introduced quantum-kernel and variational classifiers on a superconducting processor, this defines the quantum-kernel route and its honest limits. Trust: rigorous bounds; the positive result is for designed data.
+
+\subsection{Quantum reservoir computing: the analog route}
+
+\source{fujii2017harnessing}{Fujii and Nakajima 2017, Phys.\ Rev.\ Applied}
+Introduces quantum reservoir computing (QRC): the natural dynamics of a disordered spin ensemble is the reservoir, and only the linear readout is trained. In numerical experiments ``quantum systems consisting of at most seven qubits possess computational capabilities comparable to conventional recurrent neural networks of 500 nodes'' (abstract). Trust: numerical simulations, no hardware.
+
+\source{ghosh2019quantum}{Ghosh et al.\ 2019, npj Quantum Inf.}
+``Quantum reservoir processing'': a trained reservoir receives a \emph{quantum} input state and, by measuring one observable, recognises entanglement or estimates nonlinear functions of the input state (entropy, purity, logarithmic negativity) that would otherwise need many observables. Trust: theory; it is the clearest example of the ``quantum data'' niche that \cite{markovic2020quantum} recommends. The review by Mujal et al.\ \cite{mujal2021opportunities} covers QRC and quantum extreme learning machines across platforms up to 2021.
+
+\source{senanian2024microwave}{Senanian et al.\ 2024, Nat.\ Commun.}
+The first \emph{analog} quantum reservoir experiment (Fig.~\ref{F1:fig:senanian}). Device: a 3D aluminium cavity (\SI{6}{\giga\hertz}, \SI{2}{\kilo\hertz} linewidth) coupled to a transmon at \SI{10}{\milli\kelvin} (as labelled in Fig.~1b of the paper). The input signal displaces the oscillator continuously; the qubit is measured repeatedly, and the measurement back-action, together with entangling unitaries, makes the dynamics non-unitary. Features are the first, second and third moments of the measurement records; only a linear layer is trained. Numbers: spiral classification ${>}\SI{97}{\percent}$ at $10^3$ shots with input amplitude giving $n\approx0.3$ photons per round of about \SI{1}{\micro\second}, versus \SI{67}{\percent} for a linear classifier on the raw input; a two-layer, 64-dimensional digital reservoir was needed to match it; 10-class radio-frequency modulation classification ${>}\SI{90}{\percent}$; filtered-noise classification of six noise sources \SI{93}{\percent} after about 2000 shots, i.e.\ about \SI{10}{\milli\second} of signal (a linear classifier does no better than chance on this zero-mean noise; the \SI{20}{\percent} linear baseline belongs to the 10-class modulation task). Signals pass \SI{60}{\decibel} of attenuation before the device. Trust: careful and honest; the authors state that the device ``is small enough to be easily simulated classically'', so the claim is a route to a \emph{sensing-plus-processing} advantage on weak microwave signals, not a computational advantage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/F1/senanian_qrc.png}
+\caption{Analog quantum reservoir computer. (a) A continuous input $\epsilon_{\mathrm{in}}(t)$ drives an oscillator coupled to a qubit; qubit measurement records are post-processed and only a linear layer is trained. (b) The hardware: 3D cavity and transmon at \SI{10}{\milli\kelvin}. (c) Wigner functions of the oscillator during the dynamics: non-Gaussian, negative regions (blue) are a quantum signature. (d) Features are correlations (moments $\mu_1,\mu_2,\mu_3$) of the measurement records. Compare with a \VO\ reservoir, where the fading memory is the thermal relaxation of the gap.\credit{senanian2024microwave}{Fig.~1}{CC BY 4.0}}
+\label{F1:fig:senanian}
+\end{figure}
+
+\source{kornjaca2024large}{Kornja\v{c}a et al.\ 2024, arXiv preprint (QuEra and collaborators)}
+A gradient-free reservoir algorithm on a neutral-atom (Rydberg) analog quantum computer, applied to binary and multi-class classification and time-series prediction, with ``effective and improving learning'' as the system grows to 108 qubits, which they call the largest quantum machine-learning experiment to date. They report a ``comparative quantum kernel advantage'' on synthetic data sets constructed from the geometric difference between quantum and classical kernels (abstract). Trust: preprint at the time of checking; the advantage is on purpose-built data, in the spirit of \cite{huang2021power}.
+
+\subsection{The quantum memristor}
+
+\source{pfeiffer2016quantum}{Pfeiffer et al.\ 2016, Sci.\ Rep.}
+Defines a quantum memristor as ``a quantum dissipative device, whose decoherence mechanism is controlled by a continuous-measurement feedback scheme, which accounts for the memory'', designed for superconducting circuits; numerical simulations show that memory effects persist in the quantum regime (abstract). The distinction they draw is useful for the talk: \emph{storage} keeps information unchanged, \emph{memory} means the dynamics depend on past states (non-Markovian). Follow-ups proposed a superconducting version in which the memristive behaviour comes from quasiparticle tunnelling when supercurrents cancel \cite{salmilehto2017quantum}, and a photonic version based on a tunable beam splitter with weak measurement and classical feedback \cite{sanz2018invited}. Trust: theory.
+
+\source{spagnolo2022experimental}{Spagnolo et al.\ 2022, Nat.\ Photon.}
+The only experimental quantum memristor we found. A femtosecond-laser-written glass chip: a Mach--Zehnder interferometer acts as a beam splitter of reflectivity $R(t)$; single-photon detection at one output feeds a microcontroller that sets $R(t)=0.5+\frac1T\int_{t-T}^{t}(\langle n_{\mathrm{in}}\rangle-0.5)\,d\tau$, which has Chua's form with $R$ as the state variable (Fig.~\ref{F1:fig:spagnolo}). With a single photon in superposition $\alpha|0\rangle+\beta|1\rangle$, the output purity is $1-2|\beta|^4R(1-R)$, i.e.\ not fully mixed (note: Eq.~(8) of the paper holds for this single-rail state and at its quoted example $|\beta|^2=0.3$, $R=0.7$ gives 0.96, not the 0.67 quoted; the 0.67 belongs to the dual-rail state actually measured, whose density matrix, their Eq.~(18), has purity $p^2+(1-p)^2$ with $p=|\beta|^2R=0.21$, i.e.\ 0.67, because there the lost photon leaves a vacuum orthogonal to the qubit; our arithmetic, the paper's Eq.~(19) restates the single-rail form). Numbers: $\langle n_{\mathrm{in}}\rangle$ estimated over about \SI{100}{\milli\second} (a few hundred counts); thermal phase shifters cut off at about \SI{5}{\hertz}; drive period $T_{\mathrm{osc}}=\SI{10}{\second}$ ($f_{\mathrm{osc}}=\SI{0.1}{\hertz}$); a reconstructed output state with fidelity \SI{99.7}{\percent}, measured purity 0.66 against 0.67 predicted; 16 states with mean fidelity \SI{98.8}{\percent}. Their reservoir-computing advantage is shown in numerical simulation only. What it is \emph{not}: the memory is a classical, digital integrator outside the quantum system, and the hysteresis is in expectation values, not in a quantum state variable. The authors also state that the earlier photonic proposal \cite{sanz2018invited} ``suffered from conceptual and technical drawbacks'', so the two sources disagree on its practicality. Trust: careful experiment; the word ``memristor'' is used in Chua's generalised sense.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/F1/spagnolo_memristor.png}
+\caption{Classical versus quantum memristor. (c) The first classical model (p--i junction); (d) the quantum version: a device acting on quantum states whose state variable $s(t)$ is coupled to the environment through a measurement. (e,f) Both show a hysteresis loop pinched at the origin that collapses to a line at ten times the drive frequency. Our \VO\ loop is not pinched in the same way (volatile threshold switching), but the high-frequency collapse is the same physics: the state variable cannot follow a fast drive.\credit{spagnolo2022experimental}{Fig.~1 (arXiv:2105.04867v2)}{CC BY 4.0, arXiv version}}
+\label{F1:fig:spagnolo}
+\end{figure}
+
+\subsection{Quantum Boltzmann and Hopfield machines, and the Ising bridge}
+
+\source{amin2018quantum}{Amin et al.\ 2018, Phys.\ Rev.\ X; with Rebentrost et al.\ 2018, Phys.\ Rev.\ A}
+The quantum Boltzmann machine replaces the classical Boltzmann distribution by that of a transverse-field Ising Hamiltonian (Eq.~\ref{F1:eq:ising}); because the terms do not commute, training needs bounds on the quantum probabilities, and the authors discuss quantum annealers (D-Wave) for sampling \cite{amin2018quantum}. Rebentrost et al.\ store a Hopfield associative memory in the amplitudes of a polynomial number of qubits and obtain, with quantum linear-algebra subroutines, a complexity logarithmic in the data dimension \cite{rebentrost2018quantum}. Trust: theory; \unverified{the logarithmic scaling assumes quantum linear-algebra subroutines and data loading suited to fault-tolerant rather than NISQ hardware}.
+
+\source{king2023quantum}{King et al.\ 2023, Nature; and Maher et al.\ 2024, Nat.\ Commun.}
+The Ising problem is where the two worlds already compute the same thing. D-Wave's superconducting annealer reproduced quantum critical spin-glass dynamics on thousands of qubits (5000-qubit programmable spin glass, title) and extracted critical exponents that distinguish quantum annealing from Monte Carlo dynamics \cite{king2023quantum}. At room temperature, Maher et al.\ solved graph colouring, Max-cut and Max-3SAT with up to nine coupled \VO\ oscillators on silicon using sub-harmonic injection locking \cite{maher2024cmos}. Trust: both peer reviewed; the annealer result concerns a scaling of energy versus annealing time in a physics benchmark, not a general speed-up for applications.
+
+\source{torok2023quantum}{T\"or\"ok et al.\ 2023, ACS Appl.\ Nano Mater.}
+A reminder that memristors themselves reach the quantum regime. Superconducting subgap spectroscopy on \ce{Ta2O5} resistive-switching filaments shows filaments of 3--8 Ta atoms at the narrowest cross-section; switching changes the transmission of a few open conduction channels by moving oxygen vacancies, not the filament diameter (abstract). Trust: peer reviewed, from the group that built our exercise. Here ``quantum'' means quantum transport (conductance channels), not coherent information processing.
+
+\section{Synthesis}
+
+The sources agree on three points. First, every working quantum ``neuron'' or ``memristor'' borrows its nonlinearity and memory from measurement or from a classical loop: the ancilla readout in \cite{tacchino2019artificial}, the measurement back-action in \cite{senanian2024microwave}, the microcontroller integrator in \cite{spagnolo2022experimental}. Second, the trainable digital route has a scaling problem (barren plateaus \cite{mcclean2018barren,larocca2025barren}) whose known cures may remove the quantum advantage \cite{cerezo2025does}, and data can make classical learners competitive \cite{huang2021power}. Third, the analog reservoir route sidesteps training and is where the closest conceptual link to our \VO\ device lies, but no reservoir experiment claims a proven computational advantage \cite{senanian2024microwave,kornjaca2024large}. Where they disagree: Abbas et al.\ \cite{abbas2021power} present favourable trainability of some QNNs, while Cerezo et al.\ \cite{cerezo2025does} argue that this kind of favourable structure is often what makes a model classically simulable; Spagnolo et al.\ consider the earlier photonic proposal impractical \cite{spagnolo2022experimental,sanz2018invited}.
+
+\begin{table}[H]
+\centering
+\caption{Classical memristive neuron (our \VO\ device) against a quantum neural-network node. Entries with a citation are from that source; our numbers are from the lab report.}
+\label{F1:tab:contrast}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+ & \VO\ memristive neuron & Quantum NN node (superconducting / photonic) \\
+\midrule
+State variable & local temperature / metallic fraction of a \SI{30}{\nano\metre} gap & amplitudes of a qubit or oscillator state; in a quantum memristor a classical $R(t)$ \cite{spagnolo2022experimental} \\
+Time evolution & dissipative (Joule heating, thermal relaxation) & unitary between measurements \cite{schuld2014quest} \\
+Source of nonlinearity & insulator--metal transition, threshold at $\Vset=\SI{2.79}{\volt}$ (ours) & Born-rule measurement \cite{tacchino2019artificial}, back-action \cite{senanian2024microwave} \\
+Memory & fading, $t_{50}=\SI{0.12}{\micro\second}$ (device 2p2 on our chip, recorded by our supervisor; evaluation ours; not measured on our device R5C5, Chapter~\ref{ch:S1}) & feedback loop or measurement records \cite{spagnolo2022experimental,senanian2024microwave} \\
+Speed & switching in \SI{20}{\pico\second} pulses, \SI{15}{\pico\second} incubation \cite{schmid2024picosecond} & input rounds of ${\sim}\SI{1}{\micro\second}$; ${\sim}\SI{10}{\milli\second}$ of shots per decision \cite{senanian2024microwave} \\
+Energy per event & a few fJ \cite{schmid2024picosecond}; ${\approx}\SI{0.26}{\milli\watt}$ DC set power (ours, mean of four loops; \SI{0.27}{\milli\watt} in the first) & input of ${\sim}0.3$ photons at \SI{6}{\giga\hertz}, ${\approx}\SI{1e-24}{\joule}$ (estimate below, from \cite{senanian2024microwave}) \\
+Temperature & room temperature, works because $T$ crosses $\TIMT=\SI{60.7}{\celsius}$ (ours) & \SI{10}{\milli\kelvin} for the transmon reservoir \cite{senanian2024microwave} \\
+Scale shown & 9 coupled oscillators solving Ising problems \cite{maher2024cmos} & 108-qubit reservoir \cite{kornjaca2024large}; thousands of annealer qubits \cite{king2023quantum} \\
+Training & hardware-aware, linear readout or in-situ & gradients hit barren plateaus \cite{mcclean2018barren}; reservoirs train a linear layer only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/F1/timescales.png}
+\caption{Characteristic times on a log scale. Red and orange bars are physical times of \VO\ nanogap devices (\SI{15}{\pico\second} incubation and \SI{20}{\pico\second} set pulses \cite{schmid2024picosecond}; our supervisor's device 2p2: about \SI{30}{\nano\second} delay then a set within one \SI{10}{\nano\second} sample, relaxation $t_{50}=\SI{0.12}{\micro\second}$). Blue: the analog quantum reservoir \cite{senanian2024microwave}, one input round and the shot budget for \SI{93}{\percent} accuracy. Green: the photonic quantum memristor \cite{spagnolo2022experimental}. Careful: the green bars and the \SI{10}{\milli\second} blue bar are set by detector count rate, phase-shifter bandwidth (${\approx}\SI{5}{\hertz}$) and shot statistics, i.e.\ by the set-up, not by a physical limit of the quantum system.\owncredit{plot of values from the cited sources and our lab report, script \file{Research/analysis/F1/timescales.py}}}
+\label{F1:fig:timescales}
+\end{figure}
+
+\begin{caution}
+``Quantum memristor'' does not mean a memristor made of a quantum material, nor a device like ours cooled down. In the only experiment \cite{spagnolo2022experimental} the memory is a classical feedback loop and the quantum feature is that the output photon stays partly coherent. Likewise, quantum transport in atomic-size filaments \cite{torok2023quantum} is quantum physics inside a classical memristor, not quantum computing.
+\end{caution}
+
+\begin{ourlab}
+\textbf{Energy scales (the one estimate worth showing).} The analog reservoir input is about $n=0.3$ photons at $f=\SI{6}{\giga\hertz}$ \cite{senanian2024microwave}:
+\[ E_{\mathrm{in}} \approx n h f = 0.3\times\SI{6.63e-34}{\joule\second}\times\SI{6e9}{\per\second}\approx\SI{1.2e-24}{\joule}. \]
+Our DC set needs about $P_{\mathrm{set}}\approx\SI{0.26}{\milli\watt}$ (mean of four loops; \SI{0.27}{\milli\watt} in the first); even over only \SI{10}{\nano\second} that is $\SI{0.26e-3}{\watt}\times\SI{1e-8}{\second}\approx\SI{2.6}{\pico\joule}$, and the best nanoscale \VO\ switching events cost a few fJ \cite{schmid2024picosecond}, still about $10^{9}$ times $E_{\mathrm{in}}$. This compares a signal energy with a device switching energy, so it shows the scale gap and not an efficiency ranking: the cryostat and control electronics of the quantum node dissipate far more than $E_{\mathrm{in}}$.
+\par\smallskip
+\textbf{Why millikelvin.} One photon at \SI{6}{\giga\hertz} corresponds to $hf/\kB = \num{6.63e-34}\times\num{6e9}/\num{1.38e-23}\,\mathrm{K}\approx\SI{0.29}{\kelvin}$. At \SI{10}{\milli\kelvin} the thermal occupation is $\bar n = 1/(e^{hf/\kB T}-1)\approx e^{-29}\approx 3\times10^{-13}$; at \SI{300}{\kelvin}, $\kB T/hf\approx 1000$, so $\bar n\approx 10^3$ thermal photons would bury the signal. Our device needs the opposite: it computes \emph{because} it heats up, to $\TIMT = \SI{60.7}{\celsius} = \SI{333.9}{\kelvin}$ ($\kB T\approx\SI{29}{\milli\electronvolt}$, about $10^3$ times $hf$).
+\par\smallskip
+\textbf{How the two would be measured.} We read a resistance from a transmitted voltage in one shot (pulse method, $\eta=0.98$); a quantum node is read by repeated projective measurements, and a single decision in \cite{senanian2024microwave} took about 2000 shots. The relaxation time $t_{50}=\SI{0.12}{\micro\second}$, recorded by our supervisor on device 2p2 of the same chip (evaluation ours; the thermal time of our device R5C5 was not measured, Chapter~\ref{ch:S1}), is the fading memory a reservoir needs; in a quantum reservoir that role is played by dissipation and measurement \cite{markovic2020quantum}.
+\par\smallskip
+\textbf{One sentence for the talk:} ``Our \VO\ neuron is nonlinear because it is hot and dissipative; a qubit is useful because it is cold and unitary, so a quantum neural network has to buy its nonlinearity with measurement --- what carries over is the habit of letting device physics, such as an Ising energy landscape or a fading memory, do the computing.''
+\end{ourlab}
+
+\paragraph{Outlook in three honest sentences.} (1) What carries over from memristive hardware to quantum neural networks is a way of thinking: compute with the native dynamics of a device, map problems to Ising energies \cite{maher2024cmos,king2023quantum}, use reservoirs with a trained linear readout \cite{senanian2024microwave}, train with the hardware's non-idealities in the loop, and treat some noise or dissipation as a resource \cite{markovic2020quantum}. (2) What does not carry over is the physics of the device: the thermal, dissipative state variable that makes a \VO\ neuron fire is exactly what destroys a qubit, so quantum nodes take their nonlinearity from measurement and their memory from controlled open-system dynamics \cite{schuld2014quest,spagnolo2022experimental}. (3) Whether quantum neural networks will beat classical ones is open: trainable circuits face barren plateaus and dequantisation \cite{larocca2025barren,cerezo2025does}, and the most convincing niche today is learning from quantum data or weak quantum signals \cite{huang2021power,senanian2024microwave}.
+
+\section{Likely questions}
+
+\QA{Can you not simply cool a \VO\ memristor down and use it as a quantum neuron?}{No. Its switching is the insulator--metal transition, which in our device sits at $\TIMT=\SI{60.7}{\celsius}$ and is reached by Joule heating; at millikelvin temperatures the device is far below this transition. Its state variable (temperature of a nanoscale volume) is classical and dissipative by construction. A quantum node needs unitary, low-loss dynamics at $\kB T \ll hf$ \cite{schuld2014quest,senanian2024microwave}.}
+
+\QA{Where does the nonlinearity of a quantum neural network come from if quantum mechanics is linear?}{From measurement (the Born rule is quadratic in the amplitudes, as in the ancilla readout of the quantum perceptron \cite{tacchino2019artificial}), from repeat-until-success circuits \cite{cao2017quantum}, from measurement back-action in an open system \cite{senanian2024microwave}, and from the encoding of data into angles, which makes the output a nonlinear function of the input \cite{markovic2020quantum}.}
+
+\QA{What is a barren plateau and why should a hardware person care?}{For deep random parametrised circuits the variance of the loss gradient falls exponentially with the number of qubits, so exponentially many shots are needed to see which way to go \cite{mcclean2018barren}. Noise itself can cause it \cite{larocca2025barren}. Reservoir schemes avoid it because only a classical linear layer is trained \cite{senanian2024microwave}.}
+
+\QA{Is there such a thing as a quantum memristor?}{There is one experiment: a photonic chip whose beam-splitter reflectivity is updated by a classical feedback on detected single photons; it shows Chua-type pinched hysteresis in expectation values while the output photon stays coherent (fidelity \SI{99.7}{\percent}, purity 0.66) \cite{spagnolo2022experimental}. Its memory is classical and slow (drive period \SI{10}{\second}).}
+
+\QA{Has quantum machine learning shown an advantage?}{Not on a practical task. The analog reservoir authors state their device can be simulated classically \cite{senanian2024microwave}; advantages shown so far are on data sets constructed for the purpose \cite{huang2021power,kornjaca2024large}; and many trainable models that avoid barren plateaus appear classically simulable \cite{cerezo2025does}.}
+
+\QA{What links your measurement to quantum annealing?}{Coupled \VO\ oscillators (crossbar devices, a different geometry from our nanogaps but the same volatile switching) settle into phase patterns that minimise an Ising energy and solve Max-cut and graph colouring \cite{maher2024cmos}; a quantum annealer minimises the same Ising Hamiltonian with a transverse field instead of thermal noise \cite{markovic2020quantum,king2023quantum}.}

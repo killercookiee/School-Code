@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1488" height="1104" viewBox="0 0 1488 1104">
+<title>circuit_task5_manual</title>
+<defs>
+<clipPath id="dev"><rect x="972" y="300" width="76" height="176" rx="6"/></clipPath>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D55E00"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0072B2"/></marker>
+</defs>
+<rect width="1488" height="1104" fill="#FFFFFF"/>
+<g font-family="Inter, Arial, sans-serif">
+
+<!-- BNC box outline -->
+<rect x="370" y="104" width="450" height="590" rx="8" fill="#F3F5F8" stroke="#CBD2DC" stroke-width="3"/>
+<text x="392" y="672" font-size="30" fill="#4A5568">BNC box</text>
+
+<!-- main wires -->
+<polyline points="300,230 420,230" fill="none" stroke="#13233A" stroke-width="4"/>
+<polyline points="590,230 1010,230 1010,300" fill="none" stroke="#13233A" stroke-width="4"/>
+<polyline points="1010,476 1010,600" fill="none" stroke="#13233A" stroke-width="4"/>
+<polyline points="1010,560 1170,560" fill="none" stroke="#13233A" stroke-width="4"/>
+<polyline points="1010,776 1010,800" fill="none" stroke="#13233A" stroke-width="4"/>
+<circle cx="720" cy="230" r="10" fill="#13233A"/>
+<circle cx="1010" cy="560" r="10" fill="#13233A"/>
+<text x="720" y="192" font-size="34" font-style="italic" fill="#13233A" text-anchor="middle">A</text>
+<text x="1056" y="600" font-size="34" font-style="italic" fill="#13233A">B</text>
+
+<!-- AWG -->
+<rect x="40" y="150" width="260" height="200" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<text x="170" y="214" font-size="44" font-weight="600" fill="#13233A" text-anchor="middle">AWG CH1</text>
+<text x="170" y="262" font-size="30" fill="#4A5568" text-anchor="middle">50 Ω output</text>
+<text x="170" y="320" font-size="32" fill="#4A5568" text-anchor="middle" font-style="italic">E <tspan font-style="normal">= 2</tspan>V<tspan dy="8" font-size="24">e</tspan></text>
+
+<!-- R_S -->
+<rect x="420" y="192" width="170" height="76" rx="4" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<text x="505" y="166" font-size="44" fill="#13233A" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="11" font-size="32">S</tspan></text>
+<text x="505" y="312" font-size="30" fill="#4A5568" text-anchor="middle">10 kΩ</text>
+
+<!-- C -->
+<polyline points="720,230 720,420" fill="none" stroke="#13233A" stroke-width="4"/>
+<line x1="674" y1="420" x2="766" y2="420" stroke="#13233A" stroke-width="6"/>
+<line x1="674" y1="446" x2="766" y2="446" stroke="#13233A" stroke-width="6"/>
+<polyline points="720,446 720,590" fill="none" stroke="#13233A" stroke-width="4"/>
+<line x1="686" y1="590" x2="754" y2="590" stroke="#13233A" stroke-width="4"/><line x1="698" y1="604" x2="742" y2="604" stroke="#13233A" stroke-width="4"/><line x1="710" y1="618" x2="730" y2="618" stroke="#13233A" stroke-width="4"/>
+<text x="652" y="446" font-size="44" font-style="italic" fill="#13233A" text-anchor="end">C</text>
+<text x="652" y="490" font-size="30" fill="#4A5568" text-anchor="end">1 nF</text>
+<line x1="745" y1="290" x2="745" y2="370" stroke="#0072B2" stroke-width="4" marker-end="url(#ac)"/>
+<text x="760" y="350" font-size="32" fill="#0072B2"><tspan font-style="italic">I</tspan><tspan dy="8" font-size="24">C</tspan></text>
+
+<!-- cable capacitance (added) -->
+<polyline points="890,230 890,420" fill="none" stroke="#4A5568" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="852" y1="420" x2="928" y2="420" stroke="#4A5568" stroke-width="5"/>
+<line x1="852" y1="444" x2="928" y2="444" stroke="#4A5568" stroke-width="5"/>
+<polyline points="890,444 890,590" fill="none" stroke="#4A5568" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="860" y1="590" x2="920" y2="590" stroke="#4A5568" stroke-width="3"/><line x1="870" y1="603" x2="910" y2="603" stroke="#4A5568" stroke-width="3"/><line x1="880" y1="616" x2="900" y2="616" stroke="#4A5568" stroke-width="3"/>
+<text x="845" y="500" font-size="30" fill="#4A5568" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="8" font-size="22">P</tspan></text>
+<text x="905" y="196" font-size="26" fill="#4A5568" text-anchor="middle">short SMA cable</text>
+
+<!-- device -->
+<g clip-path="url(#dev)"><rect x="972" y="300" width="76" height="176" fill="#0072B2"/><rect x="972" y="388" width="76" height="88" fill="#D55E00"/></g>
+<rect x="972" y="300" width="76" height="176" rx="6" fill="none" stroke="#13233A" stroke-width="4"/>
+<text x="1070" y="380" font-size="40" font-weight="600" fill="#13233A">VO<tspan dy="10" font-size="28">2</tspan></text>
+<text x="1070" y="424" font-size="28" fill="#4A5568">R5C5, needles</text>
+<line x1="1030" y1="488" x2="1030" y2="540" stroke="#D55E00" stroke-width="4" marker-end="url(#ah)"/>
+<text x="990" y="526" font-size="32" fill="#D55E00" text-anchor="end"><tspan font-style="italic">I</tspan><tspan dy="8" font-size="24">dev</tspan></text>
+
+<!-- shunt -->
+<rect x="972" y="600" width="76" height="176" rx="4" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<text x="1070" y="700" font-size="40" fill="#13233A">50 Ω</text>
+<text x="1070" y="740" font-size="26" fill="#4A5568">T-piece</text>
+<line x1="976" y1="800" x2="1044" y2="800" stroke="#13233A" stroke-width="4"/><line x1="988" y1="814" x2="1032" y2="814" stroke="#13233A" stroke-width="4"/><line x1="1000" y1="828" x2="1020" y2="828" stroke="#13233A" stroke-width="4"/>
+
+<!-- OSC CH1 -->
+<rect x="1170" y="500" width="276" height="120" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<text x="1308" y="572" font-size="42" font-weight="600" fill="#13233A" text-anchor="middle">OSC CH1</text>
+<text x="1308" y="660" font-size="28" fill="#4A5568" text-anchor="middle">HighZ input (1 MΩ)</text>
+
+<!-- reference path (added from the text) -->
+<polyline points="170,350 170,880 1328,880 1328,830" fill="none" stroke="#4A5568" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="1210" y="716" width="236" height="114" rx="6" fill="#FFFFFF" stroke="#4A5568" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1328" y="770" font-size="34" fill="#4A5568" text-anchor="middle">OSC CH2</text>
+<text x="1328" y="808" font-size="24" fill="#4A5568" text-anchor="middle">trigger, 50 Ω T</text>
+<text x="190" y="860" font-size="28" fill="#4A5568">AWG CH2: same burst, reference</text>
+
+<!-- card -->
+<rect x="40" y="920" width="1408" height="152" rx="8" fill="#F3F5F8"/>
+<text x="76" y="984" font-size="40" fill="#13233A">CH1 = 50 Ω × <tspan font-style="italic">I</tspan><tspan dy="10" font-size="28">dev</tspan></text>
+<text x="520" y="984" font-size="34" fill="#4A5568">the capacitor current <tspan font-style="italic">I</tspan><tspan dy="8" font-size="24">C</tspan><tspan dy="-8">&#160;does not pass the shunt</tspan></text>
+<text x="76" y="1040" font-size="28" fill="#4A5568">Solid: manual Fig. III.5.1.  Grey dashed: from the manual's text or added (cable, reference).</text>
+</g>
+</svg>

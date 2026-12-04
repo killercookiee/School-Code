@@ -1,0 +1,42 @@
+[
+ {
+  "file": "schmid2024_fig2.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1021/acsnano.4c03840",
+  "caption": "Transmission measurement of a 20 ps set pulse on a VO2 nanogap device; set-up and equivalent circuit"
+ },
+ {
+  "file": "kumar2017_fig1c.png",
+  "source_key": "kumar2017physical",
+  "figure": "Fig. 1c",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-017-00773-4",
+  "caption": "Current-swept V(I) of an NbO2 device showing the S-shaped NDR-1 and NDR-2"
+ },
+ {
+  "file": "G1_transmission.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "analysis/G1/G1_transmission.py",
+  "caption": "Transmitted fraction and relative resistance error versus R for the 50-ohm transmission method"
+ },
+ {
+  "file": "G1_rt_definitions.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "analysis/G1/G1_rt_definitions.py",
+  "caption": "R(T) of R5C5 analysed with two T_IMT definitions"
+ },
+ {
+  "file": "G1_pulse_voltage.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "analysis/G1/G1_pulse_voltage.py",
+  "caption": "R5C5 pulse shot: clipped reference CH2 with the reconstructed plateau, and the transmitted CH1"
+ }
+]

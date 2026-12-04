@@ -1,0 +1,260 @@
+{
+ "id": "C2",
+ "title": "VO2 artificial neurons (course reference 4: Yi et al. 2018)",
+ "summary": "Yi et al. (HRL, Nat. Commun. 2018) built a Hodgkin-Huxley-like neuron from two electroforming-free 100x100 nm2 VO2 nano-crossbar memristors, DC biased with opposite polarity as Na+ and K+ channels, each a Pearson-Anson relaxation oscillator with nF capacitors, and measured 23 biological spiking behaviours plus noise-induced skipping. Their measured spikes are ~20-30 us wide (tonic ISI 29.3 us); the sub-0.1 pJ/spike and brain-beating efficiency claims are SPICE projections for fF capacitors, not measurements. Measured spike energies of Mott neurons in the literature range from 1.3 pJ (VO2 + CNT heater) through 18 pJ (2026 monolithic 1T-1VO2 on SOI) and 38 pJ (NbOx) to 2.9 nJ (epitaxial VO2 sensory neuron), and speed/energy are set by the heated volume and capacitance, not by the IMT itself. Variability (threshold CV 7-13 %, threshold noise dominating jitter) is both obstacle and resource for stochastic computing; hardware networks are still small (4x4 NbOx/TaOx), larger results are simulations. Our R5C5 loop (2.79 V / 0.29 V) is one channel of such a neuron: in the manual's oscillator it would fire at ~55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift; model prediction, not measured) for ~14-15 nJ per period drawn from the supply (~6 nJ dissipated in the device, 3.85 nJ capacitor energy; own simulation 17 nJ), and since it did not set within a 333 ns, 9 V pulse (1.5-1.6 mW, below the only pulsed threshold measured on this chip) and device 2p2 relaxes with t50 = 0.12 us (R5C5's own relaxation not measured) it is limited to below about 2 MHz, versus 167 MHz for the group's optimised nanogaps.",
+ "key_numbers": [
+  {
+   "quantity": "Neuron behaviours demonstrated experimentally",
+   "value": "23",
+   "source_key": "yi2018biological",
+   "where_in_source": "p.5 text, Fig. 4"
+  },
+  {
+   "quantity": "VO2 device size / film",
+   "value": "100x100 nm2 crossbar (range 50-600 nm), 100 nm sputtered VO2, Ti/Pt electrodes, electroforming-free",
+   "source_key": "yi2018biological",
+   "where_in_source": "Methods p.9"
+  },
+  {
+   "quantity": "Yield / threshold CV / endurance",
+   "value": "98-100 % of 576 devices; CV 7-13 %; >26.6 million cycles",
+   "source_key": "yi2018biological",
+   "where_in_source": "Methods p.9"
+  },
+  {
+   "quantity": "Switching threshold range",
+   "value": "0.4-1.3 V",
+   "source_key": "yi2018biological",
+   "where_in_source": "Methods p.9"
+  },
+  {
+   "quantity": "Tonic spike ISI median",
+   "value": "29.3 us at 82.5 uA drive",
+   "source_key": "yi2018biological",
+   "where_in_source": "p.8, Fig. 6"
+  },
+  {
+   "quantity": "Tonic spiking circuit values",
+   "value": "RL1=RL2=5 kOhm, C1=5 nF, C2=2 nF, +-1.5 V, ~1 nF stray",
+   "source_key": "yi2018biological",
+   "where_in_source": "Supplementary table of experimental circuit parameters (arXiv 1809.07867)"
+  },
+  {
+   "quantity": "Simulated spike energy at fF capacitors",
+   "value": "<0.1 pJ/spike with 20 fF; brain EE 5.6 fJ/spike surpassed below 3 um2 (simulation)",
+   "source_key": "yi2018biological",
+   "where_in_source": "Discussion p.9; Suppl. Note 5"
+  },
+  {
+   "quantity": "Simulated switching energy of 10/10 nm VO2 channel",
+   "value": "1.15 fJ; 18x volume cut lowers spike energy only 24 %",
+   "source_key": "yi2018biological",
+   "where_in_source": "Suppl. Note 5 (arXiv)"
+  },
+  {
+   "quantity": "Spike energy / rate, VO2 vs CNT-VO2",
+   "value": "100 pJ, 0.3 kHz vs 1.3 pJ, ~0.5 MHz; spike FWHM 28.5 vs 36.5 ns",
+   "source_key": "bohaichuk2019fast",
+   "where_in_source": "p.5, Fig. 3"
+  },
+  {
+   "quantity": "Monolithic 1T-1VO2 neuron",
+   "value": "40-410 kHz, 18 pJ/spike, 8 uW, 6 um2, 60 nm VO2",
+   "source_key": "bersano2026monolithically",
+   "where_in_source": "Abstract"
+  },
+  {
+   "quantity": "Epitaxial VO2 sensory neuron",
+   "value": "Vth ~1.35 V, Vhold ~0.85 V, 2.9 nJ/spike, 105-283 kHz",
+   "source_key": "yuan2022calibratable",
+   "where_in_source": "Fig. 2h, Fig. 4, text"
+  },
+  {
+   "quantity": "NbOx afferent nerve energy",
+   "value": "~38 pJ/spike",
+   "source_key": "zhang2020artificial",
+   "where_in_source": "Results text"
+  },
+  {
+   "quantity": "Mott ReLU latency / energy",
+   "value": "61.4 ns, 199.5 pJ per 65 ns pulse",
+   "source_key": "oh2021energy",
+   "where_in_source": "Fig. 3 text"
+  },
+  {
+   "quantity": "Record VO2 oscillator frequency",
+   "value": "167 MHz (previous single-VO2 max 9 MHz)",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Introduction, Fig. 1d"
+  },
+  {
+   "quantity": "Our R5C5 as oscillator (own estimate)",
+   "value": "~51 kHz, ~17 nJ/spike from the supply at RS=10 kOhm, C=1 nF, V0=4 V (own model); settled: 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift), ~14-15 nJ from the supply, ~6 nJ in the device, 3.85 nJ capacitor energy; model, not measured",
+   "source_key": "own",
+   "where_in_source": "Research/simulations/C2_pa_neuron.py"
+  },
+  {
+   "quantity": "VO2 nanogap set time / energy (same group)",
+   "value": "15 ps incubation, 20 ps pulses <1.7 V, few fJ; relaxation ~100 ps",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Abstract"
+  }
+ ],
+ "sources": [
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Course ref [4]: two-VO2 HH-like neuron, 23 behaviours, skipping; energy scaling by SPICE."
+  },
+  {
+   "key": "pickett2013scalable",
+   "doi": "10.1038/nmat3510",
+   "title": "A scalable neuristor built with Mott memristors",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "NbO2 two-memristor neuristor, the topology Yi builds on (abstract only)."
+  },
+  {
+   "key": "parihar2018stochastic",
+   "doi": "10.3389/fnins.2018.00210",
+   "title": "Stochastic IMT neurons: interplay of thermal and threshold noise at bifurcation",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VO2 neuron with tunable firing probability; threshold fluctuations account for most of the stochasticity (thermal noise only estimated)."
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Heated volume sets speed and energy: 1.3 pJ, 0.5 MHz with CNT heater."
+  },
+  {
+   "key": "pollner2026vo",
+   "doi": "10.1002/aelm.202500433",
+   "title": "VO2 Oscillator Circuits Optimized for Ultrafast, 100 MHz-Range Operation",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Examiners' group: 167 MHz VO2 nanogap oscillator."
+  },
+  {
+   "key": "oh2021energy",
+   "doi": "10.1038/s41565-021-00874-8",
+   "title": "Energy-efficient Mott activation neuron for full-hardware implementation of neural networks",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Heater-controlled VO2 ReLU, 61.4 ns, 199.5 pJ, CBRAM integration."
+  },
+  {
+   "key": "yuan2022calibratable",
+   "doi": "10.1038/s41467-022-31747-w",
+   "title": "A calibratable sensory neuron based on epitaxial VO2 for spike-based neuromorphic multisensory system",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Epitaxial VO2 sensory neuron, 2.9 nJ/spike, 105-283 kHz, calibration resistor."
+  },
+  {
+   "key": "bersano2026monolithically",
+   "doi": "arXiv:2604.21487",
+   "title": "Monolithically Integrated VO2 Mott Oscillators for Energy-Efficient Spiking Neurons",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "First BEOL 1T-1VO2 neurons on SOI: 40-410 kHz, 18 pJ (preprint)."
+  },
+  {
+   "key": "zhang2020artificial",
+   "doi": "10.1038/s41467-019-13827-6",
+   "title": "An artificial spiking afferent nerve based on Mott memristors for neurorobotics",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "NbOx afferent nerve with protective inhibition, 38 pJ/spike, piezo-driven."
+  },
+  {
+   "key": "duan2020spiking",
+   "doi": "10.1038/s41467-020-17215-3",
+   "title": "Spiking neurons with spatiotemporal dynamics and gain modulation for monolithically integrated memristive neural networks",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "NbOx neurons + TaOx synapses, 4x4 network in one crossbar."
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Examiners' group: 15 ps set, fJ switching in VO2 nanogaps."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/C2/yi_fig1.png",
+   "caption": "Yi Fig. 1c-e: two-memristor neuron circuit, VO2 crossbar, force-V vs force-I I-V with NDR",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C2/yi_fig2.png",
+   "caption": "Yi Fig. 2: one action potential, experiment vs SPICE, Na/K analogy",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C2/yi_fig6.png",
+   "caption": "Yi Fig. 6: noise-induced skipping and JISI return maps",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/C2/own_pa_neuron.png",
+   "caption": "Own simulation: R5C5 as a Pearson-Anson LIF neuron, ~52 kHz",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Side by side: Yi Fig. 1e I-V and our R5C5 loop -> 'our device is one ion channel'",
+  "Yi Fig. 2 action potential with the Na/K cartoon as the hook for the neuromorphic part",
+  "Own sawtooth simulation: what our oscillator would have done (51 kHz in this model; settled 55-60 kHz; ~15 nJ from the supply per period)",
+  "Energy ladder bar chart: 1.3 pJ (CNT-VO2) / 18 pJ (1T-1VO2) / 38 pJ (NbOx) / 2.9 nJ (VO2 sensory) / ~15 nJ ours from the supply (est.) / 5.6 fJ brain estimate",
+  "Speed ladder: ours ~MHz limit (0.12 us relaxation of sister device 2p2) vs 167 MHz Pollner et al."
+ ],
+ "exam_questions": [
+  {
+   "q": "Why two devices with opposite bias in the Yi neuron?",
+   "a": "One Pearson-Anson stage is a 2-variable LIF neuron; two coupled stages give 4 state variables like HH and the full set of excitability classes; opposite bias mimics inward Na+ and outward K+ currents."
+  },
+  {
+   "q": "Did Yi et al. measure 0.1 pJ/spike?",
+   "a": "No; that is SPICE with fF capacitors. Measured neurons used nF capacitors and us-scale spikes."
+  },
+  {
+   "q": "What limits the firing rate of our device?",
+   "a": "The RC of the circuit, then the device: R5C5 did not set within a 333 ns, 9 V pulse (1.5-1.6 mW, below the pulsed threshold of this chip), and 2p2 relaxed with t50 = 0.12 us (R5C5's relaxation not measured), so below ~2 MHz; optimised nanogaps reach 167 MHz."
+  },
+  {
+   "q": "Where does the stochasticity come from?",
+   "a": "Cycle-to-cycle threshold fluctuations account for most of the stochasticity compared with the estimated thermal noise (Parihar 2018); it can be used for probabilistic computing."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Yi quotes the VO2 transition 'near 67 C' but reports the conductance surge above 60 C in their own films, close to our 60.7 C.",
+  "Mechanism: Yi calls devices Mott memristors free of high-field effects; their model and Bohaichuk treat switching as thermal (Joule) driven; Duan cites trap-assisted Poole-Frenkel conduction for NbOx instead of a Mott IMT.",
+  "Yi's VO2-vs-NbO2 '100x faster, 1/6 energy' is a simulation claim.",
+  "Experimental spike energy of the Yi neuron is not given in the paper; my ~nJ-scale order of magnitude for their nF circuit is not stated in the text and was left out.",
+  "Pickett 2013 read only as abstract (paywalled); Jerry et al. VLSI 2017 not opened.",
+  "Bersano 2026 is an arXiv preprint, not peer reviewed.",
+  "Lab report estimate of ~100 kHz for the oscillator is about 2x high: the HRS (31 kOhm at set) loads the capacitor; 51-83 kHz in this chapter; settled value 55-60 kHz (consolidated 58 kHz, 45-70 kHz over the V_set drift), model, not measured."
+ ]
+}

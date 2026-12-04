@@ -1,0 +1,415 @@
+% E5: The same transition elsewhere: other applications of VO2.
+\chapter{The same transition elsewhere: other applications of \VO}\label{ch:E5}
+
+\begin{takeaways}
+\begin{itemize}
+\item The insulator--metal transition of \VO{} is used far outside neuromorphic electronics. Each
+  application uses one property of the transition: the resistivity jump (RF switches, steep-slope
+  transistors, gas sensors), the optical and infrared contrast (smart windows, radiative coatings,
+  photonic modulators), the hysteresis (memory metamaterials, photonic memories) or the
+  $\sim$\SI{1}{\percent} lattice strain (micro-actuators)~\cite{hillman2014ultra,shukla2015steep,cui2018thermochromic,driscoll2009memory,liu2012giant}.
+\item RF switches: a Teledyne/UCSB \VO{} switch had \SI{0.2}{\deci\bel} insertion loss and
+  \SI{21}{\deci\bel} isolation at \SI{50}{\giga\hertz}, an off/on impedance ratio above 500:1 and a
+  cut-off frequency of about \SI{40}{\tera\hertz}, against about 6:1 for a \SI{65}{\nano\metre} CMOS
+  FET at the same frequency~\cite{hillman2014ultra}. A 2025 screen-printed \SI{100}{\giga\hertz}
+  reflecting surface of $50\times50$ \VO{} switches reached an on/off ratio above
+  1000~\cite{park2025lowcost}.
+\item Logic: a \VO{} two-terminal device in series with the source of a Si MOSFET (the ``hyper-FET'')
+  gives a subthreshold slope below the \SI{60}{\milli\volt} per decade Boltzmann limit at
+  \SI{300}{\kelvin}, measured as abrupt within the \SI{1}{\milli\volt} step of the
+  sweep~\cite{shukla2015steep}. It works through the same negative differential resistance (NDR) that
+  our R5C5 device shows at set, where the device voltage snaps back from \SI{2.79}{\volt} to about
+  \SI{0.3}{\volt} while the current rises from \SI{0.09}{\milli\ampere} to more than \SI{1}{\milli\ampere}.
+\item Thermal radiation: a temperature-adaptive roof coating switches its thermal emittance from 0.20
+  (ambient below \SI{15}{\celsius}) to 0.90 (above \SI{30}{\celsius})~\cite{tang2021temperature}; a
+  smart window switches its long-wave emissivity between \unverified{0.21 and 0.61}~\cite{wang2021scalable}. Both
+  need the transition moved from \SI{68}{\celsius} towards room temperature: W doping lowers it by
+  \SIrange{20}{26}{\kelvin} per at.\%~\cite{cui2018thermochromic}.
+\item Photonics: a \SI{3}{\micro\metre} \VO{} patch on a Si waveguide works as a volatile optical
+  memory held inside the hysteresis loop, with \num{e7} write/erase cycles (contrast lost to set-up misalignment above $10^6$ cycles and recovered after realignment) and \SI{2.6}{\deci\bel} contrast; on a separate \SI{1}{\micro\metre} device \SI{24}{\pico\joule} switched it back and forth~\cite{seoane2024ultra}.
+\item The thermal camera is \emph{not} a \VO{} transition device: commercial uncooled microbolometers
+  use mixed-valence VO$_x$ with a temperature coefficient of resistance of
+  \SIrange[range-phrase={ to }]{-2}{-3}{\percent\per\kelvin} and NETD below \SI{30}{\milli\kelvin}~\cite{wang2025convergence}.
+  Our R5C5 insulating branch gives \SI{-3.4}{\percent\per\kelvin} (own estimate, Synthesis).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The examiners will ask where the lab device sits in the family of \VO{} devices. The answer is that
+one material transition, at about \SI{340}{\kelvin} in bulk, changes several properties at once, and
+each application picks the one it needs.
+
+\paragraph{What changes at the transition.} Below \TIMT{} \VO{} is a monoclinic insulator with an
+optical gap of about \SI{0.6}{\electronvolt} (the smart-window review quotes \SI{0.65}{\electronvolt},
+narrowed to \SI{0.54}{\electronvolt} by W doping~\cite{cui2018thermochromic}); above it the lattice is
+rutile and the material is a metal. Five quantities change together: the DC resistivity (up to
+five orders of magnitude~\cite{shukla2015steep}, more than $10^4$ within a few degrees in thick
+films~\cite{hillman2014ultra}); the optical and infrared response (the insulator transmits near and
+mid infrared, the metal reflects and absorbs it~\cite{cui2018thermochromic,kats2013vanadium}); the
+lattice dimensions (about \SI{1}{\percent} strain along the rutile $c$ axis~\cite{liu2012giant});
+the latent heat of a first-order transition, which every application has to supply; and the
+hysteresis, a few kelvin between heating and cooling, inside which the state depends on
+history~\cite{seoane2024ultra}.
+
+\paragraph{Two figures of merit.} For a switch in a signal line the relevant number is the
+cut-off frequency
+\begin{equation}
+  f_{\mathrm{c}} = \frac{1}{2\pi R_{\mathrm{on}} C_{\mathrm{off}}},
+  \label{E5:eq:fc}
+\end{equation}
+where $R_{\mathrm{on}}$ is the on-state series resistance and $C_{\mathrm{off}}$ the off-state
+capacitance across the open switch~\cite{hillman2014ultra}. A metal that becomes an insulator without
+moving parts gives a small $R_{\mathrm{on}}$ (metallic \VO{} sheet resistance
+\SIrange{2}{5}{\ohm} per square in thick films~\cite{hillman2014ultra}) and a small $C_{\mathrm{off}}$,
+hence $f_{\mathrm{c}}$ of tens of THz. For a transistor the relevant number is the subthreshold slope
+\begin{equation}
+  S = \frac{\partial V_{\mathrm{GS}}}{\partial \log_{10} I_{\mathrm{DS}}} \ge \ln(10)\,\frac{\kB T}{q}
+  \approx \SI{60}{\milli\volt} \text{ per decade at } \SI{300}{\kelvin}
+  \label{E5:eq:S}
+\end{equation}
+for a conventional MOSFET~\cite{shukla2015steep}. An abrupt resistance collapse in series with the
+channel bypasses this limit, because the current jump no longer comes from thermionic injection over
+a barrier.
+
+\paragraph{The temperature problem.} Nearly every application wants a different \TIMT. Windows and
+roof coatings want room temperature; electronic switches want \TIMT{} well above the highest operating
+temperature of the chip, otherwise the device switches by itself. \TIMT{} is moved by doping (W, Nb, Mo,
+H lower it), by strain along the rutile $c$ axis (compression lowers it) and by
+defects~\cite{cui2018thermochromic}. This is the same list of causes that the report discusses for our
+\SI{60.7}{\celsius}.
+
+\section{Findings by source}
+
+\subsection{Radio-frequency and millimetre-wave switches}
+
+\source{hillman2014ultra}{Hillman et al.\ 2014, IEEE IMS}
+Teledyne Scientific and UC Santa Barbara made series single-pole switches from \VO{} films
+(\SIrange{600}{1000}{\nano\metre} thick for low sheet resistance) on a \ce{SiO2} isolation layer, each
+heated by a NiCr thin-film resistor beside it; the switch is therefore thermally actuated, not by
+the RF signal. Measured from DC to \SI{110}{\giga\hertz}: on-state insertion loss \SI{0.2}{\deci\bel}
+and off-state isolation \SI{21}{\deci\bel} at \SI{50}{\giga\hertz}, an impedance contrast
+$Z_{\mathrm{off}}/Z_{\mathrm{on}}>500{:}1$, i.e.\ $f_{\mathrm{c}}\approx\SI{40}{\tera\hertz}$. They
+compare this with about $6{:}1$ for a \SI{65}{\nano\metre} CMOS FET at \SI{50}{\giga\hertz}. The film
+resistivity changes by more than $10^4$ over a few degrees, and they note that un-oriented films on Si lose one or two orders of contrast and have a wider transition (\SIrange{5}{10}{\celsius} against \SIrange{2}{4}{\celsius} on sapphire). Their switches had an off-state capacitance of about \SI{4}{\femto\farad} and an on-state resistance of about \SI{1}{\ohm}, which gives the \SI{40}{\tera\hertz} of Eq.~\eqref{E5:eq:fc}. They also built a 2-bit true-time-delay phase shifter from two
+\VO{} SP4T switches. Trust: a conference paper from an industrial lab with measured S-parameters;
+switching time and power per switch were not in the part we read.
+
+\source{park2025lowcost}{Park et al.\ 2025, Nanophotonics}
+A \SI{100}{\giga\hertz} reconfigurable reflecting surface (``intelligent reflective surface'' for
+beam steering) of $50\times50$ unit cells, each with a screen-printed \VO{} switch. The switches are
+driven electrically by Joule heating, column by column (about \SI{6.5}{\volt} per column, heated to
+about \SI{100}{\celsius} to be fully on; \VO{} \TIMT{} about \SI{67}{\celsius}). Measured on/off
+resistance ratios were 1023--1336 for 2--8 print cycles; the design needs at least 670 for
+\SI{-1}{\deci\bel} reflection loss. Simulated reflected-phase difference between states
+$186\pm12^\circ$ over \SIrange{90}{110}{\giga\hertz}; measured split beams up to $\pm70^\circ$. Trust:
+open access (CC BY), measured; the quoted \SI{10.4}{\milli\watt} per switch does not obviously agree with
+the total supply current they give, so the power figure should not be quoted.
+
+\subsection{Steep-slope transistors}
+
+\source{shukla2015steep}{Shukla et al.\ 2015, Nat.\ Commun.}
+A two-terminal \VO{} device (length \SI{4}{\micro\metre}, width \SI{2}{\micro\metre}, epitaxial film)
+was wired in series with the source of a conventional Si n-MOSFET (gate length \SI{100}{\micro\metre}).
+When the gate raises the channel current to a critical $I_{\mathrm{IMT}}$, the \VO{} switches to the
+metal and $I_{\mathrm{DS}}$ jumps; when it falls below $I_{\mathrm{MIT}}<I_{\mathrm{IMT}}$ it switches back,
+giving a hysteresis in $V_{\mathrm{GS}}$. The measured slope is below \SI{60}{\milli\volt} per decade in
+both sweep directions at \SI{300}{\kelvin}, limited only by the \SI{1}{\milli\volt} voltage step, and
+the output curves saturate, which an IMT channel transistor cannot do. The gain mechanism is the NDR
+across the \VO{}: when it turns metallic the voltage across it drops by $\Delta V_{\mathrm{NDR}}$, which
+adds to the effective gate voltage of the MOSFET. Complementary n- and p-type operation was shown.
+Trust: high (open access, primary data); the price is the hysteresis and the extra off-state voltage
+drop, and the room-temperature operation needs \TIMT{} safely above the chip temperature.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\linewidth]{figures/E5/shukla_hyperfet.png}
+\caption{The \VO{} hyper-FET. (a) A two-terminal \VO{} device in series with the source of a Si
+MOSFET. (b) Transfer curve: the current jumps at $V_{\mathrm{GS,IMT}}$ and drops at a lower
+$V_{\mathrm{GS,MIT}}$ (hysteresis). (c) Slope $S$ below the \SI{60}{\milli\volt}/decade line. (e) The
+current--voltage curve of the \VO{} alone in the circuit shows the NDR step, the same snap-back as at
+the set point of our R5C5 loop.\credit{shukla2015steep}{Fig.~2a--e}{CC BY 4.0}}
+\label{E5:fig:hyperfet}
+\end{figure}
+
+\subsection{Thermochromic windows and adaptive radiative coatings}
+
+\source{cui2018thermochromic}{Cui et al.\ 2018, Joule (review)}
+A review of \VO{} smart windows. The figures of merit are the luminous transmittance $T_{\mathrm{lum}}$
+(\SIrange{380}{780}{\nano\metre}) and the solar modulation $\Delta T_{\mathrm{sol}}$, the change of
+solar transmittance (\SIrange{240}{2500}{\nano\metre}) across the transition. Continuous \VO{} films
+give too small $T_{\mathrm{lum}}$ and $\Delta T_{\mathrm{sol}}$ for practical use; nanoparticle
+composites, porous films and multilayers are the remedies. The critical temperature is
+\SI{68}{\celsius} (\SI{341}{\kelvin}) in bulk. It is lowered by W at \SIrange{20}{26}{\kelvin} per at.\%,
+by interstitial H at \SI{38}{\kelvin} per at.\%, and by compressive strain along the rutile $c$
+axis; tensile strain raises it. Trust: a well-cited review (open access, CC BY), useful mainly for the
+doping and strain numbers.
+
+\source{tang2021temperature}{Tang et al.\ 2021, Science}
+A flexible roof coating (temperature-adaptive radiative coating, TARC) built on a \VO{}-based
+photonic structure. Its thermal emittance switches from 0.20 for ambient temperatures below
+\SI{15}{\celsius} to 0.90 above \SI{30}{\celsius}; the authors call this a ``photonically amplified''
+metal--insulator transition. Simulations predict lower energy use than static roof coatings in most
+climates. Only the abstract was open; the switching near room temperature implies a strongly
+lowered \TIMT{} (doping), but we did not read how it was done. A companion window paper in the same
+issue (abstract only) switches the long-wave infrared emissivity between 0.21 (cold) and 0.61 (hot)
+while staying transparent~\cite{wang2021scalable}. \unverified{The 0.21/0.61 values are not in the abstract that was open (the Science editor's summary only) and are not confirmed.}
+
+\subsection{Thermal radiation control}
+
+\source{kats2013vanadium}{Kats et al.\ 2013, Phys.\ Rev.\ X}
+An about \SI{150}{\nano\metre} \VO{} film on sapphire. Inside the transition the film is a nanoscale
+mixture of insulating and metallic domains, an effective ``natural disordered metamaterial''. At the
+right fill fraction it is a near-perfect absorber, so its thermal emissivity becomes
+blackbody-like over a band of about \SI{40}{\per\centi\metre}, higher than a soot reference. Over a
+range of more than \SI{10}{\celsius} the emitted power \emph{falls} as the temperature rises
+(negative differential thermal emittance); the press summary of the journal gives half the
+emission at \SI{100}{\celsius} of that at \SI{75}{\celsius}. Trust: open access (CC BY); we read the
+abstract and summary, not the full text. The same emittance switch gives a far-field radiative
+thermal diode: a \VO{} film on Si reached a rectification contrast ratio of about 2, tuned in
+temperature by W doping (abstract only)~\cite{ito2014experimental}.
+
+\subsection{Metamaterials and terahertz optics}
+
+\source{driscoll2009memory}{Driscoll et al.\ 2009, Science}
+A split-ring-resonator metamaterial on a \VO{} film. Heating moves the film through the transition and
+shifts the resonance of the rings; because of the hysteresis, the shift persists after the heating
+stimulus is removed, so the metamaterial ``remembers'' a transient. This is an early use of the
+\VO{} hysteresis as a memory in an electromagnetic device. Trust: high-impact primary
+paper; we read only the editor's summary, so no numbers are given here.
+
+\source{liu2012terahertz}{Liu et al.\ 2012, Nature}
+Metamaterial gaps on a \VO{} film concentrate the field of picosecond, high-field terahertz pulses;
+the field alone drives the insulator--metal transition (\unverified{by lowering the Coulomb barrier for carrier transport}). A nonlinear metamaterial response follows. This is relevant to the open question of the
+lab report, whether the DC set is thermal or field assisted: the authors attribute this transition to
+the field, not to heating by the pulse. Trust: high; abstract read, no field values or time scales
+of the transition quoted here.
+
+\subsection{Integrated photonics}
+
+\source{briggs2010compact}{Briggs et al.\ 2010, Opt.\ Express}
+Pulsed-laser-deposited \VO{} patterned on a silicon-on-insulator waveguide at
+$\lambda=\SI{1550}{\nano\metre}$: an in-line absorption modulator with more than \SI{6.5}{\deci\bel}
+modulation and \SI{2}{\deci\bel} insertion loss over a \SI{2}{\micro\metre} active length. The quality
+factor of \VO{}-loaded ring resonators dropped sharply above \SI{70}{\celsius}. A follow-up put an
+about \SI{70}{\nano\metre} thick, sub-micron \VO{} patch on Si rings of radius down to
+\SI{1.5}{\micro\metre} and, pumping at \SI{532}{\nano\metre}, got more than \SI{10}{\deci\bel}
+modulation and a \SI{-1.26}{\nano\metre} resonance shift~\cite{ryckman2012photothermal}. Trust: both
+abstracts only.
+
+\source{seoane2024ultra}{Seoane et al.\ 2024, npj Nanophotonics}
+A \SI{3}{\micro\metre} long, \SI{40}{\nano\metre} thick MBE-grown \VO{} patch on a
+$220\times500$\,\si{\nano\metre\squared} Si waveguide (\SI{1550}{\nano\metre}, TM). Optical write and
+erase pulses switch the patch photothermally; a holding power inside the hysteresis loop keeps the
+state, so this is a \emph{volatile} memory that uses the hysteresis exactly as Driscoll et al.\ did.
+Results: \num{e7} write/erase cycles without degradation (a record for photonic memories, compared with
+$\sim$\num{e3} to \num{2e4} for chalcogenide phase-change memories), \SI{2.6}{\deci\bel} contrast,
+read-out spread $\pm\SI{0.1}{\deci\bel}$; on a \SI{1}{\micro\metre} device a \SI{24}{\pico\joule}
+pulse switched in \SI{24}{\nano\second} (write) and back in \SI{36}{\nano\second} (erase). The stated
+target is in-situ trained photonic neural networks. Trust: high (open access, CC BY, full text read).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{figures/E5/seoane_memory.png}
+\caption{A \VO{} hysteresis memory in silicon photonics. Top: device and principle; the optical
+holding power sits inside the hysteresis loop (panel c), a write pulse sets the metallic (lossy)
+state, an erase pulse the insulating one. Bottom: more than \num{e7} write/erase cycles with about
+\SI{2.6}{\deci\bel} contrast; the step marked ``Realignment'' (near 8.7 million cycles) comes from
+optical misalignment of the set-up, not from wear of the \VO.\credit{seoane2024ultra}{Figs.~1--2}{CC BY 4.0}}
+\label{E5:fig:seoane}
+\end{figure}
+
+\subsection{Mechanical actuation and sensing}
+
+\source{liu2012giant}{Liu et al.\ 2012, Nano Lett.}
+Cr/\VO{} bimorph cantilevers (for example \SI{50}{\nano\metre} Cr on \SI{118}{\nano\metre} \VO{}) bend
+as the \VO{} lattice contracts by about \SI{1}{\percent} along $c_{\mathrm{R}}$ at the transition
+(\SI{67}{\celsius} in their films). Measured: displacement-to-length ratio up to 1 at lengths below
+\SI{100}{\micro\metre}, work density above \SI{0.63}{\joule\per\centi\metre\cubed} (theory up to about
+\SI{7}{\joule\per\centi\metre\cubed}; human muscle about \SI{0.008}{\joule\per\centi\metre\cubed}),
+operation up to \SI{6}{\kilo\hertz}, triggered by heat, current or light, also in water. Trust:
+primary, author copy read. On the sensing side, a single-crystal \VO{} nanowire held at the edge of
+its transition works as a gas sensor, an analogue of the transition-edge sensors of astronomy: its
+conductance responds strongly to small changes in gas composition, pressure and temperature (abstract
+only, no sensitivity numbers)~\cite{strelcov2009gas}.
+
+\subsection{Not a \VO{} transition device: the thermal camera}
+
+\source{wang2025convergence}{Wang et al.\ 2025, Nanomaterials (review)}
+A review of uncooled microbolometer materials. VO$_x$ is the most widely used thermistor, with a
+temperature coefficient of resistance (TCR) of \SIrange[range-phrase={ to }]{-2}{-3}{\percent\per\kelvin}; Al-doped ALD
+films reach \SI{-4.2}{\percent\per\kelvin}; the best VO$_x$ focal-plane arrays have NETD below
+\SI{30}{\milli\kelvin}. The films are mixed phases (\ce{V2O5}, \VO, \ce{V2O3} in proportions set by the
+oxygen flow), and the review notes that Al doping suppresses the thermally activated transition of the
+\VO{} phase. VO$_x$ is not CMOS compatible and needs dedicated lines. Trust: open access (CC BY) review;
+the claim that bolometers deliberately avoid the transition is our reading, supported by the Al-doping
+remark, not a sentence of the review.
+
+\section{Synthesis}
+
+Table~\ref{E5:tab:apps} puts the applications side by side. Three patterns stand out.
+
+First, the applications split by which property they use. The electronic ones (RF switches, hyper-FET,
+gas sensor, our memristor) use the DC resistance jump; the optical and thermal ones use the change of the
+dielectric function; the memories, electrical or optical, use the hysteresis; only the actuator uses the
+lattice strain. The latent heat is a cost everywhere: it sets the switching energy and the cooling time.
+
+Second, the required \TIMT{} differs. Thermal regulation of buildings needs the transition near
+room temperature, reached by doping~\cite{cui2018thermochromic,tang2021temperature}. Electronic
+switches want undoped \VO{} with \TIMT{} near \SI{68}{\celsius} or higher, actuated by heaters or by
+Joule heating~\cite{hillman2014ultra,park2025lowcost}. A hyper-FET also needs \TIMT{} safely above
+the chip temperature, or the series element would switch by itself.
+
+Third, the status. Only the VO$_x$ microbolometer is a mass-market product, and it is precisely the one
+that does not use the transition~\cite{wang2025convergence}. RF switches have reached
+industrial-laboratory prototypes and arrays with thousands of switches~\cite{hillman2014ultra,park2025lowcost};
+windows and coatings are scalable prototypes~\cite{wang2021scalable,tang2021temperature}; the rest are
+laboratory demonstrations. \unverified{Thermochromic \VO{} glazing is not yet sold at scale}; the review
+speaks only of a gap between laboratory and large-scale use~\cite{cui2018thermochromic}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Applications of the \VO{} transition. ``Property'' is the property of the transition the
+device uses; numbers as reported by the cited source.}
+\label{E5:tab:apps}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{1.6cm}}
+\toprule
+Application & Property used & Key number & \TIMT{} needed & Status \\
+\midrule
+mm-wave switch~\cite{hillman2014ultra} & resistivity jump & \SI{0.2}{\deci\bel} IL, \SI{21}{\deci\bel} isolation at \SI{50}{\giga\hertz}; $f_{\mathrm{c}}\approx\SI{40}{\tera\hertz}$ & above chip temperature (heater) & prototype \\
+\SI{100}{\giga\hertz} reflect-array~\cite{park2025lowcost} & resistivity jump & on/off ratio 1023--1336; $50\times50$ cells & \SI{67}{\celsius}, driven to \SI{100}{\celsius} & prototype \\
+hyper-FET~\cite{shukla2015steep} & resistivity jump, NDR & $S<\SI{60}{\milli\volt}$/dec (1\,mV resolution) & above operating temperature & lab \\
+smart window~\cite{cui2018thermochromic,wang2021scalable} & NIR / LWIR contrast & LWIR emissivity \unverified{0.21 / 0.61} & near room temperature (W lowers it by 20--26\,K per at.\%) & prototype \\
+roof coating~\cite{tang2021temperature} & IR emittance & emittance 0.20 ($<\SI{15}{\celsius}$) to 0.90 ($>\SI{30}{\celsius}$) & \SIrange{15}{30}{\celsius} & prototype \\
+thermal emitter / diode~\cite{kats2013vanadium,ito2014experimental} & IR emittance & NDTE over $>\SI{10}{\celsius}$; rectification ratio about 2 & any (W tunes) & lab \\
+memory metamaterial~\cite{driscoll2009memory} & hysteresis, IR/THz contrast & persistent resonance shift & bulk & lab \\
+Si photonic memory~\cite{seoane2024ultra} & hysteresis, NIR loss & \num{e7} cycles, \SI{24}{\pico\joule}, \SIrange{24}{36}{\nano\second} & bulk & lab \\
+Si modulators~\cite{briggs2010compact,ryckman2012photothermal} & NIR loss / index & $>\SI{6.5}{\deci\bel}$ in \SI{2}{\micro\metre}; $>\SI{10}{\deci\bel}$ in a ring & bulk & lab \\
+micro-actuator~\cite{liu2012giant} & lattice strain (\SI{1}{\percent}) & $>\SI{0.63}{\joule\per\centi\metre\cubed}$, \SI{6}{\kilo\hertz} & \SI{67}{\celsius} & lab \\
+gas sensor~\cite{strelcov2009gas} & resistivity jump (transition edge) & qualitative & bulk & lab \\
+bolometer (VO$_x$)~\cite{wang2025convergence} & TCR, \emph{no} transition & $-2$ to $-3$\,\%/K; NETD $<\SI{30}{\milli\kelvin}$ & none in range & commercial \\
+our memristor & resistivity jump, hysteresis, NDR (snap-back at set) & $\times900$ in $R(T)$; \Vset/\Vreset{} = \SI{2.79}{}/\SI{0.29}{\volt} & \SI{60.7}{\celsius} (heating) & lab course \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Open points and disagreements.} The sources agree on the bulk \TIMT{} (\SI{67}{\celsius}
+or \SI{68}{\celsius}, i.e.\ \SIrange{340}{341}{\kelvin}~\cite{cui2018thermochromic,liu2012giant,park2025lowcost})
+and on its sensitivity to doping and strain. They differ in the size of the resistance contrast, which
+depends on film quality and substrate: ``up to five orders''~\cite{shukla2015steep}, ``more than
+$10^4$'' on sapphire and one to two orders less on Si~\cite{hillman2014ultra}, about $10^3$ for printed
+films~\cite{park2025lowcost}. The speed of thermally actuated devices is limited by heat flow, not by the
+transition itself: Seoane et al.\ need \SIrange{24}{36}{\nano\second} with a micrometre patch and
+optical pulses~\cite{seoane2024ultra}, while Liu et al.\ drove the transition with picosecond,
+high-field THz pulses~\cite{liu2012terahertz}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/E5/own_rt_properties.png}
+\caption{Our $R(T)$ of device R5C5 (\SI{0.3}{\volt} drive, single run) with the properties of the
+transition that the applications of this chapter use. The resistance contrast (about 900) and the
+\SI{2.7}{\celsius} hysteresis were measured; optical contrast, infrared emittance, strain and latent
+heat were not. The dashed lines mark $R=\SI{1}{\kilo\ohm}$ on heating and cooling; the dotted line the
+bulk \SI{68}{\celsius}.\owncredit{data of Task 3, 12 November 2026, offset-corrected as in the lab report}}
+\label{E5:fig:own}
+\end{figure}
+
+\begin{ourlab}
+\textbf{Which properties our measurement showed.} We demonstrated three of the five: (i) the
+resistance jump, $\SI{54}{\kilo\ohm}\to\SI{60}{\ohm}$ in $R(T)$, a factor of about 900, most of it
+within about \SI{4}{\celsius}; (ii) the hysteresis, \SI{2.7}{\celsius} wide (\SI{60.7}{\celsius} heating,
+\SI{58.1}{\celsius} cooling), and the electrical hysteresis \Vset{} = \SI{2.79}{\volt} versus
+\Vreset{} = \SI{0.29}{\volt}; (iii) the NDR: at set the device voltage snapped back from
+\SI{2.79}{\volt} to about \SI{0.3}{\volt} along the \RS{} load line while the current rose from
+\SI{0.09}{\milli\ampere} to more than \SI{1}{\milli\ampere} ($dV/dI<0$, the S-shaped $I(V)$ that the hyper-FET
+uses). In the LRS itself the bias stayed at \SIrange{0.23}{0.30}{\volt} while the current varied from
+\SIrange{0.67}{1.7}{\milli\ampere}, i.e.\ $dV/dI\approx0$, a voltage plateau, not NDR. We did
+not touch the optical and infrared contrast, the lattice strain or the latent heat, and no RF
+measurement was made.
+
+\par\smallskip
+\textbf{As an RF switch.} Our contrast is about 900 thermally and
+\SI{52}{\kilo\ohm}/(\SIrange{0.13}{0.45}{\kilo\ohm}) $\approx$ 115--400 electrically, compared with
+$Z_{\mathrm{off}}/Z_{\mathrm{on}}>500$ at \SI{50}{\giga\hertz} for the Teledyne
+switch~\cite{hillman2014ultra}. With Eq.~\eqref{E5:eq:fc}, reaching their
+$f_{\mathrm{c}}=\SI{40}{\tera\hertz}$ with our $R_{\mathrm{on}}\approx\SI{60}{\ohm}$ would need
+$C_{\mathrm{off}} = 1/(2\pi\cdot\SI{4e13}{\hertz}\cdot\SI{60}{\ohm}) \approx \SI{0.07}{\femto\farad}$.
+A \SI{30}{\nano\metre} gap between two thin planar electrodes may be in that range, but we did not
+measure it. Our $R_{\mathrm{on}}$ most likely comes from the thin (\SI{50}{\nano\metre}) channel, the
+leads and the contacts rather than from metallic \VO{} itself (our inference); RF switches use
+\SIrange{600}{1000}{\nano\metre} thick films precisely to lower it~\cite{hillman2014ultra}.
+
+\par\smallskip
+\textbf{As a bolometer.} On the insulating branch $R$ fell from \SI{41.8}{\kilo\ohm} at
+\SI{33}{\celsius} to \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius}. The mean TCR is
+\[
+\alpha = \frac{\ln(R_2/R_1)}{T_2-T_1} = \frac{\ln(19.9/41.8)}{\SI{22}{\kelvin}} = \frac{-0.742}{\SI{22}{\kelvin}}
+\approx \SI{-3.4}{\percent\per\kelvin},
+\]
+slightly beyond the \SIrange[range-phrase={ to }]{-2}{-3}{\percent\per\kelvin} range of commercial VO$_x$
+bolometers~\cite{wang2025convergence}. The \SI{55}{\celsius} point already sits at the onset of the
+drop, so the value is an upper bound for the pure insulating state. But our device drifted: right after one thermal cycle its
+room-temperature resistance was \SI{32}{\percent} higher (\SI{54.3}{} to \SI{71.5}{\kilo\ohm}; about half of the rise was
+likely still there 70 to 80 minutes later, Chapter~\ref{ch:S1}). A bolometer must stay away from the transition
+and its hysteresis; that is why cameras use mixed-valence VO$_x$, not \VO.
+
+\par\smallskip
+\textbf{The low \TIMT.} Our heating-branch \SI{60.7}{\celsius} is \SI{7.3}{\kelvin} below the bulk
+\SI{68}{\celsius}, the cooling branch (\SI{58.1}{\celsius}) about \SI{10}{\kelvin} below; the report's
+``about \SI{9}{\celsius}'' lies between the two. That is not the only comparison: the reference values for crystals
+span \SIrange{65}{68}{\celsius}, so our loop centre is \SIrange{5.6}{8.5}{\kelvin} below that range and about
+\SI{3}{\kelvin} below the group's published nanogap device (\SI{66.2}{} / \SI{59.0}{\celsius}), while the group's own
+films span \SIrange{43}{66}{\celsius}; with the thermometer budget of Chapter~\ref{ch:X2} our absolute scale is
+uncertain by about $\pm$\SI{2}{\kelvin} (quote \SI{61+-1}{\celsius} / \SI{58+-1}{\celsius} for the reproducibility;
+Chapter~\ref{ch:S1}). A W content of only about 0.3--0.5\,at.\% would do this at \SIrange{20}{26}{\kelvin} per
+at.\%~\cite{cui2018thermochromic}, but the film is not intentionally doped; strain and oxygen
+non-stoichiometry act in the same direction, while a sensor beside the chip that lags it during a fast
+ramp narrows the measured loop (about \SI{0.17}{\kelvin} per second of lag) and hardly moves its centre
+(Chapter~\ref{ch:S1}). The window community moves \TIMT{} on purpose by exactly these means.
+
+\par\smallskip
+\textbf{One sentence for the talk.} ``Our nanogap device uses the same jump of three orders of
+magnitude and the same few-degree hysteresis that make \VO{} a candidate for millimetre-wave
+switches, steep-slope transistors and photonic memories; what is special about the neuromorphic use is
+that the switching is volatile and self-heated, so the device itself provides the threshold and the
+reset.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Is the thermal camera in a phone accessory a \VO{} device?}{No. Uncooled microbolometers use
+mixed-valence VO$_x$ films with a TCR of about \SIrange[range-phrase={ to }]{-2}{-3}{\percent\per\kelvin} and operate away from
+any phase transition (our reasoning: hysteresis and drift would ruin the calibration)~\cite{wang2025convergence}.
+Our device's room-temperature resistance was \SI{32}{\percent} higher right after one thermal cycle (\SI{54.3}{} to \SI{71.5}{\kilo\ohm}), which shows the point.}
+
+\QA{Why would anyone use \VO{} instead of a transistor as an RF switch?}{Because the off/on impedance
+ratio of a CMOS FET at \SI{50}{\giga\hertz} is only about 6:1, while a \VO{} switch reached more than
+500:1, i.e.\ a cut-off frequency of about \SI{40}{\tera\hertz}, with \SI{0.2}{\deci\bel} loss and
+\SI{21}{\deci\bel} isolation~\cite{hillman2014ultra}. The cost is a heater, its power and a switching
+time limited by heat flow.}
+
+\QA{How does the hyper-FET beat \SI{60}{\milli\volt} per decade?}{The \VO{} in series with the source
+turns metallic abruptly at a critical current; the voltage across it collapses (NDR) and this voltage
+is added to the effective gate drive, so the current jumps by orders of magnitude for a millivolt
+change of $V_{\mathrm{GS}}$~\cite{shukla2015steep}. The jump comes from a collective electronic
+transition, not from thermionic injection, so the Boltzmann limit does not apply; the price is a
+hysteresis in $V_{\mathrm{GS}}$.}
+
+\QA{How do smart windows bring the transition to room temperature, and does that explain your
+\SI{60}{\celsius}?}{By doping (W lowers \TIMT{} by \SIrange{20}{26}{\kelvin} per at.\%, H by
+\SI{38}{\kelvin} per at.\%) and strain (compression along the rutile $c$ axis lowers
+it)~\cite{cui2018thermochromic}. Our film is not doped on purpose; strain from the substrate and
+oxygen non-stoichiometry, or a temperature offset of the sensor beside the chip, are the candidates.
+We cannot tell them apart from one run.}
+
+\QA{Which application uses the hysteresis that you measured?}{Memories: a VO$_2$ split-ring
+metamaterial that keeps a shifted resonance after heating~\cite{driscoll2009memory}, and a silicon
+photonic memory held inside the loop by a bias power, with \num{e7} cycles and \SI{24}{\pico\joule}
+per write/erase~\cite{seoane2024ultra}. Our memristor is biased the same way: between \Vreset{} and
+\Vset{} its state depends on history.}
+
+\QA{Could the field alone switch \VO, without heating?}{In picosecond, high-field THz pulses
+concentrated by metamaterial gaps, yes: Liu et al.\ observed the insulator--metal transition driven by
+the THz field~\cite{liu2012terahertz}. In our DC loop the power just before set was about
+\SI{0.27}{\milli\watt} and the HRS resistance had already fallen to \SI{31}{\kilo\ohm}, which is consistent with self-heating (on our $R(T)$ curve \SI{31}{\kilo\ohm} corresponds to only about \SI{44}{\celsius}: \SI{44.3+-0.8}{\celsius} if the curve of 12 November applies unscaled, 16 to \SI{23}{\kelvin} below \TIMT). The bending of the HRS branch follows the dissipated power, i.e.\ Joule heating; whether the trigger itself is a local hot spot or field-assisted our data cannot decide (Chapter~\ref{ch:S1}); this question belongs to the switching-mechanism chapters.}

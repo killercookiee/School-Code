@@ -1,0 +1,330 @@
+{
+ "circuit_task5_manual.png": {
+  "title": "Task 5 · Our loop predicts an oscillator near 55 kHz (model)",
+  "sections": [
+   [
+    "Set-up",
+    "Not built: left the manual's Task 5 circuit (Fig. III.5.1), right our model of CH1. The AWG of Task 4 drives the BNC box (R_S = 10 kΩ in series, C = 1 nF from node A to ground); A goes through short cables to R5C5, whose other side (B) goes to scope CH1 with a 50 Ω T-piece. The drive is one manual burst (the program's pre-pulse), to limit wear. The current is read on 50 Ω because long cables to a high-impedance input reflect at high frequency."
+   ],
+   [
+    "Label explanation",
+    "- Generator, 50 Ω output, E = 2V_e: E is the open-circuit voltage (EMF), V_e the amplitude entered. The program sets the load to 50 Ω, so a high-resistance circuit sees twice V_e.\n- R_S, C, BNC box: series resistor and capacitor in the box; A: their common node.\n- Blue I_C: charging current; it goes to ground, never to the scope.\n- Dashed C_P: cable: cable capacitance, 0.1 nF assumed.\n- Blue/orange block: R5C5, insulating/metallic; orange I_dev: device current.\n- B, 50 Ω on the T-piece: the shunt; CH1 = 50 Ω × I_dev.\n- Orange trace: CH1 over 80 µs; spikes 0.4 to 0.9 V from two LRS models (LRS never measured at mA).\n- Double arrow: one period, 18.6 µs = 54 kHz.\n- Blue trace: zoom, 0 to 6 mV; top ticks: clipped spikes.\n- Green dashed: 4.4 mV = 87 µA just before each set."
+   ],
+   [
+    "Graph explanation",
+    "Model, not data (chapter W1): the G3c model of R5C5 from our Task 2 loops (measured HRS branch as leak, set at 2.79 V, LRS 0.23 V clamp or 300 Ω, reset below 0.67 mA), integrated in the circuit; plotted is 50 Ω × I_dev. Read it: C charges, CH1 ramps from 0.35 to 4.4 mV; first set at 18.9 µs; C empties through device and shunt, 8 to 18 mA for 0.1 to 0.3 µs; reset; again. The ramp is nearly straight although C charges on a curve: the voltage bends towards its target, but the HRS falls from 52 to 31 kΩ as the device warms, so the current grows faster than the voltage; the two bends nearly cancel. A flat line would mean no set; one spike then 38 mV, latched."
+   ],
+   [
+    "Explanation",
+    "The report's T = R_S·C·ln((E − V_reset)/(E − V_set)) = 10 µs × ln(3.71/1.21) = 11.2 µs (89 kHz) assumes all current charges C. But near the set R_S carries (4 − 2.79)/10 kΩ = 121 µA and the device takes 87 µA. Rough Thevenin check with 40 kΩ of HRS: C sees 3.2 V through 8 kΩ, T ≈ 8 µs × ln(2.91/0.41) ≈ 16 µs; cable and 0.6 µs in the LRS give 18.6 µs. As 2.79 V is near the 3.2 V target, V_set moves the period a lot: 64 kHz at 2.67 V, 40 kHz at 2.90 V."
+   ],
+   [
+    "Where the numbers come from",
+    "- 4.3 ± 0.2 kΩ: (V_set − V_reset)/(I_reset − I_set) = 2.50 V / 0.58 mA; ± = loop scatter (4.0, 4.3, 4.5 kΩ).\n- > 4.5 kΩ: the group's epitaxial devices, Pollner 2026, p. 3.\n- 3.7 to 7.0 V: V_set + I_set·R_S to V_reset + I_reset·R_S.\n- 54 kHz with 0.1 nF cable, 59 without; 40 to 70 kHz over the drift (settled row 1)."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Circuit: lab manual.\n- Loop values, leak: measured, ours, R5C5, 5 Nov 2026.\n- Trace, frequencies, latching: model.\n- E = 2V_e: inferred from file headers (awg_load_ohm=50) and CH2 (5.0 V entered read 5.05 V on 50 Ω).\n- Model dead time 0.12 µs: supervisor's data, device 2p2."
+   ],
+   [
+    "Limits and assumptions",
+    "No thermal memory: about 0.3 mW mean in the device, like the DC set power, and the heat path (inferred above 5 to 12 µs) is not short against 18.6 µs: slower (27 kHz) or none (purely thermal set: none below 4.5 V) is possible."
+   ],
+   [
+    "Questions that may come",
+    "Q: Did you measure the oscillator?\nA: No, there was no time. It is a model from our measured DC loop.\nQ: Your report said about 100 kHz. Which is right?\nA: The report left out the current through the device while C charges. With it the model gives about 55 kHz, between 40 and 70.\nQ: What does CH1 show?\nA: Only device current times 50 Ω. The capacitor current goes to ground first, so between spikes CH1 shows the leak.\nQ: Is 18 mA safe?\nA: I do not know: ten times the largest current it carried. The short burst protects it."
+   ],
+   [
+    "Where to read more",
+    "W1, C1, G3a, S1 open point 6, X1b, settled rows 1, 2, 16; slide 20; backups 29 and 31."
+   ]
+  ]
+ },
+ "loadline_design.png": {
+  "title": "Task 5 · The oscillator design in numbers",
+  "sections": [
+   [
+    "Set-up",
+    "No measurement: a design check of the manual's oscillator with the measured loop of R5C5 (Task 2, 5 Nov 2026, DC set-up with R_S = 2.17 kΩ). The resistors are those of the BNC box."
+   ],
+   [
+    "Label explanation",
+    "- Table columns: series resistor R_S; EMF window = range of E that oscillates; what happens at 2.0 V entered (E = 4 V).\n- none: for 2.17 kΩ the lower edge (2.99 V) lies above the upper edge (1.75 V).\n- Blue curve, HRS; orange curve, LRS: the measured first loop.\n- Open orange circle: the set point (2.79 V, 0.092 mA); open blue circle: the reset point (0.29 V, 0.67 mA).\n- Straight lines from 4 V: load lines I = (E − V_bias)/R_S; grey dotted 2.17 kΩ, green 10 kΩ, pink dashed 22 kΩ.\n- Grey dot: stable point of 2.17 kΩ in the LRS (0.23 V, 1.74 mA). Pink dot: stable point of 22 kΩ in the HRS (2.26 V, 0.079 mA).\n- Arrows: the cycle of the 10 kΩ circuit (set, down the LRS, reset, along the HRS), schematic."
+   ],
+   [
+    "Graph explanation",
+    "Axes: current against the bias on the device. A load line is what source and R_S deliver at each device voltage: it starts at E on the voltage axis and hits the current axis at E/R_S (4 V / 10 kΩ = 0.4 mA). Where it crosses a branch of the device, the circuit can sit still. Read the green line: on the HRS it stays above the blue curve up to V_set, so the device is driven past its set; in the LRS (0.23 to 0.3 V) it gives only (4 − 0.25)/10 kΩ ≈ 0.38 mA, below the 0.67 mA the LRS needs to stay on, so it resets. No crossing: the capacitor makes it cycle. The arrows are schematic: C supplies the spike current, so the real path leaves the load line."
+   ],
+   [
+    "Explanation",
+    "Two conditions: E − I_set·R_S > V_set (the source can reach the set) and (E − V_reset)/R_S < I_reset (the LRS cannot hold). So V_set + I_set·R_S < E < V_reset + I_reset·R_S. For 10 kΩ: 2.79 + 0.92 = 3.71 V and 0.29 + 6.73 = 7.02 V. Both can hold only if R_S > (V_set − V_reset)/(I_reset − I_set) = 4.3 kΩ. Entering 4 V gives E = 8 V: in the LRS (8 − 0.23)/10.19 kΩ ≈ 0.76 mA flows, above 0.67 mA, so after one spike it stays on. With the 0.96 mA reset current of one loop it would oscillate near 190 kHz instead: the margin is thin. E = 4 V is only 0.1 to 0.3 V above the onset (3.71 V; 3.84 V with the 2.90 V of loop 1), so start at 2.25 to 2.5 V entered."
+   ],
+   [
+    "Where the numbers come from",
+    "- I_set 0.092 mA, I_reset 0.67 mA, V_set 2.79 V, V_reset 0.29 V: four loops, R5C5.\n- Windows 3.2 to 3.5, 3.7 to 7.0, 4.8 to 15 V: the formula above; also in the report, App. C.\n- 4.3 ± 0.2 kΩ: ± is the loop scatter (4.0, 4.3, 4.5 kΩ).\n- 72 to 95 kHz at 2.2 to 2.5 V entered; 104, 54, 26 kHz for C = 0.47, 1, 2.2 nF: W1 model.\n- 0.76 mA: W1 model with the generator's 50 Ω, the shunt and a 90 Ω LRS."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Branches, set and reset points: measured, ours.\n- Windows, R_S minimum: derived from measured values (manual's rule).\n- Latching at 8 V, frequencies: model.\n- E = 2 × entered: inferred from the program's 50 Ω load setting (settled row 2)."
+   ],
+   [
+    "Limits and assumptions",
+    "DC thresholds may differ on the µs scale; a purely thermal set moves the lower edge to about 4.5 V (G3a). Load lines: loop 1 only."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why must R_S exceed 4.3 kΩ?\nA: The source must push the device past the set, and in the LRS the current must fall below the reset current. Both together need R_S above (V_set − V_reset)/(I_reset − I_set).\nQ: What would you type into the program?\nA: 2.0 V as design point, starting at 2.25 to 2.5 V. The program assumes a 50 Ω load, so the circuit sees twice the entered value.\nQ: Why did the Task 2 circuit not oscillate?\nA: With 2.17 kΩ the load line crosses the LRS at 0.23 V and 1.74 mA: a stable point, where our 4 V sweep ended."
+   ],
+   [
+    "Where to read more",
+    "W1, G3a (window with a thermal set), C1, report App. C, settled rows 1 and 2; PROMOTED_BACKUP_NOTES.md (oscillator design)."
+   ]
+  ]
+ },
+ "oscillator_to_computer.png": {
+  "title": "Coupled oscillators settle into phases that encode the answer",
+  "sections": [
+   [
+    "Set-up",
+    "A drawing, not data: four steps from one device to a computing network. The numbers in the takeaway come from course reference [5], Maher et al. 2024: up to 9 VO2 crossbar oscillators on silicon, coupled by capacitors, about 2 kHz (example oscillator: R_S 50 kΩ, C 11.27 nF, 5 V, at 220 K)."
+   ],
+   [
+    "Label explanation",
+    "- One device: I(V) of a threshold switch; blue HRS, orange LRS, dotted jumps at V_set (up) and V_reset (down).\n- One oscillator: E, R_S, C and the VO2 device; V_bias = voltage on the device.\n- Sawtooth: V_bias rises (blue, HRS, C charges) to the orange dashed V_set, falls (orange, LRS, C discharges) to the blue dashed V_reset.\n- Coupled oscillators: two oscillators (amber, blue) joined by a coupling capacitor C_c; their sawtooths are shifted by half a period.\n- Oscillator network: a graph; each circle an oscillator, each line a coupling; its colour is its phase. Neighbours end up with different colours.\n- Dial: the phase of each node as an arrow on a circle; three directions = three colours."
+   ],
+   [
+    "Graph explanation",
+    "Read left to right. A switch with hysteresis plus a capacitor gives a relaxation oscillator. Two of them, coupled, lock at a fixed phase difference. In a network the pattern of phases is the output: phase groups are colours (graph colouring) or, with a 2f signal, two groups 0° and 180° (Max-Cut)."
+   ],
+   [
+    "Explanation",
+    "Why C_c gives anti-phase: when one oscillator fires, its node drops by about 2.5 V. Through C_c this step pulls the neighbour's node down too, which delays its set. So neighbours push each other apart: repulsive coupling. Two settle half a period apart; many settle into phase groups. With symmetric couplings the phase dynamics go downhill on an energy E = −(1/2)·sum of K_ij·cos(phase_i − phase_j). Injecting a signal at twice the frequency (second-harmonic injection, as in the parametron) makes only 0° and 180° stable: each phase is a spin ±1, and the energy is the Ising energy. Max-Cut: split the nodes into two groups so that most edges join different groups; repulsion on every edge rewards exactly that. The wiring encodes the problem, the settling is the computation, the phases are the answer."
+   ],
+   [
+    "Where the numbers come from",
+    "- Maps of 3 to 6 nodes coloured: Maher 2024; South America map with 6 oscillators in about 10 cycles.\n- Max-Cut optimum in up to 62 % of runs (densest graph), above 42 % at 9 nodes: Maher 2024, p. 7, Fig. 6. Stable within 25 cycles; 11.5 ms per run; 180 µW per oscillator.\n- Anti-phase needs C_c ≥ about 1 % of the oscillator capacitance: Maher, p. 3.\n- 220 K: Fig. 1d caption and data-file headers."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Drawings: sketches, ours.\n- 3 to 6 node colouring, 62 % and 42 %: measured by Maher et al., not by us.\n- Nothing on this slide is our measurement."
+   ],
+   [
+    "Limits and assumptions",
+    "Maher's network ran cold (220 K) because the voltage window shrinks on warming and with device spread no single supply fits all devices; at 320 K one device stuck insulating, the other metallic. They selected devices within 5 %. On our chip only 1 of 5 devices switched, and V_set of R5C5 fell by 8 % over four loops. Their Max-Cut graphs are small and mostly planar; it is a physics proof, not a speed record."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why does a coupling capacitor give anti-phase?\nA: The firing step of one oscillator goes through C_c and pushes the neighbour's voltage down, delaying its set. So they repel and settle half a period apart.\nQ: What does the 2f injection do?\nA: It makes only two phases stable, 0° and 180°. Then each oscillator is a spin and the network minimises the Ising energy.\nQ: Is it faster than a computer?\nA: Not at 9 nodes. Classical digital solvers are still best on common benchmarks; the promise is energy per solution at large size.\nQ: Why did Maher run at 220 K?\nA: The supply window in which a device oscillates shrinks when warm, and the devices differ, so no single supply fits all of them at room temperature.\nQ: Could our chip do it?\nA: Not yet: we need a second switching device and devices that match to a few percent."
+   ],
+   [
+    "Where to read more",
+    "C4, C5, E1, F3, H1 (energy functions); G3b (our simulation); next slides 23 and 25."
+   ]
+  ]
+ },
+ "neuron_analogy.png": {
+  "title": "From our switch to a spiking neuron",
+  "sections": [
+   [
+    "Set-up",
+    "A drawing, not data. Top row: a biological neuron. Bottom row: our circuit as a neuron, a capacitor C in parallel with the VO2 device, fed by an input current I_in. In Task 5 the input current comes from E through R_S. The waveforms on the right are sketches."
+   ],
+   [
+    "Label explanation",
+    "- 1 Integrate, 2 Fire, 3 Reset: the three steps, top and bottom.\n- Circle with blue fill: membrane potential; dashed line: threshold; spikes on the input lines: incoming signals.\n- Orange spike with arrow: the outgoing action potential.\n- Membrane potential against time: steps up (1), spike above the threshold (2), fall and undershoot (3).\n- I_in: input current; leak (grey arrow): the small current through the insulating VO2.\n- VO2 blue, insulating; orange, metallic. Orange loop in step 2: C discharging through the metallic device.\n- V_bias, V_set, V_reset: voltage on the device at the three moments.\n- Right, bottom: V_bias between the dashed lines 2.79 V (V_set) and 0.29 V (V_reset); dots = set and reset; below, the current in the VO2: a spike at each set."
+   ],
+   [
+    "Graph explanation",
+    "Sketch: V_bias rises on a curve while C charges (integrate), jumps down at V_set (fire), and starts again at V_reset (reset). The device current is small during charging and spikes when C discharges. The real shape for our values is the model trace of slide 19."
+   ],
+   [
+    "Explanation",
+    "A leaky integrate-and-fire neuron needs a memory of input (C stores charge), a leak (the HRS current), a threshold (V_set), a spike and a reset (V_reset). Our switch gives threshold and reset by itself, because it is volatile. The input must exceed the leak at the threshold, 92 µA, or the voltage never reaches V_set: that is the rheobase. Energy: the capacitor swings between 0.29 and 2.79 V, so per spike E_C = C·(V_set² − V_reset²)/2 = 1 nF × (7.78 − 0.08) V² / 2 = 3.85 nJ. This is set by C and the swing, not by the VO2: a smaller C gives less energy, until the cable and the device recovery set the limit. The brain figure 5.6 fJ is the brain's power over a count of synaptic events (Yi 2018: 1.8·10^14 events per joule); 3.85 nJ is about 7·10^5 times more."
+   ],
+   [
+    "Where the numbers come from",
+    "- 2.79 V, 0.29 V: mean V_set and V_reset of four loops, R5C5.\n- 3.85 nJ: formula above, design value for 1 nF.\n- About 6 fJ (5.6 fJ) per synaptic event: Yi et al. 2018, p. 9."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Thresholds: measured, ours.\n- 3.85 nJ: calculated from measured thresholds and the design C.\n- Waveforms: sketches.\n- Spiking of our device: not measured."
+   ],
+   [
+    "Limits and assumptions",
+    "Three energies must not be mixed: 3.85 nJ stored in C, about 6 nJ dissipated in the device per period, about 14 to 15 nJ drawn from the supply (settled row 16). A real neuron also has a refractory period and many inputs with weights; this circuit has one input. Yi et al. built a neuron from two VO2 devices with 23 firing patterns; ours is the simplest one-device version."
+   ],
+   [
+    "Questions that may come",
+    "Q: Which part is the integration?\nA: The capacitor. The input current charges it; the insulating VO2 leaks a little, so it is a leaky integrator.\nQ: How much energy per spike?\nA: 3.85 nJ stored in the capacitor at 1 nF. About 6 nJ are dissipated in the device and about 15 nJ drawn from the supply per cycle.\nQ: Why is it a million times worse than the brain?\nA: The energy is set by the external 1 nF and the 2.5 V swing. Smaller capacitance, like a nanoscale device's own, lowers it by orders of magnitude.\nQ: Is your 5.6 fJ the energy of a spike?\nA: No. It is the brain's power divided by a count of synaptic events; one action potential costs picojoules.\nQ: Did you see spikes?\nA: No. Task 5 was not done; everything here is a sketch or a model."
+   ],
+   [
+    "Where to read more",
+    "C2 (VO2 neurons), C3, A3 (neuron models), G3c, settled row 16; slides 19 and 24; PROMOTED_BACKUP_NOTES.md (switch to a spiking neuron)."
+   ]
+  ]
+ },
+ "exp_E1_maxcut_mismatch.png": {
+  "title": "Simulation: our oscillators could cut a graph, if they matched",
+  "sections": [
+   [
+    "Set-up",
+    "Simulation, chapter G3b, script exp_E1.py. Left: a phase model of 8 oscillators (Wang and Roychowdhury 2019) with second-harmonic injection, on a random 3-regular graph (8 nodes, 12 edges). Its coupling K = 0.076 rad per cycle was calibrated on two simulated R5C5 circuits with C_c/C = 5 %. Schedule: injection ramps up over 60 % of the run, noise ramps down over 80 %; one run is about 530 cycles. Right: circuit model of two R5C5 oscillators (C = 1 nF) coupled by C_c, one with V_set raised by the mismatch."
+   ],
+   [
+    "Label explanation",
+    "- phase 0° (amber) and phase 180° (pink): the final phase of each oscillator.\n- Solid black lines: cut edges (ends in different groups).\n- Grey dashed curves: the two uncut edges.\n- Green dashed vertical line: the cut.\n- cut: 10 of 12 edges = the best possible: checked by trying all splits.\n- Right x axis: V_set mismatch between the two oscillators (%); y axis: C_c/C (%).\n- Green dot: locked (model); cross: not locked.\n- Amber dashed line, 3 %: s.d. of our four loops.\n- Orange line, 8 %: the fall of one device, 2.90 → 2.67 V."
+   ],
+   [
+    "Graph explanation",
+    "Left: the phases start at random; the coupling pushes neighbours apart, the 2f injection pulls each phase to 0° or 180°, and noise helps escape bad patterns. The read-out is the sign of cos(phase). Right: each point is one run. Locked means |f1 − f2|/f < 0.2 % and phase s.d. < 0.05 cycles over the last 30 cycles. Read a row: at C_c/C = 20 % locking holds up to 5 %, fails at 7 %; at 1 % only identical ones lock."
+   ],
+   [
+    "Explanation",
+    "Why mismatch matters so much: the capacitor charges towards about 3.2 V and sets at 2.79 V, close to that target, so the period depends steeply on V_set: d ln T / d ln V_set = 3.3. A 3 % V_set difference is a 10 % frequency difference. Rough check: T is proportional to ln((3.2 − 0.29)/(3.2 − V_set)); the slope 1/(3.2 − 2.79) per volt times 2.79/1.96 gives 3.5. Coupling must pull two frequencies together, so a larger mismatch needs a larger C_c. Energy of a cut: with spins ±1 on an edge, H = sum over edges of s_i·s_j = (uncut − cut) = 12 − 2 × 10 = −8 here, the lowest possible."
+   ],
+   [
+    "Where the numbers come from",
+    "- 799 of 800: 8 random graphs × 100 runs, success 0.99875 (l2_maxcut.json).\n- Largest locked mismatch 0, 1, 2, 3, 5 % at C_c/C 1, 2, 5, 10, 20 % (l1_mismatch.json).\n- 3 %: 0.09 V / 2.79 V; 8 %: (2.90 − 2.67)/2.90.\n- Measured inputs: V_set 2.79 V, V_reset 0.29 V, R5C5."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Thresholds: measured, ours.\n- Max-Cut result and locking map: simulation.\n- The drawn graph is one example instance (seed 11), not one of the eight graphs behind 799 of 800.\n- Real mismatch between two devices: not measured."
+   ],
+   [
+    "Limits and assumptions",
+    "Max-Cut used identical oscillators; success falls to 61 % at 20 nodes and 6 % at 64. K has a guessed ±30 %. The 8 % is a drift of one device in time, the map is for a fixed difference between two devices. One run per grid point; the edge lies between grid points."
+   ],
+   [
+    "Questions that may come",
+    "Q: Is anything here measured?\nA: Only the thresholds. The network and the locking map are simulations.\nQ: How do you read the answer?\nA: The sign of cos(phase): 0° is one group, 180° the other. Count the edges between groups.\nQ: Would two of your devices lock?\nA: With a 3 % V_set difference, only for C_c/C ≥ 10 % in the model, 100 pF at 1 nF. Our 8 % drift is beyond the map's locking range.\nQ: Why is the period so sensitive to V_set?\nA: The set lies close to the voltage the capacitor charges towards, so the last part of the charging is slow; 3 % in V_set is 10 % in frequency.\nQ: How long does one solution take?\nA: About 530 cycles, roughly 10 ms at 54 kHz (my arithmetic)."
+   ],
+   [
+    "Where to read more",
+    "G3b, C4, C5, E3 (spread), settled row 15; E1_sources.md; backup 33 (V_set over the loops)."
+   ]
+  ]
+ },
+ "exp_E2_neuron_sim.png": {
+  "title": "Simulated: our switch spikes, rate‑codes and classifies",
+  "sections": [
+   [
+    "Set-up",
+    "Simulation, chapter G3c, script exp_E2.py. One neuron = 1 nF in parallel with the R5C5 model, fed by a current source. The leak is the measured HRS branch; set at 2.79 V, reset to 0.29 V, LRS holds above 0.67 mA; switching is instant and there is no heat memory. Right: a classifier: two inputs, fixed random weights, 40 such neurons, spike counts in 200 µs, a linear read-out trained by ridge regression on the ideal rates."
+   ],
+   [
+    "Label explanation",
+    "- Left x axis: input current I_in (mA); y axis: firing rate f (kHz).\n- Green curve: rate against input.\n- Blue band, silent below 92 µA: no spikes.\n- Orange band, latched above 0.67 mA: stays metallic.\n- Dot, 207 kHz max: highest rate, at 0.66 mA.\n- Right, x axis: test accuracy on the two-moons task (two interleaved half circles of points).\n- Grey: no neurons, the linear read-out on the raw inputs, 88 ± 2 %.\n- Green: 40 neurons with ideal rates 98.4 ± 0.9 %; spike counts in 200 µs 97 ± 2 %; + 3 % threshold spread 97 ± 3 %.\n- Amber: + 10 % threshold spread, 93 ± 9 %.\n- Bars: ± s.d. over 10 seeds, cut at 100 %."
+   ],
+   [
+    "Graph explanation",
+    "Rate = 1/(time to charge C from V_reset to V_set), solving C·dV/dt = I_in − I_leak(V). Below 92 µA the leak at V_set eats all the input. Above it the rate grows nearly linearly: rough check at 0.4 mA, 1 nF × 2.5 V / (0.4 − 0.05) mA ≈ 7 µs, about 140 kHz (curve: about 135). Near 0.67 mA the input alone holds the LRS on, so the rate drops to zero (excitation block). Right: each row is one test condition; the read-out was trained on ideal rates."
+   ],
+   [
+    "Explanation",
+    "The 40 neurons turn two coordinates into 40 nonlinear features (rate is zero, then rises, then blocks); a linear line cannot separate the moons, a line in the 40 feature rates can. Counting spikes in 200 µs quantises the rates and costs 1 %. In the 3 % and 10 % cases each cycle draws its own V_set, which makes counts noisy."
+   ],
+   [
+    "Where the numbers come from",
+    "- 92 µA: measured set current, 92 ± 4 µA over four loops.\n- 0.67 mA: reset current in three loops (0.96 mA in one).\n- 207 kHz: model at 0.66 mA; period 4.8 µs.\n- Accuracies: g3c_5_classifier.out, mean ± s.d. of 10 seeds.\n- 10 %: device spread scale of Yi et al. 2018.\n- 3.85 nJ: C·(V_set² − V_reset²)/2."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Thresholds, leak, 92 µA, 0.67 mA: measured, ours, R5C5.\n- Rates, accuracies: simulation.\n- Edge sensing use: inferred from literature (E2)."
+   ],
+   [
+    "Limits and assumptions",
+    "At 207 kHz the period is 4.8 µs, shorter than the inferred heat path of R5C5 (above 5 to 12 µs): heat memory would change the curve. The 3 % is really a drift over four loops, treated here as random. Read-out trained in software; two-moons is a toy."
+   ],
+   [
+    "Questions that may come",
+    "Q: Did you measure spiking?\nA: No. Everything is simulated with our measured thresholds and leak.\nQ: Why silent below 92 µA?\nA: At V_set the device itself leaks 92 µA. A smaller input never charges C up to V_set.\nQ: Why does it stop above 0.67 mA?\nA: The input alone keeps more than the holding current in the metallic state, so it never resets.\nQ: What do the neurons add?\nA: A nonlinear map of the inputs: 98 % against 88 % for a linear read-out alone.\nQ: Why is the 10 % case so spread?\nA: With 10 % per-cycle noise of V_set the spike counts are noisy, and the accuracy varies a lot between seeds: 93 ± 9 %."
+   ],
+   [
+    "Where to read more",
+    "G3c, C2, E2, E3, D4; E2_sources.md; slides 22 and 19."
+   ]
+  ]
+ },
+ "exp_E3_ising_bridge.png": {
+  "title": "Oscillators and annealers share one Ising energy",
+  "sections": [
+   [
+    "Set-up",
+    "A drawing from the literature, no data of ours (script exp_E3.py). Three panels: the energy that oscillator networks and quantum machines share, the different physics, and four places where neuromorphic and quantum hardware already meet."
+   ],
+   [
+    "Label explanation",
+    "- Shared, one energy: four spins on a ring; amber up arrow = spin +1 = phase 0; blue down arrow = spin −1 = phase pi (180°); J_ij = coupling of nodes i and j; s_i = the spin.\n- H = −sum over i<j of J_ij·s_i·s_j: the Ising energy.\n- Max-Cut, Hopfield networks: problems with this energy.\n- Amber stripe: VO2 oscillator network, classical. 9 oscillators, Max-Cut, 220 K [5] = Maher 2024.\n- Pink stripe: quantum annealer and QAOA (quantum approximate optimisation algorithm). 5374 spins = King 2023.\n- Grey: neither has an accepted speed-up.\n- Blue stripes, where the hardware meets: annealer as a neural network, 88.8 % on a 100-image MNIST test (Laydevant 2024); parametron → Kerr cat qubit (Grimm 2020); quantum reservoir; memristors next to qubits, TiO2 at 4.2 K (Mouny 2023).\n- Grey: no quantum advantage shown yet."
+   ],
+   [
+    "Graph explanation",
+    "No axes: read left to right. The left panel defines the energy and the spin. The middle panel says who minimises it and how (classical phases, or qubits). The right panel lists experiments that join the two fields, each with its main number. The grey lines under the panels are the honest limits."
+   ],
+   [
+    "Explanation",
+    "The energy counts each edge: aligned spins lower H if J_ij > 0. For Max-Cut take J_ij = −1 on each edge; then H = sum of s_i·s_j over edges, each cut edge gives −1, each uncut +1. Ring of the figure: spins alternate, all 4 edges cut, H = −4, the minimum. An oscillator network descends this energy by classical phase dynamics plus noise. A quantum annealer starts in a superposition of all spin patterns and slowly turns on H; it can tunnel through barriers. QAOA writes the same H as gates. So one problem can be given to all of them. A Hopfield network's energy is also an Ising energy. The Kerr cat qubit is a quantum parametron: a resonator pumped at twice its frequency holds phase 0 and pi, and in superposition."
+   ],
+   [
+    "Where the numbers come from",
+    "- 9 oscillators, 220 K: Maher 2024, Table 1 and Fig. 1d.\n- 5374 spins: King 2023, 3D spin glasses on a D-Wave processor at 12 mK.\n- 88.8 %: Laydevant 2024, 784-120-40 network on about 5000 annealer spins, 1000 training and 100 test images; the learning rule is classical.\n- 4.2 K: Mouny 2023."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Everything is literature, measured by others. Nothing is ours.\n- The link is mathematical: the same energy function."
+   ],
+   [
+    "Limits and assumptions",
+    "VO2 has no superposition, no entanglement. The annealer's advantage in King 2023 is in a physics quantity, not time-to-solution. Classical solvers remain best on common benchmarks (Mohseni 2022)."
+   ],
+   [
+    "Questions that may come",
+    "Q: Is your oscillator network a quantum computer?\nA: No. It uses classical phases and noise. It shares only the energy function with an annealer.\nQ: What is the spin in an oscillator?\nA: Its phase, 0 or 180°, made binary by injection at twice the frequency.\nQ: Is there a quantum speed-up for these problems?\nA: Not an accepted one. Claims exist, and classical methods contest each of them.\nQ: Why the parametron?\nA: It stored a bit as phase 0 or pi in 1954; the Kerr cat qubit is its quantum version.\nQ: How does this relate to your interest in quantum neural networks?\nA: The methods carry over: energy-based training, reservoirs, phase bits. The device physics does not."
+   ],
+   [
+    "Where to read more",
+    "F3, S5, H1, F6, F1, F2, C5; E3_sources.md."
+   ]
+  ]
+ },
+ "exp_E4_pset_vs_stage.png": {
+  "title": "Four measurements on this chip would test our open points",
+  "sections": [
+   [
+    "Set-up",
+    "Proposals, nothing measured. The figure is a prediction script (exp_E4.py) through our one measured point: set power against the temperature of the Peltier stage."
+   ],
+   [
+    "Label explanation",
+    "- Black diamond with bar: measured P_set = 0.26 ± 0.02 mW, drawn at 26 °C.\n- Orange line, purely thermal set (model): zero at 61 °C.\n- Pink dashed, as in the group's 2023 device (model): zero 14 K higher (74.7 °C).\n- Dotted vertical line: T_IMT = 61 °C.\n- Orange and pink dots at 50 °C: 0.08 and 0.13 mW.\n- Rows: orange = test of the set mechanism; black = oscillator and pulse series; green = first network step."
+   ],
+   [
+    "Graph explanation",
+    "Purely thermal: the hot spot must reach T_IMT, so P_set = (T_IMT − T_stage)/theta with theta = (60.7 − 25.9) K / 0.258 mW = 135 K/mW: slope −7.4 µW/K, zero at T_IMT. The pink line copies what Posa 2023 saw: P_set falls linearly but extrapolates to zero near 80 °C, 14 K above their T_c of 66.2 °C. At 50 °C: 0.258 × 10.7/34.8 = 0.08 mW against 0.258 × 24.7/48.8 = 0.13 mW. The 0.05 mW gap is larger than the ±0.02 mW loop scatter. Why 26 °C: the intercept of the heating fit (25.9 °C), because the room temperature of 5 Nov was not recorded."
+   ],
+   [
+    "Explanation",
+    "Row 1: the mean temperature at the set was only 44 °C, 16 to 23 K below T_IMT, so a thermal set needs a hot spot. V_set alone does not decide: it falls by about 60 mV/K for either mechanism. P_set going to zero at T_IMT does. Row 2: Task 5 at 2.0 V entered; comparing the first and last periods of a burst tests for thermal memory. Row 3: R5C5 at 9.0 V got 1.5 to 1.6 mW, below the 4 to 5 mW at which 2p2 switched. Scaling from 2p2 in four ways (same voltage, same resistance drop, same power, runaway model) gives 10.1, 10.9, 13.0 and 16 V; the generator reaches about 10 V on the device (5 V entered into 50 Ω). Row 4: only R5C5 switched in DC, so a pair needs a second switching device."
+   ],
+   [
+    "Where the numbers come from",
+    "- 0.26 ± 0.02 mW: four loops, s.d.; 61 °C: R(T), 12 Nov.\n- 14 K: Posa 2023, Fig. 2, read from the plot.\n- 55 kHz, 40 to 70 kHz: W1 model.\n- 4 to 5 mW: supervisor's data, device 2p2, 22 Oct 2026.\n- C_c ≥ 5 %; 10 % for a 3 % V_set mismatch (10 % in frequency): G3b."
+   ],
+   [
+    "Measured, model or inferred",
+    "- One point measured, ours. Lines: models. Scaling to 10 to 16 V: inferred. 2p2 data: Zsigmond Pollner's recording, our evaluation; used because none of our devices switched under pulses."
+   ],
+   [
+    "Limits and assumptions",
+    "The pink line borrows another device's law. The thermometer scale has ±2 K."
+   ],
+   [
+    "Questions that may come",
+    "Q: Which single experiment would you do first?\nA: I(V) loops at three or four stage temperatures. If P_set heads to zero at 61 °C, the set is thermal.\nQ: Why not just look at V_set?\nA: It falls with temperature for a thermal and a field-assisted set alike, as the group wrote in 2023.\nQ: Why did the 9 V pulse not switch?\nA: It gave 1.5 to 1.6 mW for 333 ns, below the 4 to 5 mW that switched 2p2. R5C5 needs about 10 to 16 V or longer pulses.\nQ: Why use the supervisor's data?\nA: Our devices did not switch under pulses; 2p2 is the only pulsed switching on this chip.\nQ: Why a second device for row 4?\nA: The other four did not switch up to 4 V."
+   ],
+   [
+    "Where to read more",
+    "G2a step 5, G2b, S1 open points 3, 4, 6, W1, G3b; E4_sources.md; backup 30 (pulse powers)."
+   ]
+  ]
+ }
+}

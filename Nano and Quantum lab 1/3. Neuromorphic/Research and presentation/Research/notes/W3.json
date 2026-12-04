@@ -1,0 +1,235 @@
+{
+ "id": "W3",
+ "title": "The R(T) loop of a nanogap device: hysteresis width, sensor lag and the change after one thermal cycle",
+ "summary": "Our R5C5 loop (2.7 K at 1 kOhm) is narrower than the published loop of the same device family (7.2 K stated, 7.5 K digitised at 1 kOhm), and the overlay shows that the cooling branches agree within 0.9 K while our heating branch is 5.7 K lower, i.e. our gap grain super-heats less. A thermometer lag narrows the loop only if the sensor lags the device (B1 and G1 have this sign backwards, B2 is right); with our rates 0.162 K per second of lag, so a 30 s sensor lag would be needed, and the top-of-run timing (R minimum 7 +- 1 s after the sensor maximum) and the geometry argue against it. Our ramp turned at 63.6 C, so the loop was probably slightly minor, which matters more for low-resistance levels than for the 1 kOhm width (10 kOhm and 1 kOhm widths agree, 2.6/2.7 K). Literature: loop width is set by nucleation and domain interactions (FORC shows metallic domains surviving ~20 K below the transition, Ramirez 2009), air-oxidised small-grain films give wide asymmetric loops (16 K, Paul 2026) while defect-rich films give narrow ones (4 C, Kepic 2026), and few-grain devices switch by avalanches (Sharoni 2008). After the cycle the insulating branch was a constant factor 1.41-1.53 more resistive from 34 to 50 C, confirmed at rest (54.3 -> 71.5 kOhm, +32 %); not gone after an hour: the long readouts 70-80 min later (needles re-landed) give 60-67 kOhm, so about half of the rise was likely still there (not proven; the 51 kOhm of B5 is the short pre-pulse, S1): a multiplicative change in the film path formed during the excursion above T_IMT, not lag and not a constant contact resistance; cause not identified.",
+ "key_numbers": [
+  {
+   "quantity": "our loop width at 10 kOhm / 1 kOhm / 300 Ohm",
+   "value": "2.6 / 2.7 / 3.2 K",
+   "source_key": "own",
+   "where_in_source": "analysis/W3/w3_results.json"
+  },
+  {
+   "quantity": "Posa 2023 loop, stated",
+   "value": "Tc 66.22 C heating, 7.2 C lower on cooling",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.2-3, Fig. 1e"
+  },
+  {
+   "quantity": "Posa 2023 loop, digitised at 1 kOhm",
+   "value": "66.5 / 59.0 C, width 7.5 K",
+   "source_key": "posa2023interplay",
+   "where_in_source": "Fig. 1e, own digitising"
+  },
+  {
+   "quantity": "ramp rates near Tc (ours)",
+   "value": "5.06 heating, -4.68 C/min cooling",
+   "source_key": "own",
+   "where_in_source": "w3_results.json"
+  },
+  {
+   "quantity": "width change per second of lag",
+   "value": "0.162 K/s",
+   "source_key": "own",
+   "where_in_source": "Eq. W3 width"
+  },
+  {
+   "quantity": "sensor lag needed for 7.5 -> 2.7 K",
+   "value": "30 s (sensor behind chip)",
+   "source_key": "own",
+   "where_in_source": "w3_results.json"
+  },
+  {
+   "quantity": "stage response time to Peltier drive",
+   "value": "about 64 s (first-order fit, rms 0.36 C)",
+   "source_key": "own",
+   "where_in_source": "w3_results.json stage_model"
+  },
+  {
+   "quantity": "top-turn timing R_min - T_max",
+   "value": "+7 +- 1 s (4-10 s other windows)",
+   "source_key": "own",
+   "where_in_source": "w3_results.json top_turn"
+  },
+  {
+   "quantity": "R_cool/R_heat on insulating branch 34-50 C",
+   "value": "1.41-1.53",
+   "source_key": "own",
+   "where_in_source": "w3_results.json insulating_offset"
+  },
+  {
+   "quantity": "persistent metallic domains below loop closing",
+   "value": "jumps at 321.57 and 321.68 K; loop opens ~329 K",
+   "source_key": "ramirez2009first",
+   "where_in_source": "pp.4-5, Fig. 5"
+  },
+  {
+   "quantity": "air-oxidised (20 nm grains) vs PLD (40 nm) film hysteresis",
+   "value": "~16 K asymmetric vs ~9 K symmetric",
+   "source_key": "paul2026multi",
+   "where_in_source": "p.2-3, Fig. 1"
+  },
+  {
+   "quantity": "avalanche jump-size exponent",
+   "value": "2.45 +- 0.1",
+   "source_key": "sharoni2008multiple",
+   "where_in_source": "p.3, Fig. 3"
+  },
+  {
+   "quantity": "ramp-reversal memory",
+   "value": "up to 15 % R increase at T_H + 0.15 +- 0.05 K, non-volatile 3 days",
+   "source_key": "vardi2017rampreversal",
+   "where_in_source": "pre-print p.3-4"
+  },
+  {
+   "quantity": "stability under thermal cycling",
+   "value": "largely unaffected up to ~100 cycles; width -3 %",
+   "source_key": "ko2008stability",
+   "where_in_source": "abstract"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2 phase change memory devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "the reference loop of our device family; digitised for the overlay"
+  },
+  {
+   "key": "ramirez2009first",
+   "doi": "10.1103/physrevb.79.235110",
+   "title": "First-order reversal curve measurements of the metal-insulator transition in VO2",
+   "year": 2009,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "FORC: persistent metallic domains, interaction model of hysteresis, two-sensor thermometry"
+  },
+  {
+   "key": "paul2026multi",
+   "doi": "10.1063/5.0291227",
+   "title": "Multi-probe detection of domain nucleation across the metal-insulator transition in VO2",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "air-oxidised small-grain film: 16 K asymmetric loop vs 9 K PLD"
+  },
+  {
+   "key": "sharoni2008multiple",
+   "doi": "10.1103/physrevlett.101.026404",
+   "title": "Multiple avalanches across the metal-insulator transition of vanadium oxide nanoscaled junctions",
+   "year": 2008,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "few-grain devices switch by avalanches, largest jump ~1/L, power law 2.45"
+  },
+  {
+   "key": "vardi2017rampreversal",
+   "doi": "10.1002/adma.201605029",
+   "title": "Ramp-reversal memory and phase-boundary scarring in transition metal oxides",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "reversal inside the transition writes a local 15 % R increase"
+  },
+  {
+   "key": "basak2023spatially",
+   "doi": "10.1002/aelm.202300085",
+   "title": "Spatially distributed ramp reversal memory in VO2",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "memory stored throughout clusters; point-defect diffusion proposed (abstract only)"
+  },
+  {
+   "key": "mani2007observation",
+   "doi": "10.1063/1.2767189",
+   "title": "Observation of a uniform temperature dependence in the electrical resistance across the structural phase transition in thin film vanadium oxide (VO2)",
+   "year": 2007,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "base resistance rises and loop widens with thermal cycling"
+  },
+  {
+   "key": "ko2008stability",
+   "doi": "10.1063/1.3000664",
+   "title": "Stability of electrical switching properties in VO2 thin films under multiple thermal cycles",
+   "year": 2008,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "no degradation in ~100 cycles (abstract only); disagrees with Mani 2007"
+  },
+  {
+   "key": "lopez2002size",
+   "doi": "10.1103/PhysRevB.65.224113",
+   "title": "Size effects in the structural phase transition of VO2 nanoparticles",
+   "year": 2002,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "1-10 K typical, up to 50 K for particles; heterogeneous nucleation"
+  },
+  {
+   "key": "kepic2026controlled",
+   "doi": "10.1021/acsanm.6c01791",
+   "title": "Controlled Dewetting and Phase Transition Hysteresis of VO2 Nanostructures: Implications for Neuromorphic Photonic Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "defect-rich fine-grained film: 4 C loop and IMT below 60 C"
+  },
+  {
+   "key": "park2013measurement",
+   "doi": "10.1038/nature12425",
+   "title": "Measurement of a solid-state triple point at the metal-insulator transition in VO2",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "0.96 % c-axis jump; domain structure, hysteresis and cracking"
+  }
+ ],
+ "figures": [
+  {
+   "file": "W3_overlay.png",
+   "caption": "Our loop on the digitised Posa 2023 loop (normalised) and widths at three levels: cooling branches agree, heating differs by 5.7 K",
+   "slide_worthy": true
+  },
+  {
+   "file": "W3_lagtest.png",
+   "caption": "Stage response (tau 64 s) and top-of-run timing: no sign of a sensor lagging the chip",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "Overlay slide: our loop vs the group's loop; 'same cooling transition, less super-heating'",
+  "Sign rule of thermometer lag in one equation: Delta T_app = Delta T_true - (|dT_h/dt|+|dT_c/dt|) tau",
+  "After the cycle: insulating branch x1.5 at every T, about half still there 70-80 min later (likely) -> change in the film path, cause not identified"
+ ],
+ "exam_questions": [
+  {
+   "q": "Does a slow thermometer widen or narrow the loop?",
+   "a": "Sensor lagging device narrows it, device lagging sensor widens it; 0.16 K per second of lag at our rates; midpoint almost unchanged."
+  },
+  {
+   "q": "Why is your loop 2.7 K and theirs 7.2 K?",
+   "a": "Cooling transitions agree within 0.9 K; our heating transition is 5.7 K lower (less super-heating). Most plausible: a defect-rich grain in the gap; a 30 s sensor lag would be needed otherwise, not supported; loop probably slightly minor (reversal at 63.6 C)."
+  },
+  {
+   "q": "Is the +32 % after the cycle damage?",
+   "a": "Cannot say. A constant factor 1.5 on the whole insulating branch, seen at rest (54.3 -> 71.5 kOhm); about half of the rise likely still there 70-80 min later (60-67 kOhm, not proven; S1). Film path, not a contact resistance; cause not identified."
+  },
+  {
+   "q": "What is a FORC?",
+   "a": "Reversal curves from inside the loop; mixed second derivative of log R maps irreversibility and domain interactions (Ramirez 2009)."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "B1 and G1 state that a PT-1000 lagging the chip widens the loop; the correct sign is the opposite (B2 is right).",
+  "Kepic 2026 finds narrower loops for fine defect-rich grains; Paul 2026 finds a wider loop for the finer-grained air-oxidised film.",
+  "Mani 2007 (degradation with cycling) vs Ko 2008 (stable over ~100 cycles); Ko and Basak read from abstracts only.",
+  "Top-turn timing test is biased (transition still completing near the top); evidence against a large sensor lag, not a measurement of tau.",
+  "Posa digitising is rough (+-0.3 K); their ramp rate and sensor position are not stated.",
+  "No open source found on oxygen exchange between the VO2 layer and the V2O5 underlayer during a thermal cycle."
+ ]
+}

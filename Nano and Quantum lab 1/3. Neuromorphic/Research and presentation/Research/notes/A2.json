@@ -1,0 +1,263 @@
+{
+ "id": "A2",
+ "title": "The memristor: concept, definitions and classes",
+ "summary": "Chua (1971) postulated the memristor as the phi-q element and Chua and Kang (1976) generalised it to memristive systems V=R(x,I)I, dx/dt=f(x,I), whose fingerprint is a pinched I-V loop that shrinks to a line at high frequency. Whether real devices (HP TiO2 2008 onwards) are the 1971 fundamental element is disputed (Vongehr 2015, Abraham 2018), and a capacitor-memristor test on Cu-SiO2 ECM cells showed they are not ideal R(q) memristors (Kim et al. 2020); the term memristive system is uncontroversial. A self-heating VO2 device is a current-controlled thermal memristive system with temperature or metallic fraction as state (Driscoll 2009; Yi 2025 compact model), volatile, non-polar, and with S-type NDR that makes it locally active, the neuron-type memristor. Kumar et al. (2017) showed temperature is the state variable of both NDRs in NbO2 (~400 K transport, ~1000 K Mott), and the order of complexity (number of state variables) sets what a device can do: oscillation needs >=2, chaos/bursting >=3 (Kumar 2022, 2020). For our R5C5 device the numbers give Rth ~1.3e5 K/W (what a purely thermal set at the set power would need; the measured mean heating is 60 +- 6 K/mW) and, with the 0.12 us t50 of the supervisor's device 2p2 as a stand-in (the thermal time of R5C5 was not measured; its DC heat path is slower, more than about 5 to 12 us), a dynamic loop collapse above ~1 MHz (below ~30 kHz with R5C5's slower heat path); DC loops are quasi-static, and the flat LRS voltage corresponds to a nearly constant 0.2-0.4 mW, consistent with a channel pinned at T_IMT.",
+ "key_numbers": [
+  {
+   "quantity": "Cu-SiO2 ECM cell Ron / Roff / thresholds in ideal-memristor test",
+   "value": "19.5 kOhm / 150 kOhm / +0.7 V, -0.8 V; 1 V pulse switched state at zero net charge",
+   "source_key": "kim2020experimental",
+   "where_in_source": "arXiv p.2, Results"
+  },
+  {
+   "quantity": "NbO2 NDR temperatures",
+   "value": "current-controlled NDR ~400 K (Poole-Frenkel); temperature-controlled NDR ~1000 K (Mott, T_MIT 1000-1100 K)",
+   "source_key": "kumar2017physical",
+   "where_in_source": "abstract, p.2"
+  },
+  {
+   "quantity": "VO2 compact model Tc and Delta T",
+   "value": "Tc ~340 K, Delta T ~43 K; midsize channel r=36 nm, L=50 nm",
+   "source_key": "yi2025nonlinear",
+   "where_in_source": "arXiv Sec. 2.1, pp.8-9"
+  },
+  {
+   "quantity": "First VO2 memristive system",
+   "value": "film at 340 K, 50 V 5 s ramps, nonlinear above ~20 V, 0.5% latched steps, memory > hours",
+   "source_key": "driscoll2009phase",
+   "where_in_source": "pp.2-3"
+  },
+  {
+   "quantity": "Order of complexity required",
+   "value": "delay 1st, oscillation >=2nd, chaos/multiperiod 3rd, hyperchaos 4th",
+   "source_key": "kumar2022dynamical",
+   "where_in_source": "p.3 (journal p.577)"
+  },
+  {
+   "quantity": "Action potential minimum complexity",
+   "value": "third order (first isolated third-order element in NbO2)",
+   "source_key": "kumar2020third",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "Our R5C5 thermal resistance estimate",
+   "value": "Rth ~ 36 K / 0.27 mW ~ 1.3e5 K/W (what a purely thermal set at the set power would need, not the measured mean heating of 60 +- 6 K/mW); Cth ~ 1e-12 J/K with tau ~0.12 us (t50 of device 2p2, not R5C5; R5C5's DC heat path > ~5-12 us); loop collapse above ~1.3 MHz with that stand-in",
+   "source_key": "own estimate (LAB_CONTEXT)",
+   "where_in_source": "ourlab box"
+  },
+  {
+   "quantity": "Our LRS dissipated power",
+   "value": "0.20-0.39 mW (0.23-0.30 V, 0.67-1.7 mA), similar to P_set 0.27 mW",
+   "source_key": "own estimate (LAB_CONTEXT)",
+   "where_in_source": "ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "chua1971memristor",
+   "doi": "10.1109/TCT.1971.1083337",
+   "title": "Memristor-The missing circuit element",
+   "year": 1971,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Original postulate; not opened, cited via Strukov 2008 and Di Ventra 2009"
+  },
+  {
+   "key": "chua1976memristive",
+   "doi": "10.1109/PROC.1976.10092",
+   "title": "Memristive devices and systems",
+   "year": 1976,
+   "open_pdf": false,
+   "relevance": 5,
+   "one_line": "Memristive system definition; not opened, restated in Di Ventra 2009"
+  },
+  {
+   "key": "strukov2008missing",
+   "doi": "10.1038/nature06932",
+   "title": "The missing memristor found",
+   "year": 2008,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "HP TiO2 model linking ionic drift to memristance (abstract)"
+  },
+  {
+   "key": "diventra2009circuit",
+   "doi": "10.1109/JPROC.2009.2021077",
+   "title": "Circuit elements with memory",
+   "year": 2009,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Clean definitions and properties; thermistor and VO2 as memristive systems"
+  },
+  {
+   "key": "chua2011resistance",
+   "doi": "10.1007/s00339-011-6264-9",
+   "title": "Resistance switching memories are memristors",
+   "year": 2011,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Broad definition and fingerprints (abstract only; OA PDF not fetchable)"
+  },
+  {
+   "key": "chua2013memristor",
+   "doi": "10.1088/0957-4484/24/38/383001",
+   "title": "Memristor, Hodgkin-Huxley, and edge of chaos",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Local activity, edge of chaos, neurons = locally active memristors (abstract)"
+  },
+  {
+   "key": "vongehr2015missing",
+   "doi": "10.1038/srep11657",
+   "title": "The Missing Memristor has Not been Found",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Critique: 2008 devices are memristive systems, not the 1971 device"
+  },
+  {
+   "key": "abraham2018case",
+   "doi": "10.1038/s41598-018-29394-7",
+   "title": "The case for rejecting the memristor as a fundamental circuit element",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Critique: ideal memristor unphysical/active; only three passive elements"
+  },
+  {
+   "key": "kim2020experimental",
+   "doi": "10.1002/aelm.202000010",
+   "title": "An Experimental Proof that Resistance-Switching Memory Cells are not Memristors",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Capacitor-duality test fails for Cu-SiO2 ECM cells"
+  },
+  {
+   "key": "driscoll2009phase",
+   "doi": "10.1063/1.3187531",
+   "title": "Phase-transition driven memristive system",
+   "year": 2009,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "First VO2 memristive demonstration, non-volatile inside thermal hysteresis"
+  },
+  {
+   "key": "yi2025nonlinear",
+   "doi": "10.3389/fmats.2025.1465852",
+   "title": "Nonlinear dynamics and stability analysis of locally active Mott memristors using a physics-based compact model",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 thermal compact model, local activity/edge of chaos map, S vs lambda type"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Exercise group: thermal alone or field alone fails; combined model fits"
+  },
+  {
+   "key": "kumar2017physical",
+   "doi": "10.1038/s41467-017-00773-4",
+   "title": "Physical origins of current and temperature controlled NDR in NbO2",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Temperature is the state variable of both NDRs; NDR = local activity"
+  },
+  {
+   "key": "kumar2022dynamical",
+   "doi": "10.1038/s41578-022-00434-z",
+   "title": "Dynamical memristors for higher-complexity neuromorphic computing",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Order of complexity; volatile vs non-volatile mechanisms (NSF PAR copy)"
+  },
+  {
+   "key": "kumar2020third",
+   "doi": "10.1038/s41586-020-2735-5",
+   "title": "Third-order nanocircuit elements for neuromorphic engineering",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Isolated third-order NbO2 element (abstract)"
+  },
+  {
+   "key": "pickett2013scalable",
+   "doi": "10.1038/nmat3510",
+   "title": "A scalable neuristor built with Mott memristors",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "Two NbO2 Mott memristors + capacitors = spiking neuristor (abstract)"
+  },
+  {
+   "key": "kumar2017chaotic",
+   "doi": "10.1038/nature23307",
+   "title": "Chaotic dynamics in nanoscale NbO2 Mott memristors for analogue computing",
+   "year": 2017,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Chaotic relaxation oscillator; Hopfield network aid (abstract)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/A2/thermal_memristor_sim.png",
+   "caption": "Own lumped thermal-memristor simulation with R5C5 parameters: I vs drive (jumps), I vs bias (snapback, S-NDR), sine drive at 0.1/3/30 MHz showing pinched loop collapse",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A2/yi_passive_vs_locally_active.png",
+   "caption": "Bipolar non-volatile Ta2O5 memristor vs volatile VO2 locally-active memristor (Yi 2025 Fig. 1)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/A2/kumar_nbo2_ndr.png",
+   "caption": "NbO2 current-swept curve with NDR-1 (~400 K) and NDR-2 (Mott, ~1000 K) (Kumar 2017 Fig. 1c)",
+   "slide_worthy": false
+  }
+ ],
+ "slide_ideas": [
+  "Four circuit variables square (v,i,q,phi) with memristor as the phi-q link; then 'memristive system' equations with x=T for VO2",
+  "Side-by-side: synapse-type (non-volatile, bipolar) vs neuron-type (volatile, locally active) using Yi Fig.1 and our R5C5 loop",
+  "Our device in equations: V=R(T)I, Cth dT/dt = I^2R - (T-T0)/Rth, with our numbers Rth~1.3e5 K/W (purely thermal set requirement, not the measured 60 K/mW mean), tau~0.12 us (device 2p2, not R5C5)",
+  "One slide on the debate: 'memristive system' yes, '4th fundamental element' disputed (Kim 2020 test)",
+  "Order-of-complexity ladder: 1 device = 1st order, + capacitor = oscillator (2nd), bursting/chaos = 3rd"
+ ],
+ "exam_questions": [
+  {
+   "q": "Is a volatile VO2 switch a memristor?",
+   "a": "It is a memristive system (Chua-Kang 1976) with temperature as state; not an ideal R(q) memristor, which no device has been shown to be."
+  },
+  {
+   "q": "Where is the pinched loop?",
+   "a": "Loop passes through origin but the window sits between 0.29 and 2.79 V because memory is volatile and the sweep is quasi-static; dynamic lobe needs a drive near 1/(2 pi tau_th): ~1 MHz with the 0.12 us of device 2p2, tens of kHz if R5C5's slower DC heat path (> ~5-12 us) sets it."
+  },
+  {
+   "q": "What is local activity?",
+   "a": "Negative small-signal resistance on the NDR branch so the device can amplify AC; necessary for oscillation and spiking."
+  },
+  {
+   "q": "Why can't one device oscillate alone?",
+   "a": "First-order system; oscillation needs two state variables, a parallel capacitor supplies the second."
+  },
+  {
+   "q": "Unipolar or bipolar?",
+   "a": "Non-polar threshold switch: I^2R heating is even in I."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Seed claim that the threshold-switch loop is not pinched vs drive voltage but pinched vs bias is wrong: with a resistive series element both pass through the origin; the plots differ in shape only.",
+  "Kumar 2022 lists periodic action potential as 2nd order while Kumar 2020 abstract says spikes need 3rd order.",
+  "NDR is not always coincident with edge of chaos (Brown et al. via Yi 2025).",
+  "Posa 2023 (exercise group): pure thermal model fails for nanoscale VO2; our lumped estimate is only order of magnitude and fails to explain the 9 V / 333 ns non-switching (1.5-1.6 mW, below the pulsed threshold of 2p2; R 12-20 % lower during the pulse, no set): its tau_th of 0.12 us is borrowed from 2p2, while R5C5's DC heat path is slower (> ~5-12 us).",
+  "Chua 1971, Chua-Kang 1976, Chua 2014 not opened (closed); Chua 2011 OA PDF could not be downloaded (abstract only)."
+ ]
+}

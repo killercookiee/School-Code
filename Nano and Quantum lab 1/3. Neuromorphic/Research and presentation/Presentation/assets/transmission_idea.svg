@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="864" viewBox="0 0 960 864">
+<title>transmission_idea</title>
+<rect width="960" height="864" fill="#FFFFFF"/>
+<polyline points="370,290 410,290" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="550,290 590,290" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="40" y="255" width="330" height="70" rx="35" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="205" y="306" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="12.0" font-size="33.1">0</tspan></text>
+<rect x="590" y="255" width="330" height="70" rx="35" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="755" y="306" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">Z</tspan><tspan dy="12.0" font-size="33.1">0</tspan></text>
+<rect x="410" y="255" width="140" height="70" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="480" y="232" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text xml:space="preserve" x="60" y="92" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#009E73" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">in</tspan></text>
+<polyline points="60,196 84,196 84,136 144,136 144,196 168,196" fill="none" stroke="#009E73" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<line x1="190" y1="180" x2="312.8" y2="180" stroke="#009E73" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="340,180 306,194 306,166" fill="#009E73" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="620" y="92" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">trans</tspan></text>
+<polyline points="620,196 644,196 644,172 704,172 704,196 728,196" fill="none" stroke="#13233A" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<line x1="750" y1="180" x2="872.8" y2="180" stroke="#13233A" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="900,180 866,194 866,166" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="210" y1="400" x2="87.2" y2="400" stroke="#4A5568" stroke-width="6" stroke-linecap="butt"/>
+<polygon points="60,400 94,386 94,414" fill="#4A5568" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="232,416 256,416 256,380 316,380 316,416 340,416" fill="none" stroke="#4A5568" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text xml:space="preserve" x="60" y="472" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#4A5568" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">refl</tspan></text>
+<text xml:space="preserve" x="600" y="398" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>partly reflects,</tspan></text>
+<text xml:space="preserve" x="600" y="452" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="start"><tspan>partly transmits</tspan></text>
+<rect x="40" y="512" width="880" height="320" rx="8" fill="#F3F5F8" stroke="none" />
+<text xml:space="preserve" x="375.368" y="613.28" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">trans</tspan></text>
+<text xml:space="preserve" x="389.368" y="613.28" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="start"><tspan>= </tspan><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">in</tspan></text>
+<text xml:space="preserve" x="602.711" y="572" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>2</tspan><tspan font-style="italic">Z</tspan><tspan dy="12.5" font-size="34.6">0</tspan></text>
+<text xml:space="preserve" x="602.711" y="646.88" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>2</tspan><tspan font-style="italic">Z</tspan><tspan dy="12.5" font-size="34.6">0</tspan><tspan dy="-12.5"> + </tspan><tspan font-style="italic">R</tspan></text>
+<line x1="505.211" y1="596" x2="700.211" y2="596" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<text xml:space="preserve" x="375.368" y="765.28" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">refl</tspan></text>
+<text xml:space="preserve" x="389.368" y="765.28" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="start"><tspan>= </tspan><tspan font-style="italic">V</tspan><tspan dy="12.5" font-size="34.6">in</tspan></text>
+<text xml:space="preserve" x="602.711" y="724" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text xml:space="preserve" x="602.711" y="798.88" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>2</tspan><tspan font-style="italic">Z</tspan><tspan dy="12.5" font-size="34.6">0</tspan><tspan dy="-12.5"> + </tspan><tspan font-style="italic">R</tspan></text>
+<line x1="505.211" y1="748" x2="700.211" y2="748" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+</svg>

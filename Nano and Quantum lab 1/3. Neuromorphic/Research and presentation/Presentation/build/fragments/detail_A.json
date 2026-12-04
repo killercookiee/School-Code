@@ -1,0 +1,245 @@
+{
+ "photo_setup_labeled.png": {
+  "title": "Neuromorphic electronics: VO₂ nanogap memristors",
+  "sections": [
+   [
+    "Set-up",
+    "Our bench in the second session, set up for the pulses of Task 4 (report Figure 1a)."
+   ],
+   [
+    "Label explanation",
+    "- DC power supply: Siglent SPD1168X; it drives the Peltier element (Task 3), NOT the device. The device's DC drive is the NI myDAQ, not in this photo.\n- waveform generator: Siglent SDG1062X (AWG), the pulses of Task 4.\n- microscope: to land the needles on the 150 µm pads.\n- oscilloscope: OWON XDS3102A, inputs terminated with 50 Ω.\n- needle probes on the chip: two needles on micromanipulators, a two-wire contact to one device."
+   ],
+   [
+    "Explanation",
+    "The story: computers waste energy moving data, a neural network needs a firing element, and a volatile VO2 switch is one. We measured how it switches (DC, temperature, pulses) and predicted, but did not build, an oscillator. Sessions: 5 and 12 November. The set time and relaxation data are the supervisor's (Zsigmond Pollner, device 2p2, 22 October 2026); the evaluation is ours."
+   ],
+   [
+    "Questions that may come",
+    "Q: What is the main result in one sentence?\nA: R5C5 is a volatile threshold switch: set at 2.79 V, reset at 0.29 V, transition near 61 °C. Before the set its resistance falls with the power (Joule heating); whether the trigger is purely thermal stays open.\nQ: Which data are yours and which are not?\nA: Everything except the set time and relaxation of device 2p2, recorded by the supervisor; evaluation ours. Task 5 was not measured.\nQ: Why call it a memristor if it forgets?\nA: It is a memristive system (Chua 1976): its resistance depends on a state, the temperature. Being volatile, it is a neuron element, not a memory.\nQ: What would you do next?\nA: Build the Task 5 oscillator; repeat the loop at several stage temperatures to test a purely thermal set."
+   ],
+   [
+    "Where to read more",
+    "Extract 1 (S0, the story); extract 2 (S1, open points); report Section 2."
+   ]
+  ]
+ },
+ "von_neumann_vs_neuromorphic.png": {
+  "title": "Computers move data; brains compute where they store",
+  "sections": [
+   [
+    "Set-up",
+    "No measurement. An own schematic (left: von Neumann computer, right: neural network) and three number cards from the literature."
+   ],
+   [
+    "Label explanation",
+    "- Conventional computer, von Neumann architecture: memory and processor are separate blocks.\n- Processor, computes: the × and + circles are one multiply-add (MAC), the basic operation of a neural network.\n- Memory, stores: the orange squares are stored numbers (weights).\n- bus: the connection between the two; its arrows point both ways.\n- Small orange squares on the bus: data shuttled back and forth.\n- Neural network, neuromorphic architecture: blue circles = neurons (sum and fire), orange lines = synapses (store a weight). Line thickness = weight size; drawn freely, not a real network.\n- Card 415 TWh: data centres in 2024, 1.5 % of the world's electricity (IEA 2025).\n- Card ≈ 200 ×: energy of one operand from off-chip DRAM against one multiply-add (Sze et al. 2017).\n- Card ≈ 20 W: power of the human brain (Mehonic and Kenyon 2022); 86 billion neurons (Azevedo et al. 2009)."
+   ],
+   [
+    "Explanation",
+    "A network layer is a matrix-vector product: y_j = f(sum of W_ji x_i). For N inputs and M outputs a digital chip does N×M MACs and must bring all N×M weights from memory. So the energy is about N×M×(E_MAC + E_fetch), and E_fetch dominates when the weights sit in DRAM. That is the memory wall. In-memory computing removes the fetch: with conductances G as weights and voltages V as inputs, Ohm's law makes the products (I = G·V) and Kirchhoff's current law adds them on a wire. The brain also stores and computes in the same place, with sparse spikes.\nWorked scale: 20 W shared by 86 billion neurons is about 0.23 nW per neuron. Our R5C5 held at its DC set point dissipates about 0.26 mW, about a million times more; this is only a scale, since our sweep was quasi-static and a neuron is idle most of the time."
+   ],
+   [
+    "Where the numbers come from",
+    "- 415 TWh, 1.5 %: IEA, Energy and AI (2025), executive summary. Projection: about 945 TWh, just under 3 %, in 2030. The 2026 IEA update gives 485 TWh for 2025.\n- 200 ×: Sze et al., Proc. IEEE 2017, normalised energies (MAC = 1, register file 1, neighbour 2, on-chip buffer 6, DRAM 200). A typical accelerator, not every chip.\n- 20 W: Mehonic and Kenyon, Nature 2022. They also quote 7.9 MW for a digital simulation of a similar-size network.\n- 86 billion: Azevedo et al. 2009, 86.1 ± 8.1 billion (± is the scatter between brains)."
+   ],
+   [
+    "Measured, model or inferred",
+    "All literature values, none measured by us. The picture is a concept sketch."
+   ],
+   [
+    "Limits and assumptions",
+    "The lab manual says the brain uses 30 W and that IT will use 20 % of world energy by 2030; neither holds. The 20 % appears only in pessimistic 2015 scenarios for all communication technology. The manual also says GPT-3 has 175 million parameters; it has 175 billion."
+   ],
+   [
+    "Questions that may come",
+    "Q: What exactly is the von Neumann bottleneck?\nA: Memory and processor are separate, so every weight crosses a bus for every multiplication. A DRAM fetch costs about 200 times the MAC, and the bus bandwidth limits speed.\nQ: Is it true that IT will use 20 % of the world's energy by 2030?\nA: Not for data centres. The IEA gives 1.5 % of world electricity in 2024 and just under 3 % in 2030. Higher shares come only from pessimistic 2015 scenarios.\nQ: Why are the biggest neuromorphic chips still digital CMOS?\nA: CMOS is mature and reliable. New devices like memristors promise lower energy per operation, but their variability and endurance are not yet solved.\nQ: Where does your device fit in this picture?\nA: Not as a synapse: it forgets. It fits as the neuron, the element that sums, fires and resets.\nQ: Is the brain comparison fair?\nA: Only as a scale. A neuron is idle most of the time; the fair figure is energy per event."
+   ],
+   [
+    "Where to read more",
+    "Chapter A1 (energy numbers and corrections to the manual), H2 (history), D2 (accelerators), extract 3 (S2 question bank, motivation part)."
+   ]
+  ]
+ },
+ "synapse_vs_neuron_iv.png": {
+  "title": "A neural network needs two devices: one stores, one fires",
+  "sections": [
+   [
+    "Set-up",
+    "No measurement: two hand-drawn I(V) sketches, after the lab manual and the course references Aguirre 2024, Liu 2023, Huang 2024."
+   ],
+   [
+    "Label explanation",
+    "- Axes: current I (up) against voltage V (right); no scale, a sketch.\n- Blue line, HRS: high resistance state (shallow slope).\n- Orange line, LRS: low resistance state (steep slope).\n- Grey lines (left only): states in between, used to store an analog weight.\n- Dotted vertical arrows: the jumps; set = HRS to LRS, reset = LRS to HRS.\n- Arrows on the lines: the direction of the sweep.\n- Circle at the origin: the point V = 0, where we ask what is stored.\n- V_set, V_reset: voltages of the two jumps. Left: V_reset is negative (opposite polarity). Right: both positive, V_reset < V_set.\n- Faint loop, lower left of the right panel: the same loop for negative voltage.\n- Footers: artificial synapse (left); artificial neuron or oscillator (right).\n- Takeaway: \"volatile\" in orange (hot); [1] to [3]: course references, listed on the last slide."
+   ],
+   [
+    "Graph explanation",
+    "Read the left panel: start at 0 on the blue HRS, sweep up to V_set, jump to orange LRS, sweep back through 0: the device stays in LRS. Only a negative voltage at V_reset brings it back. At V = 0 both lines pass, so two states exist without power: memory.\nRight panel: up the blue HRS to V_set, jump to LRS; sweep down along LRS; at V_reset, still positive, it falls back by itself. The LRS line ends at V_reset and never reaches 0, so at V = 0 only the HRS exists: nothing is stored."
+   ],
+   [
+    "Explanation",
+    "A synapse must keep its weight between uses, so it needs a non-volatile device, for example a Ta2O5 memristor, where oxygen vacancies form a filament and opposite polarities set and reset. A neuron must forget: the threshold gives all-or-nothing firing, the hysteresis gives the spike, and the spontaneous return gives the leak and the reset. Our VO2 device is volatile: the LRS exists only while the current heats the gap. Heating is I²R, the same for both signs of I, so it sets at either polarity and always resets at the same polarity: a non-polar threshold switch.\nOur numbers for the right panel: V_set = 2.79 ± 0.09 V, V_reset = 0.29 ± 0.03 V (bias on the device, R5C5, four loops)."
+   ],
+   [
+    "Where the numbers come from",
+    "- V_set: mean ± s.d. of 2.90, 2.80, 2.78 and 2.67 V, each the last point before the jump, bias on the device (Task 2, 5 November).\n- V_reset: 0.29 ± 0.03 V, pulled down by the third loop (0.25 V, reset at 0.96 mA); the other three loops are within 5 mV of 0.30 V."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Both panels: sketches, not data.\n- Our device is of the right kind: measured (Task 2 loops, slides 8 and 9).\n- The faint negative loop: not measured; we swept only positive voltages."
+   ],
+   [
+    "Limits and assumptions",
+    "Real non-volatile curves are not straight lines. Volatility is relative: device 2p2 on our chip relaxed in about 0.12 µs (supervisor's data), and R5C5's own recovery time was not measured."
+   ],
+   [
+    "Questions that may come",
+    "Q: Is your device really a memristor? It forgets its state.\nA: It is a memristive system in Chua and Kang's 1976 sense: V = R(T)·I with a state equation for the temperature. It is not the ideal 1971 memristor.\nQ: Where is the pinched hysteresis loop in your data?\nA: The loop passes through the origin, but with a slow sweep and a volatile state the window lies between 0.29 V and 2.79 V.\nQ: Unipolar or bipolar?\nA: Neither in the non-volatile sense: non-polar. Joule heating is even in the current. We measured only positive bias.\nQ: Why can one device alone not oscillate?\nA: It has one state variable, the temperature; an oscillation needs two. A capacitor across it adds the second (Task 5).\nQ: How does it differ from a Ta2O5 memristor?\nA: Ta2O5 moves ions, needs opposite polarities and keeps its state without power. VO2 switches through a heated insulator-metal transition and forgets."
+   ],
+   [
+    "Where to read more",
+    "Chapters A2 (memristor concept), A3 (neurons), D3 (non-volatile memristors), C3; extract 3 (S2) questions on memristors."
+   ]
+  ]
+ },
+ "three_families.png": {
+  "title": "Contents",
+  "sections": [
+   [
+    "Label explanation",
+    "- In-memory computing (grey frame, not this lab): wires with memristors (orange squares) at the crossings; the synapses.\n- Spiking neurons: spikes on a time axis; volatile threshold switches or CMOS (standard silicon transistors); the neurons.\n- Oscillator computing: two waves with a phase shift; physics solves the problem.\n- Orange \"this lab\" tags: the two families a volatile VO2 switch serves."
+   ],
+   [
+    "Explanation",
+    "The order follows the manual's five tasks; each builds on the one before. Task 1 checks the circuit on a known resistor, Task 2 uses it on the devices, Task 3 calibrates the device as a thermometer so Task 2 can be interpreted, Task 4 asks the same in time, Task 5 uses the loop to design an oscillator. Stress: Task 5 was not built."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why is your device not in the first family?\nA: A crossbar weight must stay without power. Our state relaxes once the current drops.\nQ: Why memristive neurons if a CMOS neuron costs a few femtojoules?\nA: The CMOS neuron is not the bottleneck; memory and routing are. One device per neuron saves area.\nQ: How does an oscillator network compute?\nA: Coupled oscillators settle into phases that minimise an energy; the phases encode the answer, for example a graph cut.\nQ: Which of these did you measure?\nA: Only the single switch. The neuron and the oscillator are simulations and a design."
+   ],
+   [
+    "Where to read more",
+    "Chapters A1 (families table), C2, C4, C5, D1; outlook slides 21 to 26."
+   ]
+  ]
+ },
+ "vo2_transition.png": {
+  "title": "VO₂ turns from an insulator into a metal near 67 °C",
+  "sections": [
+   [
+    "Set-up",
+    "No measurement: an own schematic of the crystal and a sketched R(T) curve. Our measured R(T) is on slide 10."
+   ],
+   [
+    "Label explanation",
+    "- Insulator, monoclinic, below about 67 °C: dark blue V atoms in tilted pairs; light blue ovals = electrons localised on a pair.\n- Metal, rutile, above about 67 °C: orange V atoms evenly spaced; one long light blue band = electrons delocalised along the chain.\n- heat (orange arrow), cool (blue arrow): direction of the change.\n- Dashed grey line: the chain axis (rutile c axis).\n- Lower sketch: resistance R on a log scale against temperature T, no numbers.\n- Orange branch, heating: drops at a higher T. Blue branch, cooling: rises at a lower T. The gap between them = hysteresis.\n- insulator (top left), metal (bottom right): the two flat parts.\n- Double arrow, several orders of magnitude: size of the jump.\n- Tick, about 67 °C: bulk transition.\n- IMT (takeaway): insulator-metal transition. [6]: a course reference, listed on the last slide. Blue text = cold, insulator; orange = hot, metal."
+   ],
+   [
+    "Graph explanation",
+    "On heating, R falls slowly (thermally activated insulator), drops steeply at the transition and stays low (metal). On cooling, R stays low down to a lower temperature, then jumps back. The log axis is needed because the jump spans about three decades. A continuous transition would show one curve, no loop."
+   ],
+   [
+    "Explanation",
+    "Each V4+ ion has one 3d electron. In the metal the V atoms sit 0.285 nm apart along a chain and the half-filled band conducts. Below the transition the chain pairs up (0.262 nm in a pair, 0.318 nm between pairs) and the pairs tilt; the unit cell doubles. Pairing alone (Peierls) does not open a gap in band theory; electron repulsion U (about 4 eV) is also needed. Together they give a gap of about 0.6 eV: \"correlation-assisted Peierls\".\nFirst order means: latent heat (about 5.0 kJ/mol), a jump of the order parameter, coexisting phases and hysteresis, because a nucleus of the new phase costs interface and strain energy. In a film, metallic puddles form and connect (percolation), so a polycrystalline film or nanogap changes by about 10³ (ratios 600 to 1300) with a hysteresis of 6 to 7 K.\nWorked: on the insulating branch R is proportional to exp(E_a/k_B T). Our R5C5 fit (28 to 42 °C, heating) gives E_a = 0.243 ± 0.006 eV. Pósa et al. quote a \"gap\" of 2E_a = 565 meV, i.e. E_a ≈ 0.28 eV."
+   ],
+   [
+    "Where the numbers come from",
+    "- 340 K ≈ 67 °C (66.9 °C): bulk, Pouget 2021. The manual and Pósa 2023 say about 68 °C; crystals span 65 to 68 °C.\n- 0.6 eV: Biermann 2005 (cluster DMFT); other sources 0.5 to 0.7 eV.\n- 10³ in thin films: Pósa 2023. Ours: 54 kΩ to 60 Ω, about 900 times."
+   ],
+   [
+    "Measured, model or inferred",
+    "All slide statements: literature. Our own transition (slide 10): 60.7 °C heating, 58.1 °C cooling, hysteresis 2.7 K, measured."
+   ],
+   [
+    "Limits and assumptions",
+    "Our loop centre is 5.6 to 8.5 K below the crystal range and about 3 K below the group's nanogap device (66.2 / 59.0 °C). Our 2.7 K hysteresis is narrower than 7.2 K; a lagging sensor narrows a loop, so the width is not a safe comparison."
+   ],
+   [
+    "Questions that may come",
+    "Q: Mott or Peierls?\nA: Both are needed. Pairing doubles the lattice, but band theory still gives a metal; cluster DMFT with U = 4 eV on the V pair opens the 0.6 eV gap.\nQ: Why is there hysteresis, and what sets its width?\nA: The transition is first order, so the system superheats and supercools until a nucleus forms. Defects, grain size and strain set the width.\nQ: Why is your transition near 61 °C and not 67 °C?\nA: Strain, oxygen stoichiometry and small grains lower it; the group's films span 43 to 66 °C. The absolute scale of our sensor has about 2 K uncertainty; the sensor sits beside the chip.\nQ: Why does the thermal conductivity barely change while the electrical one jumps?\nA: Phonons carry the heat in both phases. In metallic VO2 the electrons carry about ten times less heat than the Wiedemann-Franz law predicts, a sign of strong correlation."
+   ],
+   [
+    "Where to read more",
+    "Chapters B1 (physics), B2 (transition temperature), W3 (R(T) hysteresis); slides 10 and 11; settled statement 12."
+   ]
+  ]
+ },
+ "device_nanogap.png": {
+  "title": "In a 30 nm gap the current can heat the VO₂ to its transition",
+  "sections": [
+   [
+    "Set-up",
+    "An own schematic. The stack is the lab manual's Figure I.3.1b (p. 4): Pt 60 nm on Ti 5 nm electrodes, gap about 30 nm, VO2 50 nm, on SiO2. Chip VO2_Sp_150804_chip4, 5 × 5 array, 150 µm pads. The current flows sideways through the VO2 film under the gap, from one electrode to the other."
+   ],
+   [
+    "Label explanation",
+    "- Top view: the electrodes as in the manual's SEM image; a flat electrode faces a V-shaped tip.\n- Pt (gold): platinum electrodes. Ti (dark grey strip): a 5 nm titanium adhesion layer.\n- VO2 film (blue): insulating VO2. Deck colour code: blue = cold, insulating, HRS; orange = hot, metallic, LRS.\n- active volume (orange): the heated, metallic region at the tip; drawn far too large, so there is no scale bar.\n- gap ≈ 30 nm, with arrows: electrode spacing.\n- 60 nm, Ti 5 nm, 50 nm: layer thicknesses. The cross-section is to scale for Pt, Ti, VO2 and the gap; SiO2 and substrate are not.\n- SiO2: insulating oxide under the film.\n- substrate with a dagger sign: the dagger means not shown in the manual; its material is not known."
+   ],
+   [
+    "Explanation",
+    "Heating: P = V·I goes into a tiny volume with a thermal resistance R_th to the surroundings, so ΔT ≈ R_th·P. The insulator conducts by thermal activation, so heating lowers R, raises I and heats more: positive feedback. When the hottest spot reaches T_IMT it turns metallic, the current crowds into it and a conducting channel forms (set, LRS); the series resistor limits the current. Below the holding power (about 0.20 mW at the reset, 0.67 mA) the channel cools and the device returns to HRS: volatile.\nWhy it switches although the mean temperature is below T_IMT: as its own thermometer (slide 12) the device heats on average by 60 ± 6 K/mW on the low HRS branch. At the last point before the set the mean is 44.3 ± 0.8 °C (38 to 44 °C with the calibration), a rise of 18.4 K above about 26 °C, and 16 to 23 K below T_IMT. A thermal set needs 60.7 − 25.9 = 34.8 K at the hottest point (135 K/mW at 0.26 mW; 130 to 144 K/mW with the room temperature). 34.8/18.4 = 1.9: a hot spot with about 1.9 times the mean rise (a ratio of rises, not 135/60, because the mean curve bends before the set), where the V-shaped tip concentrates the current. Not imaged: an inference.\nField: in the group's devices R falls already near zero bias and P_set extrapolates to zero near 80 °C, not 66.2 °C. Our HRS bending follows power, not voltage; a field term needs V_c > 15 V."
+   ],
+   [
+    "Where the numbers come from",
+    "- 30 nm, 50 nm, 60 nm, 5 nm: lab manual Fig. I.3.1b; not measured by us.\n- 0.26 ± 0.02 mW: P_set of our four loops (± = scatter); the report's 0.27 mW is the first loop (set at 2.90 V).\n- 60 ± 6 K/mW: our HRS branch against our R(T) (G2a)."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Stack: documented by the manual.\n- Self-heating bends the HRS: measured (our data).\n- Hot spot at the tip: inferred.\n- Field contribution: published for sister devices (Pósa 2023); our one device cannot decide."
+   ],
+   [
+    "Limits and assumptions",
+    "Not stated: how the film was made, what is under the SiO2, the chip's age. Published sister devices differ (Pósa 2023: Ti/Au on VO2 over V2O5; Schmid 2024: Au/Ti on sapphire)."
+   ],
+   [
+    "Questions that may come",
+    "Q: Is the set thermal or field driven?\nA: The bending before the set follows power: Joule heating. The trigger itself is a local hot spot or field-assisted; one device at one stage temperature cannot decide.\nQ: The resistance before the set corresponds to only 44 °C. Does that prove a non-thermal switch?\nA: No. 44 °C is a resistance-weighted mean; a hot spot near the tip with about 1.9 times the mean temperature rise would reach T_IMT.\nQ: How would you prove it is thermal?\nA: Repeat the loop at several stage temperatures: if P_set goes to zero at T_IMT, heating suffices.\nQ: Why is your V_set much higher than Schmid 2024's 0.55 V?\nA: A larger effective gap or less focused geometry are candidates; we cannot test this."
+   ],
+   [
+    "Where to read more",
+    "Chapters B3 (mechanism), B5, G2a, X1 (Pósa 2023); extracts 2 and 6; settled 7, 8, 9, 17; backup slide 29 (LRS filament); slide 12."
+   ]
+  ]
+ },
+ "circuit_dc.png": {
+  "title": "Task 1 · DC set-up: two voltage readings give bias and current",
+  "sections": [
+   [
+    "Set-up",
+    "NI myDAQ with our C# program. AO0 drives the device in series with R_S to ground; AI0 reads the drive back, AI1 the voltage on R_S. Two needles, two-wire, one on each end cap of an SMD resistor. Two sweeps 0 → 1 → −1 → 0 V, step 0.05 V (81 points), 100 ms per step, 20 samples per point, range ±10 V (5 November). The slide's \"one point per 150 ms\" is the Task 2 setting. First attempt: R_S was bypassed inside the BNC box, so V_AI1 = V_AI0. This is why one tests on a resistor first."
+   ],
+   [
+    "Label explanation",
+    "- NI myDAQ, I ≤ 2 mA, 16 bit: the card, its output current limit and resolution.\n- AO0: analogue output. AI0+, AI1+: analogue inputs. GND, AI0−, AI1−: common ground.\n- I with arrow: the current, the same in device and R_S.\n- V_AI0 = V_drive: voltage at the top of the device.\n- V_AI1: voltage at the bottom of the device = on R_S.\n- Blue/orange box, VO2 device: device symbol, blue half = insulating HRS, orange half = metallic LRS.\n- V_bias with bracket: voltage across the device.\n- R_S = 2.17 kΩ: series resistor.\n- Test card: SMD resistor photo, marking 4701 = 470 × 10 Ω = 4.70 kΩ nominal (four-digit code, 1 % class). The photo was taken in Task 4 with both needles on one end cap.\n- Formula card: V_bias = V_AI0 − V_AI1; I = V_AI1 / R_S.\n- Chip photo: dashed box = 5 × 5 array; orange ring = R5C5, row 5, column 5; two needle probes."
+   ],
+   [
+    "Graph explanation",
+    "Each point: I = V_AI1/R_S, V_bias = V_AI0 − V_AI1. A straight line I = V_bias/R + I_0 was fitted to each sweep. Worked at 1 V drive: V_AI1 = 1 × 2.17/(5.17 + 2.17) ≈ 0.296 V, I ≈ 0.136 mA, V_bias ≈ 0.704 V. A non-ohmic part would curve; a contact problem would show jumps. In the raw file the column V_set_V is the programmed drive, not the device's set voltage."
+   ],
+   [
+    "Explanation",
+    "Why two readings: the bottom of R_S is grounded, so AI1 directly gives the current; the device voltage is the difference. Reading AI0 back removes any error of the output. Why R_S: it sets the load line I = (V_drive − V_bias)/R_S and limits the LRS current to at most 4 V/2.17 kΩ = 1.84 mA, under the 2 mA limit, so the channel does not overheat."
+   ],
+   [
+    "Where the numbers come from",
+    "- R_S = 2.170 ± 0.005 kΩ: one handheld meter reading; ± is a reading estimate; meter model not recorded.\n- 5.17 ± 0.01 kΩ: fits 5168.2 ± 0.8 Ω and 5170.6 ± 0.7 Ω. The report's ± took only the R_S digit. Full budget (X2): ± 0.03 kΩ (R_S reading 12 Ω, AI0/AI1 gain mismatch ≤ 23 Ω, fit 1.2 Ω). Without R_S: R/R_S = 2.3822.\n- 5.20 ± 0.05 kΩ: same meter through the needles.\n- 10 %: 5.17/4.70 = 1.10."
+   ],
+   [
+    "Measured, model or inferred",
+    "All measured by us. \"Cause open\": inferred that it is the part itself."
+   ],
+   [
+    "Limits and assumptions",
+    "DC and multimeter are not independent: both depend on the same meter. The independent pulsed value 5.04 kΩ (Task 4; report ± 0.06, X2 ± 0.09) is 2.5 % lower, still about 7 % above nominal."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why 5.17 and not 4.7 kΩ? Contact resistance?\nA: No: with both needles on one pad the throughput was 0.983, at most about 2 Ω in series. The pulsed value, independent of R_S and the meter, still gives 5.04 kΩ, so the part is about 7 % high; a 3 % meter error may explain the rest.\nQ: Is the agreement with the multimeter a real check?\nA: Not fully: R_S and 5.20 kΩ came from the same meter; the pulsed method is independent.\nQ: Is ± 0.01 kΩ honest?\nA: No, ± 0.03 kΩ with the R_S reading and the input gain mismatch.\nQ: Why the series resistor?\nA: It limits the LRS current and sets the load line."
+   ],
+   [
+    "Where to read more",
+    "Chapters G1, X2 sections 1 and 2; extract 9; backup slides 32 and 34."
+   ]
+  ]
+ }
+}

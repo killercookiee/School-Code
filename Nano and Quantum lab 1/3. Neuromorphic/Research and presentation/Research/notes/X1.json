@@ -1,0 +1,55 @@
+{
+ "id": "X1",
+ "title": "The examiners' own VO2 papers, figure by figure (I): films, switching mechanism and speed",
+ "summary": "This chapter digests four papers of the examiners' group, figure by figure: the thermal-oxidation film recipe (Posa 2021), the electro-thermal analysis of the V-shaped 30 nm nanogap (Posa 2023), picosecond and femtojoule pulsed switching (Schmid 2024), and the noise that precedes set and reset (Schmid 2026, ACS AMI 18, 64202, read from arXiv:2606.01872v1). The oxidised films switch at 43-66 C, depending on recipe and on how Tc is defined, so our T_IMT of about 60 C is typical for this material, not an anomaly. Posa 2023 shows that the set needs Joule heating plus a Zener-type field term: P_set extrapolates to zero at about 80 C, not at Tc = 66.22 C. In their device V_set grows with the gap and scatters between film batches over about 1.7-4.8 V, which explains both our 2.79 V and the four devices that did not switch below 4 V. Schmid 2024 shows that the intrinsic speed limit is far below anything our 10 ns-per-point oscilloscope can resolve (15 ps incubation, <600 ps recovery), and Schmid 2026 shows that the intrinsic threshold spread is only about 1 %, so most of our 8 % V_set drift is a real change of the device or its temperature (four values alone cannot separate drift from scatter, rank test p = 0.08).",
+ "key_numbers": [
+  {"quantity": "Optimal oxidation of 104 nm V in air", "value": "400 C, 3.0-3.5 h window; contrast R30/R100 = 44-68; Tc 49 +- 7 C", "source_key": "posa2021rational", "where_in_source": "abstract; Fig. 1, p. 4"},
+  {"quantity": "Film Tc heating/cooling and hysteresis (optimal film)", "value": "56 / 43 C (min of dlogR/dT), hysteresis 10-13 C", "source_key": "posa2021rational", "where_in_source": "p. 3, Fig. 1a"},
+  {"quantity": "Device stack (2023)", "value": "Ti 10 / Au 50 nm on 30-50 nm VO2 over 180 +- 10 nm V2O5 on 1 um SiO2/Si; 400 C, 4.5 h, 0.1 mbar; gap ~30 nm", "source_key": "posa2023interplay", "where_in_source": "pp. B-C, Methods 4.1-4.2"},
+  {"quantity": "Device R(T)", "value": "Tc = 66.22 C, cooling 7.2 C lower, ratio >600 (30/100 C), Egap = 565 meV (exp(Eg/2kT) convention)", "source_key": "posa2023interplay", "where_in_source": "Fig. 1e, p. C"},
+  {"quantity": "DC set at room temperature", "value": "V_set = 1.71 V, I_set ~40 uA, P_set ~66 uW (read), Rs = 380 Ohm", "source_key": "posa2023interplay", "where_in_source": "Fig. 1f, Fig. 2b-d, pp. C-D"},
+  {"quantity": "P_set(T0) zero crossing", "value": "~80 C instead of Tc = 66.22 C", "source_key": "posa2023interplay", "where_in_source": "p. D, Fig. 2d"},
+  {"quantity": "Conduction exponent in HRS", "value": "alpha = 0.9-1.07 (Zener), d_eff = 99.5 nm", "source_key": "posa2023interplay", "where_in_source": "pp. E, G; Fig. 3"},
+  {"quantity": "V_set versus gap", "value": "about 1.7-4.8 V over d = 15-75 nm; about 1.7-3.5 V at 20-40 nm (read from plot)", "source_key": "posa2023interplay", "where_in_source": "Fig. 6a, p. H"},
+  {"quantity": "Set incubation time", "value": "down to 15 ps (about 27 ps at 1.0 V falling to 15 ps at 1.7 V, 20 ps FWHM pulses)", "source_key": "schmid2024picosecond", "where_in_source": "Fig. 3d, arXiv v1 p. 4"},
+  {"quantity": "Switching energy", "value": "~5 fJ at ignition, ~4 fJ of it capacitive (C = 2 fF), ~1 fJ Joule", "source_key": "schmid2024picosecond", "where_in_source": "Fig. 3e, arXiv v1 p. 6"},
+  {"quantity": "HRS recovery", "value": "within 600 ps (30 kOhm restored)", "source_key": "schmid2024picosecond", "where_in_source": "Fig. 5, arXiv v1 p. 8"},
+  {"quantity": "DC set/reset of the fast device", "value": "~550 mV / ~250 mV, R_HRS ~30 kOhm", "source_key": "schmid2024picosecond", "where_in_source": "Fig. 1e-f, arXiv v1 p. 3"},
+  {"quantity": "Threshold spread (80 cycles)", "value": "sigma/V_set = 0.7 %, sigma/V_reset = 1.6 % (ESI); 1 % / 2 % in main text", "source_key": "schmid2026voltage", "where_in_source": "ESI section 5; main text p. 7"},
+  {"quantity": "Fitted network parameters", "value": "Eg,HRS 460 meV, Ec 1.5 MV/cm, Eg,LRS 80 meV, kappa_HRS 2.18 W/mK, Tc 338 K", "source_key": "schmid2026voltage", "where_in_source": "ESI Table 1, p. 15 of preprint"}
+ ],
+ "sources": [
+  {"key": "posa2021rational", "doi": "10.3390/nano11010212", "title": "A Rational Fabrication Method for Low Switching-Temperature VO2", "year": 2021, "open_pdf": true, "relevance": 4, "one_line": "Film recipe: V oxidised in air at 400 C; Tc 49 +- 7 C; layered V2O5/VO2"},
+  {"key": "posa2023interplay", "doi": "10.1021/acsanm.3c00150", "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices", "year": 2023, "open_pdf": true, "relevance": 5, "one_line": "The 30 nm V-gap device; combined Joule + Zener model; V_set versus gap; source of the manual's R(T) figure"},
+  {"key": "schmid2024picosecond", "doi": "10.1021/acsnano.4c03840", "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors", "year": 2024, "open_pdf": true, "relevance": 5, "one_line": "15 ps incubation, ~5 fJ, 600 ps recovery with 60 GHz transmission measurement"},
+  {"key": "schmid2026voltage", "doi": "10.1021/acsami.6c11498", "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices", "year": 2026, "open_pdf": true, "relevance": 4, "one_line": "Pt-contact nanogap; noise rises tenfold before set/reset; threshold spread ~1 %"}
+ ],
+ "figures": [
+  {"file": "figures/X1/posa2021_fig1.png", "caption": "Posa 2021 Fig. 1: R(T) of the optimal film and the oxidation process window", "slide_worthy": false},
+  {"file": "figures/X1/posa2023_fig1.png", "caption": "Posa 2023 Fig. 1: process, V-gap SEM, EELS, R(T) (Tc 66.22 C), unipolar I(V)", "slide_worthy": true},
+  {"file": "figures/X1/posa2023_fig2.png", "caption": "Posa 2023 Fig. 2: V_set, I_set, P_set versus base temperature; P_set extrapolates to 80 C", "slide_worthy": true},
+  {"file": "figures/X1/schmid2024_fig3.png", "caption": "Schmid 2024 Fig. 3: 20 ps pulse set, t_inc down to 15 ps, ~5 fJ", "slide_worthy": true},
+  {"file": "figures/X1/schmid2024_fig5.png", "caption": "Schmid 2024 Fig. 5: HRS recovers within 600 ps", "slide_worthy": true},
+  {"file": "figures/X1/schmid2026_fig1.png", "caption": "Schmid 2026 Fig. 1: Pt nanogap, I(V), relative noise rising before set and reset", "slide_worthy": false}
+ ],
+ "slide_ideas": [
+  "Published device vs our chip: stack table (manual Pt/Ti on VO2/SiO2; papers Au/Ti or Pt/Ti on VO2/V2O5), with the open question of whether our chip has the V2O5 under-layer",
+  "Our V_set = 2.79 V placed on Posa 2023 Fig. 6a (V_set versus gap, 1.7-4.8 V spread): explains R5C5 switching and the four that did not below 4 V",
+  "Time scales on one axis: 15 ps incubation and 600 ps recovery (Schmid 2024) against our 10 ns sampling, the 2p2 30 ns delay and t50 = 0.12 us",
+  "Reset/holding voltage ~0.25-0.3 V is universal across devices; the set voltage is not"
+ ],
+ "exam_questions": [
+  {"q": "Is your DC set thermal?", "a": "The bending of the HRS branch follows power: Joule heating. Whether the trigger itself is a local hot spot or field-assisted our data (one device, one stage temperature) cannot decide; a field term is bounded only weakly (V_c > 15 V). Posa 2023 shows that a Zener-type field term is needed in their device: P_set extrapolates to 80 C, not Tc. Our two-wire myDAQ data cannot resolve the low-bias R(V) slope that reveals it."},
+  {"q": "Your scope shows the set within 10 ns; is that the switching time?", "a": "No, it is a sampling bound. With 60 GHz detection the same type of device sets within 20 ps; what we can measure is the ~30 ns delay."},
+  {"q": "Why does V_set differ from the paper's 1.71 V?", "a": "V_set depends on gap and batch (Fig. 6a, 1.7-4.8 V); 2.79 V is inside the spread for 20-40 nm gaps."},
+  {"q": "Is the 8 % V_set drift noise?", "a": "No: the intrinsic spread is 0.7-1 % (Schmid 2026), so most of a monotonic 8 % fall is a change of the device or its temperature (four values alone cannot separate drift from scatter, p = 0.08)."}
+ ],
+ "contradictions_or_doubts": [
+  "Layer order: Posa 2021 (ellipsometry, air at 1 atm) puts V2O5 on top of VO2; Posa 2023 (EELS, 0.1 mbar) puts VO2 on top of V2O5.",
+  "Schmid 2024: the Methods give Ti 10 / Au 50 nm, but the labels of Fig. 1a read Au 60 / Ti 5 nm.",
+  "Schmid 2024 preprint Eq. 2 prints the exponents with the wrong signs (R would rise with T); Schmid 2026 Eq. 4 has the physical form.",
+  "Posa 2023: the Methods/Fig. 6 assign alpha = 2 to Poole-Frenkel and 0.5 to phonon-assisted tunnelling, the reverse of the main text (p. E).",
+  "The lab manual draws Pt 60/Ti 5 on 50 nm VO2 directly on SiO2 with no V2O5; no document states how the film of chip VO2_Sp_150804_chip4 was made or whether it has a V2O5 under-layer. The lab context's claim that the published devices are Au/Ti holds only for 2023/2024; the 2026 devices have Pt.",
+  "The Schmid 2024 and 2026 PDFs read are arXiv v1; Schmid 2024's key numbers were checked against the published version, but Schmid 2026 was not."
+ ]
+}

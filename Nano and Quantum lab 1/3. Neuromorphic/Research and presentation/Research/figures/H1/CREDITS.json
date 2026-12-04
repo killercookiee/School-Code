@@ -1,0 +1,26 @@
+[
+ {
+  "file": "laydevant_fig1.png",
+  "source_key": "laydevant2024training",
+  "figure": "Fig. 1a-c",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/s41467-024-46879-4",
+  "caption": "Equilibrium propagation on the D-Wave Ising machine: free and nudge phases, annealing schedule"
+ },
+ {
+  "file": "own_oim_energy.png",
+  "source_key": "wang2019oim",
+  "figure": "own plot (phase model of Wang and Roychowdhury)",
+  "licence": "own plot",
+  "url": "https://doi.org/10.1007/978-3-030-19311-9_19",
+  "caption": "Lyapunov function of two antiferromagnetic oscillators with/without SHIL; frustrated triangle"
+ },
+ {
+  "file": "own_hopfield_capacity.png",
+  "source_key": "amit1985storing",
+  "figure": "own plot (numpy simulation)",
+  "licence": "own plot",
+  "url": "https://doi.org/10.1103/PhysRevLett.55.1530",
+  "caption": "Hebbian Hopfield recall overlap versus load, N=300, with and without field noise"
+ }
+]

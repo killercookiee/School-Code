@@ -1,0 +1,321 @@
+{
+ "id": "B4",
+ "title": "Switching speed, delay and relaxation of VO2 devices",
+ "summary": "Electrical switching of VO2 threshold switches is a delay (incubation) before the set, a fast set and a slower relaxation, and all three scale with the heated volume: 15-30 ps and about 5 fJ in the group's 30 nm nanogaps (Schmid 2024), microseconds in 20 um films (Sood 2021). A lumped heat balance gives t_d = tau ln[P/(P-P_th)]; the delay is mostly thermal with field-assisted conductivity, stochastic near threshold, and the device keeps a memory of earlier switching whose length is disputed (ms to hours versus almost none in a 2026 preprint). Placed on this law with powers recomputed from the raw files, our outcomes do not fit the DC threshold: with P_th = 0.27 mW the law predicts that R5C5 sets within 20-200 ns of its 9.05 V, 1.49 mW, 333 ns pulse for tau = 0.1-1 us, and it did not. All pulse outcomes fit one fast heat path with a pulsed threshold of about 1.2-3.8 mW (2p2 set at 3.8 mW after 78 ns), 4-14 times the DC set power, so DC and pulses need two heat paths. The t50 = 0.12-1.05 us data of device 2p2 (supervisor's recording, our evaluation; R5C5's relaxation was not measured) test only the resistance and thermal recovery, not the ms re-trigger or the long incubation memory.",
+ "key_numbers": [
+  {
+   "quantity": "incubation time of set, 30 nm-gap VO2, 20 ps pulses 1.0-1.7 V",
+   "value": "15-30 ps (27 ps at ~1 V to 15 ps at 1.7 V)",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 3d, text p.4-5 (arXiv v1)"
+  },
+  {
+   "quantity": "energy at set onset (incl. ~4 fJ capacitive charging)",
+   "value": "~5 fJ; Joule part ~1 fJ",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 3e, p.6"
+  },
+  {
+   "quantity": "HRS recovery after 1.2 V, 20 ps set pulse",
+   "value": "within 600 ps (1 kOhm -> 30 kOhm)",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 5, p.7-8"
+  },
+  {
+   "quantity": "parasitic capacitance / detection bandwidth",
+   "value": "~2 fF / ~60 GHz",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Fig. 2 caption, p.3-4"
+  },
+  {
+   "quantity": "incubation time range V2O3",
+   "value": "~150 ps to many ns, thermal",
+   "source_key": "brockman2014subnanosecond",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "set time out-of-plane VO2",
+   "value": "~1.9 ns at 2.25 V threshold",
+   "source_key": "zhou2013voltage",
+   "where_in_source": "Fig. 3, p.4 (arXiv)"
+  },
+  {
+   "quantity": "switching time 125 nm gap VO2",
+   "value": "4.5 ns",
+   "source_key": "leroy2012high",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "insulating resistance recovery / subthreshold re-trigger window",
+   "value": "50-150 ns / up to several ms",
+   "source_key": "delvalle2019subthreshold",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "incubation memory law",
+   "value": "t_inc = 78 ns * log(T/160 us); first t_inc 1.4 us; memory > 1e4 s; thermal relaxation ~100 ns",
+   "source_key": "samizadehnikoo2022electrical",
+   "where_in_source": "Fig. 1, p.2 (arXiv)"
+  },
+  {
+   "quantity": "analytic incubation time, VO2 heat capacity",
+   "value": "t_inc ~ 20 us at 5 V; Cv = 3.6 MJ m^-3 K^-1",
+   "source_key": "sood2021universal",
+   "where_in_source": "Supplementary Eq. S14-S16"
+  },
+  {
+   "quantity": "delay and rise in 200 nm-gap VO2",
+   "value": "t_inc ~10 ns <10% above Vth; rise ~30 ns; no memory from 500 ns; 60 MHz, 2 pJ/spike",
+   "source_key": "gildor2026harnessing",
+   "where_in_source": "Fig. 3-4, abstract"
+  },
+  {
+   "quantity": "spike/transient with and without CNT heater",
+   "value": "VO2 only: 28.5 ns spike + 0.68 ms tail, 0.3 kHz, 100 pJ; CNT: 0.5 MHz, 1.3 pJ",
+   "source_key": "bohaichuk2019fast",
+   "where_in_source": "Fig. 3, p.4"
+  },
+  {
+   "quantity": "own estimate R5C5: Rth, P/Pth, required tau",
+   "value": "Rth ~1.5e5 K/W (early version: the hot-spot value a purely thermal set would need, not a measurement; settled 130-144 K/mW for that quantity, measured mean heating of the current path 60 +- 6 K/mW); P/Pth = 6.3; t_d = 0.17 tau; no-heating needs tau > 27 us (~50 um^3) -- superseded: R5C5's resistance was 12-20 % lower during the pulse, and its DC heat path is slower than about 5-12 us (S1)",
+   "source_key": "own",
+   "where_in_source": "simulations/B4/B4_lumped_delay.py"
+  },
+  {
+   "quantity": "own estimate supervisor device 2p2 thermal time constant",
+   "value": "37 ns (flat-top delay 35 ns) to 83 ns (t_inc 78 ns), with P_th = 2.32 mW (8 V, no set) and P = 3.81 mW (replaces the earlier 29 ns from raw 22 kOhm)",
+   "source_key": "own",
+   "where_in_source": "simulations/B4/B4_lumped_delay.py"
+  },
+  {
+   "quantity": "pulse powers on our chip",
+   "value": "R5C5 1.49 mW (report 1.6 mW); 2p2 2.32 mW no set, 3.81 mW set (report 2.9 / 4.5 mW from raw 22 kOhm)",
+   "source_key": "own",
+   "where_in_source": "chapter ourlab box; simulations/B4/B4_lumped_delay.py"
+  },
+  {
+   "quantity": "power in R5C5 during the 333 ns pulse (recomputed from raw)",
+   "value": "1.49 mW = 9.05 V x 0.165 mA; band 0.84-1.67 mW (hard voltage band 5.1-10.1 V; 1.72 mW at the 10.45 V cap of the transmitted channel alone); HiZ alternative 0.75 mW excluded",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/B4/b4_delay_law.py, step 1"
+  },
+  {
+   "quantity": "power in 2p2: 6.0 V / 8.0 V (no set, 133 ns) / 10.1 V before the set",
+   "value": "1.19 / 2.32 / 3.81 +- 0.10 mW",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/B4/b4_delay_law.py, step 1"
+  },
+  {
+   "quantity": "tau_th required by the lumped law with P_th = DC set power of R5C5 (0.274 mW)",
+   "value": "2p2 set: 1.05 us; 2p2 8 V no set: > 1.06 us; R5C5 no set: > 1.65 us (0.85-1.93 us over the band)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/B4/b4_delay_law.py, step 2"
+  },
+  {
+   "quantity": "(P_th, tau_th) allowed by all pulse outcomes",
+   "value": "P_th >= 1.19 mW, tau <= 0.21 us (78 ns delay); P_th >= 2.25 mW, tau <= 39 ns (35 ns flat-top delay)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/B4/b4_delay_law.py, step 3"
+  },
+  {
+   "quantity": "t_inc of 2p2 versus rest time before the shot",
+   "value": "no correlation, r = -0.01 (14 intervals of 11-103 s)",
+   "source_key": "own analysis",
+   "where_in_source": "Research/analysis/B4/b4_delay_law.py, step 1"
+  },
+  {
+   "quantity": "Sood 2021 Eq. S16 point",
+   "value": "tau = 36 us, P/P_th = 2.4, t_inc = 20 us (h 6000, dT 45 K, sigma 170 S/m, Cv 3.6 MJ/m3K, 5 V, Ly 20 um, Lz 60 nm)",
+   "source_key": "sood2021universal",
+   "where_in_source": "supplement p. 8 (PDF p. 20), Eq. S16; Methods p. 1"
+  },
+  {
+   "quantity": "Schmid 2024 placement on the law",
+   "value": "P_th ~ 0.55^2/30 kOhm = 10 uW; P at t_inc 33-267 uW; P/P_th ~ 3-26 at 15-30 ps (our estimate)",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "p. 3 (550 mV, 30 kOhm), p. 6 (U ~ 2 V, 1 fJ), p. 8 (15-30 ps)"
+  }
+ ],
+ "sources": [
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "15 ps set, fJ energy, 600 ps reset in the group's 30 nm-gap devices; method = our Task 4 at 60 GHz"
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "combined field+thermal model of the nanogap devices; Iset ~40 uA, Tc 66.2 C"
+  },
+  {
+   "key": "csontos2023picosecond",
+   "doi": "10.1002/aelm.202201104",
+   "title": "Picosecond Time-Scale Resistive Switching Monitored in Real-Time",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "origin of the ps transmission technique (Ta2O5); reset limited by thermal diffusion (abstract read)"
+  },
+  {
+   "key": "rocco2022exponential",
+   "doi": "10.1103/PhysRevApplied.17.024028",
+   "title": "Exponential Escape Rate of Filamentary Incubation in Mott Spiking Neurons",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "incubation diverges and becomes Poisson-stochastic near threshold; lumped heat equation"
+  },
+  {
+   "key": "samizadehnikoo2022electrical",
+   "doi": "10.1038/s41928-022-00812-z",
+   "title": "Electrical control of glass-like dynamics in vanadium dioxide for data storage and processing",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "incubation time remembers past switching for >1e4 s; thermal relaxation ~100 ns"
+  },
+  {
+   "key": "sood2021universal",
+   "doi": "10.1126/science.abc0652",
+   "title": "Universal phase dynamics in VO2 switches revealed by ultrafast operando diffraction",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "delay is thermal; transient metallic monoclinic phase; analytic t_inc formula"
+  },
+  {
+   "key": "zhou2013voltage",
+   "doi": "10.1109/LED.2012.2229457",
+   "title": "Voltage-Triggered Ultrafast Phase Transition in Vanadium Dioxide Switches",
+   "year": 2013,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "~1.9 ns set in out-of-plane VO2"
+  },
+  {
+   "key": "leroy2012high",
+   "doi": "10.1063/1.4721520",
+   "title": "High-speed metal-insulator transition in vanadium dioxide films induced by an electrical pulsed voltage over nano-gap electrodes",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "4.5 ns switching, 125 nm gap (abstract only)"
+  },
+  {
+   "key": "brockman2014subnanosecond",
+   "doi": "10.1038/nnano.2014.71",
+   "title": "Subnanosecond incubation times for electric-field-induced metallization of a correlated electron oxide",
+   "year": 2014,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "V2O3 (not VO2): 150 ps to ns incubation, purely thermal (abstract only)"
+  },
+  {
+   "key": "delvalle2019subthreshold",
+   "doi": "10.1038/s41586-019-1159-6",
+   "title": "Subthreshold firing in Mott nanodevices",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "R recovers in 50-150 ns but subthreshold re-trigger for ms (abstract only)"
+  },
+  {
+   "key": "delvalle2021spatiotemporal",
+   "doi": "10.1126/science.abd9088",
+   "title": "Spatiotemporal characterization of the field-induced insulator-to-metal transition",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "filament nucleates at hot spots then grows over decades in time (abstract only)"
+  },
+  {
+   "key": "gildor2026harnessing",
+   "doi": "arXiv:2604.04594",
+   "title": "Harnessing the VO2 Phase Transition for Automatic Gain Control in Transimpedance Amplifiers",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "200 nm gap: 10 ns delay, 30 ns rise, little memory after 500 ns, 60 MHz oscillations (preprint)"
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "1000x smaller heated volume -> 1000x frequency, 1/100 energy"
+  },
+  {
+   "key": "cavalleri2001femtosecond",
+   "doi": "10.1103/PhysRevLett.87.237401",
+   "title": "Femtosecond Structural Dynamics in VO2 during an Ultrafast Solid-Solid Phase Transition",
+   "year": 2001,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "optical sub-ps structural transition: intrinsic limit (abstract only)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B4/schmid_fig3_set.png",
+   "caption": "Schmid 2024 Fig. 3: 20 ps set pulses, incubation 15-30 ps, R_LRS vs energy (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B4/schmid_fig5_reset.png",
+   "caption": "Schmid 2024 Fig. 5: pump-probe recovery of the HRS within 600 ps (CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B4/B4_lumped_delay.png",
+   "caption": "Own lumped thermal model: delay law and hot-spot temperature for R5C5 at 1.6 mW for several tau",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B4/B4_delay_law.png",
+   "caption": "Our three pulse outcomes on the lumped delay law (DC threshold) and the allowed (P_th, tau) pairs, with Sood 2021 and Schmid 2024 points",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Timeline of one pulse: delay -> set -> relaxation, with our numbers (30 ns, <=10 ns, 0.12-1.05 us) beside Schmid's (15 ps, 600 ps).",
+  "Log-scale ladder 'speed is set by heated volume': 20 um (us-ms) -> 125-200 nm (ns) -> 30 nm (ps), from Table B4.",
+  "Lumped model slide: t_d = tau ln[P/(P-Pth)], and why R5C5 not switching at 6.3x Pth is not a thermal-time effect.",
+  "Readout keeps the filament warm: explains slower, non-exponential relaxation at 2 V readout; pump-probe as the better method."
+ ],
+ "exam_questions": [
+  {
+   "q": "What sets the delay before switching and how does it depend on voltage?",
+   "a": "Heating of the hot spot to T_IMT: t_d = tau_th ln[P/(P-P_th)], diverging near threshold (and stochastic there), ~1/V^2 far above; not exponential as in ionic memristors."
+  },
+  {
+   "q": "Why is the reset slower than the set?",
+   "a": "Cooling is limited by heat flow out of the hot spot, metastable metallic domains survive, and the readout keeps heating; in 30 nm devices the reset still takes only 600 ps."
+  },
+  {
+   "q": "Why did R5C5 not switch at 9 V for 333 ns?",
+   "a": "9.0 +- 0.1 V and 1.5-1.6 mW were below the only pulsed threshold measured on this chip (2p2: no set at 2.3-2.9 mW, set at 3.8-4.5 mW, 133 ns); the DC set power (0.26 mW) includes slow heat paths (slower than about 5-12 us) that a short pulse cannot use. The pulse did reach the device: its resistance during the pulse was 12-20 % lower than in longer low-voltage readings."
+  },
+  {
+   "q": "Why is relaxation slower at higher readout voltage and non-exponential?",
+   "a": "Readout power V^2/R keeps the filament near T_IMT; as R rises the power drops, giving accelerating cooling: slow start, fast end. A 2.0 V entered readout puts ~4 V on the ~6 kOhm LRS: ~2.7 mW, close to the set power."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Leroy 2012 and Zhou 2013 read ns switching as electronic; Brockman 2014, Sood 2021 and the Posa/Schmid model find it mainly thermal (with field-assisted conductivity).",
+  "Strength of post-switching memory differs: ms-hours (del Valle 2019, Samizadeh Nikoo 2022) vs almost none after 500 ns well below Tc (Gildor 2026, preprint).",
+  "Brockman 2014 is on V2O3, not VO2.",
+  "del Valle 2019/2021, Brockman 2014, Leroy 2012, Cavalleri 2001: only abstracts read (closed access).",
+  "Jerry et al. 2016/2017 and Madan et al. 2015 were not checked (no open copy found in the time); left out.",
+  "Own estimates use LAB_CONTEXT numbers (T0 = 22 C assumed; the 9 V across R5C5 is inferred from entered amplitude because CH2 clipped)."
+ ]
+}

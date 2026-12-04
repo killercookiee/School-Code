@@ -1,0 +1,427 @@
+\chapter{Simulating the oscillator we did not measure: an electro-thermal model of our device}\label{ch:G3a}
+
+\begin{takeaways}
+\begin{itemize}
+\item A one-node thermal model with the measured $R(T)$ of R5C5 reproduces the DC set voltage (model
+  \SI{2.74}{\volt}, one drive step below the measured \SI{2.79}{\volt}) with $\Rth=\SI{83}{\kelvin\per\milli\watt}$
+  (range \SIrange{78}{91}{\kelvin\per\milli\watt} for $\Vset\pm\SI{0.09}{\volt}$), not with the
+  \SI{143}{\kelvin\per\milli\watt} of the simple estimate $(\TIMT-T_0)/P_{\mathrm{set}}$, which sets at \SI{2.1}{\volt}.
+  The reason is \emph{not} an early runaway: the model device heats quasi-statically up to \TIMT{} and sets there. A
+  uniformly heated device has only \SI{16}{\kilo\ohm} at \TIMT{}, against \SIrange{29}{31}{\kilo\ohm} measured just
+  before the set, so \SI{83}{\kelvin\per\milli\watt} matches \Vset{} only by nearly doubling the set current
+  (\SI{0.17}{\milli\ampere} against \SI{0.09}{\milli\ampere}). Neither value is a measured thermal resistance (own
+  analysis; the same calibration idea as in \cite{posa2023interplay}): 83 (and 184 below) are model fit parameters,
+  \SI{143}{\kelvin\per\milli\watt} is what a purely thermal set would need, and the measured mean heating of the
+  current path is \SI{60(6)}{\kelvin\per\milli\watt} (Chapter~\ref{ch:G2a}).
+\item The stable LRS and the reset at \SI{0.67}{\milli\ampere} require a second, larger thermal resistance for the
+  switched (filament) state, $\Rth^{\mathrm{LRS}}\approx\SI{184}{\kelvin\per\milli\watt}$, fixed by the measured reset
+  power. With one \Rth{} of \SI{83}{\kelvin\per\milli\watt} for both states, or without a filament, the model has no
+  stable LRS at $\RS=\SI{2.17}{\kilo\ohm}$, which contradicts the measurement. The ratio to the HRS value ($2.2$) inherits
+  the tuned HRS value (it would be $1.3$ against \SI{143}{\kelvin\per\milli\watt}), so it does not establish a smaller
+  heated volume.
+\item Predicted Task~5 point ($\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $V_0=\SI{4}{\volt}$):
+  $f\approx\SI{53}{\kilo\hertz}$ for a fast thermal time ($\tau_{\mathrm{th}}=\SI{0.1}{\micro\second}$, like device
+  2p2; the thermal time of R5C5 was not measured) and
+  \SI{27}{\kilo\hertz} for a slow one (\SI{10}{\micro\second}). The spread $\Vset\pm\SI{0.09}{\volt}$ gives
+  \SIrange{45}{60}{\kilo\hertz} in the fast case (about $\pm14\%$) and about $\pm8\%$ in the slow case, because
+  \SI{4}{\volt} lies only about \SI{0.4}{\volt} above the lower edge of the window.
+  The report's ``order of \SI{100}{\kilo\hertz}'' (charging time \SI{11}{\micro\second}, \SI{89}{\kilo\hertz}) is high by a factor
+  $1.7$ to $3.3$: it neglects the HRS leakage current, the \SI{100}{\pico\farad} cable and the thermal reset time.
+  The value to quote is the consolidated one of this file (Chapters~\ref{ch:C1}, \ref{ch:S1}): about
+  \SIrange{55}{60}{\kilo\hertz} (\SI{58}{\kilo\hertz}), \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift,
+  a model prediction, nothing was measured; against it the report is high by a factor of about 1.5 to 1.7. Our
+  \SI{53}{\kilo\hertz} is slightly lower because this model takes $\RHRS\approx\SI{34}{\kilo\ohm}$ and adds the cable
+  capacitance. The slow thermal reset (\SI{27}{\kilo\hertz}) and a purely thermal set rule (no oscillation below about
+  \SI{4.5}{\volt}) are scenarios outside that range that one DC loop cannot exclude.
+\item The oscillation window from the model, $V_0$ from \SI{3.75}{\volt} (first oscillating point of a \SI{0.25}{\volt}
+  grid; the leakage formula gives \SI{3.6}{\volt}) to \SI{7.0}{\volt} at \SI{10}{\kilo\ohm} and no oscillation at
+  \SI{3.3}{\kilo\ohm}, agrees with the load-line limits of the report
+  (\SIrange{3.7}{7.0}{\volt}, $\RS>\SI{4.3}{\kilo\ohm}$) when the set is a voltage threshold. If the set is purely
+  thermal, the lower limit moves up to about \SI{4.5}{\volt} in this model (a number that inherits the tuned \Rth), and
+  \SI{4}{\volt} would not oscillate.
+\item Frequency scales as $1/C$ from \SI{1}{\nano\farad} to \SI{1}{\micro\farad} (\SI{53}{\kilo\hertz} to
+  \SI{61}{\hertz}). Below \SI{1}{\nano\farad} the thermal time sets an upper limit: with
+  $\tau_{\mathrm{th}}=\SI{10}{\micro\second}$ the frequency saturates near \SI{60}{\kilo\hertz}. The device dissipates
+  \SI{6.4}{\nano\joule} per period at \SI{1}{\nano\farad}, a million times the femtojoule set energy of the
+  same group's nanogaps \cite{schmid2024picosecond}. The external circuit, not the device, sets this energy: two
+  thirds of it is the energy stored in the capacitor.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+In Task~5 a \VO{} threshold switch, a series resistor \RS{} and a capacitor $C$ in parallel with the device form a
+\emph{relaxation oscillator}. The capacitor charges through \RS{} while the device is in the HRS. When the device
+voltage reaches \Vset{} the device switches to the LRS and discharges $C$ within nanoseconds. When the current
+supplied through \RS{} can no longer hold the LRS, the device resets and the cycle starts again. If the HRS
+current is neglected and the discharge is taken as instantaneous, the period is the charging time
+\begin{equation}
+  T_{\mathrm{osc}}\approx\RS C\ln\frac{V_0-\Vreset}{V_0-\Vset},
+  \label{eq:G3a:Tan}
+\end{equation}
+and the circuit oscillates only if the load line $I=(V_0-V)/\RS$ crosses neither stable branch:
+\begin{equation}
+  \Vset+I_{\mathrm{set}}\RS<V_0<\Vreset+I_{\mathrm{reset}}\RS .
+  \label{eq:G3a:window}
+\end{equation}
+These two equations give the design of the lab report. They hide three questions that only a dynamic model can
+answer: (i) what is the switch physically (a temperature threshold or a voltage threshold); (ii) how fast does the
+switched volume heat and cool (the thermal time constant $\tau_{\mathrm{th}}=\Rth\Cth$); (iii) how large is the
+HRS current that competes with the charging current. Coupled \VO{} oscillators of exactly this kind are the
+building blocks of oscillatory neural networks and Ising solvers \cite{maher2024cmos} and of spiking \VO{}
+neurons \cite{yi2018biological}, so the question ``what would our device have done'' is the bridge from our DC data to
+those applications.
+
+\section{Model}\label{G3a:sec:model}
+The circuit is: source $V_0$, series resistor \RS{}, node voltage $V$ ($=\Vbias$) across the device, the
+capacitor $C$ and a parasitic cable capacitance $C_p=\SI{100}{\pico\farad}$ (assumed) from the node to ground. One
+thermal node with temperature $T$ represents the switching volume:
+\begin{align}
+  (C+C_p)\frac{dV}{dt}&=\frac{V_0-V}{\RS}-I_{\mathrm{dev}}(V,T,s),\\
+  \Cth\frac{dT}{dt}&=V I_{\mathrm{dev}}-\frac{T-T_0}{\Rth(s)} ,
+\end{align}
+where $s\in\{0,1\}$ is the state (HRS, LRS) and $T_0=\SI{22}{\celsius}$ is the stage temperature (assumed: Task~2
+was not temperature-logged, and the $R(T)$ run started at \SI{24.9}{\celsius}; a \SI{3}{\kelvin} shift of $T_0$ moves
+both thermal resistances by about $8\%$). The parts:
+\begin{itemize}
+\item \textbf{Insulating conduction} from the heating branch of Task~3: $R_I(T)=A\exp(E_a/\kB T)$, fitted between
+  \SI{25}{\celsius} and \SI{55}{\celsius}, scaled by $0.86$ so that $R_I(\SI{22}{\celsius})=\SI{52}{\kilo\ohm}$, the
+  Task~2 value. The Task~3 fit gives \SI{60}{\kilo\ohm}; the device was measured a week later.
+\item \textbf{Variant A} (``single node''): $\ln R=(1-x)\ln R_I(T)+x\ln R_M$ with a metallic fraction $x$. The
+  hysteresis rule is a play operator: $x$ is clipped into the interval between two logistic curves fitted to the
+  heating and the cooling branch. $x$ stays constant inside the loop and follows the heating (cooling) branch when $T$
+  rises above (falls below) it.
+\item \textbf{Variant B} (``filament''): the insulating path in parallel with a filament that behaves as a
+  constant-voltage element, $I_{\mathrm{fil}}=\max(V-V_h,0)/R_{\mathrm{on}}$ with $V_h=\SI{0.27}{\volt}$ (middle of the
+  measured LRS range \SIrange{0.23}{0.30}{\volt}) and $R_{\mathrm{on}}=\SI{20}{\ohm}$ (assumed). It switches on at
+  $T_{\mathrm{on}}=$ \TIMT(heating) and off below $T_{\mathrm{off}}=$ \TIMT(cooling). Two set rules:
+  \textbf{B-T}, set when $T$ reaches $T_{\mathrm{on}}$ (purely thermal); \textbf{B-V}, set when $V\ge\Vset=\SI{2.79}{\volt}$,
+  with the HRS current taken from a fit to the measured HRS branches ($\ln R=c_0+c_1V+c_2V^2$, 487 points of the
+  four loops, rms $7\%$). B-V is the phenomenological threshold switch that Eqs.~\ref{eq:G3a:Tan}
+  and~\ref{eq:G3a:window} assume; B-T is the opposite limit.
+\end{itemize}
+The equations are integrated with an exponential scheme: it is exact for a frozen device conductance and power, and
+it is unconditionally stable. The step is adaptive, limited to \SI{20}{\milli\volt} and \SI{0.5}{\kelvin}. Halving both
+limits changes the frequency by $0.15\%$. The code is \file{Research/simulations/G3a/vo2model.py}, an importable
+module, with the run scripts \file{run_dc.py}, \file{run_osc.py} and \file{run_map.py}. Each takes about
+\SIrange{15}{30}{\second} of CPU time.
+
+\section{Step 1: the measured \texorpdfstring{$R(T)$}{R(T)} as model input}
+The Arrhenius fit of the insulating heating branch gives $E_a=\SI{0.257}{\electronvolt}$ (statistical error
+\SI{0.001}{\electronvolt}, rms deviation $1.8\%$). The statistical error is not the real one: the branch is curved, and
+fits over \SIrange{25}{40}{\celsius} and \SIrange{40}{55}{\celsius} give \SI{0.244}{\electronvolt} and
+\SI{0.298}{\electronvolt}, so $E_a=\SI{0.26\pm0.03}{\electronvolt}$ is a fair statement. The logarithmic slope $a=-d\ln R/dT=E_a/\kB T^2=\SI{0.034}{\per\kelvin}$ at \SI{22}{\celsius}. The logistic
+fits place the transition at \SI{60.5}{\celsius} (heating) and \SI{57.7}{\celsius} (cooling), each with a width of
+\SI{1.0}{\kelvin}. The statistical errors are about \SI{0.1}{\kelvin}, but the $\pm\SI{1}{\kelvin}$ systematic error of
+the report dominates. The metallic resistance is $R_M=\SI{59}{\ohm}$ (Fig.~\ref{fig:G3a:dc}a). The cooling branch is
+not reproduced in the insulating range, because the device resistance rose by $32\%$ during the cycle. The model uses
+the cooling curve only for its transition.
+
+\section{Step 2: calibrating on the DC loop, and what fails}
+The simulated sweep copies the myDAQ program: a staircase of \SI{0.05}{\volt} steps from \SI{0}{\volt} to
+\SI{4}{\volt} and back, $\RS=\SI{2.17}{\kilo\ohm}$, each step held for much longer than $\tau_{\mathrm{th}}$. Set and
+reset are read as in the report: the last point before the jump.
+
+\emph{The simple thermal resistance does not work.} The estimate
+$\Rth=(\TIMT-T_0)/P_{\mathrm{set}}=(60.7-22)\,\mathrm{K}/\SI{0.26}{\milli\watt}\approx\SI{143}{\kelvin\per\milli\watt}$
+(the code uses $P_{\mathrm{set}}=\SI{0.27}{\milli\watt}$; the measured $\Vset I_{\mathrm{set}}$ is \SI{0.26}{\milli\watt})
+makes the model set at $\Vset=\SI{2.1}{\volt}$, \SI{0.7}{\volt} too early. The reason is the resistance at the set. In
+the uniform model the device heats quasi-statically and sets when it reaches $T_{\mathrm{on}}=\TIMT$; by then its
+resistance has fallen along the Arrhenius branch to $R_I(\TIMT)\approx\SI{16}{\kilo\ohm}$. The power that holds it at
+\TIMT{} is $(\TIMT-T_0)/\Rth$, and with \SI{0.26}{\milli\watt} into \SI{16}{\kilo\ohm} the voltage is only
+$\sqrt{PR}\approx\SI{2.1}{\volt}$. Matching the measured \Vset{} instead requires $\Rth=\SI{83}{\kelvin\per\milli\watt}$
+(range \SIrange{78}{91}{\kelvin\per\milli\watt} for $\Vset\pm\SI{0.09}{\volt}$), i.e.\ a set power of
+$\SI{2.74}{\volt}\times\SI{0.17}{\milli\ampere}=\SI{0.46}{\milli\watt}$, nearly twice the measured one. The model can match
+the set voltage or the set power, not both. A thermal runaway (fold of the steady state) does not occur before
+\TIMT{} here: with the series resistor the fold needs $a(T)\,(T-T_0)\,(R-\RS)/(R+\RS)=1$, and at \TIMT{} the left side is
+only $0.027\times\SI{38.5}{\kelvin}\times0.76\approx0.8$. (The estimate $1/a\approx\SI{29}{\kelvin}$ at
+\SI{22}{\celsius} is therefore not the temperature rise at the set.) The interpolation gives the same
+\SI{82}{\kelvin\per\milli\watt} for variant A, but A's set voltage is not monotonic in \Rth{} on the
+\SI{10}{\kelvin\per\milli\watt} grid, and its run at this value sets at \SI{2.92}{\volt}. Posa et al.\ fixed their
+thermal boundary resistance the same way, by adjusting it to the measured set voltage \cite{posa2023interplay}; in both
+cases the number is a fit parameter, not a measured property.
+
+\emph{The LRS needs its own thermal resistance.} In the LRS the measured device voltage is pinned at
+\SIrange{0.23}{0.30}{\volt}, and the reset comes at $P_{\mathrm{reset}}=\SI{0.29}{\volt}\times\SI{0.67}{\milli\ampere}=
+\SI{0.19}{\milli\watt}$. Holding the switched volume above $T_{\mathrm{off}}$ with this power requires
+$\Rth^{\mathrm{LRS}}=(T_{\mathrm{off}}-T_0)/P_{\mathrm{reset}}=\SI{184}{\kelvin\per\milli\watt}$. With one \Rth{} of
+\SI{83}{\kelvin\per\milli\watt} for both states (variant B1), the LRS at $\RS=\SI{2.17}{\kilo\ohm}$ is not stable: it
+resets at \SI{1.3}{\milli\ampere} and oscillates under the \SI{100}{\pico\farad} cable capacitance. The single-node
+variant A, which has no filament, also has no stable LRS. Its ``LRS'' voltage is not pinned (\SIrange{0.07}{0.23}{\volt})
+because a uniformly heated volume holds constant power, $V=P/I$, not constant voltage. Only variant B2, with the
+filament and two thermal resistances, reproduces the whole loop: $\Vset=\SI{2.74}{\volt}$, $\Vreset=\SI{0.28}{\volt}$,
+$I_{\mathrm{reset}}=\SI{0.70}{\milli\ampere}$ and LRS voltage \SI{0.30}{\volt} (Fig.~\ref{fig:G3a:dc}b).
+
+\emph{What still fails.} Up to \SI{1.8}{\volt} the HRS is described to within $6\%$ (\SI{43.5}{\kilo\ohm} model,
+\SI{46.1}{\kilo\ohm} measured at $\Vdrive=\SI{1.8}{\volt}$). Just before the set, however, the uniform model has
+$R=\SI{16}{\kilo\ohm}$ and $I=\SI{0.17}{\milli\ampere}$, while the measurement gives \SI{31}{\kilo\ohm} and
+\SI{0.09}{\milli\ampere} (Fig.~\ref{fig:G3a:dc}c). A uniformly heated device that sets at \TIMT{} must have fallen to
+$R_I(\TIMT)\approx\SI{16}{\kilo\ohm}$ (a factor $3.2$ below \SI{52}{\kilo\ohm}); the real device sets at
+\SIrange{29}{31}{\kilo\ohm} in all four loops, which on the measured heating branch corresponds to only about
+\SI{38}{\celsius} (scaled to \SI{52}{\kilo\ohm}) to \SI{43}{\celsius} (unscaled; the resistance-weighted mean from the
+calibration of Chapter~\ref{ch:G2a} is \SI{44.3(8)}{\celsius} if the $R(T)$ curve of 12 November applies unscaled),
+\SIrange{16}{23}{\kelvin} below \TIMT{} in any reading. Loop~1 even shows two discrete jumps of
+the HRS resistance (\SI{45}{\kilo\ohm} to \SI{33}{\kilo\ohm} at \SI{1.88}{\volt}, \SI{23}{\kilo\ohm} back to
+\SI{40}{\kilo\ohm} at \SI{2.42}{\volt}); loops 2--4 are smooth. This is the quantitative form of the caveat in the
+report: the device does not heat uniformly. A hot spot that carries part of the current runs away while the rest stays
+cooler, or a field effect lowers the barrier (Posa et al.\ need both a thermal and a field term to fit their $R(V)$
+\cite{posa2023interplay}). The model can also be read in a non-uniform way: $\Rth^{\mathrm{LRS}}>\Rth^{\mathrm{HRS}}$
+would say that the LRS heat is produced in a smaller volume with a poorer path to the substrate. Since the HRS value is
+itself a fit that compensates the wrong set resistance, this reading is a hypothesis, not a result.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3a/G3a_dc_loop}
+\caption{Calibration on the DC data of R5C5. a) Measured $R(T)$ (Task~3) and the model: Arrhenius insulating branch
+plus logistic transitions. The insulating part of the cooling branch lies higher because the device changed during the
+cycle. b) Measured $I(\Vbias)$ loops (Task~2) and the simulated quasi-static sweep with $\RS=\SI{2.17}{\kilo\ohm}$.
+Only B2 (filament, two thermal resistances, blue dashed) has a stable LRS and a reset near \SI{0.7}{\milli\ampere}.
+A and B1 oscillate in the LRS; the crosses and pluses are their sampled points. c) HRS resistance before the set,
+loop~1 (black, with two discrete jumps) and loops 2--4 (grey). The uniform-heating models (A and B, identical in the HRS)
+fall too steeply near the set: \SI{16}{\kilo\ohm} against the measured \SIrange{29}{31}{\kilo\ohm}. The solid line of A
+continuing below \SI{16}{\kilo\ohm} is its gradual (negative-slope) transition, not an HRS.\owncredit{run\_dc.py}}
+\label{fig:G3a:dc}
+\end{figure}
+
+\section{Step 3: predicted waveforms at the Task~5 operating point}
+With $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$ and $V_0=\SI{4}{\volt}$, model B2-V oscillates
+(Fig.~\ref{fig:G3a:wave}). The bias rises in an $RC$ curve from \SI{0.27}{\volt} to \SI{2.79}{\volt}, the device
+fires, and $C$ is discharged in a current spike. Afterwards the device stays in the LRS until the switched volume cools
+below $T_{\mathrm{off}}$. For $\tau_{\mathrm{th}}=\SI{0.1}{\micro\second}$ this takes $4\%$ of the period, and
+$f=\SI{53}{\kilo\hertz}$. For $\tau_{\mathrm{th}}=\SI{10}{\micro\second}$ the device spends half of each period in the
+LRS, and $f=\SI{27}{\kilo\hertz}$.
+
+The fast-case frequency follows from a corrected version of Eq.~\ref{eq:G3a:Tan}. During charging the HRS
+($R_{\mathrm{HRS}}\approx\SI{34}{\kilo\ohm}$ near \Vset) is in parallel with $C$. The Thevenin equivalent seen by the
+capacitor is therefore $V_{\mathrm{th}}=V_0R_{\mathrm{HRS}}/(R_{\mathrm{HRS}}+\RS)=\SI{3.08}{\volt}$ with
+$R_{\mathrm{th}}=\SI{7.7}{\kilo\ohm}$. This gives
+\begin{equation}
+  T_{\mathrm{osc}}\approx R_{\mathrm{th}}(C+C_p)\ln\frac{V_{\mathrm{th}}-V_h}{V_{\mathrm{th}}-\Vset}
+  =\SI{8.5}{\micro\second}\times\ln\frac{2.81}{0.29}=\SI{19}{\micro\second},
+\end{equation}
+i.e.\ \SI{52}{\kilo\hertz}, the simulated value. The same leakage also sets the lower window limit,
+$V_0>\Vset(1+\RS/R_{\mathrm{HRS}})=\SI{3.6}{\volt}$.
+
+\emph{Uncertainty of the prediction.} At \SI{4}{\volt} the capacitor approaches \Vset{} only
+$V_{\mathrm{th}}-\Vset\approx\SI{0.3}{\volt}$ from its asymptote, so the period is sensitive to \Vset:
+$dT_{\mathrm{osc}}/d\Vset=R_{\mathrm{th}}(C+C_p)/(V_{\mathrm{th}}-\Vset)\approx\SI{29}{\micro\second\per\volt}$. Rerunning the
+model with $\Vset=\SI{2.70}{\volt}$ and \SI{2.88}{\volt} gives \SI{60}{\kilo\hertz} and \SI{45}{\kilo\hertz} (fast case,
+about $\pm14\%$), and the drift from \SI{2.90}{\volt} to \SI{2.67}{\volt} over four loops spans \SIrange{43}{63}{\kilo\hertz}.
+In the slow case the LRS time dilutes this to about $\pm8\%$ (\SIrange{25}{29}{\kilo\hertz}). The unknown
+$\tau_{\mathrm{th}}$ changes $f$ by a factor of $2$ between the two cases. The peak current (\SI{126}{\milli\ampere})
+and the peak temperature of the switched volume are \emph{not} predictions: they depend on the assumed
+$R_{\mathrm{on}}$. The frequency does not: with $R_{\mathrm{on}}=\SI{10}{\ohm}$ or \SI{100}{\ohm} it changes by less than
+$4\%$ in both cases. In the model the volume overheats far beyond any physical limit, which only says that the real LRS
+resistance at such currents must be larger.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3a/G3a_waveforms}
+\caption{Predicted Task~5 waveforms (model B2-V; $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$, $C_p=\SI{100}{\pico\farad}$,
+$V_0=\SI{4}{\volt}$). Top: device voltage, with \Vset{} and $V_h$ dotted. Bottom: device current (log scale) and the
+current through \RS. a) Fast thermal time (like device 2p2): short LRS plateau, \SI{53}{\kilo\hertz}. b) Slow thermal
+time: the LRS lasts until the switched volume cools, \SI{27}{\kilo\hertz}. The spike height depends on the assumed
+$R_{\mathrm{on}}=\SI{20}{\ohm}$.\owncredit{run\_osc.py}}
+\label{fig:G3a:wave}
+\end{figure}
+
+\section{Step 4: the oscillation window}
+Figure~\ref{fig:G3a:map}a shows where B2-V oscillates for $C=\SI{1}{\nano\farad}$. The lower limit follows the report's
+condition $V_0>\Vset+I_{\mathrm{set}}\RS$, and the upper limit follows $V_0<\Vreset+I_{\mathrm{reset}}\RS$. This
+agreement is partly built in, because B2 was calibrated on the same set and reset points. What the simulation adds is
+that the window survives the dynamics: the thermal reset delay does not close it for $\tau_{\mathrm{th}}$ up to
+\SI{10}{\micro\second}. At $\RS=\SI{10}{\kilo\ohm}$ the simulated window is \SIrange{3.75}{7.0}{\volt} on a
+\SI{0.25}{\volt} grid (the leakage formula of Step~3 puts the lower edge at \SI{3.6}{\volt}), against
+\SIrange{3.7}{7.0}{\volt} in the report. At \SI{3.3}{\kilo\ohm} there is no oscillation and at \SI{4.7}{\kilo\ohm} only a
+narrow window near \SI{3.5}{\volt}, consistent with $\RS>\SI{4.3}{\kilo\ohm}$. In the purely thermal variant B2-T the
+window at \SI{10}{\kilo\ohm} starts only at $V_0=\SI{4.5}{\volt}$ (Fig.~\ref{fig:G3a:map}b); B2-T uses the tuned
+$\Rth=\SI{83}{\kelvin\per\milli\watt}$ and the uniform HRS that fails before the set, so this edge is less certain than
+the B2-V one. The reason is that a thermal set depends on the load: with a large \RS{}
+the heating power falls as the resistance drops, so the runaway needs more power than in the DC set-up. The one
+measured loop cannot decide between the two set rules (see \emph{Main uncertainties}). Measuring \Vset{} with two
+different series resistors would decide it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3a/G3a_freq_map}
+\caption{a) Simulated frequency (colour) in the $(V_0,\RS)$ plane for $C=\SI{1}{\nano\farad}$ (B2-V,
+$\tau_{\mathrm{th}}=\SI{0.1}{\micro\second}$); white means no oscillation. Lines: the load-line limits of the lab
+report. b) Frequency versus $V_0$ at $\RS=\SI{10}{\kilo\ohm}$: Eq.~\ref{eq:G3a:Tan} (black) lies $1.3$ to $2$ times
+above the fast-case model across the window ($1.5$ times at \SI{4}{\volt}, the factor $0.66$ of Step~5). The slow thermal case is nearly independent of $V_0$, because the LRS cooling time dominates. The
+thermal set rule (B2-T) needs $V_0\ge\SI{4.5}{\volt}$.\owncredit{run\_map.py}}
+\label{fig:G3a:map}
+\end{figure}
+
+\section{Step 5: frequency versus capacitance, the thermal speed limit, and energy}
+For the capacitors of the lab set (Fig.~\ref{fig:G3a:fc}a), $f$ is proportional to $1/C$ from \SI{1}{\nano\farad} to
+\SI{1}{\micro\farad}: \SI{53}{\kilo\hertz}, \SI{6.0}{\kilo\hertz}, \SI{0.61}{\kilo\hertz} and \SI{61}{\hertz}. It
+stays a constant factor $0.66$ below Eq.~\ref{eq:G3a:Tan}, the HRS-leakage factor of Step~3. At small $C$ the
+thermal time takes over. With $\tau_{\mathrm{th}}=\SI{10}{\micro\second}$, $f$ saturates near \SI{60}{\kilo\hertz}
+(\SI{66}{\kilo\hertz} with the cable capacitance alone), i.e.\ $f_{\max}\approx0.6/\tau_{\mathrm{th}}$. With
+\SI{0.1}{\micro\second} the cable-only circuit reaches \SI{0.49}{\mega\hertz}, and the limit lies above the range we
+can simulate without $C_p$. The upper frequency of a \VO{} oscillator is thus set by how fast the switched volume
+cools, and this is why the sub-nanosecond relaxation of the nanogaps \cite{schmid2024picosecond} matters for
+applications.
+
+The energy dissipated in the device per period is \SI{6.4}{\nano\joule} at \SI{1}{\nano\farad} (the source delivers
+\SI{15.6}{\nano\joule}). Two thirds of it is the capacitor energy $\tfrac12(C+C_p)(\Vset^2-V_h^2)=\SI{4.2}{\nano\joule}$
+(with the cable capacitance; for $C$ alone and \Vreset{} it is $C(\Vset^2-\Vreset^2)/2=\SI{3.85}{\nano\joule}$);
+the rest is the HRS leakage during charging and the LRS current from the source. It
+scales with $C$: \SI{0.6}{\nano\joule} with the cable alone, \SI{58}{\nano\joule} at \SI{10}{\nano\farad} and
+\SI{5.8}{\micro\joule} at \SI{1}{\micro\farad}. A spiking element whose energy per event is set by an external
+capacitor cannot reach the femtojoule regime. That regime needs on-chip capacitances of femtofarads, as in the
+scaling argument of Yi et al.\ \cite{yi2018biological}.
+
+\section{Step 6: temperature sensitivity (sensor use)}
+Only the thermal set rule (B2-T) makes the frequency depend on the stage temperature. At $V_0=\SI{6}{\volt}$,
+$\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$ the frequency rises from \SI{100}{\kilo\hertz} at \SI{14}{\celsius}
+to \SI{126}{\kilo\hertz} at \SI{26}{\celsius}, i.e.\ $+1.9\%/\mathrm{K}$ (Fig.~\ref{fig:G3a:fc}b). Above about
+\SI{28}{\celsius} the LRS becomes stable and the oscillation stops. A sensor would therefore need a supply voltage
+adjusted to the temperature range. The sign agrees with Posa et al., who measured \Vset{} falling linearly with the base
+temperature \cite{posa2023interplay}. The magnitude is a model number that inherits the tuned
+$\Rth=\SI{83}{\kelvin\per\milli\watt}$ and the uniform HRS: B2-V, with a temperature-independent threshold,
+predicts no sensitivity at all.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/G3a/G3a_freq_vs_C}
+\caption{a) Frequency versus total capacitance at $V_0=\SI{4}{\volt}$, $\RS=\SI{10}{\kilo\ohm}$: Eq.~\ref{eq:G3a:Tan}
+(line) and model B2-V for two thermal time constants. At large $C$ the model is a constant factor $0.66$ below the line
+(HRS leakage). At small $C$ the slow device saturates near \SI{60}{\kilo\hertz}. The leftmost points have no external
+capacitor (cable only). b) Predicted frequency versus stage temperature for the thermal set rule (B2-T).\owncredit{run\_osc.py}}
+\label{fig:G3a:fc}
+\end{figure}
+
+\section{Step 7: what the pulsed data say about \texorpdfstring{$\tau_{\mathrm{th}}$}{the thermal time}}
+In device 2p2 the resistance returns to the HRS with $t_{50}=\SI{0.12\pm0.03}{\micro\second}$, so
+$\tau_{\mathrm{th}}$ is of order \SI{0.1}{\micro\second}: the ``fast'' case. For R5C5 the transmitted signal during the
+\SI{333}{\nano\second} pulse (entered \SI{4.5}{\volt}; a device of $R\gg2Z_0$ receives about twice that, \SI{9}{\volt},
+so $P=V^2/R\approx\SI{1.6}{\milli\watt}$) was $10.9\pm0.6$ times the pre-pulse signal (plateau
+\SIrange{0.17}{0.45}{\micro\second}, zero level subtracted; the 10 pre-pulse points dominate the error), against
+$11.25$ for the ratio of the entered amplitudes. The transmitted signal even \emph{decays} by about $15\%$ across the
+pulse after a capacitive overshoot at the edge, which is the opposite of heating. Against the pre-pulse the resistance
+therefore fell by less than about $10\%$ ($2\sigma$), i.e.\ $\Delta T<\SI{3}{\kelvin}$ with $a=\SI{0.034}{\per\kelvin}$
+(but see the end of this section: the pre-pulse itself is biased). (The readout
+after the pulse gave \SI{67}{\kilo\ohm}, higher than the \SI{51}{\kilo\ohm} before it; the report leaves this open.) The model's steady-state heating at this power is
+$\Rth P=\SI{133}{\kelvin}$, and for $t\ll\tau_{\mathrm{th}}$ the rise is $\Delta T\approx\Rth P\,t/\tau_{\mathrm{th}}$.
+This would require $\tau_{\mathrm{th}}\gtrsim\SI{15}{\micro\second}$, more than 100 times the 2p2 value. The field effect
+that Posa et al.\ find would lower $R$ further. We first considered such a slow nanoscale hot spot implausible next to the
+\SI{0.1}{\micro\second} relaxation of device 2p2 on the same chip and the sub-nanosecond relaxation of the group's V-shaped nanogaps \cite{schmid2024picosecond}
+(a different, more focused electrode geometry, so only an order-of-magnitude guide). The re-analysis of Chapter~\ref{ch:G2b}
+(confirmed by its checker without a model) settles this differently (Chapter~\ref{ch:S1}): the pre-pulse comparison
+uses nine points on a decaying edge overshoot of the chip, and against longer low-voltage readings the resistance
+during the pulse was \SIrange{12}{20}{\percent} lower. R5C5 did not switch, but it responded. The pulse put
+\SI{9.0(1)}{\volt} and \SIrange{1.5}{1.6}{\milli\watt} on the device, below the only pulsed threshold measured on this
+chip (device 2p2: no set at \SIrange{2.3}{2.9}{\milli\watt}, set at \SIrange{3.8}{4.5}{\milli\watt}), so the
+explanation that the pulse did not reach the active region is no longer needed (it is not excluded either). The
+DC heat path of R5C5 is slow, more than about 5 to \SI{12}{\micro\second} (an inference from the pulse response and the
+DC calibration); the \SI{0.12}{\micro\second} of device 2p2 is the cooling of a filament after a set, a different
+process. The ``slow'' case of this chapter therefore stands for this inferred slow heat path, not for a measured
+property: the thermal time of R5C5 was not measured.
+
+\section{Main uncertainties}
+\begin{enumerate}
+\item \textbf{The nature of the set} (voltage threshold or thermal runaway). It moves the lower window limit at
+  \SI{10}{\kilo\ohm} from \SI{3.75}{\volt} to \SI{4.5}{\volt} and decides whether the frequency depends on temperature.
+\item \textbf{The thermal time constant}: a factor of 2 in $f$ at \SI{1}{\nano\farad}, and the whole high-frequency
+  limit.
+\item \textbf{The non-uniform heating}: a single node cannot have both the measured set voltage and the measured set
+  current. The two thermal resistances are effective fit parameters, not a measured geometry.
+\end{enumerate}
+Smaller items: the LRS element ($V_h$ between \SI{0.23}{\volt} and \SI{0.30}{\volt}; the measured LRS has a negative
+slope of $-47\pm4\,\Omega$, which is not modelled), the assumed $C_p$, and the drift of the device between sessions.
+
+\section{Comparison with literature}
+\begin{table}[H]
+\centering
+\caption{Our model parameters next to the numbers of the group's nanogap papers and of a published \VO{} oscillator.}
+\label{tab:G3a:lit}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Quantity & This chapter (R5C5) & Literature \\
+\midrule
+\Vset{} / $I_{\mathrm{set}}$ (room temp.) & \SI{2.79}{\volt} / \SI{0.09}{\milli\ampere} & \SI{1.71}{\volt} / ${\approx}\SI{40}{\micro\ampere}$ \cite{posa2023interplay} \\
+$P_{\mathrm{set}}$ & \SI{0.26}{\milli\watt} & ${\approx}\SI{70}{\micro\watt}$ ($V_{\mathrm{set}}I_{\mathrm{set}}$) \cite{posa2023interplay} \\
+$T_c$ (heating), hysteresis & \SI{60.7}{\celsius}, \SI{2.7}{\kelvin} & \SI{66.2}{\celsius}, \SI{7.2}{\kelvin} \cite{posa2023interplay} \\
+\Rth{} & \SI{83}{} (HRS, tuned to \Vset), \SI{184}{\kelvin\per\milli\watt} (LRS): model fit parameters; measured mean \SI{60(6)}{\kelvin\per\milli\watt} (Chapter~\ref{ch:G2a}) & fitted to \Vset{} in FEM \cite{posa2023interplay} \\
+Energy & \SI{6.4}{\nano\joule}/period dissipated in the device (\SI{1}{\nano\farad}) & ${\approx}\SI{5}{\femto\joule}$ per set \cite{schmid2024picosecond} \\
+Return to HRS & $\tau_{\mathrm{th}}=\SI{0.1}{\micro\second}$ (2p2-like, assumed; R5C5 not measured) & within \SI{600}{\pico\second} \cite{schmid2024picosecond} \\
+Oscillator & \SI{53}{\kilo\hertz} (\SI{10}{\kilo\ohm}, \SI{1}{\nano\farad}; consolidated \SIrange{55}{60}{\kilo\hertz}, model, not measured) & \SI{50}{\kilo\ohm}, \SI{11.27}{\nano\farad}, \SI{5}{\volt}, at \SI{220}{\kelvin} \cite{maher2024cmos} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Posa et al.\ showed on the same type of nanogap that neither a purely thermal nor a purely field-driven model
+describes the $R(V)$ curve. Their combined model fixes the thermal boundary resistance by the set voltage and the
+field scale by the low-bias slope \cite{posa2023interplay}. Our finding that the uniform thermal model cannot match the
+set voltage and the set current at the same time is the same lesson, reached here from our own data. Schmid et al.\ measured set times down to
+\SI{15}{\pico\second} at about \SI{5}{\femto\joule} and a return to the HRS within \SI{600}{\pico\second}
+\cite{schmid2024picosecond}. On that time scale, the thermal frequency limit of Step~5 would lie in the GHz range, far
+above anything that our external capacitor allows. Maher et al.\ operate \VO{} relaxation oscillators with an
+off-chip load capacitor and \SI{50}{\kilo\ohm} series resistors, and couple up to nine of them capacitively
+\cite{maher2024cmos}. Their single oscillator has the same topology as Task~5, but it was measured on a
+crossbar device ($80\times80\times\SI{60}{\nano\metre\cubed}$ active volume) at \SI{220}{\kelvin}, not at room temperature. Yi et al.\ estimate
+that \VO{} neurons surpass the estimated energy use of the human brain (\SI{5.6}{\femto\joule} per spike) only at
+neuron sizes below \SI{3}{\micro\metre\squared}, where the capacitances shrink with the area \cite{yi2018biological}. This supports the conclusion of Step~5 that our nanojoule spikes come
+from the external capacitor.
+
+\begin{ourlab}
+\textbf{What to say in the talk.} ``We did not measure the oscillator, but a simple electro-thermal model calibrated
+on our DC loop predicts it. With \SI{10}{\kilo\ohm} and \SI{1}{\nano\farad} at \SI{4}{\volt} across the circuit we expect
+about \SIrange{55}{60}{\kilo\hertz} (\SIrange{45}{70}{\kilo\hertz} over the drift of \Vset{} we saw), not
+\SI{100}{\kilo\hertz}, because the HRS leaks current. The window from \SIrange{3.7}{7}{\volt} survives in the dynamics.
+Each spike dissipates about \SI{6}{\nano\joule} in the device, two thirds of it the energy stored in the capacitor.''
+(This model alone gives \SI{53}{\kilo\hertz}; \SIrange{55}{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, is the
+value agreed across the chapters, Chapter~\ref{ch:S1}.)
+
+The arithmetic for the board: $R_{\mathrm{th}}=\SI{10}{\kilo\ohm}\parallel\SI{34}{\kilo\ohm}=\SI{7.7}{\kilo\ohm}$,
+$V_{\mathrm{th}}=\SI{3.08}{\volt}$, $T=\SI{7.7}{\kilo\ohm}\times\SI{1.1}{\nano\farad}\times\ln(2.81/0.29)=\SI{19}{\micro\second}$.
+
+\textbf{The physics point worth making.} A uniformly heated device that switches at \TIMT{} would have fallen to about
+\SI{16}{\kilo\ohm} on our own $R(T)$ curve before the set; ours sets at \SIrange{29}{31}{\kilo\ohm}, which the $R(T)$
+curve puts at only about \SIrange{38}{44}{\celsius} (\SI{44.3(8)}{\celsius} on the unscaled curve, Chapter~\ref{ch:G2a}),
+\SIrange{16}{23}{\kelvin} below \TIMT. So a uniform thermal model can match either the set voltage
+(with $\Rth\approx\SI{83}{\kelvin\per\milli\watt}$, but twice the set current) or the set power
+(\SI{143}{\kelvin\per\milli\watt}, but a set at \SI{2.1}{\volt}), never both. This is evidence for a hot spot and/or a
+field effect, and it fits open point~3 of the report.
+
+\textbf{What not to claim.} Do not present the model frequencies as measured, or give them to more than one
+significant figure. Do not quote the peak current or the peak temperature: they depend on an assumed $R_{\mathrm{on}}$.
+Do not say that \Rth{} or $\tau_{\mathrm{th}}$ of R5C5 is known: the thermal time of R5C5 was not measured; the
+\SI{0.12}{\micro\second} belongs to device 2p2, and the R5C5 pulse (resistance \SIrange{12}{20}{\percent} lower during
+the pulse, no switch) puts its DC heat path above about 5 to \SI{12}{\micro\second} (Chapter~\ref{ch:G2b}). The measured
+mean heating of the current path is \SI{60(6)}{\kelvin\per\milli\watt} (Chapter~\ref{ch:G2a}); 83 and
+\SI{184}{\kelvin\per\milli\watt} are fit parameters of this model. And do not claim temperature sensing, which appears only under
+the thermal set rule.
+
+\textbf{Contradiction with the report.} The ``order of \SI{100}{\kilo\hertz}'' estimate in the oscillator appendix of the report is too high by a
+factor of about 1.7 (fast device) to 3.3 (slow device), comparing \SI{89}{\kilo\hertz} with 53 and \SI{27}{\kilo\hertz}. The report already says that the HRS current makes the period
+longer; the model puts a number on it. Against the consolidated \SIrange{55}{60}{\kilo\hertz} of this file the factor is
+about 1.5 to 1.7; the slow case is a scenario that cannot be excluded, not the expected value (Chapter~\ref{ch:S1}).
+\end{ourlab}
+
+\section{Likely questions}
+\QA{Why does the frequency not simply follow $\RS C\ln[(V_0-\Vreset)/(V_0-\Vset)]$?}{During charging the HRS
+(${\approx}\SI{34}{\kilo\ohm}$ near \Vset) is in parallel with $C$, so the capacitor charges towards a lower Thevenin
+voltage through a smaller resistance. After the set, the LRS lasts until the switched volume cools. The first effect
+gives a factor $0.66$ at \SI{4}{\volt} and \SI{10}{\kilo\ohm}; the second matters when $\tau_{\mathrm{th}}$ approaches
+$\RS C$.}
+\QA{What limits the maximum frequency of such an oscillator?}{The time the switched volume needs to cool below the
+reset temperature, plus the parasitic capacitance. In our model $f_{\max}\approx0.6/\tau_{\mathrm{th}}$. Nanoscale gaps
+relax within \SI{600}{\pico\second} \cite{schmid2024picosecond}, so on-chip \VO{} oscillators can run far faster than our
+\si{\kilo\hertz}--\si{\mega\hertz} board circuit.}
+\QA{Is the switching in your device thermal?}{Partly. A thermal model reproduces \Vset{}, \Vreset{} and the pinned LRS
+voltage once it is calibrated, but only with a set current twice the measured one: just before the set the
+measured resistance (\SI{31}{\kilo\ohm}) stays far above the \SI{16}{\kilo\ohm} that uniform heating to \TIMT{} implies. This points to a hot spot and/or a field effect, the combined picture of Posa et al.\ \cite{posa2023interplay}.}
+\QA{Why does the LRS need a larger thermal resistance than the HRS?}{The reset power (\SI{0.19}{\milli\watt}) is lower
+than the set power (\SI{0.26}{\milli\watt}), yet the switched volume must stay above \SI{58}{\celsius}. With the same
+\Rth{} as in the HRS (\SI{83}{\kelvin\per\milli\watt}) the LRS would reset at \SI{1.3}{\milli\ampere}. A narrow filament
+that loses its heat less easily would explain the stable LRS down to \SI{0.67}{\milli\ampere}; but the HRS value is a
+fit that compensates the wrong set resistance, so the ratio is a hint, not a measurement of the geometry.}
+\QA{How much energy does one oscillation cost, and how does that compare with a neuron?}{About \SI{6}{\nano\joule}
+in the device at \SI{1}{\nano\farad}, two thirds of it $\tfrac12C\Vset^2$ and the rest leakage and LRS current. A single set of a nanogap needs only about
+\SI{5}{\femto\joule} \cite{schmid2024picosecond}. Reaching the femtojoule scale of biological spikes requires replacing the
+external capacitor by femtofarad on-chip capacitance \cite{yi2018biological}.}
+\QA{How would you test which set rule is right?}{Measure \Vset{} and $I_{\mathrm{set}}$ with two or three different series
+resistors. A voltage threshold gives the same \Vset; a thermal runaway gives a \Vset{} and a set power that depend on \RS.
+Then measure the oscillator window at \SI{10}{\kilo\ohm}: it starts near \SI{3.7}{\volt} in the first case and near
+\SI{4.5}{\volt} in the second (the second number comes from the tuned thermal model and is only indicative).}

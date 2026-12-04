@@ -1,0 +1,1530 @@
+\documentclass[11pt]{article}
+
+% ------------------------------------------------------------------
+%  Packages (all available in BasicTeX -- no tlmgr installs needed)
+% ------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}\usetikzlibrary{decorations.pathmorphing}
+% wireframe unit cube [0,1]^3 (use inside a scope with 3D x/y/z vectors)
+\newcommand{\unitcube}[1][]{%
+  \draw[#1] (0,0,0)--(1,0,0)--(1,1,0)--(0,1,0)--cycle;
+  \draw[#1] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+  \foreach \cx/\cy in {0/0,1/0,1/1,0/1} \draw[#1] (\cx,\cy,0)--(\cx,\cy,1);}
+
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!60!black]{hyperref}
+
+% ------------------------------------------------------------------
+%  Helpers
+% ------------------------------------------------------------------
+\definecolor{intuit}{RGB}{232,242,255}
+\definecolor{intuitframe}{RGB}{60,110,180}
+\definecolor{answer}{RGB}{235,250,235}
+\definecolor{answerframe}{RGB}{40,140,60}
+
+% Light-blue box: the "why" / physical picture
+\newcommand{\intuition}[1]{\par\smallskip\noindent
+  \fcolorbox{intuitframe}{intuit}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \small\textbf{\color{intuitframe}Intuition.} #1}}\par\smallskip}
+
+% Green box: the final result to remember
+\newcommand{\result}[1]{\par\smallskip\noindent
+  \fcolorbox{answerframe}{answer}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  {\footnotesize\textbf{\color{answerframe}Derived result}}\par\centering #1}}\par\smallskip}
+
+% Orange box: what is given + which standard formulas are used + what to derive
+\definecolor{given}{RGB}{253,244,225}
+\definecolor{givenframe}{RGB}{190,120,20}
+\newcommand{\toolkit}[3]{\par\smallskip\noindent
+  \fcolorbox{givenframe}{given}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+  \textbf{\color{givenframe}Starting point.}\par
+  \textbf{Given:} #1\par
+  \textbf{Standard (know these):} #2\par
+  \textbf{To derive:} #3}}\par\smallskip}
+% star = derived in these problem sets (used in the cheat sheet)
+\newcommand{\der}{\textcolor{answerframe}{$\bigstar$}\,}
+
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\uv}[1]{\hat{\mathbf{#1}}}
+
+\title{Solid State Physics --- Practice Problem Solutions\\[2pt]
+\large Problem Sets 1--3 \& Cheat Sheet}
+\author{Nguyen Ba Phi}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section*{How to read this document}
+Every exercise uses three kinds of box:
+\toolkit{what the problem statement itself tells you (geometry, potentials, ansatz, formulas printed in the problem).}
+{textbook formulas you are expected to know and may simply quote.}
+{the quantities the exercise asks for.}
+\result{Everything in a green box was \emph{worked out} from the given conditions using the standard formulas.}
+\intuition{Blue boxes give the physical picture. They are not part of the required answer.}
+In the cheat sheet, \der marks results derived in these problem sets; unmarked entries are standard formulas.
+\newpage
+
+% ==================================================================
+\section{Problem Set 1}
+% ==================================================================
+
+% ------------------------------------------------------------------
+\subsection{Exercise 1 --- Confined 2D electron gas}
+\toolkit{free motion in $x$--$y$ with periodic BCs on an $L\times L$ square; $V(z)=0$ for $0<z<d$, $\infty$ otherwise; non-interacting electrons, $T=0$ in (c).}
+{Schr\"odinger equation $-\frac{\hbar^2}{2m}\nabla^2\psi+V\psi=E\psi$; free-particle energy $\frac{\hbar^2k^2}{2m}$; state counting: one $\vb k$ per $(2\pi/L)^d$, $\times2$ for spin; $g(E) = \frac{1}{L^d}\frac{dN}{dE}$; the 3D results $g_{3D}\propto\sqrt E$ and $E_F = \frac{\hbar^2}{2m}(3\pi^2n)^{2/3}$ (quoted for comparison).}
+{allowed $k_x,k_y,k_z$; $E_\nu(k_x,k_y)$ and $E^{(0)}_\nu$; $g_{2D}(E)$; $k_F$, $E_F(n)$; $n_c$.}
+
+
+\paragraph{(a) Allowed $k$ and energies.}
+The Hamiltonian separates, $H = \underbrace{\frac{p_x^2+p_y^2}{2m}}_{H_\parallel} + \underbrace{\frac{p_z^2}{2m} + V(z)}_{H_z}$.
+With the product ansatz $\psi = \varphi(x,y)\,\chi(z)$, the Schr\"odinger equation splits into two independent equations:
+\[
+-\frac{\hbar^2}{2m}\Big(\partial_x^2+\partial_y^2\Big)\varphi = E_\parallel\,\varphi,
+\qquad
+-\frac{\hbar^2}{2m}\chi'' + V(z)\chi = E_z\,\chi,
+\qquad E = E_\parallel + E_z .
+\]
+\textit{In-plane:} these are free particles, so $\varphi = \frac1L e^{i(k_xx+k_yy)}$ and $E_\parallel = \frac{\hbar^2(k_x^2+k_y^2)}{2m}$.
+PBC give $e^{ik_xL}=1$, so $k_x = \frac{2\pi n_x}{L}$ and $k_y = \frac{2\pi n_y}{L}$, with $n_x,n_y\in\mathbb Z$.\\
+\textit{In $z$:} inside the well $V=0$, so $\chi'' = -k_z^2\chi$ with $k_z^2 = 2mE_z/\hbar^2$. The general solution is $\chi = A\sin k_zz + B\cos k_zz$.
+\begin{itemize}
+  \item $\chi(0) = 0$ gives $B = 0$.
+  \item $\chi(d) = 0$ gives $\sin k_zd = 0$, so $k_z = \nu\pi/d$, with $\nu = 1,2,3,\dots$ ($\nu=0$ gives $\chi\equiv0$; $-\nu$ is the same state).
+  \item Normalization $\int_0^d A^2\sin^2(k_zz)\,dz = A^2\frac d2 = 1$ gives $A = \sqrt{2/d}$.
+\end{itemize}
+\[
+\psi(x,y,z) = \frac{1}{L}\,e^{i(k_x x + k_y y)}\;\sqrt{\tfrac{2}{d}}\,\sin(k_z z).
+\]
+\[
+E_\nu(k_x,k_y) = \underbrace{\frac{\hbar^2\pi^2\nu^2}{2md^2}}_{E^{(0)}_\nu}
+ + \frac{\hbar^2(k_x^2+k_y^2)}{2m}.
+\]
+\result{Each $\nu$ is a 2D free-electron parabola (a \emph{subband}) shifted up by
+$E^{(0)}_\nu = \dfrac{\hbar^2\pi^2}{2md^2}\,\nu^2 = E_1\nu^2$, i.e.\ $E_1, 4E_1, 9E_1,\dots$}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \begin{scope}[x=2cm,y=0.42cm]
+  \fill[gray!25] (-0.15,0) rectangle (0,10.2); \fill[gray!25] (1,0) rectangle (1.15,10.2);
+  \draw[thick] (0,10.2)--(0,0)--(1,0)--(1,10.2);
+  \foreach \n/\c in {1/blue,2/red!80!black,3/green!50!black}{
+    \draw[dashed,gray] (0,\n*\n) -- (1,\n*\n);
+    \draw[thick,\c,domain=0:1,samples=60] plot (\x,{\n*\n+0.9*sin(180*\n*\x)});
+    \node[right,\c,font=\small] at (1.15,\n*\n) {$\nu=\n$};
+  }
+  \node[below] at (0,0) {$0$}; \node[below] at (1,0) {$d$};
+  \node at (0.5,11.3) {\small $\psi_\nu(z)\propto\sin\frac{\nu\pi z}{d}$, \ $E\propto\nu^2$};
+ \end{scope}
+ \begin{scope}[xshift=7cm,yshift=2.1cm,scale=0.42]
+  \foreach \i in {-4,...,4} \foreach \j in {-4,...,4} \fill (\i,\j) circle (1.6pt);
+  \draw[->] (-4.8,0)--(5,0) node[right] {$k_x$};
+  \draw[->] (0,-4.8)--(0,5.2) node[above] {$k_y$};
+  \fill[yellow!50,opacity=0.6] (1,1) rectangle (2,2);
+  \draw[|<->|] (1,2.5) -- node[above,font=\scriptsize] {$2\pi/L$} (2,2.5);
+  \node at (0,-6.2) {\small PBC: one $\vb k$ per $(2\pi/L)^2$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(b) Density of states of one subband.}
+In 2D $k$-space each allowed state occupies area $(2\pi/L)^2$. Counting states (with spin factor 2) inside a circle of radius $k$:
+\[
+N(k) = 2\cdot\frac{\pi k^2}{(2\pi/L)^2} = \frac{L^2 k^2}{2\pi},\qquad
+k^2 = \frac{2m(E-E^{(0)}_\nu)}{\hbar^2}
+\;\Rightarrow\;
+N(E) = \frac{L^2 m}{\pi\hbar^2}\,(E-E^{(0)}_\nu).
+\]
+Differentiating gives $\frac{dN}{dE} = \frac{L^2m}{\pi\hbar^2}$ for $E>E^{(0)}_\nu$. Below the subband bottom $N = 0$, so $dN/dE = 0$ there.
+\result{$\displaystyle g_{2D}(E) = \frac{1}{L^2}\frac{dN}{dE} = \frac{m}{\pi\hbar^2}\;\Theta\!\left(E-E^{(0)}_\nu\right)$
+\quad (per unit area, spin included) --- \textbf{constant in $E$}.}
+Compare with 3D: $g_{3D}(E) = \dfrac{1}{2\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\sqrt{E}$ (per volume), which grows like $\sqrt E$.
+Summing all subbands, the total DOS is a \emph{staircase}: $g(E) = \frac{m}{\pi\hbar^2}\sum_\nu \Theta(E-E_1\nu^2)$.
+
+\begin{center}
+\begin{tikzpicture}[yscale=0.42,xscale=0.9,>=Stealth]
+  % ---- left panel: subband parabolas ----
+  \draw[->] (-3.4,0) -- (3.6,0) node[right] {$k_\parallel$};
+  \draw[->] (0,0) -- (0,10.6) node[above] {$E$};
+  \foreach \n/\c in {1/blue,2/red!80!black,3/green!50!black}{
+    \pgfmathsetmacro{\Eb}{\n*\n}
+    \pgfmathsetmacro{\km}{sqrt(10-\Eb)}
+    \draw[thick,\c,domain=-\km:\km,samples=40] plot (\x,{\Eb+\x*\x});
+    \draw[dashed,gray] (-3.3,\Eb) -- (12.5,\Eb);
+    \node[left,\c] at (-3.3,\Eb) {$E_{\n}^{(0)}$};
+  }
+  \node at (0,-1.3) {subbands $E_\nu(k_\parallel)$};
+  % ---- right panel: DOS ----
+  \begin{scope}[xshift=6cm]
+    \draw[->] (0,0) -- (0,10.6) node[above] {$E$};
+    \draw[->] (0,0) -- (4.2,0) node[right] {$g(E)$};
+    % sqrt(E/E1) envelope = 3D DOS of a slab of thickness d
+    \draw[thick,dashed,orange,domain=0:10,samples=60] plot ({sqrt(\x)},\x);
+    \node[orange,right] at (3.15,10) {3D: $\propto\sqrt{E}$};
+    % staircase
+    \draw[very thick,blue] (0,0) -- (0,1) -- (1,1) -- (1,4) -- (2,4) -- (2,9) -- (3,9) -- (3,10.3);
+    \foreach \g in {1,2,3} \draw (\g,0.15) -- (\g,-0.15) node[below] {\footnotesize $\g\frac{m}{\pi\hbar^2}$};
+    \node at (2,-2.4) {staircase DOS};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\intuition{In 2D the area of a shell $2\pi k\,dk$ grows like $k$, but $dE \propto k\,dk$ too, so the two cancel: the 2D DOS is flat.
+Each new subband adds one more flat ``step''.
+The corners of the staircase touch the 3D $\sqrt{E}$ curve, so as $d\to\infty$ the steps become dense and you recover 3D.}
+
+\paragraph{(c) Fermi wavevector, Fermi energy, critical density.}
+At $T=0$ with only $\nu=1$ occupied, every state with $|\vb k|<k_F$ is filled. Using the counting from (b),
+$N = 2\cdot\frac{\pi k_F^2}{(2\pi/L)^2} = \frac{L^2k_F^2}{2\pi}$, so
+\[
+n = \frac{N}{L^2} = \frac{k_F^2}{2\pi}
+\quad\Rightarrow\quad
+k_F = \sqrt{2\pi n},\qquad
+E_F - E_1 = \frac{\hbar^2k_F^2}{2m} = \frac{\pi\hbar^2}{m}\,n .
+\]
+\result{$E_F = E_1 + \dfrac{\pi\hbar^2}{m}\,n \;\propto\; n$ (2D, measured from the subband bottom)
+\qquad vs.\qquad $E_F = \dfrac{\hbar^2}{2m}(3\pi^2 n)^{2/3}\propto n^{2/3}$ (3D).}
+
+The second subband starts filling when $E_F$ reaches $E^{(0)}_2 = 4E_1$, i.e.\ when the kinetic part $E_F - E_1$ reaches $E^{(0)}_2-E^{(0)}_1 = (4-1)E_1 = 3E_1$:
+\[
+\frac{\pi\hbar^2}{m}\,n_c = E_2^{(0)} - E_1^{(0)} = \frac{3\hbar^2\pi^2}{2md^2}
+\quad\Rightarrow\quad
+\boxed{\,n_c = \frac{3\pi}{2d^2}\,}
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \begin{scope}[scale=0.4]
+  \fill[blue!12] (0,0) circle (3.2); \draw[blue,thick] (0,0) circle (3.2);
+  \foreach \i in {-4,...,4} \foreach \j in {-4,...,4}{
+    \pgfmathsetmacro{\rr}{sqrt(\i*\i+\j*\j)}
+    \ifdim \rr pt<3.2pt \fill[blue!70!black] (\i,\j) circle (2.2pt); \else \draw[gray] (\i,\j) circle (2.2pt); \fi}
+  \draw[->,red,very thick] (0,0) -- (40:3.2) node[above right] {$k_F$};
+  \node at (0,-5.4) {\small filled Fermi circle ($\nu=1$)};
+ \end{scope}
+ \begin{scope}[xshift=4.6cm,yshift=-1.8cm,x=1.7cm,y=0.5cm]
+  \draw[->] (0,0) -- (2.9,0) node[right] {$n/n_c$};
+  \draw[->] (0,0) -- (0,7.2) node[above] {$E_F/E_1$};
+  \draw[dashed,gray] (0,4) -- (2.7,4); \draw[dashed,gray] (1,0) -- (1,4);
+  \draw[very thick,blue] (0,1) -- (1,4) -- (2.5,6.25);
+  \node[left] at (0,1) {\small$1$}; \node[left] at (0,4) {\small$4$};
+  \node[below] at (1,0) {\small 1};
+  \node[blue,right,font=\scriptsize] at (0.5,1.9) {slope $\pi\hbar^2/m$};
+  \node[blue,below right,font=\scriptsize,align=left] at (1.25,4.1) {2nd subband fills:\\ DOS doubles, slope halves};
+  \node at (1.4,-1.7) {\small $E_F$ vs.\ density};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\intuition{$n_c$ does not depend on $m$: a heavier mass lowers the level spacing ($\propto 1/m$) but raises the DOS ($\propto m$) by the same factor.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 2 --- Triangular lattice}
+\toolkit{triangular Bravais lattice, six nearest neighbours at distance $a$.}
+{$\vb a_i\cdot\vb b_j = 2\pi\delta_{ij}$; $\vb b_1 = 2\pi\frac{\vb a_2\times\vb a_3}{\vb a_1\cdot(\vb a_2\times\vb a_3)}$ (cyclic), with $\vb a_3=\uv z$ in 2D; 1st BZ $=$ Wigner--Seitz cell of the reciprocal lattice.}
+{a choice of $\vb a_1,\vb a_2$; $\vb b_1,\vb b_2$ and the reciprocal lattice type/orientation; BZ shape.}
+
+
+\paragraph{(a) Primitive vectors.}
+\[
+\vb a_1 = a\,(1,0),\qquad \vb a_2 = a\left(\tfrac12,\tfrac{\sqrt3}{2}\right),
+\qquad A_{\text{cell}} = |\vb a_1\times\vb a_2| = \tfrac{\sqrt3}{2}a^2 .
+\]
+
+\paragraph{(b) Reciprocal lattice.}
+Use the 3D formula with $\vb a_3 = \uv z$:
+\[
+\vb b_1 = 2\pi\frac{\vb a_2\times\uv z}{\vb a_1\cdot(\vb a_2\times\uv z)},\qquad
+\vb b_2 = 2\pi\frac{\uv z\times\vb a_1}{\vb a_1\cdot(\vb a_2\times\uv z)}
+\]
+Step by step:
+\[
+\vb a_2\times\uv z = a\left(\tfrac12,\tfrac{\sqrt3}{2},0\right)\times(0,0,1) = a\left(\tfrac{\sqrt3}{2},\,-\tfrac12,\,0\right),
+\qquad
+\uv z\times\vb a_1 = (0,0,1)\times a(1,0,0) = a\,(0,1,0),
+\]
+\[
+\vb a_1\cdot(\vb a_2\times\uv z) = a\cdot a\tfrac{\sqrt3}{2} = \tfrac{\sqrt3}{2}a^2 = A_{\text{cell}},
+\quad\Rightarrow\quad
+\vb b_1 = \frac{2\pi\,a(\frac{\sqrt3}{2},-\frac12)}{\frac{\sqrt3}{2}a^2},\quad
+\vb b_2 = \frac{2\pi\,a(0,1)}{\frac{\sqrt3}{2}a^2}.
+\]
+Simplifying:
+\[
+\vb b_1 = \frac{2\pi}{a}\left(1,-\tfrac{1}{\sqrt3}\right),\qquad
+\vb b_2 = \frac{2\pi}{a}\left(0,\tfrac{2}{\sqrt3}\right),
+\qquad |\vb b_1| = |\vb b_2| = \frac{4\pi}{\sqrt3\,a}.
+\]
+Check: $\vb a_1\cdot\vb b_1 = 2\pi$, $\vb a_2\cdot\vb b_1 = 2\pi(\tfrac12-\tfrac12)=0$, $\vb a_1\cdot\vb b_2 = 0$, $\vb a_2\cdot\vb b_2 = 2\pi$. \checkmark
+
+$\vb b_1\cdot\vb b_2 = \left(\frac{2\pi}{a}\right)^2\left(1\cdot0 - \frac{1}{\sqrt3}\cdot\frac{2}{\sqrt3}\right) = -\frac23\left(\frac{2\pi}{a}\right)^2$ and $|\vb b|^2 = \frac43\left(\frac{2\pi}{a}\right)^2$.
+So $\cos\angle(\vb b_1,\vb b_2) = -\tfrac12$, and the angle is $120^\circ$; equivalently $\vb b_2$ and $\vb b_1+\vb b_2$ are $60^\circ$ apart.
+\result{The reciprocal lattice is again \textbf{triangular}, with lattice constant $\dfrac{4\pi}{\sqrt3 a}$, \textbf{rotated by $30^\circ$} relative to the direct lattice.}
+
+\paragraph{(c) First Brillouin zone.}
+Wigner--Seitz cell of the reciprocal lattice. This is a \textbf{regular hexagon} with:
+\begin{itemize}
+  \item edge midpoints (M) at $|\vb b|/2 = \dfrac{2\pi}{\sqrt3 a}$, pointing along $\pm\vb b_i$;
+  \item corners (K) at $\dfrac{4\pi}{3a}$, pointing along the direct-lattice bond directions ($0^\circ, 60^\circ,\dots$);
+\end{itemize}
+\emph{How to get the numbers.}
+\begin{itemize}
+  \item The six nearest reciprocal points are $\pm\vb b_1$, $\pm\vb b_2$, $\pm(\vb b_1+\vb b_2)$, all at distance $|\vb b|$.
+  \item The BZ edges are their perpendicular bisectors, so each edge midpoint M is at $|\vb b|/2$.
+  \item A corner K lies $30^\circ$ away from the neighbouring M, so $|\Gamma\text{K}| = \frac{|\Gamma\text{M}|}{\cos30^\circ} = \frac{2\pi}{\sqrt3 a}\cdot\frac{2}{\sqrt3} = \frac{4\pi}{3a}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  % ---- direct lattice ----
+  \begin{scope}[scale=0.9]
+    \clip (-2.6,-1.9) rectangle (3.1,2.2);
+    \foreach \i in {-4,...,4} \foreach \j in {-3,...,3}
+      \fill[blue!70!black] ({\i+0.5*\j},{0.866*\j}) circle (2.2pt);
+    \fill[blue!15,opacity=0.7] (0,0) -- (1,0) -- (1.5,0.866) -- (0.5,0.866) -- cycle;
+    \draw[->,very thick,red] (0,0) -- (1,0) node[below] {$\vb a_1$};
+    \draw[->,very thick,red] (0,0) -- (0.5,0.866) node[above left] {$\vb a_2$};
+  \end{scope}
+  \node at (0.3,-2.6) {direct lattice (shaded = primitive cell)};
+  % ---- Brillouin zone ----
+  \begin{scope}[xshift=7.3cm,scale=1.9]
+    % six nearest reciprocal lattice points (+-b1, +-b2, +-(b1+b2)) at radius 1.155
+    \foreach \ang in {-30,30,90,150,210,270}{
+      \draw[gray!60,dashed] (0,0) -- (\ang:1.155);
+      \fill[gray] (\ang:1.155) circle (1.2pt);
+    }
+    \draw[thick,fill=orange!20] (0:0.667) -- (60:0.667) -- (120:0.667) -- (180:0.667)
+                              -- (240:0.667) -- (300:0.667) -- cycle;
+    \draw[->,very thick,red] (0,0) -- (1,-0.577) node[right] {$\vb b_1$};
+    \draw[->,very thick,red] (0,0) -- (0,1.155) node[above] {$\vb b_2$};
+    \fill (0,0) circle (1pt) node[below left] {$\Gamma$};
+    \fill (0:0.667) circle (1pt) node[above right] {K};
+    \fill (30:0.577) circle (1pt) node[above right] {M};
+  \end{scope}
+  \node at (7.3,-2.6) {reciprocal lattice + 1st BZ (hexagon)};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.7]
+ \draw[->,very thick,blue] (0,0) -- (1,0) node[below] {$\vb a_1$};
+ \draw[->,very thick,blue] (0,0) -- (60:1) node[above right] {$\vb a_2$};
+ \draw[->,very thick,red] (0,0) -- (-30:1.15) node[right] {$\vb b_1$};
+ \draw[->,very thick,red] (0,0) -- (90:1.15) node[above] {$\vb b_2$};
+ \draw ($(60:0.16)$) -- ($(60:0.16)+(-30:0.16)$) -- (-30:0.16);
+ \draw (0.14,0) -- (0.14,0.14) -- (0,0.14);
+ \draw[gray] (0:0.5) arc (0:-30:0.5); \node[font=\scriptsize] at (-15:0.66) {$30^\circ$};
+ \node[right,align=left,font=\small] at (1.5,0.35) {$\vb b_1\perp\vb a_2$, \ $\vb b_2\perp\vb a_1$\\
+   (right-angle marks)\\ reciprocal set = direct set\\ rotated by $30^\circ$ (lengths differ)};
+\end{tikzpicture}
+\end{center}
+\intuition{Each $\vb b_i$ is perpendicular to one of the $\vb a_j$ ($j\neq i$).
+Turning the $60^\circ$ pair of $\vb a$'s into perpendiculars gives a $120^\circ$ pair, which is the same triangular lattice turned by $30^\circ$.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 3 --- Simple cubic and bcc}
+\toolkit{simple cubic and body-centred cubic lattices, cube side $a$.}
+{the reciprocal-vector formula (as in Ex.~2); standard primitive vectors of sc and bcc; the fcc primitive vectors $\frac A2(0,1,1),\dots$ (to recognise the result).}
+{$\vb b_1,\vb b_2,\vb b_3$ for both lattices and the reciprocal lattice type.}
+
+
+Recipe: $\vb b_1 = 2\pi\dfrac{\vb a_2\times\vb a_3}{V},\;\vb b_2 = 2\pi\dfrac{\vb a_3\times\vb a_1}{V},\;\vb b_3 = 2\pi\dfrac{\vb a_1\times\vb a_2}{V}$, with $V = \vb a_1\cdot(\vb a_2\times\vb a_3)$.
+
+\paragraph{(i) Simple cubic.} $\vb a_1 = a\uv x,\ \vb a_2 = a\uv y,\ \vb a_3 = a\uv z$, $V=a^3$.
+\[
+\vb b_1 = 2\pi\frac{a^2\uv x}{a^3} = \frac{2\pi}{a}\uv x,\quad
+\vb b_2 = \frac{2\pi}{a}\uv y,\quad \vb b_3 = \frac{2\pi}{a}\uv z .
+\]
+\result{SC $\;\to\;$ \textbf{simple cubic} with lattice constant $2\pi/a$.}
+
+\paragraph{(ii) Body-centred cubic} (conventional cube side $a$).
+Symmetric choice, pointing from a corner to three body centres:
+\[
+\vb a_1 = \tfrac a2(-1,1,1),\quad \vb a_2 = \tfrac a2(1,-1,1),\quad \vb a_3 = \tfrac a2(1,1,-1),
+\qquad V = \tfrac{a^3}{2}\ \ (\text{2 atoms per cube}).
+\]
+\begin{align*}
+\vb a_2\times\vb a_3 &= \tfrac{a^2}{4}\big((-1)(-1)-(1)(1),\ (1)(1)-(1)(-1),\ (1)(1)-(-1)(1)\big)
+= \tfrac{a^2}{2}(0,1,1),\\
+\vb b_1 &= 2\pi\frac{\tfrac{a^2}{2}(0,1,1)}{\tfrac{a^3}{2}} = \frac{2\pi}{a}(0,1,1).
+\end{align*}
+Volume: $V = \vb a_1\cdot(\vb a_2\times\vb a_3) = \frac a2(-1,1,1)\cdot\frac{a^2}{2}(0,1,1) = \frac{a^3}{4}(0+1+1) = \frac{a^3}{2}$.\\
+The other two cross products, using $(\vb u\times\vb w)_x = u_yw_z-u_zw_y$ and cyclic permutations:
+\begin{align*}
+\vb a_3\times\vb a_1 &= \tfrac{a^2}{4}\big((1)(1)-(-1)(1),\ (-1)(-1)-(1)(1),\ (1)(1)-(1)(-1)\big) = \tfrac{a^2}{2}(1,0,1),\\
+\vb a_1\times\vb a_2 &= \tfrac{a^2}{4}\big((1)(1)-(1)(-1),\ (1)(1)-(-1)(1),\ (-1)(-1)-(1)(1)\big) = \tfrac{a^2}{2}(1,1,0).
+\end{align*}
+Multiplying each by $2\pi/V = 4\pi/a^3$:
+\[
+\vb b_1 = \frac{2\pi}{a}(0,1,1),\qquad \vb b_2 = \frac{2\pi}{a}(1,0,1),\qquad \vb b_3 = \frac{2\pi}{a}(1,1,0).
+\]
+These are exactly the fcc primitive vectors $\frac{A}{2}(0,1,1),\dots$ with $A/2 = 2\pi/a$.
+\result{BCC (side $a$) $\;\to\;$ \textbf{FCC} with conventional cube side $4\pi/a$. (And FCC $\to$ BCC.)}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x={(-0.5cm,-0.38cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.8]
+ % SC
+ \begin{scope}
+  \unitcube[gray]
+  \foreach \x in {0,1} \foreach \y in {0,1} \foreach \z in {0,1} \shade[ball color=blue!60] (\x,\y,\z) circle (1.6pt);
+  \draw[->,very thick,red] (0,0,0) -- (1,0,0) node[below left] {$\vb a_1$};
+  \draw[->,very thick,red] (0,0,0) -- (0,1,0) node[below] {$\vb a_2$};
+  \draw[->,very thick,red] (0,0,0) -- (0,0,1) node[left] {$\vb a_3$};
+  \node at (0.5,0.5,-0.55) {\small SC};
+ \end{scope}
+ % BCC
+ \begin{scope}[shift={(0,2.7,0)}]
+  \unitcube[gray]
+  \foreach \x in {0,1} \foreach \y in {0,1} \foreach \z in {0,1} \shade[ball color=blue!60] (\x,\y,\z) circle (1.6pt);
+  \shade[ball color=orange] (0.5,0.5,0.5) circle (2pt);
+  \draw[->,very thick,red] (0.5,0.5,0.5) -- (0,1,1);
+  \draw[->,very thick,red] (0.5,0.5,0.5) -- (1,0,1);
+  \draw[->,very thick,red] (0.5,0.5,0.5) -- (1,1,0);
+  \node at (0.5,0.5,-0.55) {\small BCC};
+ \end{scope}
+ % FCC reciprocal
+ \begin{scope}[shift={(0,5.4,0)}]
+  \unitcube[gray]
+  \foreach \x in {0,1} \foreach \y in {0,1} \foreach \z in {0,1} \shade[ball color=green!50!black] (\x,\y,\z) circle (1.6pt);
+  \foreach \p in {(0.5,0.5,0),(0.5,0.5,1),(0.5,0,0.5),(0.5,1,0.5),(0,0.5,0.5),(1,0.5,0.5)}
+     \shade[ball color=green!70] \p circle (1.6pt);
+  \draw[->,very thick,red] (0,0,0) -- (0,0.5,0.5);
+  \draw[->,very thick,red] (0,0,0) -- (0.5,0,0.5);
+  \draw[->,very thick,red] (0,0,0) -- (0.5,0.5,0);
+  \node at (0.5,0.5,-0.55) {\small FCC (reciprocal of BCC)};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\intuition{A real-space lattice that is ``denser along the body diagonals'' (bcc) has lattice \emph{planes} that are densest along the face diagonals, so its reciprocal lattice is fcc.
+Reciprocal lattice points are labels for families of lattice planes.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 4 --- The CuO$_2$ plane}
+\toolkit{square lattice of Cu with O at the midpoint of every Cu--Cu bond.}
+{crystal $=$ Bravais lattice $+$ basis; the reciprocal-vector formula; point group $=$ all rotations/reflections about a point that map the structure onto itself ($C_{nv}$ notation).}
+{unit cell, $\vb a_1,\vb a_2$; $\vb b_1,\vb b_2$; the point group.}
+
+
+\paragraph{(a) Unit cell and primitive vectors.}
+The O atoms are \emph{not} translation-equivalent to Cu, so the Bravais lattice is the square lattice of Cu sites (spacing $a$ = Cu--Cu distance):
+\[
+\vb a_1 = a\,\uv x,\qquad \vb a_2 = a\,\uv y,
+\]
+with a 3-atom \textbf{basis}: Cu at $(0,0)$, O at $(\tfrac a2,0)$, O at $(0,\tfrac a2)$.
+Stoichiometry check: $1$ Cu $+\ 4\times\frac12$ O (shared bonds) $=$ CuO$_2$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \fill[yellow!25] (0,0) rectangle (1,1);
+  \draw[dashed,thick] (0,0) rectangle (1,1);
+  \foreach \x in {-1,0,1,2} \foreach \y in {-1,0,1,2}{
+    \draw[gray!60] (\x,\y) -- ++(1,0);
+    \draw[gray!60] (\x,\y) -- ++(0,1);
+  }
+  \foreach \x in {-1,0,1,2} \foreach \y in {-1,0,1,2}{
+    \ifnum\x<2 \fill[blue] (\x+0.5,\y) circle (2.2pt); \fi
+    \ifnum\y<2 \fill[blue] (\x,\y+0.5) circle (2.2pt); \fi
+    \fill[red] (\x,\y) circle (3.5pt);
+  }
+  \draw[->,very thick,black] (0,0) -- (1,0) node[midway,below=2pt] {$\vb a_1$};
+  \draw[->,very thick,black] (0,0) -- (0,1) node[midway,left=2pt] {$\vb a_2$};
+  \node[red,right] at (3.0,1.2) {$\bullet$ Cu};
+  \node[blue,right] at (3.0,0.7) {$\bullet$ O};
+  \node[right,align=left] at (3.0,0.0) {\small shaded: primitive cell\\\small = 1 Cu + 2 O};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(b) Reciprocal lattice and point group.}
+\[
+\vb b_1 = \frac{2\pi}{a}\uv x,\qquad \vb b_2 = \frac{2\pi}{a}\uv y
+\]
+This is a square lattice with lattice constant $2\pi/a$.
+
+\result{Point group (about a Cu site) = $\mathbf{C_{4v}}$ (= $4mm$), with 8 operations:\\
+$E$,\ $C_4, C_4^{-1}$,\ $C_2$,\ 2 mirrors along the Cu--O bonds ($x$, $y$),\ 2 diagonal mirrors.}
+The diagonal mirror swaps the two O sites, which is allowed because both are O.
+If the plane is treated as a 3D slab (adding $z\to -z$), the group becomes $D_{4h}$ ($4/mmm$).
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \begin{scope}[scale=1.4]
+  \foreach \i in {-1,0,1} \foreach \j in {-1,0,1} \fill[gray] (\i,\j) circle (1.4pt);
+  \draw[thick,fill=orange!15] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[->,red,thick] (0,0)--(1,0) node[below right] {$\vb b_1$};
+  \draw[->,red,thick] (0,0)--(0,1) node[above left] {$\vb b_2$};
+  \draw[blue,thick] (0,0)--(0.5,0)--(0.5,0.5)--cycle;
+  \fill (0,0) circle (1pt) node[below left] {$\Gamma$};
+  \fill (0.5,0) circle (1pt) node[below right] {X};
+  \fill (0.5,0.5) circle (1pt) node[above right] {M};
+  \node[align=center] at (0,-1.55) {\small square BZ\\ \small X $=(\frac{\pi}{a},0)$, M $=(\frac{\pi}{a},\frac{\pi}{a})$};
+ \end{scope}
+ \begin{scope}[xshift=7cm,scale=1.3]
+  \foreach \ang in {0,45,90,135} \draw[dashed,gray] (\ang:1.15) -- (\ang+180:1.15);
+  \foreach \p in {(1,0),(-1,0),(0,1),(0,-1)} \fill[blue] \p circle (2.5pt);
+  \foreach \p in {(1,1),(-1,1),(1,-1),(-1,-1)} \fill[red] \p circle (3.5pt);
+  \fill[red] (0,0) circle (3.5pt);
+  \draw[->,thick,green!50!black] (0.45,0) arc (0:90:0.45);
+  \node[green!50!black,font=\scriptsize] at (0.5,0.5) {$C_4$};
+  \node[align=center] at (0,-1.6) {\small 4 mirror lines (dashed)\\ \small $+\ C_4$ about Cu $\Rightarrow C_{4v}$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\intuition{The basis changes what is in the cell, not the translations.
+So the reciprocal lattice is the same as for a plain Cu square lattice.
+The O atoms only change the \emph{structure factor}, which affects the intensities of diffraction peaks.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 5 --- Conductivity tensor and symmetry}
+\toolkit{a $2\times2$ conductivity tensor; (i) a mirror symmetry, (ii) a 3-fold rotation.}
+{Neumann's principle $\sigma = R\sigma R^T$ for every symmetry operation $R$; mirror matrix $\mathrm{diag}(-1,1)$; rotation matrix $R(\theta)$; (Onsager $\sigma_{ij}(\vb B)=\sigma_{ji}(-\vb B)$, only for interpretation).}
+{the most general $\sigma$ in each case.}
+
+
+\textbf{Neumann's principle:} a property tensor must be invariant under every operation $R$ of the point group.
+For a rank-2 tensor ($\vb j = \sigma\vb E$, with both $\vb j$ and $\vb E$ transforming as vectors):
+\[
+\sigma = R\,\sigma\,R^{T}.
+\]
+
+\paragraph{(i) Mirror.} Take the mirror line along $y$, so $x\to -x$: $R = \mathrm{diag}(-1,1)$.
+Multiplying out in two steps:
+\[
+R\sigma = \begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}\sigma_{xx}&\sigma_{xy}\\\sigma_{yx}&\sigma_{yy}\end{pmatrix}
+= \begin{pmatrix}-\sigma_{xx}&-\sigma_{xy}\\\sigma_{yx}&\sigma_{yy}\end{pmatrix},
+\qquad
+(R\sigma)R^T = \begin{pmatrix}-\sigma_{xx}&-\sigma_{xy}\\\sigma_{yx}&\sigma_{yy}\end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}.
+\]
+\[
+R\sigma R^T = \begin{pmatrix}\sigma_{xx} & -\sigma_{xy}\\ -\sigma_{yx} & \sigma_{yy}\end{pmatrix}
+\stackrel{!}{=} \sigma
+\;\Rightarrow\; \sigma_{xy}=\sigma_{yx}=0 .
+\]
+\result{$\sigma = \begin{pmatrix}\sigma_{xx} & 0\\ 0 & \sigma_{yy}\end{pmatrix}$ \quad (2 independent components; anisotropy $\sigma_{xx}\neq\sigma_{yy}$ allowed).}
+
+\paragraph{(ii) 3-fold rotation.} $R = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$, with $\theta = 120^\circ$.
+Decompose any $2\times2$ tensor as
+\[
+\sigma = \sigma_0\,\mathbf 1 + \sigma_H\underbrace{\begin{pmatrix}0&1\\-1&0\end{pmatrix}}_{J}
++ \underbrace{\begin{pmatrix}p&q\\q&-p\end{pmatrix}}_{S\ \text{(sym.\ traceless)}} .
+\]
+In 2D, $R$ commutes with $\mathbf 1$ and $J$ (both are themselves rotations), so those parts are invariant.
+(Explicitly, $R J R^T = J R R^T = J$.)\\
+\emph{The symmetric traceless part.} Write $c=\cos\theta$, $s=\sin\theta$:
+\[
+RS = \begin{pmatrix}cp-sq & cq+sp\\ sp+cq & sq-cp\end{pmatrix},
+\qquad
+RSR^T = \begin{pmatrix}p(c^2-s^2)-2csq & 2csp+q(c^2-s^2)\\ 2csp+q(c^2-s^2) & -p(c^2-s^2)+2csq\end{pmatrix}.
+\]
+With $c^2-s^2=\cos2\theta$ and $2cs = \sin2\theta$, this is again of the form $S(p',q')$:
+\[
+\begin{pmatrix}p'\\q'\end{pmatrix} = \begin{pmatrix}\cos2\theta&-\sin2\theta\\\sin2\theta&\cos2\theta\end{pmatrix}\begin{pmatrix}p\\q\end{pmatrix}.
+\]
+So $(p,q)$ rotates by $2\theta$; it is a ``spin-2'' object.
+Invariance requires $(p',q') = (p,q)$.
+A rotation by $2\theta = 240^\circ$ leaves only the zero vector fixed, so $p=q=0$.
+\result{$\sigma = \begin{pmatrix}\sigma_0 & \sigma_H\\ -\sigma_H & \sigma_0\end{pmatrix}$:
+\quad $\sigma_{xx}=\sigma_{yy}$,\ \ $\sigma_{xy}=-\sigma_{yx}$.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+ \begin{scope}
+  \draw[dashed,gray] (0,-1.3) -- (0,1.3) node[above,font=\scriptsize] {mirror};
+  \draw[thick,blue] (0,0) ellipse (1.4 and 0.8);
+  \draw[->,thick] (0,0) -- (40:1) node[above,font=\small] {$\vb E$};
+  \draw[->,thick,red] (0,0) -- (1.072,0.514) node[right,font=\small] {$\vb j$};
+  \node[align=center,font=\small] at (0,-1.7) {mirror: $\vb j$ for unit $\vb E$ traces an ellipse\\ with axes along/perp.\ to the mirror};
+ \end{scope}
+ \begin{scope}[xshift=5cm]
+  \draw[gray!60] (90:1.25) -- (210:1.25) -- (330:1.25) -- cycle;
+  \draw[thick,blue] (0,0) circle (1.1);
+  \draw[->,thick] (0,0) -- (40:0.95) node[above,font=\small] {$\vb E$};
+  \draw[->,thick,red] (0,0) -- (25:1.1) node[right,font=\small] {$\vb j$};
+  \node[align=center,font=\small] at (0,-1.7) {$C_3$: a circle (isotropic);\\ $\sigma_H\neq0$ only rotates $\vb j$ away from $\vb E$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\intuition{With $C_3$ the crystal conducts equally in every in-plane direction.
+The antisymmetric part $\sigma_H$ is a Hall conductivity; it vanishes unless time reversal is broken (e.g.\ by a magnetic field).}
+
+% ==================================================================
+\newpage
+\section{Problem Set 2 --- Elastic scattering}
+% ==================================================================
+
+\intuition{\textbf{The whole problem set in four lines.}
+\textbf{(1)} Peaks appear only when $\Delta\vb k = \vb k'-\vb k = \vb G$ (Laue). This is equivalent to Bragg, $2d\sin\vartheta = n\lambda$, because $|\vb G_{hkl}| = 2\pi n/d_{hkl}$.
+\textbf{(2)} The positions follow from $\sin^2\vartheta = \lambda^2|\vb G|^2/16\pi^2$, and they depend on the lattice only.
+\textbf{(3)} The heights follow from $I\propto|S(\vb G)|^2$, and they depend on the basis.
+\textbf{(4)} $S = \sum_\alpha f_\alpha e^{i\vb G\cdot\vb\tau_\alpha}$ is a sum of phasors, one per atom in the cell. If they add to zero, a peak that the lattice allows is \emph{extinct}.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 1 --- Miller indices in a 2D rectangular lattice}
+\toolkit{$\vb a_1 = a\uv x$, $\vb a_2 = b\uv y$; the family $(h\,k)$ intercepts the axes at $a/h$, $b/k$; $\vb G_{hk} = 2\pi(\frac ha,\frac kb)$; $a=3.2$\,\AA, $b=4.5$\,\AA.}
+{equation of a line and its normal vector; distance between parallel lines $\frac{hx}{a}+\frac{ky}{b} = j$ and $=j+1$.}
+{the lines; $\vb G\perp$ lines and $d_{hk} = 2\pi/|\vb G_{hk}|$; $1/d_{hk}^2$; the four spacings.}
+
+
+\paragraph{(a) Lattice lines.}
+The family $(h\,k)$ is the set of lines $\dfrac{hx}{a} + \dfrac{ky}{b} = j$, $j\in\mathbb Z$.
+The line $j=0$ passes through the origin, and the line $j=1$ has intercepts $a/h$ and $b/k$.
+\begin{itemize}
+  \item $(1\,0)$: $x=0,\ x=a$ --- the vertical columns of points.
+  \item $(0\,1)$: $y=0,\ y=b$ --- the horizontal rows.
+  \item $(1\,1)$: $x/a+y/b = 0,\,1$ --- diagonals; the $j=1$ line passes through $(a,0)$ and $(0,b)$.
+  \item $(2\,1)$: $2x/a + y/b = 0,\,1$ --- steep lines. The $j=1$ intercept $a/2$ is \emph{not} a lattice point, but the line still passes through lattice points such as $(0,b)$ and $(a,-b)$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\def\A{0.62}\def\B{0.87}
+\foreach \lab/\sh in {(1\,0)/0,(0\,1)/3.3,(1\,1)/6.6,(2\,1)/9.9}{
+  \begin{scope}[xshift=\sh cm]
+    \foreach \i in {-1,...,2} \foreach \j in {-1,0,1} \fill[blue!60!black] (\i*\A,\j*\B) circle (1.6pt);
+    \draw[black,thick] (0,0) circle (3pt);
+    \node at (0.5*\A,-1.55) {$\lab$};
+  \end{scope}}
+\begin{scope}
+  \clip (-1.3*\A,-1.25*\B) rectangle (2.3*\A,1.25*\B);
+  \draw[red,thick] (0,-2) -- (0,2); \draw[red,thick,dashed] (\A,-2) -- (\A,2);
+\end{scope}
+\begin{scope}[xshift=3.3cm]
+  \clip (-1.3*\A,-1.25*\B) rectangle (2.3*\A,1.25*\B);
+  \draw[red,thick] (-2,0) -- (2,0); \draw[red,thick,dashed] (-2,\B) -- (2,\B);
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+  \clip (-1.3*\A,-1.25*\B) rectangle (2.3*\A,1.25*\B);
+  \draw[red,thick] ({-2*\A},{2*\B}) -- ({3*\A},{-3*\B});
+  \draw[red,thick,dashed] ({-2*\A},{3*\B}) -- ({3*\A},{-2*\B});
+\end{scope}
+\begin{scope}[xshift=9.9cm]
+  \clip (-1.3*\A,-1.25*\B) rectangle (2.3*\A,1.25*\B);
+  \draw[red,thick] ({-1.5*\A},{3*\B}) -- ({2.5*\A},{-5*\B});
+  \draw[red,thick,dashed] ({-1.5*\A},{4*\B}) -- ({2.5*\A},{-4*\B});
+\end{scope}
+\end{tikzpicture}\\
+{\small solid: $j=0$ (through the circled origin); dashed: $j=1$ (intercepts $a/h$, $b/k$).}
+\end{center}
+
+\paragraph{(b) $\vb G_{hk}\perp$ lines and $d_{hk} = 2\pi/|\vb G_{hk}|$.}
+With $\vb G_{hk} = 2\pi(h/a,\,k/b)$, every point on line $j$ satisfies
+\[
+\vb G_{hk}\cdot\vb r = 2\pi\Big(\frac{hx}{a}+\frac{ky}{b}\Big) = 2\pi j .
+\]
+Each line is therefore a level set of $\vb G\cdot\vb r$, so $\vb G$ is normal to it.
+Moving from line $j$ to line $j+1$ raises $\vb G\cdot\vb r$ by $2\pi$ along the normal, so $|\vb G|\,d_{hk} = 2\pi$. (This assumes $h,k$ coprime.)
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \def\A{0.9}\def\B{1.26}
+ \begin{scope}
+  \clip (-1.6*\A,-1.3*\B) rectangle (2.6*\A,1.5*\B);
+  \foreach \jj in {-2,...,3} \draw[red!60] ({-3*\A},{\B*(\jj+3)}) -- ({4*\A},{\B*(\jj-4)});
+  \foreach \i in {-2,...,3} \foreach \j in {-2,...,2} \fill[blue!60!black] (\i*\A,\j*\B) circle (1.6pt);
+ \end{scope}
+ \draw[->,very thick,green!50!black] (0,0) -- (1.723,1.231) node[right] {$\vb G_{11}$};
+ \draw[|<->|,thick] (-0.9,1.26) -- ++(0.552,0.394) node[midway,above left,font=\small] {$d_{11}$};
+ \node[right,align=left,font=\small] at (3,0.2) {lines: $\vb G\cdot\vb r = 2\pi j$\\ $\vb G\perp$ lines, \ $d = 2\pi/|\vb G|$};
+\end{tikzpicture}
+\end{center}
+\paragraph{(c)} $|\vb G_{hk}|^2 = 4\pi^2\left(\frac{h^2}{a^2}+\frac{k^2}{b^2}\right)$, which gives \;
+\fbox{$\dfrac{1}{d_{hk}^2} = \dfrac{h^2}{a^2}+\dfrac{k^2}{b^2}$}.
+
+\paragraph{(d)} With $a = 3.2$\,\AA\ and $b = 4.5$\,\AA:
+\begin{center}
+\begin{tabular}{c|cccc}
+$(hk)$ & $(10)$ & $(01)$ & $(11)$ & $(21)$\\\hline
+$d_{hk}$ [\AA] & $3.20$ & $\mathbf{4.50}$ & $2.61$ & $1.51$
+\end{tabular}
+\end{center}
+(Example: $d_{11} = \big(\frac{1}{3.2^2}+\frac{1}{4.5^2}\big)^{-1/2} = (0.0977+0.0494)^{-1/2}$\,\AA $= 2.61$\,\AA; \;
+$d_{21} = (4\cdot0.0977+0.0494)^{-1/2}$\,\AA $= 1.51$\,\AA.)\\
+$(0\,1)$ has the largest spacing.
+The area per lattice point is fixed: $ab = d_{hk}\times\ell_{hk}$, where $\ell_{hk}$ is the point spacing along a line.
+So the linear point density $1/\ell_{hk} = d_{hk}/(ab)$ is largest for the most widely spaced family. The $(0\,1)$ rows have points every $a = 3.2$\,\AA, the densest of the four.
+\intuition{Low indices mean dense lines, wide spacing, a short $\vb G$, a small Bragg angle and usually the strongest peaks.
+High indices mean sparse lines that are packed closely together.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 2 --- Graphene and hBN}
+\toolkit{honeycomb $=$ triangular lattice (constant $a$) $+$ 2-atom basis, nearest-neighbour distance $a/\sqrt3$; $S(\vb G) = \sum_\alpha f_\alpha e^{i\vb G\cdot\vb\tau_\alpha}$, $I\propto|S|^2$; $\sin^2\vartheta = \lambda^2|\vb G|^2/16\pi^2$; $f\propto Z$ with $Z_B=5$, $Z_N=7$.}
+{triangular reciprocal vectors (PS1, Ex.~2); $\vb a_i\cdot\vb b_j = 2\pi\delta_{ij}$; $|1+e^{i\varphi}|^2 = 2+2\cos\varphi$; powder intensity $\propto$ multiplicity $\times|S|^2$.}
+{$\vb a_i$, basis, $\vb b_i$, $|\vb G_{hk}|$; $S$ and intensity ratios for graphene and hBN; the $N$ mod 3 rule and the ring list.}
+
+
+\paragraph{(a) Lattice + basis.}
+The underlying lattice is triangular with lattice constant $a$ (the same as PS1, Ex.~2):
+\[
+\vb a_1 = a(1,0),\quad \vb a_2 = a\left(\tfrac12,\tfrac{\sqrt3}{2}\right);\qquad
+\vb\tau_A = 0,\quad \vb\tau_B = \tfrac{1}{3}(\vb a_1+\vb a_2) = a\left(\tfrac12,\tfrac{1}{2\sqrt3}\right),
+\]
+Check: $|\vb\tau_B| = a/\sqrt3$, which is the nearest-neighbour distance. \checkmark
+\[
+\vb b_1 = \frac{2\pi}{a}\Big(1,-\frac{1}{\sqrt3}\Big),\quad
+\vb b_2 = \frac{2\pi}{a}\Big(0,\frac{2}{\sqrt3}\Big),\qquad
+|\vb G_{hk}|^2 = \frac{16\pi^2}{3a^2}\,\big(h^2-hk+k^2\big),
+\]
+because
+\[
+|h\vb b_1+k\vb b_2|^2 = h^2|\vb b_1|^2 + k^2|\vb b_2|^2 + 2hk\,\vb b_1\cdot\vb b_2
+= |\vb b|^2\big(h^2+k^2-hk\big),
+\]
+with $|\vb b|^2 = \left(\frac{2\pi}{a}\right)^2\left(1+\frac13\right) = \frac{16\pi^2}{3a^2}$ and $\vb b_1\cdot\vb b_2 = -\frac12|\vb b|^2$ (PS1, Ex.~2).
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \begin{scope}
+  \clip (-1.2,-1.0) rectangle (3.4,2.0);
+  \foreach \i in {-3,...,4} \foreach \j in {-2,...,3}{
+    \coordinate (A) at ({\i+0.5*\j},{0.866*\j});
+    \coordinate (B) at ({\i+0.5*\j+0.5},{0.866*\j+0.2887});
+    \draw[gray] (B) -- ++(-0.5,-0.2887);
+    \draw[gray] (B) -- ++(0.5,-0.2887);
+    \draw[gray] (B) -- ++(0,0.577);
+  }
+  \foreach \i in {-3,...,4} \foreach \j in {-2,...,3}{
+    \fill[blue!70!black] ({\i+0.5*\j},{0.866*\j}) circle (2.4pt);
+    \fill[red!80!black] ({\i+0.5*\j+0.5},{0.866*\j+0.2887}) circle (2.4pt);
+  }
+  \fill[yellow!40,opacity=0.5] (0,0) -- (1,0) -- (1.5,0.866) -- (0.5,0.866) -- cycle;
+  \draw[->,very thick] (0,0) -- (1,0) node[below] {$\vb a_1$};
+  \draw[->,very thick] (0,0) -- (0.5,0.866) node[left] {$\vb a_2$};
+  \draw[->,thick,green!50!black] (0,0) -- (0.5,0.2887) node[above] {\footnotesize$\vb\tau_B$};
+  \end{scope}
+  \node[right,align=left] at (3.6,0.5) {\textcolor{blue!70!black}{$\bullet$} A (C / B)\\
+     \textcolor{red!80!black}{$\bullet$} B (C / N)\\ \small shaded cell: 1 A + 1 B};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(b) Graphene.}
+Use $\vb a_i\cdot\vb b_j = 2\pi\delta_{ij}$:
+\[
+\vb G\cdot\vb\tau_B = \tfrac13(h\vb b_1+k\vb b_2)\cdot(\vb a_1+\vb a_2)
+= \tfrac13\big(h\,\underbrace{\vb b_1\!\cdot\vb a_1}_{2\pi} + h\,\underbrace{\vb b_1\!\cdot\vb a_2}_{0} + k\,\underbrace{\vb b_2\!\cdot\vb a_1}_{0} + k\,\underbrace{\vb b_2\!\cdot\vb a_2}_{2\pi}\big)
+= \tfrac{2\pi}{3}(h+k),
+\]
+so
+\[
+S_{hk} = f\left(1 + e^{2\pi i (h+k)/3}\right),\qquad
+|S|^2 = 2f^2\left[1+\cos\tfrac{2\pi(h+k)}{3}\right]
+= \begin{cases} 4f^2, & h+k\equiv 0 \pmod 3\\ f^2, & \text{otherwise.}\end{cases}
+\]
+Here $|1+e^{i\varphi}|^2 = (1+e^{i\varphi})(1+e^{-i\varphi}) = 2+2\cos\varphi$, with $\varphi = \frac{2\pi}{3}(h+k)$.
+\begin{itemize}
+  \item If $h+k\equiv0 \pmod 3$, $\varphi$ is a multiple of $2\pi$, so $\cos\varphi=1$ and $|S|^2 = 4f^2$.
+  \item Otherwise $\varphi\equiv\pm\frac{2\pi}{3}$, so $\cos\varphi = -\frac12$ and $|S|^2 = 2f^2(1-\frac12) = f^2$.
+\end{itemize}
+\result{No extinction: the relative phase is only $0$ or $\pm120^\circ$, never $180^\circ$. \quad $I_{\text{strong}}:I_{\text{weak}} = 4:1$.}
+
+\paragraph{(c) hBN.}
+\[
+S = f_B + f_N\,e^{2\pi i(h+k)/3},\qquad
+|S|^2 = \begin{cases} (f_B+f_N)^2, & h+k\equiv 0\\ f_B^2+f_N^2-f_Bf_N, & \text{otherwise.}\end{cases}
+\]
+Derivation: $|f_B+f_Ne^{i\varphi}|^2 = f_B^2+f_N^2+f_Bf_N(e^{i\varphi}+e^{-i\varphi}) = f_B^2+f_N^2+2f_Bf_N\cos\varphi$, with $\cos\varphi = 1$ or $-\frac12$ as before.\\
+An extinction would need $f_B^2 + f_N^2 - f_Bf_N = (f_B-\tfrac12 f_N)^2+\tfrac34 f_N^2 = 0$, which only holds for $f_B = f_N = 0$.
+So there is \textbf{never} an extinction, for any ratio of $f_B$ to $f_N$, because the phase never reaches $\pi$.
+With $f\propto Z$:
+\result{$\dfrac{I_{\text{weak}}}{I_{\text{strong}}} = \dfrac{25+49-35}{(5+7)^2} = \dfrac{39}{144}\approx 0.27$ \quad (graphene: $0.25$).}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+ \begin{scope}
+  \draw[->,very thick,blue] (0,0) -- (1,0); \draw[->,very thick,red] (1,0) -- (2,0);
+  \draw[->,thick,dashed] (0,-0.2) -- (2,-0.2);
+  \node[align=center,font=\small] at (1,-0.75) {graphene, $h{+}k\equiv0$\\ $|S| = 2f$};
+ \end{scope}
+ \begin{scope}[xshift=3.3cm]
+  \draw[->,very thick,blue] (0,0) -- (1,0); \draw[->,very thick,red] (1,0) -- (0.5,0.866);
+  \draw[->,thick,dashed] (0,0) -- (0.5,0.866);
+  \draw[gray] (1.25,0) arc (0:120:0.25); \node[font=\scriptsize] at (1.4,0.35) {$120^\circ$};
+  \node[align=center,font=\small] at (0.6,-0.75) {graphene, otherwise\\ $|S| = f$};
+ \end{scope}
+ \begin{scope}[xshift=6.3cm]
+  \draw[->,very thick,blue] (0,0) -- (0.833,0); \draw[->,very thick,red] (0.833,0) -- (0.25,1.01);
+  \draw[->,thick,dashed] (0,0) -- (0.25,1.01);
+  \node[align=center,font=\small] at (0.6,-0.75) {hBN, weak peak\\ $|S|^2 = 39\,(f/Z)^2 \neq 0$};
+ \end{scope}
+ \node[font=\small] at (10.3,0.3) {\textcolor{blue}{$\to$} atom A};
+ \node[font=\small] at (10.3,-0.05) {\textcolor{red}{$\to$} atom B};
+ \node[font=\small] at (10.3,-0.4) {- - $\to$ sum $S$};
+\end{tikzpicture}
+\end{center}
+\intuition{Draw $S$ as two arrows added head to tail.
+For $h+k\equiv0$ the arrows are parallel.
+Otherwise they are $120^\circ$ apart, and the amplitude only partly cancels: $|1+e^{2\pi i/3}| = 1$.
+Full cancellation needs a $180^\circ$ phase, as in bcc with equal atoms; see Ex.~3.}
+
+\paragraph{(d) Dependence on $N$ mod 3, and powder rings.}
+$N = h^2-hk+k^2 = (h+k)^2 - 3hk \equiv (h+k)^2 \pmod 3$.
+Because 3 is prime, $N\equiv 0 \iff h+k\equiv0$ (strong); otherwise $(h+k)^2\equiv 1$, so $N\equiv 1$ (weak).
+$N\equiv 2$ never occurs.
+\emph{Ring positions:} $\sin^2\vartheta = \frac{\lambda^2|\vb G|^2}{16\pi^2} = \frac{\lambda^2}{16\pi^2}\cdot\frac{16\pi^2}{3a^2}N = \frac{\lambda^2 N}{3a^2}$.\\
+\emph{Ring intensities:} all $\vb G$ of equal length land on the same ring, so $I\propto p\,|S|^2$, where $p$ is the number of $(h,k)$ with that $N$.
+\begin{center}
+\begin{tabular}{ccccccc}
+$N$ & example $(hk)$ & $N$ mod 3 & $p$ & $|S|^2$ graphene & $I_{\text{rel}}$ graphene & $I_{\text{rel}}$ hBN\\\hline
+1 & $(1\,0)$ & 1 & 6 & $f^2$ & 0.25 & 0.27\\
+3 & $(2\,1)$ & 0 & 6 & $4f^2$ & \textbf{1} & \textbf{1}\\
+4 & $(2\,0)$ & 1 & 6 & $f^2$ & 0.25 & 0.27\\
+7 & $(3\,1)$ & 1 & 12 & $f^2$ & 0.5 & 0.54\\
+9 & $(3\,0)$ & 0 & 6 & $4f^2$ & 1 & 1\\
+12 & $(4\,2)$ & 0 & 6 & $4f^2$ & 1 & 1\\
+13 & $(4\,1)$ & 1 & 12 & $f^2$ & 0.5 & 0.54
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------------
+\begin{center}
+\begin{tikzpicture}
+ \fill[black!85] (-2.3,-2.3) rectangle (2.3,2.3);
+ \foreach \N/\I in {1/0.25,3/1,4/0.25,7/0.5,9/1,12/1,13/0.5}{
+   \pgfmathsetmacro{\rad}{0.58*sqrt(\N)}
+   \pgfmathsetmacro{\lw}{0.3+2.2*\I}
+   \draw[white,line width=\lw pt] (0,0) circle (\rad);
+   \node[right,font=\scriptsize] at ({2.4},{0.58*sqrt(\N)-0.85}) {};
+ }
+ \fill[white] (0,0) circle (2pt);
+ \foreach \N in {1,3,4,7,9,12,13} \node[font=\tiny,anchor=west] at (2.35,{0.58*sqrt(\N)}) {$N{=}\N$};
+ \foreach \N in {1,3,4,7,9,12,13} \draw[gray] (2.3,{0.58*sqrt(\N)}) -- (2.35,{0.58*sqrt(\N)});
+\end{tikzpicture}\\
+{\small Simulated graphene powder rings (radius $\propto\sqrt N$, thickness $\propto p|S|^2$). The thick rings are $N\equiv0$ (mod 3). hBN looks almost the same.}
+\end{center}
+
+\subsection{Exercise 3 --- Powder patterns: sc and fcc}
+\toolkit{sc primitive vectors; fcc primitive vectors $\frac a2[011],\frac a2[101],\frac a2[110]$; $\sin^2\vartheta = \lambda^2|\vb G|^2/16\pi^2$; four peak angles, $\lambda = 1.54$\,\AA.}
+{the reciprocal-vector formula; conventional fcc cell $=$ sc $+$ 4-atom basis; structure factor $S$; Legendre's three-square theorem; the bcc rule ($h{+}k{+}l$ even), for identification.}
+{$|\vb G|$ and the allowed $N$ for sc and fcc; the extinctions from the 4-atom basis; the lattice type and $a$.}
+
+
+\paragraph{(a) Simple cubic.} $\vb b_i = \frac{2\pi}{a}\uv x_i$, so $\vb G_{hkl} = \frac{2\pi}{a}(h,k,l)$ and $|\vb G| = \frac{2\pi}{a}\sqrt{h^2+k^2+l^2}$. Then
+\[
+\sin^2\vartheta = \frac{\lambda^2|\vb G|^2}{16\pi^2} = \frac{\lambda^2}{4a^2}N,\qquad N = h^2+k^2+l^2 .
+\]
+$N$ can be any sum of three squares.
+By Legendre's three-square theorem, the numbers $4^p(8q+7)$ can never be written that way.
+\result{SC: $N = 1,2,3,4,5,6,8,9,10,11,12,13,14,16$. \quad Missing up to 16: $\mathbf{7,\ 15}$.}
+
+\paragraph{(b) FCC.} With the primitive vectors given (the reverse of PS1, Ex.~3):
+Steps: $\vb a_2\times\vb a_3 = \frac{a^2}{4}(1,0,1)\times(1,1,0) = \frac{a^2}{4}\big(0\cdot0-1\cdot1,\ 1\cdot1-1\cdot0,\ 1\cdot1-0\cdot1\big) = \frac{a^2}{4}(-1,1,1)$.\\
+$V = \vb a_1\cdot(\vb a_2\times\vb a_3) = \frac a2(0,1,1)\cdot\frac{a^2}{4}(-1,1,1) = \frac{a^3}{4}$.\\
+Then $\vb b_1 = 2\pi\frac{a^2(-1,1,1)/4}{a^3/4} = \frac{2\pi}{a}(-1,1,1)$, and the others follow cyclically:
+\[
+\vb b_1 = \frac{2\pi}{a}(-1,1,1),\quad \vb b_2 = \frac{2\pi}{a}(1,-1,1),\quad \vb b_3 = \frac{2\pi}{a}(1,1,-1)\qquad(\text{a bcc lattice}),
+\]
+\[
+\vb G_{hkl} = \frac{2\pi}{a}(u,v,w),\quad u = -h+k+l,\ v = h-k+l,\ w = h+k-l .
+\]
+Expanding term by term:
+\begin{align*}
+(-h+k+l)^2 &= h^2+k^2+l^2 - 2hk - 2hl + 2kl,\\
+(h-k+l)^2 &= h^2+k^2+l^2 - 2hk + 2hl - 2kl,\\
+(h+k-l)^2 &= h^2+k^2+l^2 + 2hk - 2hl - 2kl.
+\end{align*}
+Summing: $3(h^2+k^2+l^2) - 2hk - 2hl - 2kl$.
+\[
+|\vb G_{hkl}|^2 = \frac{4\pi^2}{a^2}\left[3(h^2+k^2+l^2)-2(hk+kl+lh)\right] = \frac{4\pi^2}{a^2}N .
+\]
+\emph{Which $N$?} Since $u+v = 2l$, $v+w = 2h$ and $u+w = 2k$, the integers $u,v,w$ all have the \emph{same parity}.
+Conversely, any same-parity triple gives integers $h = (v+w)/2$, etc.
+So $N = u^2+v^2+w^2$ with $u,v,w$ either
+\begin{itemize}
+  \item all odd: $N\equiv 3 \pmod 8$, i.e.\ $3, 11, 19,\dots$; or
+  \item all even: $N = 4\times(\text{sc value})$, i.e.\ $4, 8, 12, 16, 20,\dots$
+\end{itemize}
+\result{FCC: $N = 3, 4, 8, 11, 12, (16, 19, 20,\dots)$. \quad Missing up to 12: $1,2,5,6,7,9,10$.}
+
+\emph{Conventional cell.} Use a simple cubic lattice of side $a$, with $\vb G = \frac{2\pi}{a}(h,k,l)$ and the 4-atom basis
+\[
+\vb\tau = 0,\ \tfrac a2(0,1,1),\ \tfrac a2(1,0,1),\ \tfrac a2(1,1,0):
+\]
+Phases: $\vb G\cdot\tfrac a2(0,1,1) = \tfrac{2\pi}{a}\tfrac a2(k+l) = \pi(k+l)$, so $e^{i\pi(k+l)} = (-1)^{k+l}$, and similarly for the other two atoms.
+\[
+S_{hkl} = f\left[1 + e^{i\pi(k+l)} + e^{i\pi(h+l)} + e^{i\pi(h+k)}\right]
+= \begin{cases}4f, & h,k,l \text{ all even or all odd}\\ 0, & \text{mixed parity.}\end{cases}
+\]
+With mixed parity, exactly two of the three pairwise sums are odd, so $S = f(1+1-1-1) = 0$.
+The surviving $N = h^2+k^2+l^2$ come from $(111)$, $(200)$, $(220)$, $(311)$, $(222)$, $(400)$, giving $3,4,8,11,12,16$. This is \textbf{exactly the primitive-cell list}.
+\begin{center}
+\begin{tikzpicture}[x={(-0.5cm,-0.38cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=2]
+  \unitcube[gray]
+  \foreach \x in {0,1} \foreach \y in {0,1} \foreach \z in {0,1} \shade[ball color=gray!40] (\x,\y,\z) circle (1.5pt);
+  \foreach \p in {(0.5,0.5,1),(0.5,1,0.5),(1,0.5,0.5)} \shade[ball color=gray!40] \p circle (1.5pt);
+  \foreach \p in {(0,0,0),(0,0.5,0.5),(0.5,0,0.5),(0.5,0.5,0)} \shade[ball color=red] \p circle (2.2pt);
+  \draw[->,red!70!black,thick] (0,0,0) -- (0,0.5,0.5);
+  \draw[->,red!70!black,thick] (0,0,0) -- (0.5,0,0.5);
+  \draw[->,red!70!black,thick] (0,0,0) -- (0.5,0.5,0);
+  \node[right,align=left,font=\small] at (0.5,1.3,0.6) {red: the 4-atom basis\\ $0,\ \frac a2(011),\ \frac a2(101),\ \frac a2(110)$\\ grey: copies by SC translations};
+\end{tikzpicture}
+\end{center}
+\intuition{The conventional cell over-counts the lattice four times.
+The extra ``reciprocal points'' of its simple cubic lattice are fake, and the structure factor erases them exactly.
+Extinctions caused by \emph{centring} are not physics of the basis; they are bookkeeping.}
+
+\paragraph{(c) Identify the unknown powder.}
+Compute $\sin^2\vartheta$ and divide by the first value:
+\begin{center}
+\begin{tabular}{cccccc}
+$2\vartheta$ & $\sin^2\vartheta$ & ratio & $\times3$ & $(hkl)$ & $a=\frac{\lambda\sqrt N}{2\sin\vartheta}$ [\AA]\\\hline
+$38.5^\circ$ & 0.1087 & 1 & 3.00 & (111) & 4.045\\
+$44.7^\circ$ & 0.1446 & 1.330 & 3.99 & (200) & 4.050\\
+$65.1^\circ$ & 0.2895 & 2.663 & 7.99 & (220) & 4.048\\
+$78.3^\circ$ & 0.3986 & 3.667 & 11.0 & (311) & 4.045
+\end{tabular}
+\end{center}
+The ratio $\sin^2\vartheta_i/\sin^2\vartheta_1 = N_i/N_1$ is independent of $a$ and identifies the lattice.
+Then $a = \frac{\lambda\sqrt N}{2\sin\vartheta}$; e.g.\ the first peak gives $\frac{1.54\cdot\sqrt3}{2\cdot0.3297} = 4.045$\,\AA.
+\result{Ratios $3:4:8:11$ $\Rightarrow$ \textbf{fcc}, \ $a\approx 4.05$\,\AA.}
+SC would give $1:2:3:4:5:6:8$ (no 7), and bcc $2:4:6:8 = 1:2:3:4:\dots$ (7 present, from $N=14$).
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1cm]
+  \foreach \row/\y/\list in {sc/0/{1,2,3,4,5,6,8,9,10,11,12,13,14,16},bcc/-0.75/{2,4,6,8,10,12,14,16},fcc/-1.5/{3,4,8,11,12,16}}{
+    \node[left] at (0.8,\y+0.15) {\small\row};
+    \draw[gray!50] (0.9,\y) -- (4.1,\y);
+    \foreach \N in \list {
+      \draw[thick,blue!70!black] ({sqrt(\N)},\y) -- ({sqrt(\N)},\y+0.35);
+      \node[above,font=\tiny] at ({sqrt(\N)},\y+0.3) {\N};}
+  }
+  \node[left] at (0.8,-2.1) {\small data};
+  \draw[gray!50] (0.9,-2.25) -- (4.1,-2.25);
+  \foreach \v in {3.0,3.991,7.99,11.002}
+    \draw[very thick,red] ({sqrt(\v)},-2.25) -- ({sqrt(\v)},-1.9);
+  \draw[->] (0.9,-2.6) -- (4.2,-2.6) node[right] {\small $\propto\sin\vartheta\propto\sqrt N$};
+\end{tikzpicture}\\
+{\small Stick patterns. The data (red, scaled with $a = 4.05$\,\AA) match fcc only.}
+\end{center}
+\intuition{\textbf{Recipe:} divide every $\sin^2\vartheta$ by the first one, then multiply by small integers until all the ratios are integers.
+Factor 1 with a missing 7 means sc; factor 2 means bcc; factor 3 giving $3,4,8,11$ means fcc.
+The ``pair, then gap'' pattern ($111$ and $200$ close together, then a gap) is the fingerprint of fcc.}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 4 --- Scattering from the CuO$_2$ plane}
+\toolkit{CuO$_2$ geometry; atoms are spherical shells of radius $r_0$ with surface charge $\sigma_1>0$ (Cu), $\sigma_2<0$ (O); $f(\Delta\vb k) = \int dV\rho\,e^{i\Delta\vb k\cdot\vb r}$; in (e) $\rho = r/(\pi r_0^4)$.}
+{shell density $\rho = \sigma\,\delta(r-r_0)$; spherical coordinates; for spherical $\rho$: $f(q) = \int4\pi r^2\rho\frac{\sin qr}{qr}dr$; Laue condition $\Delta\vb k = \vb G$; integration by parts.}
+{$f_{\text{Cu}}$, $f_{\text{O}}$; cell and $\vb b_i$; $S_{hk}$; where the maxima/minima are; $f$ for $\rho\propto r$.}
+
+
+\paragraph{(a) Form factor of a charged shell.}
+$\rho(\vb r) = \sigma\,\delta(r-r_0)$, with $q = |\Delta\vb k|$:
+\[
+f(q) = \int\! dV\,\rho\,e^{i\vb q\cdot\vb r} = \sigma r_0^2 \int_0^{2\pi}\!\!d\varphi\int_{-1}^{1}\!d\cos\theta\; e^{iqr_0\cos\theta}
+= 4\pi r_0^2\sigma\,\frac{\sin qr_0}{qr_0}.
+\]
+Steps:
+\begin{itemize}
+  \item Choose the $z$ axis along $\vb q$, so $\vb q\cdot\vb r = qr\cos\theta$ and $dV = r^2dr\,d\varphi\,d(\cos\theta)$.
+  \item $\int r^2\delta(r-r_0)\,dr = r_0^2$.
+  \item With $u = \cos\theta$: $\int_{-1}^{1}e^{iqr_0u}du = \frac{e^{iqr_0}-e^{-iqr_0}}{iqr_0} = \frac{2\sin qr_0}{qr_0}$.
+  \item Multiplying everything: $\sigma\,r_0^2\cdot2\pi\cdot\frac{2\sin qr_0}{qr_0}$.
+\end{itemize}
+\result{$f_{\text{Cu}} = Q_1\,\dfrac{\sin qr_0}{qr_0}$, \quad $f_{\text{O}} = Q_2\,\dfrac{\sin qr_0}{qr_0}$, \quad $Q_i = 4\pi r_0^2\sigma_i$\ \ ($Q_1>0$, $Q_2<0$).}
+
+\paragraph{(b) Unit cell and reciprocal lattice} (as in PS1, Ex.~4).
+Square cell $a\times a$ with Cu at $(0,0)$ and O at $(\frac a2,0)$, $(0,\frac a2)$. Then $\vb b_{1,2} = \frac{2\pi}{a}\uv x,\ \frac{2\pi}{a}\uv y$, and $\vb G_{hk} = \frac{2\pi}{a}(h,k)$.
+
+\paragraph{(c) Structure factor.}
+Phases: $\vb G_{hk}\cdot(\frac a2,0) = \frac{2\pi}{a}h\cdot\frac a2 = \pi h$, so $e^{i\pi h} = (-1)^h$; likewise $(-1)^k$ for the O at $(0,\frac a2)$.
+\[
+S_{hk} = f_{\text{Cu}} + f_{\text{O}}\left(e^{i\pi h} + e^{i\pi k}\right)
+= \frac{\sin(|\vb G|r_0)}{|\vb G|r_0}\times
+\begin{cases}
+Q_1 + 2Q_2 = Q_1 - 2|Q_2|, & h,k \text{ even}\\
+Q_1, & \text{one odd}\\
+Q_1 - 2Q_2 = Q_1 + 2|Q_2|, & h,k \text{ odd.}
+\end{cases}
+\]
+
+\paragraph{(d) Maxima and minima.}
+Scattering requires $\Delta\vb k_\parallel = \vb G_{hk}$; for a single plane $\Delta k_z$ is free, which gives ``Bragg rods''. Then $I\propto |S|^2$:
+\begin{itemize}
+  \item \textbf{Strongest peaks}: $h,k$ both odd, e.g.\ $(1\,1)$ with $|\vb G| = 2\sqrt2\pi/a$. The negative O charge sits at a phase $\pi$, and the two sign flips cancel, so the contributions \emph{add}: $|Q_1|+2|Q_2|$.
+  \item \textbf{Weakest peaks}: $h,k$ both even, with $|Q_1-2|Q_2||$. These \emph{vanish} if the cell is neutral ($\sigma_1 = -2\sigma_2$), consistent with $S(0) = $ total charge.
+  \item \textbf{Zero for every species}: the envelope $\frac{\sin qr_0}{qr_0}$ vanishes at $|\Delta\vb k|\,r_0 = n\pi$. The envelope also decays like $1/q$, so peaks with large $|\vb G|$ are suppressed.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+ \foreach \h in {-3,...,3} \foreach \k in {-3,...,3}{
+   \pgfmathsetmacro{\s}{abs(1 - 0.3*(cos(180*\h)+cos(180*\k)))}
+   \fill[blue!70!black] (\h,\k) circle [radius=0.17*\s];}
+ \draw[->,gray] (-3.6,0) -- (3.7,0) node[right] {\small $h$};
+ \draw[->,gray] (0,-3.6) -- (0,3.7) node[above] {\small $k$};
+ \node[right,align=left,font=\small] at (4.2,0.5) {dot radius $\propto|S_{hk}|$\\ (example $Q_1 = 1$, $Q_2=-0.3$,\\ envelope $\frac{\sin qr_0}{qr_0}$ left out)\\[3pt]
+   big: $h,k$ odd\\ medium: one odd\\ small: both even};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(e) $\rho(r) = r/(\pi r_0^4)$, $r<r_0$.}
+This charge is normalized: $\int_0^{r_0} 4\pi r^2\rho\,dr = 1$.
+For any spherical $\rho$, $f(q) = \int_0^\infty 4\pi r^2\rho(r)\frac{\sin qr}{qr}dr$. With $x = qr_0$:
+\[
+f(q) = \frac{4}{r_0^4 q}\int_0^{r_0} r^2\sin(qr)\,dr
+\;\Rightarrow\;
+\boxed{\,f(x) = \frac{4\left[\,2x\sin x - x^2\cos x + 2\cos x - 2\,\right]}{x^4}\,}
+\]
+\emph{Integral:} integrate by parts twice:
+\[
+\int r^2\sin(qr)\,dr = -\frac{r^2\cos qr}{q} + \frac{2r\sin qr}{q^2} + \frac{2\cos qr}{q^3}.
+\]
+Evaluate between $0$ and $r_0$; the lower limit contributes $-\frac{2}{q^3}$:
+\[
+\int_0^{r_0} r^2\sin(qr)\,dr = \frac{1}{q^3}\left[-x^2\cos x + 2x\sin x + 2\cos x - 2\right],
+\]
+then multiply by $\frac{4}{r_0^4q}$, using $r_0^4q^4 = x^4$.\\
+As $x\to0$, $f\to1$, the total charge.
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=2.4cm,>=Stealth]
+ \draw[->] (0,0) -- (15.2,0) node[right] {$x = qr_0$};
+ \draw[->] (0,-0.3) -- (0,1.2) node[above] {$f/f(0)$};
+ \foreach \n/\l in {1/\pi,2/2\pi,3/3\pi,4/4\pi} \draw (3.1416*\n,0.03) -- (3.1416*\n,-0.03) node[below,font=\scriptsize] {$\l$};
+ \draw (0.1,1) -- (-0.1,1) node[left,font=\scriptsize] {1};
+ \draw[thick,blue,domain=0.02:15,samples=160] plot (\x,{sin(\x r)/\x});
+ \draw[thick,red!80!black] (0,1) -- plot[domain=0.4:15,samples=160] (\x,{4*((2*sin(\x r)/\x - cos(\x r))/(\x*\x) + ((2*cos(\x r)-2)/(\x*\x))/(\x*\x))});
+ \node[blue,font=\small] at (11.5,0.75) {shell: $\frac{\sin x}{x}$ (zeros at $n\pi$)};
+ \node[red!80!black,font=\small] at (11.5,0.55) {$\rho\propto r$: smooth, decays faster};
+\end{tikzpicture}
+\end{center}
+\intuition{Form factor = Fourier transform of a single atom's charge.
+A hard shell has sharp zeros; a smeared charge has a smoother, faster-decaying $f(q)$.
+At $q=0$ you always get the total charge (or electron number).}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 5 --- Layered triangular lattice}
+\toolkit{triangular layers (constant $a$) stacked directly above each other at $c = \frac{\sqrt3}{2}a$; in (b) B at lattice points, A at bond midpoints.}
+{the 3D reciprocal-vector formula; $\sin^2\vartheta = \lambda^2|\vb G|^2/16\pi^2$; structure factor $S$.}
+{the allowed angles; $S(\vb G)$ and when it vanishes; the extinct rings.}
+
+
+\paragraph{(a) One-atom basis.}
+The lattice is simple hexagonal: $\vb a_1 = a(1,0,0)$, $\vb a_2 = a(\frac12,\frac{\sqrt3}{2},0)$, $\vb a_3 = c\,\uv z$ with $c = \frac{\sqrt3}{2}a$.
+The in-plane $\vb b_{1,2}$ are as in Ex.~2, and $\vb b_3 = 2\pi\frac{\vb a_1\times\vb a_2}{V} = 2\pi\frac{A_{\text{cell}}\uv z}{A_{\text{cell}}c} = \frac{2\pi}{c}\uv z$.
+Since $\vb b_3\perp\vb b_{1,2}$, the cross terms vanish: $|\vb G|^2 = |h\vb b_1+k\vb b_2|^2 + l^2|\vb b_3|^2$.
+\[
+|\vb G_{hkl}|^2 = \frac{16\pi^2}{3a^2}(h^2-hk+k^2) + \frac{4\pi^2}{c^2}l^2
+= \frac{16\pi^2}{3a^2}\big(h^2-hk+k^2+l^2\big),
+\]
+since this particular $c$ makes $\frac{4\pi^2}{c^2} = \frac{4\pi^2}{3a^2/4} = \frac{16\pi^2}{3a^2}$.
+Then $\sin^2\vartheta = \frac{\lambda^2}{16\pi^2}\cdot\frac{16\pi^2}{3a^2}M$:
+\result{$\sin^2\vartheta = \dfrac{\lambda^2}{3a^2}\,M,\quad M = h^2-hk+k^2+l^2 = 1,2,3,4,5,7,8,9,10,11,12,13,14,16,\dots$\\
+($M = 6, 15$ cannot occur); \;$\vartheta_M = \arcsin\!\big(\lambda\sqrt M/\sqrt3 a\big)$ whenever this is $\le 1$.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+ \foreach \l in {0,1,2} {
+   \draw[gray!50] (-0.3,{0.866*\l}) -- (4.3,{0.866*\l});
+   \foreach \i in {0,...,4} \fill[red!80!black] (\i,{0.866*\l}) circle (2.5pt);}
+ \draw[|<->|] (4.6,0) -- node[right] {$c = \frac{\sqrt3}{2}a$} (4.6,0.866);
+ \draw[|<->|] (0,-0.35) -- node[below] {$a$} (1,-0.35);
+ \node[left,align=right,font=\small] at (-0.5,0.866) {side view:\\ identical layers,\\ stacked directly above};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(b) Multi-atom basis.}
+B sits at the lattice points and A at the three bond midpoints of each cell:
+\[
+\vb\tau_B = 0,\qquad \vb\tau_A = \tfrac12\vb a_1,\ \tfrac12\vb a_2,\ \tfrac12(\vb a_1+\vb a_2)
+\qquad(\text{1 B + 3 A per cell; the A atoms form a kagome net}).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  \begin{scope}
+  \clip (-1.1,-0.9) rectangle (3.6,1.9);
+  \foreach \i in {-3,...,4} \foreach \j in {-2,...,3}{
+    \fill[blue] ({\i+0.5*\j+0.5},{0.866*\j}) circle (1.6pt);
+    \fill[blue] ({\i+0.5*\j+0.25},{0.866*\j+0.433}) circle (1.6pt);
+    \fill[blue] ({\i+0.5*\j+0.75},{0.866*\j+0.433}) circle (1.6pt);
+    \fill[red] ({\i+0.5*\j},{0.866*\j}) circle (2.6pt);
+  }
+  \fill[yellow!40,opacity=0.5] (0,0) -- (1,0) -- (1.5,0.866) -- (0.5,0.866) -- cycle;
+  \draw[->,thick] (0,0) -- (1,0) node[below right] {$\vb a_1$};
+  \draw[->,thick] (0,0) -- (0.5,0.866) node[left] {$\vb a_2$};
+  \end{scope}
+  \node[right,align=left] at (3.8,0.5) {\textcolor{red}{$\bullet$} B (lattice points)\\ \textcolor{blue}{$\bullet$} A (bond midpoints)};
+\end{tikzpicture}
+\end{center}
+The basis lies in the plane $z=0$, so $S$ does not depend on $l$:
+Phases, from $\vb a_i\cdot\vb b_j = 2\pi\delta_{ij}$:
+\[
+\vb G\cdot\tfrac12\vb a_1 = \pi h,\qquad \vb G\cdot\tfrac12\vb a_2 = \pi k,\qquad \vb G\cdot\tfrac12(\vb a_1+\vb a_2) = \pi(h+k).
+\]
+\[
+S_{hkl} = f_B + f_A\left[(-1)^h + (-1)^k + (-1)^{h+k}\right]
+= \begin{cases} f_B + 3f_A, & h,k \text{ both even}\\ f_B - f_A, & \text{otherwise.}\end{cases}
+\]
+The bracket for each parity case:
+\begin{center}
+\begin{tabular}{c|c}
+$(h,k)$ & $(-1)^h + (-1)^k + (-1)^{h+k}$\\\hline
+(even, even) & $1+1+1 = 3$\\
+(even, odd) & $1-1-1 = -1$\\
+(odd, even) & $-1+1-1 = -1$\\
+(odd, odd) & $-1-1+1 = -1$
+\end{tabular}
+\end{center}
+\result{Extinction for $f_A = f_B$, at all $\vb G_{hkl}$ with $h$ or $k$ odd (any $l$).\\
+($f_B = -3f_A$ is impossible for X-rays, since $f>0$.)}
+\intuition{If $A = B$, all atoms are identical. The structure is then just a triangular lattice with half the lattice constant, $a/2$.
+Its reciprocal lattice is twice as large, so only $\vb G$ with $h,k$ even survive.}
+
+\paragraph{(c) Vanishing rings.}
+A powder ring $M$ disappears only if \emph{every} $\vb G$ on it has $h$ or $k$ odd.
+Surviving $\vb G$ have $h = 2h'$ and $k = 2k'$, so $h^2-hk+k^2 = 4(h'^2-h'k'+k'^2)$.
+The survivors are therefore $M = 4N' + l^2$, with $N' = h'^2-h'k'+k'^2$, giving $1,4,5,8,9,12,13,16,\dots$
+\result{Fully extinct rings: $M = 2,3,7,10,11,14\ (,18,19,\dots)$ \; at \; $\sin^2\vartheta = \dfrac{\lambda^2 M}{3a^2}$.}
+Mixed rings are only weakened, not extinct.
+For example, $M=1$ contains $(100)$-type peaks (extinct) and $(001)$-type peaks (which survive, 2 of 8), so it loses intensity but does not vanish.
+\begin{center}
+\begin{tikzpicture}[x=1.8cm]
+ \draw[->] (0.8,0) -- (4.3,0) node[right] {\small $\sqrt M\propto\sin\vartheta$};
+ \foreach \M in {1,4,5,8,9,12,13,16} {
+   \draw[very thick,blue!70!black] ({sqrt(\M)},0) -- ({sqrt(\M)},0.8);
+   \node[above,font=\tiny] at ({sqrt(\M)},0.8) {\M};}
+ \foreach \M in {2,3,7,10,11,14} {
+   \draw[thick,red,dashed] ({sqrt(\M)},0) -- ({sqrt(\M)},0.8);
+   \node[red,font=\scriptsize] at ({sqrt(\M)},0.95) {$\times$};
+   \node[below,red,font=\tiny] at ({sqrt(\M)},0) {\M};}
+\end{tikzpicture}\\
+{\small Powder rings $M\le16$ with $f_A = f_B$: blue survive (some only partly), red dashed are fully extinct.}
+\end{center}
+
+% ==================================================================
+\newpage
+\section{Problem Set 3 --- Lattice vibrations}
+% ==================================================================
+\intuition{\textbf{Recipe:} Newton for every atom in the cell $\to$ plane-wave ansatz with one amplitude per atom $\to$ $K(\vb k)\vb A = \omega^2 M\vb A$ $\to$ $\det[K-\omega^2M]=0$.
+\begin{itemize}
+  \item The number of branches equals (atoms per cell)$\times$(directions of motion).
+  \item $K$ is Hermitian, so $\omega^2$ is real.
+  \item Acoustic branches have $\omega(0)=0$ (rigid translation).
+  \item In optical modes at $k=0$ the cell's centre of mass stays at rest.
+\end{itemize}}
+
+% ------------------------------------------------------------------
+\subsection{Exercise 1 --- Diatomic chain with second-neighbour springs}
+\toolkit{alternating $m_1,m_2$ (spacing $a/2$), springs $\kappa$ between neighbours and $\kappa'$ between equivalent masses; the ansatz $x_n = A_xe^{ikan-i\omega t}$, $y_n = A_ye^{ikan-i\omega t}$; the identity $e^{ix}+e^{-ix}-2 = -4\sin^2\frac x2$; in (d) $m_1=m$, $m_2=2m$, $\kappa'=\kappa/2$.}
+{Newton's 2nd law; Hooke's law (force $=\kappa\times$(neighbour $-$ self)); a linear system has non-zero solutions only if $\det=0$; quadratic formula.}
+{equations of motion; $K(k)$ ($\alpha,\beta,\gamma,\delta$); $\omega^2_{1,2}(k)$; the special case, gap, eigenvectors and mode sketches.}
+
+
+\paragraph{(a) Equations of motion.}
+In cell $n$, $m_1$ (displacement $x_n$) sits between $y_{n-1}$ and $y_n$, and $m_2$ ($y_n$) sits between $x_n$ and $x_{n+1}$:
+\emph{Rule:} a spring from a mass at $u$ to a mass at $w$ (on its right) is stretched by $w-u$.
+It pulls the left mass with $+\kappa(w-u)$ and the right mass with $-\kappa(w-u)$, i.e.\ always ``$\kappa\times$(neighbour $-$ self)''.\\
+Forces on $m_1$ in cell $n$:
+\begin{itemize}
+  \item from $y_n$ (right, $\kappa$): $\kappa(y_n-x_n)$;
+  \item from $y_{n-1}$ (left, $\kappa$): $\kappa(y_{n-1}-x_n)$;
+  \item from $x_{n\pm1}$ ($\kappa'$): $\kappa'(x_{n+1}-x_n)+\kappa'(x_{n-1}-x_n)$.
+\end{itemize}
+The same rule for $m_2$ gives:
+\begin{align*}
+m_1\ddot x_n &= \kappa\,(y_n + y_{n-1} - 2x_n) + \kappa'(x_{n+1}+x_{n-1}-2x_n),\\
+m_2\ddot y_n &= \kappa\,(x_{n+1} + x_n - 2y_n) + \kappa'(y_{n+1}+y_{n-1}-2y_n).
+\end{align*}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.25cm,spr/.style={decorate,decoration={zigzag,segment length=3.5pt,amplitude=2pt}}]
+ \foreach \i in {0,...,5} \draw[spr] (\i,0) -- (\i+1,0);
+ \foreach \i in {0,2,4} \draw[spr,blue!70!black] (\i,0.12) to[bend left=50] (\i+2,0.12);
+ \foreach \i in {1,3} \draw[spr,orange!90!black] (\i,-0.12) to[bend right=50] (\i+2,-0.12);
+ \foreach \i in {0,2,4,6} \fill[blue!70!black] (\i,0) circle (4pt);
+ \foreach \i in {1,3,5} \fill[orange!90!black] (\i,0) circle (5.5pt);
+ \node[below=6pt,font=\small] at (2,-0.55) {$x_n$}; \node[below=6pt,font=\small] at (3,-0.55) {$y_n$};
+ \node[below=6pt,font=\small] at (1,-0.55) {$y_{n-1}$}; \node[below=6pt,font=\small] at (4,-0.55) {$x_{n+1}$};
+ \node[font=\small] at (2.5,0.2) {$\kappa$};
+ \node[blue!70!black,font=\small] at (3,0.85) {$\kappa'$};
+ \node[orange!90!black,font=\small] at (2,-0.75) {$\kappa'$};
+ \draw[|<->|] (2,-1.35) -- node[below,font=\small] {$a$} (4,-1.35);
+ \node[right,font=\small,align=left] at (6.4,0) {\textcolor{blue!70!black}{$\bullet$} $m_1$\\ \textcolor{orange!90!black}{$\bullet$} $m_2$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(b) Plane waves.}
+For $x_n = A_xe^{ikan-i\omega t}$ we get $x_{n\pm1} = A_xe^{ika(n\pm1)-i\omega t} = e^{\pm ika}x_n$, and likewise for $y$.
+Every term then carries $e^{ikan-i\omega t}$, which cancels, so no $n$ is left.
+Substituting, with $\ddot x_n = -\omega^2x_n$, and dividing by $e^{ikan-i\omega t}$:
+\begin{align*}
+-\omega^2m_1A_x &= \kappa\big(A_y + e^{-ika}A_y - 2A_x\big) + \kappa'\big(e^{ika}+e^{-ika}-2\big)A_x,\\
+-\omega^2m_2A_y &= \kappa\big(e^{ika}A_x + A_x - 2A_y\big) + \kappa'\big(e^{ika}+e^{-ika}-2\big)A_y.
+\end{align*}
+The $\kappa'$ bracket becomes $(e^{ika}+e^{-ika}-2)A = -4\sin^2\frac{ka}{2}A$.
+Multiplying by $-1$ and collecting $A_x$, $A_y$:
+\[
+\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\!\begin{pmatrix}A_x\\A_y\end{pmatrix}
+= \omega^2\begin{pmatrix}m_1&0\\0&m_2\end{pmatrix}\!\begin{pmatrix}A_x\\A_y\end{pmatrix},
+\qquad
+\begin{aligned}
+\alpha &= \delta = 2\kappa + 4\kappa'\sin^2\tfrac{ka}{2},\\
+\beta &= -\kappa(1+e^{-ika}),\quad \gamma = -\kappa(1+e^{ika}) = \beta^* .
+\end{aligned}
+\]
+
+\paragraph{(c) Dispersion.}
+$\det = (\alpha-\omega^2m_1)(\alpha-\omega^2m_2)-\beta\beta^* = 0$, which gives $m_1m_2\,\omega^4 - \alpha(m_1+m_2)\omega^2 + \alpha^2-\beta\beta^* = 0$:
+\begin{align*}
+\omega^2_{1,2} &= \frac{\alpha(m_1+m_2) \pm \sqrt{\alpha^2(m_1+m_2)^2 - 4m_1m_2(\alpha^2-\beta\beta^*)}}{2m_1m_2}\\
+&= \frac{\alpha(m_1+m_2)\pm\sqrt{\alpha^2(m_1-m_2)^2+4m_1m_2\,\beta\beta^*}}{2m_1m_2}.
+\end{align*}
+
+(Quadratic formula in $\omega^2$; the second form uses $(m_1+m_2)^2-4m_1m_2 = (m_1-m_2)^2$.)
+
+\paragraph{(d)(i) $m_1 = m$, $m_2 = 2m$, $\kappa' = \kappa/2$.} Let $s = \sin\frac{ka}{2}$.
+Then $\alpha = 2\kappa(1+s^2)$ and $\beta\beta^* = \kappa^2|1+e^{-ika}|^2 = 2\kappa^2(1+\cos ka) = 4\kappa^2\cos^2\frac{ka}{2} = 4\kappa^2(1-s^2)$.
+Insert $m_1+m_2 = 3m$, $(m_1-m_2)^2 = m^2$, $4m_1m_2 = 8m^2$, $2m_1m_2 = 4m^2$. Under the root:
+\[
+\alpha^2 m^2 + 8m^2\beta\beta^* = 4\kappa^2m^2\left[(1+s^2)^2 + 8(1-s^2)\right] = 4\kappa^2m^2\,(3-s^2)^2 ,
+\]
+since $(1+s^2)^2+8(1-s^2) = 1+2s^2+s^4+8-8s^2 = s^4-6s^2+9 = (3-s^2)^2$.
+This is a perfect square, and the root is $2\kappa m(3-s^2)$, positive because $s^2\le1$. Hence
+\[
+\omega^2 = \frac{6\kappa m(1+s^2)\pm 2\kappa m(3-s^2)}{4m^2}
+\;\Rightarrow\;
+\boxed{\ \omega^2_{\text{ac}} = \frac{2\kappa}{m}\sin^2\frac{ka}{2},\qquad
+\omega^2_{\text{opt}} = \frac{\kappa}{m}\Big(3+\sin^2\frac{ka}{2}\Big)\ }
+\]
+Taking the two signs:
+\begin{itemize}
+  \item $+$: $\frac{(6+6s^2+6-2s^2)\kappa}{4m} = \frac{(12+4s^2)\kappa}{4m}$.
+  \item $-$: $\frac{(6+6s^2-6+2s^2)\kappa}{4m} = \frac{8s^2\kappa}{4m}$.
+\end{itemize}
+For the table, use $s^2 = 0$, $\frac12$, $1$ at $k = 0$, $\frac{\pi}{2a}$, $\frac\pi a$.
+\begin{center}
+\begin{tabular}{c|ccc}
+$\omega\,/\sqrt{\kappa/m}$ & $k=0$ & $k=\pi/2a$ & $k=\pi/a$\\\hline
+acoustic & 0 & 1 & $\sqrt2\approx1.41$\\
+optical & $\sqrt3\approx1.73$ & $\sqrt{7/2}\approx1.87$ & 2
+\end{tabular}
+\qquad
+\begin{tikzpicture}[x=2.3cm,y=1.15cm,baseline=(cur.base)]
+  \coordinate (cur) at (0,1);
+  \fill[orange!20] (-1,1.414) rectangle (1,1.732);
+  \draw[->] (-1.1,0) -- (1.2,0) node[right] {\small $k$};
+  \draw[->] (0,0) -- (0,2.4) node[above] {\small $\omega/\sqrt{\kappa/m}$};
+  \draw[thick,blue,domain=-1:1,samples=60] plot (\x,{sqrt(2)*abs(sin(90*\x))});
+  \draw[thick,red!80!black,domain=-1:1,samples=60] plot (\x,{sqrt(3+sin(90*\x)*sin(90*\x))});
+  \draw[gray,dashed,domain=-1:1,samples=60] plot (\x,{sqrt(abs(1.5-sqrt(abs(2.25-2*sin(90*\x)*sin(90*\x)))))});
+  \draw[gray,dashed,domain=-1:1,samples=60] plot (\x,{sqrt(1.5+sqrt(abs(2.25-2*sin(90*\x)*sin(90*\x))))});
+  \node[gray,font=\scriptsize,align=left,right] at (1.05,0.7) {dashed:\\ $\kappa'=0$};
+  \draw[dashed] (-1,0) node[below] {\small $-\frac{\pi}{a}$} -- (-1,2.2);
+  \draw[dashed] (1,0) node[below] {\small $\frac{\pi}{a}$} -- (1,2.2);
+  \foreach \y/\l in {1.414/\sqrt2,1.732/\sqrt3,2/2} \draw (0.03,\y) -- (-0.03,\y) node[left,font=\tiny] {$\l$};
+  \node[orange!70!black,font=\small] at (0.45,1.57) {gap};
+  \node[blue,font=\small] at (0.5,0.4) {ac};
+  \node[red!80!black,font=\small] at (-0.5,2.1) {opt};
+\end{tikzpicture}
+\end{center}
+\result{Forbidden band: $\sqrt{2\kappa/m}<\omega<\sqrt{3\kappa/m}$ (shaded).
+Its lower edge is the acoustic maximum at $k=\pi/a$, and its upper edge is the optical \emph{minimum}, which here lies at $k=0$.\\
+At the zone boundary itself the two branches are split from $\sqrt2$ to $2$ (in units of $\sqrt{\kappa/m}$).}
+\textbf{Watch out:} without $\kappa'$ the optical branch has its maximum at $k=0$, and the gap lies entirely at the zone boundary.
+Here $\kappa'$ stiffens short-wavelength motion, so the optical branch \emph{rises} towards $\pi/a$.
+
+\paragraph{(ii) Eigenvectors.} From row 1: $A_y/A_x = (\alpha-\omega^2m_1)/(-\beta)$.
+\begin{itemize}
+  \item $k=0$: $\alpha=2\kappa$, $\beta=-2\kappa$.
+    \begin{itemize}
+      \item Acoustic ($\omega=0$): $A_y/A_x = 1$. Both atoms move together, a rigid translation.
+      \item Optical ($\omega^2 = 3\kappa/m$): $A_y/A_x = (2\kappa-3\kappa)/2\kappa = -\frac12$, so $(A_x,A_y) = (2,-1)$. The atoms move in antiphase. Centre of mass: $m\cdot2 + 2m\cdot(-1) = 0$ \checkmark
+    \end{itemize}
+  \item $k=\pi/a$: $\beta = -\kappa(1+e^{-i\pi}) = 0$, so the equations \textbf{decouple}, with $\alpha = 4\kappa$.
+    \begin{itemize}
+      \item Acoustic ($\omega^2 = 4\kappa/2m$): $(A_x,A_y) = (0,1)$. Only the heavy $m_2$ move, alternating from cell to cell.
+      \item Optical ($\omega^2 = 4\kappa/m$): $(A_x,A_y) = (1,0)$. Only the light $m_1$ move, alternating.
+    \end{itemize}
+\end{itemize}
+\intuition{At $k=\pi/a$, neighbouring $m_2$ move in opposite directions.
+Each $m_1$ is then pulled equally hard both ways and stays still (and vice versa).
+Each species oscillates alone with its own restoring constant $2\kappa+4\kappa' = 4\kappa$, so the light atoms give the upper frequency.}
+
+\paragraph{(iii) Normal-mode sketches.}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=0.85cm]
+  \foreach \row/\y/\lab in {1/0/{ac, $k=0$},2/-1.1/{opt, $k=0$},3/-2.2/{ac, $k=\pi/a$},4/-3.3/{opt, $k=\pi/a$}}{
+    \node[left] at (-0.5,\y) {\small\lab};
+    \draw[gray] (-0.3,\y) -- (7.7,\y);
+    \foreach \n in {0,...,3}{
+      \fill[blue!70!black] (2*\n,\y) circle (3pt);
+      \fill[orange!90!black] (2*\n+1,\y) circle (4.5pt);
+    }
+  }
+  \foreach \n in {0,...,3}{
+    \draw[->,thick] (2*\n,0.25) -- ++(0.5,0);  \draw[->,thick] (2*\n+1,0.3) -- ++(0.5,0);
+    \draw[->,thick] (2*\n,-0.85) -- ++(0.6,0); \draw[->,thick] (2*\n+1,-0.8) -- ++(-0.3,0);
+    \pgfmathsetmacro{\sg}{cos(180*\n)}
+    \draw[->,thick] (2*\n+1,-1.9) -- ++(0.5*\sg,0);
+    \draw[->,thick] (2*\n,-3.05) -- ++(0.5*\sg,0);
+  }
+  \draw[|<->|] (1,-2.65) -- node[below,font=\footnotesize] {$\lambda = 2a$} (5,-2.65);
+  \node[right,font=\footnotesize,align=left] at (8,-0.55) {\textcolor{blue!70!black}{$\bullet$} $m_1=m$\\\textcolor{orange!90!black}{$\bullet$} $m_2=2m$};
+\end{tikzpicture}
+\end{center}
+At $k=\pi/a$ the pattern repeats every two cells, so $\lambda = 2a = 2\pi/k$ \checkmark.
+At $k=0$, $\lambda=\infty$: every cell does the same thing.
+
+% ------------------------------------------------------------------
+\subsection{Exercise 2 --- Triangular lattice, out-of-plane vibrations}
+\toolkit{triangular lattice ($a$, mass $m$), nearest-neighbour springs $\kappa$ with tension $F_0$; out-of-plane displacements $z$; the ansatz $z_{n,m} = Ae^{i(\vb k\cdot\vb R_{n,m}-\omega t)}$.}
+{Newton's 2nd law; $\sqrt{1+\varepsilon}\approx1+\frac\varepsilon2$ and $\sin\phi\approx\phi$ for small angles; $1-\cos x = 2\sin^2\frac x2$; triangular $\vb b_i$ and BZ (PS1, Ex.~2).}
+{transverse force and equation of motion; $\omega^2(\vb k)$ and the sound velocity; $\Gamma$, M, K in both coordinates; $\omega$ along $\Gamma$--M--K--$\Gamma$ and its maximum.}
+
+
+\paragraph{(a) Tension gives the restoring force.}
+With $\Delta = z_2-z_1$, the spring length is $\ell = \sqrt{a^2+\Delta^2} = a\sqrt{1+\Delta^2/a^2} \approx a + \frac{\Delta^2}{2a}$, using $\sqrt{1+\varepsilon}\approx1+\frac\varepsilon2$.
+The length changes only at \emph{second} order, so the tension $F_0 + \kappa(\ell-a) = F_0 + O(\Delta z^2)$, and $\kappa$ drops out at linear order.
+The transverse component of the force on atom 1 is
+\[
+F_z = F\sin\phi = \big(F_0+O(\Delta^2)\big)\frac{\Delta}{\ell} = F_0\,\frac{z_2-z_1}{a} + O(\Delta^3).
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.3]
+ \draw[dashed,gray] (-0.4,0) -- (3.4,0);
+ \draw[thick,decorate,decoration={zigzag,segment length=4pt,amplitude=1.5pt}] (0,0) -- (3,0.8);
+ \fill (0,0) circle (2.5pt) node[below left] {1};
+ \fill (3,0.8) circle (2.5pt) node[above] {2};
+ \draw[->,very thick,red] (0,0) -- (1.25,0.333) node[below right] {$F_0$};
+ \draw[->,very thick,blue] (0,0) -- (0,0.45) node[above,font=\small] {$F_z \approx F_0\,\frac{z_2-z_1}{a}$};
+ \draw (0.7,0) arc (0:15:0.7); \node[font=\scriptsize] at (0.85,0.1) {$\phi$};
+ \draw[|<->|] (3.4,0) -- node[right,font=\small] {$z_2-z_1$} (3.4,0.8);
+ \draw[|<->|] (0,-0.3) -- node[below,font=\small] {$a$} (3,-0.3);
+ \node[right,align=left,font=\small] at (4.4,0.4) {$\ell - a \approx \frac{(z_2-z_1)^2}{2a}$ (2nd order)\\ $\sin\phi\approx\frac{z_2-z_1}{a}$ (1st order)};
+\end{tikzpicture}
+\end{center}
+The six neighbours of $(n,m)$ sit at $\pm\vb a_1$, $\pm\vb a_2$, $\pm(\vb a_2-\vb a_1)$, i.e.\ $(n\pm1,m)$, $(n,m\pm1)$, $(n-1,m+1)$, $(n+1,m-1)$:
+\[
+m\,\ddot z_{n,m} = \frac{F_0}{a}\Big[z_{n+1,m}+z_{n-1,m}+z_{n,m+1}+z_{n,m-1}+z_{n-1,m+1}+z_{n+1,m-1} - 6z_{n,m}\Big].
+\]
+
+\paragraph{(b) Dispersion.}
+$\vb b_1 = \frac{2\pi}{a}(1,-\frac{1}{\sqrt3})$ and $\vb b_2 = \frac{2\pi}{a}(0,\frac{2}{\sqrt3})$.
+Then $\vb k\cdot\vb a_1 = k_xa$ and $\vb k\cdot\vb a_2 = \frac a2(k_x+\sqrt3k_y)$.
+The ansatz gives $z_{n\pm1,m} = e^{\pm i\vb k\cdot\vb a_1}z_{n,m}$, and similarly for the other neighbours. Pairs of opposite neighbours combine to $2\cos$:
+Substituting and dividing by $z_{n,m}$, with $\ddot z = -\omega^2z$:
+\[
+-m\omega^2 = \frac{F_0}{a}\Big[e^{i\vb k\cdot\vb a_1}+e^{-i\vb k\cdot\vb a_1} + e^{i\vb k\cdot\vb a_2}+e^{-i\vb k\cdot\vb a_2} + e^{i\vb k\cdot(\vb a_2-\vb a_1)}+e^{-i\vb k\cdot(\vb a_2-\vb a_1)} - 6\Big].
+\]
+(The neighbour $(n-1,m+1)$ sits at $\vb R+\vb a_2-\vb a_1$.)
+Each pair is $2\cos$, and then $1-\cos x = 2\sin^2\frac x2$:
+\[
+\omega^2 = \frac{2F_0}{ma}\Big[3-\cos(\vb k\cdot\vb a_1)-\cos(\vb k\cdot\vb a_2)-\cos\big(\vb k\cdot(\vb a_2-\vb a_1)\big)\Big]
+= \frac{4F_0}{ma}\sum_{j=1}^{3}\sin^2\frac{\vb k\cdot\vb\delta_j}{2},
+\]
+\[
+\omega^2(k_x,k_y) = \frac{4F_0}{ma}\left[\sin^2\frac{k_xa}{2} + \sin^2\frac{(k_x+\sqrt3k_y)a}{4} + \sin^2\frac{(-k_x+\sqrt3k_y)a}{4}\right].
+\]
+Here $\vb k\cdot(\vb a_2-\vb a_1) = \frac a2(k_x+\sqrt3k_y) - k_xa = \frac a2(-k_x+\sqrt3k_y)$.\\
+\emph{Long wavelength}: use $\sin^2u\approx u^2$, and note $(k_x+\sqrt3k_y)^2+(k_x-\sqrt3k_y)^2 = 2k_x^2+6k_y^2$.
+\begin{align*}
+\sum_j\Big(\frac{\vb k\cdot\vb\delta_j}{2}\Big)^2 &= \frac{a^2}{4}\left[k_x^2 + \frac{(k_x+\sqrt3k_y)^2 + (k_x-\sqrt3k_y)^2}{4}\right] = \frac{a^2}{4}\cdot\frac32(k_x^2+k_y^2) = \frac{3a^2}{8}k^2,\\
+\omega^2 &\approx\frac{4F_0}{ma}\cdot\frac{3a^2}{8}k^2 = \frac{3F_0a}{2m}k^2
+\;\Rightarrow\;
+\boxed{\ \omega \approx v\,k,\quad v = \sqrt{\frac{3F_0\,a}{2m}}\ }
+\end{align*}
+This is \textbf{isotropic}.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=0.85cm,>=Stealth]
+ \draw[->] (0,0) -- (4.6,0) node[right] {$|\vb k|a$};
+ \draw[->] (0,0) -- (0,3.5) node[above] {$\omega/\sqrt{F_0/ma}$};
+ \draw[thick,blue,domain=0:4.189,samples=60] plot (\x,{2*sqrt(sin(\x/2 r)*sin(\x/2 r)+2*sin(\x/4 r)*sin(\x/4 r))});
+ \draw[thick,red!80!black,domain=0:3.628,samples=60] plot (\x,{2*sqrt(2)*abs(sin(0.433*\x r))});
+ \draw[dashed,domain=0:2.6] plot (\x,{1.2247*\x});
+ \node[blue,font=\small,right] at (4.19,3) {$\Gamma\to$K ($\parallel\vb a_1$)};
+ \node[red!80!black,font=\small,right] at (3.63,2.6) {$\Gamma\to$M};
+ \node[font=\small] at (1.5,3.3) {$\omega = vk$};
+\end{tikzpicture}\\
+{\small Two different directions give the same slope at small $k$ (isotropic sound). They split only near the zone edge.}
+\end{center}
+\intuition{The long-wavelength limit is a rank-2 tensor, $\omega^2 \approx k_iT_{ij}k_j$.
+By PS1, Ex.~5, any rank-2 tensor in a lattice with 3- or 6-fold symmetry is isotropic, so the sound velocity cannot depend on direction.
+It is like a drum skin, $v = \sqrt{\text{tension}/\text{areal mass}}$.}
+
+\paragraph{(c) Brillouin zone and the path $\Gamma$--M--K--$\Gamma$.}
+With $\vb k = k_1\vb b_1+k_2\vb b_2$:
+\[
+\begin{pmatrix}k_x\\k_y\end{pmatrix} = \frac{2\pi}{a}\begin{pmatrix}1&0\\-\frac{1}{\sqrt3}&\frac{2}{\sqrt3}\end{pmatrix}\begin{pmatrix}k_1\\k_2\end{pmatrix},
+\qquad
+\begin{pmatrix}k_1\\k_2\end{pmatrix} = \frac{a}{4\pi}\begin{pmatrix}2&0\\1&\sqrt3\end{pmatrix}\begin{pmatrix}k_x\\k_y\end{pmatrix}.
+\]
+(The inverse uses $\det = \left(\frac{2\pi}{a}\right)^2\frac{2}{\sqrt3}$.)\\
+Converting the special points:
+\begin{itemize}
+  \item M $= \frac12\vb b_2$, i.e.\ $(k_1,k_2) = (0,\frac12)$, gives $(k_x,k_y) = \frac{2\pi}{a}\big(0,\frac{1}{\sqrt3}\big)$.
+  \item K $= \frac13(\vb b_1+2\vb b_2)$ gives $(k_x,k_y) = \frac{2\pi}{a}\big(\frac13,\frac{-1/3+4/3}{\sqrt3}\big) = \frac{2\pi}{a}\big(\frac13,\frac1{\sqrt3}\big)$.
+\end{itemize}
+The big simplification is $\vb k\cdot\vb a_i = 2\pi k_i$ (from $\vb a_i\cdot\vb b_j = 2\pi\delta_{ij}$), so
+\[
+\omega^2 = \frac{4F_0}{ma}\Big[\sin^2\pi k_1 + \sin^2\pi k_2 + \sin^2\pi(k_2-k_1)\Big].
+\]
+\begin{center}
+\begin{tabular}{c|cc|c}
+point & $(k_x,k_y)$ & $(k_1,k_2)$ & $\omega/\sqrt{F_0/ma}$\\\hline
+$\Gamma$ & $(0,0)$ & $(0,0)$ & 0\\
+M & $\big(0,\frac{2\pi}{\sqrt3a}\big)$ & $(0,\frac12)$ & $2\sqrt2\approx2.83$\\
+K & $\big(\frac{2\pi}{3a},\frac{2\pi}{\sqrt3a}\big)$ & $(\frac13,\frac23)$ & $3$
+\end{tabular}
+\end{center}
+Parametrize each segment with $t\in[0,1]$ and $\Omega_0 = \sqrt{F_0/ma}$:
+\begin{align*}
+\Gamma\to\text{M}:&\ (k_1,k_2) = (0,\tfrac t2), & \omega^2/\Omega_0^2 &= 8\sin^2\tfrac{\pi t}{2},\\
+\text{M}\to\text{K}:&\ (k_1,k_2) = (\tfrac t3,\tfrac12+\tfrac t6), & \omega^2/\Omega_0^2 &= 4\big[\sin^2\tfrac{\pi t}{3} + 2\cos^2\tfrac{\pi t}{6}\big],\\
+\text{K}\to\Gamma:&\ (k_1,k_2) = (1-t)(\tfrac13,\tfrac23), & \omega^2/\Omega_0^2 &= 4\big[2\sin^2\tfrac{\pi(1-t)}{3} + \sin^2\tfrac{2\pi(1-t)}{3}\big].
+\end{align*}
+How each line is obtained (insert into $\sin^2\pi k_1+\sin^2\pi k_2+\sin^2\pi(k_2-k_1)$):
+\begin{itemize}
+  \item $\Gamma$M: $k_1 = 0$ and $k_2 = k_2-k_1 = \frac t2$, so the sum is $0 + 2\sin^2\frac{\pi t}{2}$.
+  \item MK: $\sin^2\pi\big(\frac12+\frac t6\big) = \cos^2\frac{\pi t}{6}$ and $\sin^2\pi\big(\frac12-\frac t6\big) = \cos^2\frac{\pi t}{6}$, so the sum is $\sin^2\frac{\pi t}{3} + 2\cos^2\frac{\pi t}{6}$.
+  \item K$\Gamma$: $k_2-k_1 = k_1 = \frac{1-t}{3}$, so the sum is $2\sin^2\frac{\pi(1-t)}{3} + \sin^2\frac{2\pi(1-t)}{3}$.
+  \item End points: at M ($t=1$ on $\Gamma$M) the sum is $2$, so $\omega^2 = 8\Omega_0^2$. At K the sum is $\frac34+\frac34+\frac34 = \frac94$, so $\omega^2 = 9\Omega_0^2$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  % BZ with path
+  \begin{scope}[scale=2.6]
+    \foreach \ang in {-30,30,90,150,210,270} \fill[gray] (\ang:1.155) circle (0.6pt);
+    \draw[thick,fill=orange!15] (0:0.667) -- (60:0.667) -- (120:0.667) -- (180:0.667) -- (240:0.667) -- (300:0.667) -- cycle;
+    \draw[->,red] (0,0) -- (-30:1.155) node[right] {\small$\vb b_1$};
+    \draw[->,red] (0,0) -- (90:1.155) node[above] {\small$\vb b_2$};
+    \draw[very thick,blue] (0,0) -- (0,0.577) -- (0.333,0.577) -- cycle;
+    \fill (0,0) circle (0.8pt) node[below left] {$\Gamma$};
+    \fill (0,0.577) circle (0.8pt) node[above left] {M};
+    \fill (0.333,0.577) circle (0.8pt) node[above right] {K};
+  \end{scope}
+  % omega along path
+  \begin{scope}[xshift=4.2cm,yshift=-1.3cm,x=1cm,y=0.85cm]
+    \draw[->] (0,0) -- (6.6,0);
+    \draw[->] (0,0) -- (0,3.5) node[above] {\small $\omega/\sqrt{F_0/ma}$};
+    \draw[thick,blue,domain=0:1,samples=40] plot ({2.309*\x},{sqrt(8)*sin(90*\x)});
+    \draw[thick,blue,domain=0:1,samples=30] plot ({2.309+1.333*\x},{2*sqrt(sin(60*\x)*sin(60*\x)+2*cos(30*\x)*cos(30*\x))});
+    \draw[thick,blue,domain=0:1,samples=40] plot ({3.642+2.667*\x},{2*sqrt(2*sin(60*(1-\x))*sin(60*(1-\x))+sin(120*(1-\x))*sin(120*(1-\x)))});
+    \foreach \x/\l in {0/\Gamma,2.309/\text{M},3.642/\text{K},6.309/\Gamma}{
+      \draw[dashed,gray] (\x,0) -- (\x,3.2); \node[below] at (\x,0) {$\l$};}
+    \foreach \y/\l in {2.828/2\sqrt2,3/3} \draw (0.05,\y) -- (-0.05,\y) node[left,font=\tiny] {$\l$};
+    \draw[gray,dotted] (0,2.828) -- (2.309,2.828); \draw[gray,dotted] (0,3) -- (3.642,3);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\result{Maximum frequency at the zone corner \textbf{K}: $\omega_{\max} = 3\sqrt{F_0/(ma)}$.}
+At K, the phases are $\vb k\cdot\vb\delta_j = \frac{2\pi}{3}, \frac{4\pi}{3}, \frac{2\pi}{3}$, so all three cosines equal $-\frac12$, the most negative their sum can be.
+This makes $\omega^2 = \frac{2F_0}{ma}(3+\frac32) = \frac{9F_0}{ma}$.
+\intuition{At K, each atom and its six neighbours have phases spaced by $120^\circ$. Every bond is ``maximally frustrated'' (the three sublattices move $1:e^{2\pi i/3}:e^{4\pi i/3}$), which is the stiffest pattern possible.}
+
+% ==================================================================
+\newpage
+\section{Cheat Sheet: Concepts \& Formulas}
+% ==================================================================
+\small
+\noindent\der = derived in these problem sets; everything else is a standard formula.
+\begin{multicols}{2}
+
+\subsection*{Free electron gas}
+\begin{itemize}
+  \item PBC on side $L$: $k_i = 2\pi n_i/L$, so one state per $(2\pi/L)^d$ of $k$-space (×2 for spin).
+  \item Hard wall width $d$: $k = \nu\pi/d$, $\nu\ge1$; $E_\nu = \frac{\hbar^2\pi^2\nu^2}{2md^2}$.
+  \item General DOS: $g(E) = 2\displaystyle\int\!\frac{d^dk}{(2\pi)^d}\,\delta(E-E_{\vb k})$.
+\end{itemize}
+\begin{tabular}{@{}lll@{}}
+ & $n(k_F)$ & $g(E)$ (spin incl.)\\\hline
+1D & $\dfrac{2k_F}{\pi}$ & $\dfrac{1}{\pi\hbar}\sqrt{\dfrac{m}{2E}}$\\[8pt]
+2D & $\dfrac{k_F^2}{2\pi}$ & $\dfrac{m}{\pi\hbar^2}$ (const)\\[8pt]
+3D & $\dfrac{k_F^3}{3\pi^2}$ & $\dfrac{1}{2\pi^2}\!\left(\dfrac{2m}{\hbar^2}\right)^{\!3/2}\!\!\sqrt E$
+\end{tabular}
+
+\smallskip
+$E_F = \frac{\hbar^2k_F^2}{2m}$. 3D: $E_F = \frac{\hbar^2}{2m}(3\pi^2n)^{2/3}$, $g(E_F) = \frac{3n}{2E_F}$.
+\der 2D: $E_F = \frac{\pi\hbar^2}{m}n$.
+
+\der Quantum well: staircase DOS, steps of $m/\pi\hbar^2$ at $E_1\nu^2$;\\
+$\nu=2$ opens at $n_c = 3\pi/(2d^2)$ (mass independent).
+
+\subsection*{Lattices \& reciprocal lattice}
+\begin{itemize}
+  \item Bravais lattice: $\vb R = n_1\vb a_1+n_2\vb a_2+n_3\vb a_3$. Crystal = lattice + basis.
+  \item $\vb a_i\cdot\vb b_j = 2\pi\delta_{ij}$; $e^{i\vb G\cdot\vb R}=1$.
+  \item $\vb b_1 = 2\pi\frac{\vb a_2\times\vb a_3}{\vb a_1\cdot(\vb a_2\times\vb a_3)}$ (cyclic).
+  \item 2D: set $\vb a_3=\uv z$.
+  \item $V_{\text{BZ}} = (2\pi)^d/V_{\text{cell}}$.
+  \item 1st BZ = Wigner--Seitz cell of the reciprocal lattice (bisect the lines to the nearest $\vb G$).
+\end{itemize}
+\begin{tabular}{@{}ll@{}}
+Direct & Reciprocal\\\hline
+SC ($a$) & SC ($2\pi/a$)\\
+BCC ($a$) & FCC ($4\pi/a$)\\
+FCC ($a$) & BCC ($4\pi/a$)\\
+Square ($a$) & Square ($2\pi/a$)\\
+Triangular ($a$) & Triangular ($\frac{4\pi}{\sqrt3a}$), $30^\circ$ rot.
+\end{tabular}
+
+\smallskip
+\textbf{Primitive vectors:}\\
+BCC: $\frac a2(-1,1,1),\frac a2(1,-1,1),\frac a2(1,1,-1)$\\
+FCC: $\frac a2(0,1,1),\frac a2(1,0,1),\frac a2(1,1,0)$\\
+Triangular: $a(1,0),\ a(\frac12,\frac{\sqrt3}{2})$\\
+\der Triangular BZ: hexagon; $|\Gamma\text{M}| = \frac{2\pi}{\sqrt3a}$, $|\Gamma\text{K}| = \frac{4\pi}{3a}$.
+
+\subsection*{Symmetry}
+\begin{itemize}
+  \item Crystallographic restriction: only $n=1,2,3,4,6$-fold rotations are compatible with a lattice.
+  \item 10 2D point groups: $1$, $2$, $m$, $2mm$, $4$, $4mm$, $3$, $3m$, $6$, $6mm$.
+  \item Square lattice: $4mm$ ($C_{4v}$, 8 ops). Triangular lattice: $6mm$ ($C_{6v}$, 12 ops).
+  \item \textbf{Neumann:} $T = R\,T\,R^T$ for rank 2 (in general $T_{ij\ldots} = R_{ii'}R_{jj'}\cdots T_{i'j'\ldots}$).
+\end{itemize}
+\der \textbf{Rank-2 tensor in 2D:}\\
+Mirror $x\to-x$: diagonal, $\sigma_{xx}\neq\sigma_{yy}$ allowed.\\
+$C_2$: no constraint.\\
+$C_3, C_4, C_6$: $\begin{pmatrix}\sigma_0&\sigma_H\\-\sigma_H&\sigma_0\end{pmatrix}$.\\
+Add a mirror or time reversal (Onsager): $\sigma_H=0$, so $\sigma=\sigma_0\mathbf 1$.\\
+Trick: the traceless symmetric part rotates by $2\theta$.
+
+\subsection*{Diffraction (PS2)}
+\begin{itemize}
+  \item Laue: $\Delta\vb k = \vb G$. Bragg: $2d\sin\vartheta = n\lambda$. $d_{hkl} = 2\pi/|\vb G_{hkl}|$.
+  \item $\sin^2\vartheta = \lambda^2|\vb G|^2/16\pi^2$ (scattering angle $2\vartheta$).
+  \item $\vb G\perp$ planes $(hkl)$; the planes are $\vb G\cdot\vb r = 2\pi j$.
+  \item Rectangular: $\frac{1}{d^2}=\frac{h^2}{a^2}+\frac{k^2}{b^2}$. Cubic: $d = a/\sqrt{h^2+k^2+l^2}$.
+  \item Hexagonal: $|\vb G|^2 = \frac{16\pi^2}{3a^2}(h^2{-}hk{+}k^2) + \frac{4\pi^2l^2}{c^2}$.
+  \item Low index = dense planes = large $d$ = small angle.
+  \item $I\propto|S|^2$, $S=\sum_\alpha f_\alpha e^{i\vb G\cdot\vb\tau_\alpha}$; powder: $I\propto p\,|S|^2$.
+  \item Form factor (spherical): $f(q)=\int\!4\pi r^2\rho\,\frac{\sin qr}{qr}dr$, with $f(0)=$ total charge.
+  \item \der Shell: $f = Q\frac{\sin qr_0}{qr_0}$.
+\end{itemize}
+\begin{tabular}{@{}ll@{}}
+Structure & Allowed / $|S|^2$\\\hline
+sc & all; $N\neq 7,15,\dots$\\
+bcc & $h{+}k{+}l$ even: $N=2,4,6,8,\dots$\\
+fcc & all even/all odd: $3,4,8,11,12,16$\\
+\der honeycomb & $4f^2$ ($h{+}k\equiv0$ mod 3), else $f^2$\\
+\der hBN-type & $(f_A{+}f_B)^2$; $f_A^2{+}f_B^2{-}f_Af_B$\\
+\der CuO$_2$ & $f_1{+}f_2[(-1)^h{+}(-1)^k]$
+\end{tabular}
+
+\smallskip
+\der Triangular: $N=h^2{-}hk{+}k^2 = 1,3,4,7,9,12,13$ (never $\equiv2$ mod 3).\\
+\textbf{Powder recipe:} $\sin^2\vartheta_i/\sin^2\vartheta_1 \times\{1,2,3\}\to$ integers; then $a = \lambda\sqrt N/(2\sin\vartheta)$.\\
+\textbf{Phase $\pi$} between equal atoms means extinction; $\pm120^\circ$ only reduces the peak.
+Centring extinctions just undo the over-counting of the conventional cell.
+
+\subsection*{Lattice vibrations (PS3)}
+\begin{itemize}
+  \item Recipe: $K(\vb k)\vb A = \omega^2M\vb A$, $\det[K-\omega^2M]=0$. Useful: $e^{ix}+e^{-ix}-2 = -4\sin^2\frac x2$.
+  \item Monatomic: $\omega = 2\sqrt{\kappa/m}\,|\sin\frac{ka}{2}|$, $v = a\sqrt{\kappa/m}$.
+  \item Diatomic (NN), with $\mu^{-1}=\frac1{m_1}+\frac1{m_2}$:
+  \[\omega^2 = \frac{\kappa}{\mu}\pm\kappa\sqrt{\frac{1}{\mu^2}-\frac{4\sin^2(ka/2)}{m_1m_2}}\]
+  \item At $k=\pi/a$: $\sqrt{2\kappa/m_{\text{heavy}}}$ (ac) and $\sqrt{2\kappa/m_{\text{light}}}$ (opt); only one species moves.
+  \item At the zone boundary $\lambda = 2a$, and the branches split there.
+  The true gap runs from the acoustic maximum to the optical minimum; with $\kappa'$, the optical minimum can sit at $k=0$.
+  \item Optical mode at $k=0$: $\sum m_iA_i=0$ (centre of mass at rest).
+  \item \der General $2\times2$:
+  \[\omega^2 = \frac{\alpha(m_1{+}m_2)\pm\sqrt{\alpha^2(m_1{-}m_2)^2+4m_1m_2|\beta|^2}}{2m_1m_2}\]
+  \item Sound velocity: $v = a\sqrt{K_{\text{eff}}/M_{\text{cell}}}$; springs add in series ($\frac{1}{K}=\sum\frac1{\kappa_i}$) and in parallel ($K=\sum\kappa_i$).
+  \item Transverse (tension $F_0$): force $F_0\,\Delta z/a$; $\kappa$ drops out at linear order.
+  \item \der Triangular lattice, out of plane:
+  \[\omega^2 = \frac{4F_0}{ma}\sum_{j=1}^3\sin^2\frac{\vb k\cdot\vb\delta_j}{2},\quad v=\sqrt{\tfrac{3F_0a}{2m}}\ \text{(isotropic)}\]
+  \item \der $\omega_{\text{M}} = 2\sqrt2\,\Omega_0$, $\omega_{\text{K}} = 3\,\Omega_0$ (maximum).
+  \item Reciprocal coordinates: $\vb k = k_1\vb b_1 + k_2\vb b_2$ gives $\vb k\cdot\vb a_i = 2\pi k_i$.
+  \item \der Triangular BZ: M $=(0,\frac12)$, K $=(\frac13,\frac23)$.
+\end{itemize}
+
+\end{multicols}
+
+\end{document}

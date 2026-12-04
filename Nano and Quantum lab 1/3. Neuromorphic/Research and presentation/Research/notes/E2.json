@@ -1,0 +1,65 @@
+{
+ "id": "E2",
+ "title": "Spiking sensors and edge intelligence with volatile memristors",
+ "summary": "A VO2 (or NbOx) relaxation oscillator is a compact voltage-, resistance- or capacitance-to-frequency converter, so a sensor wired into it turns a stimulus directly into spikes (Yuan 2022: pressure, light, temperature; Yang 2024: capacitive touch via coupled-oscillator phases; Zhang 2020: piezo-driven NbOx afferent nerve). The examiners' own group (BME/HUN-REN EK, Torok et al. 2026) uses VO2 nanogap oscillators driven by piezo-MEMS cantilevers as an FFT-free cochlear front end: 100-800 Hz spike rate for 26-60 nm vibration, about 640 uW estimated for 16 channels versus 10-100 mW for conventional implants. The device itself is temperature sensitive, but the coefficient depends on the operating point: +1.7 %/K (Yuan 2022, kHz-MHz regime) versus +0.27 %/K (Torok 2026, 26 to 37 C at ~470 Hz); Posa 2023 shows Vset falling linearly with base temperature at constant ~40 uA set current in the same nanogap devices. For our R5C5 this gives dVset/dT of about -54 to -74 mV/K and, for the designed oscillator (RS 10 kOhm, C 1 nF, V0 4 V, ~61 kHz in this chapter's model; settled value about 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the Vset drift, a model prediction, nothing measured; the report's ~100 kHz neglects the HRS current), a model coefficient of +4.7 to +7 %/K because the charging margin V_inf - Vset is only 0.2-0.6 V; the loop-to-loop Vset drift equals 3-4 K, so calibration is mandatory. Edge-AI context: digital SNN chips already do keyword spotting at ~0.3 mW (Xylo Audio 2, vendor-authored), so memristive receptors must win at system level (no ADC/FFT, area), not on spike energy alone.",
+ "key_numbers": [
+  {"quantity": "VO2 sensory neuron pressure response", "value": "104.8 -> 253.5 kHz for 0 -> 0.98 N (151.74 kHz/N, 47.67 kHz/kPa)", "source_key": "yuan2022calibratable", "where_in_source": "p6, Fig. 4b"},
+  {"quantity": "VO2 sensory neuron light response", "value": "111.2 -> 282.69 kHz for 0 -> 1275 lux (0.13 kHz/lux)", "source_key": "yuan2022calibratable", "where_in_source": "p6, Fig. 4e"},
+  {"quantity": "Temperature sensitivity with external thermistor", "value": "2.8 kHz/C; SNR 29.92 dB", "source_key": "yuan2022calibratable", "where_in_source": "p6"},
+  {"quantity": "Intrinsic VO2 neuron temperature dependence", "value": "576.13 -> 656.02 kHz from 283 to 291 K (RL 4 kOhm, 5 V) = +1.7 %/K", "source_key": "yuan2022calibratable", "where_in_source": "p8, Suppl. Fig. 22k"},
+  {"quantity": "Energy per spike, epitaxial VO2 neuron", "value": "~2.9 nJ", "source_key": "yuan2022calibratable", "where_in_source": "p5"},
+  {"quantity": "Cycle-to-cycle / device-to-device CV of thresholds", "value": "0.5-0.73 % / 5.12-7.16 %", "source_key": "yuan2022calibratable", "where_in_source": "p3"},
+  {"quantity": "Nanogap VO2 oscillator vs temperature", "value": "467 Hz at 26 C, 481 Hz at 37 C (+3 %, ~0.27 %/K), R 15 kOhm, C 611 nF, Vin 3 V", "source_key": "torok2026memristor", "where_in_source": "p5, Fig. 8"},
+  {"quantity": "Vibration rate coding", "value": "~100 -> 800 Hz, linear, for 26-60 nm at 637 Hz resonance (82-92 dB SPL at umbo)", "source_key": "torok2026memristor", "where_in_source": "p5, Fig. 7d"},
+  {"quantity": "Auditory front-end power", "value": "~640 uW (16 ch, estimate; amplifier ~40 uW/ch dominates; spikes 0.14-1.4 uW) vs 10-100 mW conventional CI", "source_key": "torok2026memristor", "where_in_source": "p6, Table 1"},
+  {"quantity": "Vset vs base temperature, nanogap VO2", "value": "linear fall, ~1.7 V at 30 C to ~0.65 V at 62 C (read from figure), Iset ~40 uA constant", "source_key": "posa2023interplay", "where_in_source": "p3-4, Fig. 2b-d"},
+  {"quantity": "NbOx afferent nerve threshold current / endurance", "value": "~2 uA; >1e12 cycles; firing stops above ~5.9-6.2 V input", "source_key": "zhang2020artificial", "where_in_source": "p4-5"},
+  {"quantity": "Coupled VO2 oscillators", "value": "up to 2.6 MHz; 8 sync modes with 3 oscillators; EDP 3.07 pJ s; lock in ~20 us", "source_key": "yang2024high", "where_in_source": "p3, p9"},
+  {"quantity": "VO2 neuron physiological signal classification", "value": "95.83 % arrhythmia, 99.79 % seizure detection", "source_key": "yuan2023neuromorphic", "where_in_source": "p1 abstract, p7"},
+  {"quantity": "Xylo Audio 2 KWS", "value": "95 % accuracy, 291 uW dynamic, 6.6 uJ/inf, idle 216-217 uW (vendor authors)", "source_key": "bos2024micro", "where_in_source": "p1, p3"},
+  {"quantity": "Event camera dynamic range", "value": "140 dB vs 60 dB frame camera; us resolution", "source_key": "gallego2022event", "where_in_source": "abstract"},
+  {"quantity": "Own estimate: R5C5 oscillator", "value": "f ~61 kHz (52-67; settled 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the Vset drift, model only), E ~3.9 nJ/spike capacitor energy (about 6 nJ dissipated in the device, 14-15 nJ from the supply per period), dVset/dT -54 to -74 mV/K, df/f/dT +4.7 to +7 %/K, Vset drift 0.23 V = 3-4 K", "source_key": "own", "where_in_source": "analysis/E2/E2_osc_tempco.py"}
+ ],
+ "sources": [
+  {"key": "torok2026memristor", "doi": "10.1016/j.bspc.2026.110761", "title": "Memristor-driven spike encoding for fully implantable cochlear implants", "year": 2026, "open_pdf": true, "relevance": 5, "one_line": "BME/HUN-REN VO2 nanogap oscillator + piezo-MEMS cantilever = spiking auditory receptor; 26 vs 37 C test."},
+  {"key": "yuan2022calibratable", "doi": "10.1038/s41467-022-31747-w", "title": "A calibratable sensory neuron based on epitaxial VO2 for spike-based neuromorphic multisensory system", "year": 2022, "open_pdf": true, "relevance": 5, "one_line": "Pressure/light/temperature/curvature to spikes; calibration resistor; intrinsic T dependence."},
+  {"key": "posa2023interplay", "doi": "10.1021/acsanm.3c00150", "title": "Interplay of thermal and electronic effects in the Mott transition of nanosized VO2 phase change memory devices", "year": 2023, "open_pdf": true, "relevance": 5, "one_line": "Vset linear in base temperature at constant Iset in the lab's device type."},
+  {"key": "zeffer2024pt2210", "doi": "10.5162/eurosensorsxxxvi/pt2.210", "title": "Towards fully hardware-based neuromorphic encoding for efficient vibration signal recognition", "year": 2024, "open_pdf": true, "relevance": 4, "one_line": "Group's poster: cantilever array + VO2 oscillators feeding an SNN for keyword spotting; 40 % so far."},
+  {"key": "yang2024high", "doi": "10.1038/s41467-024-45992-8", "title": "High-order sensory processing nanocircuit based on coupled VO2 oscillators", "year": 2024, "open_pdf": true, "relevance": 4, "one_line": "Capacitive sensing with coupled VO2 oscillators, phase coding; touch and gesture recognition."},
+  {"key": "zhang2020artificial", "doi": "10.1038/s41467-019-13827-6", "title": "An artificial spiking afferent nerve based on Mott memristors for neurorobotics", "year": 2020, "open_pdf": true, "relevance": 4, "one_line": "NbOx afferent nerve, protective inhibition, power-free piezo mechanoreceptor."},
+  {"key": "yuan2023neuromorphic", "doi": "10.1038/s41467-023-39430-4", "title": "A neuromorphic physiological signal processing system based on VO2 memristor for next-generation human-machine interface", "year": 2023, "open_pdf": true, "relevance": 3, "one_line": "VO2 LIF/ALIF neurons and delta spike encoder for ECG/EEG."},
+  {"key": "yoon2018artificial", "doi": "10.1038/s41467-017-02572-3", "title": "An artificial nociceptor based on a diffusive memristor", "year": 2018, "open_pdf": true, "relevance": 3, "one_line": "Ag diffusive threshold switch reproduces nociceptor threshold, relaxation, sensitisation."},
+  {"key": "kim2018bioinspired", "doi": "10.1126/science.aao0098", "title": "A bioinspired flexible organic artificial afferent nerve", "year": 2018, "open_pdf": false, "relevance": 2, "one_line": "Organic ring-oscillator afferent nerve; abstract only."},
+  {"key": "zhou2020near", "doi": "10.1038/s41928-020-00501-9", "title": "Near-sensor and in-sensor computing", "year": 2020, "open_pdf": true, "relevance": 3, "one_line": "Defines near/in-sensor computing (accepted manuscript from PolyU repository)."},
+  {"key": "gallego2022event", "doi": "10.1109/tpami.2020.3008413", "title": "Event-Based Vision: A Survey", "year": 2022, "open_pdf": false, "relevance": 2, "one_line": "Event cameras: us resolution, 140 dB; abstract only (arXiv 1904.08405)."},
+  {"key": "banbury2021mlperf", "doi": "10.48550/arxiv.2106.07597", "title": "MLPerf Tiny Benchmark", "year": 2021, "open_pdf": true, "relevance": 2, "one_line": "TinyML benchmark; KWS task definition."},
+  {"key": "bos2024micro", "doi": "10.48550/arxiv.2406.15112", "title": "Micro-power spoken keyword spotting on Xylo Audio 2", "year": 2024, "open_pdf": true, "relevance": 3, "one_line": "Digital SNN chip KWS at 291 uW dynamic, vendor-authored."}
+ ],
+ "figures": [
+  {"file": "figures/E2/torok2026_fig7.png", "caption": "Vibration to spikes: piezo-MEMS cantilever drives a VO2 nanogap oscillator; rate linear in amplitude (CC BY).", "slide_worthy": true},
+  {"file": "figures/E2/torok2026_fig8.png", "caption": "Same VO2 oscillator at 26 C and 37 C: 467 vs 481 Hz (CC BY).", "slide_worthy": true},
+  {"file": "figures/E2/yuan2022_fig4.png", "caption": "One VO2 oscillator, three senses: pressure, light, temperature encoded as spike rate (CC BY).", "slide_worthy": true},
+  {"file": "figures/E2/zhang2020_fig1.png", "caption": "Biological vs artificial (NbOx) afferent nerve with protective inhibition (CC BY).", "slide_worthy": true},
+  {"file": "figures/E2/E2_osc_tempco.png", "caption": "Own model: frequency of an R5C5 oscillator vs ambient temperature, two competing terms.", "slide_worthy": true}
+ ],
+ "slide_ideas": [
+  "Outlook slide: 'our device is already a sensor' - schematic R-C-VO2 with the four entry points (V0, RS, C, T) and one example each.",
+  "Show Torok 2026 Fig. 7 (examiners' own work) as the application of the oscillator we could not build: vibration -> spikes for cochlear implants, 640 uW vs 10-100 mW.",
+  "One-number slide: Vset of our device must fall with room temperature, ~-50 to -75 mV/K; oscillator ~+5 %/K; drift of 0.23 V over 4 loops = 3-4 K -> calibration needed.",
+  "Edge budget bar: VO2 spike ~3 nJ vs Xylo KWS inference 6.6 uJ vs conventional CI 10-100 mW."
+ ],
+ "exam_questions": [
+  {"q": "How would you turn your device into a sensor?", "a": "Relaxation oscillator; stimulus changes V0, RS, C or device temperature, so spike rate changes (Yuan 2022, Torok 2026)."},
+  {"q": "Does your set voltage depend on the room temperature?", "a": "Yes: the device heats itself up to the set (trigger a local hot spot or field-assisted; our data cannot decide), so on the thermal reading P_set ~ (T_IMT - T0)/R_th, where R_th ~130-144 K/mW is what a purely thermal set would need (measured mean heating only 60 +- 6 K/mW); Posa 2023 measured Vset falling linearly with base T at constant Iset. Estimate -54 to -74 mV/K for R5C5."},
+  {"q": "Why do Yuan (1.7 %/K) and Torok (0.27 %/K) disagree on the temperature coefficient?", "a": "Different operating points: the coefficient is large when the charging margin V_inf - Vset is small and small when the period is RC-dominated far from the edge."},
+  {"q": "Is a memristor receptor more efficient than a digital SNN chip?", "a": "Per spike yes (nJ), but at system level the amplifier and the classifier dominate; Xylo does KWS at ~0.3 mW. The gain is removing ADC/FFT and area."}
+ ],
+ "contradictions_or_doubts": [
+  "Room temperature during our DC loops was not recorded; 23 C assumed (22-25 C likely).",
+  "The linear Vset(T) rule comes from Posa 2023 values read off a figure by eye; its extrapolation to zero near 80 C (above Tc 66 C) suggests a field-assisted contribution, so T* for our device is uncertain (61-75 C range used).",
+  "Own oscillator model is thermal-only with fixed R_LRS and an effective R_HRS; result (+4.7 to +7 %/K) is order-of-magnitude.",
+  "Yuan 2023 LSNN classification likely simulated with device models (not checked in full Methods).",
+  "Torok 2026 system power (640 uW) is an estimate; Xylo numbers are vendor-authored.",
+  "Kim 2018 and Gallego 2020 only read at abstract level; vendor data sheets (Akida, Innatera T1) not used."
+ ]
+}

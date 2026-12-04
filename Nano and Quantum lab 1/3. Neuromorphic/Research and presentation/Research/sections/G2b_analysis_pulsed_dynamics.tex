@@ -1,0 +1,595 @@
+% G2b : original analysis of the pulsed data (Task 4). Scripts: Research/analysis/G2b/g2b_0*.py
+\chapter{Our pulsed data re-analysed: delay, relaxation and why our device did not switch}\label{ch:G2b}
+
+\begin{takeaways}
+\begin{itemize}
+\item \textbf{The numbers of the report are reproduced, but one statement is not supported.} Throughput
+  $\eta=\num{0.983(3)}$, SMD resistor \SI{5.04(7)}{\kilo\ohm}, $t_{50}=\SI{120(25)}{\nano\second}$ and
+  \SI{1.05}{\micro\second} come out as in the report. The statement that R5C5 ``did not change at all'' during its
+  \SI{9}{\volt} pulse does not: against the low-voltage value of the same hour, \SI{62.1(15)}{\kilo\ohm}, the
+  resistance during the pulse was \SI{54.5(8)}{\kilo\ohm}, a fall of \SI{12(3)}{\percent}
+  (Section~\ref{G2b:sec:R}; the checker finds \SIrange{12}{20}{\percent} in the raw data without any model). It did
+  not switch.
+\item \textbf{The over- and undershoots after every edge are a linear parasitic current of the chip}, about
+  \SI{1}{\milli\volt} of transmitted signal per volt of input step, decaying in \SIrange{25}{35}{\nano\second} with
+  a weaker tail of several hundred nanoseconds; the shot on the SMD resistor through the same needles and range
+  does not show it, so it belongs to the \VO{} chip, not to cables or oscilloscope. It biases every resistance read within about \SI{150}{\nano\second}
+  after an edge: the pre-pulse value of R5C5 (\SI{51}{\kilo\ohm} in the report) by \SI{-15}{\percent}.
+\item \textbf{Set of device 2p2:} with \SI{10.1}{\volt} on the device and \SI{3.8}{\milli\watt} the resistance drops
+  after an incubation time of \SI{78(3)}{\nano\second} (15 shots; \SI{35(6)}{\nano\second} of it on the flat top),
+  after \SI{223(13)}{\pico\joule} (parasitic current removed; a raw integration gives about
+  \SI{310}{\pico\joule}). A \SI{8.0}{\volt}, \SI{2.4}{\milli\watt} pulse delivered at least as much energy
+  (\SI{304}{\pico\joule} corrected, \SI{323}{\pico\joule} raw) and did not switch: energy alone is not the
+  criterion; power or voltage is.
+\item \textbf{A one-node thermal model cannot produce this set.} The resistance just before the drop is only
+  \SI{19}{\percent} below the cold value, which is an average temperature rise of about \SI{7}{\kelvin} on the
+  $R(T)$ curve of R5C5, where the transition needs \SI{36}{\kelvin}. The transition starts locally (a hot spot
+  whose temperature rise is at least five times the average rise) or is assisted by the field; the resistance decrease itself is
+  described equally well by Joule heating ($c=\SI{0.08(2)}{\per\milli\watt}$, $\tau<\SI{40}{\nano\second}$) and by
+  the field law $R=R_0\,e^{-V/V_c}$ with $V_c=\SI{41(2)}{\volt}$ \cite{posa2023interplay}.
+\item \textbf{Relaxation} (device 2p2, supervisor's data)\textbf{:} the recovery slows strongly with the readout level (\SI{0.11}{\micro\second} up to
+  \SI{0.95}{\volt}, \SI{1.0}{\micro\second} at \SI{2.0}{\volt} entered). The empirical law
+  $1/t_{50}=(1-V^2/V_h^2)/t_0$ describes it with $t_0\approx\SI{100(10)}{\nano\second}$ and
+  $V_h=\SI{2.12(2)}{\volt}$ entered (\SI{4.2}{\volt} on the device), but a law without any holding level
+  ($t_{50}\propto e^{bV^4}$) fits almost as well: \emph{if} a holding level exists, it lies near
+  \SI{2.1}{\volt} entered. There the device would carry about \SI{0.57}{\milli\ampere}, of the order of the DC
+  reset current of R5C5 (\SI{0.67}{\milli\ampere}).
+\item \textbf{Why R5C5 did not switch:} it received \SI{1.5}{\milli\watt}; device 2p2 needed \SI{3.8}{\milli\watt}.
+  Four ways of scaling give \SIrange{10}{16}{\volt} needed on the device; we applied \SI{9.0}{\volt}, and the
+  generator (\SI{20}{\volt} peak to peak open circuit according to the manual) reaches at most about
+  \SI{10}{\volt} on a high-resistance device. The DC self-heating of R5C5 ($c_{\mathrm{DC}}\approx\SI{2}{\per\milli\watt}$) is
+  about 20 times stronger than what a \SI{333}{\nano\second} pulse produces, so the heat path that sets the device
+  in DC has a time constant above \SI{5}{\micro\second}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+The pulsed part of the exercise is the only part that touches the question the examiners work on: how fast and
+with how little energy a \VO{} device switches \cite{schmid2024picosecond}. Our own devices did not switch, so
+the report could only evaluate the supervisor's shots, and it did so descriptively. This chapter goes back to the
+raw oscilloscope files and asks what they prove. All numbers come from the scripts in
+\file{Research/analysis/G2b/}; every assumption is written out, and where a simple model fails this is said.
+
+\paragraph{The circuit.} The generator is a source of open-circuit voltage $2V_{\mathrm{in}}$ behind
+$Z_0=\SI{50}{\ohm}$, where $V_{\mathrm{in}}$ is the entered amplitude, i.e.\ what a matched load (the reference
+channel CH2) receives. The device $R$ and the \SI{50}{\ohm} input of CH1 are in series with it, so
+\begin{equation}
+I=\frac{2V_{\mathrm{in}}}{R+2Z_0},\qquad
+V_{\mathrm{dev}}=2V_{\mathrm{in}}\frac{R}{R+2Z_0},\qquad
+P=\frac{4V_{\mathrm{in}}^2R}{(R+2Z_0)^2},\qquad
+V_{\mathrm{trans}}=\eta Z_0 I .
+\label{G2b:eq:circuit}
+\end{equation}
+The last relation is the formula of the manual, $R=2Z_0(\eta V_{\mathrm{in}}/V_{\mathrm{trans}}-1)$. For
+$R\ge\SI{6}{\kilo\ohm}$ the device takes more than \SI{98}{\percent} of $2V_{\mathrm{in}}$: a device in the
+high resistance state is voltage biased, with no series resistor that could limit a thermal runaway.
+
+\paragraph{The variable.} In the insulating state the resistance of R5C5 falls by \SI{3.1}{\percent} per kelvin
+(Task 3, heating branch, \SIrange{30}{55}{\celsius}), i.e.\ $R=R_0\exp[-(T-T_0)/T_1]$ with
+$T_1=\SI{32(3)}{\kelvin}$ (activation energy \SI{0.26}{\electronvolt}; the range covers the choice of the
+temperature window). We therefore describe every shot by
+\begin{equation}
+x=\ln\frac{R_0}{R},
+\end{equation}
+which is a temperature rise in units of $T_1$ \emph{if} the change is thermal. The lumped model of the task,
+$C_{\mathrm{th}}\,\mathrm{d}T/\mathrm{d}t=P-(T-T_0)/R_{\mathrm{th}}$, then reads
+\begin{equation}
+\tau\frac{\mathrm{d}x}{\mathrm{d}t}=-x+c\,P(t),\qquad c=\frac{R_{\mathrm{th}}}{T_1},\quad \tau=R_{\mathrm{th}}C_{\mathrm{th}} .
+\label{G2b:eq:model}
+\end{equation}
+Under voltage bias $P=V^2e^{x}/R_0$, so the steady state obeys $x\,e^{-x}=a$ with $a=cV^2/R_0$. The left side has
+its maximum $1/e$ at $x=1$: for $a>1/e$ there is no steady state and the temperature runs away. This is the set
+transition of the one-node model, at
+\begin{equation}
+V_{\mathrm{crit}}=\sqrt{\frac{R_0}{e\,c}}\qquad\text{and at}\qquad R=R_0/e .
+\label{G2b:eq:runaway}
+\end{equation}
+The thermometer belongs to another device than 2p2; it only converts $x$ into kelvin and does not enter
+$V_{\mathrm{crit}}$.
+
+\section{Step 1: the resistance from the raw traces}\label{G2b:sec:R}
+\paragraph{Zero levels and their uncertainty.} As in the report, the zero level of each channel is the mean of the
+165 points before the trigger (standard error \SI{0.007}{\milli\volt} on CH1). A second estimate exists: the trace
+continues for \SI{3}{\micro\second} after the sequence. There CH1 sits \SIrange{0.01}{0.03}{\milli\volt} away from
+its first zero in our shots and up to \SI{0.10}{\milli\volt} in the supervisor's, CH2 by up to \SI{7.5}{\milli\volt}.
+We take this shift as the systematic uncertainty of the zero level. On a readout level of
+\SI{0.3}{\milli\volt} it is \SI{5}{\percent} of the signal and dominates.
+
+\paragraph{The clipped reference.} In the R5C5 shot CH2 saturates at \SI{2.56}{\volt} for 33 points while
+\SI{4.5}{\volt} was entered. The supervisor's \SI{4}{\volt} shot is clipped as well, at \SI{3.88}{\volt} for 10
+points; the report used this clipped value there, which makes $R$ \SI{4}{\percent} too low. In the three unclipped
+shots the pulse level reads \SIrange{0.3}{0.7}{\percent} more than the pre-pulse level, relative to the entered
+values. We set a clipped plateau to (entered amplitude) $\times$ (pre-pulse ratio) $\times 1.005$ with an
+uncertainty of \SI{1}{\percent}: \SI{4.52}{\volt} for R5C5 and \SI{4.04}{\volt} for 2p2. This assumes that the
+generator stays linear up to \SI{4.5}{\volt}, which the unclipped \SI{5}{\volt} shots support.
+
+\paragraph{A parasitic current after every edge.} CH1 overshoots after a rising edge and goes \emph{negative}
+after a falling one (Figure~\ref{G2b:fig:r5c5}a). A passive resistor cannot give a negative signal, so this is a
+displacement current through the pads, the film and the substrate, in parallel with the device. We model it as a
+linear response to every input step $\Delta V$,
+\begin{equation}
+V_{\mathrm{trans}}(t)=\frac{2\eta Z_0}{R+2Z_0}\,V_{\mathrm{in}}(t)+\sum_{\mathrm{edges}}\Delta V\,K(t-t_{\mathrm{edge}}),
+\qquad K(t)=a_1e^{-t/\tau_1}+a_2e^{-t/\tau_2},
+\label{G2b:eq:kernel}
+\end{equation}
+and fit $R$ on each of the three plateaus together with the kernel, using only points later than
+\SI{35}{\nano\second} after an edge. The fits reach the noise level of the channel (rms \SI{0.046}{\milli\volt}
+for R2C5 and \SI{0.104}{\milli\volt} for R5C5 against a noise of \SI{0.045}{\milli\volt} and
+\SI{0.094}{\milli\volt}). For our devices $a_1$ is \SIrange{0.8}{1.0}{\milli\volt\per\volt} with $\tau_1$ of \SIrange{24}{35}{\nano\second}, and $a_2$ is
+\SIrange{0.09}{0.15}{\milli\volt\per\volt} with $\tau_2$ of \SIrange{350}{600}{\nano\second}; the transported charge $a\tau/Z_0$ corresponds to about
+\SI{1}{\pico\farad}. A capacitance of this size directly across the \SI{100}{\ohm} loop would discharge in
+\SI{0.1}{\nano\second}; a decay of \SI{30}{\nano\second} needs it to be charged through some
+\SI{30}{\kilo\ohm} (the film or the substrate under the pads), so the path is an RC branch of the chip, whose
+exact form these data do not reveal. Device 2p2 has a stronger slow part
+($a_2$ of \SIrange{0.5}{0.7}{\milli\volt\per\volt}). Three checks support the reading: the same kernel describes rising
+and falling edges; with it the resistance of 2p2 is continuous across the end of the pulse
+(\SI{7.0}{\kilo\ohm} at the end of the pulse, \SI{7.2}{\kilo\ohm} just after it; the raw value jumps to
+\SI{11.8}{\kilo\ohm}); and the SMD resistor shot (\SI{80}{\milli\volt} range, same needles and cables) shows no
+undershoot after its \SI{-1.75}{\volt} falling edge, where a kernel of \SI{1}{\milli\volt\per\volt} would have
+given about \SI{-0.6}{\milli\volt} after \SI{35}{\nano\second} (measured: \SI{+0.1}{\milli\volt}, noise
+\SI{0.1}{\milli\volt}). The parasitic is therefore not in the cables or the oscilloscope (checker's test,
+not in the scripts).
+
+\begin{table}[H]
+\centering
+\caption{Resistance before, during and after the programming pulse in \si{\kilo\ohm}. ``Plain'' repeats the method and
+windows of the report; ``with parasitic'' is the fit of Eq.~\ref{G2b:eq:kernel}, errors statistical and systematic
+(zero level, reconstructed input level) added in quadrature.}
+\label{G2b:tab:R}
+\begin{tabular}{llccc}
+\toprule
+Shot & Method & before & during & after \\
+\midrule
+R5C5, \SI{4.5}{\volt}, \SI{333}{\nano\second} & report & \num{51(2)} & \num{51.0(4)} & \num{67(1)} \\
+ & plain, recomputed & \num{50.9(25)} & \num{51.0(4)} & \num{66.9(14)} \\
+ & with parasitic & \num{59.6(36)} & \num{54.5(8)} & \num{63.8(34)} \\
+R2C5, \SI{2.0}{\volt}, \SI{667}{\nano\second} & report & \num{68.8(7)} & \num{66.3(2)} & \num{76(2)} \\
+ & with parasitic & \num{71.8(23)} & \num{68.5(15)} & \num{66(7)} \\
+2p2, \SI{3.0}{\volt}, \SI{133}{\nano\second} & with parasitic & \num{32.9(11)} & \num{29.2(2)} & \num{33.9(6)} \\
+2p2, \SI{4.0}{\volt}, \SI{133}{\nano\second} & with parasitic & \num{32.1(11)} & \num{26.8(3)} & \num{34.0(5)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result for R5C5.} The report compared the pulse with the pre-pulse. That pre-pulse lasts
+\SI{133}{\nano\second}, has nine usable points and sits on the decaying overshoot, which lowers the apparent
+resistance by about \SI{15}{\percent}. Four independent low-voltage values exist: the two readout levels of the
+pulse shot and the two of the check shot taken seven minutes earlier without a programming pulse. After the
+correction they agree (\num{59.6}, \num{63.8}, \num{63.2}, \SI{62.1}{\kilo\ohm}, $\chi^2=0.8$ for 3 degrees of
+freedom) and give
+\begin{equation}
+R_{\mathrm{low}}=\SI{62.1(15)}{\kilo\ohm},\qquad R(\SI{9.0}{\volt})=\SI{54.5(8)}{\kilo\ohm},\qquad
+\frac{R(\SI{9.0}{\volt})}{R_{\mathrm{low}}}=\num{0.88(3)} .
+\end{equation}
+The DC check after Task 3 shows the device nearly ohmic up to \SI{1}{\volt} (\SI{78}{\kilo\ohm} at
+\SI{0.25}{\volt}, \SI{74}{\kilo\ohm} near \SI{0.9}{\volt}, a \SI{5}{\percent} change that includes the
+self-heating of \SI{100}{\milli\second} DC steps), and the four low-voltage values at \SI{0.5}{\volt} and
+\SI{0.8}{\volt} on the device agree; a low-voltage non-linearity does not explain the \SI{12}{\percent}. Without any parasitic correction the end of the pulse gives \SI{52.2}{\kilo\ohm} and
+the long readouts \SIrange{62}{67}{\kilo\ohm}: the fall is there in the raw data too. R2C5 shows no significant
+change (\num{0.96(4)} at \SI{4.0}{\volt}, \SI{0.24}{\milli\watt}); 2p2 falls to \num{0.87(2)} at \SI{6.0}{\volt}
+and to \num{0.80(2)} at \SI{8.0}{\volt}, the ``fifth'' of the report.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/G2b/G2b_fig1_r5c5_pulse}
+\caption{The \SI{4.5}{\volt}, \SI{333}{\nano\second} shot on R5C5. (a) Transmitted signal: the dashed line is what a
+constant \SI{51}{\kilo\ohm} would give; the measured signal overshoots after the rising edge and is negative for
+\SI{150}{\nano\second} after the falling edge. The solid line is the fit of Eq.~\ref{G2b:eq:kernel}, the dotted
+line its resistive part. (b) Resistance during the pulse, point by point; bands: fitted value during the pulse and
+the low-voltage value of the same hour. The resistance is \SI{12(3)}{\percent} lower during the pulse.
+\owncredit{g2b\_01\_resistance.py}}
+\label{G2b:fig:r5c5}
+\end{figure}
+
+\paragraph{Reference measurements.} With both needles on one pad the readout level gives
+$\eta=\num{0.983(3)}$ (report: \num{0.98(1)}). The SMD resistor on the \SI{80}{\milli\volt} range gives
+\SI{5.04(7)}{\kilo\ohm}, as in the report; \SI{0.05}{\kilo\ohm} of the error come from the throughput and
+\SI{0.04}{\kilo\ohm} from the zero level.
+
+\section{Step 2: the set transition of device 2p2}\label{G2b:sec:set}
+\paragraph{Voltage, power, energy.} From Eq.~\ref{G2b:eq:circuit} the device sees \SI{6.04}{\volt},
+\SI{8.04}{\volt} and \SI{10.11}{\volt} for the entered \num{3}, \num{4} and \SI{5}{\volt}; the two \SI{50}{\ohm}
+resistors take \SI{0.4}{\percent}. All 15 different shots at \SI{5}{\volt} switch (one of the 20 files is an
+identical copy). With the parasitic removed the resistance before the drop is \SI{26.9(7)}{\kilo\ohm} (the raw
+value of the report, \SI{22}{\kilo\ohm}, contains the overshoot), so that the device takes
+\SI{0.38}{\milli\ampere} and \SI{3.8}{\milli\watt}. Then $R$ halves within one or two \SI{10}{\nano\second}
+samples and keeps falling to \SI{7.0}{\kilo\ohm} at the end of the pulse, where the power is
+\SI{14}{\milli\watt}. We use the definition of the incubation time of \cite{schmid2024picosecond}, from
+\SI{10}{\percent} of the rising edge to $R=R_{\mathrm{HRS}}/2$:
+\begin{equation}
+t_{\mathrm{inc}}=\SI{78(3)}{\nano\second}\ \text{(mean and standard deviation of 15 shots)},\qquad
+E_{\mathrm{inc}}=\int_0^{t_{\mathrm{inc}}}P\,\mathrm{d}t=\SI{223(13)}{\pico\joule}.
+\end{equation}
+The edge itself takes about \SI{30}{\nano\second}; the time on the flat top before the drop is
+\SI{35(6)}{\nano\second} (report: about \SI{30}{\nano\second}). The whole pulse delivers
+\SI{0.99(11)}{\nano\joule}. The non-switching pulses delivered \SI{159}{\pico\joule} (\SI{3}{\volt}) and
+\SI{304}{\pico\joule} (\SI{4}{\volt}). These energies use the current with the parasitic part removed. A raw
+integration of $V_{\mathrm{dev}}I$ (checker's own calculation) gives \SI{309(18)}{\pico\joule} up to
+$t_{\mathrm{inc}}$ and \SI{323}{\pico\joule} for the whole \SI{4}{\volt} pulse, so the margin depends on the
+correction; it never reverses. The \SI{4}{\volt} pulse thus put at least as much energy into the device as the
+\SI{5}{\volt} pulse had delivered when it switched: on this time scale the device is not adiabatic, and energy
+alone is not the switching criterion.
+
+\paragraph{Heating or field?} We fitted the high-resistance parts of all shots together (\num{560} points: the
+\SI{3}{\volt} and \SI{4}{\volt} shots completely, the 15 shots at \SI{5}{\volt} up to the point before the drop)
+with a common parasitic kernel and three descriptions of $x(t)$: (T) Eq.~\ref{G2b:eq:model} with free $c$ and
+$\tau$; (T0) the same with $\tau\to0$; (F) an instantaneous field law $x=V_{\mathrm{dev}}/V_c$, the form that
+P\'osa et al.\ found at low bias in DC \cite{posa2023interplay}. The three fits are equally good
+($\chi^2=\num{17.3}$, \num{17.0}, \SI{16.9}{\milli\volt\squared}; rms \SI{0.18}{\milli\volt}, above the noise of
+\SI{0.11}{\milli\volt} because the 15 shots scatter). The parasitic kernel absorbs the differences, which is the
+honest limit of this data set:
+\begin{itemize}
+\item heating: $\tau$ is not resolved; \SIrange{2}{30}{\nano\second} fit alike and $\tau\ge\SI{45}{\nano\second}$
+  is worse by \SI{4}{\percent} or more in $\chi^2$, so $\tau\lesssim\SI{40}{\nano\second}$. The coefficient lies
+  between \num{0.06} and \SI{0.10}{\per\milli\watt} depending on the fit: $c=\SI{0.08(2)}{\per\milli\watt}$,
+  i.e.\ $R_{\mathrm{th}}=cT_1=\SI{2.6(7)}{\kelvin\per\milli\watt}$ and
+  $C_{\mathrm{th}}=\tau/R_{\mathrm{th}}<\SI{21}{\pico\joule\per\kelvin}$;
+\item field: $V_c=\SI{41(2)}{\volt}$ (statistical).
+\end{itemize}
+The plateau values alone, $x=\num{0.143(17)}$, \num{0.225(26)} and \num{0.21(5)} at \num{6.0}, \num{8.0} and
+\SI{10.1}{\volt}, follow $x\propto V$ ($\chi^2=2.0$ for 2 degrees of freedom) better than $x\propto V^2$
+($\chi^2=9.2$), see Figure~\ref{G2b:fig:set}b. The third value was taken \SIrange{35}{55}{\nano\second} after the
+edge, where a thermal lag would still hold it down, so this does not exclude heating. One hint for a thermal part
+exists: at the end of the \SI{2}{\micro\second} readout the same device shows a stronger non-linearity
+($c=\SI{0.19(3)}{\per\milli\watt}$, or $V_c=\SI{31(4)}{\volt}$) than within \SI{133}{\nano\second}; a pure field
+effect would not depend on time. The significance is below two standard deviations once the kernel uncertainty is
+included.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/G2b/G2b_fig2_set_transition}
+\caption{Device 2p2 during the programming pulse. (a) Resistance with the parasitic removed: \SI{3}{\volt} and
+\SI{4}{\volt} entered (no switching) and the 15 shots at \SI{5}{\volt} entered (\SI{10.1}{\volt} on the device). Solid lines: heating model T; dotted: field law F.
+Both describe the plateaus; neither produces the drop. The black line is what model T predicts for \SI{5}{\volt}:
+a steady state. (b) $x=\ln(R_0/R)$ against the voltage on the device. The steady state of the heating model
+(solid, $c=\SI{0.08}{\per\milli\watt}$) ends at the runaway voltage of \SI{12}{\volt}; the device switched at
+\SI{10.1}{\volt} with $x\approx0.2$.
+\owncredit{g2b\_02\_set\_thermal.py}}
+\label{G2b:fig:set}
+\end{figure}
+
+\paragraph{What the one-node model predicts, and where it fails.} With $c=\SI{0.08(2)}{\per\milli\watt}$ and
+$R_0=\SI{33}{\kilo\ohm}$ the drive parameter is $a=\num{0.16(4)}$ at \SI{4}{\volt} and \num{0.25(6)} at
+\SI{5}{\volt}, both below $1/e=0.368$. The model therefore predicts a steady state at \SI{5}{\volt} too
+($x=0.36$, \SI{23}{\kilo\ohm}) and a runaway only above
+\begin{equation}
+V_{\mathrm{crit}}=\SI{12(2)}{\volt}\ \text{on the device, i.e.}\ \SI{6.1(8)}{\volt}\ \text{entered}.
+\end{equation}
+It describes the plateau before the drop and not the drop. A scan confirms that no parameter pair repairs this:
+for the \SI{5}{\volt} pulse to reach the transition within the observed time while the \SI{4}{\volt} pulse does
+not, the model needs $c\ge\SI{0.14}{\per\milli\watt}$, and then the \SI{4}{\volt} pulse would lower $R$ by
+\SIrange{33}{53}{\percent}; measured are \SIrange{14}{20}{\percent}.
+
+The failure is informative. Just before the drop $x=0.21$: read as a temperature this is
+$xT_1\approx\SI{7}{\kelvin}$, while the transition of R5C5 lies \SI{36}{\kelvin} above room temperature. The
+resistance is a current-weighted \emph{average} over the whole conducting region. The set does not happen because
+this average reaches \TIMT. Either the transition starts in a small spot that is at least five times hotter than
+the average and contributes little to the total resistance until it turns metallic, or it is assisted by the
+electric field. A single focused hot spot is the picture P\'osa et al.\ built their devices for, and they also
+found that a purely thermal model fails \cite{posa2023interplay}. Our data cannot separate the two; both agree
+with the shape of the transition: an abrupt halving when the spot connects, then a slow further decrease as it
+grows.
+
+\section{Step 3: the relaxation of device 2p2}\label{G2b:sec:relax}
+\paragraph{Recovery times.} With the definition of the report (\SI{50}{\nano\second} moving average, $\log R$
+from its minimum to its end value) we find $t_{50}=\SI{120(25)}{\nano\second}$ for the eight readout levels up
+to \SI{0.95}{\volt} and \SI{1.05}{\micro\second} at \SI{2.0}{\volt}, as in the report. Removing the parasitic
+changes little, \SI{112(23)}{\nano\second} and \SI{0.96}{\micro\second}, whichever of four kernels is used: the
+recovery times are robust. The scatter of \SI{20}{\percent} between nominally similar shots is real (single shots,
+never repeated).
+
+\paragraph{(a) Single exponential in $\ln R$.} This is Newtonian cooling with the exponential thermometer. It is
+acceptable at low readout ($\chi^2$ per degree of freedom \num{2.4} for levels up to \SI{0.95}{\volt},
+$\tau\approx\SI{90}{\nano\second}$) and fails above (\numrange{12}{110} from \SI{1.2}{\volt} on).
+
+\paragraph{(b) Stretched exponential} $\ln R=L-A\exp[-(t/\tau)^\beta]$. The fits give a median $\beta=1.8$, i.e.\
+a \emph{compressed} exponential: slower than exponential at the start and faster at the end. This is the opposite
+of the $\beta<1$ expected from a broad distribution of relaxation times, and it still fails at high readout
+($\chi^2$ per degree of freedom up to \num{110}).
+
+\paragraph{(c) Heat balance with the readout power.} Equation~\ref{G2b:eq:model} with
+$P=(2V_{\mathrm{r}})^2R/(R+2Z_0)^2$, fitted to all 13 shots at once with two shared parameters and two per shot
+(start value and cold resistance). The result is $\tau=\SI{125(2)}{\nano\second}$ and
+$c_{\mathrm r}=\SI{0.92(1)}{\per\milli\watt}$ with $\chi^2$ per degree of freedom of \num{27}. The model gives the
+right qualitative behaviour, a lengthening with the readout level and a holding level, but it fails
+quantitatively in three ways: the fit is poor; it needs a coefficient five to eleven times that of the high resistance
+state (\num{0.08} to \SI{0.19}{\per\milli\watt}); and with common parameters its holding level is
+\SI{1.82}{\volt}, below the two highest levels at which the device did relax. The measured curves at high readout
+(Figure~\ref{G2b:fig:relax}a) show why: the resistance creeps from \num{7} to \SI{16}{\kilo\ohm} in
+\SI{1.1}{\micro\second} and then jumps to \SI{30}{\kilo\ohm} within about \SI{100}{\nano\second}. A smooth
+one-temperature model has no such jump. It is the reset transition itself: a metallic region that shrinks slowly
+and then collapses.
+
+\paragraph{An empirical law that works.} The recovery rate falls linearly with the square of the readout level
+(Figure~\ref{G2b:fig:relax}b):
+\begin{equation}
+\frac{1}{t_{50}}=\frac{1}{t_0}\left(1-\frac{V_{\mathrm r}^2}{V_h^2}\right),\qquad
+t_0=\SI{100(10)}{\nano\second},\quad V_h=\SI{2.12(2)}{\volt}\ \text{entered}=\SI{4.2}{\volt}\ \text{on the device},
+\end{equation}
+with $\chi^2=7.5$ for 11 degrees of freedom when each $t_{50}$ gets the observed \SI{20}{\percent} scatter (the
+script gives $t_0=\SI{100(5)}{\nano\second}$; an independent evaluation with another choice of the time origin
+gives \SI{90}{\nano\second} and $V_h=\SI{2.09}{\volt}$, hence the wider error). \textbf{The law is an assumption,
+not a result:} only the two highest levels (\num{1.85} and \SI{2.0}{\volt}) carry the curvature, and a law
+without any holding level, $t_{50}=t_0\exp(bV_{\mathrm r}^4)$, fits the same 13 points almost as well
+($\chi^2=12.2$ against \num{10.6} for the law above in the checker's evaluation). The
+interpretation is a heat balance of the hot region in which the readout supplies a power proportional to
+$V_{\mathrm r}^2$ while the region is still conducting: the net cooling rate is proportional to
+$P_{\mathrm{hold}}-P_{\mathrm{read}}$. This answers both questions of the task. The lengthening from \num{0.12} to
+\SI{1.05}{\micro\second} is reproduced (ratio \num{8.5} measured, \num{7.8} from the law). A holding level
+follows only if the law is extrapolated: above $V_h$ the device would stay in its low resistance state. $V_h$ was
+not measured, the highest level was \SI{2.0}{\volt}, and the data do not prove that a holding level exists; the
+safe statement is ``if the rate reaches zero, it does so near \SI{2.1}{\volt} entered''.
+
+\paragraph{Comparison with the DC reset.} At $V_h$ the device (\SI{7.3}{\kilo\ohm} just after the pulse) carries
+\SI{0.57}{\milli\ampere} and dissipates \SI{2.4}{\milli\watt}. R5C5 in DC resets at \SI{0.29}{\volt},
+\SI{0.67}{\milli\ampere}, \SI{0.19}{\milli\watt}. Scaling the DC reset \emph{power} to \SI{7.3}{\kilo\ohm} would
+put the holding level at \SI{1.2}{\volt} on the device, a factor \num{3.5} too low; scaling the DC reset
+\emph{voltage} fails by a factor \num{14}. The holding \emph{currents} agree within \SI{15}{\percent}. A possible
+reading: what must be kept hot is the metallic filament, heated by the current through it. In DC the filament is
+complete (\SI{0.4}{\kilo\ohm}); after a \SI{133}{\nano\second} pulse it is in series with about \SI{7}{\kilo\ohm}
+of material that has not switched, which takes most of the voltage. The two devices are different, so this
+agreement is a hint and not a result.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/G2b/G2b_fig3_relaxation}
+\caption{Relaxation of device 2p2 after the \SI{5}{\volt} pulse. (a) $R(t)$ for five readout levels (parasitic
+removed, \SI{30}{\nano\second} bins) with the global fit of the one-node heat-balance model (solid lines) and a
+single exponential for \SI{2}{\volt} (dashed). At high readout the measured recovery is a slow creep followed by
+a jump, which neither curve has. (b) Recovery time against readout level. The solid line is the empirical law
+with a rate proportional to $1-(V/V_h)^2$ (an assumed form; $V_h$ is extrapolated, not measured); the dashed line is the one-node model, whose holding level lies below
+the two highest measured points.
+\owncredit{g2b\_03\_relaxation.py}}
+\label{G2b:fig:relax}
+\end{figure}
+
+\section{Step 4: why R5C5 did not switch}\label{G2b:sec:r5c5}
+\paragraph{It was heated, a little.} With $R(\SI{9.0}{\volt})/R_{\mathrm{low}}=\num{0.88(3)}$ at
+\SI{1.49}{\milli\watt}, $x=\num{0.13(3)}$ and $c(\SI{333}{\nano\second})=\SI{0.09(2)}{\per\milli\watt}$. This is
+the same coefficient as for 2p2 (\SI{0.10(1)}{\per\milli\watt} from its two plateaus with the same method). Under
+pulses R5C5 behaves like 2p2; the sentence of the report that 2p2 fell by a fifth ``while R5C5 did not change''
+should be dropped.
+
+\paragraph{The DC heating is slow.} In DC (Task 2, one week earlier) the same device went from \num{52.3} to
+\SI{30.7}{\kilo\ohm} at \SI{0.274}{\milli\watt} before the set (first loop; \SI{0.26(2)}{\milli\watt} over four loops): $x_{\mathrm{set}}=0.53$ and
+$c_{\mathrm{DC}}$ of \SIrange{2.0}{2.6}{\per\milli\watt} (end points and a fit of $\ln R$ against $P$; a field law
+fits that branch worse). The ratio $c_{\mathrm{DC}}/c(\SI{333}{\nano\second})$ is about \num{22}: more than
+\SI{95}{\percent} of the DC resistance decrease builds up later than \SI{333}{\nano\second}. If this slow part had a
+single time constant $\tau_{\mathrm s}$, then $x(t)=c_{\mathrm{DC}}P\,(1-e^{-t/\tau_{\mathrm s}})$ with
+$c_{\mathrm{DC}}P=2.9$ for our pulse: the device would have run through its set condition within
+$0.2\,\tau_{\mathrm s}$. Attributing the whole observed drop to the slow part, at two standard deviations
+($x\le0.19$), gives
+\begin{equation}
+\tau_{\mathrm s}>\SI{5}{\micro\second}.
+\end{equation}
+The flatness of the last \SI{200}{\nano\second} of the pulse gives a similar bound, $\tau_{\mathrm s}>\SI{8}{\micro\second}$
+(parasitic removed) or \SI{20}{\micro\second} (raw). Whether $R$ was still falling at the end of the pulse cannot
+be decided: the change over the last \SI{200}{\nano\second} is \SI{-0.4(12)}{\percent} raw and
+\SI{-4.1(13)}{\percent} after removal of the slow parasitic tail, whose amplitude is itself known to
+\SI{15}{\percent} only. Compared with 2p2 (heating within less than \SI{40}{\nano\second}, recovery in
+\SI{100}{\nano\second}) the DC heat path of R5C5 is slower by at least two orders of magnitude: it involves a
+large volume around the device. This disagrees with the estimate of Chapter~\ref{ch:B8} (one heated region with
+$R_{\mathrm{th}}\approx\SI{140}{\kelvin\per\milli\watt}$ and a time constant of about \SI{0.1}{\micro\second}):
+with those values our \SI{1.5}{\milli\watt}, \SI{333}{\nano\second} pulse would have heated R5C5 by more than
+\SI{100}{\kelvin} and set it. In the present data the fast path is weak
+($R_{\mathrm{th}}\approx\SI{3}{\kelvin\per\milli\watt}$ on the thermometer of R5C5) and the strong DC path is slow;
+the \SI{0.1}{\micro\second} of $t_{50}$ is the cooling of a metallic filament after a set, a different process. Two widely separated time constants in one micrometre-scale \VO{} device,
+\SI{17}{\nano\second} and \SI{0.24}{\milli\second}, were reported by Bohaichuk et al.\ \cite{bohaichuk2019fast}.
+
+\paragraph{The caveat.} The device was not the same on the two days: \SI{54.3}{\kilo\ohm} before and
+\SI{71.5}{\kilo\ohm} after the thermal cycle of Task 3, and \SI{62}{\kilo\ohm} in the pulsed set-up \SI{80}{\minute}
+later. $c_{\mathrm{DC}}$ belongs to the earlier state. A DC loop directly before the pulse test would have removed
+this doubt. The bound on $\tau_{\mathrm s}$ scales with $c_{\mathrm{DC}}$; it would survive a change by a factor of
+two but not the loss of DC switching altogether, which we did not test.
+
+\paragraph{What would have been needed.} Scaling from 2p2 in four ways, with the measured $R_{\mathrm{low}}$ and $c$
+of R5C5: the same voltage on the device (\SI{10.1}{\volt}); the same relative resistance drop before the set
+($x=0.21$: \SI{10.9}{\volt}); the same power (\SI{3.8}{\milli\watt}: \SI{13.0}{\volt}); the runaway of the
+one-node model (Eq.~\ref{G2b:eq:runaway}: \SI{16}{\volt}). So \SIrange{10}{16}{\volt} on the device,
+\num{1.1} to \num{1.8} times the \SI{9.0}{\volt} applied. The manual gives the generator a peak-to-peak output
+of up to \SI{20}{\volt} (open circuit); a unipolar pulse from zero then reaches at most about \SI{10}{\volt} on a
+high-resistance device, i.e.\ \SI{5}{\volt} entered, the setting the supervisor used (our inference from the
+manual; the report only says the amplitude was ``close to the output limit''): the highest setting might just
+have reached the lowest estimate. The pulse
+length was not the problem (\SI{333}{\nano\second} against an incubation of \SI{78}{\nano\second}). The slow route
+needs, at \SI{1.49}{\milli\watt}, more than \SI{1}{\micro\second}; this is a lower limit, since
+$\tau_{\mathrm s}$ is only bounded from below.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/G2b/G2b_fig4_outcome}
+\caption{Power in the device, duration and outcome of all our pulsed and DC experiments (full symbol: the device
+switched). Grey lines are lines of constant energy. Green diamonds are literature values for optimised nanogap
+devices of the same group: about \SI{5}{\femto\joule} up to incubation times as short as \SI{15}{\pico\second}
+\cite{schmid2024picosecond} (plotted as energy divided by \SI{20}{\pico\second}; by the authors' estimate about
+\SI{4}{\femto\joule} of it is capacitive charging, \SI{1}{\femto\joule} Joule heat) and a DC set at
+\SI{1.71}{\volt} and about \SI{40}{\micro\ampere} \cite{posa2023interplay}. DC points are plotted at one
+\SI{150}{\milli\second} voltage step. Our devices need about 4 (DC) to 15 (pulsed) times that power, and R5C5
+stayed below the pulsed threshold of 2p2.
+\owncredit{g2b\_04\_r5c5\_outcome.py}}
+\label{G2b:fig:outcome}
+\end{figure}
+
+\section{Step 5: noise and resolution}\label{G2b:sec:noise}
+The statistical resolution follows from the noise $\sigma_1$ of CH1 before the trigger,
+$\sigma_R/R=(1+2Z_0/R)\,\sigma_1/V_{\mathrm{trans}}$; the reference channel contributes less than
+\SI{0.2}{\percent}. Table~\ref{G2b:tab:noise} gives it for one point and for a mean over \SI{100}{\nano\second},
+and the smallest step between two \SI{100}{\nano\second} halves of a pulse that would be seen at two standard
+deviations.
+
+\begin{table}[H]
+\centering
+\caption{Noise and resolution during the programming pulse. The digitisation step is two to four times smaller
+than the noise on every range used, so it does not limit the result.}
+\label{G2b:tab:noise}
+\begin{tabular}{lccccccc}
+\toprule
+Shot & CH1 range & step & noise & signal & one point & \SI{100}{\nano\second} mean & smallest step \\
+ & (mV) & (mV) & (mV) & (mV) & $\sigma_R/R$ & $\sigma_R/R$ & ($2\sigma$) \\
+\midrule
+R2C5, \SI{2.0}{\volt} & 8 & 0.020 & 0.045 & 3.0 & \SI{1.5}{\percent} & \SI{0.5}{\percent} & \SI{1.4}{\percent} (\SI{0.9}{\kilo\ohm}) \\
+R5C5, \SI{4.5}{\volt} & 80 & 0.025 & 0.094 & 8.5 & \SI{1.1}{\percent} & \SI{0.35}{\percent} & \SI{1.0}{\percent} (\SI{0.5}{\kilo\ohm}) \\
+2p2, \SI{3.0}{\volt} & 40 & 0.025 & 0.083 & 10.8 & \SI{0.8}{\percent} & \SI{0.24}{\percent} & \SI{0.7}{\percent} (\SI{0.2}{\kilo\ohm}) \\
+2p2, \SI{4.0}{\volt} & 40 & 0.025 & 0.110 & 15.8 & \SI{0.7}{\percent} & \SI{0.22}{\percent} & \SI{0.6}{\percent} (\SI{0.15}{\kilo\ohm}) \\
+2p2, \SI{5.0}{\volt} & 160 & 0.050 & 0.109 & 29.8 & \SI{0.4}{\percent} & \SI{0.12}{\percent} & \SI{0.3}{\percent} (\SI{0.05}{\kilo\ohm}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Statistically, a change of \SI{1}{\percent} of the resistance of R5C5 within its pulse would have been visible.
+The real limit is systematic: the parasitic tail changes the apparent resistance by \SIrange{2}{5}{\percent} for
+\SIrange{100}{200}{\nano\second} after the edge, and the reconstructed input level and the throughput carry
+\SI{1}{\percent} each. On the readout levels it is the other way round: the signal of R5C5 is only
+\SI{0.3}{\milli\volt}, one point has \SI{30}{\percent} noise and the zero-level shift is \SI{5}{\percent} of the
+signal, so a low-voltage resistance needs \SI{1}{\micro\second} of averaging and stays uncertain by
+\SIrange{3}{5}{\percent}.
+
+\section{Comparison with literature}\label{G2b:sec:lit}
+\source{schmid2024picosecond}{Schmid et al.\ 2024, ACS Nano (the group's nanogap devices, picosecond pulses)}
+\SI{20}{\pico\second} pulses with an incoming amplitude $V_{\mathrm{In}}$ of at most \SI{1.7}{\volt} (the same
+convention as our ``entered'' amplitude) set the devices with incubation times down to \SI{15}{\pico\second}
+(from \SI{10}{\percent} of the pulse to \SI{15}{\kilo\ohm}$\,\approx R_{\mathrm{HRS}}/2$, the definition used above),
+after about \SI{5}{\femto\joule}, of which they estimate about \SI{4}{\femto\joule} to be capacitive charging. The
+set is a threshold: it occurs when $V_{\mathrm{In}}\approx\SI{1}{\volt}$, i.e.\ about \SI{2}{\volt} on the device,
+whatever the pulse amplitude. The high resistance state is back within \SI{600}{\pico\second}. The authors
+contrast this with earlier micron-scale devices, where the metal-insulator transition was a thermal relaxation
+of tens or hundreds of nanoseconds. Device 2p2 has a similar $R_{\mathrm{HRS}}$ (\SI{33}{\kilo\ohm} against
+about \SI{30}{\kilo\ohm}) but needs about five times the threshold voltage (\SI{10.1}{\volt} against about
+\SI{2}{\volt} on the device; \SI{5}{\volt} against about \SI{1}{\volt} entered), \num{4e4} times the energy and
+several thousand times the incubation time, and recovers in \SI{100}{\nano\second}. By these numbers the lab chip behaves like the
+micrometre-scale devices. The comparison is not like for like (their pulses are \num{7000} times shorter), but it
+suggests that the region heated in our devices is far larger than a \SI{30}{\nano\meter} gap.
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.\ (DC, \SI{30}{\nano\meter} gap, V-shaped electrode)}
+DC set at \SI{1.71}{\volt} with a set current of about \SI{40}{\micro\ampere}, a product of about
+\SI{70}{\micro\watt} (R5C5, first loop: \SI{2.9}{\volt}, \SI{94}{\micro\ampere}, \SI{270}{\micro\watt}; over four
+loops \SI{0.26(2)}{\milli\watt}). Below \SI{0.4}{\volt}
+the resistance follows $R=R_0(T)\exp[-(V/V_c)^\alpha]$ with $\alpha$ between \num{0.9} and \num{1.07}; neither a
+purely thermal nor a purely electronic simulation describes $R(V)$ up to the set, the combination does; and the
+switching power extrapolates to zero near \SI{80}{\celsius} instead of the transition at \SI{66}{\celsius}. Our
+pulsed data are compatible with both findings on another time scale: a resistance decrease linear in the voltage
+fits (but so does heating, Section~\ref{G2b:sec:set}), and a one-temperature model fails. The paper gives its $V_c$ only in a figure, so we do not compare it with our
+\SI{41}{\volt}.
+
+\source{schmid2026voltage}{Schmid et al.\ 2026, ACS Appl.\ Mater.\ Interfaces (noise and pulsed readout)}
+Read \SI{3}{\nano\second} after the edge of a readout pulse, the low resistance state is linear; read at the end
+of a \SI{2}{\micro\second} readout pulse it shows the order-of-magnitude non-linearity of the DC curve, because the
+conducting volume has had time to grow or shrink. The authors wait \SI{100}{\micro\second} at
+\SI{50}{\milli\volt} between shots. This is the effect of Section~\ref{G2b:sec:relax}: on the microsecond scale a
+readout level is not a passive probe.
+
+\source{bohaichuk2019fast}{Bohaichuk et al.\ 2019, Nano Lett.\ (\VO{} devices \SI{5}{\micro\meter} long, \SI{4}{\micro\meter} wide)}
+Each voltage spike of the plain \VO{} oscillator decays with a time constant of \SI{17}{\nano\second} and is
+followed by a slower transient with \SI{0.24}{\milli\second}. Two time scales that far apart are what
+Section~\ref{G2b:sec:r5c5} infers for R5C5; that both of theirs are thermal is our reading, not a statement checked
+in the paper.
+
+\begin{table}[H]
+\centering
+\caption{Our pulsed numbers beside the literature values of the group's optimised devices.}
+\label{G2b:tab:lit}
+\begin{tabular}{p{3.3cm}p{5.3cm}p{6.3cm}}
+\toprule
+Quantity & This analysis & Literature \\
+\midrule
+Pulse that sets & \SI{5}{\volt} entered (\SI{10.1}{\volt} on the device), \SI{133}{\nano\second} (2p2) & threshold $V_{\mathrm{In}}\approx\SI{1}{\volt}$ (about \SI{2}{\volt} on the device), \SI{20}{\pico\second} \cite{schmid2024picosecond} \\
+Incubation time & \SI{78(3)}{\nano\second} & down to \SI{15}{\pico\second} \cite{schmid2024picosecond} \\
+Energy before the set & \SI{223(13)}{\pico\joule} & $\approx\SI{5}{\femto\joule}$ \cite{schmid2024picosecond} \\
+Recovery & $t_{50}\approx\SI{0.1}{\micro\second}$ at low readout (device 2p2; R5C5 not measured) & within \SI{600}{\pico\second} \cite{schmid2024picosecond} \\
+DC set & \SI{2.8}{\volt}, \SI{0.26(2)}{\milli\watt} (R5C5, four loops) & \SI{1.71}{\volt}, $\approx\SI{40}{\micro\ampere}$ \cite{posa2023interplay}; $\approx\SI{0.55}{\volt}$ \cite{schmid2024picosecond} \\
+Time scales & $<\SI{40}{\nano\second}$ and $>\SI{5}{\micro\second}$ (thermal) & \SI{17}{\nano\second} and \SI{0.24}{\milli\second} (spike decay) \cite{bohaichuk2019fast} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{caution}
+\textbf{What these data cannot decide.} (1) Whether the resistance decrease of the high resistance state under a
+pulse is Joule heating or a field effect: both fit, the exponent of $x\propto V^n$ between the \SI{3}{\volt} and
+\SI{4}{\volt} plateaus is \num{1.6(6)}. (2) The fast thermal time constant: only $\tau<\SI{40}{\nano\second}$,
+because the \SI{30}{\nano\second} edge and the parasitic current hide anything faster. (3) Temperatures of 2p2 in
+kelvin: its own $R(T)$ was never measured. (4) The slow time constant of R5C5 (only a lower bound) and whether the
+device of 12 November still switched in DC. (5) The holding level: extrapolated from 13 single shots, none
+repeated, with an assumed law; a law without a holding level fits almost as well. (6) The exact energy before the
+set: \SI{223}{\pico\joule} after the parasitic correction, about \SI{310}{\pico\joule} raw.
+\end{caution}
+
+\begin{ourlab}
+\textbf{What to say in the talk.}
+\begin{itemize}
+\item ``On the supervisor's device a pulse with \SI{10}{\volt} on the device set it after \SI{78(3)}{\nano\second}
+  and about \SI{0.2}{\nano\joule} to \SI{0.3}{\nano\joule} (depending on the parasitic correction); a
+  \SI{8}{\volt} pulse of the same length delivered at least as much, about \SI{0.3}{\nano\joule}, and did not.
+  So energy alone is not the criterion.''
+\item ``Just before the set the resistance was only a fifth below its cold value. On our $R(T)$ curve that is an
+  average heating of about \SI{7}{\kelvin}, not the \SI{36}{\kelvin} to the transition: the transition starts in
+  a small hot spot or with the help of the field, as in the group's own DC study.''
+\item ``On the supervisor's device 2p2 the recovery slows from \SI{0.1}{\micro\second} at low readout to \SI{1}{\micro\second} at
+  \SI{2}{\volt}: the readout keeps the conducting region warm. If there is a holding level, a simple law puts it
+  near \SI{4.2}{\volt} on the device, but our data do not prove it exists.''
+\item ``Our R5C5 received \SI{1.5}{\milli\watt}. Its resistance fell by \SI{12(3)}{\percent}, with the same
+  coefficient as the supervisor's device, which needed \SI{3.8}{\milli\watt}. We would have needed
+  \SIrange{10}{16}{\volt}; we had \SI{9}{\volt}, close to the generator limit.''
+\item ``In DC the same device set at \SI{0.26}{\milli\watt} (four loops), because DC also heats the surroundings: that heat
+  path is twenty times stronger and slower than \SI{5}{\micro\second}.''
+\end{itemize}
+\textbf{What not to claim.}
+\begin{itemize}
+\item Not ``R5C5 did not change at all'' (report, Task 4): correct it yourself before somebody asks. The
+  arithmetic: the report compared \SI{51.0}{\kilo\ohm} with a pre-pulse value of \SI{51(2)}{\kilo\ohm} that sits
+  on the overshoot; the long readouts give \SI{62}{\kilo\ohm}.
+\item Not ``set time below \SI{10}{\nano\second}'' as a switching speed: \SI{10}{\nano\second} is the sampling
+  interval, the edge takes \SI{30}{\nano\second}, and after the first drop the resistance keeps falling for
+  \SI{60}{\nano\second}.
+\item Not ``the non-linearity proves self-heating'', and no temperature of 2p2 without the words ``on the
+  thermometer of another device''.
+\item Not the raw values next to an edge: \SI{22}{\kilo\ohm} before the drop is \SI{27}{\kilo\ohm}, and
+  \SI{12}{\kilo\ohm} just after the pulse is \SI{7}{\kilo\ohm}.
+\item The \SI{4}{\volt} curve of the report's relaxation figure used a clipped reference and is
+  \SI{4}{\percent} low.
+\end{itemize}
+\end{ourlab}
+
+\section{Likely questions}
+\QA{Your report says R5C5 did not change during the pulse. Do you stand by that?}{No. The comparison value was a
+\SI{133}{\nano\second} pre-pulse with nine points, taken while a parasitic current of the chip was still decaying;
+this lowered it by about \SI{15}{\percent}. Four longer low-voltage readings of the same hour give
+\SI{62.1(15)}{\kilo\ohm}; during the pulse the resistance was \SI{54.5(8)}{\kilo\ohm}. The device was heated or
+field-driven by \SI{12(3)}{\percent}, like the supervisor's device at the same power, and stayed below
+threshold.}
+
+\QA{How do you know the overshoot is parasitic and not the device?}{The signal goes negative after a falling edge,
+which a resistor cannot do. One linear kernel, proportional to the size of the voltage step, describes rising and
+falling edges of four shots down to the noise level, and with it the resistance of 2p2 is continuous across the
+end of the pulse (\num{7.0} and \SI{7.2}{\kilo\ohm}). The SMD resistor, measured through the same needles and
+cables, shows no such undershoot, so it is not the cabling or the oscilloscope. Its charge corresponds to about
+\SI{1}{\pico\farad} charged through tens of kilo-ohms (film or substrate), which gives the
+\SI{30}{\nano\second}. A shot with the needles lifted, or on a neighbouring pad pair, would have measured it
+directly; we did not take one.}
+
+\QA{Is the set transition thermal?}{The data show a delay of \SI{78}{\nano\second} that energy alone does not
+explain (an \SI{8}{\volt} pulse with at least as much energy did not switch), and a resistance that had fallen by only a fifth when the device switched. A uniformly heated volume
+would need the resistance to fall to $1/e$ before it runs away, at \SI{12}{\volt} instead of \SI{10}{\volt}. So it
+is not the average temperature that triggers the set. A local hot spot or field assistance are both compatible;
+the group's DC paper reached the same conclusion with a finite element model \cite{posa2023interplay}.}
+
+\QA{Why is the relaxation slower at a higher readout voltage, and is there a holding voltage?}{The readout keeps
+heating the region that is still conducting. A law in which the recovery rate decreases linearly with the
+readout power extrapolates to zero at \SI{2.12(2)}{\volt} entered, \SI{4.2}{\volt} on the device, where the
+current would be about \SI{0.57}{\milli\ampere}, of the order of the \SI{0.67}{\milli\ampere} at which R5C5
+resets in DC. But the level was not reached (highest readout \SI{2.0}{\volt}), and a law without a holding level
+fits nearly as well, so I can only say: if there is one, it is near there. That a microsecond readout changes the
+size of the conducting region, and so is not a passive probe, is reported by the group in
+\cite{schmid2026voltage}.}
+
+\QA{Why does R5C5 set at \SI{2.8}{\volt} in DC and not at \SI{9}{\volt} in a pulse?}{Because the two experiments
+heat different volumes. In DC each voltage step lasts \SI{150}{\milli\second} and the surroundings warm up too:
+the resistance decrease per milliwatt is about 20 times larger than within \SI{333}{\nano\second}. A short pulse
+heats only the device region, and there R5C5 needed about \SIrange{10}{16}{\volt}. The slow path has a time
+constant above \SI{5}{\micro\second}, so a longer pulse at \SI{9}{\volt} would have had to last at least
+microseconds.}
+
+\QA{What would you measure next time?}{Set the reference channel so that it does not clip; make the pre-pulse at
+least \SI{0.5}{\micro\second} long; take one shot with open needles for the parasitic; repeat every shot; record a
+DC loop directly before the pulses; then an amplitude series up to the generator limit and a pulse-length series at
+fixed amplitude, which separates a thermal from a field trigger: a thermal delay grows steeply as the amplitude
+falls towards threshold.}

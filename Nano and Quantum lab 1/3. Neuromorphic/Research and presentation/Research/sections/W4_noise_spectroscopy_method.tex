@@ -1,0 +1,398 @@
+% W4 : Low-frequency noise as a measurement tool (method and feasibility with our set-up)
+\chapter{Low-frequency noise as a measurement tool: the group's second research line and what our set-up could have done}\label{ch:W4}
+
+\begin{takeaways}
+\begin{itemize}
+\item The group's noise measure is the relative current fluctuation $\Delta I/I=\sqrt{\int_{f_1}^{f_2}S_I\,df}/I$, taken
+  after subtracting a zero-bias background spectrum, usually over \SIrange{100}{50000}{\hertz}. For steady-state resistance
+  noise $\Delta I/I=\Delta G/G=\Delta R/R$ does not depend on the bias, so a rise of $\Delta I/I$ with voltage signals an
+  extra, voltage-driven fluctuation~\cite{balogh20211,schmid2026voltage}.
+\item In \VO{} nanogaps with Pt electrodes like ours, the HRS noise far from the threshold is low, $\Delta I/I\approx10^{-4}$
+  (a few $10^{-5}$ in the Fig.~2 device), and does not change with base temperature even though $R$ halves. Close to
+  \Vset{} it rises by a factor of about 4 (Fig.~1 device) to 6 (Fig.~2 device, read from the figure), and by almost an order of
+  magnitude at the lowest base temperature, as the paper states: a precursor of the switch~\cite{schmid2026voltage}.
+\item The precursor noise matches the threshold scatter. A 1\,\% (2\,\%) cycle-to-cycle spread of \Vset{} (\Vreset{})
+  corresponds to $\approx2$\,\% ($\approx4$\,\%) peak-to-peak current fluctuations, i.e.\ $\Delta I/I\approx8\times10^{-4}$
+  ($1\times10^{-3}$). Noise therefore sets a lower bound on the threshold variance~\cite{schmid2026voltage}.
+\item Relative noise scales as an inverse volume (Hooge-type, $S_R/R^2\propto1/V$): it is a probe of the active
+  volume~\cite{balogh20211,topalian2015resistance}. In filaments $\Delta I/I\propto R^{3/2}$ (diffusive), and
+  \ce{Ta2O5}/\ce{Nb2O5} are 31/14 times quieter than \ce{Ag2S}~\cite{santa2021noise}. In VO$_2$ films across the
+  thermal MIT, $S_R/R^2\propto R^{\mp2.6}$ on the two sides of $T_c$~\cite{topalian2015resistance}.
+\item Our DC chain could not have seen this noise. The residual scatter of the 20-sample averages in loops~2--4 of R5C5
+  is \SI{195}{\micro\volt} rms on $R_\mathrm{S}$, the same at every current: it is instrumental. At a \SI{0.3}{\volt}
+  readout this is $\Delta I/I\approx1.7\times10^{-2}$, about 170 times above the expected $10^{-4}$. Near \Vset{} it is
+  $(1.0$--$1.3)\times10^{-3}$, still 1.3--5 times above the precursor level (own analysis, Fig.~\ref{W4:fig:own}).
+\item Our data hold one large two-level event that the myDAQ resolves easily. In loop~1, at \SI{1.87}{\volt}, the HRS
+  dropped from 45 to \SI{33}{\kilo\ohm} and returned to the upper branch \SI{2.2}{\second} later at \SI{2.56}{\volt}.
+  This is a telegraph-like reconfiguration, \SI{27}{\percent} in $R$, not $1/f$ noise (own analysis).
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+The examiners have two research lines on our devices. One is fast switching (picosecond pulses, Chapter~\ref{ch:B6}). The other is
+\emph{noise spectroscopy}: they read the microscopic state of a memristor from how its current fluctuates at a fixed
+bias. Chapter~\ref{ch:B6} lists what they found and Chapter~\ref{ch:E3} what noise is good for. This chapter is about the \emph{method}: how
+it is defined, what it tells you, and whether our own set-up could have done it. The question ``How would you tell whether
+your \Vset{} drift is noise?'' needs exactly this.
+
+\paragraph{Spectral density and the noise ratio.} A current $I(t)=\langle I\rangle+\delta I(t)$ has the power spectral
+density $S_I(f)$: the mean square of $\delta I$ in a narrow band $\Delta f$ around $f$, divided by $\Delta f$. In practice
+it is the averaged squared modulus of the FFT of a time trace~\cite{balogh20211,nyary2025benchmarking}. Three kinds of noise
+matter. \emph{Thermal} (Johnson) noise is white, $S_V=4\kB TR$; the group uses it to check $R$ from the noise floor
+itself~\cite{santa2019universal}. \emph{Shot noise} is $S_I=2e\langle I\rangle$ for independent tunnelling
+events~\cite{balogh20211}. \emph{$1/f$-type noise} is a fluctuation of the resistance. One fluctuator that switches with a
+time constant $\tau$ gives a Lorentzian,
+\begin{equation}
+S_R(f)=\frac{4\langle(\Delta R)^2\rangle\,\tau}{1+(2\pi f\tau)^2},\label{W4:eq:lor}
+\end{equation}
+which is flat below $1/(2\pi\tau)$ and falls as $1/f^2$ above it. In the time domain this is \emph{random telegraph noise}
+(RTN): the signal jumps between two levels. Many fluctuators with a broad spread of $\log\tau$ add up to
+$S_R\propto1/f^\gamma$ with $\gamma\approx1$~\cite{balogh20211}. Because the fluctuation is in $R$, it is read out by the
+bias: $\langle(\Delta I)^2\rangle=\langle(\Delta G)^2\rangle V^2$. The group therefore uses the integrated, normalised
+\emph{noise ratio}
+\begin{equation}
+\frac{\Delta I}{I}=\frac{1}{I}\sqrt{\int_{f_1}^{f_2}\bigl[S_I(f)-S_{I,0}(f)\bigr]\,df},\label{W4:eq:cnr}
+\end{equation}
+where $S_{I,0}$ is the background measured at zero bias (thermal noise of device and amplifier)~\cite{schmid2026voltage}.
+For steady-state fluctuations in the linear (ohmic) regime $\Delta I/I=\Delta V/V=\Delta G/G=\Delta R/R$, independent of the
+bias~\cite{balogh20211}. A rise of $\Delta I/I$ with voltage means the voltage itself drives new fluctuations. Balogh
+et~al.\ note that this can be a precursor of a coming drastic change such as resistive switching or a field-induced
+phase change~\cite{balogh20211}. For a pure $1/f$ spectrum the integral grows only with $\ln(f_2/f_1)$. Santa et~al.\
+found that widening the window by seven decades (\SI{0.01}{\hertz} to \SI{1}{\giga\hertz}) raises the noise ratio by
+less than a factor of 3~\cite{santa2019universal}. Noise levels from different bands can therefore be compared to within a
+factor of order one.
+
+\paragraph{Noise as a volume meter (Hooge).} Take $N$ independent fluctuators spread evenly through a volume $V$. Each
+elementary volume $l_F^3=V/N$ adds its own relative fluctuation, so
+\begin{equation}
+\frac{\langle(\Delta R)^2\rangle}{R^2}=\frac{l_F^3}{V}\,\frac{\langle(\Delta R_F)^2\rangle}{R_F^2},\qquad
+\frac{S_R}{R^2}=\frac{\alpha_\mathrm{H}}{N_e f^{\gamma}},\label{W4:eq:hooge}
+\end{equation}
+The second form is Hooge's empirical law, with $N_e$ the number of carriers and $\alpha_\mathrm{H}$ the Hooge
+parameter~\cite{balogh20211,topalian2015resistance}. The relative noise grows as the active volume shrinks. A nanodevice
+whose current is pinched into a small region is therefore noisy, and its noise tells you how small that region is.
+In extremely small, nanometre-scale devices the bulk picture breaks down: a single nearby fluctuator can dominate, and a
+Lorentzian appears on top of the $1/f$ background~\cite{balogh20211}.
+
+\paragraph{Noise near a percolation threshold.} Near an insulator--metal transition the sample is a mixture of metallic
+and insulating domains. Close to the percolation threshold the current flows through a few critical links, so the noise
+grows much faster than the resistance changes: $S_R/R^2\propto R^{x}$ with large exponents~\cite{topalian2015resistance}.
+In a switching device there is a second ingredient. Cells near $T_\mathrm{IMT}$ can flip between the phases, which adds
+\emph{phase-transition noise} on top of the ordinary resistance noise~\cite{schmid2026voltage}.
+
+\section{Findings by source}
+
+\subsection{The method in the group's hands}
+
+\source{balogh20211}{Balogh et al.\ 2021, Nano Futures (review, BME group)}
+This tutorial review sets out the toolkit used in all later papers: definitions, $S_R$ of a single fluctuator
+(Eq.~\ref{W4:eq:lor}), the volume argument behind Hooge's law (Eq.~\ref{W4:eq:hooge}), and the rule that
+$\Delta I/I$ is bias independent for steady-state noise. On the apparatus side it lists shielding and grounding, low-noise
+sources, an anti-aliasing filter before digitising, FFT with averaging over successive traces, and cross-correlation of two
+parallel amplifiers to cancel their input noise. Its worked example is a \ce{Ag2S} switch in which $1/f$ spectra rise out of
+the thermal background with $\gamma=1.12\pm0.12$. The noise power integrated over \SIrange{100}{500000}{\hertz} grows as
+$V^2$ (slope 2 on a log--log plot) in both states. The review also shows how $\Delta R/R$ versus $R$ tells the transport
+regime apart, and how nonlinear (voltage-driven) noise identifies the fluctuating parameter, for example a subatomic
+$\Delta d\approx\SI{0.05}{\nano\metre}$ gap fluctuation in a graphene junction. Trust: high for the method. It is a
+review of the group's own work, read on arXiv.
+
+\source{santa2019universal}{S\'anta et al.\ 2019, Nanoscale}
+Ag filaments in Ag/\ce{Ag2S}/PtIr and Ag/AgI/PtIr STM junctions, Ag break junctions and electromigrated Ag nanobridges.
+The chain: a 2.5\,Hz triangular sweep with a series resistor (\SIrange{50}{1050}{\ohm}) to check the switching, then a relay
+moves the junction to a current-biased noise set-up. Two battery-powered LI-75A preamplifiers are cross-correlated, an NI
+PCI-5922 samples at \SI{1}{\mega\sample\per\second} with 22 bits (\SIrange{100}{500000}{\hertz}), and everything sits in a
+Faraday cage. Bias is limited to \SI{100}{\micro\ampere} so that no switching occurs. The thermal floor $4\kB TR$ is used to
+confirm $R$. The spectra follow $S_V=\beta(f/f_0)^\gamma$ with $\gamma=-1.17\pm0.07$, and $-1.12\pm0.12$ over all four
+device types. The noise ratio is constant with current (0.0017 ON, 0.0029 OFF in one device) and depends only on $R$,
+not on the state or the matrix. A two-level-fluctuator model gives $\Delta I/I\propto R^{1/4}$ (ballistic) and
+$\propto R^{3/2}$ (diffusive), with the crossover at \SI{378}{\ohm}. Trust: high (CC BY-NC 3.0, full text read).
+
+\source{santa2021noise}{S\'anta et al.\ 2021, ACS Appl.\ Mater.\ Interfaces}
+The same analysis applied to the oxides relevant to the group: Ta/\ce{Ta2O5}/PtIr and Nb/\ce{Nb2O5}/PtIr point contacts
+(more than 20 junctions each) and Al/\ce{Nb2O5}/Pt crosspoints. The chain is an Agilent 33220A with an RC filter, a Femto
+DLPCA-200 current amplifier and an NI PCI-5922 (22 bit, \SI{500}{\kilo\sample\per\second}, anti-aliasing at Nyquist). The
+noise is integrated over \SIrange{100}{50000}{\hertz}. The $R^{3/2}$/$R^{1/4}$ scaling holds, with crossovers near
+\SI{1.5}{\kilo\ohm} (\ce{Nb2O5}), \SI{2.5}{\kilo\ohm} (\ce{Ta2O5}) and \SI{400}{\ohm} (\ce{Ag2S}). In the diffusive regime
+\ce{Nb2O5} is about 14 times and \ce{Ta2O5} about 31 times quieter than \ce{Ag2S}. The message is ``noise tailoring'':
+choose the material and the resistance window. Trust: high (CC BY, read in PubMed Central).
+
+\source{nyary2025benchmarking}{Ny\'ary et al.\ 2025, ACS Appl.\ Mater.\ Interfaces}
+Ta/\ce{Ta2O5}/Pt crosspoints are measured with a \emph{full-cycle} protocol. The drive is stepped (\SI{476}{\milli\second}
+plateaus), and $I_\mathrm{avg}$ and $S_I(f)$ are taken from the last \SI{262}{\milli\second} of each plateau, after the
+transient. The $I(V)$ curve and the noise thus come from the same sweep. The steady-state $\Delta G/G$ varies by an order of
+magnitude from device to device, from state to state, and from cycle to cycle at similar conductance. A switching cycle that
+returns to almost the same $G$ can still rebuild the fluctuators completely. Below the threshold there is a voltage range
+with voltage-boosted fluctuations, and a few subthreshold cycles there give a strongly denoised state. The benchmark is the
+\SI{2}{\micro\siemens} resolution of an 11-bit crossbar, with the margin $\Delta G/G<\Delta G_\mathrm{ref}/(8G)$. Trust:
+high (CC BY, arXiv version read). Relevance for us: reproducible-looking $I(V)$ loops can hide large changes in the noise.
+
+\subsection{VO2: noise across the transition}
+
+\source{schmid2026voltage}{Schmid et al.\ 2026, ACS Appl.\ Mater.\ Interfaces}
+The sample is \SI{40}{\nano\metre} \VO{} (made by oxidising V at \SI{400}{\celsius} for \SI{4.5}{\hour}) on
+\SI{180}{\nano\metre} \ce{V2O5}, with Ti(\SI{10}{\nano\metre})/Pt(\SI{50}{\nano\metre}) electrodes forming an asymmetric
+gap of about \SI{40}{\nano\metre} with one V-shaped tip. The electrode metal is the same as on our chip and the gap is
+similar (about \SI{30}{\nano\metre} on ours); the manual's SEM image (Fig.~I.3.1b) shows the same arrangement on ours, a pointed Pt electrode facing a flat one. \emph{Method} (Fig.~\ref{W4:fig:schmid1}): an Agilent 33220A behind a low-pass filter steps the drive in
+\SIrange{20}{25}{\milli\volt} increments with \SI{2}{\second} plateaus. A Femto DLPCA-200 amplifies the current and an NI
+PXI-5922 with an anti-aliasing filter digitises it. $S_I$ is computed from each plateau, minus the zero-bias reference,
+and integrated over \SIrange{100}{50000}{\hertz} (Eq.~\ref{W4:eq:cnr}). The series resistance is \SI{440}{\ohm}.
+\emph{Results}: the spectra are $1/f$. Far from the thresholds $\Delta I/I$ is voltage independent. It is also
+independent of the base temperature (Fig.~\ref{W4:fig:schmid2}b) although $R$ changes by a factor of two, so
+$\Delta R(T)/R(T)$ is constant. Approaching \Vset{} in the HRS, the relative increase of $\Delta I/I$ is 3.24 (a factor of about 4.2), while the
+relative change of $R$ is only 0.37. Approaching \Vreset{} in the LRS the relative increase is 25, but there $R$ also
+changes strongly (relative change 14). Their
+2D electrothermal resistor network uses $5\times5\times\SI{40}{\nano\metre\cubed}$ cells with Landau-type transition
+probabilities. It reproduces the curve only with both intrinsic noise and transition noise. The scaling exponents of
+$\Delta I/I$ versus $R$ are $\approx-0.82$ for intrinsic noise (the self-heated centre shrinks the effective volume) and
+$\approx-12$ for transition noise (percolation paths forming and decaying). \emph{Levels}: the HRS has $\approx10^{-4}$,
+far below the $10^{-3}$--$10^{-1}$ of filamentary devices in the same \SIrange{20}{30}{\kilo\ohm} range, which points to
+bulk-like conduction. The LRS (\SIrange{100}{200}{\ohm}) has $\sim10^{-4}$, like thick filaments. The \Vset{} (\Vreset{})
+spread of 1\,\% (2\,\%) matches the precursor peak-to-peak fluctuation of $\approx2$\,\% ($\approx4$\,\%), i.e.\
+$\Delta I/I\approx8\times10^{-4}$ ($10^{-3}$). The authors conclude that noise sets a lower bound on threshold variance.
+Trust: high. This is the examiners' own and most recent paper, published with a CC BY licence and read here in the arXiv
+version. Note that the Fig.~2 device (read from the figure) has $R\approx\SI{40}{\kilo\ohm}$ at \SI{300}{\kelvin} and sets
+near $V_\mathrm{Drive}\approx\SI{2.85}{\volt}$, very close to our R5C5. The Fig.~1 device sets at \SI{1.2}{\volt}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{figures/W4/schmid2026_fig1.png}
+\caption{The group's full-cycle noise method on a \VO{} nanogap. (b) $I(V)$ and $R(V)$ with \SI{380}{\ohm} in series; the
+grey curve is plotted against the device bias. (c) The drive is a staircase of \SI{2}{\second} plateaus. Insets: current
+traces in the HRS (red, about \SI{26}{\micro\ampere}) and LRS (blue, \SI{1.23}{\milli\ampere}), and their $1/f$ spectra
+above the zero-bias background (black). (d) $R$ (red, blue) and $\Delta I/I$ (black HRS, grey LRS) against the drive.
+Note the flat noise of about $2\times10^{-4}$ in the HRS and its rise just before \Vset{} at \SI{1.2}{\volt}.
+\credit{schmid2026voltage}{Fig.~1}{CC BY 4.0, published version; image from the arXiv copy}}
+\label{W4:fig:schmid1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\linewidth]{figures/W4/schmid2026_fig2.png}
+\caption{(a) $R(T)$ of a similar device at \SI{10}{\milli\volt} readout. The transition is spread over several kelvin and has steps, which the authors attribute to a distribution of $T_\mathrm{IMT}$ within the layer, among other causes. (b) HRS resistance (red) and $\Delta I/I$ (grey/black) against the drive at four base
+temperatures. The noise floor of about $4\times10^{-5}$ is the same at all temperatures, although $R$ differs by a factor
+of two. Each curve turns up just before its own \Vset{}; at \SI{300}{\kelvin} it rises to about $2.5\times10^{-4}$ near
+\SI{2.85}{\volt}. Compare the set voltage and the resistance (about \SI{40}{\kilo\ohm}) with our R5C5 (\SI{2.79}{\volt},
+\SI{52}{\kilo\ohm}).
+\credit{schmid2026voltage}{Fig.~2}{CC BY 4.0, published version; image from the arXiv copy}}
+\label{W4:fig:schmid2}
+\end{figure}
+
+\source{topalian2015resistance}{Topalian et al.\ 2015, J.\ Appl.\ Phys.}
+The samples are sputtered \VO{} films on sapphire, \SI{100}{\nano\metre} thick, \SI{10}{\micro\metre} wide and
+\SI{100}{\micro\metre} long. $R$ changes by about 2000 times between 50 and \SI{70}{\celsius}, with about
+\SI{7}{\celsius} of hysteresis. The authors stress the key experimental difficulty: \VO{} is its own best thermometer, so
+any temperature ripple of the stage shows up as resistance ``noise''. They used a copper sample holder in vacuum with a
+thermal time constant above \SI{1000}{\second}. The bias came from a car battery through low-noise resistors, and the
+zero-current background was subtracted. They checked that $S_R$ does not depend on the current or on the source resistance.
+The spectra are $1/f^\gamma$ with $\gamma\approx1.1$, and not $1/f^2$ as a thermal artefact would give. The normalised noise
+at \SI{10}{\hertz} scales as $S_R/R^2\propto R^{x}$ with $x\approx-2.6$ below $T_c$ and $+2.6$ above. They read this as
+lattice percolation with switching disorder (the Pennetta--Tref\'an--Reggiani model). Their Hooge parameters are
+$\alpha_\mathrm{H}\approx1.3\times10^{-4}$ (semiconducting) and $3.8\times10^{-2}$ (metallic). These rest on assumed
+carrier densities, so they are order-of-magnitude values. Trust: medium-high (CC BY arXiv version). It is a film driven
+thermally, not electrically.
+
+\source{singh2015proliferation}{Singh et al.\ 2015, Phys.\ Rev.\ B}
+Single-crystal \VO{} nanobeams ($T_c=\SI{342}{\kelvin}$ on heating, \SI{333}{\kelvin} on cooling, insulating
+$E_a=0.30\pm\SI{0.03}{\electronvolt}$). This is not a noise paper. It uses a related fluctuation-free trick: \emph{harmonic
+analysis}. A low-frequency AC bias (\SI{1.234}{}, \SI{12.3433}{} and \SI{123.433}{\hertz}) is applied and the response is
+read at $2f$ and $3f$ with lock-in amplifiers. A field effect of Poole--Frenkel type would create a second harmonic. Joule
+heating modulates the power at $2f$ and so creates a third harmonic. Only $3f$ was seen. The average beam temperature
+estimated at the switching voltage was below $T_c$ when the base temperature was low, which points to non-uniform heating
+and metallic domains. Trust: medium (arXiv version, PRB published). It is relevant to us because Singh's lock-in result and our DC-only analysis
+(Chapter~\ref{ch:G2a}) reach the same two conclusions: Joule heating dominates the bending of the HRS branch, and the average temperature at the set is below
+$T_c$. For our device this does not decide the trigger itself: a local hot spot or a field-assisted set, which one device at one stage temperature cannot separate (Chapter~\ref{ch:S1}).
+
+\subsection{Other threshold switches: telegraph noise near NDR}
+
+\source{kumar2025noise}{Kumar et al.\ 2025, Adv.\ Electron.\ Mater.}
+NbO$_2$ threshold switches. Notably, the instrument is just a source-measure unit sampling at 512 points per second, with
+the trace then digitally filtered, decimated and detrended, so the band is about \SIrange{0.01}{4}{\hertz}. This is the
+regime closest to what a myDAQ can reach. Far below the threshold the fluctuations are Gaussian and $S_I/I^2$ is flat in
+bias. Near the first NDR (threshold $V_1$; the trace shown is at \SI{1.2}{\volt}) the trace turns into random telegraph noise with a non-Gaussian distribution,
+and $S_I/I^2$ at \SI{1}{\hertz} rises by about four orders of magnitude. Near the second NDR (\SI{1.5}{\volt}) an
+``anomalous'' RTN with a bimodal distribution appears, two orders of magnitude above the \SI{0.5}{\volt} level
+(Fig.~\ref{W4:fig:kumar}). They add time-lag plots as a diagnostic: clusters on the diagonal mark stable states, and
+clusters off the diagonal mark jumps between them. Trust: medium-high (CC BY). It is one device type; the model (Nb--Nb
+dimerisation) is theirs. The contrast with \VO{} is useful: an RTN-dominated precursor (NbO$_2$) is huge, whereas the
+\VO{} nanogap precursor is a smooth rise of $1/f$ noise by a factor of 4 to 10~\cite{schmid2026voltage}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/W4/kumar2025_fig2.png}
+\caption{Telegraph noise as a threshold precursor in NbO$_2$, measured with an SMU at 512 samples per second. (a)
+Normalised current traces at 0.5, 1.2, 1.4, 1.5 and \SI{1.9}{\volt}: Gaussian (i, iii, v) versus two-level telegraph
+switching (ii, iv; note the vertical scales). (b) Their $1/f$-like spectra. (c) $S_I/I^2$ at \SI{1}{\hertz} against the
+bias, with peaks at the two NDR voltages $V_1$ and $V_2$. (d) The current-driven version.
+\credit{kumar2025noise}{Fig.~2}{CC BY 4.0}}
+\label{W4:fig:kumar}
+\end{figure}
+
+\source{fehervari2024noise}{Feh\'erv\'ari et al.\ 2024, APL Mach.\ Learn.}
+The group's own use of noise data as a resource. Measured noise models of \ce{Ag2S}, \ce{Ta2O5}, \ce{Nb2O5} and
+\ce{SiO_x} (band \SIrange{10}{250000}{\hertz}; $\Delta G/G\propto G^{-3/2}$, or $G^{-1.13}$ for \ce{SiO_x}) are fed into
+simulated memristive Hopfield networks for max-cut. The convergence probability rises from 1.5\,\% without noise to a
+maximum at $(\Delta G/G)_\mathrm{dynamic}\approx13.8\,\%$. White, $1/f$ and Lorentzian noise give the same result. Trust:
+simulation on measured inputs. The details are in Chapter~\ref{ch:E3}; it is listed here because it shows why the group
+\emph{benchmarks} $\Delta G/G$ so carefully.
+
+\section{Synthesis}
+The sources agree on the method. Hold the bias constant, record a trace of seconds, compute $S_I$, subtract a zero-bias
+background, integrate, normalise. A noise ratio that is flat in bias is ordinary resistance noise, and its size measures
+the active volume. A noise ratio that \emph{rises} with bias is a new, voltage-driven fluctuation and a precursor of
+switching~\cite{balogh20211,schmid2026voltage,nyary2025benchmarking,kumar2025noise}. They differ on the mechanism near the
+transition. In \VO{} films the thermal MIT is described by percolation exponents~\cite{topalian2015resistance}; in the
+\VO{} nanogap by Landau-type phase flipping of cells near $T_\mathrm{IMT}$~\cite{schmid2026voltage}; in NbO$_2$ by
+telegraph switching of domains and a dimerisation model~\cite{kumar2025noise}. Which picture holds for an electrically
+driven nanogap is not settled by these few papers. Table~\ref{W4:tab:levels} puts the numbers side by side. Because of the logarithmic band dependence, levels from
+different bands can be compared to within a factor of order one~\cite{santa2019universal}.
+
+\begin{table}[H]
+\centering\small
+\caption{Measured noise levels and the instruments behind them. $\Delta I/I$ is the integrated relative fluctuation in the
+band given. Values marked ``fig.'' are read from figures. The bottom row is our own chain.}
+\label{W4:tab:levels}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+System & Band & Level & Chain \\
+\midrule
+\VO{} nanogap HRS, far from \Vset{}~\cite{schmid2026voltage} & \SIrange{100}{50000}{\hertz} & $\approx10^{-4}$ (Fig.~1); $\approx4\times10^{-5}$ (Fig.~2, fig.) & 33220A + filter, DLPCA-200, PXI-5922 \\
+\VO{} nanogap, precursor at \Vset{}~\cite{schmid2026voltage} & same & $2.5\times10^{-4}$ (fig.) to $8\times10^{-4}$ & same \\
+\VO{} nanogap LRS~\cite{schmid2026voltage} & same & $\sim10^{-4}$; $\sim10^{-3}$ near \Vreset{} & same \\
+Filaments, broken (20--\SI{30}{\kilo\ohm})~\cite{schmid2026voltage} & same & $10^{-3}$--$10^{-1}$ & -- \\
+\ce{Ag2S} filament~\cite{santa2019universal} & \SIrange{100}{500000}{\hertz} & $1.7\times10^{-3}$ (ON), $2.9\times10^{-3}$ (OFF) & 2$\times$LI-75A cross-corr., PCI-5922 \\
+\ce{Ta2O5}, \ce{Nb2O5} filaments~\cite{santa2021noise} & \SIrange{100}{50000}{\hertz} & 31$\times$, 14$\times$ below \ce{Ag2S} (diffusive) & DLPCA-200, PCI-5922 \\
+NbO$_2$ near NDR~\cite{kumar2025noise} & $\sim$\SIrange{0.01}{4}{\hertz} & $S_I/I^2$ up $10^4\times$ (RTN) & SMU, 512 S/s \\
+\midrule
+\textbf{Ours: R5C5, myDAQ} & $\approx$0.3--\SI{250}{\hertz}, sparse & resolution $1.7\times10^{-2}$ at \SI{0.3}{\volt}; $(1.0$--$1.3)\times10^{-3}$ near \Vset{} & myDAQ $\pm\SI{10}{\volt}$, \SI{2.17}{\kilo\ohm} shunt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{caution}
+Do not call the Schmid levels ``the noise of VO$_2$''. They belong to one nanogap geometry and one band, and they change
+from device to device (compare $10^{-4}$ in Fig.~1 with $4\times10^{-5}$ in Fig.~2 of the same paper). In filamentary
+oxides the steady-state noise also changes by an order of magnitude from one switching cycle to the
+next~\cite{nyary2025benchmarking}. One noise number per device is not a material constant.
+\end{caution}
+
+\begin{ourlab}
+\textbf{What our chain actually did.} The control program (\file{Form1.cs}) samples both channels at
+\SI{10}{\kilo\sample\per\second}, averages 20 samples per point (a \SI{2}{\milli\second} window) on the $\pm\SI{10}{\volt}$
+range, and takes one point about every \SI{0.157}{\second}. The current is read as the voltage $V_\mathrm{AI1}$ across
+$\RS=\SI{2.170}{\kilo\ohm}$. The myDAQ data sheet gives 16 bits, \SI{200}{\kilo\sample\per\second} maximum, the $\pm10$
+and $\pm\SI{2}{\volt}$ ranges, a \SI{400}{\kilo\hertz} passband, \SI{70}{\decibel} CMRR (DC--\SI{60}{\hertz}) and
+$>\SI{10}{\giga\ohm}$ input impedance~\cite{ni2019mydaq}. It gives \emph{no input-noise figure}, so we measured the floor
+from our own data.
+
+\textbf{The floor, from the task-2 files (read only).} We fit a local quadratic (7 points) to $V_\mathrm{AI1}$ against
+$V_\mathrm{AI0}$ along the HRS up-sweeps of loops~2--4 of R5C5 and take the residual of the centre point (400 points). The
+rms residual is \SI{195}{\micro\volt}. The decisive point is that it is the same, \SIrange{145}{240}{\micro\volt}, at
+\SIrange{0.2}{0.5}{\volt} bias ($V_\mathrm{AI1}\approx\SI{14}{\milli\volt}$) and at \SIrange{1.5}{2.5}{\volt}
+($V_\mathrm{AI1}\approx\SI{100}{\milli\volt}$). A floor that does not grow with the current is the instrument, not the
+device. The low-bias file of another device gives the same \SI{163}{\micro\volt}. For comparison, one LSB on the
+$\pm\SI{10}{\volt}$ range is $q=\SI{20}{\volt}/2^{16}=\SI{305}{\micro\volt}$, and $q/\sqrt{12}=\SI{88}{\micro\volt}$.
+The floor is about twice the quantisation noise. \unverified{A likely reason is mains pickup: a \SI{2}{\milli\second}
+window covers only a tenth of a \SI{50}{\hertz} period, so it does not average out.}
+
+\textbf{Estimate at a \SI{0.3}{\volt} readout on R5C5} ($R\approx\SI{52}{\kilo\ohm}$):
+\begin{itemize}
+\item Current $I=\SI{0.3}{\volt}/(52+2.17)\,\si{\kilo\ohm}=\SI{5.5}{\micro\ampere}$ (measured \SI{5.2}{\micro\ampere}), so
+  $V_\mathrm{AI1}\approx\SI{11.5}{\milli\volt}$.
+\item Resolution: one LSB is $\SI{305}{\micro\volt}/\SI{2170}{\ohm}=\SI{141}{\nano\ampere}$ (2.7\,\% of $I$). On the
+  $\pm\SI{2}{\volt}$ range it would be $\SI{61}{\micro\volt}\to\SI{28}{\nano\ampere}$ (0.5\,\%). Our measured floor
+  is $\SI{195}{\micro\volt}/\SI{11.5}{\milli\volt}=1.7\times10^{-2}$.
+\item Target: $\Delta I/I=10^{-4}$ gives $\Delta I\approx\SI{0.55}{\nano\ampere}$, i.e.\ \SI{1.2}{\micro\volt} on \RS.
+  That is 170 times below our floor and 260 times below one LSB.
+\item Thermal background: the Johnson noise of $\RS\parallel R\approx\SI{2.08}{\kilo\ohm}$ over \SIrange{100}{50000}{\hertz}
+  is $\sqrt{4\kB TR\,\Delta f}=\sqrt{4\cdot1.38\times10^{-23}\cdot296\cdot2083\cdot49900}\approx\SI{1.3}{\micro\volt}$, the
+  same size as the signal. This is why the group subtracts a zero-bias spectrum~\cite{schmid2026voltage}.
+\end{itemize}
+
+\textbf{Estimate just before the set} ($I\approx\SI{0.09}{\milli\ampere}$, $V_\mathrm{AI1}\approx\SI{0.15}{}$--\SI{0.19}{\volt}):
+our floor is $\SI{195}{\micro\volt}/V_\mathrm{AI1}=(1.0$--$1.3)\times10^{-3}$ relative. The Schmid precursor is
+$2.5\times10^{-4}$--$8\times10^{-4}$, 1.3 to 5 times \emph{below} it. The near-set region is where we come closest, but we would still not have resolved it. Our data give
+only an \emph{upper bound}: in R5C5, $\Delta I/I\lesssim(1$--$1.3)\times10^{-3}$ near \Vset{} in our band. That does not contradict the
+published level.
+
+\textbf{Temperature stability needed.} Our insulating branch falls from 41.8 to \SI{19.9}{\kilo\ohm} between 33 and
+\SI{55}{\celsius}, so $d\ln R/dT=\ln(41.8/19.9)/\SI{22}{\kelvin}=3.4\,\%/\mathrm{K}$. A stage ripple of only
+$10^{-4}/0.034\approx\SI{3}{\milli\kelvin}$ would fake a noise ratio of $10^{-4}$. Topalian et~al.\ needed a
+\SI{1000}{\second} thermal time constant for this reason~\cite{topalian2015resistance}.
+
+\textbf{What we would have needed.} (i) A current preamplifier in place of the shunt, and a way to keep the DC part away from the
+ADC. With a gain of $10^6$\,V/A the \SI{5.5}{\micro\ampere} readout gives \SI{5.5}{\volt} of DC, which would saturate the
+$\pm\SI{2}{\volt}$ range, while the \SI{0.55}{\nano\ampere} fluctuation becomes \SI{0.55}{\milli\volt}. The myDAQ has an
+AC-coupled $\pm\SI{2}{\volt}$ audio input (\SIrange{1.5}{400000}{\hertz})~\cite{ni2019mydaq}; through it the fluctuation
+would be about 9 LSB. Near the set (\SI{90}{\micro\ampere}) the gain must drop to about $10^4$\,V/A. The group instead
+reads small AC on a large DC with a 22-bit digitiser~\cite{santa2019universal,santa2021noise}. (ii) Constant-voltage
+plateaus of seconds and an FFT, instead of a continuous sweep with 2-ms averages. (iii) An anti-aliasing filter: the
+myDAQ passband reaches \SI{400}{\kilo\hertz}~\cite{ni2019mydaq}, above the \SI{100}{\kilo\hertz} Nyquist frequency at full
+rate. (iv) A filtered, quiet source and a zero-bias background spectrum. (v) Shielding, and a thermally slow stage. This is
+exactly the group's chain~\cite{schmid2026voltage,nyary2025benchmarking}.
+
+\textbf{Could a pre-set noise measurement have predicted our 3.3\,\% \Vset{} spread?} (The s.d.\ of four loops, \SI{0.09}{\volt} on \SI{2.79}{\volt}, dominated by a monotonic fall of \SI{8}{\percent}; four values cannot separate drift from scatter, rank test $p=0.08$, Chapter~\ref{ch:X2}.) No, and it should not be expected
+to. Chapter~\ref{ch:E3} splits the four \Vset{} values (2.90 to \SI{2.67}{\volt}) into a drift of \SI{-69}{\milli\volt} per loop
+and a residual scatter of about \SI{25}{\milli\volt} (0.9\,\% after removing the sweep-step error). Noise is a stationary
+fluctuation, so at best it bounds the random part. Schmid et~al.\ link a 1\,\% \Vset{} spread to a precursor
+$\Delta I/I\approx8\times10^{-4}$~\cite{schmid2026voltage}. Our 0.9\,\% is of the same size, so we would expect a precursor
+of the same order: just below our floor. This split is a model, not a finding. Since the group's devices scatter by only about \SI{1}{\percent} from cycle to cycle~\cite{schmid2026voltage}, most of our \SI{8}{\percent} fall is a change of the device or of its temperature, not noise (Chapter~\ref{ch:S1}). Such a drift (ageing, or the device changing between loops) is not something a noise
+spectrum predicts.
+
+\textbf{What our data do show.} In loop~1 (Fig.~\ref{W4:fig:own}b), at a drive of 1.95$\to$\SI{2.00}{\volt}
+($V_\mathrm{bias}\approx\SI{1.87}{\volt}$), the HRS jumped from 45.3 to \SI{33.2}{\kilo\ohm} (the current from 41 to
+\SI{57}{\micro\ampere}). It drifted down on this lower level, then at \SI{2.70}{\volt} of drive jumped back to the upper
+branch (\SI{39.8}{\kilo\ohm}). The lower level lasted about \SI{2.2}{\second} (14 points), and the device then set
+normally at \SI{2.90}{\volt}. Loops~2--4 show no such step. A reversible jump of 27\,\% between two resistance levels is what a
+single large fluctuator would give: one metallic domain or partial path that formed and dissolved. A needle-contact event cannot be
+excluded from one trace. It is a slow,
+one-event version of telegraph noise, like the RTN that Kumar et~al.\ find near the NDR of NbO$_2$~\cite{kumar2025noise}.
+It is also like the small, repeatable resistance jump that Schmid et~al.\ excluded from their LRS noise
+evaluation~\cite{schmid2026voltage}. One event gives no statistics. Still, it shows that large two-level fluctuations are
+within reach of the myDAQ, while $1/f$ noise at $10^{-4}$ is not.
+
+\textbf{One sentence for the talk.} ``With the myDAQ our current floor was \SI{195}{\micro\volt} on the \SI{2.17}{\kilo\ohm}
+shunt, about \SI{90}{\nano\ampere}: \SI{2}{\percent} of the current at a \SI{0.3}{\volt} readout and \SI{0.1}{\percent}
+near \Vset{}. That is about 10 to 200 times too coarse for the $10^{-4}$ noise the group measures in these nanogaps, so to see
+the noise precursor of the set we would need their current amplifier and constant-voltage plateaus. A large two-level jump,
+like the one in our first loop, we do resolve.''
+\end{ourlab}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/W4/W4_own_noise_floor.png}
+\caption{(a) Relative scatter of the R5C5 current in loops~2--4 (dots: $|$residual$|/I$ of each 20-sample point after a
+local quadratic fit). The solid line is the rms floor of \SI{195}{\micro\volt} on \RS{} divided by $V_\mathrm{AI1}$; the
+dashed and dotted lines are one LSB on the $\pm10$ and $\pm\SI{2}{\volt}$ ranges. The bands show the published HRS level
+and the precursor of the Schmid devices. Over the whole branch our floor lies above both. (b) $R=V_\mathrm{bias}/I$ on the
+HRS branch. Loop~1 drops to a second, lower level at \SI{1.87}{\volt} and returns \SI{2.2}{\second} later: a two-level
+event. Loops~2--4 are smooth.
+\owncredit{analysis of our task-2 data, script \file{notes/W4_work/fig_floor.py}}}
+\label{W4:fig:own}
+\end{figure}
+
+\section{Likely questions}
+\QA{How would you tell whether your \Vset{} drift is noise?}{Measure more cycles and look at the statistics. Four values
+cannot separate a trend from scatter. Chapter~\ref{ch:E3} needs at least 13. Independently, measure the noise ratio on plateaus
+approaching \Vset{}. Schmid et~al.\ show that the precursor noise ($\approx8\times10^{-4}$) matches a 1\,\% \Vset{}
+spread~\cite{schmid2026voltage}. If the four values are split into a trend and a random part, the random part is 0.9\,\%, consistent with noise. But the split is not established (rank test $p=0.08$). Against the group's \SI{1}{\percent}, most of our \SI{8}{\percent} fall (\SI{-69}{\milli\volt} per
+loop) is likely a change of the device or of its temperature, not noise.}
+\QA{Why normalise by $I$, and why should $\Delta I/I$ be constant?}{$1/f$ noise is a resistance fluctuation that the bias
+only reads out: $\Delta I=\Delta G\,V$, so $\Delta I/I=\Delta G/G$ is independent of the bias in the ohmic
+regime~\cite{balogh20211}. A rise with bias therefore means new, voltage-driven fluctuations, such as phase flipping near
+$T_\mathrm{IMT}$~\cite{schmid2026voltage}.}
+\QA{What does the noise level tell you about the device?}{The active volume. Relative noise scales as $1/V$ (Hooge), so a
+quiet HRS ($10^{-4}$ at \SIrange{20}{30}{\kilo\ohm}, against $10^{-3}$--$10^{-1}$ for broken filaments) means bulk-like
+conduction over a large region, not a tiny filament~\cite{schmid2026voltage,balogh20211}.}
+\QA{Could you have done this with your myDAQ?}{Not for $1/f$ noise. Our measured floor is \SI{195}{\micro\volt} on
+\SI{2.17}{\kilo\ohm}, or $1.7\times10^{-2}$ at a \SI{0.3}{\volt} readout, against an expected $10^{-4}$ (\SI{1.2}{\micro\volt}),
+which is itself comparable to the Johnson noise of the circuit. Near \Vset{} we come within a factor of 1.3--5. A current
+preamplifier, constant-voltage plateaus, an anti-aliasing filter and a mK-stable stage would be needed. Large telegraph
+jumps, like the one in our loop~1, are resolved.}
+\QA{Why is temperature control critical for \VO{} noise?}{Its resistance changes by 3.4\,\%/K even on our insulating branch,
+so a \SI{3}{\milli\kelvin} ripple mimics a $10^{-4}$ noise ratio. Topalian et~al.\ used a holder with a \SI{1000}{\second}
+time constant and checked that the spectrum is $1/f$, not the $1/f^2$ of a thermal artefact~\cite{topalian2015resistance}.}
+\QA{What is the difference between $1/f$ noise and telegraph noise?}{A single fluctuator with time constant $\tau$ gives
+two-level switching in time and a Lorentzian spectrum (flat, then $1/f^2$). Many fluctuators with a broad distribution of
+$\tau$ add up to $1/f$~\cite{balogh20211}. Near the NDR of NbO$_2$ telegraph noise dominates and $S_I/I^2$ rises by up to
+four orders of magnitude~\cite{kumar2025noise}. In the \VO{} nanogap the precursor is a smoother rise, a factor of 4 to 10, of
+$1/f$ noise~\cite{schmid2026voltage}.}

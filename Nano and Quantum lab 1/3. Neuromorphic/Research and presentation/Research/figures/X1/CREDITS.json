@@ -1,0 +1,50 @@
+[
+ {
+  "file": "posa2021_fig1.png",
+  "source_key": "posa2021rational",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0 (declared in the PDF)",
+  "url": "https://doi.org/10.3390/nano11010212",
+  "caption": "R(T) of an oxidised V film and the annealing process window"
+ },
+ {
+  "file": "posa2023_fig1.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0 per publisher/OpenAlex; PDF copy reads (c) The Authors, published by ACS",
+  "url": "https://doi.org/10.1021/acsanm.3c00150",
+  "caption": "Nanogap device: fabrication, SEM, EELS, R(T), I(V)"
+ },
+ {
+  "file": "posa2023_fig2.png",
+  "source_key": "posa2023interplay",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0 per publisher/OpenAlex; PDF copy reads (c) The Authors, published by ACS",
+  "url": "https://doi.org/10.1021/acsanm.3c00150",
+  "caption": "Vset, Iset, Pset versus base temperature"
+ },
+ {
+  "file": "schmid2024_fig3.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 3 (arXiv:2403.13530v1)",
+  "licence": "arXiv v1, no licence in PDF; published version CC BY 4.0 (Europe PMC)",
+  "url": "https://arxiv.org/abs/2403.13530",
+  "caption": "20 ps set pulses: incubation time, LRS tuning and energy"
+ },
+ {
+  "file": "schmid2024_fig5.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 5 (arXiv:2403.13530v1)",
+  "licence": "arXiv v1, no licence in PDF; published version CC BY 4.0 (Europe PMC)",
+  "url": "https://arxiv.org/abs/2403.13530",
+  "caption": "Pump-probe recovery of the HRS within 600 ps"
+ },
+ {
+  "file": "schmid2026_fig1.png",
+  "source_key": "schmid2026voltage",
+  "figure": "Fig. 1 (arXiv:2606.01872v1)",
+  "licence": "arXiv v1, no licence in PDF; published version CC BY per OpenAlex metadata",
+  "url": "https://arxiv.org/abs/2606.01872",
+  "caption": "Pt nanogap device, I(V), step-wise noise protocol and relative noise over a full cycle"
+ }
+]

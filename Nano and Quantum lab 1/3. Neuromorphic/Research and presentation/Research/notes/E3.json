@@ -1,0 +1,269 @@
+{
+ "id": "E3",
+ "title": "Noise as a resource: stochastic neurons, random numbers and probabilistic computing",
+ "summary": "Threshold switches such as VO2 show cycle-to-cycle spread of the switching threshold; in VO2 it is dominated by threshold (structural) noise rather than Johnson noise, with random M1 domain variants seen in operando TEM and a history-dependent domain memory reported in 2026. Biased near threshold, such a device switches with a voltage-controlled probability that follows a sigmoid, which is the probabilistic bit (p-bit) of Boltzmann-machine-style probabilistic computing. Built applications include NIST-passing true random number generators (diffusive memristor delay times; NbOx oscillator jitter at >=40 kbit/s), a memristor p-bit with a 50 % point at 5.23 V, MCMC sampling with 16,384 RRAM cells, and noise-assisted Hopfield/Ising optimisation with an optimum noise level (BME simulation: P_conv 1.5 % -> 40-50 % at dG/G = 13.8 %). Our R5C5 set voltage (2.79 +- 0.09 V, 3.3 % over 4 loops) is probably mostly a -69 mV/loop drift (monotonic 8 % fall; rank test p = 0.08, so four values cannot prove it; the group's Pt/Ti devices show ~1 % intrinsic spread, so most of the 8 % is a change of the device or its temperature, not noise); the detrended scatter is ~25 mV, of which ~14 mV is sweep quantisation, so the random part is then <1 %, comparable to Cheng 2021. Four loops cannot define a distribution: ~13 cycles give sigma to 20 %, ~51 to 10 %, and distribution shape needs hundreds.",
+ "key_numbers": [
+  {
+   "quantity": "VO2 c2c threshold spread (10 nm film)",
+   "value": "IQR ~ +-0.05 V, whiskers ~ +-0.2 V on V_IMT ~1.7 V, >300 cycles (read from figure)",
+   "source_key": "parihar2018stochastic",
+   "where_in_source": "Fig. 5B"
+  },
+  {
+   "quantity": "VO2/TiO2 threshold distribution",
+   "value": "~0.340-0.346 V over 150 loops; R(300 K) = 5020 +- 30 Ohm",
+   "source_key": "cheng2021inherent",
+   "where_in_source": "Fig. 1D,E and text p.2"
+  },
+  {
+   "quantity": "VO2 d2d threshold CV",
+   "value": "7-13 % (50-600 nm devices), yield 98-100 %, endurance >26.6 M cycles",
+   "source_key": "yi2018biological",
+   "where_in_source": "p.4 and Methods"
+  },
+  {
+   "quantity": "memristor p-bit sigmoid",
+   "value": "50 % point V_O ~ 5.23 V, ~0 at 4.9 V, ~1 at 5.4 V; Vth 1.5-2.5 V over 20 sweeps",
+   "source_key": "woo2022probabilistic",
+   "where_in_source": "Fig. 2, p.3-4"
+  },
+  {
+   "quantity": "NbOx oscillator TRNG",
+   "value": ">=40 kbit/s, 130 Mbit passed NIST, 300-390 K",
+   "source_key": "kim2021self",
+   "where_in_source": "p.2"
+  },
+  {
+   "quantity": "diffusive memristor TRNG",
+   "value": "15/15 NIST tests without post-processing, delay ~130 us",
+   "source_key": "jiang2017novel",
+   "where_in_source": "abstract, Fig. 1, Table 1"
+  },
+  {
+   "quantity": "Hopfield optimum noise",
+   "value": "P_conv 1.5 % (no noise) -> 40-50 % at dG/G = 13.8 %",
+   "source_key": "fehervari2024noise",
+   "where_in_source": "Sec. IV, Fig. 3 (arXiv version)"
+  },
+  {
+   "quantity": "VO2 domain memory",
+   "value": "memory ~1000 s; stochastic->deterministic after ~200-1000 cycles at 4 mA",
+   "source_key": "danna2026jamming",
+   "where_in_source": "Fig. 3 text (preprint)"
+  },
+  {
+   "quantity": "p-bit factorisation",
+   "value": "up to 945 with 8 stochastic-MTJ p-bits",
+   "source_key": "borders2019integer",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "VO2 oscillator jitter",
+   "value": "0.5 % period jitter; 1.3e7 solutions/s/W (100-node max-cut, simulated)",
+   "source_key": "dutta2021ising",
+   "where_in_source": "abstract, Methods"
+  },
+  {
+   "quantity": "R5C5 V_set statistics (own)",
+   "value": "mean 2.785 V, s 91 mV (3.3 %), trend -69 mV/loop, residual 25 mV, quantisation 14 mV, 95 % CI sigma 52-341 mV",
+   "source_key": "own",
+   "where_in_source": "Research/analysis/E3_firing_probability.py"
+  }
+ ],
+ "sources": [
+  {
+   "key": "cheng2021inherent",
+   "doi": "10.1073/pnas.2105895118",
+   "title": "Inherent stochasticity during insulator-metal transition in VO2",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Operando TEM: random M1 domain variants after each cycle cause c2c variation"
+  },
+  {
+   "key": "parihar2018stochastic",
+   "doi": "10.3389/fnins.2018.00210",
+   "title": "Stochastic IMT neurons: interplay of thermal and threshold noise at bifurcation",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 stochastic neuron, sigmoid firing rate, threshold noise dominates"
+  },
+  {
+   "key": "danna2026jamming",
+   "doi": "arXiv:2602.11302",
+   "title": "Jamming-controlled stochasticity in metal-insulator switching",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "XPCS: domain memory, stochastic->deterministic switching with cycling (preprint)"
+  },
+  {
+   "key": "yi2018biological",
+   "doi": "10.1038/s41467-018-07052-w",
+   "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "d2d CV 7-13 %, stochastic skipping with added noise"
+  },
+  {
+   "key": "woo2022probabilistic",
+   "doi": "10.1038/s41467-022-33455-x",
+   "title": "Probabilistic computing using Cu0.1Te0.9/HfO2/Pt diffusive memristors",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Memristor p-bit with sigmoid, logic via FPGA simulation"
+  },
+  {
+   "key": "kim2021self",
+   "doi": "10.1038/s41467-021-23184-y",
+   "title": "Self-clocking fast and variation tolerant TRNG based on a stochastic Mott memristor",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "NbOx oscillator jitter TRNG, >=40 kbit/s, NIST passed"
+  },
+  {
+   "key": "jiang2017novel",
+   "doi": "10.1038/s41467-017-00869-x",
+   "title": "A novel true random number generator based on a stochastic diffusive memristor",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Delay-time TRNG, 15/15 NIST"
+  },
+  {
+   "key": "valle2022generation",
+   "doi": "10.1021/acs.nanolett.1c04404",
+   "title": "Generation of tunable stochastic sequences using the insulator-metal transition",
+   "year": 2022,
+   "open_pdf": false,
+   "relevance": 4,
+   "one_line": "VO2 pump/probe random metallization + latch = stochastic bit stream (abstract only)"
+  },
+  {
+   "key": "camsari2017stochastic",
+   "doi": "10.1103/physrevx.7.031014",
+   "title": "Stochastic p-bits for invertible logic",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Defines p-bit and invertible Boltzmann-machine logic"
+  },
+  {
+   "key": "borders2019integer",
+   "doi": "10.1038/s41586-019-1557-9",
+   "title": "Integer factorization using stochastic magnetic tunnel junctions",
+   "year": 2019,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "8 sMTJ p-bits factorise up to 945 (abstract only)"
+  },
+  {
+   "key": "chowdhury2023full",
+   "doi": "10.1109/jxcdc.2023.3256981",
+   "title": "A full-stack view of probabilistic computing with p-bits",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Review; kT/C argument, 2 fJ/bit sMTJ, FPGA 10x TPU/GPU"
+  },
+  {
+   "key": "cai2020power",
+   "doi": "10.1038/s41928-020-0436-6",
+   "title": "Power-efficient combinatorial optimization using intrinsic noise in memristor Hopfield neural networks",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Crossbar Hopfield uses intrinsic noise; >1e4 throughput/W projected (arXiv version)"
+  },
+  {
+   "key": "fehervari2024noise",
+   "doi": "10.1063/5.0173662",
+   "title": "Noise tailoring, noise annealing, and external perturbation injection strategies in memristive Hopfield neural networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "BME group: optimum noise 13.8 %, noise colour irrelevant (arXiv version)"
+  },
+  {
+   "key": "dutta2021ising",
+   "doi": "10.1038/s41928-021-00616-7",
+   "title": "An Ising Hamiltonian solver based on coupled stochastic phase-transition nano-oscillators",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "VO2 oscillator noise as temperature in Ising annealing"
+  },
+  {
+   "key": "dalgaty2021situ",
+   "doi": "10.1038/s41928-020-00523-3",
+   "title": "In situ learning using intrinsic memristor variability via MCMC sampling",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "16,384 OxRAM cells as normal random variables for MCMC, 96.3 %"
+  },
+  {
+   "key": "bhar2020stochastic",
+   "doi": "10.1038/s41598-020-62537-3",
+   "title": "Stochastic resonance in insulator-metal-transition systems",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "VO2 threshold noise enables stochastic resonance"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/E3/E3_vset_sigmoid.png",
+   "caption": "Own: R5C5 V_set drift over 4 loops and the resulting switching-probability sigmoid (raw, CI, detrended sigma)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/E3/parihar2018_fig5.png",
+   "caption": "VO2 c2c threshold spread over >300 cycles (Parihar 2018 Fig. 5, CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/E3/woo2022_fig2.png",
+   "caption": "Memristor p-bit: sigmoid of switching probability vs input voltage and random output streams (Woo 2022 Fig. 2, CC BY)",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'variability: bug or feature?': memory needs determinism, p-bits/TRNG/sampling need noise; show Woo sigmoid next to our R5C5 sigmoid sketch.",
+  "Our V_set: 3.3 % spread, but probably -69 mV/loop drift (8 % monotonic fall, p = 0.08); random part then <1 %; need >=13-50 loops.",
+  "Outlook slide: p-bits as room-temperature classical cousin of qubits (factorisation of 945 with 8 p-bits; quantum-annealing-type problems), tie to student's quantum interest without overselling.",
+  "Task 5 oscillator as a TRNG (NbOx 40 kbit/s, NIST passed)."
+ ],
+ "exam_questions": [
+  {
+   "q": "Is your V_set spread noise or degradation?",
+   "a": "Four loops fall on a line (-69 mV/loop); residual 25 mV of which 14 mV is sweep quantisation; probably mostly drift (rank test p = 0.08, not proven; group's Pt/Ti devices ~1 % intrinsic spread), need >=13-50 loops."
+  },
+  {
+   "q": "Origin of VO2 threshold randomness?",
+   "a": "Threshold noise dominates over thermal (Parihar 2018); random M1 domain variants (Cheng 2021); history-dependent domain memory (D'Anna 2026 preprint)."
+  },
+  {
+   "q": "What is a p-bit vs a qubit?",
+   "a": "Classical bit fluctuating with tunable mean tanh(beta I); coupled p-bits sample Boltzmann distributions; no coherence/entanglement."
+  },
+  {
+   "q": "Is more noise better in Hopfield optimisation?",
+   "a": "No, optimum at dG/G ~13.8 % (Fehervari 2024), P_conv 1.5 % -> 40-50 %."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Parihar and Cheng spreads are read from figures (approximate).",
+  "del Valle 2022 and Borders 2019 read only as abstracts; no tuning numbers given.",
+  "Fehervari 2024 and Cai 2020 read in arXiv versions; published numbers may differ slightly.",
+  "Woo 2022 network logic was simulated on an FPGA from the fitted sigmoid, not coupled hardware.",
+  "Dutta 2021 network performance from calibrated simulation (open version).",
+  "D'Anna 2026 is a non-peer-reviewed preprint on micron devices; its relevance to our drift is a hypothesis.",
+  "The DC-ramp sigmoid is a probability per attempt at the 150 ms step dwell, not a held-bias probability."
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "id": "B6",
+ "title": "The work of the BME / HUN-REN group that built this exercise",
+ "summary": "The examiners' group (BME Physics with HUN-REN EK Nanosensors Lab and ETH Zurich) makes VO2 nanogap devices by thermally oxidising vanadium (VO2 30-50 nm on V2O5 ~180 nm, gap ~30 nm) and studies them as electro-thermal Mott switches: Posa 2023 shows that neither a pure thermal nor a pure field model fits, only a combined one. Their picosecond work (Schmid 2024) sets VO2 in 20 ps with <1.7 V and a few fJ, with a 600 ps reset at best; Pollner 2026 shows that in oscillator conditions the reset slows strongly with the voltage left on the device and reaches a record 167 MHz VO2 oscillator. Noise is their second line: 1/f noise of Ag, Ta2O5 and Nb2O5 filaments is universal/tunable (Santa 2019, 2021), rises tenfold before VO2 thresholds and limits Vset spread (Schmid 2026), and can be used in Hopfield networks (Fehervari 2024). Their filament work reaches the quantum regime (3-8 atom Ta filaments, single channels near G0 read by superconducting spectroscopy), and their newest circuits use the voltage-dependent switching speed of Ta2O5 plus a VO2 oscillator for autonomous neurons and reservoir computing. Our measurement fits their published picture: T_IMT 60.7 C lies between their oxidised films (49+-7 C) and their nanogap device (66 C), the bending of our HRS branch follows the dissipated power (Joule heating) while the trigger, a local hot spot or field assistance, cannot be decided from one device, the slower relaxation at higher readout recorded by the supervisor on device 2p2 of the same chip matches Pollner 2026, and our oscillator threshold estimate (4.3 kOhm) is of the same order as their 4.5 kOhm for a different (epitaxial) device; our oscillator frequency prediction is about 58 kHz (45-70 kHz over the V_set drift), a model value, nothing measured.",
+ "key_numbers": [
+  {
+   "quantity": "Vset, Iset of 30 nm VO2 nanogap (Rs=380 Ohm)",
+   "value": "1.71 V, ~40 uA (nearly T independent)",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.3-4, Fig. 1f, Fig. 2c"
+  },
+  {
+   "quantity": "Tc and hysteresis of nanogap device",
+   "value": "66.22 C heating, 7.2 C lower on cooling; ratio >600 (30-100 C); Egap 565 meV",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.3, Fig. 1e"
+  },
+  {
+   "quantity": "Pset(T0) extrapolation",
+   "value": "zero at ~80 C instead of Tc; low-bias exponent alpha 0.9-1.07 (Zener); field >0.5 MV/cm",
+   "source_key": "posa2023interplay",
+   "where_in_source": "p.4-5, Figs. 2-3"
+  },
+  {
+   "quantity": "Transition temperature of thermally oxidised V films",
+   "value": "49 +- 7 C (bulk 68 +- 6 C); 400 C, 3.0-3.5 h in air",
+   "source_key": "posa2021rational",
+   "where_in_source": "Abstract"
+  },
+  {
+   "quantity": "Fastest VO2 set",
+   "value": "20 ps FWHM pulse, <1.7 V, 15 ps incubation, 1-5 fJ",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Abstract, Figs. 2-4"
+  },
+  {
+   "quantity": "Fastest VO2 reset",
+   "value": "HRS recovered within 600 ps (short 0.2 V probe)",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "Sub-nanosecond reset dynamics section, Fig. 5"
+  },
+  {
+   "quantity": "Record VO2 oscillator frequency",
+   "value": "167 MHz (previous record 9 MHz); conventional RC circuit 406 kHz",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 1c,d; Introduction"
+  },
+  {
+   "quantity": "Series resistance needed for self-oscillation",
+   "value": "Rs > 4500 Ohm",
+   "source_key": "pollner2026vo",
+   "where_in_source": "text after Fig. 1"
+  },
+  {
+   "quantity": "Reset time vs readout offset",
+   "value": "9.6 ns (0.53 V) -> 28.8 ns (0.59 V) -> >>100 ns stuck ON (0.64 V); 4.4 ns at 0.31 V offset; 600 ps only at zero readout (Schmid 2024)",
+   "source_key": "pollner2026vo",
+   "where_in_source": "p.7-8, Fig. 5e-g"
+  },
+  {
+   "quantity": "Reset time vs pulse amplitude",
+   "value": "9.6 -> 36.4 -> 54.4 ns as amplitude 1.85 -> 1.95 -> 2.1 V; set 5.4 -> 3.7 -> 2.8 ns",
+   "source_key": "pollner2026vo",
+   "where_in_source": "p.8, Fig. 5b-d"
+  },
+  {
+   "quantity": "Noise rise before VO2 thresholds",
+   "value": "about one order of magnitude in relative current noise; Vset ~1.2 V; Pt/Ti, ~40 nm gap",
+   "source_key": "schmid2026voltage",
+   "where_in_source": "Abstract, Fig. 1-2"
+  },
+  {
+   "quantity": "Ag filament noise ratio",
+   "value": "0.01-1 %, set by resistance only",
+   "source_key": "santa2019universal",
+   "where_in_source": "Abstract"
+  },
+  {
+   "quantity": "Ta2O5 filament size",
+   "value": "3-8 Ta atoms at narrowest cross-section",
+   "source_key": "torok2023quantum",
+   "where_in_source": "Abstract"
+  }
+ ],
+ "sources": [
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Parent paper of our devices; electro-thermal set, Tc 66 C, Iset 40 uA"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "15 ps set, fJ, 600 ps reset; transmission-line method of our Task 4"
+  },
+  {
+   "key": "pollner2026vo",
+   "doi": "10.1002/aelm.202500433",
+   "title": "VO2 Oscillator Circuits Optimized for Ultrafast, 100 MHz-Range Operation",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "167 MHz record; reset slows with readout offset; Rs>4.5 kOhm for oscillation"
+  },
+  {
+   "key": "schmid2026voltage",
+   "doi": "10.1021/acsami.6c11498",
+   "title": "Voltage-Driven Transition from Steady-State Fluctuations to Phase-Transition Noise in Nanoscale VO2 Devices",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Noise precursor near thresholds; noise bounds Vset variability; Pt/Ti devices"
+  },
+  {
+   "key": "posa2021rational",
+   "doi": "10.3390/nano11010212",
+   "title": "A Rational Fabrication Method for Low Switching-Temperature VO2",
+   "year": 2021,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Thermally oxidised V: T_IMT 49+-7 C, explains our 60.7 C"
+  },
+  {
+   "key": "csontos2023picosecond",
+   "doi": "10.1002/aelm.202201104",
+   "title": "Picosecond Time-Scale Resistive Switching Monitored in Real-Time",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Ta2O5 20 ps switching; reset limited by thermal diffusion"
+  },
+  {
+   "key": "molnar2026neural",
+   "doi": "10.1002/aelm.202500353",
+   "title": "Neural Information Processing and Time-Series Prediction with Only Two Dynamical Memristors",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Ta2O5 + VO2 oscillator autonomous neuron; two-memristor prediction"
+  },
+  {
+   "key": "molnar2026high",
+   "doi": "10.48550/arxiv.2608.04856",
+   "title": "High-speed time-series prediction using compact memristor circuits with adjustable dynamics",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Ta2O5 reservoir, kHz to MHz by input voltage (preprint)"
+  },
+  {
+   "key": "fehervari2024noise",
+   "doi": "10.1063/5.0173662",
+   "title": "Noise tailoring, noise annealing, and external perturbation injection strategies in memristive Hopfield neural networks",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Simulated Hopfield max-cut with measured device noise"
+  },
+  {
+   "key": "santa2021noise",
+   "doi": "10.1021/acsami.0c21156",
+   "title": "Noise Tailoring in Memristive Filaments",
+   "year": 2021,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Ta2O5/Nb2O5 ~10x quieter than Ag; R^(3/2) vs R^(1/4) scaling (read via PMC HTML)"
+  },
+  {
+   "key": "santa2019universal",
+   "doi": "10.1039/c8nr09985e",
+   "title": "Universal 1/f type current noise of Ag filaments in redox-based memristive nanojunctions",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "Universal 0.01-1 % noise of Ag filaments"
+  },
+  {
+   "key": "torok2020breaking",
+   "doi": "10.1021/acs.nanolett.9b04617",
+   "title": "Breaking the Quantum PIN Code of Atomic Synapses",
+   "year": 2020,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Channel transmissions of Nb2O5 filaments by subgap spectroscopy (read via PMC HTML)"
+  },
+  {
+   "key": "torok2023quantum",
+   "doi": "10.1021/acsanm.3c04769",
+   "title": "Quantum Transport Properties of Nanosized Ta2O5 Resistive Switches",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 2,
+   "one_line": "3-8 atom Ta filaments; switching by vacancy barrier"
+  },
+  {
+   "key": "molnar2018situ",
+   "doi": "10.1039/c8nr06226a",
+   "title": "In situ impedance matching in Nb/Nb2O5/PtIr memristive nanojunctions",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Both states ~50 Ohm at high bias; ns switching (abstract)"
+  },
+  {
+   "key": "gubicza2015non",
+   "doi": "10.1039/c5nr00399g",
+   "title": "Non-exponential resistive switching in Ag2S memristors",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Strongly bias-dependent switching speed (abstract)"
+  },
+  {
+   "key": "gubicza2016asymmetry",
+   "doi": "10.1038/srep30775",
+   "title": "Asymmetry-induced resistive switching in Ag-Ag2S-Ag memristors",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 1,
+   "one_line": "Polarity set by geometric asymmetry (abstract)"
+  },
+  {
+   "key": "makk2012correlation",
+   "doi": "10.1021/nn300440f",
+   "title": "Correlation analysis of atomic and single-molecule junction conductance",
+   "year": 2012,
+   "open_pdf": false,
+   "relevance": 1,
+   "one_line": "Group's break-junction roots: 2D cross-correlation histograms of Al, Ta, Fe, V contacts and Pt-CO-Pt, Au-bipyridine-Au junctions (ISTA record abstract)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B6/posa_fig1.png",
+   "caption": "Group's VO2 nanogap: process, SEM, EELS, R(T), volatile I(V)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B6/pollner_fig1.png",
+   "caption": "Conventional 406 kHz and 167 MHz VO2 oscillators",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B6/pollner_fig5.png",
+   "caption": "Reset time grows with pulse amplitude and readout offset",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Table: our R5C5 next to Posa 2023 / Schmid 2024 / Pollner 2026 devices (Tc, Vset, Pset, times)",
+  "The supervisor's relaxation data of device 2p2 (evaluation ours) beside Pollner Fig. 5: same slow-then-fast recovery and slowing with readout",
+  "Oscillator slide: same load-line criterion, ours 4.3 kOhm vs theirs 4.5 kOhm on a different device (same order, not a validation), 406 kHz conventional vs 167 MHz record",
+  "T_IMT slide: 65-68 C crystal values (68 C the conventional bulk), 66 C their nanogap, 49+-7 C their oxidised films, 60.7 C ours"
+ ],
+ "exam_questions": [
+  {
+   "q": "Is the DC set thermal or field driven?",
+   "a": "In the group's devices electro-thermal: Pset(T0) linear but extrapolates to ~80 C, low-bias Zener-like nonlinearity (Posa 2023). In ours the HRS bending follows the dissipated power (Joule heating) and the mean temperature at the set is only 44.3 +- 0.8 C, so the trigger is a local hot spot or field-assisted; one device at one stage temperature cannot decide (any field term weak, V_c > 15 V)."
+  },
+  {
+   "q": "Why is T_IMT 60.7 C?",
+   "a": "Thermally oxidised V films switch at 49+-7 C (Posa 2021); against crystal values of 65-68 C our loop centre is 5.6-8.5 K low, about 3 K below the group's nanogap device; stoichiometry/grains likely; the thermometer chain adds about +-2 K to the absolute value (X2), a sensor lag narrows the loop but hardly moves its centre."
+  },
+  {
+   "q": "What limits oscillator frequency?",
+   "a": "The reset (cooling), which slows with voltage left on the device; record 167 MHz (Pollner 2026)."
+  },
+  {
+   "q": "Why slower relaxation at higher readout?",
+   "a": "Readout current keeps the metallic volume heated; Pollner 2026: 9.6 ns -> 28.8 ns -> stuck ON as offset 0.53 -> 0.64 V."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Published devices in Posa 2023/Schmid 2024/Pollner 2026 use Ti/Au electrodes; Schmid 2026 uses Ti/Pt like our chip. The manual's Fig. I.3.1b gives our stack (Pt 60 nm / Ti 5 nm, gap ~30 nm, 50 nm VO2 on SiO2); how the film of chip VO2_Sp_150804 was made is in no paper read.",
+  "Schmid 2024 presents 600 ps reset as device limit; Pollner 2026 shows 4.4-54 ns and longer under realistic driving: condition-dependent, not a contradiction.",
+  "Our 9 V / 333 ns pulse (9.0 +- 0.1 V on the device, 1.5-1.6 mW) did not switch R5C5 because it was below the only pulsed threshold measured on this chip (device 2p2: no set at 2.3-2.9 mW, set at 3.8-4.5 mW); the DC set power is not the yardstick since the DC heat path is slow (> about 5-12 us). R5C5 did respond: its resistance during the pulse was 12-20 % lower than in longer low-voltage readings (G2b).",
+  "Pollner Vset ~0.6 V read off a figure, not stated in text.",
+  "Santa 2021, Torok 2020 read via PMC HTML summary; Molnar 2018, Gubicza 2015/2016 and Makk 2012 only at abstract level.",
+  "molnar2026high is an arXiv preprint (not refereed); molnar2026neural appeared online 2025, volume dated 2026."
+ ]
+}

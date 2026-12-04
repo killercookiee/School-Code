@@ -1,0 +1,194 @@
+% F3 : Solving Ising problems: quantum annealers, optical machines and classical oscillators compared
+\chapter{Solving Ising problems: quantum annealers, optical machines and classical oscillators compared}\label{ch:F3}
+
+\begin{takeaways}
+\begin{itemize}
+\item The same cost function, the Ising energy $H=-\sum_{i<j}J_{ij}s_is_j-\sum_i h_is_i$ with $s_i=\pm1$, is minimised by quantum annealers, by QAOA circuits, by optical coherent Ising machines and by networks of coupled electrical oscillators such as \VO{} relaxation oscillators. All of Karp's 21 NP-complete problems have Ising formulations with at most a cubic number of spins~\cite{lucas2014ising}.
+\item Maher et al.\ (2024) solved graph colouring, Max-cut and Max-3SAT with up to 9 capacitively coupled \VO{} oscillators at about \SI{2}{\kilo\hertz}; the network settled within 25 oscillation cycles, measured time to solution \SI{11.5}{\milli\second}, average power \SI{180}{\micro\watt} per oscillator, ground state in over 62\,\% of runs (Max-cut, densest graph) and up to 75\,\% (Max-3SAT, 6 nodes)~\cite{maher2024cmos}.
+\item The D-Wave processors used by King et al.\ (2025) had 5627 qubits (Pegasus graph) and a 1222-qubit Zephyr prototype, run at a cryostat set point of \SI{12}{\milli\kelvin}~\cite{king2025beyond}; the system draws \SI{12.5}{\kilo\watt} of electrical power on average and its site needs \SI{15}{\kilo\watt} of cooling capacity (heat removal, not additional electrical power)~\cite{dwave2026system}; C{\i}lasun et al.\ instead list the \SI{15}{\kilo\watt} as the power of the cryogenic cooling~\cite{clasun2025coupled} (the often quoted ``\SI{25}{\kilo\watt}'' is not what the current data sheet says).
+\item Connectivity decides much of the contest: on dense problems with more than 50 spins the all-to-all coherent Ising machine beat the sparsely connected D-Wave 2000Q by several orders of magnitude in time to solution, because embedding costs D-Wave a success probability $\propto e^{-\alpha N^2}$ instead of $e^{-\alpha N}$~\cite{hamerly2019experimental}.
+\item There is no accepted practical quantum advantage for optimisation. Benchmarks on random spin glasses found no speed-up~\cite{rnnow2014defining}; across platforms the time to solution follows roughly $T\propto e^{c\sqrt N}$ and the best performers on SK and Max-cut were classical digital solvers~\cite{mohseni2022ising}. The 2025 claims (beyond-classical simulation~\cite{king2025beyond}; scaling advantage in approximate optimisation~\cite{munozbauza2025scaling}) are each contested by classical counter-work~\cite{tindall2026dynamics,pawowski2025toward}.
+\item The honest analogy for the talk: an oscillator network replaces quantum tunnelling and superposition by classical phase dynamics plus noise. It is a low-power heuristic, not a quantum computer (Dutta et al.\ report room-temperature operation; Maher et al.\ cooled to \SI{220}{\kelvin}, the single oscillator of Fig.~1d and, by their data-file headers, the headline Max-cut runs, because cooling widens each device's oscillation window so that one supply fits all devices despite their spread, as their SI explains), and it suffers from the same exponential hardness.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+\paragraph{One Hamiltonian, many machines.}
+A combinatorial problem (cut a graph into two parts with as many crossing edges as possible, colour a map, satisfy Boolean clauses) is written as the search for the ground state of the classical Ising energy
+\begin{equation}
+H(\mathbf s)=-\sum_{i<j}J_{ij}\,s_is_j-\sum_i h_i s_i,\qquad s_i\in\{-1,+1\}.
+\label{F3:eq:ising}
+\end{equation}
+For Max-cut on a graph with adjacency matrix $A$ one sets $J_{ij}=-A_{ij}$ (antiferromagnetic); then every edge between opposite spins lowers the energy, and the ground state is the maximum cut. Sign conventions differ between papers (Mohseni et al.\ and Hamerly et al.\ write $+\sum J_{ij}\sigma_i\sigma_j$~\cite{mohseni2022ising,hamerly2019experimental}); only the relative sign of $J$ matters. Lucas collected Ising forms of all of Karp's 21 NP-complete problems, each with at most cubically many spins~\cite{lucas2014ising}. Because finding the ground state is NP-hard for non-planar couplings~\cite{hamerly2019experimental}, no machine, quantum or classical, is expected to do it in polynomial time for all instances; the race is about the exponent and the prefactor~\cite{mohseni2022ising}.
+
+\paragraph{How the machines search.}
+\emph{Thermal (simulated) annealing} samples the Boltzmann distribution $p_n=e^{-E_n/\kB T}/Z$ while $T$ is lowered, so the walker climbs over barriers by thermal activation~\cite{mohseni2022ising}. Parallel tempering runs copies at many temperatures and swaps them; simulated bifurcation integrates classical nonlinear Hamiltonian oscillators through a bifurcation and is easily parallelised on FPGAs and GPUs~\cite{goto2019combinatorial}.
+
+\emph{Quantum annealing} adds a transverse field that does not commute with $H$. The processor realises
+\begin{equation}
+H(s)=\Gamma(s)\,H_D+\mathcal J(s)\,H_I,\qquad H_D=-\sum_i\sigma^x_i,\qquad H_I=\sum_{i,j}J_{ij}\sigma^z_i\sigma^z_j ,
+\label{F3:eq:qa}
+\end{equation}
+with $s=t/t_a$ swept from 0 (transverse field dominates, ground state is the uniform superposition) to 1 (classical Ising energy dominates)~\cite{king2023quantum}. Kadowaki and Nishimori proposed this transverse-field schedule as a quantum analogue of the temperature schedule~\cite{kadowaki1998quantum}; Farhi et al.\ framed it as adiabatic quantum computation~\cite{farhi2001quantum}. If $t_a$ is long compared with an inverse power of the minimum gap $\Delta_{\min}$ between the two lowest levels, the system ends in the ground state~\cite{mohseni2022ising,albash2018adiabatic}. Tunnelling lets the state pass \emph{through} tall but narrow barriers that thermal hopping must climb over (Fig.~\ref{F3:fig:landscape}); if $\Delta_{\min}$ shrinks exponentially with $N$, the required annealing time grows exponentially too.
+
+\emph{QAOA} is the gate-model, digitised version: starting from $\lvert +\rangle^{\otimes N}$ one applies $p$ layers
+\begin{equation}
+\lvert\psi(\boldsymbol\beta,\boldsymbol\gamma)\rangle=e^{-i\beta_pH_0}e^{-i\gamma_pH_P}\cdots e^{-i\beta_1H_0}e^{-i\gamma_1H_P}\lvert +\rangle^{\otimes N},
+\label{F3:eq:qaoa}
+\end{equation}
+and a classical optimiser tunes the $2p$ angles to minimise $\langle H_P\rangle$~\cite{mohseni2022ising,farhi2014quantum}.
+
+\emph{Oscillator Ising machines} encode a spin in the phase $\varphi_i$ of an oscillator. In the Kuramoto description~\cite{mohseni2022ising}
+\begin{equation}
+\frac{d\varphi_i}{dt}=\omega_0+K\sum_j J_{ij}\sin(\varphi_i-\varphi_j)+Kh_i\sin(\varphi_i-\omega_0t),
+\label{F3:eq:kuramoto}
+\end{equation}
+coupled phases relax to in-phase or anti-phase configurations. A second-harmonic injection-locking signal (SHIL) at $2\omega_0$ forces every phase to $0$ or $\pi$, i.e.\ to a spin; Wang and Roychowdhury proved that the phase dynamics under SHIL descend a Lyapunov function closely related to the Ising energy of the coupling graph, and that added noise and a slowly ramped SHIL help them escape local minima~\cite{wang2019oim}. A coherent Ising machine (CIM) does the same with degenerate optical parametric oscillators (DOPOs) whose phase-sensitive gain allows only the phases $0$ and $\pi$; the Ising terms act as configuration-dependent loss, so the network first starts to oscillate in the lowest-loss, i.e.\ lowest-energy, configuration (``minimum gain principle'')~\cite{mohseni2022ising}.
+
+\paragraph{How speed is measured.}
+A heuristic run of duration $\tau$ finds the ground state with probability $p_{\mathrm{suc}}$. The time to solution for 99\,\% confidence is~\cite{mohseni2022ising}
+\begin{equation}
+T_{\mathrm{sol}}=\tau\,\frac{\ln 0.01}{\ln(1-p_{\mathrm{suc}})},
+\label{F3:eq:tts}
+\end{equation}
+and for most machines it grows phenomenologically as $T_{\mathrm{sol}}\propto e^{c\sqrt N}$~\cite{mohseni2022ising}. A ``quantum speed-up'' must be defined against the best classical algorithm on the same instances, with the scaling (not a constant factor) as the criterion~\cite{rnnow2014defining}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/F3/mohseni_fig1d_landscape.png}
+\caption{Ways to leave a local minimum of the Ising energy landscape: thermal activation over the barrier (simulated annealing, and noise in an oscillator network), quantum tunnelling through it (quantum annealing), the minimum-gain principle of a coherent Ising machine, and attractors of a dynamical system (oscillator networks). Notice that only one of the four arrows is quantum.\credit{mohseni2022ising}{Fig. 1d}{CC BY 4.0, arXiv:2204.00276}}
+\label{F3:fig:landscape}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{Quantum annealing: from 8 qubits to 5000-qubit spin glasses}
+The idea goes back to numerical studies of small systems, where transverse-field annealing reached the ground state with a much larger probability than thermal annealing under the same schedule~\cite{kadowaki1998quantum}, and to simulations of the adiabatic algorithm on small random instances of an NP-complete problem~\cite{farhi2001quantum}. The first hardware was eight superconducting flux qubits with programmable couplings, \unverified{which showed a signature of quantum annealing distinct from thermal annealing in the temperature dependence of the freeze-out time (from memory of the abstract; not opened)}~\cite{johnson2011quantum}.
+
+\source{king2023quantum}{King et al.\ 2023, Nature (D-Wave)}
+On a D-Wave Advantage processor at \SI{12}{\milli\kelvin} (variable-temperature runs \SIrange{12}{21}{\milli\kelvin}) they first matched quantum annealing to Schr\"odinger dynamics in small spin glasses, then measured 3D spin glasses with $N=5374$ spins. Kibble--Zurek critical exponents of the residual energy versus annealing time distinguished quantum annealing from the slower dynamics of simulated quantum annealing and simulated annealing, which the authors read as support for a scaling advantage in reducing energy with annealing time. Trust: strong physics result (coherent dynamics at scale); the advantage is in a physics quantity, against Monte Carlo dynamics, not a time-to-solution win over the best classical solver.
+
+\source{king2025beyond}{King et al.\ 2025, Science (D-Wave)}
+Two processors at a \SI{12}{\milli\kelvin} set point: an Advantage system (5627 qubits, Pegasus graph) and an Advantage2 prototype (1222 qubits, Zephyr graph). They quenched 2D, 3D and infinite-dimensional spin glasses and compared observables with tensor-network and neural-network simulations; they claim that matrix product states would need ``millions of years on the Frontier supercomputer per input'' to reach the QPU's accuracy on the largest problems. This is a \emph{simulation} task (sampling quantum dynamics), not optimisation. Trust: the classical cost is an extrapolation for one method (MPS), and it is directly contested (next two entries).
+
+\source{tindall2026dynamics}{Tindall et al.\ 2025 preprint, Science 2026}
+Lattice-specific tensor networks with belief-propagation contraction simulated the same spin-glass quenches with ``modest computational resources'' and reached accuracy competitive with leading methods in two and three dimensions, scaling to hundreds of qubits. D-Wave's comment replies that Tindall et al.\ did not attempt the most complex geometry, the largest 3D lattices or the longest times, and that the classical advance ``narrows the parameter space'' rather than overturning the claim~\cite{king2025comment}. Trust: an open, ongoing dispute; the student should present it as such.
+
+\subsection{Speed-up tests and benchmarks}
+
+\source{rnnow2014defining}{R{\o}nnow et al.\ 2014, Science}
+Defined quantum speed-up as better scaling than the best classical algorithm and tested a D-Wave Two with up to 503 qubits on random spin-glass instances: no evidence of speed-up on the whole data set, inconclusive results instance by instance. Trust: high; the methodology is the standard since. A later Google study on crafted instances with tall, narrow barriers (945 variables) found the D-Wave 2X about $10^8$ times faster to 99\,\% success than simulated annealing and quantum Monte Carlo on a single core, while noting that other classical heuristics solve most such instances in comparable time~\cite{denchev2016what}: a constant-factor win against weak baselines on a designed problem.
+
+\source{hamerly2019experimental}{Hamerly et al.\ 2019, Sci. Adv.}
+First direct comparison of a D-Wave 2000Q with measurement-feedback CIMs on SK spin glasses and Max-cut. D-Wave won on Max-cut on degree-3 regular graphs. On dense problems the success probability fell as $e^{-\alpha_{\mathrm{DW}}N^2}$ for D-Wave versus $e^{-\alpha_{\mathrm{CIM}}N}$ for the CIM, giving several orders of magnitude difference in time to solution above 50 vertices. The cause is connectivity: a dense graph must be embedded into the sparse qubit graph with chains of physical qubits. Trust: high, same instances on both machines; the 2000Q generation has since been replaced (Pegasus, Zephyr have higher degree).
+
+\source{mohseni2022ising}{Mohseni, McMahon and Byrnes 2022, Nat. Rev. Phys.}
+Review of all Ising-machine families with a common time-to-solution comparison (Fig.~\ref{F3:fig:tts}). Most curves follow $T_{\mathrm{sol}}\propto e^{c\sqrt N}$; the best performers on SK and dense Max-cut were classical digital solvers; quantum annealers showed advantages over simulated annealing only on crafted problems with tunnelling barriers, where simulated quantum annealing did as well; for real-world problems ``no evidence of an unqualified quantum speedup'' had been found; the most compelling D-Wave result (deceptive cluster loops) was a roughly constant-factor speed-up. They also note that no QAOA demonstration with $N>50$ had been performed. Trust: high (balanced, co-authored by a CIM builder); status as of 2022.
+
+\source{munozbauza2025scaling}{Munoz-Bauza and Lidar 2025, Phys. Rev. Lett.}
+With quantum annealing correction (a bit-flip code embedded with energy penalties; over 1300 logical qubits on a degree-5 graph of a D-Wave Advantage) they report a scaling advantage in time-to-epsilon over parallel tempering with isoenergetic cluster moves, for 2D spin glasses and optimality gaps of at least 1.0\,\%. They state that an advantage in \emph{exact} optimisation ``has so far remained elusive''. Counter-claim: Pawlowski et al.\ (2025, arXiv preprint, abstract read) find that the classical simulated bifurcation machine reaches comparable or better scaling on this benchmark, argue that small instances cannot fix asymptotic scaling, and conclude that current annealers are unlikely to show a clear scaling advantage over such solvers~\cite{pawowski2025toward}. Trust: the PRL is peer reviewed and careful; the counter-claim is not yet peer reviewed.
+
+\subsection{QAOA on gate-model and Rydberg hardware}
+
+\source{harrigan2021quantum}{Harrigan et al.\ 2021, Nat. Phys. (Google Sycamore)}
+QAOA was introduced by Farhi, Goldstone and Gutmann with $p$ alternating layers; for $p=1$ on 3-regular graphs it always finds a cut at least 0.6924 times the optimum~\cite{farhi2014quantum}, a proven bound for that case only. Harrigan et al.\ ran QAOA on up to 23 superconducting qubits. On problems native to the planar hardware graph the approximation ratio was independent of size and improved with depth; for SK and Max-cut on non-native graphs, which need compilation into several thousand gates, performance fell with size, though it still beat random guessing. Trust: high; a clear demonstration that connectivity limits gate-model optimisation as well.
+
+\source{ebadi2022quantum}{Ebadi et al.\ 2022, Science (Rydberg arrays)}
+Up to 289 neutral-atom qubits in 2D solve maximum independent set through the Rydberg blockade. On the hardest graphs they observed a superlinear quantum speed-up in finding exact solutions, benchmarked against classical simulated annealing. Trust: the baseline is simulated annealing only, so it is not a claim of advantage over the best classical solver.
+
+\subsection{Optical and electronic oscillator Ising machines}
+
+\source{inagaki2016coherent}{Inagaki et al.\ 2016, Science (NTT)}
+A 2000-spin CIM with all-to-all couplings: time-multiplexed degenerate OPO pulses in a fibre ring, coupled by measurement and feedback. It outperformed simulated annealing in accuracy and computation time on a 2000-node complete graph. Companion paper: a fully programmable 100-spin all-to-all CIM~\cite{mcmahon2016fully}. In 2021 the NTT group scaled to 100\,512 DOPO spins and found good Max-cut solutions of 100\,000-node graphs ``drastically faster'' than standard simulated annealing~\cite{honjo2021100000}. The inventors present CIMs as optical neural networks ``operating at the quantum limit''~\cite{yamamoto2017coherent}, but whether quantum effects help a CIM is still open~\cite{mohseni2022ising}. Trust: high for scale; the baseline is simulated annealing; the feedback runs on an FPGA, so the machine is an optical-electronic hybrid.
+
+\source{goto2019combinatorial}{Goto, Tatsumura and Dixon 2019, Sci. Adv. (Toshiba)}
+Simulated bifurcation, a classical algorithm inspired by quantum bifurcation machines, on an FPGA reached good approximate solutions of an all-to-all 2000-node Max-cut in \SI{0.5}{\milli\second}, about ten times faster than the CIM. Trust: high; it is the quantum-inspired classical baseline any physical Ising machine must beat.
+
+\source{wang2019oim}{Wang and Roychowdhury 2019, arXiv (UCNC 2019)}
+Theory of oscillator Ising machines: under SHIL the phase dynamics of coupled self-sustained oscillators minimise a Lyapunov function related to the Ising Hamiltonian; adding noise and ramping SHIL gives good Max-cut solutions; prototypes built with CMOS electronic oscillators. Trust: the theoretical basis of the \VO{} Ising-machine papers below.
+
+\source{dutta2021ising}{Dutta et al.\ 2021, Nat. Electron.}
+Eight \VO{} phase-transition nano-oscillators (two-terminal \VO{} devices of \SI{100}{\nano\meter} length in series with NMOS transistors), capacitively coupled and injection-locked, solved an 8-node M\"obius-ladder Max-cut; raising the injection-locking strength acts like lowering the temperature in annealing. In experimentally calibrated simulations (not hardware) they estimate about \SI{20}{\micro\watt} per oscillator, \SI{87}{\mega\hertz} operation for 100 nodes and $1.3\times10^7$ solutions per second per watt for 100-node dense Max-cut, orders of magnitude above D-Wave 2000Q and CPU figures. Trust: the 8-oscillator experiment is real; the large-network figures are simulations (read from the open preprint).
+
+\source{maher2024cmos}{Maher et al.\ 2024, Nat. Commun. (IBM Zurich; course reference [5])}
+Up to nine crossbar \VO{} relaxation oscillators (\VO{} on \ce{HfO2}/\ce{SiO2}/Si, back-end-of-line compatible) coupled by off-chip capacitors (Fig.~\ref{F3:fig:maher}); a series resistor sets each oscillator, SHIL at $2f$ binarises the phases, an extra in-phase signal acts as the bias $h_i$. Results: graph colouring settles within 10 cycles; Max-cut on 4--9 nodes within 15 cycles, ground state in over 62\,\% of runs for the densest graph and over 42\,\% for the 9-node graph; Max-3SAT optimum found in all three formulas, up to 75\,\% success, stable within 23 cycles. Graphs with connection density $\eta>0.4$ converge more easily; sparse, unbalanced graphs fail. Decaying-noise or annealed-SHIL schemes gave no improvement: device noise and device-to-device variability already supplied enough randomness for $\le9$ nodes. Their Table~1: this work 9 spins, \SI{11.5}{\milli\second} measured time to solution, about \SI{2}{\kilo\hertz}, accuracy $\le0.75$, \SI{180}{\micro\watt} per oscillator; projected scaled devices $>64$ spins, about \SI{1}{\micro\second}, about \SI{30}{\mega\hertz}, $>0.9$, \SI{13}{\micro\watt}. The coupling network grows quadratically with $N$, a stated obstacle to scaling. Operating temperature \SI{220}{\kelvin} (Fig.~1d; headline Max-cut runs by their data-file headers), chosen because warming shrinks each device's oscillation window and device spread then leaves no common supply voltage (SI). Trust: careful experiment on small graphs that are mostly planar or nearly planar, for which Max-cut is solvable in polynomial time, as the authors point out; the projections are not measured.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/F3/maher_fig2_onn.png}
+\caption{Mapping a graph onto \VO{} oscillators. An antiferromagnetic edge ($J_{ij}=-1$) becomes a coupling capacitor $C_c$; each node is a crossbar \VO{} device with a series resistor $R_S$ and load capacitor $C_L$, i.e.\ the same relaxation-oscillator circuit as Task~5 of our lab. From random start phases the network falls into an energy minimum and the phases lock at $0$ or $\pi$ (spin up or down).\credit{maher2024cmos}{Fig. 2}{CC BY 4.0}}
+\label{F3:fig:maher}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/F3/mohseni_fig4_tts.png}
+\caption{Time to reach 99\,\% success versus problem size for many Ising machines (CIM = coherent Ising machines, DWAV = D-Wave annealers, SA/PT = simulated annealing and parallel tempering on CPUs, FDA = Fujitsu digital annealer, TBM = Toshiba bifurcation machine, RBM = restricted Boltzmann machine hardware; * = predicted, not measured). See in (a) and (b) how DWAV1 rises steeply on the dense SK and Max-cut problems because of embedding, and in (d) the crafted ``logical-planted'' problems where D-Wave beats simulated annealing but simulated quantum annealing (SQA1) keeps up. No curve is flat: most grow roughly as $e^{c\sqrt N}$.\credit{mohseni2022ising}{Fig. 4}{CC BY 4.0, arXiv:2204.00276}}
+\label{F3:fig:tts}
+\end{figure}
+
+\section{Synthesis}
+
+\paragraph{What is genuinely quantum, and what an oscillator replaces it with.}
+In a quantum annealer the state is a superposition of all $2^N$ spin configurations at the start, and amplitude can tunnel through barriers; King et al.\ showed that the dynamics of thousands of qubits follow Schr\"odinger evolution closely enough to give the expected critical exponents~\cite{king2023quantum}. An oscillator network has neither superposition nor tunnelling. Each spin is one classical phase, the network evolves deterministically down a Lyapunov function~\cite{wang2019oim}, and noise (thermal, device variability, or injected) plays the role that temperature plays in simulated annealing~\cite{dutta2021ising,maher2024cmos}. Its parallelism is classical: all $N$ phases update at once, every oscillation cycle. Mohseni et al.\ stress that simulated quantum annealing reproduces the tunnelling advantage on crafted problems, so tunnelling is not an exclusive quantum resource for stoquastic Hamiltonians~\cite{mohseni2022ising}.
+
+\paragraph{The sober status (late 2026).}
+(1) Exact optimisation: no quantum advantage demonstrated~\cite{munozbauza2025scaling,mohseni2022ising}. (2) Approximate optimisation: one peer-reviewed scaling-advantage claim against PT-ICM~\cite{munozbauza2025scaling}, contested by a preprint using simulated bifurcation~\cite{pawowski2025toward}. (3) Quantum simulation of spin-glass dynamics: a beyond-classical claim~\cite{king2025beyond} that a published tensor-network study narrows~\cite{tindall2026dynamics,king2025comment}. (4) QAOA: small, connectivity-limited demonstrations~\cite{harrigan2021quantum}; Rydberg MIS speed-up only against simulated annealing~\cite{ebadi2022quantum}. (5) Every physical Ising machine, quantum or classical, must beat quantum-inspired digital solvers such as simulated bifurcation~\cite{goto2019combinatorial}.
+
+\begin{table}[H]
+\centering\small
+\caption{Hardware for Ising problems. Numbers as reported; ``power'' is not measured on the same basis across rows (whole system versus oscillator core).}
+\label{F3:tab:hardware}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Machine & Spins & Connectivity & Temperature & Power / speed \\
+\midrule
+D-Wave Advantage, Advantage2 proto.~\cite{king2025beyond,dwave2026system} & 5627; 1222 & sparse: Pegasus; Zephyr (embedding needed) & \SI{12}{\milli\kelvin} & \SI{12.5}{\kilo\watt} system average; \SI{15}{\kilo\watt} cooling capacity needed \\
+Sycamore QAOA~\cite{harrigan2021quantum} & 23 & planar grid; SWAPs for others & --- & thousands of gates for non-native graphs \\
+Rydberg array~\cite{ebadi2022quantum} & 289 & blockade-defined graphs & --- & --- \\
+CIM (NTT)~\cite{inagaki2016coherent,honjo2021100000} & 2000; 100\,512 & all-to-all via FPGA feedback & --- & fibre ring + FPGA \\
+SB on FPGA~\cite{goto2019combinatorial} & 2000 & all-to-all (digital) & --- (digital) & \SI{0.5}{\milli\second} for 2000-node Max-cut \\
+\VO{} PTNO~\cite{dutta2021ising} & 8 (exp.), 100 (sim.) & capacitive, programmable & room temp.\ (stated) & sim.: \SI{20}{\micro\watt}/osc., \SI{87}{\mega\hertz} \\
+\VO{} ONN~\cite{maher2024cmos} & 9 & off-chip capacitors & \SI{220}{\kelvin} (Fig.~1d and headline Max-cut runs; reason: device spread, SI) & \SI{180}{\micro\watt}/osc., \SI{2}{\kilo\hertz}, \SI{11.5}{\milli\second} TTS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/F3/F3_power_per_spin.png}
+\caption{Electrical power per spin on a log scale. The D-Wave bar is the whole system average (\SI{12.5}{\kilo\watt}~\cite{dwave2026system}) divided by the 5627 qubits of the Advantage processor used by King et al.~\cite{king2025beyond}; it includes the cryostat, whereas the \VO{} bars are oscillator power only (Maher Table~1~\cite{maher2024cmos}; Dutta, simulated~\cite{dutta2021ising}). The orange bar is our own supply-power estimate for an R5C5 oscillator (arithmetic in the box below). The comparison says ``orders of magnitude'', not an exact ratio: power per spin ignores time to solution and success probability.\owncredit{plot from the cited numbers and the lab data}}
+\label{F3:fig:power}
+\end{figure}
+
+\paragraph{Open debates.} Whether entanglement or coherent tunnelling helps annealers at all on practical problems~\cite{mohseni2022ising}; whether quantum effects matter in a CIM~\cite{mohseni2022ising,yamamoto2017coherent}; how to count run time fairly (programming, readout, embedding, repetitions)~\cite{abbas2024challenges,pawowski2025toward}; and, for oscillators, how to scale beyond tens of spins when couplings grow as $N^2$ and devices vary~\cite{maher2024cmos}.
+
+\begin{ourlab}
+\textbf{Would our R5C5 device oscillate in a Maher-type circuit?} Task 5 was not measured, so this is an estimate from the DC loop ($\Vset=\SI{2.79}{\volt}$, $\Vreset=\SI{0.29}{\volt}$, $I_{\mathrm{set}}\approx\SI{0.09}{\milli\ampere}$, $I_{\mathrm{reset}}\approx\SI{0.67}{\milli\ampere}$, $\RHRS\approx\SI{31}{\kilo\ohm}$ near the set point) with the design values $V_0=\SI{4}{\volt}$, $\RS=\SI{10}{\kilo\ohm}$, $C=\SI{1}{\nano\farad}$:
+\begin{itemize}
+\item HRS cannot stay: the divider gives $V_0\,\RHRS/(\RHRS+\RS)=4\times31/41=\SI{3.0}{\volt}>\Vset$, so the device sets.
+\item LRS cannot stay: the resistor can deliver at most $(V_0-\Vreset)/\RS=(4-0.29)/10\,\mathrm{k\Omega}=\SI{0.37}{\milli\ampere}<I_{\mathrm{reset}}$, so the device resets. Both together give a relaxation oscillation (the report's condition $\RS>\SI{4.3}{\kilo\ohm}$ is met).
+\item Supply power: the current through $\RS$ swings between about $(4-2.79)/10\,\mathrm{k\Omega}=\SI{0.12}{\milli\ampere}$ and \SI{0.37}{\milli\ampere}; $P\approx V_0\bar I\approx\SI{4}{\volt}\times\SI{0.25}{\milli\ampere}\approx\SI{1}{\milli\watt}$ per oscillator, including the resistor.
+\item Time and energy per solution: with Maher's ``stable within 25 cycles''~\cite{maher2024cmos} and our expected $f\approx\SI{60}{\kilo\hertz}$ (a model prediction, nothing was measured: 55--\SI{60}{\kilo\hertz}, consolidated \SI{58}{\kilo\hertz}, 45--\SI{70}{\kilo\hertz} over the measured \Vset{} drift, Chapter~\ref{ch:S1}; with the HRS leakage included; the report's order-of-magnitude \SI{100}{\kilo\hertz} neglects it, see the oscillator-simulation chapter (Chapter~\ref{ch:G3a})), $t\approx25\times\SI{17}{\micro\second}\approx\SI{0.42}{\milli\second}$, so $E\approx\SI{1}{\milli\watt}\times\SI{0.42}{\milli\second}\approx\SI{0.4}{\micro\joule}$ per spin per solution. For comparison, Dutta's simulated $1.3\times10^7$ solutions/s/W~\cite{dutta2021ising} is $1/(1.3\times10^7)\approx\SI{77}{\nano\joule}$ per 100-node solution, i.e.\ under \SI{1}{\nano\joule} per spin. All of these are order-of-magnitude numbers.
+\end{itemize}
+\textbf{What our measurement means here.} Our device is the ``spin'' of such a machine. Its weak point for that use is variability: only one of five devices switched below \SI{4}{\volt} and its \Vset{} drifted from 2.90 to \SI{2.67}{\volt} over four loops. The Kuramoto picture assumes nearly identical oscillators~\cite{maher2024cmos}, so spread in \Vset{} and \RHRS{} becomes spread in natural frequency, which the coupling must overcome. Maher et al.\ found the same randomness \emph{useful} in a 9-node network, where it replaced an annealing schedule~\cite{maher2024cmos}; whether that holds for large networks is open. Speed: in the supervisor's pulsed data on the same chip the set came within \SI{10}{\nano\second} after a delay of about \SI{30}{\nano\second} at \SI{5}{\volt}, and the relaxation to the HRS took $t_{50}=\SI{0.12}{\micro\second}$ (both on device 2p2, not on R5C5). One oscillation cycle therefore needs at least about \SI{0.15}{\micro\second}, which caps an oscillator built from these devices in our circuit at a few \si{\mega\hertz} ($1/\SI{0.15}{\micro\second}\approx\SI{7}{\mega\hertz}$), below the \SIrange{30}{87}{\mega\hertz} assumed for scaled machines~\cite{maher2024cmos,dutta2021ising}. For R5C5 itself the thermal time was not measured, and its DC heat path is slower (more than about 5--\SI{12}{\micro\second}, an inference from the pulse response and the DC calibration, Chapter~\ref{ch:S1}), so this cap is an upper bound. This limit comes from thermal relaxation and the external circuit, not from the switching itself: the same group switched nanoscale \VO{} devices with \SI{20}{\pico\second} pulses below \SI{1.7}{\volt}, at energies from a few femtojoule, and saw the metal-to-insulator return within hundreds of picoseconds~\cite{schmid2024picosecond}.
+
+\textbf{How others would measure it.} Couple two to nine such oscillators with capacitors of a few percent of $C$ (anti-phase locking needs at least about 1\,\% of the net capacitance~\cite{maher2024cmos}), inject SHIL at $2f$, record all outputs on a multichannel scope, extract phases, repeat a few hundred runs per graph, and report the success probability and the time to solution of Eq.~\eqref{F3:eq:tts}.
+
+\textbf{One sentence for the talk.} ``The same Ising energy that D-Wave minimises at \SI{12}{\milli\kelvin} with kilowatts can be minimised by \VO{} oscillators like ours (room temperature in Dutta's design) with about a milliwatt each, but with classical phase dynamics and noise instead of quantum tunnelling, and with no proven speed-up on either side.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Is a coupled \VO{} oscillator network a quantum computer?}{No. Each spin is a classical phase; there is no superposition, entanglement or tunnelling. It is an analog dynamical system whose attractors are low-energy Ising states~\cite{wang2019oim}. It shares the problem formulation with quantum annealers, not the physics.}
+
+\QA{Has a quantum annealer beaten classical computers at optimisation?}{Not in an accepted, practical sense. R{\o}nnow et al.\ found no speed-up on random spin glasses~\cite{rnnow2014defining}; the large wins (about $10^8$ against single-core simulated annealing) were on crafted problems with weak baselines~\cite{denchev2016what}. A 2025 scaling advantage for approximate optimisation~\cite{munozbauza2025scaling} is contested by classical simulated-bifurcation results~\cite{pawowski2025toward}. The strongest D-Wave claim is in quantum \emph{simulation}, and it too is disputed~\cite{king2025beyond,tindall2026dynamics}.}
+
+\QA{Why did the coherent Ising machine beat D-Wave on dense problems?}{Connectivity. The CIM couples every pair through measurement feedback; the D-Wave 2000Q had to embed each logical spin as a chain of physical qubits, and its success probability fell as $e^{-\alpha N^2}$ instead of $e^{-\alpha N}$~\cite{hamerly2019experimental}. On sparse degree-3 Max-cut, D-Wave won.}
+
+\QA{What does the second-harmonic injection signal do?}{It locks each oscillator to a pump at $2f$, which has two stable phases, $0$ and $\pi$; this turns a continuous phase into a binary spin. Without it the phases settle at arbitrary angles and cannot be read as an Ising state~\cite{maher2024cmos,wang2019oim}.}
+
+\QA{How would the oscillator network scale, and what limits it?}{The couplers grow as $N^2$ for dense graphs; sparse or unbalanced graphs converge badly; devices vary. Maher et al.\ suggest memristive or switched-capacitor coupling banks and partitioning large graphs into small ones~\cite{maher2024cmos}. Time to solution will still grow exponentially for hard instances, as for every Ising machine~\cite{mohseni2022ising}.}
+
+\QA{Why mention quantum computing at all in a \VO{} talk?}{Because the Ising formulation is a common interface: a problem mapped for a \VO{} network can be sent unchanged to a quantum annealer or a QAOA circuit, and the benchmarks (success probability, time to solution) are the same~\cite{mohseni2022ising,abbas2024challenges}. Room-temperature oscillator machines are a classical baseline any quantum optimiser must beat in energy as well as time.}

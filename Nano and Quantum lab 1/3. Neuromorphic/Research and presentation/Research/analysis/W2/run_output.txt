@@ -1,0 +1,25 @@
+LRS points 378; R_met (T > 63 C) = 56.8 Ohm; T_amb = 25.92 C; dT = 32.2 K
+  R_lead    0 Ohm: P_e = 73.5 +- 2.0 uW, V_inf = 202.8 +- 0.9 mV; model tangency with -RS at I = 0.171 mA; plateau 230.6 mV, V at reset 299.8 mV
+  R_lead   30 Ohm: P_e = 129.6 +- 0.9 uW, V_inf = 134.4 +- 0.5 mV; model tangency with -RS at I = 0.238 mA; plateau 189.0 mV, V at reset 279.7 mV
+  R_lead   60 Ohm: P_e = 160.6 +- 0.4 uW, V_inf = 67.7 +- 0.4 mV; model tangency with -RS at I = 0.270 mA; plateau 147.3 mV, V at reset 259.6 mV
+  set landing first loop: V_drive 3.10 V -> predicted 1.322 mA, measured 1.345 mA
+  set landing cycle 1: V_drive 3.00 V -> predicted 1.276 mA, measured 1.285 mA
+  set landing cycle 2: V_drive 2.98 V -> predicted 1.267 mA, measured 1.276 mA
+  set landing cycle 3: V_drive 2.86 V -> predicted 1.212 mA, measured 1.220 mA
+  reset: V_drive 1.757 V, V 0.300 V -> (Vdrive - V)/RS = 0.671 mA, measured 0.671 mA
+  RS =  2.17 kOhm: oscillation needs 2.99 V < V0 < 1.76 V  (no window: LRS stable)
+  RS =  4.30 kOhm: oscillation needs 3.19 V < V0 < 3.19 V  (no window: LRS stable)
+  RS =  4.70 kOhm: oscillation needs 3.23 V < V0 < 3.46 V  (window)
+  RS = 10.00 kOhm: oscillation needs 3.72 V < V0 < 7.01 V  (window)
+  RS = 22.00 kOhm: oscillation needs 4.83 V < V0 < 15.07 V  (window)
+  critical RS = (Vset - Vreset)/(Ireset - Iset) = 4302 Ohm
+  theta = dT/P: reset 160 K/mW, top of sweep 80 K/mW (lead 60 Ohm: 185 / 146 K/mW)
+  cross-section fraction (R_met - R_lead)/(R - R_lead): lead 0: 0.13 at reset, 0.43 at top; lead 30: 0.06, 0.26
+  kappa 0.5 W/mK: hemisphere radius 1992 nm at reset, 3961 nm at top
+  kappa 2.13 W/mK: hemisphere radius 467 nm at reset, 930 nm at top
+  kappa 4.0 W/mK: hemisphere radius 249 nm at reset, 495 nm at top
+  kappa*rho = V^2/(8 dT): lead 0: 2.07e-04 V^2/K (rho = 5.63e-03 Ohm cm at kappa 3.67), lead 30: 1.39e-04 V^2/K (rho = 3.78e-03 Ohm cm at kappa 3.67), lead 60: 8.43e-05 V^2/K (rho = 2.30e-03 Ohm cm at kappa 3.67)
+  substrate-sunk limit would need h = 1.63e+09 W/m2K with that rho; electrode and substrate paths equal at h = 1.63e+09
+  strip width (L = 30 nm, t = 50 nm, lead 0): full metal 595 nm, reset 76 nm, top 255 nm
+  V_h(T0) prediction: 15 C: 267 mV, 25.9 C: 231 mV, 35 C: 195 mV, 45 C: 147 mV, 55 C: 72 mV
+  saved figures/W2/W2_fig_lrs_model.pdf/.png

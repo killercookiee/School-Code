@@ -1,0 +1,329 @@
+{
+ "id": "B7",
+ "title": "VO2 among the other volatile switching materials",
+ "summary": "VO2 is the standard volatile-switch material because its first-order insulator-metal transition sits near 340 K, so only tens of kelvin of Joule heating switch it; in 30 nm nanogaps the supervising group set it in 15 ps with few-fJ energy (Schmid 2024). Its weak point is that 67 C (61 C in our film) lies below the 80-100 C operating environment of scaled circuits; Ge alloying raises the transition to about 85-95 C. NbO2 is the main competitor: its Mott transition is at 1000-1100 K, but the threshold NDR used in neurons is a Poole-Frenkel thermal runaway at about 400 K (Kumar 2017, in-operando thermoreflectance). Other volatile switches use other physics: electronic avalanche in GaTa4Se8 (74 K), CDW transitions in 1T-TaS2 (works only below 320 K), Ag diffusion (us-ms relaxation), spin-torque precession (MHz-GHz). Energy per switching event (fJ) and energy per oscillator spike (18-38 pJ, capacitor-dominated) must not be confused.",
+ "key_numbers": [
+  {
+   "quantity": "VO2 30 nm nanogap set time and energy (supervising group)",
+   "value": "15 ps incubation with 20 ps, <1.7 V pulses; few fJ; recovery 100s of ps",
+   "source_key": "schmid2024picosecond",
+   "where_in_source": "abstract and introduction"
+  },
+  {
+   "quantity": "Switching mechanism in our device family",
+   "value": "neither purely thermal nor purely electronic; combined model fits",
+   "source_key": "posa2023interplay",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "NbO2 threshold-switching (NDR-1) temperature",
+   "value": "~400 K (Poole-Frenkel thermal runaway)",
+   "source_key": "kumar2017physical",
+   "where_in_source": "abstract, Fig. 1c"
+  },
+  {
+   "quantity": "NbO2 Mott IMT temperature",
+   "value": "1000-1100 K (1070 K in Zhou review)",
+   "source_key": "kumar2017physical",
+   "where_in_source": "p.2 Results; youzhou2015mott p.1299"
+  },
+  {
+   "quantity": "Ge-alloyed VO2 transition on heating",
+   "value": "85-90 C particles; ~95 C films (quoted)",
+   "source_key": "schofield2022decoupling",
+   "where_in_source": "p.1-2, XRD text"
+  },
+  {
+   "quantity": "Operating environment of scaled circuits",
+   "value": "80-100 C",
+   "source_key": "schofield2022decoupling",
+   "where_in_source": "introduction"
+  },
+  {
+   "quantity": "NbOx neuron energy per spike, endurance",
+   "value": "38 pJ; >1e12 cycles",
+   "source_key": "zhang2020artificial",
+   "where_in_source": "Results, endurance paragraph"
+  },
+  {
+   "quantity": "VO2 1T-1R on SOI: energy, frequency, process temperature",
+   "value": "18 pJ/spike, 40-410 kHz, <430 C",
+   "source_key": "bersano2026monolithically",
+   "where_in_source": "abstract, Methods"
+  },
+  {
+   "quantity": "Estimated switching energy of 10 nm cube",
+   "value": "0.4 fJ VO2, 2 fJ NbO2",
+   "source_key": "youzhou2015mott",
+   "where_in_source": "Sec. IV, p.1304"
+  },
+  {
+   "quantity": "Mott switch on-times VO2/NbO2",
+   "value": "0.1-10 ns; NbO2 110 nm device on/off 1-2 ns",
+   "source_key": "youzhou2015mott",
+   "where_in_source": "p.1303 and p.1299"
+  },
+  {
+   "quantity": "VO2 endurance",
+   "value": ">1e9 cycles",
+   "source_key": "youzhou2015mott",
+   "where_in_source": "Sec. IV.C reliability"
+  },
+  {
+   "quantity": "V2O3 non-thermal switching",
+   "value": "~7 uW, dT ~0.3 K; 5.2 V (1.5 MV/m) at 105 K",
+   "source_key": "kalcheim2020non",
+   "where_in_source": "Figs. 2-3 text"
+  },
+  {
+   "quantity": "GaTa4Se8 LIF neuron",
+   "value": "74 K, 40 um gap, threshold few kV/cm, delay 89 us",
+   "source_key": "stoliar2017leakyintegrateandfire",
+   "where_in_source": "p.2, Fig. 1b"
+  },
+  {
+   "quantity": "1T-TaS2 oscillator",
+   "value": "1.77-2 MHz at 3.83-3.95 V, 1 kOhm load; TS only 78-320 K",
+   "source_key": "liu2016charge",
+   "where_in_source": "arXiv version, Fig. 1-2 text"
+  },
+  {
+   "quantity": "Ag diffusive memristor relaxation",
+   "value": "<5 us after 500 ns pulse; ~11 ms planar device",
+   "source_key": "wang2017memristors",
+   "where_in_source": "Fig. 1c text, Supp. Fig."
+  },
+  {
+   "quantity": "Spin-torque oscillator spoken-digit recognition",
+   "value": "99.6 %, 375 nm MTJ",
+   "source_key": "torrejon2017neuromorphic",
+   "where_in_source": "Fig. 2f text"
+  },
+  {
+   "quantity": "Own estimate: R5C5 thermal resistance",
+   "value": "~1.4e5 K/W (39 K / 0.27 mW): what a purely thermal set at the set power would need, not the measured mean heating of 60 +- 6 K/mW (G2a); a purely thermal set implies a hot spot ~1.9x hotter than the mean (inferred)",
+   "source_key": "own",
+   "where_in_source": "chapter ourlab box"
+  }
+ ],
+ "sources": [
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Group's own nanogap VO2: 15 ps set, few fJ."
+  },
+  {
+   "key": "posa2023interplay",
+   "doi": "10.1021/acsanm.3c00150",
+   "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO2 Phase Change Memory Devices",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Group's own devices: combined thermal+electronic model needed."
+  },
+  {
+   "key": "kumar2017physical",
+   "doi": "10.1038/s41467-017-00773-4",
+   "title": "Physical origins of current and temperature controlled negative differential resistances in NbO2",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "NbO2 threshold NDR is a ~400 K Poole-Frenkel thermal runaway; the ~1000 K Mott IMT is a separate NDR."
+  },
+  {
+   "key": "youzhou2015mott",
+   "doi": "10.1109/JPROC.2015.2431914",
+   "title": "Mott Memory and Neuromorphic Devices",
+   "year": 2015,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Review with speeds, energies, endurance, NbO2 1070 K, SmNiO3 140 C."
+  },
+  {
+   "key": "schofield2022decoupling",
+   "doi": "10.1039/d2cc01599d",
+   "title": "Decoupling the metal-insulator transition temperature and hysteresis of VO2 using Ge alloying and oxygen vacancies",
+   "year": 2022,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "Ge raises VO2 transition to 85-95 C; 80-100 C chip environment."
+  },
+  {
+   "key": "delvalle2018challenges",
+   "doi": "10.1063/1.5047800",
+   "title": "Challenges in materials and devices for resistive-switching-based neuromorphic computing",
+   "year": 2018,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "Tutorial: Mott material classes, kV/cm vs MV/cm breakdown, growth up to 700 C."
+  },
+  {
+   "key": "kalcheim2020non",
+   "doi": "10.1038/s41467-020-16752-1",
+   "title": "Non-thermal resistive switching in Mott insulator nanowires",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "VO2 nanowires switch thermally; defect-rich V2O3 switches non-thermally (dT 0.3 K)."
+  },
+  {
+   "key": "zhang2020artificial",
+   "doi": "10.1038/s41467-019-13827-6",
+   "title": "An artificial spiking afferent nerve based on Mott memristors for neurorobotics",
+   "year": 2020,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "NbOx neuron 38 pJ/spike, >1e12 cycles."
+  },
+  {
+   "key": "bersano2026monolithically",
+   "doi": "arXiv:2604.21487",
+   "title": "Monolithically Integrated VO2 Mott Oscillators for Energy-Efficient Spiking Neurons",
+   "year": 2026,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "VO2 BEOL on SOI below 430 C, 18 pJ/spike."
+  },
+  {
+   "key": "stoliar2017leakyintegrateandfire",
+   "doi": "10.1002/adfm.201604740",
+   "title": "A Leaky-Integrate-and-Fire Neuron Analog Realized with a Mott Insulator",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "GaTa4Se8 single-device LIF neuron via electronic avalanche at 74 K."
+  },
+  {
+   "key": "liu2016charge",
+   "doi": "10.1038/nnano.2016.108",
+   "title": "A charge-density-wave oscillator based on an integrated tantalum disulfide-boron nitride-graphene device operating at room temperature",
+   "year": 2016,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "1T-TaS2 CDW oscillator 1-2 MHz, works up to 320 K."
+  },
+  {
+   "key": "wang2017memristors",
+   "doi": "10.1038/nmat4756",
+   "title": "Memristors with diffusive dynamics as synaptic emulators for neuromorphic computing",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Ag diffusive volatile switch, relaxation us-ms."
+  },
+  {
+   "key": "wang2018fully",
+   "doi": "10.1038/s41928-018-0023-2",
+   "title": "Fully memristive neural networks for pattern classification with unsupervised learning",
+   "year": 2018,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Diffusive-memristor LIF neurons with drift-memristor synapses (abstract only)."
+  },
+  {
+   "key": "torrejon2017neuromorphic",
+   "doi": "10.1038/nature23011",
+   "title": "Neuromorphic computing with nanoscale spintronic oscillators",
+   "year": 2017,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "Single MTJ oscillator reservoir, 99.6 % spoken digits."
+  },
+  {
+   "key": "tuma2016stochastic",
+   "doi": "10.1038/nnano.2016.70",
+   "title": "Stochastic phase-change neurons",
+   "year": 2016,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "GST phase-change neuron, stochastic via melt-quench (abstract level). Abstract read via Europe PMC."
+  },
+  {
+   "key": "pickett2013scalable",
+   "doi": "10.1038/nmat3510",
+   "title": "A scalable neuristor built with Mott memristors",
+   "year": 2013,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Two-NbO2 neuristor (described via del Valle 2018). Abstract read via Europe PMC."
+  },
+  {
+   "key": "kumar2017chaotic",
+   "doi": "10.1038/nature23307",
+   "title": "Chaotic dynamics in nanoscale NbO2 Mott memristors for analogue computing",
+   "year": 2017,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "Chaotic NbO2 relaxation oscillator (abstract level)."
+  },
+  {
+   "key": "schofield2023harnessing",
+   "doi": "10.1002/adma.202205294",
+   "title": "Harnessing the Metal-Insulator Transition of VO2 in Neuromorphic Computing",
+   "year": 2023,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "Review of VO2 transition tuning (abstract only)."
+  },
+  {
+   "key": "indiveri2011neuromorphic",
+   "doi": "10.3389/fnins.2011.00073",
+   "title": "Neuromorphic Silicon Neuron Circuits",
+   "year": 2011,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "CMOS neuron baseline (qualitative)."
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/B7/kumar2017_nbo2_ndr.png",
+   "caption": "NbO2 nanodevice and current-swept I-V with thermal-runaway NDR-1 (~400 K) and Mott NDR-2 (~1000 K); CC BY 4.0",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/B7/own_transition_temperatures.png",
+   "caption": "Transition temperatures of volatile-switch materials vs 80-100 C chip environment, incl. our R5C5 60.7 C",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "One slide 'Why VO2?': transition-temperature strip (own figure) with our 60.7 C point and the 80-100 C band.",
+  "NbO2 contrast: same S-shaped NDR, different physics (thermal runaway at 400 K vs Mott at 1000 K).",
+  "Comparison table row subset: VO2 / NbO2 / Ag diffusive / spin-torque: temperature, speed, energy, endurance.",
+  "Back-of-envelope: Rth = 39 K / 0.27 mW = 1.4e5 K/W (the value a purely thermal set would need, not the measured 60 K/mW mean heating); NbO2 would need ~2.6x the power.",
+  "Energy per event (fJ, Schmid 2024) vs energy per spike (18-38 pJ): the capacitor dominates."
+ ],
+ "exam_questions": [
+  {
+   "q": "Why not NbO2 instead of VO2?",
+   "a": "Its threshold NDR is a ~400 K thermal runaway, safe above chip temperature and >1e12 cycles, but needs ~100 K heating vs ~40 K for VO2 and has a smaller resistance ratio."
+  },
+  {
+   "q": "Is a Mott memristor's switching a Mott transition?",
+   "a": "Not necessarily: NbO2 threshold switching is thermal runaway; VO2 nanowires switch by Joule heating; non-thermal switching needs defects (V2O3) or narrow-gap Mott insulators (GaTa4Se8)."
+  },
+  {
+   "q": "What happens to a VO2 neuron at 85 C?",
+   "a": "It stays metallic; options are Ge alloying (85-95 C), another material, or temperature control."
+  },
+  {
+   "q": "Is VO2 CMOS compatible?",
+   "a": "Processing yes in a 2026 demonstration (<430 C on SOI, 18 pJ/spike); operating temperature not yet."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Pickett 2013 attributed NbO2 neuristor switching to the Mott transition; Kumar 2017 showed the operative NDR is a ~400 K Poole-Frenkel runaway.",
+  "Ge-VO2 ~95 C film value is second-hand in Schofield 2022; their own particles transform at 85-90 C.",
+  "No open source found for the 85-125 C chip qualification range; the chapter uses Schofield's 80-100 C statement instead.",
+  "V2O3 transition range 120-170 K read off Kalcheim's nanowire data, not a dedicated bulk value; the brief's 160 K seed was not separately verified.",
+  "Gibson 2016 / Slesazeck 2015 thermal-runaway model papers not obtained (OpenAlex rate-limited); Kumar 2017 covers the conclusion.",
+  "Kumar 2017 chaotic (Nature) only seen as a publisher snippet; the Hopfield use is marked unverified. Wang 2018, Schofield 2023 abstract only; Wang 2020 Nat. Rev. Mater. not opened, not cited.",
+  "Pickett 2013 attributed the NDR to a Joule-heated phase transition; Kumar 2017 places the operative NDR at ~400 K, far below the NbO2 IMT.",
+  "Torrejon 99.6 % is with a cochlear front end whose no-oscillator control is already high; the ~1 uW is the authors' projection, not the device."
+ ]
+}

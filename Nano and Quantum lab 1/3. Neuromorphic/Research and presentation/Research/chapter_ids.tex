@@ -1,0 +1,71 @@
+% written by assemble.py
+\chapter*{Chapter identifiers}\addcontentsline{toc}{chapter}{Chapter identifiers}
+Each chapter has a short identifier, printed in square brackets in the page header. The text often refers to a
+chapter by this identifier (for example ``the DC re-analysis, G2a''), and the files of a chapter carry it in
+their names (\file{sections/G2a_...tex}, \file{bib/G2a.bib}, \file{figures/G2a/}, \file{notes/G2a.json}).
+
+{\small\begin{longtable}{@{}l r p{0.78\linewidth}@{}}
+\toprule ID & Ch. & Title \\ \midrule\endhead
+\addlinespace\multicolumn{3}{@{}l}{\textit{Orientation}}\\
+\texttt{S0} & \ref{ch:S0} & The whole story in brief \\
+\texttt{A1} & \ref{ch:A1} & Why neuromorphic hardware: the energy and architecture problem \\
+\texttt{H2} & \ref{ch:H2} & A short history: from the first neuron models to today's neuromorphic hardware \\
+\texttt{A2} & \ref{ch:A2} & The memristor: concept, definitions and classes \\
+\texttt{A3} & \ref{ch:A3} & Biological neurons, neuron models and what a device must do \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{Vanadium dioxide: the material and the device}}\\
+\texttt{B1} & \ref{ch:B1} & The insulator-metal transition of VO$_2$: the physics \\
+\texttt{B2} & \ref{ch:B2} & What sets and shifts the transition temperature and its hysteresis \\
+\texttt{B3} & \ref{ch:B3} & How a voltage triggers the transition: Joule heating, field effects and filaments \\
+\texttt{B4} & \ref{ch:B4} & Switching speed, delay and relaxation of \VO{} devices \\
+\texttt{B8} & \ref{ch:B8} & Heat in \VO{} devices: thermal time constants, scaling, and thermal neuristors \\
+\texttt{B5} & \ref{ch:B5} & Making VO$_2$ devices: fabrication, variability, endurance and ageing \\
+\texttt{B7} & \ref{ch:B7} & \VO{} among the other volatile switching materials \\
+\texttt{E5} & \ref{ch:E5} & The same transition elsewhere: other applications of \VO \\
+\texttt{B6} & \ref{ch:B6} & The work of the BME / HUN-REN group that built this exercise \\
+\texttt{X1} & \ref{ch:X1} & The examiners' own VO$_2$ papers, figure by figure (I): films, switching mechanism and speed \\
+\texttt{X1b} & \ref{ch:X1b} & The examiners' own \VO{} papers, figure by figure (II): oscillators, neural circuits and networks \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{Our measurement in the light of the literature}}\\
+\texttt{S1} & \ref{ch:S1} & The open points of our report: what the literature and our own data say \\
+\texttt{G1} & \ref{ch:G1} & How these devices are measured: our set-up against the state of the art \\
+\texttt{X2} & \ref{ch:X2} & Uncertainty budgets of our results \\
+\texttt{G2a} & \ref{ch:G2a} & Our DC data re-analysed: is the set transition thermal? \\
+\texttt{G2b} & \ref{ch:G2b} & Our pulsed data re-analysed: delay, relaxation and why our device did not switch \\
+\texttt{R5} & \ref{ch:R5} & Fact check: statements of the lab manual and of our report against the literature \\
+\texttt{W1} & \ref{ch:W1} & Task 5 on the bench: the VO$_2$ oscillator as the manual specifies it \\
+\texttt{W2} & \ref{ch:W2} & Current filaments and S-type negative differential resistance: why the low resistance state holds a constant voltage \\
+\texttt{W3} & \ref{ch:W3} & The R(T) loop of a nanogap device: hysteresis width, sensor lag and the change after one thermal cycle \\
+\texttt{W4} & \ref{ch:W4} & Low-frequency noise as a measurement tool: the group's second research line and what our set-up could have done \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{From one device to computing: neurons, oscillators, networks}}\\
+\texttt{C1} & \ref{ch:C1} & The VO$_2$ relaxation oscillator: theory and experiments \\
+\texttt{G3a} & \ref{ch:G3a} & Simulating the oscillator we did not measure: an electro-thermal model of our device \\
+\texttt{C2} & \ref{ch:C2} & VO$_2$ artificial neurons (course reference 4: Yi et al.\ 2018) \\
+\texttt{G3c} & \ref{ch:G3c} & Sample programs II: spiking neurons built from our device \\
+\texttt{C3} & \ref{ch:C3} & Artificial neuronal devices from emerging materials (course reference 2: Liu et al.\ 2023) \\
+\texttt{C4} & \ref{ch:C4} & Coupled \VO\ oscillators and oscillatory neural networks \\
+\texttt{C5} & \ref{ch:C5} & Oscillator Ising machines (course reference 5: Maher et al.\ 2024) and their competitors \\
+\texttt{G3b} & \ref{ch:G3b} & Sample programs I: coupled oscillators that synchronise, colour a map and cut a graph \\
+\texttt{H1} & \ref{ch:H1} & Hopfield networks, Boltzmann machines and energy-based computing: the physics behind it and its hardware \\
+\texttt{E1} & \ref{ch:E1} & Problems where oscillator hardware does well: worked examples \\
+\texttt{E2} & \ref{ch:E2} & Spiking sensors and edge intelligence with volatile memristors \\
+\texttt{E3} & \ref{ch:E3} & Noise as a resource: stochastic neurons, random numbers and probabilistic computing \\
+\texttt{E4} & \ref{ch:E4} & Reservoir and physical computing with dynamic devices \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{Memristive neural-network hardware}}\\
+\texttt{D1} & \ref{ch:D1} & Memristor crossbars as neural-network hardware (course reference 1: Aguirre et al.\ 2024) \\
+\texttt{D2} & \ref{ch:D2} & Memristor-based AI accelerators: state of the art (course reference 3: Huang et al.\ 2024) \\
+\texttt{D3} & \ref{ch:D3} & Non-volatile memristors: materials and switching mechanisms \\
+\texttt{D4} & \ref{ch:D4} & Spiking neural networks and learning rules in hardware \\
+\texttt{D5} & \ref{ch:D5} & Neuromorphic chips and systems today: the CMOS baseline and the industry \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{Connections to quantum computing}}\\
+\texttt{F1} & \ref{ch:F1} & Quantum neuromorphic computing: where memristors and qubits meet \\
+\texttt{F2} & \ref{ch:F2} & Superconducting and cryogenic neuromorphic hardware, and neuromorphic help for quantum computers \\
+\texttt{F3} & \ref{ch:F3} & Solving Ising problems: quantum annealers, optical machines and classical oscillators compared \\
+\texttt{F4} & \ref{ch:F4} & \texorpdfstring{VO$_2$}{VO2} as a quantum material: correlated electrons in neuromorphic devices \\
+\texttt{F5} & \ref{ch:F5} & Neural networks on real quantum hardware: what has been demonstrated, platform by platform \\
+\texttt{F6} & \ref{ch:F6} & From the parametron to Kerr parametric oscillators: the quantum descendants of oscillator computing \\
+\texttt{S5} & \ref{ch:S5} & From this lab to neural networks on quantum hardware: a reading path and project ideas \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{For the talk}}\\
+\texttt{S2} & \ref{ch:S2} & Question bank for the discussion \\
+\texttt{S6} & \ref{ch:S6} & Mock examination: questions from four examiners who saw only the slides \\
+\texttt{S3} & \ref{ch:S3} & Numbers, formulas and glossary \\
+\texttt{S4} & \ref{ch:S4} & Reading plan and annotated reading list \\
+\bottomrule\end{longtable}}

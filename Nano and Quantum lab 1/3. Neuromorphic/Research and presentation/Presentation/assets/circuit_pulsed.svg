@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2832" height="1176" viewBox="0 0 2832 1176">
+<title>circuit_pulsed</title>
+<defs><clipPath id="clip1"><rect x="1352" y="246" width="128" height="68" rx="6"/></clipPath></defs>
+<rect width="2832" height="1176" fill="#FFFFFF"/>
+<rect x="60" y="80" width="520" height="760" rx="8" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="320" y="150" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>Waveform generator</tspan></text>
+<text xml:space="preserve" x="320" y="482" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>time step 33 ns</tspan></text>
+<text xml:space="preserve" x="94" y="296" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="start"><tspan>CH1</tspan></text>
+<polyline points="220,280 580,280" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="308" y="250" width="140" height="60" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="378" y="232" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>50 Ω</tspan></text>
+<text xml:space="preserve" x="94" y="656" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="start"><tspan>CH2</tspan></text>
+<polyline points="220,640 580,640" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="308" y="610" width="140" height="60" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="378" y="592" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>50 Ω</tspan></text>
+<rect x="2372" y="80" width="400" height="760" rx="8" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<text xml:space="preserve" x="2572" y="150" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>Oscilloscope</tspan></text>
+<text xml:space="preserve" x="2572" y="482" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>1 point = 10 ns</tspan></text>
+<text xml:space="preserve" x="2412" y="296" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="start"><tspan>CH1:</tspan></text>
+<text xml:space="preserve" x="2522.64" y="296" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">trans</tspan></text>
+<text xml:space="preserve" x="2412" y="656" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500" fill="#13233A" text-anchor="start"><tspan>CH2:</tspan></text>
+<text xml:space="preserve" x="2531.48" y="656" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#009E73" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">in</tspan></text>
+<polyline points="1096,306 1096,498 1736,498 1736,306" fill="none" stroke="#4A5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="580,280 660,280" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="660" y="254" width="470" height="52" rx="26" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<line x1="688.6" y1="280" x2="1101.4" y2="280" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<polyline points="1130,280 1196,280" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="1636,280 1702,280" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="1702" y="254" width="522" height="52" rx="26" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<line x1="1730.6" y1="280" x2="2195.4" y2="280" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<polyline points="2224,280 2372,280" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1196,268 1300,280 1196,292" fill="#4A5568" stroke="#13233A" stroke-width="3" stroke-linejoin="miter" stroke-linecap="round"/>
+<polygon points="1636,268 1532,280 1636,292" fill="#4A5568" stroke="#13233A" stroke-width="3" stroke-linejoin="miter" stroke-linecap="round"/>
+<rect x="1300" y="246" width="54" height="68" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4" />
+<rect x="1478" y="246" width="54" height="68" rx="4" fill="#E69F00" stroke="#13233A" stroke-width="4" />
+<g clip-path="url(#clip1)"><rect x="1352" y="246" width="128" height="68" fill="#0072B2"/><rect x="1416" y="246" width="64" height="68" fill="#D55E00"/></g>
+<rect x="1352" y="246" width="128" height="68" rx="6" fill="none" stroke="#13233A" stroke-width="4" />
+<polyline points="580,640 660,640" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="660" y="614" width="1564" height="52" rx="26" fill="#F3F5F8" stroke="#13233A" stroke-width="4" />
+<line x1="688.6" y1="640" x2="2195.4" y2="640" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<polyline points="2224,640 2372,640" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="2298,280 2298,344" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="2265" y="344" width="66" height="130" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<line x1="2298" y1="474" x2="2298" y2="496" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<line x1="2264" y1="496" x2="2332" y2="496" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="2276" y1="510" x2="2320" y2="510" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="2288" y1="524" x2="2308" y2="524" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<circle cx="2298" cy="280" r="10" fill="#13233A" stroke="none"/>
+<text xml:space="preserve" x="2248" y="425" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="end"><tspan>50 Ω</tspan></text>
+<circle cx="580" cy="280" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<circle cx="2372" cy="280" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<polyline points="2298,640 2298,704" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="2265" y="704" width="66" height="130" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<line x1="2298" y1="834" x2="2298" y2="856" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<line x1="2264" y1="856" x2="2332" y2="856" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="2276" y1="870" x2="2320" y2="870" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="2288" y1="884" x2="2308" y2="884" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<circle cx="2298" cy="640" r="10" fill="#13233A" stroke="none"/>
+<text xml:space="preserve" x="2248" y="785" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="end"><tspan>50 Ω</tspan></text>
+<circle cx="580" cy="640" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<circle cx="2372" cy="640" r="11" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<text xml:space="preserve" x="895" y="212" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>coaxial line, </tspan><tspan font-style="italic">Z</tspan><tspan dy="11.4" font-size="31.7">0</tspan><tspan dy="-11.4"> = 50 Ω</tspan></text>
+<text xml:space="preserve" x="1416" y="212" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="middle"><tspan>VO</tspan><tspan dy="12.0" font-size="33.1">2</tspan><tspan dy="-12.0"> device, </tspan><tspan font-style="italic">R</tspan><tspan>(</tspan><tspan font-style="italic">t</tspan><tspan>)</tspan></text>
+<text xml:space="preserve" x="1963" y="212" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>coaxial line</tspan></text>
+<text xml:space="preserve" x="1416" y="396" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>needle probes</tspan></text>
+<line x1="1250" y1="302" x2="1286" y2="348" stroke="#13233A" stroke-width="3" stroke-linecap="round"/>
+<line x1="1582" y1="302" x2="1546" y2="348" stroke="#13233A" stroke-width="3" stroke-linecap="round"/>
+<text xml:space="preserve" x="1416" y="464" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="middle"><tspan>shields joined by a wire</tspan></text>
+<polyline points="715,396 729,396 729,384 754.2,384 754.2,338 776.6,338 776.6,388 841,388 841,396 855,396" fill="none" stroke="#009E73" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text xml:space="preserve" x="876" y="396" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#009E73" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">in</tspan></text>
+<line x1="958.375" y1="378" x2="998.375" y2="378" stroke="#009E73" stroke-width="5" stroke-linecap="butt"/>
+<polygon points="1022.38,378 992.375,390 992.375,366" fill="#009E73" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1768,396 1779.6,396 1779.6,391 1800.48,391 1800.48,372 1819.04,372 1819.04,392 1872.4,392 1872.4,396 1884,396" fill="none" stroke="#13233A" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text xml:space="preserve" x="1900" y="396" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">trans</tspan></text>
+<line x1="2028.41" y1="378" x2="2068.41" y2="378" stroke="#13233A" stroke-width="5" stroke-linecap="butt"/>
+<polygon points="2092.41,378 2062.41,390 2062.41,366" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="1416" y="592" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600" fill="#009E73" text-anchor="middle"><tspan>reference </tspan><tspan font-style="italic">V</tspan><tspan dy="11.4" font-size="31.7">in</tspan><tspan dy="-11.4">: the same pulse, sent directly</tspan></text>
+<rect x="60" y="936" width="2712" height="200" rx="8" fill="#F3F5F8" stroke="none" />
+<text xml:space="preserve" x="215.508" y="1010" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">trans</tspan></text>
+<text xml:space="preserve" x="215.508" y="1091.12" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">in</tspan></text>
+<line x1="140" y1="1036" x2="291.016" y2="1036" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<text xml:space="preserve" x="315.736" y="1054.72" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="start"><tspan>=</tspan></text>
+<text xml:space="preserve" x="374.862" y="1054.72" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">η</tspan></text>
+<text xml:space="preserve" x="535.957" y="1010" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>2</tspan><tspan font-style="italic">Z</tspan><tspan dy="13.5" font-size="37.4">0</tspan></text>
+<text xml:space="preserve" x="535.957" y="1091.12" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan>2</tspan><tspan font-style="italic">Z</tspan><tspan dy="13.5" font-size="37.4">0</tspan><tspan dy="-13.5"> + </tspan><tspan font-style="italic">R</tspan></text>
+<line x1="430.363" y1="1036" x2="641.551" y2="1036" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="711.551" y1="1036" x2="795.951" y2="1036" stroke="#13233A" stroke-width="5" stroke-linecap="butt"/>
+<polygon points="821.551,1036 789.551,1049 789.551,1023" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="891.551" y="1054.72" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">R</tspan><tspan>(</tspan><tspan font-style="italic">t</tspan><tspan>) = 2</tspan><tspan font-style="italic">Z</tspan><tspan dy="13.5" font-size="37.4">0</tspan></text>
+<path d="M1158.8,956.0 Q1135.9,1036.0 1158.8,1116.0" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text xml:space="preserve" x="1168.14" y="1054.72" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">η</tspan></text>
+<text xml:space="preserve" x="1283.79" y="1010" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">in</tspan></text>
+<text xml:space="preserve" x="1283.79" y="1091.12" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">trans</tspan></text>
+<line x1="1208.28" y1="1036" x2="1359.29" y2="1036" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<text xml:space="preserve" x="1380.01" y="1054.72" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="start"><tspan>− 1</tspan></text>
+<path d="M1459.6,956.0 Q1482.4,1036.0 1459.6,1116.0" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text xml:space="preserve" x="1627.24" y="1016" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">Z</tspan><tspan dy="11.4" font-size="31.7">0</tspan><tspan dy="-11.4"> = 50 Ω: wave impedance of the lines</tspan></text>
+<text xml:space="preserve" x="1627.24" y="1082" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">η</tspan><tspan> = 0.98 ± 0.01: throughput of the probes</tspan></text>
+</svg>

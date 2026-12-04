@@ -1,0 +1,161 @@
+% W3 : The R(T) loop of a nanogap device: hysteresis width, sensor lag and the change after one thermal cycle
+\chapter{The R(T) loop of a nanogap device: hysteresis width, sensor lag and the change after one thermal cycle}\label{ch:W3}
+
+\begin{takeaways}
+\begin{itemize}
+\item Our loop is \SI{2.7}{\kelvin} wide (\SI{1}{\kilo\ohm} crossings \SI{60.7}{} and \SI{58.1}{\celsius}); the published loop of the same device family, digitised from P\'osa et al.\ 2023, is \SI{7.5}{\kelvin} wide by the same definition (\SI{7.2}{\kelvin} as stated) \cite{posa2023interplay}. The cooling branches agree within \SI{0.9}{\kelvin}; the whole difference sits in the \emph{heating} branch, \SI{5.7}{\kelvin} lower in ours (own analysis, Fig.~\ref{W3:fig:overlay}).
+\item Sign rule for a thermometer lag $\tau$ at ramp rate $\dot T$: if the sensor lags the device, the apparent loop is \emph{narrower} by about $(|\dot T_\mathrm{h}|+|\dot T_\mathrm{c}|)\tau$ and the cooling insulating branch lies \emph{above} the heating one; if the device lags the sensor, both reverse. With our rates (\SI{5.1}{} and \SI{4.7}{\kelvin\per\minute}) this is \SI{0.16}{\kelvin} per second of lag, so turning a \SI{7.2}{\kelvin} loop into \SI{2.7}{\kelvin} needs a sensor that lags the chip by about \SIrange{28}{30}{\second} (own estimate: 28~s for the stated \SI{7.2}{\kelvin}, 30~s for the digitised \SI{7.5}{\kelvin}).
+\item In thin films the loop width is set by nucleation and by interactions between metallic and insulating domains, not by a single barrier: first-order reversal curves show metallic domains surviving down to \SI{321.6}{\kelvin}, about \SI{20}{\kelvin} below the transition \cite{ramirez2009first}, and an air-oxidised film with \SI{20}{\nano\metre} grains has a \SI{16}{\kelvin}, asymmetric loop against \SI{9}{\kelvin} for a \SI{40}{\nano\metre}-grain PLD film \cite{paul2026multi}.
+\item Devices that sample a few grains switch by discrete avalanches: in junctions with \SI{0.2}{}--\SI{4}{\micro\metre} electrode spacing the largest jump scales as $1/L$ and the jump sizes follow $p(A)\propto A^{-2.45\pm0.1}$ \cite{sharoni2008multiple}; the group's \SI{30}{\nano\metre} gaps show similar steps \cite{posa2023interplay}.
+\item After the excursion to \SI{63.6}{\celsius} our insulating branch came back a factor $1.41$--$1.53$ more resistive at every temperature from \SI{34}{} to \SI{50}{\celsius}; the static check at rest (\SI{71.5}{\kilo\ohm} at \SI{26}{\celsius}, +32\,\%) shows that this is a real change, not lag. It had not gone after about an hour: the long low-voltage readouts \SIrange{70}{80}{\minute} later (needles re-landed) give \SIrange{60}{67}{\kilo\ohm}, so about half of the rise was likely still there (not proven: the pulsed method is less exact at \SI{60}{\kilo\ohm}; the \SI{51}{\kilo\ohm} quoted in Chapter~\ref{ch:B5} is the short pre-pulse, Chapter~\ref{ch:S1}). The cause is not identified. Thermal-cycling studies disagree: one film degrades from the first cycle \cite{mani2007observation}, another is ``largely unaffected up to $\sim$100 heating-cooling cycles'' \cite{ko2008stability}.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+The metal--insulator transition (MIT) of \VO{} is first order. Below $T_\mathrm{IMT}$ the monoclinic insulator (M1) is stable, above it the rutile metal; at the transition the free energies are equal, but turning a region of one phase into the other needs a nucleus, which costs interface energy and, because the lattice parameter along the rutile $c$-axis changes by 0.96\,\% \cite{park2013measurement}, elastic energy. The system therefore super-heats on the way up and super-cools on the way down, and the resistance follows two branches, $R_\mathrm{h}(T)$ and $R_\mathrm{c}(T)$. With a chosen resistance level $R^*$ we define
+\begin{equation}
+T_\mathrm{h}=R_\mathrm{h}^{-1}(R^*),\qquad T_\mathrm{c}=R_\mathrm{c}^{-1}(R^*),\qquad
+\Delta T = T_\mathrm{h}-T_\mathrm{c},\qquad T_\mathrm{mid}=\tfrac12(T_\mathrm{h}+T_\mathrm{c}).
+\label{W3:eq:def}
+\end{equation}
+A film is a network of grains. Each grain $i$ has its own switching temperatures, and the measured loop is an average over a distribution of them (the Preisach picture), modified by the fact that neighbouring domains change each other's barrier \cite{ramirez2009first}. Isolated particles with few nucleation sites show very wide loops (up to \SI{50}{\kelvin} \cite{lopez2002size}); a defect-rich continuous film with many sites shows a narrow one (\SI{4}{\celsius} \cite{kepic2026controlled}). A \SI{30}{\nano\metre} nanogap is bridged by a few grains, so its loop is a sample of that distribution, with steps instead of a smooth curve \cite{sharoni2008multiple,posa2023interplay}.
+
+Two experimental details change what a measured loop means. \emph{(i) Where the ramp turns.} A loop is a \emph{major} loop only when both ends lie outside the coexistence region; a ramp reversed inside it traces a \emph{minor} loop, which is narrower and leaves memory in the film \cite{ramirez2009first,vardi2017rampreversal}. \emph{(ii) Where the thermometer is.} If the sensor temperature $T_\mathrm{s}$ and the device temperature $T_\mathrm{d}$ are coupled by a first-order lag, during a ramp $\dot T$ the difference is
+\begin{equation}
+T_\mathrm{d}-T_\mathrm{s}\approx \dot T\,\tau ,
+\label{W3:eq:lag}
+\end{equation}
+with $\tau>0$ when the sensor lags the device and $\tau<0$ when the device lags the sensor. The device switches at its own $T_\mathrm{h}$, so the sensor reads $T_\mathrm{h}-\dot T_\mathrm{h}\tau$ on heating and $T_\mathrm{c}+|\dot T_\mathrm{c}|\tau$ on cooling:
+\begin{equation}
+\Delta T_\mathrm{app}=\Delta T_\mathrm{true}-(|\dot T_\mathrm{h}|+|\dot T_\mathrm{c}|)\,\tau,\qquad
+T_\mathrm{mid,app}=T_\mathrm{mid,true}-\tfrac12(|\dot T_\mathrm{h}|-|\dot T_\mathrm{c}|)\,\tau .
+\label{W3:eq:width}
+\end{equation}
+A lagging \emph{sensor} narrows the apparent loop; a lagging \emph{device} widens it. Eq.~\eqref{W3:eq:width} moves the midpoint only by the difference of the two rates.
+
+\begin{caution}
+Chapters~\ref{ch:B1} and~\ref{ch:G1} say that a lag of the PT-1000 behind the chip widens the loop. By Eq.~\eqref{W3:eq:width} that holds only when the \emph{chip} lags the sensor. When the sensor lags, the loop narrows. Chapter~\ref{ch:B2} has the sign right. The direction of the lag decides the conclusion, so the examiners may well ask about it.
+\end{caution}
+
+\section{Findings by source}
+
+\subsection{The published loop of our device family}
+
+\source{posa2023interplay}{P\'osa et al.\ 2023, ACS Appl.\ Nano Mater.\ (CC BY 4.0)}
+Thermally oxidised V on SiO$_2$/Si (a \VO{} top layer of \SIrange{30}{50}{\nano\metre} on \SI{180 \pm 10}{\nano\metre} of \ce{V2O5}), Ti/Au electrodes, \SI{\approx 30}{\nano\metre} gap. Their Fig.~1e: a sharp drop at $T_c=\SI{66.22}{\celsius}$ on heating and the return ``\SI{7.2}{\celsius} lower'' on cooling, ratio above 600 between \SI{30}{} and \SI{100}{\celsius}; discrete steps that they attribute to only a few grains carrying the current. After the electrical study the transition shifted slightly lower. In the switching study they chose \SI{0.2}{\second} sweeps repeated every \SI{1}{\second} ``to allow sufficiently long time for the structural relaxation of the \VO{} layer after the reset process''. The paper does not give the ramp rate of the $R(T)$ run or the position of the thermometer. Our rough digitisation of their Fig.~1e (method in Fig.~\ref{W3:fig:overlay}) gives $T_\mathrm{h}=\SI{66.5}{\celsius}$, $T_\mathrm{c}=\SI{59.0}{\celsius}$, $\Delta T=\SI{7.5}{\kelvin}$ at \SI{1}{\kilo\ohm}, and \SI{66.3}{\celsius} at \SI{10}{\kilo\ohm}, against the stated 66.22 and 7.2. The digitising is good to about \SI{0.3}{\kelvin}, and the definitions differ (a level crossing against the sudden drop). Their loop is closed: the heating branch flattens only near \SI{70}{\celsius} ($R\approx\SI{138}{\ohm}$, against \SI{97}{\ohm} at \SI{89}{\celsius}), and the run goes on to \SI{90}{\celsius}. \emph{Trust:} high. This is the reference the examiners know.
+
+\subsection{What sets the loop width: domains, interactions, grains}
+
+\source{ramirez2009first}{Ram\'irez et al.\ 2009, Phys.\ Rev.\ B (arXiv version)}
+Sputtered \VO{} films on r-sapphire, \SI{100}{\nano\metre} (grains $\sim$\SI{40}{\nano\metre}) and \SI{150}{\nano\metre} (grains $\sim$\SI{130}{\nano\metre}). They measured four-probe resistance at \SI{3}{\kelvin\per\minute}, with about 200 first-order reversal curves per film: cooling from the full metal to a reversal temperature $T_R$, then heating back. The FORC distribution $\rho(T_R,T)=-\tfrac12\,\partial^2\log R/\partial T_R\partial T$ is non-zero only where the loop is irreversible. Its main peak lies near $T_R=\SI{334}{\kelvin}$. A ``tail'' reaches reversal temperatures below \SI{325}{\kelvin}, where the major loop already looks closed (it opens at $\sim$\SI{329}{\kelvin}), and a $1\times\SI{6}{\micro\metre\squared}$ junction still shows single-domain jumps at \SI{321.57}{} and \SI{321.68}{\kelvin}. Their conclusion is that metallic domains persist far below the apparent closing of the loop and act as seeds for the next transition. Interactions between domains, not a hysteresis built into each grain, open the loop (a mean-field model with effective-medium resistance). Bulk crystals show $\sim$\SI{1}{\kelvin} of hysteresis; films show ``a few degrees''. They used two Pt sensors: one at the heater for feedback, one in contact with the sample for the reading. \emph{Trust:} high (primary); films, not nanogaps.
+
+\source{paul2026multi}{Paul et al.\ 2026, Appl.\ Phys.\ Lett.\ (arXiv version)}
+Two films $\sim$\SI{100}{\nano\metre} thick on c-sapphire: PLD (grains $\sim$\SI{40}{\nano\metre}) and V oxidised in open air at \SI{450}{\celsius} for \SI{20}{\second} (grains $\sim$\SI{20}{\nano\metre}). They combined PPMS transport, FORC and IR imaging. The PLD film switches at \SI{348}{\kelvin} with three orders of magnitude and $\sim$\SI{9}{\kelvin} of hysteresis, symmetric. The air-oxidised film switches at \SI{341}{\kelvin} with two orders of magnitude and $\sim$\SI{16}{\kelvin} of hysteresis, asymmetric, especially on cooling. Its FORC map has two domain populations, over 305--\SI{338}{\kelvin} and 342--\SI{380}{\kelvin}. The authors read this as supercooled metallic domains in an insulating matrix, more common with small grains. \emph{Trust:} good but new (2026, few citations). It is directly relevant because an air-oxidised V film gave the wider and more asymmetric loop.
+
+\source{lopez2002size}{Lopez et al.\ 2002, Phys.\ Rev.\ B}
+\VO{} precipitates in \ce{SiO2}. ``The \VO{} first-order transition exhibits a hysteresis that is on the order of 1--10 K wide in most cases'', but small embedded particles reach up to \SI{50}{\kelvin}. Their heterogeneous-nucleation model: fewer potent defects per particle means deeper super-heating and super-cooling. \emph{Trust:} high (already in Chapter~\ref{ch:B2}). The lesson for a nanogap is that fewer grains means fewer nucleation sites, so a wider and more scattered loop is expected unless the grains are defect-rich.
+
+\source{kepic2026controlled}{Kepi\v{c} et al.\ 2026, ACS Appl.\ Nano Mater.\ (CC BY)}
+Optical loops of annealed amorphous \VO{} films: \SI{4}{\celsius} for the fine-grained, under-oxidised film (annealed at \SI{500}{\celsius}), with the IMT below \SI{60}{\celsius}; \SI{10}{} and \SI{13}{\celsius} for larger grains; about \SI{50}{\celsius} for dewetted particles. Their reading is that oxygen vacancies at grain boundaries seed the new phase. \emph{Trust:} good; optical, not electrical (details in Chapter~\ref{ch:B2}). This is the only source here that gives a narrow loop \emph{and} a low $T_\mathrm{IMT}$ together, as in our device.
+
+\subsection{Devices that sample few grains: steps and avalanches}
+
+\source{sharoni2008multiple}{Sharoni, Ram\'irez and Schuller 2008, Phys.\ Rev.\ Lett.\ (arXiv version)}
+A \SI{90}{\nano\metre} sputtered \VO{} film, Au/V electrodes \SI{200}{\nano\metre} to \SI{4}{\micro\metre} apart, ramps of \SIrange{0.1}{3}{\kelvin\per\minute}, 10 to 100 cycles per device. The transition (\SI{338}{\kelvin}, over three orders, $\sim$\SI{8}{\kelvin} wide, typical hysteresis \SI{7}{\kelvin}) proceeds by resistance jumps from over \SI{2000}{\ohm} down to the noise floor. The jumps happen between two samples even when the nominal step is below \SI{0.5}{\milli\kelvin}. Each cycle has one to three large jumps, which may carry 50\,\% of the change. The largest jump grows linearly with $1/L$, and extrapolation predicts smooth curves above \SI{6}{\micro\metre}. The jump sizes follow $p(A)\propto A^{-\alpha}$ with $\alpha=2.45\pm0.1$ (2.35--2.65 across samples), the same on heating and cooling and independent of ramp rate. \emph{Trust:} high. Extrapolating the $1/L$ law far below their smallest spacing (\SI{0.2}{\micro\metre}) to our \SI{30}{\nano\metre} is only a suggestion that one grain can carry most of the transition. This is consistent with the steps the group reports \cite{posa2023interplay}, and with our heating branch falling from \SI{289}{} to \SI{73}{\ohm} between two readings \SI{3}{\second} and \SI{0.5}{\kelvin} apart.
+
+\subsection{Memory and irreversible change under thermal cycling}
+
+\source{vardi2017rampreversal}{Vardi et al.\ 2017, Adv.\ Mater.\ (pre-print)}
+A \SI{60}{\nano\metre} epitaxial \VO{} film on r-sapphire, four-probe, major loops between 310 and \SI{365}{\kelvin}. Reversing the ramp from heating to cooling at a temperature $T_H$ \emph{inside} the transition raises the resistance on the next heating by up to 15\,\%, with a maximum $0.15\pm\SI{0.05}{\kelvin}$ above $T_H$. The effect is non-volatile (tested after 3 days) and is erased by heating past the reversal point. The authors attribute it to strain ``scars'' left by the phase boundaries. \emph{Trust:} high (primary). It is not our effect: the increase is localised at $T_H$, while our insulating branch is shifted everywhere.
+
+\source{basak2023spatially}{Basak et al.\ 2023, Adv.\ Electron.\ Mater.\ (CC BY; abstract only)}
+Optical microscopy of a \VO{} film cycled through ``training subloops''. The memory grows by front propagation at insulator--metal boundaries but is also stored ``deep inside both insulating and metallic clusters''. It resets on heating to higher temperatures, and the authors propose diffusion of point defects as its cause. \emph{Trust:} abstract only. It shows that a partial cycle changes the film beyond the phase boundaries.
+
+\source{mani2007observation}{Mani and Ramanathan 2007, Appl.\ Phys.\ Lett.}
+\SI{350}{\nano\metre} \VO{} on sapphire, devices \SIrange{50}{400}{\micro\metre} long. The room-temperature resistance increased with thermal cycling, and in the device of their Fig.~3b the loop of the second cycle was about twice as wide as that of the first (details in Chapter~\ref{ch:B5}). The authors propose that grains crack at each transition. \emph{Trust:} medium; the mechanism is not imaged.
+
+\source{ko2008stability}{Ko and Ramanathan 2008, J.\ Appl.\ Phys.\ (abstract only)}
+Sputtered high-quality \VO{} films: ``the transition quality \ldots was largely unaffected up to $\sim$100 heating-cooling cycles with respect to hysteresis width, resistivity ratio, and MIT onset temperature''. The hysteresis width decreased by $\sim$3\,\% along with an enhancement in film texture, and the stoichiometry ``did not degrade''. \emph{Trust:} abstract only. It disagrees with Mani 2007 from the same group a year earlier, so film quality decides.
+
+\source{park2013measurement}{Park et al.\ 2013, Nature}
+Single-crystal nanobeams under controlled strain: $c_\mathrm{R}=\SI{5.700}{\angstrom}$, $c_\mathrm{M1}=\SI{5.755}{\angstrom}$, a 0.96\,\% jump. The authors note that in ordinary samples this mismatch leads to ``domain structure, hysteresis, and cracking''. \emph{Trust:} high. It supplies the size of the strain each cycle puts on a clamped grain.
+
+\section{Synthesis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/W3/W3_overlay.png}
+\caption{(a) Our R5C5 run (symbols) on the published loop of the same device family (lines), both normalised to $R(\SI{30}{\celsius})$ on heating (ours \SI{46}{\kilo\ohm}, theirs $\approx$\SI{72}{\kilo\ohm}). See that the cooling branches nearly coincide and that the whole difference is in the heating branch; see also our cooling insulating branch lying above our heating branch (the change after the cycle). The P\'osa curve is roughly digitised from the PNG embedded in the open-access PDF (dark-red pixels, axes calibrated on the grid lines, inset masked, upper envelope = heating). Check: \SI{66.3}{\celsius} at \SI{10}{\kilo\ohm} against the stated \SI{66.22}{\celsius}; width \SI{7.5}{\kelvin} against the stated \SI{7.2}{\kelvin}. (b) Loop width at three resistance levels.\owncredit{task-3 data and Fig.~1e of \cite{posa2023interplay} (CC BY 4.0), script \file{Research/analysis/W3/w3_rt_loop.py}}}
+\label{W3:fig:overlay}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Loops compared. $\Delta T$ is the hysteresis width; ``ramp'' is the temperature sweep rate; ``closed'' means that both ends of the run lie outside the coexistence region.}
+\label{W3:tab:cmp}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Sample & grains & $T_\mathrm{h}$ & $T_\mathrm{c}$ & $\Delta T$ & ramp & source \\
+\midrule
+R5C5 nanogap (ours), \SI{1}{\kilo\ohm} & -- & \SI{60.7}{\celsius} & \SI{58.1}{\celsius} & \SI{2.7}{\kelvin} & \SI{5}{\kelvin\per\minute}; to \SI{63.6}{\celsius} & own \\
+R5C5, \SI{10}{\kilo\ohm} / \SI{300}{\ohm} & -- & 58.3 / 61.7 & 55.6 / 58.5 & 2.6 / 3.2 & & own \\
+Nanogap, same family, stated & few in gap & \SI{66.22}{\celsius} & $\approx$\SI{59.0}{\celsius} & \SI{7.2}{\kelvin} & not stated; to \SI{90}{\celsius} & \cite{posa2023interplay} \\
+same, digitised \SI{1}{\kilo\ohm} & & \SI{66.5}{\celsius} & \SI{59.0}{\celsius} & \SI{7.5}{\kelvin} & & own \\
+Sputtered film, 0.2--\SI{4}{\micro\metre} gaps & -- & \SI{338}{\kelvin} & -- & $\sim$\SI{7}{\kelvin} & 0.1--\SI{3}{\kelvin\per\minute} & \cite{sharoni2008multiple} \\
+PLD film & \SI{40}{\nano\metre} & \SI{348}{\kelvin} & -- & $\sim$\SI{9}{\kelvin} & PPMS & \cite{paul2026multi} \\
+Air-oxidised V film & \SI{20}{\nano\metre} & \SI{341}{\kelvin} & -- & $\sim$\SI{16}{\kelvin} & PPMS & \cite{paul2026multi} \\
+Annealed film, optical & fine & $<$\SI{60}{\celsius} & -- & \SI{4}{\celsius} & -- & \cite{kepic2026controlled} \\
+Embedded particles & -- & -- & -- & up to \SI{50}{\kelvin} & -- & \cite{lopez2002size} \\
+Bulk crystal & -- & -- & -- & $\sim$\SI{1}{\kelvin} & -- & \cite{ramirez2009first} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What the sources say together.} The loop width of a film is not a material constant. It falls with more nucleation sites (defects, fine grains, oxygen vacancies \cite{lopez2002size,kepic2026controlled}) and rises with weaker coupling between grains and with isolated grains. Interactions between metallic and insulating domains open it and make it asymmetric \cite{ramirez2009first,paul2026multi}. There is a conflict here: Kepi\v{c} finds \emph{narrower} loops for fine, defect-rich grains, while Paul finds a \emph{wider} loop for the finer-grained air-oxidised film. The two used different probes (optical against four-probe transport) and different processes, so grain size alone does not predict the width. Nanoscale devices add steps \cite{sharoni2008multiple}, and a ramp reversed inside the transition both narrows the loop and writes memory \cite{vardi2017rampreversal,basak2023spatially}. On cycling, one study sees the base resistance rise and the loop widen \cite{mani2007observation} and another sees no degradation in 100 cycles \cite{ko2008stability}. Open debate: is the hysteresis built into each grain (Preisach) or produced by interactions \cite{ramirez2009first}? Is cycling damage cracking \cite{mani2007observation,park2013measurement} or defect motion \cite{basak2023spatially}?
+
+\subsection*{Our numerical lag test}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/W3/W3_lagtest.png}
+\caption{Lag test on the raw R5C5 file. (a) The PT-1000 reading follows the Peltier set voltage (grey steps of \SI{0.2}{\volt} every \SI{15}{\second}) like a first-order system with $\tau_\mathrm{stage}\approx\SI{64}{\second}$ (rms residual \SI{0.36}{\celsius}). This is the response of stage and sensor to the drive, not the lag between sensor and chip. (b) Top of the run: the sensor maximum (fit, \SI{525}{\second}) and the minimum of the metallic resistance (fit, \SI{532}{\second}). The resistance does not turn \emph{before} the sensor, as a sensor lagging by \SI{30}{\second} would require. The sensor reads whole ohms, so $T$ comes in steps of \SI{0.26}{\celsius}.\owncredit{task-3 data, script \file{Research/analysis/W3/w3_rt_loop.py}}}
+\label{W3:fig:lag}
+\end{figure}
+
+Four tests were run on the task-3 file with the script \file{analysis/W3/w3_rt_loop.py}. The results are in \file{w3_results.json}.
+\begin{enumerate}
+\item \emph{Rates.} Near the \SI{1}{\kilo\ohm} crossings (fits over $\pm$\SI{3}{\kelvin}), $\dot T_\mathrm{h}=\SI{5.06}{\kelvin\per\minute}$ and $\dot T_\mathrm{c}=\SI{-4.68}{\kelvin\per\minute}$. Eq.~\eqref{W3:eq:width} gives $\partial\Delta T/\partial\tau=(5.06+4.68)/60=\SI{0.162}{\kelvin\per\second}$. The midpoint moves by only $(5.06-4.68)/120=\SI{0.003}{\kelvin\per\second}$, so lag cannot explain a low $T_\mathrm{mid}$ (as Chapter~\ref{ch:B2} already found).
+\item \emph{Lag needed to explain the width.} $(7.51-2.68)/0.162=\SI{30}{\second}$, with the \emph{sensor} lagging the chip. The magnitude is not absurd: it is half of $\tau_\mathrm{stage}$. But the geometry favours the other sign, because a sensor on the stage beside the chip is closer to the Peltier element than a film on a Si chip under two needles.
+\item \emph{The turn at the top} (Fig.~\ref{W3:fig:lag}b). A sensor lagging by \SI{30}{\second} would see the resistance minimum about \SI{30}{\second} before its own maximum. Parabola fits give the opposite order: $R_\mathrm{min}$ comes $7\pm1$~s \emph{after} $T_\mathrm{max}$ (4 to 10~s for other fit windows). This test is weak: near the top the transition is still completing, which pushes $R_\mathrm{min}$ later. It is evidence against a large sensor lag, not a measurement of $\tau$.
+\item \emph{The insulating branches.} From 34 to \SI{50}{\celsius}, $R_\mathrm{c}/R_\mathrm{h}=1.41$--1.53. By Eq.~\eqref{W3:eq:lag} this would need a sensor lag of 73--91~s (equivalent shift 12--15~K with $\mathrm{d}\ln R/\mathrm{d}T\approx\SI{-0.03}{\per\kelvin}$). Such a lag would narrow the loop by 12--15~K, which is impossible, and the static DC check at rest, where no lag acts, still gave \SI{71.5}{\kilo\ohm} against \SI{54.3}{\kilo\ohm}. The offset is therefore a real resistance change. It was already in place at \SI{50}{\celsius} on the way down, so it formed during the excursion above $T_\mathrm{IMT}$, not in the minutes after the run. The ratio is nearly constant (an unchanged activation energy with a larger prefactor), as a narrower or more resistive conduction path would give. A constant series resistance added by a contact would instead raise the ratio towards higher $T$, where $R$ is smaller (from 1.5 at \SI{34}{\celsius} to about 1.8 at \SI{50}{\celsius} for a \SI{20}{\kilo\ohm} contact). The data show the opposite trend (1.51 to 1.41).
+\end{enumerate}
+
+\textbf{Was our loop closed?} The ramp turned at \SI{63.6}{\celsius}, only \SI{1.9}{\kelvin} above our \SI{300}{\ohm} crossing. The heating branch was still falling there (about 5\,\% per \SI{0.26}{\kelvin}), so some insulating domains probably survived. In the published loop the heating branch lies 40\,\% above the fully metallic value even \SI{3}{\kelvin} past its step (\SI{138}{} against \SI{97}{\ohm}, digitised). Our run is probably a slightly minor loop. Minor loops are narrower \cite{ramirez2009first}, and a reversal inside the transition writes memory \cite{vardi2017rampreversal}. This matters most for the low-resistance levels; at \SI{10}{\kilo\ohm} and \SI{1}{\kilo\ohm} our width is the same (2.6 and \SI{2.7}{\kelvin}), so it cannot account for the full \SI{4.8}{\kelvin}.
+
+\begin{ourlab}
+\textbf{What our loop means.} Measured: $T_\mathrm{h}=\SI{60.7}{\celsius}$, $T_\mathrm{c}=\SI{58.1}{\celsius}$, $\Delta T=\SI{2.7 \pm 0.3}{\kelvin}$ (the PT-1000 reads in \SI{0.26}{\kelvin} steps), single run, \SI{5}{\kelvin\per\minute}, sensor beside the chip. Against the published device of the same family \cite{posa2023interplay}, the cooling transition is the same within \SI{0.9}{\kelvin}. The heating transition is \SI{5.7}{\kelvin} lower: our grain(s) super-heat much less. There are three candidate causes. (1) \emph{Material}: a defect-rich, perhaps oxygen-poor grain in the gap gives more nucleation sites, hence a narrow loop and a low $T_\mathrm{h}$ \cite{kepic2026controlled,lopez2002size}; with only a few grains, device-to-device spread of several kelvin is expected \cite{sharoni2008multiple}. (2) \emph{Sensor lag}: this needs the sensor to lag the chip by $\approx$\SI{30}{\second}; the top-turn test and the geometry argue against it. (3) \emph{A minor loop} (reversal at \SI{63.6}{\celsius}): real, but it affects the low-resistance end more than the \SI{1}{\kilo\ohm} level. Material is the most plausible cause; none can be proven from one run.
+
+\textbf{The change after the cycle.} The cooling insulating branch lies a factor 1.5 above the heating one at every temperature from \SI{34}{} to \SI{50}{\celsius}. The static check confirms it (+32\,\% at \SI{26}{\celsius} about \SI{6}{\minute} after the run: \SI{54.3}{} to \SI{71.5}{\kilo\ohm}). The rise had not gone after an hour: the long low-voltage readouts \SIrange{70}{80}{\minute} later, after the needles were re-landed, give \SIrange{60}{67}{\kilo\ohm}, so about half of it was likely still there (likely, not proven: the pulsed method is less exact at \SI{60}{\kilo\ohm}; the \SI{51}{\kilo\ohm} of Chapter~\ref{ch:B5} is the short pre-pulse, Chapter~\ref{ch:S1}). A multiplicative change, written during one passage through the 0.96\,\% lattice jump \cite{park2013measurement}, fits a strained or reshuffled domain configuration in the gap grain(s), at most partly relaxing; the cause is not identified. Because it scales with the film resistance, it points to the film path and does not fit a constant contact resistance; permanent damage such as cracking \cite{mani2007observation} cannot be excluded for the part that remained. Point-defect motion is a candidate \cite{basak2023spatially}. The group itself waits for the ``structural relaxation of the \VO{} layer'' between sweeps \cite{posa2023interplay}.
+
+\textbf{How the group would measure it.} Major loops to $\geq\SI{80}{\celsius}$, a sensor in contact with the sample in addition to the control sensor \cite{ramirez2009first}, ramps of \SIrange{0.1}{3}{\kelvin\per\minute} \cite{sharoni2008multiple}, several cycles, two ramp rates (the width from lag scales with the rate, the material width does not), and $R$ logged at rest for an hour after the cycle without lifting the needles.
+
+\textbf{Estimate for the slides.} The lag that would explain our narrow loop is $\tau=(7.5-2.7)\,\mathrm{K}/(\SI{0.162}{\kelvin\per\second})\approx\SI{30}{\second}$, with the sensor behind the chip. The lag that would explain the insulating offset is $\approx\SI{80}{\second}$. The static check rules the second out, and the first is unlikely.
+
+\textbf{One sentence for the talk.} ``Our loop is \SI{2.7}{\kelvin} wide against \SI{7.2}{\kelvin} for the group's published device. The cooling transitions agree within a kelvin, so our gap grain super-heats less. A thermometer lag would need the sensor to trail the chip by half a minute, and the data do not show that. After the cycle the insulating state came back 1.5 times more resistive at every temperature, and about an hour later about half of that rise was likely still there: a change in the film path, not an added contact resistance, whose cause we cannot identify.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Does a slow thermometer widen or narrow the loop?}{It depends on which one lags. If the sensor lags the device, the sensor reads too low on heating and too high on cooling, so the loop looks narrower by $(|\dot T_\mathrm{h}|+|\dot T_\mathrm{c}|)\tau$; if the device lags the sensor, it looks wider. For our rates this is \SI{0.16}{\kelvin} per second of lag. The midpoint hardly moves because the two rates were nearly equal.}
+
+\QA{Could your narrow loop be an artefact?}{To turn \SI{7.2}{\kelvin} into \SI{2.7}{\kelvin}, the sensor would have to lag the chip by about \SI{30}{\second}. In our run the metallic resistance reached its minimum after the sensor maximum, not before, and the sensor sits on the stage closer to the Peltier element. Our ramp also stopped at \SI{63.6}{\celsius}, so the loop was probably slightly minor, but at \SI{10}{\kilo\ohm} and \SI{1}{\kilo\ohm} the width is the same. A repeat at two ramp rates up to \SI{80}{\celsius} would settle it.}
+
+\QA{What sets the hysteresis width of a \VO{} film?}{Nucleation: the number of potent defects per grain and the interactions between domains. Particles with few sites reach \SI{50}{\kelvin} \cite{lopez2002size}, defect-rich fine-grained films \SI{4}{\celsius} \cite{kepic2026controlled}, typical films a few kelvin to \SI{16}{\kelvin} \cite{ramirez2009first,paul2026multi}. FORC measurements show metallic domains surviving about \SI{20}{\kelvin} below the transition \cite{ramirez2009first}.}
+
+\QA{Why does a nanogap show steps in R(T)?}{It is bridged by one or a few grains, and each grain or domain switches as an avalanche. The largest jump scales as $1/L$, and jump sizes follow a power law with exponent 2.45 \cite{sharoni2008multiple}. The group sees such steps in its \SI{30}{\nano\metre} gaps \cite{posa2023interplay}.}
+
+\QA{Your resistance went up by 32\,\% after one cycle. Is the device damaged?}{We cannot say. The whole insulating branch came back a factor 1.5 higher, with the same slope (\SI{54.3}{} to \SI{71.5}{\kilo\ohm} at room temperature). It had not gone after an hour: the long readouts \SIrange{70}{80}{\minute} later give \SIrange{60}{67}{\kilo\ohm}, so about half of the rise was likely still there (not proven: the pulsed method is less exact at \SI{60}{\kilo\ohm}; Chapter~\ref{ch:S1}). A contact resistance would add a constant, not a factor, so the change sits in the film path; its cause is not identified (a strain or domain rearrangement, or damage). Cycling studies disagree on permanent change: some films degrade \cite{mani2007observation}, others are stable over 100 cycles \cite{ko2008stability}.}
+
+\QA{What is a first-order reversal curve?}{You start from the full metal, cool to a reversal temperature $T_R$ inside the loop, and heat back. Doing this for many $T_R$ gives $R(T_R,T)$. The mixed derivative $-\tfrac12\partial^2\log R/\partial T_R\partial T$ is non-zero only where the transition is irreversible, so it maps the distribution of switching temperatures and the interactions between domains \cite{ramirez2009first}.}

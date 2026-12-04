@@ -1,0 +1,248 @@
+{
+ "iv_loop_r5c5.png": {
+  "title": "Task 2 · The device switches on at 2.8 V and off at 0.3 V",
+  "sections": [
+   [
+    "Set-up",
+    "R5C5 in series with R_S = 2.170 ± 0.005 kΩ. The myDAQ output AO0 gives V_drive; input AI0 reads device plus R_S, AI1 reads R_S. So V_bias = V_AI0 − V_AI1 and I = V_AI1 / R_S. Two needles, two-wire. Each step: 20 samples averaged, 150 ms. Loop 1: 0 → 4 V → 0 in 0.05 V steps (5 Nov 2026); loops 2 to 4: 0 → 3.5 V → 0 in 0.02 V steps. R_S limits the LRS current to (4 − 0.23) / 2.17 ≈ 1.74 mA, so the filament does not overheat (the myDAQ gives at most 2 mA)."
+   ],
+   [
+    "Label explanation",
+    "- x axis: voltage over the device only, not the source voltage.\n- Blue line, \"high resistance state\": HRS, up and, after the reset, back to 0.\n- Orange line, \"low resistance state\": LRS, almost vertical.\n- Orange dot \"set, V_set\": last HRS point before the jump (2.90 V, 0.094 mA).\n- Blue dot \"reset, V_reset\": last LRS point before the jump back (0.30 V, 0.67 mA).\n- Orange and blue dashed lines: they only join the points before and after a jump; nothing was measured between.\n- Grey dotted lines, \"load line, R_S = 2.17 kΩ\": I = (V_drive − V_bias) / R_S at the drive of the set (upper) and the reset (lower).\n- Arrows: sweep direction (orange vertical: LRS current up, then down).\n- \"loop 1 of 4\": only loop 1 is drawn; cards: four-loop mean ± s.d.\n- Kinks on the blue line near 1.9 and 2.4 V: transient step of loop 1 (Limits)."
+   ],
+   [
+    "Graph explanation",
+    "R falls from 52 kΩ to about 30 kΩ before the set. During the jump the drive is fixed, so the new point lies on the grey line. Our arithmetic: V_drive ≈ 2.90 + 0.094 × 2.17 ≈ 3.10 V; with 0.23 V on the device, I ≈ (3.10 − 0.23) / 2.17 ≈ 1.32 mA, as plotted. Up to 4 V the current grows to 1.74 mA at almost constant bias. Going down, at 0.67 mA the point jumps along the lower load line (drive ≈ 0.30 + 0.67 × 2.17 ≈ 1.75 V) to the HRS. A non-volatile device would stay in the LRS at 0 V."
+   ],
+   [
+    "Explanation",
+    "The bias collapses because the LRS has only 133 to 452 Ω, far below R_S, so most of the drive falls on R_S. The device switches because, under voltage drive, heating lowers R, more current flows and heats more, until a region turns metallic (slides 12, 13). The bias stays near 0.23 V because a metallic filament widens with the current: V fixed, R falls as 1/I (inference). The reset is lower because the filament needs a holding power: 0.30 V × 0.67 mA ≈ 0.20 mW in three loops. Volatile: back to the HRS without reversing the voltage."
+   ],
+   [
+    "Where the numbers come from",
+    "- V_set per loop 2.90, 2.80, 2.78, 2.67 V: mean 2.79, s.d. 0.09 V; a fall of 8 % (rank test p = 0.08: drift or scatter cannot be told). The group's devices scatter by about 1 % per cycle, so it is not only noise.\n- V_reset 0.30, 0.30, 0.25, 0.30 V: 0.29 ± 0.03 V.\n- ± = s.d. of four loops, without step size or calibration; with n = 4 the s.d. itself is uncertain by about 40 %.\n- LRS current 0.67 to 1.74 mA: factor 2.5."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Loop, V_set, V_reset, volatility: measured, ours, R5C5, 5 Nov. Load line: circuit law, drawn. Filament: inferred."
+   ],
+   [
+    "Limits and assumptions",
+    "150 ms per point: the jump is not resolved. Two-wire: up to 60 Ω of leads included. Loop 1 transient: at 2.00 V drive R jumped from 44.9 to 33.0 kΩ, fell to 23.1 kΩ and was back at 39.6 kΩ at 2.70 V; cause not known. Loop 2 reset early (0.25 V, 0.96 mA). Room temperature not recorded."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why does the jump follow a straight line?\nA: During the jump the drive does not change, so V_bias + I·R_S is fixed: the load line. The dashed line only joins two measured points.\nQ: Why does the bias fall at the set?\nA: The LRS has a few hundred ohms, R_S 2.17 kΩ, so almost all the drive drops on R_S.\nQ: Where is the negative differential resistance?\nA: Between the branches. With voltage drive and 2.17 kΩ it is unstable; a current source would trace it.\nQ: What sets the reset?\nA: The filament collapses at a fixed power, 0.201 ± 0.001 mW in three loops. The branch slope there is about −300 Ω, far from −2170 Ω: not a load-line tangency."
+   ],
+   [
+    "Where to read more",
+    "G2a Steps 4 and 6; S1 open point 7; S2 \"Our methods and their limits\"; G1. Backups 33 (per loop), 29 (LRS filament), 34 (each ±)."
+   ]
+  ]
+ },
+ "iv_five_devices.png": {
+  "title": "Task 2 · Only the lowest-resistance device switched below 4 V",
+  "sections": [
+   [
+    "Set-up",
+    "Same circuit and day as slide 8. Each device: 0 → 4 V → 0 in 0.05 V steps, 150 ms per step; 4 V drive is the manual's limit for Task 2. All five are on chip VO2_Sp_150804_chip4, a 5 × 5 array; R1C1 and so on label positions in it. R1C1, R1C2, R1C3, R3C2 were measured first. None switched, so on the supervisor's advice we changed to R5C5: lower resistance, visibly cleaner surface."
+   ],
+   [
+    "Label explanation",
+    "- y axis, log scale: the currents span 0.001 to over 1 mA.\n- Blue line: R5C5, loop 1, up to the last HRS point.\n- Large orange dot: its set, 2.9 V. Small orange dot top left: first point after the jump, LRS.\n- Orange dashed line: only joins those two points; not the load line (that would be curved on a log axis).\n- Grey lines, four shades: R1C1, R1C2, R1C3, R3C2, on top of each other, to about 3.9 V bias.\n- \"(83 to 91 kΩ)\" (a dash in the figure): their low-bias resistances.\n- \"R5C5 (52.3 ± 0.4 kΩ)\": low-bias resistance on 5 Nov.\n- Kinks on the blue line: the transient step of loop 1 (slide 8).\n- Left card: P_set = V_bias · I at the last HRS point, four-loop mean ± s.d.\n- Right card: the largest power of the four others, at 4 V drive.\n- \"our estimate\": our re-analysis (Explanation)."
+   ],
+   [
+    "Graph explanation",
+    "Resistance = slope of a straight-line fit of I against V_bias at low voltage (drive ≤ 0.5 V for R5C5, ≤ 1.0 V for the others); ± = fit error. R1C1 82.8, R1C2 86.7, R1C3 87.2, R3C2 91.2, R5C5 52.3 kΩ. On a log axis a vertical distance is a ratio: R5C5 carries about 1.6 to 1.7 times more current at the same bias. The grey curves stay smooth; their up and down sweeps coincide and R fell only 3 to 8 %."
+   ],
+   [
+    "Explanation",
+    "Power matters more than voltage. At 4 V the others had about 3.9 V × 0.05 mA ≈ 0.20 mW, less than the 0.26 mW at which R5C5 set. At equal power they would need at least the square root of 0.27 mW × 85 kΩ ≈ 4.8 V. How fast R falls per milliwatt, −d ln R / dP: 1.77 per mW for R5C5, 0.22 to 0.45 per mW for the others, 4 to 8 times less. If their film has the same temperature coefficient (assumption), 4 V warmed them by only 1.2 to 2.8 K, and the 18 K mean rise of R5C5 at its set would need 1.3 to 2.7 mW, about 8 to 12 V."
+   ],
+   [
+    "Where the numbers come from",
+    "- 0.26 ± 0.02 mW: 258 ± 18 µW, four loops. The report's 0.27 mW is loop 1 alone (2.90 V × 0.094 mA); _settled.md row 10 keeps 0.26 ± 0.02.\n- ≤ 0.20 mW: V_bias · I at 4 V drive.\n- 4 to 8 times: ratio of slopes (G2a Step 3).\n- On its loop-1 transient R5C5 dissipated 0.254 mW without setting."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Curves, resistances, powers: measured, ours, 5 Nov.\n- \"Cleanest\": visual judgement.\n- Heating per milliwatt, 1.2 to 2.8 K, 8 to 12 V: inferred, same film assumed."
+   ],
+   [
+    "Limits and assumptions",
+    "Five devices, one picked by eye: no statistics. Device 2p2 switched under pulses for the supervisor. No R(T) of the silent devices. A contact resistance in series looks like weaker heating; the cause cannot be told."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why did four devices not switch?\nA: 4 V was not enough: at most 0.20 mW, below 0.26 mW. Their R also responded 4 to 8 times less per milliwatt, pointing to 8 to 12 V. Gap, parallel path or contact: we cannot tell.\nQ: So your yield is 20 %?\nA: No. Five devices, one chosen by eye, are no statistics, and 2p2 also switched.\nQ: Were the devices not formed?\nA: These devices work without electroforming; the group induces switching by sweeps of growing amplitude.\nQ: Why stop at 4 V?\nA: The manual sets 4 V as the drive limit for this task.\nQ: How did you get 52.3 ± 0.4 kΩ?\nA: A linear fit at low bias; ± is the fit error. On 12 Nov the DC check gave 54.3 ± 0.3 kΩ."
+   ],
+   [
+    "Where to read more",
+    "S1 open point 2; G2a Step 3 (\"The other four devices\"); B5. Backups 33, 34."
+   ]
+  ]
+ },
+ "rt_r5c5.png": {
+  "title": "Task 3 · The resistance falls about a thousandfold at 61 °C",
+  "sections": [
+   [
+    "Set-up",
+    "12 Nov 2026, same circuit, constant drive 0.3 V, R = V_bias / (I − I_0), offset I_0 = −0.33 µA. A Peltier module (power supply Siglent SPD1168X) under the plate: 0 → 6 V → 0 in 0.2 V steps every 15 s, twice the manual's rate, approved by the supervisor. PT-1000 beside the chip, read two-wire by the myDAQ multimeter: T = (R_PT − 1000) / 3.851. 100 samples per point, a point per 2 s, 509 points; turned at 63.6 °C. DC I(V) checks before (±0.3 V) and after (±1 V)."
+   ],
+   [
+    "Label explanation",
+    "- Sketch: blue = VO2 chip, white = PT-1000 beside it, grey = plate, orange = Peltier. The card repeats the set-up.\n- x axis: the sensor reading, not the device temperature.\n- y axis: R of R5C5, log scale.\n- Orange circles \"heating\", blue squares \"cooling\"; coloured arrows: direction.\n- Black diamond \"DC check before\": 54.3 ± 0.3 kΩ at 24.4 °C. Open diamond \"after\": 71.5 ± 0.5 kΩ at 26.0 °C.\n- Dotted line at 1 kΩ: our definition; orange and blue dots: crossings.\n- Black double arrow \"≈ 10³: 54 kΩ → 60 Ω\": insulating value near 25 °C to the metallic plateau; short dotted lines mark the ends.\n- Green dashed line \"bulk VO2 340 K ≈ 67 °C\": review value (Pouget 2021).\n- Cards: crossings and hysteresis; takeaway: against the group's device."
+   ],
+   [
+    "Graph explanation",
+    "Heating and cooling were split at the temperature maximum (the stage rose about 40 s after the ramp turned). Each branch: 0.5 K bins, median of log R, the 1 kΩ crossing interpolated. From the black diamond: R falls slowly, like a semiconductor (slide 11), to about 20 kΩ at 55 °C; then within about 4 K to about 60 Ω: metallic. On cooling it stays metallic to about 58 °C, then jumps back. The cooling branch ends 1.4 to 1.5 times above where heating began: the device changed during the cycle."
+   ],
+   [
+    "Explanation",
+    "The transition is first order: the new phase must nucleate, so it overheats on heating and undercools on cooling. That is the hysteresis. The measuring current heats the device by 8.8 µW at the crossing, 0.5 to 1.4 K, so our reading is about 1 K low. A sensor that lags the chip narrows the loop (about 0.17 K per second of lag) and hardly moves its centre."
+   ],
+   [
+    "Where the numbers come from",
+    "- 60.7 / 58.1 °C → 61 ± 1 / 58 ± 1 °C; ±1 = reproducibility (steepest-slope definition: 61.7 / 58.3 °C).\n- Absolute scale about 2 K more: the multimeter allows ±(0.8 % + 3 Ω), a ±3.3 K bound; after the −0.35 K correction of the linear formula, 60.4 ± 2.1 °C (X2).\n- Hysteresis 2.68 ± 0.4 K: common offsets cancel.\n- 54 kΩ: median near 25 °C; 60 ± 5 Ω with leads; ratio 883, about 10³.\n- Group's device 66.2 / 59.0 °C: we are 5.5 K lower on heating, 0.9 K on cooling.\n- Ramp about 5 K/min (5.4 up, 4.8 down)."
+   ],
+   [
+    "Measured, model or inferred",
+    "- R(T), crossings, DC checks: measured, ours.\n- 340 K and the group's values: literature.\n- Cause of the lower T_IMT: not known."
+   ],
+   [
+    "Limits and assumptions",
+    "One run. Sensor beside the chip: a static offset is not bounded. Fast ramp. Turned only 3 K above the transition: the loop may be slightly minor. The device changed by +32 %, cause not identified."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why 1 kΩ as the definition?\nA: It is in the steep part and each branch crosses it once. The steepest slope differs by less than 1 K.\nQ: Why only 2.7 K wide, against 7.2 K in the group's device?\nA: Fine, defect-rich grains, a sensor lagging by about 25 s, or a minor loop. One run cannot separate them.\nQ: Could a lag explain the low transition?\nA: No. It shifts the branches in opposite directions: the centre moves by at most 0.05 K.\nQ: Why did R rise after the cycle?\nA: 54.3 to 71.5 kΩ, cause not identified. It scaled with the film resistance, so the film path rather than a contact.\nQ: Is 60 Ω the metallic VO2?\nA: It is two-wire: leads and contacts are included."
+   ],
+   [
+    "Where to read more",
+    "S1 open point 1; X2; W3; B2; G1; R5 (PT-1000 formula). Backup 34."
+   ]
+  ]
+ },
+ "timt_in_context.png": {
+  "title": "Task 3 · The transition in context, and the activation energy",
+  "sections": [
+   [
+    "Set-up",
+    "No new measurement: the R(T) run of 12 Nov. Left: our loop with published transition temperatures. Right: the insulating part of both branches (below 53 °C) as an Arrhenius plot."
+   ],
+   [
+    "Label explanation",
+    "Left:\n- Green dashed, \"bulk VO2 340 K = 66.9 °C (Pouget 2021)\": review value.\n- Green dotted, \"stress-free crystal 65.0 °C (Park 2013)\": nanobeams without stress.\n- Upper green double arrow with pale boxes: the group's oxidised V films (Pósa 2021); boxes = range of four films, 43 to 45 °C cooling, 55 to 57 °C heating.\n- Lower green double arrow: the group's nanogap device (Pósa 2023), 59.0 → 66.2 °C; in its own lane because their T_c is the sudden drop, not a 1 kΩ crossing.\n- Orange circles, blue squares, dots on the 1 kΩ line: ours.\nRight:\n- Bottom axis 1/T in 10^-3 per K; top axis in °C (hot on the left).\n- y axis ln(R / 1 kΩ).\n- Solid green: heating fit 30 to 50 °C, E_a = 0.25 ± 0.01 eV; dashed green: cooling 32 to 48 °C, 0.26 ± 0.03 eV.\n- k_B: Boltzmann constant."
+   ],
+   [
+    "Graph explanation",
+    "Arrhenius law: R = R_inf · exp(E_a / k_B T), so ln R = E_a / (k_B T) + constant: a straight line against 1/T with slope E_a / k_B. Worked example with the report's two points, 41.8 kΩ at 33 °C and 19.9 kΩ at 55 °C: ln(41.8 / 19.9) = 0.74; 1/306.15 K − 1/328.15 K = 2.19 × 10^-4 per K; E_a = 0.74 × 8.617 × 10^-5 eV/K / 2.19 × 10^-4 per K ≈ 0.29 eV. Too high: at 55 °C the curve already bends toward the transition. The cooling points leave the line near 50 °C for the same reason."
+   ],
+   [
+    "Explanation",
+    "In a semiconductor with gap E_g the carrier density goes as exp(−E_g / 2k_B T), so E_a ≈ E_g / 2. Monoclinic VO2 has about 0.6 eV, half is 0.3 eV; ours 0.24 to 0.26 eV: nearly intrinsic conduction, not a gap measurement. The group's device: E_gap 565 meV, E_a 282 meV; ours is 14 % lower. A lower T_IMT: the 2021 paper names non-stoichiometry (oxygen deficiency), substrate stress and small grains. A calibration offset is not excluded."
+   ],
+   [
+    "Where the numbers come from",
+    "- E_a ±: largest change over five fit windows (fit error 0.001 to 0.003 eV). G2a, plateau 28 to 42 °C: 0.243 ± 0.006 eV; local value 0.271 eV at 44 °C, 0.312 eV at 50 °C.\n- Below bulk: 66.9 − 60.7 = 6.2 K; X2 budget 6.5 ± 2.1 K.\n- Loop centre 59.4 °C: 5.6 to 8.5 K below the 65 to 68 °C of crystals, about 3 K below the group's device.\n- The report said \"about 9 °C below 68 °C\": the centre against 68 °C only; _settled.md row 12 replaces it."
+   ],
+   [
+    "Measured, model or inferred",
+    "- E_a and our loop: measured, ours.\n- Green values: literature, read from the papers.\n- \"Film more plausible than calibration\": judgement."
+   ],
+   [
+    "Limits and assumptions",
+    "One run. The cooling branch has no clean Arrhenius part and belongs to the changed device. E_a depends on the range. Absolute scale ±2 K. How our film was made is not stated."
+   ],
+   [
+    "Questions that may come",
+    "Q: Why not 68 °C?\nA: 68 °C is the older 341 K value; the review gives 340 K, crystals span 65 to 68 °C. Against 340 K we are 6.5 ± 2 K low, inside the 43 to 66 °C of the group's films and devices.\nQ: Can the thermometer explain it?\nA: Partly. All instrument terms at their worst give 65.7 °C. Leads and self-heating make the reading too high, not too low.\nQ: \"Half the gap\" in which convention?\nA: R proportional to exp(E_a / k_B T); then E_g = 2 E_a ≈ 0.49 eV, against 565 meV in the 2023 paper.\nQ: Why does E_a depend on the fit range?\nA: The curve bends toward the transition. Between 29 and 41 °C the local slope is constant, 242 to 246 meV."
+   ],
+   [
+    "Where to read more",
+    "S1 open point 1; G2a Step 1; B1, B2; X2; S2 (activation energy, hysteresis). Backup 34."
+   ]
+  ]
+ },
+ "thermometer_teff_power.png": {
+  "title": "Tasks 2 + 3 · A thermal set would need a hot spot",
+  "sections": [
+   [
+    "Set-up",
+    "No new measurement. The HRS points of the four loops of 5 Nov (V_bias > 0.3 V, up to the set; loop 1 without its transient step at 2.00 to 2.65 V drive) are read with the heating branch of the R(T) run of 12 Nov. This is the group's own method (Pósa 2023)."
+   ],
+   [
+    "Label explanation",
+    "- x axis: P = V_bias · I in µW (cards in mW: 260 µW = 0.26 mW).\n- y axis: T_eff, effective device temperature.\n- Blue circles: HRS points of the four loops.\n- Green line, \"mean heating\": fit, slope R_th = 60 ± 6 K/mW.\n- Grey band, \"set\": P_set ± s.d., about 240 to 276 µW.\n- Black dot with bars, \"44 ± 1 °C\": mean (P_set, T_eff) at the last point before the set, ± s.d. of four loops.\n- Orange dotted line: T_IMT on heating, 61 ± 1 °C.\n- Black double arrow, \"16 to 23 K below\" (a dash in the figure): the gap to T_IMT.\n- Orange dashed line: from T_amb at zero power to T_IMT at P_set: the heating a region needs for a thermal set, 1.9 × the mean rise."
+   ],
+   [
+    "Graph explanation",
+    "Each point: R = V_bias / (I − I_0); T_eff = the temperature where the 12 Nov heating curve has that R (1 K bins, interpolation of ln R). Per loop T_eff = T_amb + R_th · P is fitted for 5 µW < P < 0.8 P_set; the four slopes are averaged. The points follow the line to about 200 µW (rms 0.2 K), then bend up. The line alone gives 25.9 + 60 × 0.258 ≈ 41 °C at P_set; the last points reach 44 °C. If the mean temperature triggered the set, the black dot would sit on the dotted line."
+   ],
+   [
+    "Explanation",
+    "Why it switches although the mean is 44 °C: a resistance gives a resistance-weighted mean, T_eff − T_amb = sum of w_i · ΔT_i. A switch is decided at the hottest point (Kumar 2013 imaged this in larger devices). The hottest point needs (60.7 − 25.9) K / 0.258 mW = 135 K/mW. Ratio of rises: 34.8 / 18.4 = 1.9 (not 135 / 60 = 2.25: the mean curve bends up before the set). Reset check: a hot spot at the cooling transition needs (58.1 − 25.9) / 135 = 0.24 mW; measured 0.201 mW, 16 % lower. The whole heated zone would need 32.2 / 60 = 0.54 mW. T_eff is an upper limit: a field-driven drop of R is read as heat."
+   ],
+   [
+    "Where the numbers come from",
+    "- R_th: 59.6 ± 2.5 (loops) ± 0.4 (calibration map) ± 3.9 (fit range), plus 5 % for one R(T) run → 60 ± 6 K/mW.\n- 44.3 ± 0.8 °C: s.d. of four loops only. Another calibration (room 22 °C, curve scaled to 52 kΩ) gives 38 °C: 38 to 44 °C, 16 to 23 K below.\n- 0.201 ± 0.001 mW: three loops (loop 2 reset early, 0.239 mW).\n- Three \"thermal resistances\": 60 measured mean; 130 to 144 K/mW needed (depends on room temperature); 83 and 184 K/mW model parameters."
+   ],
+   [
+    "Measured, model or inferred",
+    "- T_eff, R_th: measured with a calibration assumption, ours.\n- 135 K/mW, 1.9: definitions from measured numbers.\n- Hot spot: inferred, not imaged; field: not excluded."
+   ],
+   [
+    "Limits and assumptions",
+    "The 12 Nov curve is assumed to hold on 5 Nov (low-bias R 52.3 against 53.8 kΩ, about 0.9 K, absorbed in T_amb). Room temperature of 5 Nov not recorded. Steady state assumed (150 ms per step). Leads neglected. One stage temperature."
+   ],
+   [
+    "Questions that may come",
+    "Q: At 44 °C, how can it switch thermally?\nA: The resistance gives a mean; the hottest point decides. A region with about twice the mean rise is enough; we did not image it.\nQ: What is the real uncertainty of 44 °C?\nA: ±1 is loop scatter. Another calibration gives 38 °C. In any reading the mean is 16 to 23 K below T_IMT.\nQ: Why 1.9 and not 135/60?\nA: 1.9 compares rises at the set; the mean curve bends up before it.\nQ: Any evidence for the hot spot?\nA: The reset power: hot spot predicts 0.24 mW, we measured 0.20; the mean predicts 0.54 mW.\nQ: Which is \"the\" thermal resistance?\nA: None. 60 K/mW is measured; 135 is what a thermal set needs; 83 and 184 are model parameters."
+   ],
+   [
+    "Where to read more",
+    "G2a Steps 2 to 4; S1 open point 3; B8; S6 (the 44 °C question). Backups 29, 34."
+   ]
+  ]
+ },
+ "mechanism_power_vs_voltage.png": {
+  "title": "Tasks 2 + 3 · Below 0.8 P_set the non-linearity follows the power",
+  "sections": [
+   [
+    "Set-up",
+    "No new measurement. HRS up-sweeps of cycles 1 to 3 (the 0.02 V-step loops, 5 Nov), V_bias > 0.3 V, up to the set: 397 points. Loop 1 is left out (coarse steps, transient). The fits use the 377 points with P < 0.8 P_set = 202 µW."
+   ],
+   [
+    "Label explanation",
+    "- y axis \"−ln(R/R_0)\": R = V_bias / (I − I_0); R_0 = median low-bias R of each cycle (0.1 < V_bias < 0.5 V). 0.1 ≈ a 10 % drop.\n- Left, \"against power\": x = P in µW. Right, \"against voltage\": x = V_bias.\n- Blue circles: data.\n- Left green line: best line through 0, y = k·P, fitted below 0.8 P_set.\n- Dotted vertical line with arrow, \"fit range\": the fitted part.\n- \"beyond: faster than linear (hot spot, or field?)\": the last points.\n- \"rms deviation 0.9 %\" and \"5.2 %\": scatter around each line, in % of R.\n- Right green line, \"best line through 0\": y = k·V.\n- Green dashed curve: the left heating law plus a field term (V − V_0) / V_c with V_c = 9 V, the group's device.\n- Takeaway: what a field term would need."
+   ],
+   [
+    "Graph explanation",
+    "Two one-parameter laws on the same points. Heating makes the left panel straight and the right curved; a field effect does the opposite. We see the first. Against V² (not drawn) rms is 2.1 %, against the square root of V 7.4 %. At low bias P ≈ V² / R_0, so P and V² are close; P wins only where R has already changed."
+   ],
+   [
+    "Explanation",
+    "Heating: near room temperature ln R falls linearly with T (−3.2 % per K at 25 °C) and ΔT = R_th · P, so −ln(R/R_0) grows linearly with P. Field: the group's law R = R_0 · exp[−(V/V_c)^alpha] with alpha ≈ 1 gives a drop linear in V. Fit-free check at 1.0 V: R is 3.2 ± 0.6 % below R_0; heating alone predicts 3.5 %; a 9 V field term would add 7.4 % between 0.3 and 1 V. Even if the whole drop plus two s.d. were field, V_c > 15 V: our field term is at least 1.6 to 2 times weaker (15 / 9.6 to 15 / 7.9). Beyond 0.8 P_set the points rise faster: a hot spot forming, or a field term near threshold."
+   ],
+   [
+    "Where the numbers come from",
+    "- 0.9 % (largest 3.7 %), 5.2 % (largest 17 %): rms of y − k·x, 377 points.\n- V_c 7.9 to 9.6 V at 30 to 50 °C: read from Fig. 3b of Pósa 2023; 9 V drawn.\n- V_c > 15 V: fit-free. An earlier \"V_c > 79 V\" was withdrawn (misspecified fit)."
+   ],
+   [
+    "Measured, model or inferred",
+    "- Points: measured, ours.\n- Lines: fits. Dashed curve: model.\n- \"Mostly Joule heating\", V_c > 15 V: inferred.\n- A weak term (V_c ≈ 19 V, 2.4 s.d., below 0.5 V) is hinted at."
+   ],
+   [
+    "Limits and assumptions",
+    "The group's term was found between 0.05 and 0.4 V; there our R is flat within the noise and R_0 is defined there, so part of a linear term can hide in R_0. One stage temperature. The group's 2023 conclusion: neither purely thermal nor purely electronic."
+   ],
+   [
+    "Questions that may come",
+    "Q: Linear in P is almost quadratic in V. Does this exclude a field term?\nA: Only one of the published size and form. P fits better than V² (0.9 against 2.1 %), and at 1 V the drop is what heating predicts, so V_c > 15 V. A weaker term is not excluded.\nQ: Why not the Zener-like term of the 2023 paper?\nA: At most a weaker one. Their term lives below 0.4 V, where our data are flat within the noise.\nQ: Which experiment decides?\nA: The set power at three or four stage temperatures: a thermal set predicts zero at T_IMT; the group's device extrapolated to about 80 °C. V_set falls in both pictures (we predict about −60 mV/K).\nQ: So the set is purely thermal?\nA: No. The bending is mostly heating; hot spot or field for the trigger, our data cannot decide."
+   ],
+   [
+    "Where to read more",
+    "G2a Step 3; S1 open point 3; S2 (thermal or field); S6; X1. Slide 26; backup 34."
+   ]
+  ]
+ }
+}

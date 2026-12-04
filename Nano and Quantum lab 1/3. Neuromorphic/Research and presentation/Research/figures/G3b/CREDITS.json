@@ -1,0 +1,50 @@
+[
+ {
+  "file": "G3b_two_osc_waveforms.pdf",
+  "source_key": null,
+  "figure": null,
+  "licence": "own work",
+  "url": null,
+  "caption": "own simulation, simulations/G3b/l1_waveforms.py"
+ },
+ {
+  "file": "G3b_coupling_type.pdf",
+  "source_key": null,
+  "figure": null,
+  "licence": "own work",
+  "url": null,
+  "caption": "own simulation, simulations/G3b/l1_coupling_type.py"
+ },
+ {
+  "file": "G3b_locking_mismatch.pdf",
+  "source_key": null,
+  "figure": null,
+  "licence": "own work",
+  "url": null,
+  "caption": "own simulation, simulations/G3b/l1_mismatch.py"
+ },
+ {
+  "file": "G3b_map_coloring.pdf",
+  "source_key": null,
+  "figure": null,
+  "licence": "own work",
+  "url": null,
+  "caption": "own simulation, simulations/G3b/l2_coloring.py"
+ },
+ {
+  "file": "G3b_maxcut.pdf",
+  "source_key": null,
+  "figure": null,
+  "licence": "own work",
+  "url": null,
+  "caption": "own simulation, simulations/G3b/l2_maxcut.py"
+ },
+ {
+  "file": "G3b_memory.pdf",
+  "source_key": null,
+  "figure": null,
+  "licence": "own work",
+  "url": null,
+  "caption": "own simulation, simulations/G3b/l2_memory.py"
+ }
+]

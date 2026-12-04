@@ -1,0 +1,50 @@
+[
+ {
+  "file": "maher_fig1_oscillator.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "VO2 relaxation oscillator: load line, I-V, crossbar SEM, waveform"
+ },
+ {
+  "file": "maher_fig2_mapping.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "Mapping a graph to a capacitively coupled VO2 oscillator network"
+ },
+ {
+  "file": "maher_fig4_shil.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 4",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "Max-cut mapping with second-harmonic injection locking"
+ },
+ {
+  "file": "maher_fig6_cuts.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 6",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-47642-5",
+  "caption": "Distribution of cuts over repeated runs, 6-9 oscillators"
+ },
+ {
+  "file": "own_oim_sim.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "Research/simulations/C5_oim_phase_model.py",
+  "caption": "Toy phase-model OIM, Max-cut on 14-node graph, SHIL on at once vs ramped"
+ },
+ {
+  "file": "own_maher_temperature.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work (data: maher2024cmos SI Table S1, CC BY 4.0)",
+  "url": "Research/simulations/C5_maher_temperature.py",
+  "caption": "Thresholds and frequency of two Maher VO2 oscillators vs ambient temperature (SI Table S1) with our R5C5"
+ }
+]

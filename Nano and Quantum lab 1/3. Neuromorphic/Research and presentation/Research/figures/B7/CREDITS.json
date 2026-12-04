@@ -1,0 +1,18 @@
+[
+ {
+  "file": "kumar2017_nbo2_ndr.png",
+  "source_key": "kumar2017physical",
+  "figure": "Fig. 1a-c",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-017-00773-4",
+  "caption": "NbO2 nanodevice and current-swept I-V with NDR-1 (Poole-Frenkel thermal instability, ~400 K) and NDR-2 (Mott transition, ~1000 K)"
+ },
+ {
+  "file": "own_transition_temperatures.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Transition temperatures of volatile-switch materials from the cited sources vs 80-100 C chip environment, with our R5C5 R(T) result"
+ }
+]

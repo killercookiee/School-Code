@@ -1,0 +1,528 @@
+{
+  "id": "H2",
+  "title": "A short history: from the first neuron models to today's neuromorphic hardware",
+  "summary": "Three threads meet in the VO2 memristor lab: neuron models (McCulloch-Pitts 1943, Hodgkin-Huxley 1952, perceptron 1957/58, Hopfield 1982, backpropagation 1986), devices (Morin's VO2 transition 1959, Crane's neuristor early 1960s, Chua's memristor 1971, VO2 oscillations 1975 and their 2008 rediscovery, HP memristor 2008, Mott neuristor 2013, VO2 neuron 2018, 20 ps fJ VO2 switching 2024) and machines (von Neumann's 1954 oscillator-logic patent and Goto's parametron, Mead's neuromorphic VLSI 1989/90, TrueNorth 2014, Loihi 2018, memristor CNN 2020, NeuRRAM 2022, Hala Point 2024). Mead's 1990 motivation was a factor of about 1e9 energy advantage of the brain over digital electronics (1e-7 J/op on a chip). The large neuromorphic machines are still digital CMOS, while memristive and Mott hardware is at chip or few-device level. The host group's own devices are at the device frontier (20 ps, few fJ set; 167 MHz oscillators). Our 0.5 nJ non-switching pulse is about 1e5 times the fJ set energy of optimised devices, and our oscillator estimate (about 55-60 kHz, consolidated 58 kHz, 45-70 kHz over the Vset drift; a model prediction, not measured; the report's ~100 kHz neglects the HRS current) sits below where the field was in 2008-2010.",
+  "key_numbers": [
+    {
+      "quantity": "VO2 MIT temperature (single crystal)",
+      "value": "340 K, hysteresis about 2 K, resistivity change up to 1e5",
+      "source_key": "pergament2016vanadium",
+      "where_in_source": "Sec. 2.1, p. 3"
+    },
+    {
+      "quantity": "Energy per operation, 1990 chip / box",
+      "value": "1e-7 J / 1e-5 J",
+      "source_key": "mead1990neuromorphic",
+      "where_in_source": "p. 1629, col. 2"
+    },
+    {
+      "quantity": "Brain vs digital efficiency (Mead)",
+      "value": "factor of 1 billion; 1e16 operations/s at a few W",
+      "source_key": "mead1990neuromorphic",
+      "where_in_source": "p. 1629"
+    },
+    {
+      "quantity": "First VO2 thin-film oscillator frequency",
+      "value": ">0.5 MHz",
+      "source_key": "lee2008metal",
+      "where_in_source": "abstract"
+    },
+    {
+      "quantity": "VO2 oscillator frequency 2010",
+      "value": "up to 1 MHz",
+      "source_key": "kim2010electrical",
+      "where_in_source": "abstract"
+    },
+    {
+      "quantity": "Record VO2 oscillator frequency",
+      "value": "167 MHz",
+      "source_key": "pollner2026vo",
+      "where_in_source": "p. 2"
+    },
+    {
+      "quantity": "VO2 set pulse / incubation / energy",
+      "value": "20 ps, <1.7 V, 15 ps, a few fJ",
+      "source_key": "schmid2024picosecond",
+      "where_in_source": "abstract"
+    },
+    {
+      "quantity": "TrueNorth",
+      "value": "1e6 neurons, 256e6 synapses, 4096 cores, 5.4e9 transistors, 63 mW",
+      "source_key": "merolla2014million",
+      "where_in_source": "abstract"
+    },
+    {
+      "quantity": "Loihi",
+      "value": "131072 neurons, 128 cores",
+      "source_key": "davies2021advancing",
+      "where_in_source": "Sec. II.A, p. 3"
+    },
+    {
+      "quantity": "Hala Point",
+      "value": "1.15e9 neurons, 128e9 synapses, 1152 Loihi 2, max 2600 W",
+      "source_key": "intel2024halapoint",
+      "where_in_source": "press release"
+    },
+    {
+      "quantity": "VO2 neuron behaviours",
+      "value": "23 biological spiking behaviours",
+      "source_key": "yi2018biological",
+      "where_in_source": "Fig. 4"
+    },
+    {
+      "quantity": "AlexNet ILSVRC-2012 top-5 error",
+      "value": "15.3% vs 26.2%",
+      "source_key": "krizhevsky2017imagenet",
+      "where_in_source": "abstract (NIPS 2012 version)"
+    },
+    {
+      "quantity": "von Neumann patent dates",
+      "value": "filed 28 Apr 1954, granted 3 Dec 1957",
+      "source_key": "vonneumann1957nonlinear",
+      "where_in_source": "patent front page"
+    }
+  ],
+  "sources": [
+    {
+      "key": "mcculloch1943logical",
+      "doi": "10.1007/BF02478259",
+      "title": "A logical calculus of the ideas immanent in nervous activity",
+      "year": 1943,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Threshold logic neuron (content via Nobel background)"
+    },
+    {
+      "key": "hebb1949organization",
+      "doi": null,
+      "title": "The Organization of Behavior: A Neuropsychological Theory",
+      "year": 1949,
+      "open_pdf": false,
+      "relevance": 2,
+      "one_line": "Hebbian learning postulate (via Nobel background)"
+    },
+    {
+      "key": "hodgkin1952quantitative",
+      "doi": "10.1113/jphysiol.1952.sp004764",
+      "title": "A quantitative description of membrane current and its application to conduction and excitation in nerve",
+      "year": 1952,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "HH axon model, template of VO2 neurons"
+    },
+    {
+      "key": "vonneumann1957nonlinear",
+      "doi": null,
+      "title": "Non-linear capacitance or inductance switching, amplifying, and memory organs",
+      "year": 1957,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "Patent filed 1954: subharmonic phase (0/pi) logic and memory"
+    },
+    {
+      "key": "goto1959parametron",
+      "doi": "10.1109/JRPROC.1959.287195",
+      "title": "The Parametron, a Digital Computing Element Which Utilizes Parametric Oscillation",
+      "year": 1959,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Parametron (metadata only)"
+    },
+    {
+      "key": "wigington1959new",
+      "doi": "10.1109/jrproc.1959.287311",
+      "title": "A New Concept in Computing",
+      "year": 1959,
+      "open_pdf": false,
+      "relevance": 2,
+      "one_line": "US parametron-type computing, cited by manual (metadata only)"
+    },
+    {
+      "key": "rosenblatt1958perceptron",
+      "doi": "10.1037/h0042519",
+      "title": "The perceptron: A probabilistic model for information storage and organization in the brain.",
+      "year": 1958,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Perceptron; Nobel background dates it 1957"
+    },
+    {
+      "key": "morin1959oxides",
+      "doi": "10.1103/PhysRevLett.3.34",
+      "title": "Oxides Which Show a Metal-to-Insulator Transition at the Neel Temperature",
+      "year": 1959,
+      "open_pdf": false,
+      "relevance": 5,
+      "one_line": "First report of VO2 MIT (via Shao 2018 review)"
+    },
+    {
+      "key": "crane1962neuristor",
+      "doi": "10.1109/JRPROC.1962.288234",
+      "title": "Neuristor-A Novel Device and System Concept",
+      "year": 1962,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Neuristor concept (content via Yi 2018)"
+    },
+    {
+      "key": "nagumo1962active",
+      "doi": "10.1109/JRPROC.1962.288235",
+      "title": "An Active Pulse Transmission Line Simulating Nerve Axon",
+      "year": 1962,
+      "open_pdf": false,
+      "relevance": 2,
+      "one_line": "Active line simulating axon (title only)"
+    },
+    {
+      "key": "minsky1969perceptrons",
+      "doi": null,
+      "title": "Perceptrons: An Introduction to Computational Geometry",
+      "year": 1969,
+      "open_pdf": false,
+      "relevance": 2,
+      "one_line": "Perceptron limits, XOR"
+    },
+    {
+      "key": "chua1971memristor",
+      "doi": "10.1109/TCT.1971.1083337",
+      "title": "Memristor-The missing circuit element",
+      "year": 1971,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "Memristor postulate (content via Strukov abstract)"
+    },
+    {
+      "key": "chua1976memristive",
+      "doi": "10.1109/PROC.1976.10092",
+      "title": "Memristive devices and systems",
+      "year": 1976,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "Memristive systems (title only)"
+    },
+    {
+      "key": "taketa1975new",
+      "doi": "10.1063/1.88432",
+      "title": "New oscillation phenomena in VO2 crystals",
+      "year": 1975,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "First VO2 crystal electrical oscillations (abstract record)"
+    },
+    {
+      "key": "hopfield1982neural",
+      "doi": "10.1073/pnas.79.8.2554",
+      "title": "Neural networks and physical systems with emergent collective computational abilities.",
+      "year": 1982,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "Associative memory, Ising-type energy"
+    },
+    {
+      "key": "rumelhart1986learning",
+      "doi": "10.1038/323533a0",
+      "title": "Learning representations by back-propagating errors",
+      "year": 1986,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Backpropagation (via Nobel background)"
+    },
+    {
+      "key": "mead1989analog",
+      "doi": null,
+      "title": "Analog VLSI and Neural Systems",
+      "year": 1989,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Book Analog VLSI and Neural Systems"
+    },
+    {
+      "key": "mead1990neuromorphic",
+      "doi": "10.1109/5.58356",
+      "title": "Neuromorphic electronic systems",
+      "year": 1990,
+      "open_pdf": true,
+      "relevance": 5,
+      "one_line": "Neuromorphic electronic systems; 1e-7 J/op chip, brain 1e9 better"
+    },
+    {
+      "key": "maass1997networks",
+      "doi": "10.1016/S0893-6080(97)00011-7",
+      "title": "Networks of spiking neurons: The third generation of neural network models",
+      "year": 1997,
+      "open_pdf": false,
+      "relevance": 2,
+      "one_line": "Third generation spiking networks (title only)"
+    },
+    {
+      "key": "strukov2008missing",
+      "doi": "10.1038/nature06932",
+      "title": "The missing memristor found",
+      "year": 2008,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "HP TiO2 memristor"
+    },
+    {
+      "key": "lee2008metal",
+      "doi": "10.1063/1.2911745",
+      "title": "Metal-insulator transition-induced electrical oscillation in vanadium dioxide thin film",
+      "year": 2008,
+      "open_pdf": false,
+      "relevance": 5,
+      "one_line": "VO2 thin film oscillator >0.5 MHz (abstract via search)"
+    },
+    {
+      "key": "kim2010electrical",
+      "doi": "10.1063/1.3275575",
+      "title": "Electrical oscillations induced by the metal-insulator transition in VO2",
+      "year": 2010,
+      "open_pdf": true,
+      "relevance": 4,
+      "one_line": "VO2 oscillations up to 1 MHz"
+    },
+    {
+      "key": "krizhevsky2017imagenet",
+      "doi": "10.1145/3065386",
+      "title": "ImageNet classification with deep convolutional neural networks",
+      "year": 2012,
+      "open_pdf": true,
+      "relevance": 3,
+      "one_line": "AlexNet top-5 15.3% vs 26.2%"
+    },
+    {
+      "key": "pickett2013scalable",
+      "doi": "10.1038/nmat3510",
+      "title": "A scalable neuristor built with Mott memristors",
+      "year": 2013,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "NbO2 Mott neuristor"
+    },
+    {
+      "key": "merolla2014million",
+      "doi": "10.1126/science.1254642",
+      "title": "A million spiking-neuron integrated circuit with a scalable communication network and interface",
+      "year": 2014,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "TrueNorth 1M neurons 63 mW"
+    },
+    {
+      "key": "furber2014spinnaker",
+      "doi": "10.1109/jproc.2014.2304638",
+      "title": "The SpiNNaker Project",
+      "year": 2014,
+      "open_pdf": true,
+      "relevance": 2,
+      "one_line": "SpiNNaker (title only)"
+    },
+    {
+      "key": "prezioso2015training",
+      "doi": "10.1038/nature14441",
+      "title": "Training and operation of an integrated neuromorphic network based on metal-oxide memristors",
+      "year": 2015,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "First memristor crossbar perceptron"
+    },
+    {
+      "key": "davies2018loihi",
+      "doi": "10.1109/MM.2018.112130359",
+      "title": "Loihi: A Neuromorphic Manycore Processor with On-Chip Learning",
+      "year": 2018,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Loihi (paywalled)"
+    },
+    {
+      "key": "davies2021advancing",
+      "doi": "10.1109/JPROC.2021.3067593",
+      "title": "Advancing Neuromorphic Computing With Loihi: A Survey of Results and Outlook",
+      "year": 2021,
+      "open_pdf": true,
+      "relevance": 3,
+      "one_line": "Loihi: 131072 neurons, 128 cores"
+    },
+    {
+      "key": "yi2018biological",
+      "doi": "10.1038/s41467-018-07052-w",
+      "title": "Biological plausibility and stochasticity in scalable VO2 active memristor neurons",
+      "year": 2018,
+      "open_pdf": true,
+      "relevance": 5,
+      "one_line": "VO2 neuron, 23 behaviours"
+    },
+    {
+      "key": "yao2020fully",
+      "doi": "10.1038/s41586-020-1942-4",
+      "title": "Fully hardware-implemented memristor convolutional neural network",
+      "year": 2020,
+      "open_pdf": false,
+      "relevance": 4,
+      "one_line": "Memristor CNN, >96% MNIST"
+    },
+    {
+      "key": "wan2022compute",
+      "doi": "10.1038/s41586-022-04992-8",
+      "title": "A compute-in-memory chip based on resistive random-access memory",
+      "year": 2022,
+      "open_pdf": true,
+      "relevance": 4,
+      "one_line": "NeuRRAM"
+    },
+    {
+      "key": "modha2023neural",
+      "doi": "10.1126/science.adh1174",
+      "title": "Neural inference at the frontier of energy, space, and time",
+      "year": 2023,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "NorthPole digital"
+    },
+    {
+      "key": "schmid2024picosecond",
+      "doi": "10.1021/acsnano.4c03840",
+      "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO $_{2}$ Memristors",
+      "year": 2024,
+      "open_pdf": true,
+      "relevance": 5,
+      "one_line": "20 ps, fJ VO2 switching, host group"
+    },
+    {
+      "key": "maher2024cmos",
+      "doi": "10.1038/s41467-024-47642-5",
+      "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+      "year": 2024,
+      "open_pdf": true,
+      "relevance": 5,
+      "one_line": "VO2 Ising machine, 9 oscillators"
+    },
+    {
+      "key": "pollner2026vo",
+      "doi": "10.1002/aelm.202500433",
+      "title": "VO $_{2}$ Oscillator Circuits Optimized for Ultrafast, 100 MHz‐Range Operation",
+      "year": 2026,
+      "open_pdf": true,
+      "relevance": 5,
+      "one_line": "167 MHz VO2 oscillator, host group"
+    },
+    {
+      "key": "intel2024halapoint",
+      "doi": null,
+      "title": "Intel Builds World's Largest Neuromorphic System to Enable More Sustainable AI",
+      "year": 2024,
+      "open_pdf": false,
+      "relevance": 3,
+      "one_line": "Hala Point 1.15e9 neurons, 2600 W"
+    },
+    {
+      "key": "sandia2024halapoint",
+      "doi": null,
+      "title": "1.15 billion artificial neurons arrive at Sandia",
+      "year": 2024,
+      "open_pdf": false,
+      "relevance": 2,
+      "one_line": "Hala Point delivered to Sandia"
+    },
+    {
+      "key": "nobel2024background",
+      "doi": null,
+      "title": "Scientific Background to the Nobel Prize in Physics 2024: ``For foundational discoveries and inventions that enable machine learning with artificial neural networks''",
+      "year": 2024,
+      "open_pdf": true,
+      "relevance": 5,
+      "one_line": "Nobel background: history of ANN models"
+    },
+    {
+      "key": "shao2018recent",
+      "doi": "10.1038/s41427-018-0061-2",
+      "title": "Recent progress in the phase-transition mechanism and modulation of vanadium dioxide materials",
+      "year": 2018,
+      "open_pdf": true,
+      "relevance": 3,
+      "one_line": "Review: Morin first reported VO2 MIT 1959"
+    },
+    {
+      "key": "pergament2016vanadium",
+      "doi": null,
+      "title": "Vanadium Dioxide: Metal-Insulator Transition, Electrical Switching and Oscillations. A Review of State of the Art and Recent Progress",
+      "year": 2016,
+      "open_pdf": true,
+      "relevance": 4,
+      "one_line": "Review: Tt=340 K, hysteresis 2 K, oscillations"
+    },
+    {
+      "key": "posa2023interplay",
+      "doi": "10.1021/acsanm.3c00150",
+      "title": "Interplay of Thermal and Electronic Effects in the Mott Transition of Nanosized VO$_{2}$ Phase Change Memory Devices",
+      "year": 2023,
+      "open_pdf": true,
+      "relevance": 3,
+      "one_line": "Host group: T about 68 C"
+    },
+    {
+      "key": "todrisanial2024computing",
+      "doi": "10.1038/s44335-024-00015-z",
+      "title": "Computing with oscillators from theoretical underpinnings to applications and demonstrators",
+      "year": 2024,
+      "open_pdf": true,
+      "relevance": 3,
+      "one_line": "ONN review timeline"
+    },
+    {
+      "key": "mehonic2022brain",
+      "doi": "10.1038/s41586-021-04362-w",
+      "title": "Brain-inspired computing needs a master plan",
+      "year": 2022,
+      "open_pdf": true,
+      "relevance": 3,
+      "one_line": "Mead coined neuromorphic late 1980s"
+    }
+  ],
+  "figures": [
+    {
+      "file": "figures/H2/timeline.png",
+      "caption": "Timeline 1940-2026, three lanes, 19 milestones (own drawing)",
+      "slide_worthy": true
+    },
+    {
+      "file": "figures/H2/yi2018_fig1.png",
+      "caption": "Yi 2018 Fig. 1: VO2 two-memristor neuron mapped on HH channels (CC BY 4.0)",
+      "slide_worthy": true
+    }
+  ],
+  "slide_ideas": [
+    "Motivation slide: the timeline figure (Presentation/assets/timeline.png), point at the 1975-2008 gap and the post-2008 crowding.",
+    "One line: Mead 1990, brain about 1e9 times more energy-efficient than digital; today's VO2 set switching costs a few fJ.",
+    "Bridge to our device: Morin 1959 (340 K) -> our T_IMT 60.7 C (loop centre 59.4 C, 5.6-8.5 K below the 65-68 C of crystals, ~3 K below the group's nanogap device); Taketa 1975 / Lee 2008 oscillator -> our unbuilt ~58 kHz (55-60 kHz, model only) oscillator -> 167 MHz record of the host group."
+  ],
+  "exam_questions": [
+    {
+      "q": "Who coined neuromorphic?",
+      "a": "Carver Mead, late 1980s (book 1989, paper 1990), for analogue VLSI using transistor physics."
+    },
+    {
+      "q": "Is your VO2 memristor the same as HP's 2008 memristor?",
+      "a": "No: HP TiO2 is non-volatile ionic; VO2 is a volatile Mott/thermal switch, a memristive system (Chua-Kang 1976) used for neurons/oscillators."
+    },
+    {
+      "q": "When were VO2 oscillations first seen?",
+      "a": "1975 in crystals (Taketa et al.), 2008 in thin films (>0.5 MHz), record 167 MHz (Pollner et al.)."
+    },
+    {
+      "q": "Link between Hopfield 1982 and VO2 Ising machines?",
+      "a": "Both minimise E = -sum w_ij s_i s_j; the oscillator phases are the spins (Maher 2024); phase logic goes back to von Neumann 1954 and Goto."
+    }
+  ],
+  "contradictions_or_doubts": [
+    "Rosenblatt: Nobel background says 1957 (report), journal paper is 1958.",
+    "Pickett's group made its Mott memristors from niobium oxide (NbO2 from Nb2O5, per Yi 2018 citing Pickett and Williams 2012), not VO2; that the 2013 neuristor used the same NbO2 is likely but not read in the 2013 text.",
+    "Morin 1959 PRL, Crane 1962, Nagumo 1962, Chua 1971/1976, Goto 1959, Maass 1997, SpiNNaker 2014, Taketa 1975 only checked at metadata/abstract-record level; content via secondary sources.",
+    "Mead 1990 scan: the exponent of the brain's energy per operation is illegible (reads '10^6 J'); 1e-16 J follows from his 1e16 op/s at a few W.",
+    "Widrow's memistor/ADALINE (1960) and Goto's 1954 start date could not be verified and were left out.",
+    "Hala Point figures are vendor claims, not peer-reviewed.",
+    "Lee 2008 first author: Crossref lists Y. W. Lee; some catalogues list B.-G. Chae first.",
+    "Thermal vs electronic trigger of the VO2 transition: Pickett (Joule heating), Kim 2010 (percolative MIT), Posa 2023 (interplay of thermal and electronic effects)."
+  ]
+}

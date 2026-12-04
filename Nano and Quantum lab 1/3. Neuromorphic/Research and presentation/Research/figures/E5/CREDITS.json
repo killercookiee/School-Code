@@ -1,0 +1,26 @@
+[
+ {
+  "file": "shukla_hyperfet.png",
+  "source_key": "shukla2015steep",
+  "figure": "Fig. 2a-e",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/ncomms8812",
+  "caption": "VO2 hyper-FET: schematic, steep transfer curve, NDR across VO2"
+ },
+ {
+  "file": "seoane_memory.png",
+  "source_key": "seoane2024ultra",
+  "figure": "Figs. 1-2",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s44310-024-00038-1",
+  "caption": "VO2/Si photonic volatile memory and its 10^7-cycle endurance record"
+ },
+ {
+  "file": "own_rt_properties.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own data (lab Task 3, 12 Nov 2026)",
+  "url": "",
+  "caption": "R(T) of device R5C5 with the transition properties used by the applications"
+ }
+]

@@ -1,0 +1,325 @@
+{
+ "id": "C1",
+ "title": "The VO2 relaxation oscillator: theory and experiments",
+ "summary": "A VO2 threshold switch with a series resistor RS and a parallel capacitor C is a Pearson-Anson relaxation oscillator: it oscillates when the load line has no stable intersection with the hysteretic I(V), which for R5C5 needs RS > 4.3 kOhm (the BME group quotes > 4.5 kOhm for its own devices). Recomputing the Task 5 design (10 kOhm, 1 nF, 4 V EMF) gives 89 kHz from the ideal formula; the seven models of this file that include the HRS leak give a consolidated 58 kHz (SD 3.9 kHz), range 45-70 kHz over the measured Vset drift, which is the dominant uncertainty (dlnT/dlnVset = 3.3); the program's amplitudes refer to 50 Ohm, so 4 V EMF means entering 2 V, and entering 4 V (8 V EMF, above the 7.06 V edge for the 0.67 mA reset current of three of four loops) would probably latch the LRS. Published VO2 oscillators span ~2 kHz (10 nF, ONN demonstrators) to 167 MHz (BME group's 30 nm nanogap devices with fF stray capacitance in a transmission-line layout); the earlier plain-VO2 record was 9 MHz. Beyond the RC time the limits are parasitic capacitance, line delays and above all the device's reset (cooling) time, which under oscillator conditions is ns-scale rather than the 600 ps reachable with dedicated pulses; TCAD of a 1 um device shows the oscillation dying when the period approaches the 0.22 us thermal time constant. Energy per cycle scales with C and voltage swing: our design stores 3.9 nJ and draws ~15 nJ per cycle (0.8 mW), while nanoscale devices reach ~93 fJ per pulse.",
+ "key_numbers": [
+  {
+   "quantity": "minimum RS for oscillation, R5C5",
+   "value": "4.3 kOhm",
+   "source_key": "own (lab data)",
+   "where_in_source": "(2.79-0.29)/(0.67-0.092) mA"
+  },
+  {
+   "quantity": "minimum RS, BME nanogap devices",
+   "value": "> 4500 Ohm",
+   "source_key": "pollner2026vo",
+   "where_in_source": "arXiv p.2"
+  },
+  {
+   "quantity": "Task 5 design frequency, ideal formula",
+   "value": "89 kHz (T = 11.2 us)",
+   "source_key": "own",
+   "where_in_source": "simulations/C1_oscillator.py"
+  },
+  {
+   "quantity": "Task 5 design frequency with HRS leakage + discharge",
+   "value": "50.6-66.8 kHz; numerical 53.5 kHz",
+   "source_key": "own",
+   "where_in_source": "simulations/C1_oscillator_output.txt"
+  },
+  {
+   "quantity": "model f vs V0 (RS 10k, 1 nF)",
+   "value": "onset ~3.7 V; 38 kHz at 3.8 V, 99 kHz at 5 V, 163 kHz at 7 V",
+   "source_key": "own",
+   "where_in_source": "C1_oscillator_output.txt"
+  },
+  {
+   "quantity": "energy per cycle, design",
+   "value": "3.9 nJ stored, 15 nJ from source, 6.5 nJ in device, 0.81 mW, peak device current ~9 mA",
+   "source_key": "own",
+   "where_in_source": "C1_oscillator_output.txt"
+  },
+  {
+   "quantity": "record VO2 oscillator frequency",
+   "value": "167 MHz; 75-100 MHz routine",
+   "source_key": "pollner2026vo",
+   "where_in_source": "Fig. 1d, p.9"
+  },
+  {
+   "quantity": "previous VO2 record",
+   "value": "9 MHz (VO2/TiN point contact)",
+   "source_key": "mian2015self",
+   "where_in_source": "abstract"
+  },
+  {
+   "quantity": "reset time under oscillator-like pulses",
+   "value": "9.6 ns (ref), 36-54 ns at higher amplitude, 28.8 to >>100 ns at higher offset; 1.2 ns rise/3.4 ns fall at 103 MHz",
+   "source_key": "pollner2026vo",
+   "where_in_source": "pp.8-9, Figs.5-6"
+  },
+  {
+   "quantity": "stray capacitance of nanogap device",
+   "value": "2 fF",
+   "source_key": "pollner2026vo",
+   "where_in_source": "p.5"
+  },
+  {
+   "quantity": "TCAD max frequency and cut-off",
+   "value": "41.7 kHz at 5 nF to 221.4 kHz at 500 pF; no oscillation at 400 pF for VDD=2 V, Rext=15 kOhm (steeper load lines oscillate down to 320 pF at ~290 kHz); thermal time constant 0.223 us",
+   "source_key": "carapezzi2023how",
+   "where_in_source": "Fig.2 caption, p.9"
+  },
+  {
+   "quantity": "micrometre VO2 oscillator",
+   "value": "0.525 MHz, RE 8 kOhm, device C ~100 pF; tuning 99.18 kHz/V, 87.89 kHz/kOhm, 3.76 kHz/pF",
+   "source_key": "kim2010electrical",
+   "where_in_source": "Sec. III, Figs. 2,5,6"
+  },
+  {
+   "quantity": "CNT-VO2 spiking",
+   "value": "93 fJ per pulse delivered to the 50 Ohm scope load, 14 ns FWHM, up to 11 MHz (L = 300 nm)",
+   "source_key": "bohaichuk2019fast",
+   "where_in_source": "arXiv p.~10"
+  },
+  {
+   "quantity": "ONN demonstrator",
+   "value": "9 oscillators, ~2 kHz, 180 uW/oscillator, RS 50k, CL 11.27 nF, VDD 5 V",
+   "source_key": "maher2024cmos",
+   "where_in_source": "Fig.1d, Table 1"
+  },
+  {
+   "quantity": "coupled VO2 oscillators",
+   "value": "48.43 and 37.27 kHz lock at 22.95 kHz with Cc = 680 pF; 2.5e9 cycles",
+   "source_key": "shukla2014synchronized",
+   "where_in_source": "p.3-4"
+  },
+  {
+   "quantity": "consolidated Task-5 frequency (RS 10 kOhm, C 1 nF, V0 4 V EMF)",
+   "value": "58 kHz (mean of 7 cable-free estimates, SD 3.9 kHz); range 45-70 kHz over Vset drift 2.90->2.67 V",
+   "source_key": "own (C1, C2, C4, E1, G3a, G3b, G3c)",
+   "where_in_source": "Sec. C1:sec:consolidated; simulations/C1_consolidated_output.txt"
+  },
+  {
+   "quantity": "sensitivity of period to Vset at the design point",
+   "value": "dlnT/dlnVset = 3.3 (+-14 % in f over the drift)",
+   "source_key": "own",
+   "where_in_source": "C1_consolidated_output.txt section 3"
+  },
+  {
+   "quantity": "bench topology correction (50 Ohm AWG source + 50 Ohm shunt)",
+   "value": "-0.7 % in f; 100 pF cable -9.7 %",
+   "source_key": "own",
+   "where_in_source": "C1_consolidated_output.txt section 4"
+  },
+  {
+   "quantity": "AWG amplitude convention",
+   "value": "entered amplitude = voltage on 50 Ohm (awg_load_ohm=50; entered 0.400 V read about 0.395 V on CH2), EMF = 2x entered; oscillation window 3.69-7.06 V EMF = 1.85-3.53 V entered (upper edge for I_reset 0.67 mA; about 10 V for the one loop that reset at 0.96 mA)",
+   "source_key": "own (raw data task4_same_pad.txt)",
+   "where_in_source": "C1_consolidated_output.txt section 5"
+  },
+  {
+   "quantity": "expected CH1 signal (50 Ohm shunt, device current)",
+   "value": "4.5 mV before set; spike 0.28-0.78 V (ohmic RLRS 0.45-0.13 kOhm), decay 0.18-0.50 us",
+   "source_key": "own",
+   "where_in_source": "C1_consolidated_output.txt section 6"
+  },
+  {
+   "quantity": "scenarios outside the range",
+   "value": "slow thermal reset (tau 10 us): 27 kHz; thermal-runaway set rule: no oscillation below 4.5 V (G3a, tuned Rth)",
+   "source_key": "G3a chapter",
+   "where_in_source": "G3a Steps 3-4"
+  }
+ ],
+ "sources": [
+  {
+   "key": "pollner2026vo",
+   "doi": "10.1002/aelm.202500433",
+   "title": "VO2 Oscillator Circuits Optimized for Ultrafast, 100 MHz-Range Operation",
+   "year": 2025,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "BME group: 167 MHz record, reset time limits frequency, RS>4.5k, 2 fF stray C"
+  },
+  {
+   "key": "carapezzi2023how",
+   "doi": "10.1088/2634-4386/acf2bf",
+   "title": "How fast can vanadium dioxide neuron-mimicking devices oscillate?",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 5,
+   "one_line": "TCAD: thermal limit stops oscillation below ~400 pF for the 2 V/15 kOhm load line (steeper load lines reach 320 pF); full Thevenin period formula"
+  },
+  {
+   "key": "kim2010electrical",
+   "doi": "10.1063/1.3275575",
+   "title": "Electrical oscillations induced by the metal-insulator transition in VO2",
+   "year": 2010,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "0.525 MHz, tuning with V, R, C; argues voltage trigger"
+  },
+  {
+   "key": "driscoll2012current",
+   "doi": "10.1103/PhysRevB.86.094203",
+   "title": "Current oscillations in vanadium dioxide: evidence for electrically triggered percolation avalanches",
+   "year": 2012,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "grain-network model, argues Joule heating not primary trigger"
+  },
+  {
+   "key": "mian2015self",
+   "doi": "10.1063/1.4922122",
+   "title": "Self-oscillation up to 9 MHz based on voltage triggered switching in VO2/TiN point contact junctions",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "9 MHz record before 2025; recovery time limits"
+  },
+  {
+   "key": "maffezzoni2015modeling",
+   "doi": "10.1109/tcsi.2015.2452332",
+   "title": "Modeling and Simulation of Vanadium Dioxide Relaxation Oscillators",
+   "year": 2015,
+   "open_pdf": false,
+   "relevance": 3,
+   "one_line": "circuit-level hysteretic model (abstract only; PDF rate-limited)"
+  },
+  {
+   "key": "shukla2014synchronized",
+   "doi": "10.1038/srep04964",
+   "title": "Synchronized charge oscillations in correlated electron systems",
+   "year": 2014,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "first coupled VO2 oscillators, frequency locking, ~1 MHz"
+  },
+  {
+   "key": "maher2024highly",
+   "doi": "arXiv:2403.02822",
+   "title": "Highly Reproducible and CMOS-compatible VO2-based Oscillators for Brain-inspired Computing",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "7 devices at 5 kHz (10 nF, 40k), Thevenin design equations, <=10% spread"
+  },
+  {
+   "key": "maher2024cmos",
+   "doi": "10.1038/s41467-024-47642-5",
+   "title": "A CMOS-compatible oscillation-based VO2 Ising machine solver",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "9-node ONN at ~2 kHz, 180 uW/osc, projections 30 MHz/13 uW"
+  },
+  {
+   "key": "bohaichuk2019fast",
+   "doi": "10.1021/acs.nanolett.9b01554",
+   "title": "Fast Spiking of a Mott VO2-Carbon Nanotube Composite Device",
+   "year": 2019,
+   "open_pdf": true,
+   "relevance": 4,
+   "one_line": "93 fJ/pulse, 14 ns, 11 MHz with CNT heater"
+  },
+  {
+   "key": "bohaichuk2023intrinsic",
+   "doi": "10.1103/PhysRevApplied.19.044028",
+   "title": "Intrinsic and Extrinsic Factors Influencing the Dynamics of VO2 Mott Oscillators",
+   "year": 2023,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "smaller volume alone does not speed up; electro-thermal bifurcation (read as arXiv 2012.07943)"
+  },
+  {
+   "key": "schmid2024picosecond",
+   "doi": "10.1021/acsnano.4c03840",
+   "title": "Picosecond Femtojoule Resistive Switching in Nanoscale VO2 Memristors",
+   "year": 2024,
+   "open_pdf": true,
+   "relevance": 3,
+   "one_line": "15 ps incubation, field-induced IMT, conduction-limited MIT in 100s of ps (abstract)"
+  },
+  {
+   "key": "pearson1921neon",
+   "doi": "10.1088/1478-7814/34/1/341",
+   "title": "The Neon Tube as a Means of Producing Intermittent Currents",
+   "year": 1921,
+   "open_pdf": false,
+   "relevance": 2,
+   "one_line": "original relaxation oscillator circuit (abstract only)"
+  }
+ ],
+ "figures": [
+  {
+   "file": "figures/C1/pollner_fig1.png",
+   "caption": "Conventional and transmission-line VO2 oscillator, 406 kHz and 167 MHz traces (Pollner, CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C1/pollner_fig2a.png",
+   "caption": "f vs C: ideal 1/C line, cable-limited, transmission-line layouts, data (Pollner, CC BY)",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C1/carapezzi_fig2.png",
+   "caption": "TCAD: oscillation dies at 400 pF (for this load line) due to thermal time constant (Carapezzi, CC BY)",
+   "slide_worthy": false
+  },
+  {
+   "file": "figures/C1/C1_map_f_vs_C.png",
+   "caption": "Own map: published VO2 oscillators and our design on f vs C",
+   "slide_worthy": true
+  },
+  {
+   "file": "figures/C1/C1_model_waveform.png",
+   "caption": "Own model: predicted Task 5 waveform (54 kHz) and f vs V0 for 3 capacitors",
+   "slide_worthy": true
+  },
+  {
+   "file": "C1_consolidated.png",
+   "caption": "All frequency estimates of the file for the Task-5 design with the consolidated 58 kHz (45-70) band and the report's 100 kHz line",
+   "slide_worthy": true
+  }
+ ],
+ "slide_ideas": [
+  "Load-line slide: measured R5C5 I(V) with RS = 2.17k (stable) vs 10k (oscillates) load lines, condition RS > 4.3 kOhm",
+  "'What Task 5 would have shown': model waveform + f vs V0, numbers 54 kHz own model, consolidated 58 kHz (45-70 kHz over the Vset drift; ideal 89 kHz)",
+  "Map slide f vs C: our design at 1 nF/~58 kHz (45-70 kHz) next to 2 kHz ONNs and the 167 MHz record of the host group",
+  "Speed-limit slide: RC -> parasitic C -> line delay -> device reset/cooling time; the relaxation of device 2p2 (supervisor's data; 0.12-1.05 us) implies a ~1-10 MHz ceiling if R5C5 relaxes alike; R5C5's own thermal time was not measured and its DC heat path is slower (> ~5-12 us)"
+ ],
+ "exam_questions": [
+  {
+   "q": "Why must RS exceed 4.3 kOhm?",
+   "a": "Load line must miss both stable branches: V0 - I_set RS > V_set and (V0-V_reset)/RS < I_reset, giving RS > (V_set-V_reset)/(I_reset-I_set)."
+  },
+  {
+   "q": "How does f scale with C, RS, V0?",
+   "a": "T ~ RS C ln[(V0-V_reset)/(V0-V_set)]: f ~ 1/C, falls with RS, rises with V0; HRS leakage lowers f."
+  },
+  {
+   "q": "What limits the maximum frequency?",
+   "a": "Parasitic C and line delay, then the device reset (cooling) time: ns in nanogap devices under oscillator conditions; 167 MHz record."
+  },
+  {
+   "q": "Is the oscillation thermal?",
+   "a": "Set by Joule heating/field, reset by cooling (heat-conduction limited); older papers argued voltage triggering; circuit works for any hysteretic switch."
+  },
+  {
+   "q": "Why add a capacitor?",
+   "a": "Sets and equalises the time scale against parasitics; without enough C (or line delay) the device cannot complete the transition and sticks."
+  },
+  {
+   "q": "What frequency would Task 5 have given, and how sure are you?",
+   "a": "About 60 kHz (58 +- 4 kHz from seven models), 45-70 kHz over the Vset drift; Vset dominates because the HRS leak makes the capacitor charge only to ~3 V. Slow cooling (27 kHz) or a thermal-runaway set (needs >= 4.5 V) would give less, and neither can be excluded from one DC loop (the 0.12 us relaxation is device 2p2's; R5C5's DC heat path is slower than ~5-12 us); 5 V gives ~100 kHz with more margin."
+  }
+ ],
+ "contradictions_or_doubts": [
+  "Record: Pollner calls 9 MHz (Mian 2015) the previous VO2 record, but Bohaichuk 2019 reports 11 MHz in a CNT-VO2 composite.",
+  "Mechanism: Kim 2010 and Driscoll 2012 argue non-thermal voltage triggering; Carapezzi 2023 reproduces oscillation purely electro-thermally; Schmid 2024 (examiners) say field-induced IMT but conduction-limited MIT at the nanoscale.",
+  "The report's '~100 kHz' estimate ignores HRS leakage; with leakage 50-67 kHz is expected.",
+  "Model uses an ohmic LRS (0.3 kOhm); the measured LRS holds ~0.23-0.30 V, so the reset-current criterion (V0 < 7 V for 10k) is more realistic than the model's.",
+  "Settled: the program sets the AWG load to 50 Ohm (awg_load_ohm=50), so the entered amplitude is the level into 50 Ohm and the high-resistance circuit sees about twice that (Pollner notes ~2V0 at a large series resistor in a 50 Ohm line); V0 = 4 V means entering 2.0 V.",
+  "Maffezzoni 2015, Mian 2015 and Pearson-Anson 1921 were read at abstract level only.",
+  "Report's ideal-formula 89 kHz (its 'order of 100 kHz') is 1.5x too high (the round 100 kHz 1.7x; C2 says 'about twice', G3a 1.7: different reference numbers, same physics); the seven estimates are not independent (same loop, mostly the same formula); G3a's thermal set rule would give no oscillation at 4 V; 45 kHz end rests on an extrapolated leak."
+ ]
+}

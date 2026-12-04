@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1488" height="1104" viewBox="0 0 1488 1104">
+<title>circuit_oscillator</title>
+<defs><clipPath id="clip1"><rect x="682" y="332" width="76" height="176" rx="6"/></clipPath></defs>
+<rect width="1488" height="1104" fill="#FFFFFF"/>
+<polyline points="120,362 120,190 222,190" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="398,190 720,190 720,332" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="520,190 520,407" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="520,433 520,650" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline points="720,508 720,650 120,650 120,478" fill="none" stroke="#13233A" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<circle cx="120" cy="420" r="58" fill="#FFFFFF" stroke="#13233A" stroke-width="4"/>
+<line x1="105" y1="396" x2="135" y2="396" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="120" y1="381" x2="120" y2="411" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="105" y1="446" x2="135" y2="446" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<rect x="222" y="152" width="176" height="76" rx="6" fill="#FFFFFF" stroke="#13233A" stroke-width="4" />
+<line x1="474" y1="407" x2="566" y2="407" stroke="#13233A" stroke-width="6" stroke-linecap="butt"/>
+<line x1="474" y1="433" x2="566" y2="433" stroke="#13233A" stroke-width="6" stroke-linecap="butt"/>
+<g clip-path="url(#clip1)"><rect x="682" y="332" width="76" height="176" fill="#0072B2"/><rect x="682" y="420" width="76" height="88" fill="#D55E00"/></g>
+<rect x="682" y="332" width="76" height="176" rx="6" fill="none" stroke="#13233A" stroke-width="4" />
+<circle cx="520" cy="190" r="10" fill="#13233A" stroke="none"/>
+<circle cx="520" cy="650" r="10" fill="#13233A" stroke="none"/>
+<line x1="520" y1="650" x2="520" y2="676" stroke="#13233A" stroke-width="4" stroke-linecap="butt"/>
+<line x1="486" y1="676" x2="554" y2="676" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="498" y1="690" x2="542" y2="690" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="510" y1="704" x2="530" y2="704" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<text xml:space="preserve" x="196" y="436" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">0</tspan></text>
+<text xml:space="preserve" x="310" y="128" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="12.0" font-size="33.1">S</tspan></text>
+<text xml:space="preserve" x="620" y="128" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">bias</tspan></text>
+<text xml:space="preserve" x="454" y="436" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="end"><tspan font-style="italic">C</tspan></text>
+<text xml:space="preserve" x="780" y="436" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="600" fill="#13233A" text-anchor="start"><tspan>VO</tspan><tspan dy="12.0" font-size="33.1">2</tspan></text>
+<line x1="1095" y1="150" x2="1436" y2="150" stroke="#4A5568" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 10"/>
+<line x1="1095" y1="270" x2="1436" y2="270" stroke="#D55E00" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 10"/>
+<line x1="1095" y1="480" x2="1436" y2="480" stroke="#0072B2" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 10"/>
+<text xml:space="preserve" x="1075" y="166" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#4A5568" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">0</tspan></text>
+<text xml:space="preserve" x="1075" y="286" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#D55E00" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">set</tspan></text>
+<text xml:space="preserve" x="1075" y="496" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#0072B2" text-anchor="end"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">reset</tspan></text>
+<polyline points="1101,480 1103,475.332 1105,470.729 1107,466.192 1109,461.719 1111,457.309 1113,452.961 1115,448.675 1117,444.45 1119,440.285 1121,436.178 1123,432.129 1125,428.138 1127,424.203 1129,420.324 1131,416.5 1133,412.73 1135,409.013 1137,405.349 1139,401.736 1141,398.175 1143,394.664 1145,391.203 1147,387.791 1149,384.427 1151,381.11 1153,377.841 1155,374.618 1157,371.44 1159,368.307 1161,365.219 1163,362.174 1165,359.173 1167,356.213 1169,353.296 1171,350.42 1173,347.585 1175,344.79 1177,342.034 1179,339.317 1181,336.639 1183,333.999 1185,331.396 1187,328.83 1189,326.3 1191,323.806 1193,321.347 1195,318.923 1197,316.533 1199,314.177 1201,311.854 1203,309.565 1205,307.307 1207,305.082 1209,302.888 1211,300.725 1213,298.593 1215,296.491 1217,294.418 1219,292.375 1221,290.361 1223,288.375 1225,286.418 1227,284.488 1229,282.585 1231,280.71 1233,278.861 1235,277.038 1237,275.24 1239,273.469 1241,271.722 1243,270" fill="none" stroke="#0072B2" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1243,270 1251,480" fill="none" stroke="#D55E00" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1251,480 1253,475.332 1255,470.729 1257,466.192 1259,461.719 1261,457.309 1263,452.961 1265,448.675 1267,444.45 1269,440.285 1271,436.178 1273,432.129 1275,428.138 1277,424.203 1279,420.324 1281,416.5 1283,412.73 1285,409.013 1287,405.349 1289,401.736 1291,398.175 1293,394.664 1295,391.203 1297,387.791 1299,384.427 1301,381.11 1303,377.841 1305,374.618 1307,371.44 1309,368.307 1311,365.219 1313,362.174 1315,359.173 1317,356.213 1319,353.296 1321,350.42 1323,347.585 1325,344.79 1327,342.034 1329,339.317 1331,336.639 1333,333.999 1335,331.396 1337,328.83 1339,326.3 1341,323.806 1343,321.347 1345,318.923 1347,316.533 1349,314.177 1351,311.854 1353,309.565 1355,307.307 1357,305.082 1359,302.888 1361,300.725 1363,298.593 1365,296.491 1367,294.418 1369,292.375 1371,290.361 1373,288.375 1375,286.418 1377,284.488 1379,282.585 1381,280.71 1383,278.861 1385,277.038 1387,275.24 1389,273.469 1391,271.722 1393,270" fill="none" stroke="#0072B2" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1393,270 1401,480" fill="none" stroke="#D55E00" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1401,480 1403,475.332 1405,470.729 1407,466.192 1409,461.719 1411,457.309 1413,452.961 1415,448.675 1417,444.45 1419,440.285 1421,436.178 1423,432.129 1425,428.138 1427,424.203 1429,420.324 1431,416.5" fill="none" stroke="#0072B2" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<line x1="1095" y1="600" x2="1426" y2="600" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="1446,600 1422,609 1422,591" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1095" y1="600" x2="1095" y2="111.2" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="1095,92 1104,116 1086,116" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="1121" y="110" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">V</tspan><tspan dy="12.0" font-size="33.1">bias</tspan></text>
+<text xml:space="preserve" x="1446" y="654" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#4A5568" text-anchor="end"><tspan>time</tspan></text>
+<line x1="1264.6" y1="226" x2="1379.4" y2="226" stroke="#13233A" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="1397,226 1375,235 1375,217" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1247,226 1269,217 1269,235" fill="#13233A" stroke="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="1322" y="208" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<rect x="40" y="790" width="1408" height="268" rx="8" fill="#F3F5F8" stroke="none" />
+<text xml:space="preserve" x="84" y="942.72" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="start"><tspan font-style="italic">T</tspan><tspan> ≈ </tspan><tspan font-style="italic">R</tspan><tspan dy="13.5" font-size="37.4">S</tspan><tspan font-style="italic" dy="-13.5">C</tspan><tspan> ln</tspan></text>
+<text xml:space="preserve" x="480.993" y="898" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">0</tspan><tspan dy="-13.5"> − </tspan><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">reset</tspan></text>
+<text xml:space="preserve" x="480.993" y="979.12" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="400" fill="#13233A" text-anchor="middle"><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">0</tspan><tspan dy="-13.5"> − </tspan><tspan font-style="italic">V</tspan><tspan dy="13.5" font-size="37.4">set</tspan></text>
+<line x1="343.985" y1="924" x2="618.001" y2="924" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+<line x1="880" y1="882" x2="936" y2="882" stroke="#0072B2" stroke-width="7" stroke-linecap="round"/>
+<text xml:space="preserve" x="956" y="898" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>slow charging to </tspan><tspan font-style="italic">V</tspan><tspan dy="11.4" font-size="31.7">set</tspan></text>
+<line x1="880" y1="952" x2="936" y2="952" stroke="#D55E00" stroke-width="7" stroke-linecap="round"/>
+<text xml:space="preserve" x="956" y="968" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="400" fill="#13233A" text-anchor="start"><tspan>fast discharge to </tspan><tspan font-style="italic">V</tspan><tspan dy="11.4" font-size="31.7">reset</tspan></text>
+</svg>

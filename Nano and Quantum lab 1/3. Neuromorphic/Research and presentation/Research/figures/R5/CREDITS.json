@@ -1,0 +1,34 @@
+[
+ {
+  "file": "maher2024_fig3_row4.png",
+  "source_key": "maher2024cmos",
+  "figure": "Fig. 3 (bottom row)",
+  "licence": "CC BY 4.0",
+  "url": "https://www.nature.com/articles/s41467-024-47642-5",
+  "caption": "South America graph colouring with six coupled VO2 oscillators"
+ },
+ {
+  "file": "schmid2024_fig5_recovery.png",
+  "source_key": "schmid2024picosecond",
+  "figure": "Fig. 5",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1021/acsnano.4c03840",
+  "caption": "Pump-probe recovery of the HRS within 600 ps"
+ },
+ {
+  "file": "andrae2015_fig8_ct_share.png",
+  "source_key": "andrae2015global",
+  "figure": "Fig. 8",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.3390/challe6010117",
+  "caption": "Share of communication technology in global electricity, three scenarios"
+ },
+ {
+  "file": "pt1000_error_budget.png",
+  "source_key": "own",
+  "figure": "own plot",
+  "licence": "own work",
+  "url": "",
+  "caption": "Error budget of the PT-1000 temperature reading, computed from IEC 60751 coefficients and myDAQ Table 7"
+ }
+]

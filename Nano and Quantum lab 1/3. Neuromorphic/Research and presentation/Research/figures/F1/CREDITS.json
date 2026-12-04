@@ -1,0 +1,26 @@
+[
+ {
+  "file": "senanian_qrc.png",
+  "source_key": "senanian2024microwave",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41467-024-51161-8",
+  "caption": "Analog quantum reservoir: cavity plus transmon at 10 mK, measurement trajectories, linear readout"
+ },
+ {
+  "file": "tacchino_perceptron.png",
+  "source_key": "tacchino2019artificial",
+  "figure": "Fig. 1",
+  "licence": "CC BY 4.0",
+  "url": "https://doi.org/10.1038/s41534-019-0140-4",
+  "caption": "Classical perceptron and its quantum circuit; nonlinearity from ancilla measurement"
+ },
+ {
+  "file": "spagnolo_memristor.png",
+  "source_key": "spagnolo2022experimental",
+  "figure": "Fig. 1 (arXiv:2105.04867v2)",
+  "licence": "CC BY 4.0 (arXiv version)",
+  "url": "https://arxiv.org/abs/2105.04867",
+  "caption": "Classical vs quantum memristor: symbol, device, pinched hysteresis"
+ }
+]

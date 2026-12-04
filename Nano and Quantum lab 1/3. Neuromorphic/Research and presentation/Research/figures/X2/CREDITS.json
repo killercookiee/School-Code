@@ -1,0 +1,18 @@
+[
+ {
+  "file": "x2_T_budget.png",
+  "source_key": "own",
+  "figure": "own work",
+  "licence": "own work",
+  "url": "Research/analysis/X2/x2_budgets.py",
+  "caption": "Standard-uncertainty budget of T_IMT (heating) from the raw R(T) file and data sheets"
+ },
+ {
+  "file": "x2_vset_pulsed.png",
+  "source_key": "own",
+  "figure": "own work",
+  "licence": "own work",
+  "url": "Research/analysis/X2/x2_budgets.py",
+  "caption": "V_set per loop with step bars and trend; budget of the pulsed SMD resistance"
+ }
+]

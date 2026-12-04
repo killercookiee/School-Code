@@ -1,0 +1,205 @@
+% D1 : Memristor crossbars as neural-network hardware (course reference [1], Aguirre et al. 2024)
+\chapter{Memristor crossbars as neural-network hardware (course reference 1: Aguirre et al.\ 2024)}\label{ch:D1}
+
+\begin{takeaways}
+\begin{itemize}
+\item A memristor crossbar computes a whole vector--matrix product in one analogue step: Ohm's law does the multiplications ($I=GV$) and Kirchhoff's current law does the sums along each bit line, $I_j=\sum_i G_{ij}V_i$. A sequential digital machine needs $\mathcal{O}(n^2)$ operations for the same product~\cite{aguirre2024hardware}.
+\item The price is paid at the edges of the array. The ADC resolution needed for a lossless read-out is $\lceil\log_2[(2^K-1)(2^M-1)N]\rceil$ bits. For $N=256$ rows with binary inputs this is 8~bit with binary weights and 13~bit with 5-bit weights. The review quotes other work for ADCs taking up to \SIrange{70}{90}{\percent} of the area and up to \SIrange{80}{88}{\percent} of the energy of a crossbar compute unit~\cite{aguirre2024hardware}.
+\item Fully integrated chips now reach near-software accuracy. NeuRRAM (48 RRAM cores, 3 million devices) reaches \SI{99.0}{\percent} on MNIST and \SI{85.7}{\percent} on CIFAR-10~\cite{wan2022compute}. IBM's 64-core 14-nm phase-change chip reaches \SI{92.81}{\percent} on CIFAR-10 against a software baseline of \SI{93.67}{\percent}, and 9.76~TOPS/W for 8-bit matrix-vector products~\cite{legallo202364}.
+\item Weight precision is no longer the hard limit. One memristor on a foundry-made 256$\times$256 array was tuned to 2048 conductance levels with \SI{2}{\micro\siemens} spacing, with off-chip drivers; the on-chip circuitry wrote 64 levels. The level count was limited by random telegraph noise, which the authors removed by a ``denoising'' step~\cite{rao2023thousands}.
+\item In every chip the long-term weight sits in a \emph{non-volatile} device (a volatile capacitor appears only as an update helper in Ambrogio et al.\ 2018~\cite{ambrogio2018equivalent}). In the supervisor's pulsed data (device 2p2 of the same chip) the \VO{} nanogap relaxes back to the HRS within $t_{50}\approx\SI{0.12}{\micro\second}$, so it cannot hold a weight. It belongs on the neuron and oscillator side. The group's own non-volatile \ce{Ta2O5} memristor has already been paired with a \VO{} nanogap oscillator in one neural circuit~\cite{molnar2026neural}.
+\item Aguirre et al.\ point out that most studies of hybrid memristor networks only measured the figures of merit of one or a few devices and simulated the network accuracy in software, so the link between the fabricated memristors and the network is weak~\cite{aguirre2024hardware}. Our measurement characterises single devices, not a network, and the talk should say so.
+\end{itemize}
+\end{takeaways}
+
+\section{Why this matters}
+
+A layer of an artificial neural network (ANN) maps an input vector $\mathbf{x}$ (for example the $n^2$ pixels of an image) to an output vector $\mathbf{y}=f(W^{\mathsf T}\mathbf{x})$. Here $W$ is the $n^2\times m$ weight matrix and $f$ a non-linear activation function. Almost all of the arithmetic sits in the vector--matrix multiplication (VMM). In a von Neumann computer every weight must be fetched from memory for every product. The energy and time then go mostly into moving data, not into the arithmetic~\cite{aguirre2024hardware}.
+
+\paragraph{The crossbar does the VMM in one step.}
+Put a programmable conductance $G_{ij}$ at the crossing of word line (row) $i$ and bit line (column) $j$. Apply the inputs as row voltages $V_i$ and hold every column at virtual ground with a transimpedance amplifier (TIA). The current through each device is then $I_{ij}=G_{ij}V_i$ (Ohm's law). The currents meeting on column $j$ add (Kirchhoff's current law):
+\begin{equation}
+  I_j=\sum_{i=1}^{n^2} G_{ij}\,V_i ,\qquad V_{\mathrm{out},j}=-R_{\mathrm{TIA}}\,I_j .
+  \label{D1:eq:vmm}
+\end{equation}
+All $n^2 m$ multiply-and-accumulate (MAC) operations happen at the same time, in the time it takes the currents to settle. The weights never move: they are stored in the place where they are used~\cite{aguirre2024hardware}. A conductance cannot be negative, so a signed weight is written as the difference of two devices, $w_{ij}\propto G^+_{ij}-G^-_{ij}$, on two adjacent columns. The alternative is a single reference column at $0.5\,G_{\mathrm{LRS}}$, which gives up half of the conductance range~\cite{aguirre2024hardware}. The trained weights are mapped linearly onto $[G_{\mathrm{HRS}},G_{\mathrm{LRS}}]$. A device with $x$ distinguishable states allows only $x$ values per weight~\cite{aguirre2024hardware}.
+
+\paragraph{What it costs.}
+The array is only the middle of the chip (Fig.~\ref{D1:fig:blocks}). Digital inputs need a DAC on every row. An 8-bit grey-scale pixel needs an 8-bit DAC, unless the value is coded in time: pulse-width or bit-serial coding cost throughput instead~\cite{aguirre2024hardware}. The column currents must be sensed (TIA or charge integration), passed through an activation function and digitised. The ADC needs
+\begin{equation}
+  B_{\mathrm{ADC}}=\Big\lceil \log_2\big[(2^K-1)(2^M-1)N\big]\Big\rceil
+  \label{D1:eq:adc}
+\end{equation}
+bits to resolve every possible output of $N$ rows with $K$-bit inputs and $M$-bit weights (Fig.~\ref{D1:fig:adc}). Aguirre et al.\ quote two scaling rules: one more bit, or twice the sampling rate, costs about four times the power, and halving the power or adding one bit costs about \SI{25}{\percent} more silicon area~\cite{aguirre2024hardware}. This is why ADCs are usually the largest and most power-hungry block, and why designs share one ADC among several columns, lower its resolution or replace it by a comparator in binary networks~\cite{aguirre2024hardware}.
+
+\paragraph{The physics of the array fights back.}
+The wire resistance $R_W$ of the rows and columns gives an IR drop. Devices far from the drivers see less than the applied voltage, which is measured by the ``read margin'' (Fig.~\ref{D1:fig:ir}). In a passive (1R) array, current also flows through unselected cells (sneak paths, Fig.~\ref{D1:fig:xbar}a). A transistor in series with each cell (1T1R) suppresses this at the cost of area~\cite{aguirre2024hardware}. On top of these come device-level problems: device-to-device and cycle-to-cycle variability, a limited number of distinguishable levels, non-linear and asymmetric conductance updates (potentiation and depression), drift, read noise, stuck devices and limited endurance~\cite{aguirre2024hardware,rasch2023hardware}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/D1/aguirre_fig2_blocks.png}
+\caption{Block diagram of a full-hardware memristive ANN for image classification. Green: the mathematical operations (input vector, VMM core, activation, softmax). Red: the circuits for signal conversion and adaptation (DACs, multiplexers, sensing, ADCs, programming). Red arrows: inference path. Blue: \emph{in-situ} training loop. Yellow: \emph{ex-situ} weight transfer. The crossbar (block 5) is one block out of sixteen.\credit{aguirre2024hardware}{Fig.~2}{CC BY 4.0}}
+\label{D1:fig:blocks}
+\end{figure}
+
+\section{Findings by source}
+
+\subsection{The course reference: a block-by-block protocol}
+
+\source{aguirre2024hardware}{Aguirre et al.\ 2024, Nat.\ Commun.\ (course reference [1])}
+A 40-page tutorial review by 31 authors (corresponding author M.~Lanza, KAUST; co-authors include IBM Research Z\"urich). It is not an experimental paper. It walks through the sixteen blocks of Fig.~\ref{D1:fig:blocks} for a single-layer or multilayer perceptron classifying MNIST, the standard set of 70{,}000 handwritten digits of $28\times28$ pixels~\cite{aguirre2024hardware}. The points that matter for the talk:
+\begin{itemize}
+\item \emph{Input.} A $64$-input crossbar forces MNIST to be shrunk to $8\times8$ pixels. The authors stress that such results must not be compared with the full-MNIST benchmark. Fitting all 784 inputs would need, for example, 13 arrays of $64\times64$ or 4 of $256\times256$.
+\item \emph{Cells.} 1T1R gives control of the programming current and suppresses sneak paths. Passive 1R crossbars give the highest density but are ``still an immature technology'' (Fig.~\ref{D1:fig:xbar}).
+\item \emph{Sensing.} The options are a sense resistor (simplest, but it lifts the bit-line voltage), a TIA (bit line held at \SI{0}{\volt}, limited at small nodes by amplifier gain and bandwidth) and charge integration on a capacitor (natural for pulse-width-coded inputs).
+\item \emph{Activation and softmax.} The non-linearity is done in software in most prototypes, which needs an ADC on every column. On-chip analogue sigmoid/ReLU circuits and winner-takes-all circuits for the arg-max are reviewed.
+\item \emph{Converters.} Eq.~\eqref{D1:eq:adc} and the ADC cost figures quoted above. SAR and $\Delta\Sigma$ converters suit high resolution ($>10$ bit). Current- or voltage-controlled-oscillator (CCO/VCO) ADCs suit small CMOS nodes. Flash ADCs suit fast reads of about \SI{10}{\nano\second}. An ADC of at least 8~bit is reported as necessary for $>\SI{90}{\percent}$ accuracy on ImageNet with ResNet-50.
+\item \emph{Training.} In \emph{ex-situ} training the weights are computed in software and written once with a write--verify loop: read, compare with the target current $g_{ij}V_{\mathrm{READ}}$, apply another write pulse, repeat. It needs little extra circuitry, but non-idealities cost accuracy unless the training is ``hardware-aware''. \emph{In-situ} training updates the devices directly and adapts to wire resistance, dead devices and drift. It demands many levels, linear and symmetric updates and high endurance. Mixed-precision training (accumulate updates digitally, write only when a programming step is exceeded) relaxes both demands. Most demonstrations are ``partial in-situ'', with backpropagation done off-chip.
+\item \emph{Simulation.} The authors give MATLAB code that writes a SPICE netlist of the full crossbar. Each cell has 4 wire resistors and 5 parasitic capacitors, driven by peripheral circuits in a commercial \SI{130}{\nano\meter} CMOS design kit. The memristors are described by their quasi-static memdiode model, and the code is on GitHub (\file{github.com/aguirref/supplementary_ANN_algorithms}). Splitting a large array into smaller partitions and driving each row from both ends (``dual side connection'') raises the read margin (Fig.~\ref{D1:fig:ir}).
+\item \emph{Benchmarks (their Table~5).} SPICE simulation: $\sim\SI{91}{\percent}$ (SLP) and $\sim\SI{96}{\percent}$ (MLP) on MNIST. Experiment: \SI{91.7}{\percent} with in-situ training on $8\times8$ MNIST in an \ce{HfO2} two-layer network, and \SI{82.3}{\percent} in hardware against \SI{92}{\percent} in software for an ex-situ trained \ce{HfO2} network.
+\end{itemize}
+\emph{Trust:} high as a map of the field and its vocabulary. Many numbers (ADC share, power scaling) are quoted from other papers, often as upper bounds. The review does \emph{not} contain one table of device requirements with numerical targets. Endurance, number of levels and linearity are discussed in the text, retention only for flash, and advanced mapping and drift compensation are in Supplementary Notes 1--2. The introduction gives the targets for brain-like hardware as $>1$~TB/cm$^2$ and $<\SI{10}{\femto\joule}$ per operation~\cite{aguirre2024hardware}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/D1/aguirre_fig6_crossbar.png}
+\caption{(a) Passive crossbar with wire resistance $R_W$. The red path is the intended current; the dashed blue path is a sneak path through unselected cells. (b) Equivalent circuit: row voltages $V_i$, conductances $g_{ij}$, column currents read by TIAs. (c) Signed weights with one reference column. (d) Two devices per weight, $G^+-G^-$, as used in most chips. Panel (a) is itself reproduced by Aguirre et al.\ under CC BY from their ref.~253.\credit{aguirre2024hardware}{Fig.~6}{CC BY 4.0}}
+\label{D1:fig:xbar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/D1/aguirre_fig18_irdrop.png}
+\caption{IR drop in a $64\times64$ array (SPICE). The colour map is the read margin, the fraction of the applied voltage that reaches each device. (a) Rows driven from one side: devices far from both the driver and the TIA get only about 0.6 of $V_i$. (b) Rows driven from both ends: the margin is more uniform and higher.\credit{aguirre2024hardware}{Fig.~18}{CC BY 4.0}}
+\label{D1:fig:ir}
+\end{figure}
+
+\subsection{First crossbar networks}
+
+\source{prezioso2015training}{Prezioso et al.\ 2015, Nature}
+A transistor-free (passive) metal-oxide memristor crossbar used as a single-layer perceptron. Its non-linear $I(V)$ allowed operation without a transistor in every cell. Taught \emph{in situ} with a coarse-grained delta rule, it classified $3\times3$-pixel black-and-white images into three classes (letters) without error~\cite{prezioso2015training}. \emph{Trust:} a landmark proof of principle, but tiny. It shows that device variability was low enough for in-situ learning; it is not evidence of scalability.
+
+\source{wang2018fully}{Wang et al.\ 2018, Nat.\ Electron.}
+The closest published analogue to ``our device as the neuron''. A \emph{diffusive} (volatile) memristor, Ag nanoparticles in a dielectric, works as a stochastic leaky integrate-and-fire neuron. Its integration time is tunable (\unverified{set by Ag migration or by the circuit capacitance}). These neurons were integrated with \emph{non-volatile} memristive synapses into a fully memristive network, with unsupervised weight updates and pattern classification~\cite{wang2018fully}. \emph{Trust:} abstract read; the full text is not open (an accepted manuscript exists in a university repository but could not be fetched). It shows the division of labour this chapter argues for: volatile device for the neuron, non-volatile device for the synapse.
+
+\subsection{Fully integrated chips}
+
+\source{yao2020fully}{Yao et al.\ 2020, Nature}
+Eight memristor arrays of 2048 cells each were integrated into a five-layer convolutional network (CNN) for MNIST, reaching $>\SI{96}{\percent}$ accuracy. A hybrid training method adapts the network to device imperfections. The reported energy efficiency is more than two orders of magnitude better than that of GPUs~\cite{yao2020fully}. The paper stresses high yield and uniformity as the precondition. \emph{Trust:} abstract read (paywalled). The GPU comparison is the authors' estimate.
+
+\source{wan2022compute}{Wan et al.\ 2022, Nature (NeuRRAM)}
+48 compute-in-memory cores with 3~million RRAM devices monolithically integrated on \SI{130}{\nano\meter} CMOS. A voltage-mode neuron circuit does the analogue-to-digital conversion and the activation with variable bit precision. A ``transposable'' array lets the same weights be read in both directions (rows or columns). The chip reaches \SI{99.0}{\percent} on MNIST, \SI{85.7}{\percent} on CIFAR-10, \SI{84.7}{\percent} on Google speech commands and a \SI{70}{\percent} smaller image-reconstruction error, all measured in hardware. The abstract reports an energy efficiency two times better than earlier RRAM compute-in-memory chips, and the text 1.6 to 2.3 times lower energy-delay product. Accuracy is comparable to software models with 4-bit weights~\cite{wan2022compute}. The authors note that earlier work often \emph{emulated} accuracy in software from device data, which overestimates accuracy. \emph{Trust:} high (open access, fully measured).
+
+\source{ambrogio2018equivalent}{Ambrogio et al.\ 2018, Nature}
+In-situ backpropagation training with up to 204{,}900 synapses. Each weight combines phase-change memory (PCM) for long-term storage with a volatile capacitor for near-linear updates, plus a ``polarity inversion'' trick against device-to-device variation. The result is software-equivalent accuracy on MNIST, MNIST-backrand, CIFAR-10 and CIFAR-100~\cite{ambrogio2018equivalent}. The quoted 28{,}065~GOPS/W and 3.6~TOPS/mm$^2$ are \emph{calculated} for the design, not measured on a chip, and the experiment is mixed hardware--software. \emph{Trust:} abstract read. Note the trick: they did \emph{not} trust the analogue device to update linearly and added a volatile element for that.
+
+\source{ambrogio2023analog}{Ambrogio et al.\ 2023, Nature}
+A 14-nm chip with 35 million PCM devices in 34 tiles; each tile has 2048 input rows integrated in the analogue domain. Peak chip-sustained efficiency is 12.4~TOPS/W. Keyword spotting was software-equivalent, end to end. The large MLPerf RNN-T speech model (more than 45 million weights on more than 140 million PCM devices, five chips) reached a word error rate (WER) of \SI{9.258}{\percent} against a \SI{7.452}{\percent} software baseline. The full system was estimated at 6.704~TOPS/W (546.6 samples/s/W at \SI{3.57}{\watt}), about 14 times the best MLPerf submission~\cite{ambrogio2023analog}. Simulations show the network stops being software-equivalent once weights are quantised below about 5.4 bit (42 levels). \emph{Trust:} high (open access). Keep the peak (12.4) and system (6.704) figures apart.
+
+\source{legallo202364}{Le Gallo et al.\ 2023, Nat.\ Electron.\ (numbers from the arXiv version)}
+64 cores of $256\times256$ PCM on 14-nm CMOS, linked by an on-chip network, with digital activation functions on chip. ResNet on CIFAR-10 reaches \SI{92.81}{\percent} in hardware against \SI{93.67}{\percent} in software. The chip delivers 63.1~TOPS at 9.76~TOPS/W for 8-bit input/output MVMs, and the throughput per area is more than 15 times that of earlier multi-core resistive-memory chips~\cite{legallo202364}. The CCO-based ADCs of this IBM line are the ones Aguirre et al.\ single out as allowing one converter per column~\cite{aguirre2024hardware}. \emph{Trust:} high; read from the arXiv preprint, so the published numbers may differ slightly.
+
+\subsection{Device precision and on-chip learning}
+
+\source{rao2023thousands}{Rao et al.\ 2023, Nature}
+Foundry-made memristors (Pt bottom electrode, Ti/Ta top electrode, \ce{HfO2}/\ce{Al2O3} bilayer, as the open preprint states) in $256\times256$ arrays on CMOS. One device was tuned to 2048 levels between \SI{50}{\micro\siemens} and \SI{4144}{\micro\siemens}, \SI{2}{\micro\siemens} apart, with every read at \SI{0.2}{\volt} within \SI{1}{\micro\siemens} of target. This used high-resolution \emph{off-chip} drivers. The full array was programmed by its 6-bit on-chip circuit into 64 levels, \unverified{after every device had been cycled over $10^6$ times}. The limit had been large-amplitude random telegraph noise (RTN), removed by a ``denoising'' protocol~\cite{rao2023thousands}. \emph{Trust:} abstract read; the numbers (2048 levels, 50--4144~\si{\micro\siemens}, 2~\si{\micro\siemens}, 0.2~V read, 64 on-chip levels, 6-bit) were checked in the open Research Square preprint, so the published version may differ in detail. This is the strongest link to the noise studies of our host group: noise, not the switching itself, set the precision.
+
+\source{song2024programming}{Song et al.\ 2024, Science}
+Many low-precision devices can still give a high-precision result. One number is stored as a weighted sum over several 1T1R devices, and each later device is programmed to cancel the residual error of the earlier ones. Multiple scientific computing tasks were solved with high precision on a memristor system-on-chip, at a power-efficiency advantage over digital hardware~\cite{song2024programming}. \unverified{Partial differential equations were solved with errors below $10^{-15}$}. \emph{Trust:} abstract read; the PDE example and the $10^{-15}$ figure could not be confirmed in an open source.
+
+\source{rasch2023hardware}{Rasch et al.\ 2023, Nat.\ Commun.}
+Hardware-aware retraining with a realistic crossbar model brings convnets, recurrent networks and transformers back to the accuracy of floating point. Noise on the inputs and outputs (the converters) hurts more than noise on the weights, and recurrent networks are the most robust~\cite{rasch2023hardware}. \emph{Trust:} high (open access, simulation; \unverified{done with IBM's open analogue-AI toolkit}).
+
+\subsection{The host group's non-volatile devices and their use}
+
+\source{csontos2023picosecond}{Csontos et al.\ 2023, Adv.\ Electron.\ Mater.}
+Bipolar, multilevel switching in \ce{Ta2O5} memristors, observed in real time with picosecond resolution. Cyclic switching was driven by \SI{20}{\pico\second} pulses of alternating polarity. The set completes on the picosecond scale, limited by the bandwidth of the set-up. The reset takes much longer than the pulse, which shows that thermal diffusion dominates it~\cite{csontos2023picosecond}. \emph{Trust:} abstract read (open access, CC BY).
+
+\source{molnar2018situ}{Moln\'ar et al.\ 2018, Nanoscale}
+Nb/\ce{Nb2O5}/PtIr nanojunctions with tuneable low-bias resistances and an optimised high-bias impedance for high-speed neuromorphic operation~\cite{molnar2018situ}. \unverified{At high bias both states become strongly non-linear and drop to about \SI{50}{\ohm}, matched to the \SI{50}{\ohm} line, so that sub-nanosecond pulses switch between multiple states within nanoseconds}. \emph{Trust:} one-sentence abstract read; the full text could not be fetched (publisher blocks scripts), so the details are unverified.
+
+\source{molnar2026neural}{Moln\'ar et al.\ 2025/26, Adv.\ Electron.\ Mater.}
+The group's own answer to ``what would \ce{Ta2O5} do''. Instead of using many static levels, a single non-volatile Ta/\ce{Ta2O5}/Pt crosspoint memristor is used for its \emph{dynamics}. Positive pulses program it; a small negative offset makes it forget, and the forgetting time can be tuned over orders of magnitude. The circuit detects a neural spike pattern buried in noise. On detection a \VO{} oscillator (lateral electrodes with an approximately \SI{30}{\nano\meter} gap, Fig.~\ref{D1:fig:mol}) fires a single spike, and a feedback loop resets the circuit autonomously. Two \ce{Ta2O5} devices with different forgetting times performed time-series prediction with an accuracy the authors compare to an earlier array of 90 volatile memristors~\cite{molnar2026neural}. \emph{Trust:} high (open access, CC BY). The page header says 2025 (online); the volume is 12 (2026). Note that their \VO{} device is described as Au/\VO/Au, while our chip has Pt/Ti electrodes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/D1/molnar_fig2_ta2o5_vo2.png}
+\caption{The host group's synapse-plus-neuron circuit. (a) Bipolar, non-volatile $I(V)$ of a Ta/\ce{Ta2O5}/Pt crosspoint (inset: optical image, \SI{50}{\micro\meter} bar). (b) Unipolar, volatile $I(V)$ of a \VO{} nanogap (inset: SEM of the gap, \SI{1}{\micro\meter} bar), taken with a triangle drive of \SI{1.8}{\volt} at \SI{1}{\hertz} through \SI{1}{\kilo\ohm}. The shape is the threshold switching we measured. (c) One spike of the \VO{} oscillator. (d) Circuit: \ce{Ta2O5} detector (red) feeding a \VO{} relaxation oscillator ($R_L$, $C$, $R_{s,V}$; blue).\credit{molnar2026neural}{Fig.~2}{CC BY 4.0}}
+\label{D1:fig:mol}
+\end{figure}
+
+On-chip \emph{learning} has also been shown, in the fully integrated STELLAR chip (motion control, image classification, speech recognition)~\cite{zhang2023edge}. Lanza et al.\ give a broader review of where memristive devices stand in memory, in-memory computing, random-number generation and RF switches. They stress that reliability and performance problems still block commercial integration~\cite{lanza2022memristive}.
+
+\section{Synthesis}
+
+The sources agree on the following.
+\begin{enumerate}
+\item The physics of the VMM is trivial (Eq.~\eqref{D1:eq:vmm}); the engineering is not. Every chip that reaches near-software accuracy is a full-stack co-design: periphery circuits, mapping, hardware-aware training and write--verify programming~\cite{wan2022compute,ambrogio2023analog,legallo202364,rasch2023hardware}.
+\item The converters and the periphery decide energy and area, not the memristors~\cite{aguirre2024hardware}. The chips that do best either shrink the ADC (NeuRRAM's neuron circuit, IBM's CCO ADCs) or avoid a full conversion between layers~\cite{wan2022compute,legallo202364}.
+\item Weight precision: 4--8 bits are enough for inference~\cite{wan2022compute,ambrogio2023analog}. Devices with 2048 levels exist~\cite{rao2023thousands}, and several imprecise devices can be combined into an arbitrarily precise one~\cite{song2024programming}.
+\item The stored weight is always non-volatile (RRAM, PCM); a volatile element appears at most as an update helper~\cite{ambrogio2018equivalent}. Volatile threshold devices appear as neurons (Wang 2018, Moln\'ar 2025/26)~\cite{wang2018fully,molnar2026neural}.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Selected hardware demonstrations. ``Meas.''\ means measured on hardware. Efficiencies are not directly comparable: precision, task and what is counted (core, chip or system) differ.}
+\label{D1:tab:chips}
+\begin{tabular}{@{}p{2.6cm}p{2.9cm}p{4.3cm}p{4.3cm}@{}}
+\toprule
+Work & Device / node & Scale & Result \\
+\midrule
+Prezioso 2015~\cite{prezioso2015training} & metal oxide, passive & one SLP, $3\times3$ px, 3 classes & perfect classification, in-situ \\
+Yao 2020~\cite{yao2020fully} & RRAM & 8 arrays $\times$ 2048 cells, 5-layer CNN & $>\SI{96}{\percent}$ MNIST; $>100\times$ GPU efficiency (est.) \\
+Wan 2022~\cite{wan2022compute} & RRAM, \SI{130}{\nano\meter} & 48 cores, $3\times10^6$ devices & \SI{99.0}{\percent} MNIST, \SI{85.7}{\percent} CIFAR-10 (meas.) \\
+Ambrogio 2018~\cite{ambrogio2018equivalent} & PCM + capacitor & 204{,}900 synapses & SW-equivalent; 28{,}065 GOPS/W (calc.) \\
+Ambrogio 2023~\cite{ambrogio2023analog} & PCM, \SI{14}{\nano\meter} & $35\times10^6$ PCM, 34 tiles & 12.4 TOPS/W peak; WER \SI{9.258}{\percent} vs \SI{7.452}{\percent}; 6.704 TOPS/W system \\
+Le Gallo 2023~\cite{legallo202364} & PCM, \SI{14}{\nano\meter} & 64 cores $256\times256$ & \SI{92.81}{\percent} vs \SI{93.67}{\percent} CIFAR-10; 9.76 TOPS/W \\
+Rao 2023~\cite{rao2023thousands} & Ti/Ta--\ce{HfO2}/\ce{Al2O3}--Pt, foundry & $256\times256$ on CMOS & 2048 levels (1 device, off-chip); 64 levels on-chip \\
+Song 2024~\cite{song2024programming} & 1T1R memristor SoC & multi-device weights & high-precision scientific computing; \unverified{PDE error $<10^{-15}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/D1/own_adc_bits.png}
+\caption{ADC resolution needed to read a column without loss, from Eq.~\eqref{D1:eq:adc}, against the number of rows summed. It grows by one bit for every doubling of the rows, and the input and weight precision add their bits on top. The two worked examples of Aguirre et al.\ ($N=256$: 8~bit for binary weights, 13~bit for 5-bit weights) are on the blue and red curves. Script: \file{Research/analysis/D1_adc_bits.py}.\owncredit{plot of the formula of Aguirre et al.~\cite{aguirre2024hardware}}}
+\label{D1:fig:adc}
+\end{figure}
+
+\paragraph{Open debates.}
+(i) \emph{How much precision per device?} Rao et al.\ push one device to 11~bit~\cite{rao2023thousands}. Song et al.\ and the IBM work argue that system-level tricks (several devices per weight, hardware-aware training) make that unnecessary~\cite{song2024programming,rasch2023hardware}. (ii) \emph{Where does the advantage really come from?} GPU comparisons are often estimates or calculations~\cite{yao2020fully,ambrogio2018equivalent}, while fully measured chips report system-level numbers that are lower than their peaks~\cite{ambrogio2023analog}. (iii) \emph{In-situ versus ex-situ.} In-situ adapts to the hardware but needs linear, symmetric, high-endurance devices; most ``in-situ'' demonstrations still run the backpropagation off-chip~\cite{aguirre2024hardware}. (iv) \emph{Static weights or dynamics?} The host group's line of work uses the switching \emph{dynamics} of memristors as the computing resource, not multilevel storage~\cite{molnar2026neural}.
+
+\begin{ourlab}
+\textbf{Where our device fits.} Our \VO{} nanogap (R5C5) is a \emph{volatile} threshold switch. In the supervisor's pulsed data set (device 2p2, same chip, not R5C5) it returns to the HRS with $t_{50}=\SI{0.12\pm0.03}{\micro\second}$, and in DC the R5C5 device falls back below $\Vreset=\SI{0.29}{\volt}$. A crossbar weight must stay unchanged at least for a full inference. Aguirre et al.\ define the memristive devices they review as having stable, non-volatile states~\cite{aguirre2024hardware}, so our device cannot be a synapse.
+
+\textbf{Even its HRS would make a poor weight.} Three numbers from our data:
+\begin{itemize}
+\item \emph{Temperature coefficient.} The insulating branch falls from \SI{41.8}{\kilo\ohm} at \SI{33}{\celsius} to \SI{19.9}{\kilo\ohm} at \SI{55}{\celsius}. That is $\ln(41.8/19.9)/\SI{22}{\kelvin}=0.742/22\approx\SI{3.4}{\percent\per\kelvin}$. A weight would drift by several per cent for every kelvin of chip heating. Compare the 4--5 bits (about \SIrange{3}{7}{\percent} of the range per level) that the chips above need~\cite{wan2022compute,ambrogio2023analog}.
+\item \emph{Ageing.} After one thermal cycle the room-temperature resistance was \SI{32}{\percent} higher ($54.3\rightarrow\SI{71.5}{\kilo\ohm}$), and \Vset{} fell from \SI{2.90}{\volt} to \SI{2.67}{\volt} over four loops. Both are drift, which write--verify and hardware-aware training would have to absorb~\cite{aguirre2024hardware,rasch2023hardware}.
+\item \emph{Yield.} One of five devices switched below \SI{4}{\volt}. Yao et al.\ name high yield and uniformity as the first condition for an array~\cite{yao2020fully}.
+\end{itemize}
+
+\textbf{A read-energy estimate anyway.} Reading an HRS device at $V=\SI{0.2}{\volt}$ (as Rao et al.\ read theirs~\cite{rao2023thousands}) for $t=\SI{10}{\nano\second}$ costs
+$E=V^2 t/R=(\SI{0.2}{\volt})^2\times\SI{10}{\nano\second}/\SI{52}{\kilo\ohm}\approx\SI{7.7}{\femto\joule}$ per MAC. This is near the $<\SI{10}{\femto\joule}$ target quoted by Aguirre et al.~\cite{aguirre2024hardware}. The LRS, however, cannot be read this way. At \SI{0.2}{\volt}, below $\Vreset=\SI{0.29}{\volt}$, the device relaxes back to the HRS, so the read erases the state.
+
+\textbf{The useful role: neuron, oscillator, converter.} A \VO{} relaxation oscillator turns an input current into a spike rate. It is a current-controlled oscillator, which is the same principle as the CCO-based ADCs the review highlights for one-converter-per-column designs~\cite{aguirre2024hardware}. This parallel is our interpretation, not a claim from the sources. Our design estimate (oscillation needs $\RS>(\Vset-\Vreset)/(I_{\mathrm{reset}}-I_{\mathrm{set}})=\SI{4.3}{\kilo\ohm}$; $f\approx\SIrange{55}{60}{\kilo\hertz}$, consolidated \SI{58}{\kilo\hertz} and \SIrange{45}{70}{\kilo\hertz} over the measured \Vset{} drift, with \SI{10}{\kilo\ohm}, \SI{1}{\nano\farad} and $V_0=\SI{4}{\volt}$ at the circuit; a model prediction, nothing was measured, and the report's ``about \SI{100}{\kilo\hertz}'' neglected the current through the HRS, Chapter~\ref{ch:S1}) implies an energy scale of $\tfrac12 C(\Vset^2-\Vreset^2)\approx\tfrac12\times\SI{1}{\nano\farad}\times(2.79^2-0.29^2)\,\si{\volt\squared}\approx\SI{3.8}{\nano\joule}$ per cycle. This is the capacitor energy; about \SI{6}{\nano\joule} per period are dissipated in the device and about \SIrange{14}{15}{\nano\joule} drawn from the supply (Chapter~\ref{ch:S1}). That is about $5\times10^{5}$ times the crossbar MAC energy, nearly six orders of magnitude. The external \SI{1}{\nano\farad} capacitor sets it, not the device. Schmid et al.\ set tunable low-resistance states in nanoscale \VO{} devices of this group with \SI{20}{\pico\second} pulses below \SI{1.7}{\volt}, at \SI{15}{\pico\second} incubation time and switching energies from a few femtojoules, and saw the thermally limited return to the insulator within hundreds of picoseconds~\cite{schmid2024picosecond}. An on-chip oscillator with only parasitic capacitance would therefore work at a far lower energy and higher frequency.
+
+\textbf{What the group's \ce{Ta2O5}/\ce{Nb2O5} devices would do in an array.} They are non-volatile, multilevel and fast: \SI{20}{\pico\second} set pulses~\cite{csontos2023picosecond} and nanosecond, impedance-matched multilevel switching~\cite{molnar2018situ}. In a 1T1R array they would be the $G_{ij}$ of Eq.~\eqref{D1:eq:vmm}, the role the oxide memristors play in Rao et al.\ and NeuRRAM~\cite{rao2023thousands,wan2022compute}. Volatile \VO{} oscillators at the columns would integrate and fire. This is exactly the synapse-plus-neuron pairing the group has built in miniature~\cite{molnar2026neural} (Fig.~\ref{D1:fig:mol}).
+
+\textbf{One sentence for the talk:} ``Our \VO{} device is the \emph{neuron} half of a memristive network: it switches and, as the supervisor's data on a sister device of the same chip show, relaxes back within about a tenth of a microsecond, so it cannot store a weight; the weights would sit in a non-volatile crossbar, like the group's \ce{Ta2O5} devices, which computes $I_j=\sum_i G_{ij}V_i$ in one step.''
+\end{ourlab}
+
+\section{Likely questions}
+
+\QA{Why does the crossbar compute a matrix--vector product ``in one step''?}{Each device multiplies by Ohm's law ($I=GV$), and the currents on a column add by Kirchhoff's current law. All $n\times m$ MACs happen at the same time, in the settling time of the array, and the weights never leave the memory. A digital processor needs $\mathcal{O}(n^2)$ sequential operations and a memory fetch for each weight~\cite{aguirre2024hardware}.}
+
+\QA{If the crossbar is so efficient, where does the energy go?}{Into the periphery: the DACs at the rows and especially the ADCs at the columns. A lossless read-out needs $\lceil\log_2[(2^K-1)(2^M-1)N]\rceil$ bits (13 bit for 256 rows, binary inputs and 5-bit weights). The review quotes ADCs taking up to \SIrange{70}{90}{\percent} of the area and up to \SIrange{80}{88}{\percent} of the energy~\cite{aguirre2024hardware}.}
+
+\QA{Could your \VO{} devices be the synapses?}{No. They are volatile: the low-resistance state needs a holding current and decays within about \SI{0.1}{\micro\second} (measured on device 2p2 of the same chip by the supervisor, not on R5C5). Even the HRS changes by about \SI{3.4}{\percent\per\kelvin} and drifted by \SI{32}{\percent} after one thermal cycle. Weights in every demonstrator chip are stored in non-volatile devices (RRAM, PCM)~\cite{wan2022compute,ambrogio2023analog,rao2023thousands}. \VO{} fits the neuron or oscillator role~\cite{wang2018fully,molnar2026neural}.}
+
+\QA{What is the difference between ex-situ and in-situ training?}{Ex-situ: train in software, then write the weights with write--verify. It is simple but sensitive to non-idealities unless the training is hardware-aware. In-situ: update the devices during training. It adapts to the hardware but needs many levels, linear and symmetric updates and high endurance; mixed-precision updates relax these demands~\cite{aguirre2024hardware}.}
+
+\QA{How many conductance levels does a synapse need?}{For inference, about 4--8 bits. NeuRRAM matches software models with 4-bit weights~\cite{wan2022compute}, and the IBM RNN-T loses software equivalence below about 5.4 bit~\cite{ambrogio2023analog}. 2048 levels have been shown on one device, but only 64 with on-chip circuitry~\cite{rao2023thousands}.}
+
+\QA{What limits large passive crossbars?}{Sneak currents through unselected cells and IR drop along the wires. Devices far from the drivers see only part of the applied voltage (read margin about 0.6 in a $64\times64$ single-side-driven simulation). The cures are 1T1R cells or non-linear selectors, partitioned arrays and driving each row from both ends~\cite{aguirre2024hardware}.}
